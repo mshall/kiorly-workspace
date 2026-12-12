@@ -57,8 +57,8 @@ RBAC + product scope + (later) country / org / vertical ABAC.
 - Every internal role carries exactly one `productScope`: `global` | `marketplace` | `business`.
 - Tokens must not mix Marketplace-family and Business-family roles (ADR-062). Extend to refuse mixed marketplace_super_admin + business_super_admin without `platform_owner`.
 - Frontend hiding is never authorization. API returns `FORBIDDEN_WORKSPACE` / `FORBIDDEN_ROLE`.
-- Default deny. Unknown scope → deny.
-- `platform_owner` / legacy `super_admin` (compat): break-glass across workspaces; MFA step-up for sensitive actions; audited.
+- **Hard isolation** for `marketplace_super_admin` / `business_super_admin`. **Legacy broad roles** (`ops_admin`, `finance`, `support`, `growth_admin`) may enter every workspace during migration so historical OpsOnly routes keep working; `@Roles` stay authoritative until accounts migrate.
+- Default deny for unknown product supers. `platform_owner` / legacy `super_admin` (compat): break-glass across workspaces; MFA step-up for sensitive actions; audited.
 
 ## 5. Control Plane vs Data Plane
 
