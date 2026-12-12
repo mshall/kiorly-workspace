@@ -33,6 +33,6 @@ Updated after foundation merge (marketplace #124, workspace #118) + continuation
 | Platform health dashboards | PARTIALLY READY | Outbox / ops; not full observability embed |
 | Executive dashboard | PARTIALLY READY | `/executive` reuses aggregates; no fabricated GMV/PHI |
 | Account migration dry-run | READY (dry-run) | API + UI; Passport apply BLOCKED until founder |
-| Regression + security tests | PARTIALLY READY | Workspace + migration unit; full A–O E2E later |
+| Regression + security tests | READY (harness) | A–O FIXTURE_TESTED + LOCAL_E2E_TESTED shell; founder live-holder UAT optional |
 
 **Pilot rule:** do not delay Egypt provider pilot for P1/P2 Control Center depth. Ship foundation + REUSE modules first; keep flags OFF for unapproved money/messaging.

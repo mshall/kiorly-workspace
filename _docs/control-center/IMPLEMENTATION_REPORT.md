@@ -53,6 +53,12 @@ See `PILOT_P0_CHECKLIST.md` (updated after foundation merge).
 
 No new infrastructure. Reuses existing ops SPA, Nest API, Passport workforce clients, and aggregate endpoints. Additive Prisma tables only.
 
+## A–O harness (13 Dec 2026)
+
+- Codified scenarios A–O: marketplace `control-center-ao` unit (**FIXTURE_TESTED**, 17 cases) + ops Playwright `control-center-ao.spec.ts` (**LOCAL_E2E_TESTED**, 6/6 on local API+IdP).
+- Kill switch enforced: `CONTROL_CENTER_ENABLED=false` → `403 FEATURE_DISABLED` on CC APIs; ops hides shell nav.
+- Migration preview bugfix: `OpsStaffContact.lastSeenAt` (was invalid `updatedAt`).
+
 ## Remaining (honest)
 
 - Control Center shell: **ENABLED** for test/pilot/prod (founder GO 12 Dec 2026) — see `ENABLEMENT.md`.

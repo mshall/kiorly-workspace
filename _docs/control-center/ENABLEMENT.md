@@ -12,3 +12,8 @@
 | Live Pay / AI / launch-locked money flags | **Not** enabled by this decision — keep their own gates |
 
 Evidence: founder chat 12 Dec 2026; marketplace `control-center-enablement.ts` + OpenTofu env; Passport `Docs/CONTROL_CENTER_HOLDERS.md`.
+
+
+## Kill switch enforcement (13 Dec 2026)
+
+`CONTROL_CENTER_ENABLED=false` returns `403 FEATURE_DISABLED { key: CONTROL_CENTER_ENABLED, scope: env }` on Control Center programme APIs. `GET admin/internal/me` remains available so the ops shell can show the disabled state and hide `/control-center/*`, `/executive`, and `/queues`.

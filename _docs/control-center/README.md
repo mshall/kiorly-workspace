@@ -18,6 +18,7 @@
 | [PILOT_P0_CHECKLIST.md](./PILOT_P0_CHECKLIST.md) | Egypt Pilot P0 readiness |
 | [ENABLEMENT.md](./ENABLEMENT.md) | Founder GO: enabled for test/pilot/prod |
 | [HOLDERS.md](./HOLDERS.md) | Passport seat emails + MFA / reassignment |
+| [ACCEPTANCE_SCENARIOS_AO.md](./ACCEPTANCE_SCENARIOS_AO.md) | Founder A–O scenarios + harness evidence |
 
 Related Depth Master briefs:
 

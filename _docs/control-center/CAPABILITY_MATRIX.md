@@ -5,13 +5,13 @@ Classification: REUSE | ENHANCE | CONSOLIDATE | REFACTOR | BUILD | MIGRATE | DEP
 
 | Capability | Current | Repo / module | Class | Target | Priority | Acceptance | Tests | Status |
 |---|---|---|---|---|---|---|---|---|
-| Unified admin SPA | ops on 2 hosts | marketplace/apps/ops | ENHANCE | Control Center shell + workspaces | P0 | Switcher; nav scoped | ops unit + e2e | IN_PROGRESS |
-| Product scopes on roles | brand only | internal-roles.ts | REFACTOR | global/marketplace/business | P0 | Every role has scope; matrix drift test | internal-roles.int | IN_PROGRESS |
-| marketplace_super_admin | missing | auth | BUILD | Marketplace top role | P0 | 403 on Business routes | workspace deny tests | IN_PROGRESS |
-| business_super_admin | missing | auth | BUILD | Business top role | P0 | 403 on Marketplace routes | workspace deny tests | IN_PROGRESS |
-| platform_owner break-glass | super_admin unscoped | auth | MIGRATE | MFA, audited, rare | P0 | step-up; audit; compat alias | step-up + audit | IN_PROGRESS |
-| Route workspace tags | none | control-center-workspaces | BUILD | All nav paths tagged | P0 | Untagged path fails test | catalogue test | IN_PROGRESS |
-| API workspace deny | none | jwt-auth.guard | ENHANCE | FORBIDDEN_WORKSPACE | P0 | Cross-workspace 403 | integration | IN_PROGRESS |
+| Unified admin SPA | ops on 2 hosts | marketplace/apps/ops | ENHANCE | Control Center shell + workspaces | P0 | Switcher; nav scoped | ops unit + control-center-ao e2e | BUILT / FIXTURE_TESTED |
+| Product scopes on roles | productScope | internal-roles.ts | REFACTOR | global/marketplace/business | P0 | Every role has scope; matrix drift test | control-center-workspaces.unit | BUILT / FIXTURE_TESTED |
+| marketplace_super_admin | present | auth | BUILD | Marketplace top role | P0 | 403 on Business routes | workspace deny + A–O harness | BUILT / FIXTURE_TESTED |
+| business_super_admin | present | auth | BUILD | Business top role | P0 | 403 on Marketplace routes | workspace deny + A–O harness | BUILT / FIXTURE_TESTED |
+| platform_owner break-glass | seeded | auth + Passport | MIGRATE | MFA, audited, rare | P0 | step-up; audit; compat alias | seats + MFA policy | BUILT / FIXTURE_TESTED |
+| Route workspace tags | catalogue | control-center-workspaces | BUILD | All nav paths tagged | P0 | Untagged path fails test | catalogue test | BUILT / FIXTURE_TESTED |
+| API workspace deny | wired | jwt-auth.guard | ENHANCE | FORBIDDEN_WORKSPACE + kill switch | P0 | Cross-workspace 403; FEATURE_DISABLED | unit + A–O | BUILT / FIXTURE_TESTED |
 | Pay Control Center | built | pay-control | REUSE | Global Money | P0 | Unchanged parity | existing PCC tests | REUSE |
 | Flags / gates | built | control-plane | ENHANCE | Flag console ownership (Business vs Marketplace) | P0 | FORBIDDEN_CONSOLE_SCOPE; list filter | flag-console.unit + control-plane.int | BUILT / FIXTURE_TESTED |
 | Approvals inbox | RoleHome only | ops + internal-dashboards | BUILD | Aggregate pending counts | P0 | No invented metrics | unit + ops page | BUILT |
@@ -25,7 +25,7 @@ Classification: REUSE | ENHANCE | CONSOLIDATE | REFACTOR | BUILD | MIGRATE | DEP
 | Subscription / plans | kiorly-plans | API + ops | REUSE | Business commercial | P0 | Maker-checker; versioned | existing | REUSE |
 | Commissions | marketplace + ledger | commissions | REUSE | Split workspace money | P0 | Draft vs publish | existing | REUSE |
 | Messaging Hub admin | comms | API + ops | REUSE | Global / Ops | P0 | No PHI in templates | existing | REUSE |
-| Executive dashboard | RoleHome dashboards | ops | ENHANCE | Aggregates only; no PHI | P0 | Filters; currency rules | new unit | PLANNED |
+| Executive dashboard | /executive | ops | ENHANCE | Aggregates only; no PHI | P0 | Aggregates only; no fabricated GMV | control-center-ao e2e | BUILT / FIXTURE_TESTED |
 | Support ticketing | support-lookup only | ops + Prisma | BUILD | Masked tickets + audit | P1 | No PHI; ref optional | control-center-p12.unit | BUILT / FIXTURE_TESTED |
 | JIT elevation | none | jwt-auth + Prisma | BUILD | Time-boxed role grants | P1 | Step-up; no self-grant | control-center-p12.unit | BUILT / FIXTURE_TESTED |
 | Country ABAC | market packs | control-center-p12 | ENHANCE | EG pilot scopes | P2 shell | Cross-country deny | control-center-p12.unit | BUILT / FIXTURE_TESTED |
@@ -35,7 +35,7 @@ Classification: REUSE | ENHANCE | CONSOLIDATE | REFACTOR | BUILD | MIGRATE | DEP
 | Live Pay / PSP | Gate D OPEN | pay | BLOCKED | Sandbox then prod | — | Founder + counsel | — | BLOCKED |
 | AI admin features | removed / excluded | — | DEPRECATE path | Out of scope | — | No new AI | — | N/A |
 | Legacy dual Super Admin apps | never existed | — | — | Keep one app | — | — | — | N/A |
-| Legacy unscoped day-to-day SA | super_admin | auth | DEPRECATE | Migrate accounts | P0→P1 | Mapping dry-run | migration report | PLANNED |
+| Legacy unscoped day-to-day SA | migration-preview | auth + ops | DEPRECATE | Migrate accounts | P0→P1 | Mapping dry-run | migration-preview API | BUILT / FIXTURE_TESTED (dry-run) |
 
 ## Dependencies
 
