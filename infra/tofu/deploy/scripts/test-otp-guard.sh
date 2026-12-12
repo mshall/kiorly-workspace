@@ -7,7 +7,7 @@ run() { # expected_exit env file-content...
   "$here/kx-guard-otp.sh" "$env" "$tmp/p.env" >/dev/null 2>"$tmp/err"; local got=$?
   if [ "$got" = "$want" ]; then echo "ok    $env [$*] -> $got"; else echo "FAIL  $env [$*] -> $got (wanted $want): $(cat "$tmp/err")"; fails=1; fi
 }
-run 0  test  "ISSUER=https://passport.test.kiorex.com"                                   # mock mode is how kx-test works
+run 0  test  "ISSUER=https://passport.test.kiorly.com"                                   # mock mode is how kx-test works
 run 0  test  "SMS_MODE=mock"
 run 78 pilot "ISSUER=https://x"                                                          # nothing set = mock
 run 78 prod  "SMS_MODE=mock" "WHATSAPP_MODE=real"
