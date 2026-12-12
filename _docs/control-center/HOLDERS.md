@@ -19,4 +19,4 @@ Required for all seat roles. First sign-in: login allowed, **must enrol** authen
 
 Work emails are job seats. Reassign via Passport `POST /api/ops/control-center-seats/reassign` (strip previous roles + TOTP; grant to replacement). Marketplace directory `staff/:id/reassign` mirrors the seat holder without changing `workEmail`.
 
-Enablement remains **NO-GO**.
+Control Center shell: **ENABLED** (test/pilot/prod). Live Pay / AI remain separately gated.

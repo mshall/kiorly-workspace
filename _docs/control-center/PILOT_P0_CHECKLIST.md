@@ -7,7 +7,8 @@ Updated after foundation merge (marketplace #124, workspace #118) + continuation
 |---|---|---|
 | Unified application shell | READY | Control Center branding, workspace switcher, env + EG country indicators |
 | Marketplace / Business / Global workspaces | READY | Switcher + scopes + API tags; legacy ops multi-workspace during migration |
-| Admin auth + MFA step-up | PARTIALLY READY | Step-up exists; privileged holder pool UNVERIFIED (Passport) |
+| Admin auth + MFA step-up | PARTIALLY READY | Step-up exists; founder seats seeded (Passport); Cognito real-pool MFA enrol on first login |
+| Control Center enablement | READY | ENABLED default ON for test/pilot/prod (founder GO 12 Dec 2026); kill switch `CONTROL_CENTER_ENABLED=false` |
 | Scoped RBAC + backend enforce | READY | productScope + FORBIDDEN_WORKSPACE; product supers blocked from Global `@Roles(super_admin)` |
 | Tenant isolation | READY (products) | Admin must not bypass product SoR |
 | Sensitive data protection | PARTIALLY READY | support-lookup masked; expand audits |
