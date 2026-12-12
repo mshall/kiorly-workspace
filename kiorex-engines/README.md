@@ -1,10 +1,10 @@
-# @kiorex/engines
+# @kiorly/engines
 
-Capability-engine contracts and runtimes shared by the Kiorex and Kiorly products (ADR-099, ADR-100). Pure, dependency-free and I/O-free: policy (E02), config precedence (E07), consent (E19), terminology (E20), care pathway (E21), clinical safety rules (E22), procurement and three-way match (E27), reconciliation (E32), claims (E34), engagement (E40), AI orchestration (E42), access-controlled retrieval (E43), event inbox (E46) and SLO burn rate (E50), plus the extracted runtimes: audit hash chain with seal and verify over an `AuditStore` port (E48, `auditChain`), the async inbox runner over an `InboxStore` port (E46, `inboxRunner`), request statistics and the availability SLO report (E50, `requestStats`), the maker-checker decision (E02/E22/E24, `makerChecker`) and the policy parity helper (E02, `policy.parityMismatches`).
+Capability-engine contracts and runtimes shared by the Kiorly products (ADR-099, ADR-100). Pure, dependency-free and I/O-free: policy (E02), config precedence (E07), consent (E19), terminology (E20), care pathway (E21), clinical safety rules (E22), procurement and three-way match (E27), reconciliation (E32), claims (E34), engagement (E40), AI orchestration (E42), access-controlled retrieval (E43), event inbox (E46) and SLO burn rate (E50), plus the extracted runtimes: audit hash chain with seal and verify over an `AuditStore` port (E48, `auditChain`), the async inbox runner over an `InboxStore` port (E46, `inboxRunner`), request statistics and the availability SLO report (E50, `requestStats`), the maker-checker decision (E02/E22/E24, `makerChecker`) and the policy parity helper (E02, `policy.parityMismatches`).
 
 - **Source of truth:** `../platform/engines/*.ts`, tested by `../platform/test` (`cd platform && npm test`).
-- **Build:** `node build.mjs` compiles to CommonJS and type declarations in `dist/`. `npm pack` makes `kiorex-engines-<version>.tgz`.
-- **Consume:** copy the tarball into the product's `vendor/` and add `"@kiorex/engines": "file:../../vendor/kiorex-engines-<version>.tgz"`; then `import { procurement, reconcile, slo } from "@kiorex/engines"`.
+- **Build:** `node build.mjs` compiles to CommonJS and type declarations in `dist/`. `npm pack` makes `kiorly-engines-<version>.tgz`.
+- **Consume:** copy the tarball into the product's `vendor/` and add `"@kiorly/engines": "file:../../vendor/kiorly-engines-<version>.tgz"`; then `import { procurement, reconcile, slo } from "@kiorly/engines"`.
 - **Release rule:** always bump the version before re-packing; lock files record the tarball hash, so a same-version rebuild is silently ignored.
 - **Consumers today:** Pharmacy (tier decision, three-way match), Lab (reconciliation matching, SLO maths). Not adopted by any product: the other engines.
 
@@ -16,7 +16,7 @@ Before writing reusable runtime code in a product, look here. If it is missing, 
 
 | Engine | Import | Port (implement over your DB) | Product code left |
 |---|---|---|---|
-| E48 audit | `import { auditChain } from "@kiorex/engines"` | `auditChain.AuditStore`: `checkpoints`, `latestCheckpoint`, `rows(orgId, after, upTo)`, `insertCheckpoint` (return `"CONFLICT"` on a unique seq clash) | Prisma store, `sealAudit(store, orgId, {marginMs})` / `verifyAudit(store, orgId)` from your controller, your own `audit.seal` row |
+| E48 audit | `import { auditChain } from "@kiorly/engines"` | `auditChain.AuditStore`: `checkpoints`, `latestCheckpoint`, `rows(orgId, after, upTo)`, `insertCheckpoint` (return `"CONFLICT"` on a unique seq clash) | Prisma store, `sealAudit(store, orgId, {marginMs})` / `verifyAudit(store, orgId)` from your controller, your own `audit.seal` row |
 | E38/E39 communications (ADR-101) | `commsClient` | `commsClient.CommsOutboxStore`: `enqueue` (unique orgId + idempotencyKey), `claimDue(now, limit, leaseMs)` (FOR UPDATE SKIP LOCKED), `update`; reference DDL `COMMS_OUTBOX_DDL`; an HTTP function `CommsHttp` (fetch with a timeout) | `new CommsClient({baseUrl, productKey, secret, http})`, `new CommsDispatcher(store, client)` ticking from your scheduler, `verifyCommsCallback` + `parseCommsStatusEvent` in your callback route, `sendWithLocalFallback` for SAFETY_ALERT, `shadowDiff` in shadow mode. Products never hold provider credentials. |
 | Kiorly Pay G15 secrets | `secretStore` | `secretStore.SecretStorePort` (`get(path)`, optional `getPrevious(path)`); adapters shipped: `AwsSecretsManagerStore` (SigV4 over the injected `HttpTransport`), `HuaweiCsmsStore` (ShowSecretVersion, X-Auth-Token), `LocalDevStore`, `EnvStore` | `createSecretResolver(bindingFromEnv(env), {transport, awsCredentials \| huaweiToken, env})` at boot, `assertAll(refs)` as the readiness gate, `resolve("secret:/kiorex/<env>/<purpose>")` returns a redacting `SecretHandle` (`reveal()` only where the value is used), `resolveForVerification` for webhook HMACs during rotation, `invalidate` on rotation events. Configuration holds neutral `secret:` references; the environment picks the cloud (`SECRET_STORE`). |
 | E46 inbox | `inboxRunner` | `inboxRunner.InboxStore<Tx>`: `find`, `save` (upsert), `applyOnce` (claim row and handler in ONE transaction), `resetDead`, optional `isDuplicateError` | Prisma store, `new InboxRunner(store)`; `register`, `run`, `deliver`, `replayAndApply`; your list query and audited replay route |
@@ -57,7 +57,7 @@ Shared by two or more of Dental, Radiology, Pharmacy, Nurse and Physio (gap tabl
 | `providerPolicyPacks` | versioned, effective-dated layers (country, vertical, organisation type, operating mode, organisation) with two-approver and rollback metadata; `PolicyPackRegistry`, `loadPolicyPackJson`; the Egypt layers with a separate syndicate per profession, all NEEDS_COUNSEL_REVIEW; tax registration is document evidence only (ADR-011) |
 | `providerOnboardingWorkflow` | durable workflow: versioned state machine, application state separate from task state, parallel tasks with dependencies, person-only verification, idempotent commands, optimistic concurrency through `OnboardingStore` (`MemoryOnboardingStore` reference), credential lapse restricts only the capabilities it backs, expiry and renewal, compensation, workflow-version migration |
 | `providerOcr` | `DocumentIntelligencePort` with confidence and provenance, routing (low confidence to manual review; nothing ever verified), fixture adapter only in simulated mode outside production |
-| `providerRiskSignals` | configurable, explainable risk engine over Kiorex-held records only (duplicates by blind index, reused documents, inconsistencies, expired credentials, failed attempts, bank ownership conflicts, sanctions); `blindIndex` |
+| `providerRiskSignals` | configurable, explainable risk engine over Kiorly-held records only (duplicates by blind index, reused documents, inconsistencies, expired credentials, failed attempts, bank ownership conflicts, sanctions); `blindIndex` |
 | `providerSanctions` | sanctions screening port, mock only (a fixture "no match" is never a clearance) |
 | `credentialExpiry` | `ONBOARDING_REMINDER_DAYS` (90/60/30/14/7/0), `capabilityRestrictions` (narrows to the affected capability, never suspends the organisation) |
 
@@ -67,7 +67,7 @@ Adopting `adviceFor` removes the product copies that the duplicate check (D1) no
 
 `flagGate.evaluate` honours the contracts 1.56.0 `orgScope`: a `FlagDefinition` may carry `orgScope {editions, packs}` and `FlagContext` carries `edition` and `packs`. An organisation outside the scope, or a call with no context, gets OFF with `scope: "org"` and `reason: "out_of_org_scope"`, whatever the snapshot says, so Nurse and Physiotherapy flags never reach general clinics. Unscoped flags evaluate exactly as before. Build definitions from the contracts catalogue **including `orgScope`**, and pass the organisation's edition and packs on every call. Parity with contracts `evaluateFlag` is tested over the whole 1.57.0 catalogue (`platform/test/e06-flag-gate-orgscope.test.ts`).
 
-### Test kit: `import { tenantSweep, routePolicy, ledger, archFitness } from "@kiorex/engines/testkit"`
+### Test kit: `import { tenantSweep, routePolicy, ledger, archFitness } from "@kiorly/engines/testkit"`
 
 - `tenantSweep` (E03): `routesFromOpenApi`, `buildInventory`, `makeLeakDetector`, `assertCoverage`, `detectorSeesOwnData`, `crossTenantSweep`, `lowPrivilegeSweep`, `wideningSweep`, `unauthenticatedSweep`, `assertUnchanged`. You supply two seeded tenants, the OpenAPI document and a bound `Caller` per actor.
 - `routePolicy` (E02): `auditRoutePolicies(routes, reviewedSignedInOnly)`; `collectNestRoutes(nestSymbols, app, {IS_PUBLIC, REQUIRES_PERM})` for Nest products.
@@ -77,3 +77,7 @@ Adopting `adviceFor` removes the product copies that the duplicate check (D1) no
 ## Financial Intelligence and Business Action Center (0.22.0)
 
 `fiMetrics` (definitions and computation), `fiDetectors` (leakage rules), `fiActionCenter` + `fiActionStore` (lifecycle, Postgres DDL with RLS), `fiTwin` (what-if estimates), `fiBriefing` (AR/EN, MessagingHub template + variables), `fiCommandCenter` (`FiAdapter` and the view model). How a product adopts them: `_docs/final-closure-2026-12-09/FINANCIAL_INTELLIGENCE_INTEGRATION_CONTRACT.md`. `businessMetrics` (0.18.0) stays for existing callers; its `ActionStatus` lifecycle is superseded by `fiActionCenter`.
+
+## Changelog
+
+- **0.26.0 (12 Dec 2026):** package renamed to `@kiorly/engines` (test kit `@kiorly/engines/testkit`); tarball is `kiorly-engines-<version>.tgz`, made by `npm run pack:vendor`. No API change. Consumers still on the previous package name keep working from their vendored older tarballs; each consumer moves to the new name in its own PR. Older tarballs are kept.

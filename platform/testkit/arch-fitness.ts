@@ -54,11 +54,11 @@ export function productSources(p: ProductScan): string[] {
   }
   return p.includeTests ? files : files.filter((f) => !isTestFile(f));
 }
-const ALLOWED_ENGINE_SPECIFIERS = new Set(["@kiorex/engines", "@kiorex/engines/testkit"]);
+const ALLOWED_ENGINE_SPECIFIERS = new Set(["@kiorly/engines", "@kiorly/engines/testkit", "@kiorex/engines", "@kiorex/engines/testkit"]);
 export function engineImportViolations(files: string[], root: string): string[] {
   const out: string[] = [];
   for (const f of files) for (const i of importsOf(stripComments(readFileSync(f, "utf8")))) {
-    if (i.startsWith("@kiorex/engines") && !ALLOWED_ENGINE_SPECIFIERS.has(i)) out.push(`${posix(relative(root, f))}: deep import "${i}" (use "@kiorex/engines")`);
+    if ((i.startsWith("@kiorex/engines") || i.startsWith("@kiorly/engines")) && !ALLOWED_ENGINE_SPECIFIERS.has(i)) out.push(`${posix(relative(root, f))}: deep import "${i}" (use "@kiorex/engines")`);
     else if (i.startsWith(".") && /(^|\/)(platform\/engines|kiorex-engines)(\/|$)/.test(i)) out.push(`${posix(relative(root, f))}: relative import into the engine sources "${i}"`);
   }
   return out.sort();
@@ -165,7 +165,7 @@ export interface ProductFitnessConfig {
 }
 export function productFitness(c: ProductFitnessConfig) {
   const files = productSources({ root: c.root, sourceDirs: c.sourceDirs });
-  const fpCandidates = [c.fingerprints, ...["", ...["apps", "packages"].flatMap((g) => (existsSync(join(c.root, g)) ? readdirSync(join(c.root, g)).map((a) => join(g, a)) : []))].map((d) => join(c.root, d, "node_modules/@kiorex/engines/dist/fingerprints.json"))].filter(Boolean) as string[];
+  const fpCandidates = [c.fingerprints, ...["", ...["apps", "packages"].flatMap((g) => (existsSync(join(c.root, g)) ? readdirSync(join(c.root, g)).map((a) => join(g, a)) : []))].flatMap((d) => ["@kiorly", "@kiorex"].map((sc) => join(c.root, d, `node_modules/${sc}/engines/dist/fingerprints.json`)))].filter(Boolean) as string[];
   const fpFile = fpCandidates.find((p) => existsSync(p));
   const engineImports = engineImportViolations(files, c.root);
   const modules = (c.moduleRoots ?? []).flatMap((m) => (typeof m === "string" ? moduleViolations(join(c.root, m), c.root) : moduleViolations(join(c.root, m.dir), c.root, { kernel: m.kernel })));
