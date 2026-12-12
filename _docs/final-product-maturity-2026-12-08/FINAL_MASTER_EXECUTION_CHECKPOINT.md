@@ -1,43 +1,49 @@
-# Final Product Maturity v4.0 — Execution Checkpoint
+# Final Product Maturity — Execution Checkpoint (Kiorly-only)
 
-**Updated:** 8 Dec 2026 (Wave 1→2 transition)
-**Wave:** 2 (shared foundations) — Wave 1 P0 largely shipped
+**Updated:** 12 Dec 2026  
+**Scope:** **Kiorly only** (Clinic+Nurse, Pharmacy, Lab, Dental, Radiology, Staff). Kiorex marketplace / patient OS / platform Surgical Care **excluded** from active track.  
+**Canonical revision:** [`KIORLY_ONLY_UPDATE_REVISION_2026-12-12.md`](./KIORLY_ONLY_UPDATE_REVISION_2026-12-12.md)  
 **Enablement:** NO-GO (flags OFF; Gates D/F/G external)
 
-## Wave 0 (complete)
-- Programme folder, baselines, requirement registry, audit remediation register.
+## Tip SHAs (fetch before trusting)
 
-## Wave 1 P0 (shipped / CI)
-| Item | Evidence |
+| Product | SHA |
 |---|---|
-| Staff App npm audit | `b51a621` — Actions **success** run `48084516942` |
-| Platform CI ops | `f01575fc` — Actions in flight / prior tip |
-| Surgical auth/holds | `5953f463` failed typecheck on assessment ActorRole → **fixed locally** (principal-derived); engines honesty + assessment push pending |
-| patient-identity | **0.2.1** `b80b4a8` link/assurance/Mode G; **0.2.2** EmpiRegistry (pending push) |
-| Insurance ageing | workspace `8b21533` openedOn from first SUBMITTED |
+| Clinic | `9b389b58` |
+| Pharmacy | `1ed748d` |
+| Lab | `4f1a730` |
+| Dental | `d4f2948` |
+| Radiology | `a5cf010` |
+| Staff | `137e021` |
 
-## Wave 2 in progress
-| Item | Status |
+## Wave status under Kiorly-only remapping
+
+| Wave | Status |
 |---|---|
-| Radiology PHONE_NAME_DOB confirmPatientKey | IMPLEMENTED + 4/4 focused e2e (pending push) |
-| Surgical finance honesty | engines **0.19.3** settled fee / med: travel: / contractualBasisConfirmed |
-| Remittance durable apply | `applyRemittanceBatch` + store; FIXTURE_TESTED |
-| EmpiRegistry | patient-identity **0.2.2** InMemory + invariants; product DB host TBD |
-| Shared registration UX | PENDING |
-| Financial read models in product UIs | PENDING |
+| 0 Discovery | Complete (historical) |
+| 1 P0 integrity (identity library, Staff audit, Radiology confirm, insurance ageing helpers) | Largely complete for **Kiorly consumers** |
+| 2 Shared registration / FI in verticals | **Largely shipped** on Pharmacy, Lab, Radiology, Dental; Clinic reception UX still deepen |
+| 3 Six-vertical excellence | Continue **standalone** depth only |
+| 4 Kiorex + Surgical | **OUT OF SCOPE** |
+| 5–10 | Re-scope to Kiorly provider pilot when authorized; do not block on marketplace |
 
-## CI watch
-- Staff: GREEN `48084516942`
-- Platform surgical tip `5953f463` RED (TS ActorRole) — remediation in working tree
-- Platform ops tip `f01575fc` — poll
+## Historical Wave 1 notes (kept for evidence; platform items not active)
 
-## Next executable actions
-1. Push Platform surgical TS fix + engines 0.19.3 vendor
-2. Push Radiology confirm gate
-3. Push patient-identity 0.2.2 + workspace engines/docs
-4. Shared registration framework adoption across verticals
-5. Exact-SHA expanded xp against RC (not historical 222 alone)
+- Staff App npm audit GREEN `b51a621` / `48084516942`
+- Radiology `confirmPatientKey` for PHONE_NAME_DOB
+- patient-identity link gates / Mode G / EmpiRegistry / registration catalogue (now 0.3.x on tips)
+- Platform / surgical / marketplace follow-ups: **do not resume as P0**
 
-## Non-goals this session
-- No Clinic AWS deploy authorization assumed
-- No live Pay / insurance / eKYC / flag ON
+## Next executable actions (Kiorly)
+
+1. Shared registration UX depth on Clinic reception (policy already in library).  
+2. Wire or explicitly DEFER Clinic Nurse pure modules (replacement ranking / recall).  
+3. Keep FI / claims / registration regressions green via GitHub Actions.  
+4. No Clinic AWS deploy without explicit authorization.  
+5. Do not resume platform marketplace / Surgical Care as P0.
+
+## Non-goals
+
+- Kiorex patient home, Insurance Wallet product UI, marketplace discovery  
+- Live Pay / live insurance partners / eKYC  
+- Claiming 90/100 maturity without fresh per-product qualification
