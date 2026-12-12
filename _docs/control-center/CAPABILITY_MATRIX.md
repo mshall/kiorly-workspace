@@ -1,0 +1,37 @@
+# Control Center — Capability implementation matrix
+
+Status column uses programme labels: PLANNED, BUILT, FIXTURE_TESTED, LOCAL_VERIFIED, DEPLOYED_TEST, UNVERIFIED, BLOCKED.  
+Classification: REUSE | ENHANCE | CONSOLIDATE | REFACTOR | BUILD | MIGRATE | DEPRECATE | BLOCKED.
+
+| Capability | Current | Repo / module | Class | Target | Priority | Acceptance | Tests | Status |
+|---|---|---|---|---|---|---|---|---|
+| Unified admin SPA | ops on 2 hosts | marketplace/apps/ops | ENHANCE | Control Center shell + workspaces | P0 | Switcher; nav scoped | ops unit + e2e | IN_PROGRESS |
+| Product scopes on roles | brand only | internal-roles.ts | REFACTOR | global/marketplace/business | P0 | Every role has scope; matrix drift test | internal-roles.int | IN_PROGRESS |
+| marketplace_super_admin | missing | auth | BUILD | Marketplace top role | P0 | 403 on Business routes | workspace deny tests | IN_PROGRESS |
+| business_super_admin | missing | auth | BUILD | Business top role | P0 | 403 on Marketplace routes | workspace deny tests | IN_PROGRESS |
+| platform_owner break-glass | super_admin unscoped | auth | MIGRATE | MFA, audited, rare | P0 | step-up; audit; compat alias | step-up + audit | IN_PROGRESS |
+| Route workspace tags | none | control-center-workspaces | BUILD | All nav paths tagged | P0 | Untagged path fails test | catalogue test | IN_PROGRESS |
+| API workspace deny | none | jwt-auth.guard | ENHANCE | FORBIDDEN_WORKSPACE | P0 | Cross-workspace 403 | integration | IN_PROGRESS |
+| Pay Control Center | built | pay-control | REUSE | Global Money | P0 | Unchanged parity | existing PCC tests | REUSE |
+| Flags / gates | built | control-plane | REUSE | Global | P0 | SA writes + step-up | control-plane.int | REUSE |
+| Insurance CC | scaffold OFF | insurance | ENHANCE | Global module | P1 | Flag still OFF until counsel | unit | PARTIAL |
+| Org / provider registry | identity modules | organization-registry | ENHANCE | Canonical registry UX | P0 | No auto-merge on name/phone | existing + add | PARTIAL |
+| Provider onboarding | E09 + Connect | engines + products | REUSE | Business workspace queues | P0 | Modes A–D preserved | existing | REUSE |
+| Marketplace bookings ops | /bookings | ops + API | REUSE | Marketplace workspace | P0 | Domain invariants held | existing | REUSE |
+| Subscription / plans | kiorly-plans | API + ops | REUSE | Business commercial | P0 | Maker-checker; versioned | existing | REUSE |
+| Commissions | marketplace + ledger | commissions | REUSE | Split workspace money | P0 | Draft vs publish | existing | REUSE |
+| Messaging Hub admin | comms | API + ops | REUSE | Global / Ops | P0 | No PHI in templates | existing | REUSE |
+| Executive dashboard | RoleHome dashboards | ops | ENHANCE | Aggregates only; no PHI | P0 | Filters; currency rules | new unit | PLANNED |
+| Support ticketing | support-lookup only | ops | BUILD | Basic cases + audit | P0/P1 | Masked; no clinical 360 | new | PLANNED |
+| Country ABAC | market packs | markets | ENHANCE | EG pilot scopes | P0 shell | Cross-country deny | new | PLANNED |
+| Privileged MFA pool | step-up exists | account + auth | ENHANCE | Staff pool verified | P0 | MFA required for owners | BLOCKED if infra missing | UNVERIFIED |
+| Live Pay / PSP | Gate D OPEN | pay | BLOCKED | Sandbox then prod | — | Founder + counsel | — | BLOCKED |
+| AI admin features | removed / excluded | — | DEPRECATE path | Out of scope | — | No new AI | — | N/A |
+| Legacy dual Super Admin apps | never existed | — | — | Keep one app | — | — | — | N/A |
+| Legacy unscoped day-to-day SA | super_admin | auth | DEPRECATE | Migrate accounts | P0→P1 | Mapping dry-run | migration report | PLANNED |
+
+## Dependencies
+
+- Passport admin clients and MFA pool (account repo) for full PAM.
+- Vertical products remain SoR for clinical state.
+- Workspace docs + marketplace code must stay in sync (handoff §12).
