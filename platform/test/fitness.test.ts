@@ -63,9 +63,9 @@ test("R2: no product imports another product's source (relative path escaping it
 });
 
 /** Products that may name another product's npm package: only published contract/kernel packages, never internals.
- *  @kiorex/health-twin is a shared engine (E51, ADR-111), reached through its package exports only.
+ *  @kiorly/health-twin is a shared engine (E51, ADR-111), reached through its package exports only.
  *  @kiorly/mobile-foundation is the two mobile apps' shared kernel (identifiers, build variants, environment isolation: pure rules, no I/O at runtime), vendored as a tarball. */
-const ALLOWED_CROSS_PACKAGES = [/^@kiorex\/contracts(\/|$)/, /^@kiorex\/pay-contract(\/|$)/, /^@kiorly\/commerce-kernel(\/|$)/, /^@kiorly\/field-visit(\/|$)/, /^@kiorex\/patient-identity(\/|$)/, /^@kiorex\/erx-core(\/|$)/, /^@kiorex\/engines$/, /^@kiorly\/vertical-framework$/, /^@kiorex\/health-twin(\/|$)/, /^@kiorly\/mobile-foundation$/];
+const ALLOWED_CROSS_PACKAGES = [/^@kiorly\/contracts(\/|$)/, /^@kiorly\/pay-contract(\/|$)/, /^@kiorly\/commerce-kernel(\/|$)/, /^@kiorly\/field-visit(\/|$)/, /^@kiorly\/patient-identity(\/|$)/, /^@kiorly\/erx-core(\/|$)/, /^@kiorly\/engines$/, /^@kiorly\/vertical-framework$/, /^@kiorly\/health-twin(\/|$)/, /^@kiorly\/mobile-foundation$/];
 test("R2: cross-product package imports are limited to published contract and kernel packages", { skip }, () => {
   const own: Record<string, RegExp> = { "kiorly-radiology": /^@kiorly\/(radiology|vertical-framework|edge-gateway|interop-fhir)/, "kiorly-dental": /^@kiorly\/(dental|vertical-framework)/ };
   const bad: string[] = [];
@@ -155,15 +155,15 @@ test("R14: ADR numbers are unique", () => {
   assert.deepEqual(dup.filter((d) => !KNOWN_DUPLICATE_ADRS.has(d)), [], "new duplicate ADR number: use scripts/adr-new.sh");
 });
 
-test("R11: products pin @kiorex/contracts at major 1 (additive contract policy)", { skip }, () => {
+test("R11: products pin @kiorly/contracts at major 1 (additive contract policy)", { skip }, () => {
   for (const repo of present) {
     const files = ["package.json", "apps/api/package.json", "apps/web/package.json"].map((p) => join(WORKSPACE, repo, p)).filter(existsSync);
     for (const f of files) {
       const j = JSON.parse(readFileSync(f, "utf8"));
-      const v = { ...j.dependencies, ...j.devDependencies }["@kiorex/contracts"] as string | undefined;
+      const v = { ...j.dependencies, ...j.devDependencies }["@kiorly/contracts"] as string | undefined;
       if (!v) continue;
       const major = v.match(/(\d+)\.\d+\.\d+/)?.[1];
-      assert.ok(major === undefined || major === "1", `${relative(WORKSPACE, f)} pins @kiorex/contracts ${v}`);
+      assert.ok(major === undefined || major === "1", `${relative(WORKSPACE, f)} pins @kiorly/contracts ${v}`);
     }
   }
 });
