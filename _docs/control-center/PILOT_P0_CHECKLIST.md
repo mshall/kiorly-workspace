@@ -18,7 +18,7 @@ Updated after foundation merge (marketplace #124, workspace #118) + continuation
 | Marketplace booking/order mgmt | READY (ops) | Existing modules |
 | Subscription / pricing / commission | READY (maker-checker) | Live money BLOCKED Gate D |
 | Financial visibility / refunds | PARTIALLY READY | PCC; live PSP BLOCKED |
-| Ops work queues | PARTIALLY READY | Multiple queues; unify later |
+| Ops work queues | PARTIALLY READY | `/queues` landing links existing queues with live counts; full ticket SoR later |
 | Customer support | PARTIALLY READY | Lookup + resolution; not full shared ticket desk |
 | Compliance admin | PARTIALLY READY | License/onboarding docs |
 | Audit logging | PARTIALLY READY | Seal + growth audit; migration preview audited |
