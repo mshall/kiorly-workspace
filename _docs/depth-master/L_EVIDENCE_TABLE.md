@@ -1,0 +1,47 @@
+# Depth Master evidence table (12.3), 12 Dec 2026
+
+Aggregates the matrices A to H (main plus their open follow-up branches at 12 Dec 2026, evening) and L. Every cell is one of **proven, failed, untested, blocked, inapplicable**, followed by where the evidence is.
+
+Rules used, so the table cannot flatter anything:
+- **proven** means a named automated test passed on synthetic data in a local run recorded in a matrix (evidence label FIXTURE_TESTED or LOCAL_VERIFIED). Nothing here is DEPLOYED_TEST; no production observation exists. A cell is proven only for what its evidence names, never for the whole sector.
+- **untested** means no run exists, or the run did not complete, or the code exists but nothing exercised it.
+- **blocked** means the test needs something I or the owner could not provide (private stack, credential, an owner's decision, a contract change).
+- **failed** means a test ran and failed and the cause is the product. Environmental failures (missing package in a borrowed `node_modules`, no database URL) are recorded as untested, not failed.
+- **inapplicable** needs a reason in the cell.
+- A failed critical cell blocks that sector's rollout, whatever its visual score. Today there are **0 failed cells**. That is a statement about how little was run, not about quality: count the untested cells.
+
+Columns: standalone (works with the marketplace off), connected (works with it on), cross-role (another authorised person picks up the next step, others are kept out), exception (a named owner for what goes wrong), recovery (outage, replay, rollback, correction), finance (ledger agrees with reports and exports), accessibility (axe or keyboard evidence on the sector's own screens), observability (sanitised dashboard or runbook rehearsed).
+
+## Sector by dimension
+
+| Sector | Standalone | Connected | Cross-role | Exception | Recovery | Finance | Accessibility | Observability |
+|---|---|---|---|---|---|---|---|---|
+| Clinic | **proven** for the rules: disconnect summary node test T11 passed in the L run (clinic unit 2215 of 2253 pass, 38 env failures); L 12.2.11 to 12.2.13. The clinic's own `*-connect` gate tests were not individually confirmed (D 08.CL) | **proven** (clinic side): T03 (4 tests), T06 estimate behind flag (C), `kx04-marketplace-booking` listed by D but not re-run | **untested**: role matrix T08 not run for exports, reports and jobs (D) | **proven** for rules only: inbox, retries, handoff tracking (L 12.2.07 to 12.2.09); no query adapter, so no real exception is listed yet | **proven** for rules: reconcile and replay once (L 12.2.11); T12 opt-in conflict (4 tests, A/C matrices). Refill of a cancelled slot **untested** (D 08.CL) | **proven** for rules: daily close, split, reversal, export reconciliation (L 12.2.14 to 12.2.17); **untested** against real clinic tables | **untested** (clinic web screens, no axe or keyboard run) | **untested** (runbooks exist, E 13.27, not rehearsed) |
+| Dental | **proven**: `modes.e2e` (D 08.DE, 283 passed) | **proven**: `*-connect.e2e`, `kiorly-pay-joint.e2e` | **untested** (not in D's run) | **proven**: delayed lab readiness `world-class-2.e2e` | **proven**: changed plan keeps history and accepted value `integrity-v43.e2e`; instalments `kiorly-pay.e2e` | **proven** at the sector's own level (instalments, plan values); **untested** against the shared daily-close rules | **untested** | **untested** |
+| Pharmacy | **proven**: `e2e-standalone-offline.e2e` (D 08.PH) | **proven**: same file, integrated with Kiorly offline; T09 platform side (G) | **untested** | **proven**: `e26-stock-concurrency` (8 parallel sales of a 5-unit lot: exactly 5 succeed), cancel and partial in `erx-p2-lifecycle` | **proven**: replay exactly once after outage; `e32-bank-reconciliation` | **proven** for bank reconciliation (D); daily-close rules **untested** here | **untested** | **untested** |
+| Lab | **proven**: e2e suite 601 of 601 (D 08.LA) | **proven**: `*-connect-advice` tests; T10 platform side (G) | **blocked**: slice G found no post-release review step in the Lab; needs an owner change | **proven**: `failure-paths.node`, critical results acknowledgement | **proven**: `e39-outbox-claim`, `e17-result-duplicates`; T10 delayed older version fixed with red proof (G) | **untested** | **untested** | **untested** |
+| Radiology | **proven**: `ris.e2e` (D 08.RA, 389 passed, 1 env failure, 45 skipped) | **proven**: connect and acquisition tests | **untested** for each party seeing only its scope (revocation tests listed but not individually confirmed, D) | **proven**: `equipment.e2e` downtime refuses bookings and lists affected ones | **proven**: reassigning an open report `ris.e2e`; **blocked** for imaging amendment versions (no upstream version, G 06.04) | **untested** | **untested** | **untested** |
+| Nursing (clinic edition) | **untested**: missed arrival and offline replay (D 08.NU); DB suite not run | **proven**: nurse link to home visits (D), scoped family update KNFAM01 21 of 21 | **proven**: family sees only authorised updates (token signed, expired and tampered refused) | **untested** (late visit reassignment) | **untested**: offline replay test exists, DB suite not run | **untested** | **untested** | **untested** |
+| Marketplace (patient) | **inapplicable**: the marketplace is the connected side | **proven**: T01 (A), T03, T04, T05, T06 (C), T07 (G), T09 and T10 platform side (G) | **proven**: T07 shared phone, revoked delegation refused on the next request; record share with expiry (G 06.04) | **proven**: continuity exception queue with owner role, claim, safe replay capped at 5 (G 06.07) | **proven**: duplicate callback, hold expiry, late capture (C); delayed older lab version (G) | **proven** for payment safety T04 in sandbox only (C); no commission or payout figure verified | **proven** for the public pages audited (F 14.01, 84 runs, dev server); signed-in screens **untested** | **proven** for the legacy header use meter (E, #100); dashboards **untested** |
+| Business site | **inapplicable** (static site) | **inapplicable** | **inapplicable** | **proven**: T15 no dead legal link (F, `site.test.ts`) | **proven**: join and demo draft restored after interruption (D 07, e2e #39) | **inapplicable** | **proven**: axe in both languages and themes, one no-script dark contrast item fixed in #38 and #40 (F 14.01); the new migration page is built by the same shell, axe on it **untested** | **inapplicable** |
+
+Blocked cells that need a person, not code: Lab post-release review (Lab repo owner), imaging report versions (Radiology contract), the private seeded stack for the marketplace axe suite (F 14.03).
+
+## Tests T17 to T24
+
+| ID | Subject | Owner | State on main | State in an open PR or branch | What is missing |
+|---|---|---|---|---|---|
+| T17 | cross-sector selection | slice I (commit message) | none found | platform PR #114 (`Depth I 03.1`): commercial selection recalculated on the server, catalogue revision, expiry, preview, audit | merge, then a browser run of the selection across two sectors; **untested** |
+| T18 | notification withdrawal | not found | none | none | no owner row in any matrix or PR; recall opt-out and consent withdrawal (G, T16) cover patient reminders only; **untested** for provider notifications |
+| T19 | demo-to-lead delivery | not found | none | account PR #42 (guided tasks) and the join e2e (#39) are adjacent, neither proves delivery of a demo lead; **untested** |
+| T20 | status freshness and guest support | probably slice J (branch name) | none | branch `depth/j-trust-status` (marketplace, uncommitted at the time of reading); **untested** |
+| T21 | six guided tasks | owner not named (account PR #42) | none | account PR #42: clinic, dental and nursing only at `/try/`; pharmacy, lab, radiology missing; **untested**, partial build |
+| T22 | daily close reconciliation | slice L | `ops-depth` core merged (clinic #175) | none | adapter from clinic tables to the ledger entries and one integration test; rules **proven**, system **untested** |
+| T23 | reversible migration | slice L | rules merged (#175); page in PR account #44 | none | a rehearsal on a real database import (existing `on05-import` suite not re-run here); rules **proven**, system **untested** |
+| T24 | ROI arithmetic | not found | none | none | no ROI code found; the worked example in 12.2 (20 x 24 x 500 = 240,000; 10 percent absence, 20 percent recovery = 4,800; minus 699 = 4,101) should be a unit test with zero and invalid inputs; **untested** |
+
+Earlier tests, one line each, from the matrices: T01 proven (A), T02 proven (F, account `plans.test.ts`), T03 to T06 proven (C, flags where noted), T07 proven (G), T08 partial (D), T09 partial (Pharmacy side untested), T10 proven for the platform side (G), T11 partial (D, L 12.2.11), T12 proven for the opt-in conflict (clinic), T13 partial (D), T14 partial (E), T15 partial (F), T16 partial (G, H: assistant removed by founder V3).
+
+## How to keep this honest
+
+1. A cell changes only with a link to a test run or a matrix row. 2. "Proven" never rises to "deployed" without a DEPLOYED_TEST label. 3. When a slice merges, move its cells here in the same PR. 4. Count before you quote: today the table has 0 failed cells, 3 blocked items (listed above) and many untested cells; the sector rollout decision should use the untested count for the critical dimensions (cross-role, finance, accessibility, observability), which is high in every product sector.
