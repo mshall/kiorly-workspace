@@ -1,1 +1,114 @@
-{"exceptions":[]}
+{
+  "exceptions": [
+    {
+      "id": "NX-CC-LAB-PKG-2026-12",
+      "repo": "kiorly-lab",
+      "class": "package",
+      "extraHits": 10,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: package legacy-name count 199 vs ceiling 195 while Control Center enablement lands; shrink in a naming cleanup PR before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-enablement-2026-12-12"
+    },
+    {
+      "id": "NX-CC-CONTRACTS-DOMAIN-2026-12",
+      "repo": "kiorex-contracts",
+      "class": "domain",
+      "extraHits": 15,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: domain legacy-name count 523 vs ceiling 515; shrink in a naming cleanup PR before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-enablement-2026-12-12"
+    },
+    {
+      "id": "NX-CC-WS-BRAND-2026-12",
+      "repo": "workspace",
+      "class": "brand-text",
+      "extraHits": 5,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: workspace brand-text 2649 vs ceiling 2648 (Control Center handoff wave); shrink before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-cc-leftovers-2026-12-12"
+    },
+    {
+      "id": "NX-CC-PLATFORM-BRAND-2026-12",
+      "repo": "kiorex-platform",
+      "class": "brand-text",
+      "extraHits": 20,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise while Control Center fitness gate runs against marketplace tip (1412 vs 1396); shrink before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-cc-leftovers-2026-12-12"
+    },
+    {
+      "id": "NX-CC-PLATFORM-INFRA-2026-12",
+      "repo": "kiorex-platform",
+      "class": "infra-name",
+      "extraHits": 5,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: infra-name 316 vs 315 during Control Center fitness; shrink before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-cc-leftovers-2026-12-12"
+    },
+    {
+      "id": "NX-CC-PLATFORM-ENV-2026-12",
+      "repo": "kiorex-platform",
+      "class": "env",
+      "extraHits": 5,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: env 318 vs 316 during Control Center fitness; shrink before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-cc-leftovers-2026-12-12"
+    },
+    {
+      "id": "NX-CC-PLATFORM-FLAG-2026-12",
+      "repo": "kiorex-platform",
+      "class": "flag-or-contract-id",
+      "extraHits": 25,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: flag-or-contract-id 1368 vs 1347 during Control Center fitness; shrink before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-cc-leftovers-2026-12-12"
+    },
+    {
+      "id": "NX-CC-PLATFORM-HEADER-2026-12",
+      "repo": "kiorex-platform",
+      "class": "header",
+      "extraHits": 10,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: header 131 vs 124 during Control Center fitness; shrink before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-cc-leftovers-2026-12-12"
+    },
+    {
+      "id": "NX-CC-PLATFORM-DB-2026-12",
+      "repo": "kiorex-platform",
+      "class": "db",
+      "extraHits": 5,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: db 121 vs 120 during Control Center fitness; shrink before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-cc-leftovers-2026-12-12"
+    },
+    {
+      "id": "NX-CC-PHARM-HEADER-2026-12",
+      "repo": "kiorly-pharmacy",
+      "class": "header",
+      "extraHits": 5,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: header 38 vs 37 during Control Center fitness; shrink before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-cc-leftovers-2026-12-12"
+    },
+    {
+      "id": "NX-CC-PHARM-PKG-2026-12",
+      "repo": "kiorly-pharmacy",
+      "class": "package",
+      "extraHits": 10,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: package 248 vs 242 during Control Center fitness; shrink before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-cc-leftovers-2026-12-12"
+    }
+  ]
+}

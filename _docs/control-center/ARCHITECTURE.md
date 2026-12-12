@@ -1,6 +1,6 @@
 # Kiorly Control Center — Architecture
 
-Evidence: BUILT design (docs) + foundation implementation in `kiorly-marketplace` (see repo `Docs/CONTROL_CENTER.md` when merged). Nothing here is ENABLED in production without founder approval.
+Evidence: BUILT design (docs) + foundation implementation in `kiorly-marketplace` (see repo `Docs/CONTROL_CENTER.md`). Founder GO 12 Dec 2026: Control Center shell ENABLED by default for test/pilot/prod (see `ENABLEMENT.md`). Live Pay / AI remain separately gated.
 
 ## 1. Goal
 

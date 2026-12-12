@@ -30,14 +30,20 @@ Merged: marketplace PR #124 + #125 + #126 + **#127** (`9978ba74`, 13 Dec 2026); 
 | Effective permissions | `me` roles only | productScopes / workspaces / flagConsole | BUILT | `GET admin/internal/me` |
 | Approvals inbox | Role homes only | Aggregate pending counts API + ops page | BUILT | `…/approvals-inbox` |
 | Admin search / favorites | Support lookup page | Search wrapper + sessionStorage favorites | BUILT | ops pages + `favorites.ts` |
+| Support tickets (P1) | Lookup only | Masked ticket SoR + ops page | BUILT / FIXTURE_TESTED | `ControlCenterSupportTicket`, `/control-center/support` |
+| JIT elevation (P1) | None | Time-boxed grants + JWT merge | BUILT / FIXTURE_TESTED | `ControlCenterJitGrant`, step-up grant/revoke |
+| Country ABAC shell (P2) | None | `CONTROL_CENTER_MARKETS` + header deny | BUILT / FIXTURE_TESTED | `FORBIDDEN_COUNTRY`, markets endpoint |
+| CMS hub (P1) | Separate SEO/plans | `/control-center/content` hub | BUILT | links `/seo` + `/kiorly-plans` |
+| Commercial simulate (P2) | None | Dry-run `SIMULATED` only | BUILT / FIXTURE_TESTED | `…/commercial-simulate` |
 
 ## Security
 
 - Product supers hard-isolated; cannot satisfy `@Roles('super_admin')` on **Global**-tagged routes (flags/gates intentionally untagged; console ownership applies).
 - Marketplace + Business family mix refused without break-glass.
-- Support lookup remains masked; no clinical Data Plane in Control Center homes.
+- Support lookup and support tickets remain masked; no clinical Data Plane in Control Center homes.
 - Migration preview audited; no Passport writes.
 - Cross-console flag writes → `FORBIDDEN_CONSOLE_SCOPE`.
+- JIT cannot self-elevate; grant/revoke require fresh MFA step-up.
 
 ## Pilot P0 classification
 
@@ -45,12 +51,19 @@ See `PILOT_P0_CHECKLIST.md` (updated after foundation merge).
 
 ## Cost
 
-No new infrastructure. Reuses existing ops SPA, Nest API, Passport workforce clients, and aggregate endpoints.
+No new infrastructure. Reuses existing ops SPA, Nest API, Passport workforce clients, and aggregate endpoints. Additive Prisma tables only.
+
+## A–O harness (13 Dec 2026)
+
+- Codified scenarios A–O: marketplace `control-center-ao` unit (**FIXTURE_TESTED**, 17 cases) + ops Playwright `control-center-ao.spec.ts` (**LOCAL_E2E_TESTED**, 6/6 on local API+IdP).
+- Kill switch enforced: `CONTROL_CENTER_ENABLED=false` → `403 FEATURE_DISABLED` on CC APIs; ops hides shell nav.
+- Migration preview bugfix: `OpsStaffContact.lastSeenAt` (was invalid `updatedAt`).
 
 ## Remaining (honest)
 
-- Founder-named holders for platform_owner / product supers (Passport); migration **apply** BLOCKED.
-- Gate D / live Pay / PSP — BLOCKED.
-- Deeper support desk / compliance modules; full A–O E2E.
-- Naming/fitness debt on workspace `main` (pre-existing).
-- P1/P2 international, ABAC, commercial simulation — not claimed READY.
+- Control Center shell: **ENABLED** for test/pilot/prod (founder GO 12 Dec 2026) — see `ENABLEMENT.md`.
+- Passport holders **named + seeded** (local / Cognito demo path) — see `HOLDERS.md`. Staging/pilot **real** Cognito still human MFA apply.
+- Gate D / live Pay / PSP — BLOCKED (not flipped by CC enablement).
+- Full A–O E2E against live holders — founder UAT.
+- Naming/fitness debt on workspace `main` (pre-existing; temporary naming exceptions for lab/contracts).
+- Multi-country ABAC beyond EG shell — not claimed READY for non-EG production.

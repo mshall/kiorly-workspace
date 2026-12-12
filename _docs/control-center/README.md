@@ -1,11 +1,11 @@
 # Kiorly Control Center
 
-**Status:** IN_PROGRESS (foundation + discovery). Evidence labels only.  
+**Status:** ENABLED by default for test / pilot / production (founder GO 12 Dec 2026). See [ENABLEMENT.md](./ENABLEMENT.md).  
 **Programme start:** 13 Dec 2026 (founder Control Center assignment).  
 **Canonical admin UI today:** `kiorly-marketplace` `apps/ops` (`@kiorly/admin-web`) — one SPA on two host families (`admin.<env>.kiorex.com` marketplace edition, `admin.<env>.kiorly.com` Business edition).  
 **Do not** implement two permanently independent Super Admin platforms.  
 **Do not** leave day-to-day work on an unrestricted monolithic `super_admin`.  
-**AI excluded** from this programme.
+**AI excluded** from this programme (still separately gated).
 
 ## Documents in this folder
 
@@ -16,6 +16,9 @@
 | [CAPABILITY_MATRIX.md](./CAPABILITY_MATRIX.md) | Capability → REUSE/ENHANCE/… classification |
 | [MIGRATION.md](./MIGRATION.md) | Phased migration and cutover |
 | [PILOT_P0_CHECKLIST.md](./PILOT_P0_CHECKLIST.md) | Egypt Pilot P0 readiness |
+| [ENABLEMENT.md](./ENABLEMENT.md) | Founder GO: enabled for test/pilot/prod |
+| [HOLDERS.md](./HOLDERS.md) | Passport seat emails + MFA / reassignment |
+| [ACCEPTANCE_SCENARIOS_AO.md](./ACCEPTANCE_SCENARIOS_AO.md) | Founder A–O scenarios + harness evidence |
 
 Related Depth Master briefs:
 
