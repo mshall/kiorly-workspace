@@ -26,8 +26,11 @@ Classification: REUSE | ENHANCE | CONSOLIDATE | REFACTOR | BUILD | MIGRATE | DEP
 | Commissions | marketplace + ledger | commissions | REUSE | Split workspace money | P0 | Draft vs publish | existing | REUSE |
 | Messaging Hub admin | comms | API + ops | REUSE | Global / Ops | P0 | No PHI in templates | existing | REUSE |
 | Executive dashboard | RoleHome dashboards | ops | ENHANCE | Aggregates only; no PHI | P0 | Filters; currency rules | new unit | PLANNED |
-| Support ticketing | support-lookup only | ops | BUILD | Basic cases + audit | P0/P1 | Masked; no clinical 360 | new | PLANNED |
-| Country ABAC | market packs | markets | ENHANCE | EG pilot scopes | P0 shell | Cross-country deny | new | PLANNED |
+| Support ticketing | support-lookup only | ops + Prisma | BUILD | Masked tickets + audit | P1 | No PHI; ref optional | control-center-p12.unit | BUILT / FIXTURE_TESTED |
+| JIT elevation | none | jwt-auth + Prisma | BUILD | Time-boxed role grants | P1 | Step-up; no self-grant | control-center-p12.unit | BUILT / FIXTURE_TESTED |
+| Country ABAC | market packs | control-center-p12 | ENHANCE | EG pilot scopes | P2 shell | Cross-country deny | control-center-p12.unit | BUILT / FIXTURE_TESTED |
+| CMS hub | SEO + plans pages | ops | CONSOLIDATE | One content entry | P1 | Links existing modules | ops page | BUILT |
+| Commercial simulate | none | ops + API | BUILD | Dry-run SIMULATED only | P2 | No money writes | control-center-p12.unit | BUILT / FIXTURE_TESTED |
 | Privileged MFA pool | step-up exists | account + auth | ENHANCE | Staff pool verified | P0 | MFA required for owners | BLOCKED if infra missing | UNVERIFIED |
 | Live Pay / PSP | Gate D OPEN | pay | BLOCKED | Sandbox then prod | — | Founder + counsel | — | BLOCKED |
 | AI admin features | removed / excluded | — | DEPRECATE path | Out of scope | — | No new AI | — | N/A |
