@@ -28,6 +28,7 @@ Current PDFs live in [`pdf/published/`](pdf/published): Executive Overview, Arch
 | Document | Use |
 |---|---|
 | [LLM_HANDOFF.md](LLM_HANDOFF.md) | Handoff for any engineer or agent: rules, repos, state log |
+| [depth-master/decisions/D-super-admin-separation.md](depth-master/decisions/D-super-admin-separation.md) | Next task for Cursor: separate the marketplace and Business super admins |
 | [LAUNCH_PREPARATION_GUIDE.md](LAUNCH_PREPARATION_GUIDE.md) | Authoritative row-by-row list of what is open before launch |
 
 ## Deep references
