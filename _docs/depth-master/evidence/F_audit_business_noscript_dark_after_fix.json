@@ -1,0 +1,458 @@
+{
+ "base": "http://127.0.0.1:5497",
+ "runs": 36,
+ "runsWithProblems": 0,
+ "date": "2026-12-12",
+ "rows": [
+  {
+   "path": "/ar/",
+   "mode": "script-blocked",
+   "theme": "light",
+   "width": 360,
+   "problems": [],
+   "advisories": [
+    "3 of 76 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/ar/",
+   "mode": "script-blocked",
+   "theme": "light",
+   "width": 640,
+   "problems": [],
+   "advisories": [
+    "3 of 76 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/ar/",
+   "mode": "script-blocked",
+   "theme": "light",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "9 of 118 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar/",
+   "mode": "script-blocked",
+   "theme": "dark",
+   "width": 360,
+   "problems": [],
+   "advisories": [
+    "3 of 76 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/ar/",
+   "mode": "script-blocked",
+   "theme": "dark",
+   "width": 640,
+   "problems": [],
+   "advisories": [
+    "3 of 76 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/ar/",
+   "mode": "script-blocked",
+   "theme": "dark",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "9 of 118 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar/",
+   "mode": "normal",
+   "theme": "light",
+   "width": 360,
+   "problems": [],
+   "advisories": [
+    "81 below-fold blocks await scroll reveal",
+    "11 of 108 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/ar/",
+   "mode": "normal",
+   "theme": "light",
+   "width": 640,
+   "problems": [],
+   "advisories": [
+    "81 below-fold blocks await scroll reveal",
+    "11 of 108 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/ar/",
+   "mode": "normal",
+   "theme": "light",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "81 below-fold blocks await scroll reveal",
+    "17 of 150 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/ar/",
+   "mode": "normal",
+   "theme": "dark",
+   "width": 360,
+   "problems": [],
+   "advisories": [
+    "81 below-fold blocks await scroll reveal",
+    "11 of 108 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/ar/",
+   "mode": "normal",
+   "theme": "dark",
+   "width": 640,
+   "problems": [],
+   "advisories": [
+    "81 below-fold blocks await scroll reveal",
+    "11 of 108 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/ar/",
+   "mode": "normal",
+   "theme": "dark",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "81 below-fold blocks await scroll reveal",
+    "17 of 150 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en/",
+   "mode": "script-blocked",
+   "theme": "light",
+   "width": 360,
+   "problems": [],
+   "advisories": [
+    "4 of 76 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/en/",
+   "mode": "script-blocked",
+   "theme": "light",
+   "width": 640,
+   "problems": [],
+   "advisories": [
+    "4 of 76 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/en/",
+   "mode": "script-blocked",
+   "theme": "light",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "13 of 118 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en/",
+   "mode": "script-blocked",
+   "theme": "dark",
+   "width": 360,
+   "problems": [],
+   "advisories": [
+    "4 of 76 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/en/",
+   "mode": "script-blocked",
+   "theme": "dark",
+   "width": 640,
+   "problems": [],
+   "advisories": [
+    "4 of 76 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/en/",
+   "mode": "script-blocked",
+   "theme": "dark",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "13 of 118 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en/",
+   "mode": "normal",
+   "theme": "light",
+   "width": 360,
+   "problems": [],
+   "advisories": [
+    "82 below-fold blocks await scroll reveal",
+    "12 of 108 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/en/",
+   "mode": "normal",
+   "theme": "light",
+   "width": 640,
+   "problems": [],
+   "advisories": [
+    "82 below-fold blocks await scroll reveal",
+    "12 of 108 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/en/",
+   "mode": "normal",
+   "theme": "light",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "82 below-fold blocks await scroll reveal",
+    "21 of 150 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en/",
+   "mode": "normal",
+   "theme": "dark",
+   "width": 360,
+   "problems": [],
+   "advisories": [
+    "82 below-fold blocks await scroll reveal",
+    "12 of 108 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/en/",
+   "mode": "normal",
+   "theme": "dark",
+   "width": 640,
+   "problems": [],
+   "advisories": [
+    "82 below-fold blocks await scroll reveal",
+    "12 of 108 controls under 44px"
+   ],
+   "firstRenderOpacity": 0,
+   "overflow": 0
+  },
+  {
+   "path": "/en/",
+   "mode": "normal",
+   "theme": "dark",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "82 below-fold blocks await scroll reveal",
+    "21 of 150 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en/products/",
+   "mode": "script-blocked",
+   "theme": "light",
+   "width": 360,
+   "problems": [],
+   "advisories": [
+    "primary control selector not present on this page (check skipped)",
+    "4 of 50 controls under 44px"
+   ],
+   "overflow": 0
+  },
+  {
+   "path": "/en/products/",
+   "mode": "script-blocked",
+   "theme": "light",
+   "width": 640,
+   "problems": [],
+   "advisories": [
+    "primary control selector not present on this page (check skipped)",
+    "4 of 50 controls under 44px"
+   ],
+   "overflow": 0
+  },
+  {
+   "path": "/en/products/",
+   "mode": "script-blocked",
+   "theme": "light",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "13 of 92 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en/products/",
+   "mode": "script-blocked",
+   "theme": "dark",
+   "width": 360,
+   "problems": [],
+   "advisories": [
+    "primary control selector not present on this page (check skipped)",
+    "4 of 50 controls under 44px"
+   ],
+   "overflow": 0
+  },
+  {
+   "path": "/en/products/",
+   "mode": "script-blocked",
+   "theme": "dark",
+   "width": 640,
+   "problems": [],
+   "advisories": [
+    "primary control selector not present on this page (check skipped)",
+    "4 of 50 controls under 44px"
+   ],
+   "overflow": 0
+  },
+  {
+   "path": "/en/products/",
+   "mode": "script-blocked",
+   "theme": "dark",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "13 of 92 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en/products/",
+   "mode": "normal",
+   "theme": "light",
+   "width": 360,
+   "problems": [],
+   "advisories": [
+    "primary control selector not present on this page (check skipped)",
+    "5 below-fold blocks await scroll reveal",
+    "4 of 50 controls under 44px"
+   ],
+   "overflow": 0
+  },
+  {
+   "path": "/en/products/",
+   "mode": "normal",
+   "theme": "light",
+   "width": 640,
+   "problems": [],
+   "advisories": [
+    "primary control selector not present on this page (check skipped)",
+    "2 below-fold blocks await scroll reveal",
+    "4 of 50 controls under 44px"
+   ],
+   "overflow": 0
+  },
+  {
+   "path": "/en/products/",
+   "mode": "normal",
+   "theme": "light",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "2 below-fold blocks await scroll reveal",
+    "13 of 92 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  },
+  {
+   "path": "/en/products/",
+   "mode": "normal",
+   "theme": "dark",
+   "width": 360,
+   "problems": [],
+   "advisories": [
+    "primary control selector not present on this page (check skipped)",
+    "5 below-fold blocks await scroll reveal",
+    "4 of 50 controls under 44px"
+   ],
+   "overflow": 0
+  },
+  {
+   "path": "/en/products/",
+   "mode": "normal",
+   "theme": "dark",
+   "width": 640,
+   "problems": [],
+   "advisories": [
+    "primary control selector not present on this page (check skipped)",
+    "2 below-fold blocks await scroll reveal",
+    "4 of 50 controls under 44px"
+   ],
+   "overflow": 0
+  },
+  {
+   "path": "/en/products/",
+   "mode": "normal",
+   "theme": "dark",
+   "width": 1440,
+   "problems": [],
+   "advisories": [
+    "2 below-fold blocks await scroll reveal",
+    "13 of 92 controls under 44px"
+   ],
+   "firstRenderOpacity": 1,
+   "overflow": 0
+  }
+ ]
+}
