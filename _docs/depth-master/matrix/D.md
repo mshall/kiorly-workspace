@@ -95,5 +95,5 @@ Each cell names the test that exercises the scenario and its result in the runs 
 ## What only a human or another system can unblock
 - Business-owned content: training offer, support hours, approved customer evidence, setup durations (rows 07.10, 07.11, 07.30).
 - Deploying the marketplace migration before enabling the demo form against a hosted lead endpoint.
-- A disconnect-with-obligations flow and a synthetic first visit in Clinic need a Clinic change on both `main` and `kiorex`.
+- Resolved: the Clinic disconnect list and its CSV export are built on both long-lived branches (PRs #163, #164, #172, #173); a synthetic first visit already existed (ON-08).
 - ClamAV daemon and browser tooling for the skipped radiology tests; free port 4491 for the dev-idp tests.
