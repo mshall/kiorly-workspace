@@ -36,6 +36,8 @@ Phased; no big-bang. Feature-flag / dual-role compatibility until cutover.
 ## Phase 6 — Cutover
 
 - Account mapping dry-run → founder review → apply on kx-test only.
+  - API: `GET /api/v1/admin/internal/control-center/migration-preview` (marketplace repo; audited; no Passport writes).
+  - Default proposal: legacy `super_admin` → `platform_owner`; product supers are founder-granted only; `ops_admin` kept.
 - Redirects from old mental model (“two admins”) to workspace switcher.
 - Monitoring + rollback: re-enable legacy `super_admin` alias if needed.
 
