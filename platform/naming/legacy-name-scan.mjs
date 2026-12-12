@@ -44,7 +44,7 @@ export function classify(path, token) {
 
 const git = (dir, ...a) => execFileSync("git", ["-C", dir, ...a], { encoding: "utf8", maxBuffer: 1 << 30, stdio: ["ignore", "pipe", "ignore"] });
 
-// NAMING_REF=origin scans the default branch tip of each product repository (the Clinic's is `kiorex`, as in architecture.yml); default is HEAD
+// NAMING_REF=origin scans the default branch tip of each product repository (the Clinic's is its second long-lived branch, as in architecture.yml); default is HEAD
 const refFor = (repo) => (process.env.NAMING_REF === "origin" && repo !== "." ? (repo === "clinics-management" ? "origin/kiorex" : "origin/main") : "HEAD");
 export function scanRepo(dir, repo = ".") {
   const ref = refFor(repo);
