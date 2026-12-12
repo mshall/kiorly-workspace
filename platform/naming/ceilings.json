@@ -12,24 +12,24 @@
     "package": 704
   },
   "kiorex-platform": {
-    "brand-text": 1396,
-    "package": 362,
-    "infra-name": 315,
-    "env": 316,
-    "domain": 368,
-    "flag-or-contract-id": 1347,
+    "brand-text": 1412,
+    "infra-name": 316,
+    "env": 318,
+    "domain": 366,
+    "flag-or-contract-id": 1368,
     "code-identifier": 300,
-    "header": 124,
-    "db": 120,
-    "bundle-id": 10
+    "header": 131,
+    "db": 121,
+    "bundle-id": 10,
+    "package": 11
   },
   "clinics-management": {
-    "brand-text": 1268,
-    "env": 947,
-    "infra-name": 134,
-    "package": 198,
-    "domain": 120,
-    "code-identifier": 1385,
+    "brand-text": 1170,
+    "env": 950,
+    "infra-name": 135,
+    "package": 203,
+    "domain": 124,
+    "code-identifier": 1370,
     "flag-or-contract-id": 204,
     "db": 389,
     "header": 8
@@ -40,8 +40,8 @@
     "infra-name": 50,
     "domain": 19,
     "code-identifier": 434,
-    "header": 37,
-    "package": 242,
+    "header": 38,
+    "package": 248,
     "db": 113,
     "flag-or-contract-id": 101
   },
@@ -52,57 +52,48 @@
     "domain": 24,
     "code-identifier": 366,
     "header": 17,
-    "package": 195,
+    "package": 199,
     "db": 64,
     "flag-or-contract-id": 51
   },
   "kiorly-radiology": {
-    "brand-text": 261,
-    "env": 142,
-    "package": 163,
+    "brand-text": 112,
+    "env": 42,
+    "package": 15,
     "db": 23,
     "flag-or-contract-id": 44,
-    "code-identifier": 63,
-    "header": 3,
-    "domain": 1
+    "code-identifier": 45,
+    "header": 2
   },
   "kiorly-dental": {
-    "brand-text": 165,
-    "env": 133,
-    "package": 161,
     "db": 7,
-    "code-identifier": 52,
+    "package": 6,
+    "code-identifier": 39,
+    "brand-text": 59,
+    "env": 39,
     "flag-or-contract-id": 31,
     "header": 2
   },
   "kiorex-account": {
-    "infra-name": 95,
-    "package": 51,
+    "infra-name": 80,
     "domain": 41,
-    "brand-text": 125,
-    "code-identifier": 12,
-    "env": 29,
+    "env": 18,
+    "brand-text": 64,
     "header": 1,
     "flag-or-contract-id": 13
   },
   "kiorly": {
-    "code-identifier": 9,
     "domain": 8,
-    "env": 12,
+    "code-identifier": 5,
+    "env": 11,
     "brand-text": 7,
     "flag-or-contract-id": 6
   },
   "kiorex-patient-identity": {
-    "infra-name": 1,
-    "package": 4,
-    "brand-text": 10,
-    "code-identifier": 2,
-    "env": 13
+    "brand-text": 7,
+    "env": 7
   },
-  "kiorex-erx-core": {
-    "package": 1,
-    "brand-text": 5
-  },
+  "kiorex-erx-core": {},
   "kiorex-health-twin": {
     "package": 7
   },
@@ -110,20 +101,16 @@
     "infra-name": 1,
     "brand-text": 1630,
     "package": 56,
-    "domain": 515,
+    "domain": 523,
     "env": 337,
     "code-identifier": 106,
     "flag-or-contract-id": 527,
     "header": 70
   },
   "kiorex-pay-contract": {
-    "package": 30,
-    "domain": 3,
-    "header": 4,
-    "brand-text": 11,
-    "code-identifier": 5,
+    "code-identifier": 13,
     "env": 1,
-    "infra-name": 1,
-    "flag-or-contract-id": 5
+    "flag-or-contract-id": 5,
+    "header": 3
   }
 }
