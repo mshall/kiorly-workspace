@@ -49,9 +49,9 @@ No new infrastructure. Reuses existing ops SPA, Nest API, Passport workforce cli
 
 ## Remaining (honest)
 
+- Control Center shell: **ENABLED** for test/pilot/prod (founder GO 12 Dec 2026) — see `ENABLEMENT.md`.
 - Passport holders **named + seeded** (local / Cognito demo path) — see `HOLDERS.md`. Staging/pilot **real** Cognito still human MFA apply.
-- Gate D / live Pay / PSP — BLOCKED.
+- Gate D / live Pay / PSP — BLOCKED (not flipped by CC enablement).
 - Deeper support desk / compliance modules; full A–O E2E.
-- Naming/fitness debt on workspace `main` (pre-existing).
+- Naming/fitness debt on workspace `main` (pre-existing; temporary naming exceptions for lab/contracts).
 - P1/P2 international, ABAC, commercial simulation — not claimed READY.
-- Enablement **NO-GO** until UAT GO.

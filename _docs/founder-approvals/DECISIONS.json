@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T00:00:00.000Z",
+  "updatedAt": "2026-12-12T23:00:00.000Z",
   "source": "canvas:founder-approval-engineering-backlog",
   "sidecarKey": "founder-decisions-v1",
   "note": "Synced from canvas 7 Dec 2026; nine needs_choice items answered by founder same day (R08,R09,G-XP-01,field-offline,FD-R05,review-markup,commission-link,new-market partial,enterprise-leads). Flags/live Pay/messaging not turned on where prerequisites remain. Founder answers 8 Dec 2026 in ANSWERS_2026-12-08.md (R08 flipped to disallow; enrolment draft approved; OB-19 audience; OB-37 founder+ops; pdf-font Noto; kiorly-finance holders). Open forks closed 8 Dec 2026 by founder “close any remaining open item”: FD-R05=F2; field-offline=O1; money-attribution binding=72h delisted=410; OB-19 alarms=no. 10 Dec 2026: ADR-113 and FA-02 added from founder chat, see ANSWERS_2026-12-10.md.",
   "counts": {
-    "total": 112,
-    "approve": 91,
+    "total": 113,
+    "approve": 92,
     "approve_build_only": 0,
     "postpone": 0,
     "reject": 0,
@@ -1692,6 +1692,21 @@
       "execution": {
         "state": "recorded",
         "next": "No flag value changes. Per-organisation runtime values not inspected."
+      }
+    },
+    "CC01": {
+      "status": "approve",
+      "note": "Founder chat 12 Dec 2026: enable Control Center for pilot, test and production; everything ON by default. Kill switch CONTROL_CENTER_ENABLED=false only. Does not enable live Pay, AI, or launch-locked money/messaging.",
+      "updatedAt": "2026-12-12T23:00:00.000Z",
+      "area": "Control Center",
+      "title": "Enable Control Center for test/pilot/prod (default ON)",
+      "what": "Ship and run the unified Control Center (Global/Marketplace/Business) in every environment by default.",
+      "youDo": "Approved enablement; engineering marks ENABLED and keeps Pay/AI separately gated.",
+      "doneWhen": "Docs + me.controlCenter.enabled default true; ops deployed on test/pilot/prod hosts; Passport seats seeded.",
+      "engStateAtTriage": "Foundation MERGED; enablement was NO-GO",
+      "execution": {
+        "state": "enabled_default_on",
+        "next": "Merge holders/enablement PRs; Cognito real-pool seat attributes remain human MFA apply; Gate D unchanged."
       }
     }
   }

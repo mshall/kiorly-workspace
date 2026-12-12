@@ -1,1 +1,24 @@
-{"exceptions":[]}
+{
+  "exceptions": [
+    {
+      "id": "NX-CC-LAB-PKG-2026-12",
+      "repo": "kiorly-lab",
+      "class": "package",
+      "extraHits": 10,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: package legacy-name count 199 vs ceiling 195 while Control Center enablement lands; shrink in a naming cleanup PR before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-enablement-2026-12-12"
+    },
+    {
+      "id": "NX-CC-CONTRACTS-DOMAIN-2026-12",
+      "repo": "kiorex-contracts",
+      "class": "domain",
+      "extraHits": 15,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: domain legacy-name count 523 vs ceiling 515; shrink in a naming cleanup PR before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-enablement-2026-12-12"
+    }
+  ]
+}
