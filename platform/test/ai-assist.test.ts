@@ -107,3 +107,20 @@ test("metrics: time saved only from measured baselines, correction rate, unsuppo
   assert.equal(m.adoptionBps, 2000);
   assert.deepEqual(A.summarise([], 0), { drafts: 0, reviewed: 0, timeSavedSeconds: 0, unmeasuredBaseline: 0, correctionRateBps: 0, unsupportedClaimRateBps: 0, adoptionBps: 0, activeUsers: 0 });
 });
+
+test("branch operations draft: wording only from measured differences, each cited; no baseline or small change says nothing; a receptionist cannot approve it", () => {
+  const mgr: A.Actor = { userId: "m1", tenantId: "t1", role: "branch_manager", branchId: "br1" };
+  const m: A.BranchMetric[] = [
+    { id: "m-noshow", label: "No-show rate", value: 18, baseline: 12, unit: "percent", higherIsWorse: true },
+    { id: "m-wait", label: "Average wait", value: 20, baseline: 21, unit: "minutes", higherIsWorse: true },
+    { id: "m-new", label: "New patients", value: 40, unit: "count", higherIsWorse: false },
+  ];
+  const d = A.draftBranchOperations(mgr, m, { id: "bo1", now: 1, language: "en" });
+  assert.equal(d.kind, "BRANCH_OPERATIONS"); assert.equal(d.status, "DRAFT");
+  assert.deepEqual(d.claims.map((c) => c.sourceId), ["m-noshow"]);
+  assert.match(d.body, /worse by 50%/);
+  assert.equal(A.draftBranchOperations(mgr, m, { id: "bo2", now: 1, language: "ar" }).body.includes("أسوأ"), true);
+  assert.equal(A.draftBranchOperations(mgr, [m[2]], { id: "bo3", now: 1, language: "en" }).status, "ESCALATED", "nothing to say is not a finding");
+  assert.equal(A.review(d, { userId: "r", tenantId: "t1", role: "receptionist" }, "APPROVE", { now: 2 }).ok, false);
+  assert.equal(A.review(d, mgr, "APPROVE", { now: 2 }).ok, true);
+});

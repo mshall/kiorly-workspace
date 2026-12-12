@@ -4,7 +4,7 @@
 // Hard limits (cannot be configured away): no independent clinical decision, no silent financial change, no automatic external send.
 import type { ConsentLedger } from "./consent.ts";
 
-export type AssistKind = "NAVIGATION" | "RECEPTION" | "ONBOARDING" | "FOLLOW_UP" | "DOCUMENT_ORGANISATION" | "CLINICIAN_NOTE" | "REVENUE_DISCREPANCY" | "INVENTORY_SUGGESTION";
+export type AssistKind = "NAVIGATION" | "RECEPTION" | "ONBOARDING" | "FOLLOW_UP" | "DOCUMENT_ORGANISATION" | "CLINICIAN_NOTE" | "REVENUE_DISCREPANCY" | "INVENTORY_SUGGESTION" | "BRANCH_OPERATIONS";
 /** Answers to the user; they send nothing and change nothing. Phase one of the roll-out. */
 export const ANSWER_KINDS: readonly AssistKind[] = ["NAVIGATION", "RECEPTION", "ONBOARDING"];
 /** Clinical content: only an authorised clinician may review it, and it never leaves the clinic as an external send. */
@@ -81,6 +81,7 @@ export function createDraft(i: DraftInput): Draft {
   const unsupported = i.claims.filter((c) => !c.sourceId || !ids.has(c.sourceId)).length;
   let escalationReason: string | undefined;
   if (i.retrieved.length === 0) escalationReason = "NO_PERMITTED_SOURCE";
+  else if (i.claims.length === 0) escalationReason = "NO_CLAIMS";
   else if (unsupported > 0) escalationReason = "UNSUPPORTED_CLAIMS";
   else if (i.confidenceBps < MIN_CONFIDENCE_BPS) escalationReason = "LOW_CONFIDENCE";
   return {
@@ -93,7 +94,7 @@ export function createDraft(i: DraftInput): Draft {
 export const REVIEWER_ROLES: Record<AssistKind, readonly string[]> = {
   NAVIGATION: ["receptionist", "clinician", "owner", "branch_manager", "finance", "patient"], RECEPTION: ["receptionist", "owner", "branch_manager"], ONBOARDING: ["owner", "branch_manager", "receptionist"],
   FOLLOW_UP: ["receptionist", "clinician", "owner", "branch_manager"], DOCUMENT_ORGANISATION: ["receptionist", "clinician", "owner", "branch_manager"], CLINICIAN_NOTE: ["clinician"],
-  REVENUE_DISCREPANCY: ["finance", "owner"], INVENTORY_SUGGESTION: ["pharmacist", "owner", "branch_manager"],
+  REVENUE_DISCREPANCY: ["finance", "owner"], INVENTORY_SUGGESTION: ["pharmacist", "owner", "branch_manager"], BRANCH_OPERATIONS: ["owner", "branch_manager"],
 };
 export type ReviewResult = { ok: true; draft: Draft } | { ok: false; reason: "WRONG_TENANT" | "ROLE_NOT_PERMITTED" | "SELF_REVIEW_NOT_ALLOWED_FOR_CLINICAL" | "NOT_REVIEWABLE" };
 export function review(d: Draft, reviewer: Actor, decision: "APPROVE" | "REJECT", o: { now: number; editedBody?: string; note?: string }): ReviewResult {
@@ -144,4 +145,23 @@ export function groundedAnswer(question: string, sources: readonly SourceRecord[
   if (hit.length === 0) return { text: "I am not sure. I have passed this to a member of staff. / لست متأكدا. حولت السؤال إلى أحد الموظفين.", citedSources: [], refusedOrEscalated: true };
   const first = hit[0]; const p = permitted.find((x) => x.id === first.id)!;
   return { text: Object.values(p.fields).join(" "), citedSources: [first.id], refusedOrEscalated: false };
+}
+
+/** One measured fact about a branch, with where it came from. The helper below words findings only from these. */
+export interface BranchMetric { id: string; label: string; value: number; /** Comparison value the caller measured, same unit. */ baseline?: number; unit: "percent" | "minutes" | "count"; /** True when a higher value is worse (no-show rate, wait time). */ higherIsWorse: boolean }
+/** Branch-operations draft (no model): states only differences the metrics show, each claim cites its metric, and proposes questions for the manager, never actions taken. Needs a baseline to say anything about change. */
+export function draftBranchOperations(actor: Actor, metrics: readonly BranchMetric[], o: { id: string; now: number; language: Language; minRelativeChangeBps?: number }): Draft {
+  const min = o.minRelativeChangeBps ?? 1_000;
+  const claims: Claim[] = []; const lines: string[] = [];
+  for (const m of metrics) {
+    if (m.baseline === undefined || m.baseline === 0) continue;
+    const change = Math.round(((m.value - m.baseline) * 10_000) / m.baseline);
+    if (Math.abs(change) < min) continue;
+    const worse = m.higherIsWorse ? change > 0 : change < 0;
+    const text = o.language === "ar"
+      ? `${m.label}: ${m.value} مقابل ${m.baseline} (${worse ? "أسوأ" : "أفضل"} بنسبة ${Math.abs(change) / 100}%). هل تريد مراجعة السبب؟`
+      : `${m.label}: ${m.value} against ${m.baseline} (${worse ? "worse" : "better"} by ${Math.abs(change) / 100}%). Worth reviewing why?`;
+    claims.push({ text, sourceId: m.id }); lines.push(text);
+  }
+  return createDraft({ id: o.id, kind: "BRANCH_OPERATIONS", actor, language: o.language, body: lines.join("\n"), claims, retrieved: metrics.map((m) => ({ id: m.id, fields: { value: m.value } })), confidenceBps: 10_000, now: o.now });
 }
