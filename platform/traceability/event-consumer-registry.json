@@ -84,7 +84,7 @@
   ],
   "note": "Static analysis of source at the listed commits. No test, deployment or runtime was exercised by this audit unless a field says so; every unlisted claim is UNVERIFIED."
  },
- "count": 186,
+ "count": 190,
  "route": {
   "source": "kiorex-platform apps/api/src/webhooks/webhooks.service.ts route()",
   "handledCases": 53,
@@ -5514,6 +5514,103 @@
    "inboxDedupe": "UNVERIFIED",
    "failureHandling": "UNVERIFIED",
    "disposition": null
+  },
+  {
+   "eventType": "ResultReviewed",
+   "aliases": [],
+   "ownerEngine": "E17",
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Referral",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E19",
+    "E22",
+    "E38",
+    "E47"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_WITHOUT_EMISSION",
+    "rationale": "Registered for R7 sync with contracts; consumer wiring UNVERIFIED."
+   }
+  },
+  {
+   "eventType": "RecallInstructionIssued",
+   "aliases": [],
+   "ownerEngine": "E22",
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Recall",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E17",
+    "E38",
+    "E48"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_WITHOUT_EMISSION",
+    "rationale": "Registered for R7 sync with contracts; consumer wiring UNVERIFIED."
+   }
+  },
+  {
+   "eventType": "PrescriptionClarificationRequested",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-pharmacy",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Prescription",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_WITHOUT_EMISSION",
+    "rationale": "Registered for R7 sync with contracts; consumer wiring UNVERIFIED."
+   }
+  },
+  {
+   "eventType": "PrescriptionClarificationAnswered",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Prescription",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_WITHOUT_EMISSION",
+    "rationale": "Registered for R7 sync with contracts; consumer wiring UNVERIFIED."
+   }
   }
  ]
 }
