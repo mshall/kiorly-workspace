@@ -1,1 +1,104 @@
-{"exceptions":[]}
+{
+ "exceptions": [
+  {
+   "id": "E-001",
+   "repo": "kiorly-lab",
+   "class": "package",
+   "extraHits": 4,
+   "reason": "Real imports and the vendored tarball line of @kiorex/engines 0.25.0 (engines wiring, durable workflow runtime). The package name is a wire name until the alias decision (E_ALIAS_PACKAGE_DECISION_BRIEF.md).",
+   "owner": "lab engineering owner",
+   "approvedBy": "coordinator on the founder's 12 Dec 2026 instruction to unblock the gate (engineering review of each entry still due)",
+   "expires": "2027-03-31"
+  },
+  {
+   "id": "E-002",
+   "repo": "kiorly-pharmacy",
+   "class": "package",
+   "extraHits": 4,
+   "reason": "Real @kiorex/engines imports and tarball line (same cause as E-001).",
+   "owner": "pharmacy engineering owner",
+   "approvedBy": "coordinator on the founder's 12 Dec 2026 instruction to unblock the gate (engineering review of each entry still due)",
+   "expires": "2027-03-31"
+  },
+  {
+   "id": "E-003",
+   "repo": "kiorex-platform",
+   "class": "package",
+   "extraHits": 5,
+   "reason": "Real @kiorex/engines and @kiorex/patient-identity imports and tarball lines (same cause as E-001).",
+   "owner": "marketplace engineering owner",
+   "approvedBy": "coordinator on the founder's 12 Dec 2026 instruction to unblock the gate (engineering review of each entry still due)",
+   "expires": "2027-03-31"
+  },
+  {
+   "id": "E-004",
+   "repo": "kiorex-platform",
+   "class": "flag-or-contract-id",
+   "extraHits": 17,
+   "reason": "New flag keys kiorex.continuity, kiorex.workflow_automation and others added to the shipped contracts catalogue and admin routes. They follow the catalogue's existing key prefix, which is a stored decision key. Defect to correct: new flags should be created as kiorly.* with an alias (name map N10); not changed here because renaming a flag key changes stored per-org decisions.",
+   "owner": "marketplace engineering owner",
+   "approvedBy": "coordinator on the founder's 12 Dec 2026 instruction to unblock the gate (engineering review of each entry still due)",
+   "expires": "2027-03-31"
+  },
+  {
+   "id": "E-005",
+   "repo": "kiorex-platform",
+   "class": "brand-text",
+   "extraHits": 10,
+   "reason": "Bare prefix tokens of those flag keys and OpenAPI file names in docs-as-code strings; falls with E-004.",
+   "owner": "marketplace engineering owner",
+   "approvedBy": "coordinator on the founder's 12 Dec 2026 instruction to unblock the gate (engineering review of each entry still due)",
+   "expires": "2027-03-31"
+  },
+  {
+   "id": "E-006",
+   "repo": "kiorex-platform",
+   "class": "env",
+   "extraHits": 2,
+   "reason": "KIOREX_VAULT and KIOREX_API_URL referenced by new code; env readers move under name map N11.",
+   "owner": "marketplace engineering owner",
+   "approvedBy": "coordinator on the founder's 12 Dec 2026 instruction to unblock the gate (engineering review of each entry still due)",
+   "expires": "2027-03-31"
+  },
+  {
+   "id": "E-007",
+   "repo": "kiorex-platform",
+   "class": "infra-name",
+   "extraHits": 1,
+   "reason": "One new kiorex-* resource reference in a deployment file; falls with the infrastructure rename (N30), approval-gated.",
+   "owner": "marketplace engineering owner",
+   "approvedBy": "coordinator on the founder's 12 Dec 2026 instruction to unblock the gate (engineering review of each entry still due)",
+   "expires": "2027-03-31"
+  },
+  {
+   "id": "E-008",
+   "repo": "kiorex-platform",
+   "class": "db",
+   "extraHits": 2,
+   "reason": "Two new migration-file tokens (names inside SQL); persisted names change only by approved additive migration (N21).",
+   "owner": "marketplace engineering owner",
+   "approvedBy": "coordinator on the founder's 12 Dec 2026 instruction to unblock the gate (engineering review of each entry still due)",
+   "expires": "2027-03-31"
+  },
+  {
+   "id": "E-009",
+   "repo": "kiorex-contracts",
+   "class": "domain",
+   "extraHits": 8,
+   "reason": "JSON schema $id URLs (contracts.<legacy domain>/events/...) of four new event schemas. A schema $id is its wire identity; the domain moves with the kiorly.com decision (N31).",
+   "owner": "contracts owner",
+   "approvedBy": "coordinator on the founder's 12 Dec 2026 instruction to unblock the gate (engineering review of each entry still due)",
+   "expires": "2027-03-31"
+  },
+  {
+   "id": "E-010",
+   "repo": "kiorex-platform",
+   "class": "header",
+   "extraHits": 8,
+   "reason": "The legacy header use meter (kiorly-marketplace#100) must name the retired header prefix to measure it; one source file, its spec and its doc line. Removed with the legacy header readers (N12).",
+   "owner": "marketplace engineering owner",
+   "approvedBy": "coordinator on the founder's 12 Dec 2026 instruction to unblock the gate (engineering review of each entry still due)",
+   "expires": "2027-03-31"
+  }
+ ]
+}
