@@ -49,8 +49,9 @@ No new infrastructure. Reuses existing ops SPA, Nest API, Passport workforce cli
 
 ## Remaining (honest)
 
-- Founder-named holders for platform_owner / product supers (Passport); migration **apply** BLOCKED.
+- Passport holders **named + seeded** (local / Cognito demo path) — see `HOLDERS.md`. Staging/pilot **real** Cognito still human MFA apply.
 - Gate D / live Pay / PSP — BLOCKED.
 - Deeper support desk / compliance modules; full A–O E2E.
 - Naming/fitness debt on workspace `main` (pre-existing).
 - P1/P2 international, ABAC, commercial simulation — not claimed READY.
+- Enablement **NO-GO** until UAT GO.
