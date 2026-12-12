@@ -26,13 +26,18 @@ Merged: marketplace PR #124, workspace PR #118 (12 Dec 2026).
 | Migration dry-run | None | `GET …/migration-preview` + ops page | BUILT / FIXTURE_TESTED | unit + UI |
 | Executive strip | Role homes only | `/executive` reuses aggregates; no fabricated metrics | BUILT | `ControlCenterExecutivePage` |
 | Live PSP / production enablement | — | — | **BLOCKED** Gate D / counsel | flags OFF |
+| Flag console ownership | Shared SA flags | `flagOwner` / `FORBIDDEN_CONSOLE_SCOPE` (adapt PR #122) | BUILT / FIXTURE_TESTED | `flag-console.unit.spec.ts` |
+| Effective permissions | `me` roles only | productScopes / workspaces / flagConsole | BUILT | `GET admin/internal/me` |
+| Approvals inbox | Role homes only | Aggregate pending counts API + ops page | BUILT | `…/approvals-inbox` |
+| Admin search / favorites | Support lookup page | Search wrapper + sessionStorage favorites | BUILT | ops pages + `favorites.ts` |
 
 ## Security
 
-- Product supers hard-isolated; cannot satisfy `@Roles('super_admin')` on **Global**-tagged routes.
+- Product supers hard-isolated; cannot satisfy `@Roles('super_admin')` on **Global**-tagged routes (flags/gates intentionally untagged; console ownership applies).
 - Marketplace + Business family mix refused without break-glass.
 - Support lookup remains masked; no clinical Data Plane in Control Center homes.
 - Migration preview audited; no Passport writes.
+- Cross-console flag writes → `FORBIDDEN_CONSOLE_SCOPE`.
 
 ## Pilot P0 classification
 
@@ -44,8 +49,8 @@ No new infrastructure. Reuses existing ops SPA, Nest API, Passport workforce cli
 
 ## Remaining (honest)
 
-- Founder-named holders for platform_owner / product supers (Passport).
-- Unify ops queues UX; deeper support / compliance modules.
-- Full acceptance scenarios A–O as integration/E2E (unit coverage for D/L/C only so far).
-- Naming/fitness debt on workspace `main` (pre-existing; docs PR did not raise brand-text).
+- Founder-named holders for platform_owner / product supers (Passport); migration **apply** BLOCKED.
+- Gate D / live Pay / PSP — BLOCKED.
+- Deeper support desk / compliance modules; full A–O E2E.
+- Naming/fitness debt on workspace `main` (pre-existing).
 - P1/P2 international, ABAC, commercial simulation — not claimed READY.

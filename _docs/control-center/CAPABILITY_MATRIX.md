@@ -13,7 +13,11 @@ Classification: REUSE | ENHANCE | CONSOLIDATE | REFACTOR | BUILD | MIGRATE | DEP
 | Route workspace tags | none | control-center-workspaces | BUILD | All nav paths tagged | P0 | Untagged path fails test | catalogue test | IN_PROGRESS |
 | API workspace deny | none | jwt-auth.guard | ENHANCE | FORBIDDEN_WORKSPACE | P0 | Cross-workspace 403 | integration | IN_PROGRESS |
 | Pay Control Center | built | pay-control | REUSE | Global Money | P0 | Unchanged parity | existing PCC tests | REUSE |
-| Flags / gates | built | control-plane | REUSE | Global | P0 | SA writes + step-up | control-plane.int | REUSE |
+| Flags / gates | built | control-plane | ENHANCE | Flag console ownership (Business vs Marketplace) | P0 | FORBIDDEN_CONSOLE_SCOPE; list filter | flag-console.unit + control-plane.int | BUILT / FIXTURE_TESTED |
+| Approvals inbox | RoleHome only | ops + internal-dashboards | BUILD | Aggregate pending counts | P0 | No invented metrics | unit + ops page | BUILT |
+| Effective permissions | me roles | admin/internal/me | ENHANCE | workspaces + flagConsole | P0 | Inspectable in ops | me payload | BUILT |
+| Admin search | support-lookup | ops | ENHANCE | Wrapper + masked lookup | P0 | No PHI identifiers | ops page | BUILT |
+| Favorites | none | ops sessionStorage | BUILD | Command palette favorites | P1 | Session-scoped | favorites.ts | BUILT |
 | Insurance CC | scaffold OFF | insurance | ENHANCE | Global module | P1 | Flag still OFF until counsel | unit | PARTIAL |
 | Org / provider registry | identity modules | organization-registry | ENHANCE | Canonical registry UX | P0 | No auto-merge on name/phone | existing + add | PARTIAL |
 | Provider onboarding | E09 + Connect | engines + products | REUSE | Business workspace queues | P0 | Modes A–D preserved | existing | REUSE |

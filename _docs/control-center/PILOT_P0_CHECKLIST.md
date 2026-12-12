@@ -19,12 +19,15 @@ Updated after foundation merge (marketplace #124, workspace #118) + continuation
 | Subscription / pricing / commission | READY (maker-checker) | Live money BLOCKED Gate D |
 | Financial visibility / refunds | PARTIALLY READY | PCC; live PSP BLOCKED |
 | Ops work queues | PARTIALLY READY | `/queues` landing links existing queues with live counts; full ticket SoR later |
+| Approvals inbox | READY (aggregate) | `GET …/approvals-inbox` + `/control-center/approvals`; no new ticket SoR |
+| Effective permissions | READY | `admin/internal/me` + `/control-center/permissions` |
+| Admin search | PARTIALLY READY | Wrapper over masked support lookup |
 | Customer support | PARTIALLY READY | Lookup + resolution; not full shared ticket desk |
 | Compliance admin | PARTIALLY READY | License/onboarding docs |
 | Audit logging | PARTIALLY READY | Seal + growth audit; migration preview audited |
-| Approvals | PARTIALLY READY | Domain-specific maker-checker |
+| Approvals | READY (aggregate) | Unified inbox over domain maker-checker queues |
 | Egypt country config | READY (packs) | Shell shows EG; other countries OFF |
-| Feature flags | READY | |
+| Feature flags | READY | Console ownership Business vs Marketplace (`FORBIDDEN_CONSOLE_SCOPE`) |
 | Messaging Hub admin | READY (MOCK providers) | |
 | Platform health dashboards | PARTIALLY READY | Outbox / ops; not full observability embed |
 | Executive dashboard | PARTIALLY READY | `/executive` reuses aggregates; no fabricated GMV/PHI |
