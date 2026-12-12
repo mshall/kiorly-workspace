@@ -50,3 +50,5 @@ Current PDFs live in [`pdf/published/`](pdf/published): Executive Overview, Arch
 | [guides/](guides) | Generators for the screenshot-based manuals (outputs were removed; regenerate with the capture scripts) |
 | [registry/](registry) | Service URL registry and emit scripts |
 | [pdf/](pdf) | PDF builder, handbook composer, published PDFs |
+
+Reference copy: Google Drive > Work > Kiorly > Documents (https://drive.google.com/drive/folders/1G7R65lQKA8REcY6CvU7I4_vhHLGPtseD), snapshot of 13 Dec 2026; refresh it whenever this folder changes.
