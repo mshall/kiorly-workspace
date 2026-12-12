@@ -1,6 +1,6 @@
 # Control Center Passport holders (founder 12 Dec 2026)
 
-**Evidence:** founder chat → Passport seed APPLIED in `kiorly-account` (`config/seed-users.json`, `config/idp.json` allow-list + MFA, staging `test_phone_numbers`). Canonical table: `kiorly-account/Docs/CONTROL_CENTER_HOLDERS.md`.
+**Evidence:** founder chat → Passport seed APPLIED in `kiorly-account` (`config/seed-users.json`, `config/idp.json`, staging `test_phone_numbers`) + seat reassign API. Canonical: `kiorly-account/Docs/CONTROL_CENTER_HOLDERS.md`.
 
 | Email | Role |
 |---|---|
@@ -9,6 +9,14 @@
 | `admin.business@kiorly.com` | `business_super_admin` |
 | `admin.ops@kiorly.com` | `ops_admin` |
 
-Naming: `admin.<role>@kiorly.com` (Marketplace departments); `admin.business.<role>@kiorly.com` (Kiorly-only roles, one per account).
+Naming: `admin.<role>@kiorly.com` (Marketplace); `admin.business.<role>@kiorly.com` (Business; one Kiorly role per account).
 
-Local: `npm run db:seed:demo` + restart IdP. Staging Cognito: human `DEMO_SEED_ALLOWED` + non-prod pool. Pilot/prod: founder MFA on real Cognito users. Enablement remains **NO-GO**.
+## MFA (founder)
+
+Required for all seat roles. First sign-in: login allowed, **must enrol** authenticator (non-skippable). No pre-seeded TOTP on holder demos.
+
+## Transferable seats (founder)
+
+Work emails are job seats. Reassign via Passport `POST /api/ops/control-center-seats/reassign` (strip previous roles + TOTP; grant to replacement). Marketplace directory `staff/:id/reassign` mirrors the seat holder without changing `workEmail`.
+
+Enablement remains **NO-GO**.
