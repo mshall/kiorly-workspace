@@ -38,6 +38,7 @@ Phased; no big-bang. Feature-flag / dual-role compatibility until cutover.
 - Account mapping dry-run → founder review → apply on kx-test only.
   - API: `GET /api/v1/admin/internal/control-center/migration-preview` (marketplace repo; audited; no Passport writes).
   - Default proposal: legacy `super_admin` → `platform_owner`; product supers are founder-granted only; `ops_admin` kept.
+  - **12 Dec 2026:** founder named holders; Passport seed + IdP allow-list APPLIED (`HOLDERS.md`). Staging Cognito demo seed path ready; real Cognito still human.
 - Redirects from old mental model (“two admins”) to workspace switcher.
 - Monitoring + rollback: re-enable legacy `super_admin` alias if needed.
 

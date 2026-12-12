@@ -6855,6 +6855,127 @@
     "scope",
     "tenant routing"
    ]
+  },
+  {
+   "eventType": "ResultReviewed",
+   "aliases": [],
+   "ownerEngine": "E17",
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Referral",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/ResultReviewed.schema.json",
+    "title": "ResultReviewed",
+    "propertyCount": 3,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "open",
+    "hasExample": false
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E19",
+    "E22",
+    "E38",
+    "E47"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED",
+   "restrictedBy": [],
+   "wireLive": false
+  },
+  {
+   "eventType": "RecallInstructionIssued",
+   "aliases": [],
+   "ownerEngine": "E22",
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Recall",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/RecallInstructionIssued.schema.json",
+    "title": "RecallInstructionIssued",
+    "propertyCount": 3,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "open",
+    "hasExample": false
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E17",
+    "E38",
+    "E48"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED",
+   "restrictedBy": [],
+   "wireLive": false
+  },
+  {
+   "eventType": "PrescriptionClarificationRequested",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-pharmacy",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Prescription",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/PrescriptionClarificationRequested.schema.json",
+    "title": "PrescriptionClarificationRequested",
+    "propertyCount": 3,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "open",
+    "hasExample": false
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED",
+   "restrictedBy": [],
+   "wireLive": false
+  },
+  {
+   "eventType": "PrescriptionClarificationAnswered",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Prescription",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/PrescriptionClarificationAnswered.schema.json",
+    "title": "PrescriptionClarificationAnswered",
+    "propertyCount": 3,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "open",
+    "hasExample": false
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED",
+   "restrictedBy": [],
+   "wireLive": false
   }
  ]
 }
