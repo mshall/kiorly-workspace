@@ -1,13 +1,14 @@
 # Egypt Pilot — Control Center P0 checklist
 
-Classify: READY | PARTIALLY READY | NOT READY | BLOCKED.
+Classify: READY | PARTIALLY READY | NOT READY | BLOCKED.  
+Updated after foundation merge (marketplace #124, workspace #118) + continuation wave.
 
 | P0 item | Class | Notes |
 |---|---|---|
-| Unified application shell | PARTIALLY READY | Foundation in flight |
-| Marketplace / Business / Global workspaces | PARTIALLY READY | Switcher + scopes in flight |
-| Admin auth + MFA step-up | PARTIALLY READY | Step-up exists; privileged pool UNVERIFIED |
-| Scoped RBAC + backend enforce | PARTIALLY READY | productScope + FORBIDDEN_WORKSPACE in flight |
+| Unified application shell | READY | Control Center branding, workspace switcher, env + EG country indicators |
+| Marketplace / Business / Global workspaces | READY | Switcher + scopes + API tags; legacy ops multi-workspace during migration |
+| Admin auth + MFA step-up | PARTIALLY READY | Step-up exists; privileged holder pool UNVERIFIED (Passport) |
+| Scoped RBAC + backend enforce | READY | productScope + FORBIDDEN_WORKSPACE; product supers blocked from Global `@Roles(super_admin)` |
 | Tenant isolation | READY (products) | Admin must not bypass product SoR |
 | Sensitive data protection | PARTIALLY READY | support-lookup masked; expand audits |
 | Org / provider registry | PARTIALLY READY | Identity modules exist |
@@ -18,15 +19,16 @@ Classify: READY | PARTIALLY READY | NOT READY | BLOCKED.
 | Subscription / pricing / commission | READY (maker-checker) | Live money BLOCKED Gate D |
 | Financial visibility / refunds | PARTIALLY READY | PCC; live PSP BLOCKED |
 | Ops work queues | PARTIALLY READY | Multiple queues; unify later |
-| Customer support | NOT READY | Lookup only |
+| Customer support | PARTIALLY READY | Lookup + resolution; not full shared ticket desk |
 | Compliance admin | PARTIALLY READY | License/onboarding docs |
-| Audit logging | PARTIALLY READY | Seal + growth audit; expand |
+| Audit logging | PARTIALLY READY | Seal + growth audit; migration preview audited |
 | Approvals | PARTIALLY READY | Domain-specific maker-checker |
-| Egypt country config | READY (packs) | Other countries OFF |
+| Egypt country config | READY (packs) | Shell shows EG; other countries OFF |
 | Feature flags | READY | |
 | Messaging Hub admin | READY (MOCK providers) | |
-| Platform health dashboards | PARTIALLY READY | Ops pages; not full observability embed |
-| Executive dashboard | NOT READY | Aggregates TBD |
-| Regression + security tests | PARTIALLY READY | Matrix tests; workspace tests in flight |
+| Platform health dashboards | PARTIALLY READY | Outbox / ops; not full observability embed |
+| Executive dashboard | PARTIALLY READY | `/executive` reuses aggregates; no fabricated GMV/PHI |
+| Account migration dry-run | READY (dry-run) | API + UI; Passport apply BLOCKED until founder |
+| Regression + security tests | PARTIALLY READY | Workspace + migration unit; full A–O E2E later |
 
 **Pilot rule:** do not delay Egypt provider pilot for P1/P2 Control Center depth. Ship foundation + REUSE modules first; keep flags OFF for unapproved money/messaging.
