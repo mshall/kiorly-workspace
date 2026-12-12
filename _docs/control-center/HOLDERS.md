@@ -1,6 +1,6 @@
 # Control Center Passport holders (founder 12 Dec 2026)
 
-**Evidence:** founder chat → Passport seed APPLIED in `kiorly-account` (`config/seed-users.json`, `config/idp.json`, staging `test_phone_numbers`) + seat reassign API. Canonical: `kiorly-account/Docs/CONTROL_CENTER_HOLDERS.md`.
+**Evidence:** founder chat → Passport seed APPLIED locally (`npm run db:seed:demo`: roles + work emails); Cognito via `npm run passport:apply-cc-holders` (staging full seed; pilot/prod `--update-existing-only`). Config: `seed-users.json`, `idp.json`, staging `test_phone_numbers`. Canonical: `kiorly-account/Docs/CONTROL_CENTER_HOLDERS.md`.
 
 | Email | Role |
 |---|---|
