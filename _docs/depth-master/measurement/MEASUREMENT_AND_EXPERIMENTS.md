@@ -4,7 +4,7 @@ Slice F, Depth Master sections 15, 05 and 14. Targets here are **proposed pilot 
 
 ## 1. What may reach marketing analytics (BUILT, FIXTURE_TESTED)
 
-Code: `kiorex-platform/apps/web/src/lib/marketing-events.ts` (new) and `src/public/analytics.ts` (hardened).
+Code: `kiorly-marketplace/apps/web/src/lib/marketing-events.ts` (new) and `src/public/analytics.ts` (hardened).
 
 - Closed list of ten event names (`home_viewed`, `search_started`, `results_viewed`, `provider_viewed`, `booking_started`, `booking_confirmed`, `waitlist_optin`, `app_download_clicked`, `business_link_clicked`, `join_started`). Anything else returns null.
 - Closed list of property names with enumerated values only: surface, locale, platform, variant (A/B/C), market, care_type, result_bucket (0, 1-5, 6-20, 21+), channel. A value outside its list is dropped, never "cleaned". A search term, name, contact, identifier, free text, URL or unknown key cannot be expressed.

@@ -28,7 +28,7 @@ Access date for every row: **2026-12-12**. Task for every row: "Reach the first 
 | Zocdoc (USA) | HTTP 403. | **unknown**. |
 | CliniDo (Egypt) | HTTP 403. | **unknown**. |
 | Healthgrades (USA) | HTTP 403. | **unknown**. |
-| Dawi, Clinit, TabeebHub, SofClinic, Medicakare, Clinicy, Ray by Practo (beyond the footer link) | Not fetched in this pass (time). | **unknown**; list kept so a later pass covers them. |
+| Dawi, Clinit, TabeebHub, SofClinic, Medicakare, Clinicy, Ray by Practo (beyond the footer link) | No official public page was verified in this pass and no address was guessed. | **unknown** for pricing, migration, messages, limits and daily-work tasks. A later pass may fill a row only from an official public page read on its access date; otherwise it stays unknown. |
 | Same-day search, insurance match, post-cancellation next appointment, family result retrieval, first clinic setup, adding a branch, accepting a referral | These tasks sit behind sign-in or in apps; a public page read cannot observe them. | **unknown** for every product. Equivalent-device task timing needs an authorised walkthrough. |
 | Paper, WhatsApp and Excel baselines | Needs time-and-motion observation of real front desks. | **unknown**; the pilot must collect it. |
 
