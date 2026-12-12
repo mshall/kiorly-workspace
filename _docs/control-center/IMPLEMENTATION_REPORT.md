@@ -13,7 +13,7 @@ Evidence labels only. Date: 12 Dec 2026 (Europe/Madrid).
 | Egypt Pilot P0 foundation | **PARTIALLY READY** — foundation merged; account mapping + live money still founder/gate blocked |
 | Full mega-brief (all modules P0–P2) | **NOT complete** — P1/P2 and many P0 depths remain; see checklist |
 
-Merged: marketplace PR #124, workspace PR #118 (12 Dec 2026).
+Merged: marketplace PR #124 + #125 + #126 + **#127** (`9978ba74`, 13 Dec 2026); workspace PR #118 + #119 + #120 + **#121** (`29670cc5`, 13 Dec 2026).
 
 ## Implementation summary (selected)
 
