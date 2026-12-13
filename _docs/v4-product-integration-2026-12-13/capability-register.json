@@ -1,0 +1,43 @@
+{
+  "programme": "V4-product-integration-2026-12-13",
+  "generatedAt": "2026-12-13T13:15:00Z",
+  "aiExcluded": true,
+  "workflows": [
+    {
+      "id": "W-TRY-CLINIC",
+      "name": "Business guided clinic day (simulation)",
+      "highestImplementation": "L4",
+      "highestEvidenced": "L2",
+      "path": [
+        "guest → /ar/try/ → choose clinic steps → receipt → CTAs"
+      ],
+      "owner": "kiorly-account/apps/kiorly-site",
+      "flags": [],
+      "tests": ["guided.test.ts T21/T25"],
+      "notes": "Simulation only; not integration proof. PR #58 pending deploy for L6."
+    },
+    {
+      "id": "W-BOOK-CONNECTED",
+      "name": "Marketplace book → Clinic reception",
+      "highestImplementation": "L5",
+      "highestEvidenced": "UNKNOWN",
+      "path": [
+        "patient hold → confirm idempotent → Clinic Appointment SoR → reception list → reload"
+      ],
+      "owner": "kiorly-clinic marketplace module + kiorly-marketplace",
+      "flags": ["booking holds; marketplace acquisition OFF for invites"],
+      "tests": ["kx04-marketplace-booking.integration.test.ts", "xp-01"],
+      "notes": "Prior LOCAL_E2E_TESTED on xp harness; revalidate this session."
+    },
+    {
+      "id": "W-AVAILABILITY",
+      "name": "Single availability decision EG",
+      "highestImplementation": "L3",
+      "highestEvidenced": "L6-partial",
+      "path": ["env+country+product → search CTA + homepage notice"],
+      "owner": "kiorly-marketplace",
+      "tests": ["T01"],
+      "notes": "Closed-market copy verified on test.kiorly.com/ar; dual banner/chip still to confirm in DOM."
+    }
+  ]
+}
