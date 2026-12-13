@@ -189,3 +189,5 @@ Each theme has its own Requirement ID and cross-links to R-xx where they overlap
 ## 5. Not in scope of this matrix
 
 Live Pay / PSP (Gate D), AI admin features (excluded by founder), data-residency approval for production PHI. They remain gated elsewhere and are not flipped by Control Center work.
+
+**V5 programme pointer (13 Dec 2026, docs only):** coverage and GO/NO-GO for identity/placement/J01/T22 live in `_docs/v5-pilot-2026-12-13/`. That folder does **not** change any Control Center row, SHA, or `DEPLOYED_TEST` claim in this matrix.
