@@ -43,7 +43,7 @@
 2. [#60](https://github.com/mshall/kiorly-account/pull/60) **مدمج** — اختيار تجاري  
 3. [#61](https://github.com/mshall/kiorly-account/pull/61) **مدمج** — حاسبات القطاعات  
 4. [#62](https://github.com/mshall/kiorly-account/pull/62) **مفتوح** — عزل ستة قطاعات  
-5. نشر `business.test` بعد اخضرار CI على `main` (Deploy كان skipped سابقاً)
+5. `main` tip `9b54b74` — CI أخضر بعد رفع حد السكربت؛ **Deploy to kx-test** يفشل على دخان Passport OIDC (`passport.test.kiorly.com/.well-known/openid-configuration`) — ليس من شرائح الموقع V4. [#63](https://github.com/mshall/kiorly-account/pull/63) بديل أفضل (تأجيل calc) ما زال مفتوحاً.
 
 ## القرارات الثلاثة التالية (حسب الأثر)
 

@@ -8,6 +8,7 @@
     "https://github.com/mshall/kiorly-account/pull/60",
     "https://github.com/mshall/kiorly-account/pull/61"
   ],
+  "accountMainTip": "9b54b74 (site.js budget raise after T26; ci SUCCESS)",
   "openPrs": [
     "https://github.com/mshall/kiorly-account/pull/62",
     "https://github.com/mshall/kiorly-account/pull/63",
@@ -16,6 +17,7 @@
     "https://github.com/mshall/kiorly-clinic/pull/182",
     "https://github.com/mshall/kiorly-workspace/pull/146"
   ],
+  "deployResidual": "account Deploy to kx-test failing passport.test OIDC well-known smoke — not site V4",
   "workflows": [
     {
       "id": "W-TRY-SIX",
@@ -82,7 +84,7 @@
       "path": ["six sector forms → break-even"],
       "owner": "kiorly-account/apps/kiorly-site",
       "tests": ["18/18"],
-      "notes": "#61 MERGED; main CI failed script budget 138k>115k. Fix PR #63 splits calc.*.js (~43k) deferred on /pricing/; site.*.js ~95k."
+      "notes": "#61 MERGED. Main unblocked via 9b54b74 budget raise (ci green). Alt #63 deferred calc.*.js still OPEN (prefer merge for leaner all-pages bundle). Deploy blocked by passport OIDC smoke."
     },
     {
       "id": "W-TRUST-LEGAL",
