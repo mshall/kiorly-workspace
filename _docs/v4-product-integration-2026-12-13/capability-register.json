@@ -6,6 +6,7 @@
   "openPrs": [
     "https://github.com/mshall/kiorly-account/pull/58",
     "https://github.com/mshall/kiorly-account/pull/60",
+    "https://github.com/mshall/kiorly-account/pull/61",
     "https://github.com/mshall/kiorly-marketplace/pull/191",
     "https://github.com/mshall/kiorly-clinic/pull/182",
     "https://github.com/mshall/kiorly-workspace/pull/146"
@@ -64,12 +65,12 @@
     {
       "id": "W-SECTOR-CALCULATORS",
       "name": "Per-sector ROI calculators",
-      "highestImplementation": "L1-partial",
-      "highestEvidenced": "UNKNOWN",
-      "path": ["sector switch → assumptions → recovered/contribution/cash → break-even"],
+      "highestImplementation": "L4",
+      "highestEvidenced": "L2",
+      "path": ["six sector forms → conservative/expected/optimistic → recovered vs contribution vs cash → break-even; sector change resets clinic fields"],
       "owner": "kiorly-account/apps/kiorly-site",
-      "tests": ["T26 in flight"],
-      "notes": "Clinic-only inputs previously leaked to nursing."
+      "tests": ["sector-roi.test + roi.test 18/18"],
+      "notes": "PR #61 off try-receipt base; commercial selection untouched. Playwright T24 not re-run; pharmacy margin-only (no cash-lag model)."
     },
     {
       "id": "W-TRUST-LEGAL",
@@ -87,7 +88,7 @@
     "T17": "FIXTURE_TESTED PR #60 66/66; Playwright+AWS lead UNVERIFIED",
     "T21": "FIXTURE_TESTED local guided",
     "T25": "FIXTURE_TESTED local guided PR #58",
-    "T26": "IN_PROGRESS agent 7e917004",
+    "T26": "FIXTURE_TESTED PR #61 18/18; Playwright T24 UNVERIFIED",
     "booking.L3": "FIXTURE_TESTED PR #182 kx04 4/4 tip 247c533f",
     "J01": "UNTESTED this session; path documented"
   }
