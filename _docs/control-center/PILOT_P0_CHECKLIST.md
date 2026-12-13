@@ -15,7 +15,7 @@ Updated after foundation merge (marketplace #124, workspace #118) + continuation
 | Org / provider registry | PARTIALLY READY | Identity modules exist |
 | Provider onboarding / verification | READY (flags OFF) | E09 + Connect |
 | Org management | PARTIALLY READY | Business ops paths |
-| Patient account admin | PARTIALLY READY | Masked lookup only |
+| Patient account admin | PARTIALLY READY | Masked lookup only on `main`; governed reference-only lookup IN_PROGRESS ([#150](https://github.com/mshall/kiorly-marketplace/pull/150), unit-tested on branch, CI pending, not deployed); suspend/restore stays in the reliability domain |
 | Marketplace booking/order mgmt | READY (ops) | Existing modules |
 | Subscription / pricing / commission | READY (maker-checker) | Live money BLOCKED Gate D |
 | Financial visibility / refunds | PARTIALLY READY | PCC; live PSP BLOCKED |
