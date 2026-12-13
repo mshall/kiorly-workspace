@@ -7,7 +7,7 @@ Updated after foundation merge (marketplace #124, workspace #118) + continuation
 |---|---|---|
 | Unified application shell | READY | Control Center branding, workspace switcher, env + EG country indicators |
 | Marketplace / Business / Global workspaces | READY | Switcher + scopes + API tags; legacy ops multi-workspace during migration |
-| Admin auth + MFA step-up | PARTIALLY READY | Step-up exists; Passport `14e30e7` DEPLOYED_TEST; Cognito holder apply UNVERIFIED (R-04) |
+| Admin auth + MFA step-up | PARTIALLY READY | Step-up exists; Passport `14e30e7` DEPLOYED_TEST; Cognito holder apply + signed-in TOTP UNVERIFIED (R-04). Founder runbook: [COGNITO_MFA_PILOT_RUNBOOK.md](./COGNITO_MFA_PILOT_RUNBOOK.md) |
 | Control Center enablement | PARTIALLY READY | ENABLED is config only; code NOT DEPLOYED; kill switch covers CC endpoints only (R-05, R-13) |
 | Scoped RBAC + backend enforce | PARTIALLY READY | Fail-closed classification BUILT (#134/#135, R-02); legacy-broad bypass ON by default (R-01); missing route key still fails open |
 | Tenant isolation | READY (products) | Admin must not bypass product SoR |

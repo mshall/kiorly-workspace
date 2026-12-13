@@ -18,6 +18,7 @@
 | [PILOT_P0_CHECKLIST.md](./PILOT_P0_CHECKLIST.md) | Egypt Pilot P0 readiness |
 | [ENABLEMENT.md](./ENABLEMENT.md) | Founder GO: enabled for test/pilot/prod |
 | [HOLDERS.md](./HOLDERS.md) | Passport seat emails + MFA / reassignment |
+| [COGNITO_MFA_PILOT_RUNBOOK.md](./COGNITO_MFA_PILOT_RUNBOOK.md) | Founder AWS / kx-test Cognito + mandatory MFA qualification (R-04 / MP-P0-06) |
 | [ACCEPTANCE_SCENARIOS_AO.md](./ACCEPTANCE_SCENARIOS_AO.md) | Founder A–O scenarios + harness evidence |
 | [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md) | **Authoritative** closure status: Master Prompt P0 themes + review findings R-01..R-20 |
 
