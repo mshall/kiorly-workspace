@@ -151,7 +151,7 @@ services:
     env:
       VITE_OIDC_AUTHORITY: "{issuer}"
   - id: kiorex.passport
-    domain: kiorex
+    domain: kiorly
     label: passport
     kind: idp
     exposure: public
@@ -160,7 +160,7 @@ services:
     core: true
     envs: [dev, test, staging, pilot, prod]
     status: planned
-    note: "Pilot clients use the PRODUCTION issuer (oidc.issuer_env). passport.pilot.kiorex.com is reserved as a redirect only and never an issuer."
+    note: "Pilot clients use the PRODUCTION issuer (oidc.issuer_env). 12 Dec 2026 (founder): the issuer lives on kiorly.com (passport.test.kiorly.com in test); passport.test.kiorex.com is retired. The id keeps its name so no consumer breaks. The one-brand plan below names the label `account`; the founder asked for `passport` first."
     env:
       ISSUER: "{issuer}"
       KX_HOME_ORIGIN: "{url:kiorly.app}"

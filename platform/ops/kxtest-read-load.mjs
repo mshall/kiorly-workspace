@@ -2,7 +2,7 @@
 const [C, SECS] = [Number(process.argv[2] ?? 10), Number(process.argv[3] ?? 180)];
 const groups = {
   "api health (origin: platform, pharmacy, lab)": ["https://api.test.kiorex.com/api/v1/health/ready","https://pharmacies.test.kiorly.com/api/v1/health/ready","https://labs.test.kiorly.com/api/v1/health/ready","https://api.test.kiorex.com/api/v1/health/live"],
-  "passport discovery (origin)": ["https://passport.test.kiorex.com/.well-known/openid-configuration"],
+  "passport discovery (origin)": ["https://passport.test.kiorly.com/.well-known/openid-configuration"],
   "public pages (CDN)": ["https://test.kiorex.com/","https://test.kiorex.com/login","https://pharmacies.test.kiorly.com/login","https://labs.test.kiorly.com/login","https://test.kiorly.com/en/","https://test.kiorly.com/ar/"],
 };
 const all = Object.entries(groups).flatMap(([g, us]) => us.map((u) => [g, u]));
