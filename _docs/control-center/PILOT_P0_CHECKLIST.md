@@ -22,7 +22,7 @@ Updated after foundation merge (marketplace #124, workspace #118) + continuation
 | Ops work queues | PARTIALLY READY | `/queues` landing links existing queues with live counts; full ticket SoR later |
 | Approvals inbox | READY (aggregate) | `GET …/approvals-inbox` + `/control-center/approvals`; no new ticket SoR |
 | Effective permissions | READY | `admin/internal/me` + `/control-center/permissions` |
-| Admin search | PARTIALLY READY | Wrapper over masked support lookup |
+| Admin search | PARTIALLY READY | Wrapper over masked support lookup on `main`; permission-aware multi-category search IN_PROGRESS ([#151](https://github.com/mshall/kiorly-marketplace/pull/151), unit-tested on branch, CI pending, not deployed) |
 | Customer support | PARTIALLY READY | Lookup + resolution; ticket list/patch not market-scoped, free text unfiltered (R-10, R-11 IN_PROGRESS) |
 | Compliance admin | PARTIALLY READY | License/onboarding docs |
 | Audit logging | PARTIALLY READY | Seal + growth audit; migration preview audited |
