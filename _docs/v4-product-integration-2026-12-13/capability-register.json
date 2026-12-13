@@ -37,8 +37,21 @@
         "marketplace POST /bookings → Clinic holds|bookings → Appointment.externalReference → reception list ×2"
       ],
       "owner": "kiorly-clinic + kiorly-marketplace",
-      "tests": ["kx04 4/4 @ 247c533f"],
+      "tests": ["kx04 4/4"],
       "notes": "PR #182 OPEN [skip ci]. L4 UI missing."
+    },
+    {
+      "id": "W-OPS-DAILY-CLOSE",
+      "name": "Clinic ops-depth daily close guard (T22)",
+      "highestImplementation": "L3",
+      "highestEvidenced": "L2",
+      "path": [
+        "clinic.ops_depth_v4 OFF → preview → close blocked on export mismatch → reopen with reason; audit"
+      ],
+      "owner": "kiorly-clinic OpsDepthModule",
+      "flags": ["clinic.ops_depth_v4 launch-locked OFF"],
+      "tests": ["daily-close-session + t22-daily-close-guard 6/6 @ 553d4a81"],
+      "notes": "Additive OpsDailyClose migration. No live org change until flag ON. Worklist/exceptions UI still unwired."
     },
     {
       "id": "W-AVAILABILITY",
@@ -89,6 +102,8 @@
     "T25": "MERGED #58; L6 pending deploy",
     "T26": "MERGED #61 18/18",
     "booking.L3": "FIXTURE #182",
+    "T22": "FIXTURE daily-close guard 6/6; flag OFF; UI missing",
     "J01": "BLOCKED TEST auth/flags"
   }
 }
+
