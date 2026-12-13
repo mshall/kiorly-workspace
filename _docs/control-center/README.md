@@ -1,6 +1,6 @@
 # Kiorly Control Center
 
-**Status:** ENABLED by default (config; founder GO 12 Dec 2026) — code BUILT, **not deployed** on kx-test as of 13 Dec 2026. Authoritative status: [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md).  
+**Status:** ENABLED by default (config; founder GO 12 Dec 2026) — code BUILT / FIXTURE_TESTED on marketplace `main`, **not** CI_VERIFIED and **not deployed** on kx-test as of 13 Dec 2026 (matrix refresh 8). Authoritative status: [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md).  
 **Programme start:** 13 Dec 2026 (founder Control Center assignment).  
 **Canonical admin UI today:** `kiorly-marketplace` `apps/ops` (`@kiorly/admin-web`) — one SPA on two host families (`admin.<env>.kiorex.com` marketplace edition, `admin.<env>.kiorly.com` Business edition).  
 **Do not** implement two permanently independent Super Admin platforms.  

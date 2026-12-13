@@ -62,7 +62,7 @@ No new infrastructure. Reuses existing ops SPA, Nest API, Passport workforce cli
 
 ## Remaining (honest)
 
-**Authoritative status is [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md) (13 Dec 2026).** None of the marketplace Control Center code is DEPLOYED_TEST: last completed `main` CI red since #127; #131 merged as `dc17404a` (local tip suites PASS; GHA CI still queued — Actions capacity); Deploy skipped.
+**Authoritative status is [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md) (13 Dec 2026, matrix refresh 8).** None of the marketplace Control Center code is DEPLOYED_TEST: last completed `main` CI red since #127; #131 merged as `dc17404` (tip CI run `49047674356` still QUEUED — not CI_VERIFIED; agent cancel 403); Deploy to kx-test SKIPPED.
 
 - Control Center shell: **ENABLED** for test/pilot/prod (founder GO 12 Dec 2026) — see `ENABLEMENT.md`.
 - Passport holders **named + seeded** (local / Cognito demo path) — see `HOLDERS.md`. Staging/pilot **real** Cognito still human MFA apply.
