@@ -1,7 +1,14 @@
 {
   "programme": "V4-product-integration-2026-12-13",
-  "generatedAt": "2026-12-13T13:15:00Z",
+  "generatedAt": "2026-12-13T13:20:00Z",
   "aiExcluded": true,
+  "evidenceLadderNote": "highestImplementation vs highestEvidenced kept separate; UNKNOWN when proof missing",
+  "openPrs": [
+    "https://github.com/mshall/kiorly-account/pull/58",
+    "https://github.com/mshall/kiorly-marketplace/pull/191",
+    "https://github.com/mshall/kiorly-clinic/pull/182",
+    "https://github.com/mshall/kiorly-workspace/pull/146"
+  ],
   "workflows": [
     {
       "id": "W-TRY-CLINIC",
@@ -9,35 +16,77 @@
       "highestImplementation": "L4",
       "highestEvidenced": "L2",
       "path": [
-        "guest → /ar/try/ → choose clinic steps → receipt → CTAs"
+        "guest → /ar/try/ → clinic steps → fictitious receipt → T25 CTAs"
       ],
       "owner": "kiorly-account/apps/kiorly-site",
       "flags": [],
       "tests": ["guided.test.ts T21/T25"],
-      "notes": "Simulation only; not integration proof. PR #58 pending deploy for L6."
+      "notes": "Simulation only. PR #58 pending merge/deploy for L6 on business.test."
     },
     {
       "id": "W-BOOK-CONNECTED",
       "name": "Marketplace book → Clinic reception",
       "highestImplementation": "L5",
-      "highestEvidenced": "UNKNOWN",
+      "highestEvidenced": "L2",
       "path": [
-        "patient hold → confirm idempotent → Clinic Appointment SoR → reception list → reload"
+        "marketplace POST /bookings → Clinic holds|bookings → Appointment.externalReference → reception list reload"
       ],
-      "owner": "kiorly-clinic marketplace module + kiorly-marketplace",
-      "flags": ["booking holds; marketplace acquisition OFF for invites"],
-      "tests": ["kx04-marketplace-booking.integration.test.ts", "xp-01"],
-      "notes": "Prior LOCAL_E2E_TESTED on xp harness; revalidate this session."
+      "owner": "kiorly-clinic + kiorly-marketplace",
+      "flags": ["marketplace acquisition OFF does not block standalone Clinic"],
+      "tests": ["kx04 reception assert PR #182", "prior xp-01 LOCAL_E2E"],
+      "notes": "Path wired. L3 staff-API assert in PR #182; Playwright reception UI still missing. Agent deepening L3."
     },
     {
       "id": "W-AVAILABILITY",
       "name": "Single availability decision EG",
-      "highestImplementation": "L3",
-      "highestEvidenced": "L6-partial",
-      "path": ["env+country+product → search CTA + homepage notice"],
+      "highestImplementation": "L4",
+      "highestEvidenced": "L2",
+      "path": [
+        "resolveLandingNotice → LandingPage single notice; MarketNotLiveBanner suppressed on /"
+      ],
       "owner": "kiorly-marketplace",
-      "tests": ["T01"],
-      "notes": "Closed-market copy verified on test.kiorly.com/ar; dual banner/chip still to confirm in DOM."
+      "tests": ["availability.test.ts 9/9", "landing-availability.test.tsx", "T01"],
+      "notes": "PR #191 FIXTURE_TESTED. L6 needs kx-test deploy after merge."
+    },
+    {
+      "id": "W-COMMERCIAL-SELECTION",
+      "name": "Atomic product/plan selection on pricing",
+      "highestImplementation": "UNKNOWN",
+      "highestEvidenced": "UNKNOWN",
+      "path": [
+        "pricing URL → selection object → summary/CTA → quote/lead payload"
+      ],
+      "owner": "kiorly-account/apps/kiorly-site",
+      "tests": ["T17 in flight"],
+      "notes": "Historical nursing/clinic Solo leak; agent implementing atomic invalidate."
+    },
+    {
+      "id": "W-SECTOR-CALCULATORS",
+      "name": "Per-sector ROI calculators",
+      "highestImplementation": "L1-partial",
+      "highestEvidenced": "UNKNOWN",
+      "path": ["sector switch → assumptions → recovered/contribution/cash → break-even"],
+      "owner": "kiorly-account/apps/kiorly-site",
+      "tests": ["T26 in flight"],
+      "notes": "Clinic-only inputs previously leaked to nursing."
+    },
+    {
+      "id": "W-TRUST-LEGAL",
+      "name": "Trust / status / support / privacy publishability",
+      "highestImplementation": "L1",
+      "highestEvidenced": "L0",
+      "path": ["public pages → verified facts only; owners for unpublished legal"],
+      "owner": "kiorly-account legal.ts + ops",
+      "tests": ["T15"],
+      "notes": "PR #58 adds owners/status/support scaffolding; formal privacy/terms still gated on counsel."
     }
-  ]
+  ],
+  "acceptance": {
+    "T01": "FIXTURE_TESTED PR #191; L6 blocked on deploy",
+    "T17": "IN_PROGRESS",
+    "T21": "FIXTURE_TESTED local guided",
+    "T25": "FIXTURE_TESTED local guided PR #58",
+    "T26": "IN_PROGRESS",
+    "J01": "UNTESTED this session; path documented"
+  }
 }
