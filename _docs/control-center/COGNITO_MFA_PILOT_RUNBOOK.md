@@ -5,7 +5,7 @@
 **Authoritative status cross-link:** [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md) rows **R-04**, **MP-P0-05**, **MP-P0-06**.  
 **Passport detail source:** `kiorly-account` `Docs/CONTROL_CENTER_HOLDERS.md` (expanded on account PR [#53](https://github.com/mshall/kiorly-account/pull/53)).  
 **Seat catalogue (emails):** [HOLDERS.md](./HOLDERS.md).  
-**Verified (docs):** 13 Dec 2026 (Gulf / Asia/Dubai, UTC+4).
+**Verified (docs):** 13 Dec 2026 ~09:25 Asia/Dubai (UTC+4) — synced to matrix refresh 14.
 
 **Evidence vocabulary:** same as the closure matrix (`BUILT`, `DEPLOYED_TEST`, `FIXTURE_TESTED`, `SIGNED_IN_VERIFIED`, `UNVERIFIED`, `BLOCKED_FOUNDER`, …).
 
@@ -15,16 +15,16 @@
 
 | Layer | State | Evidence |
 |---|---|---|
-| Passport holders seed + transferable seats + first-login TOTP enrol (no skip / no pre-seeded seat TOTP) | **BUILT** + **DEPLOYED_TEST** | Account PR [#52](https://github.com/mshall/kiorly-account/pull/52) **merged** → `main` tip `14e30e7` (merge `14e30e75353add450fdd34238a2b8c425c80e834`). Deploy to kx-test run `49039711091` **success** (13 Dec 03:22 Gulf / Asia/Dubai). |
-| Cognito apply helper `npm run passport:apply-cc-holders` | **BUILT** (code on `main` via #52); live pool apply **UNVERIFIED** | Script exists; agents have **no** AWS operator credentials / pool ids in git. Never run from an agent host against live pools. |
-| Server-side MFA gate at token mint (`acr` ≠ MFA ⇒ withhold baseline roles from `kx_roles`, set `kx_mfa_required`); seat **offboarding**; safer seat moves; hardened apply planner | **IN_PROGRESS** (not on `main`) | Account PR [#53](https://github.com/mshall/kiorly-account/pull/53) open (`cursor/cc-passport-pam-1a69`). PR reports LOCAL_TESTED (dev-idp + apply-helper unit); **NOT DEPLOYED**. |
-| Marketplace JIT PAM + staff offboard companion | **IN_PROGRESS** | Marketplace [#139](https://github.com/mshall/kiorly-marketplace/pull/139) (not merged). |
+| Passport holders seed + transferable seats + first-login TOTP enrol (no skip / no pre-seeded seat TOTP) | **BUILT** + **DEPLOYED_TEST** | Account [#52](https://github.com/mshall/kiorly-account/pull/52) `14e30e7` Deploy `49039711091` **SUCCESS**. Tip now **`87627625`** ([#54](https://github.com/mshall/kiorly-account/pull/54) ← [#53](https://github.com/mshall/kiorly-account/pull/53)); Deploy [`49061022400`](https://github.com/mshall/kiorly-account/actions/runs/49061022400) **SUCCESS** → tip **`DEPLOYED_TEST`**. |
+| Cognito apply helper `npm run passport:apply-cc-holders` | **BUILT** (code on `main` via #52+#53); live pool apply **UNVERIFIED** | Script exists; agents have **no** AWS operator credentials / pool ids in git. Never run from an agent host against live pools. |
+| Server-side MFA gate at token mint (`acr` ≠ MFA ⇒ withhold baseline roles from `kx_roles`, set `kx_mfa_required`); seat **offboarding**; safer seat moves; hardened apply planner | **BUILT** + tip **`DEPLOYED_TEST`** | Account [#53](https://github.com/mshall/kiorly-account/pull/53) **MERGED** `8a67e59a` + [#54](https://github.com/mshall/kiorly-account/pull/54) i18n; Deploy `49061022400` **SUCCESS**. Cognito pool MFA still **BLOCKED_FOUNDER**. |
+| Marketplace JIT PAM + staff offboard companion | **BUILT** + **`CI_VERIFIED`** + **`DEPLOYED_TEST`** | Marketplace [#139](https://github.com/mshall/kiorly-marketplace/pull/139) PAM + [#166](https://github.com/mshall/kiorly-marketplace/pull/166) offboard on tip **`0fd998f2`**; `ci` `49066651644` **SUCCESS**; Deploy `49069531446` **SUCCESS**. |
 | Main Cognito user pool MFA | Config **OPTIONAL**; pre-token Lambda emits **no** `acr` | Step-up against Cognito tokens from the **main** pool **fails closed** until the privileged staff pool is enabled. |
 | Privileged staff Cognito pool (`infra/tofu/.../privileged.tf`, module `identity-privileged`) | Module **BUILT**; live create **UNVERIFIED** | `privileged_pool_enabled` defaults **`false`**. Pool sets `mfa_configuration = ON` + software token; pre-token sets `kiorex:acr` / `kiorex:amr`. Needs founder tofu apply — **agents must not apply**. |
 | Named holder signed in with TOTP on kx-test / Cognito | **UNVERIFIED** | No `SIGNED_IN_VERIFIED` evidence. |
 | Gate D / live Pay / PSP | **Separate** | Not part of this runbook; do not flip money modes while qualifying MFA. |
 
-**Bottom line:** Passport **#52** is live on kx-test for the **dev-idp** image path. Cognito pool apply, privileged-pool enablement, and real-device MFA enrolment remain **founder/AWS**. Account **#53** must merge + Deploy before offboarding / token-mint gate are available on kx-test.
+**Bottom line:** Passport tip **`87627625`** and marketplace tip **`0fd998f2`** are both **`DEPLOYED_TEST`** on kx-test. Cognito pool apply, privileged-pool enablement, and real-device MFA enrolment remain **founder/AWS** — that is what still blocks `SIGNED_IN_VERIFIED` / `PRODUCTION_QUALIFIED`.
 
 ---
 
@@ -39,7 +39,7 @@
 | `passport:apply-cc-holders` planner unit behaviour (dry-run / merge rules on #53 branch) | Account #53 | FIXTURE_TESTED / LOCAL_TESTED on PR — **not** live AWS |
 | Step-up freshness helper (`freshnessSeconds: 300`, ACR `urn:kiorex:acr:mfa`) | Unit tests | FIXTURE_TESTED |
 | Passport OIDC discovery on kx-test responds | Smoke | Host up; tip image for #52 DEPLOYED_TEST |
-| Marketplace Control Center SPA/API on kx-test | — | **NOT DEPLOYED** (marketplace CI/Deploy still blocking full admin UAT) |
+| Marketplace Control Center SPA/API on kx-test | Agents / Deploy | tip **`0fd998f2`** **`DEPLOYED_TEST`** (Deploy `49069531446`); smoke 13 Dec ~09:25 Asia/Dubai: `GET /api/v1/health/ready` → `{"status":"ready"}`; unauthenticated `GET /api/v1/admin/internal/me` → `401 UNAUTHENTICATED`; `admin.test.kiorly.com` → `200` |
 
 ### Requires founder (AWS console, operator profile, or real MFA device)
 
@@ -73,7 +73,7 @@
 
 1. Confirm Passport tip: account `main` includes **#52** (`14e30e7` or later). Prefer also **#53 merged + Deploy success** before relying on offboard / mint gate on kx-test.
 2. Smoke: `curl -fsS https://passport.test.kiorex.com/.well-known/openid-configuration` → JSON (no secrets).
-3. Accept that **marketplace** Control Center may still be NOT DEPLOYED — Passport MFA can still be qualified against Passport UI / token claims; full admin SPA UAT waits on marketplace Deploy.
+3. Marketplace Control Center tip **`0fd998f2`** is **`DEPLOYED_TEST`** — full admin SPA UAT on `admin.test.kiorly.com` is available; Cognito privileged MFA / `acr` is still the blocker for step-up against Cognito tokens.
 4. Have an authenticator app ready (TOTP). Do not photograph or paste recovery material into tickets.
 
 ### B. kx-test Passport (dev-idp container) — primary Pilot path today
