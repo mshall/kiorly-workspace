@@ -40,3 +40,18 @@ Evidence labels only. Code wins over this file. AI excluded from scope.
 - No production GO. Gate D (payments) OPEN. Acquisition / messaging / eRx legal flags OFF.
 - No real charge, prescription, live patient messaging, or legal text publication from this prompt.
 - Egypt first; SA/AE identity adapters remain scaffolds (do not claim verified).
+
+## Follow-up from discovery agents (13 Dec afternoon)
+
+### Connected booking ([booking path](116d79f6-36e0-4072-80ce-1245721812ac))
+- Path wired: marketplace `POST /bookings` → Clinic `POST /marketplace/v1/holds|bookings`; SoT `Appointment.externalReference`.
+- Reception: `/appointments` (and confirm queue on `/front-desk/board` if auto-confirm off).
+- Clinic PR: https://github.com/mshall/kiorly-clinic/pull/182 — reception list assert after reload (L3 staff-API).
+- Residual: no Playwright reception UI; soft hold-table assert in `03-booking-golden`.
+
+### Pin high-water (Clinic canonical)
+Clinic contracts **1.87** / engines **0.25** / pay **1.3** / pid **0.3.2**. Marketplace and verticals lag — deliberate bump waves needed (T14).
+
+### UX owners ([map](3eab8d19-0008-4d4b-bc5a-4ad1b4c4691c))
+- `/try/`, pricing, migration, legal → `kiorly-account` / `kiorly-site`
+- Patient home / search / OTP → `kiorly-marketplace`
