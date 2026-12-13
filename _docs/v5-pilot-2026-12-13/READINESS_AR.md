@@ -21,9 +21,12 @@
 | دفتر تغطية P0 | صفوف قابلة للقراءة آلياً (تحقق الهوية، التموضع، Keycloak TEST، عزل CC، J01 1–21، المال، T22، الموافقة، عمق الستة منتجات، تسعير اقتباس فقط) | `coverage-ledger.json` — أغلبها **UNVERIFIED** |
 | تموضع البيئات | TEST = AWS `eu-central-1`؛ إنتاج مصر هواوي **معطّل**؛ الإمارات `me-central-1` **معطّل**؛ السعودية **رفض** | `PLACEMENT.md` |
 | جرد أسماء Kiorex | حصر خفيف بدون إعادة تسمية جماعية | `KIROEX_ALIASES.md` |
-| Keycloak | طلب مفتوح على Passport لـ TEST فقط | [account #64](https://github.com/mshall/kiorly-account/pull/64) **غير مدمج** |
+| Keycloak | طلب مفتوح على Passport لـ TEST فقط — **ممنوع الدمج/التحويل** حسب تعليمات المؤسس | [account #64](https://github.com/mshall/kiorly-account/pull/64) **غير مدمج** |
+| موجات 4–7 (موازية) | هوية [#65](https://github.com/mshall/kiorly-account/pull/65) تسعير اقتباس فقط؛ [#66](https://github.com/mshall/kiorly-account/pull/66) تحقق K01–K20 على fixtures محلية **UNVERIFIED** لـ TEST؛ عمق صيدلية/مختبر/أشعة/أسنان + نسخة طلب السوق — طلبات **مفتوحة**، أعلام **OFF** | `LLM_HANDOFF.md` §11 |
 
-لم يُغيَّر كود منتج في هذه الموجة. لم يُفعَّل علم.
+**K01–K20:** خريطة fixtures فقط — **ليست** PASS على AWS TEST ولا تفتح الإنتاج.
+
+لم يُفعَّل علم. لا `PRODUCTION_QUALIFIED`.
 
 ## حالة النشر (ما تثبّت بأمر `gh` / `curl` اليوم)
 

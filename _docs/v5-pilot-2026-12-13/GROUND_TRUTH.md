@@ -35,7 +35,20 @@ Fetched with `gh api repos/mshall/<repo>/commits/main` and `gh run list` on this
 
 ## Open identity work (not merged)
 
-- Passport Keycloak TEST (not prod): `mshall/kiorly-account` [#64](https://github.com/mshall/kiorly-account/pull/64) `cursor/passport-keycloak-selfhost-1a69` **OPEN**. Branch SHA `70fffea654277306db34b6396e61805c49cc43f7`. **Not** on `main`. **Not** `DEPLOYED_TEST`.
+- Passport Keycloak TEST (not prod): `mshall/kiorly-account` [#64](https://github.com/mshall/kiorly-account/pull/64) `cursor/passport-keycloak-selfhost-1a69` **OPEN**. Branch SHA `70fffea654277306db34b6396e61805c49cc43f7`. **Not** on `main`. **Not** `DEPLOYED_TEST`. Founder: **leave UNMERGED** (no cutover).
+- Quote-only pricing: [#65](https://github.com/mshall/kiorly-account/pull/65) `depth/v5-quote-only` `7d168a8` **OPEN** (Playwright retries via `describe.configure`).
+- Identity verify (not Keycloak): [#66](https://github.com/mshall/kiorly-account/pull/66) `depth/v5-identity-verify` `b459c88` **OPEN**. **K01–K20** mapped in `config/identity-k-suite.json` → **UNVERIFIED** for AWS TEST (local fixtures only). Merge only when all CI jobs SUCCESS.
+
+## Open V5 product depth (not merged, flags OFF)
+
+| Repo | PR | Branch head | CI (this session) |
+|---|---|---|---|
+| `kiorly-pharmacy` | [#26](https://github.com/mshall/kiorly-pharmacy/pull/26) | `4271d97` | re-run after M1 fix (was arch-fitness fail) |
+| `kiorly-lab` | [#20](https://github.com/mshall/kiorly-lab/pull/20) | `a6aa08e` | **SUCCESS** |
+| `kiorly-radiology` | [#23](https://github.com/mshall/kiorly-radiology/pull/23) | `016a5bb` | **SUCCESS** |
+| `kiorly-dental` | [#26](https://github.com/mshall/kiorly-dental/pull/26) | `50f96c2` | **SUCCESS** |
+| `kiorly-marketplace` | [#210](https://github.com/mshall/kiorly-marketplace/pull/210) | `850ae11` | queued |
+| `kiorly-clinic` | [#183–#186](https://github.com/mshall/kiorly-clinic/pulls?q=is%3Aopen+head%3Adepth%2Fv5) | various | not re-polled this refresh |
 
 ## Control Center
 
