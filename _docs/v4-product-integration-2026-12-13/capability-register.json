@@ -10,6 +10,7 @@
   ],
   "openPrs": [
     "https://github.com/mshall/kiorly-account/pull/62",
+    "https://github.com/mshall/kiorly-account/pull/63",
     "https://github.com/mshall/kiorly-marketplace/pull/191",
     "https://github.com/mshall/kiorly-marketplace/pull/199",
     "https://github.com/mshall/kiorly-clinic/pull/182",
@@ -81,7 +82,7 @@
       "path": ["six sector forms → break-even"],
       "owner": "kiorly-account/apps/kiorly-site",
       "tests": ["18/18"],
-      "notes": "#61 MERGED. Playwright T24 UNVERIFIED."
+      "notes": "#61 MERGED; main CI failed script budget 138k>115k. Fix PR #63 splits calc.*.js (~43k) deferred on /pricing/; site.*.js ~95k."
     },
     {
       "id": "W-TRUST-LEGAL",
