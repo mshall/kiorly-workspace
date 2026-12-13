@@ -1,0 +1,418 @@
+{
+  "programme": "v5-pilot-2026-12-13",
+  "generatedAt": "2026-12-13T18:05:00Z",
+  "aiInScope": false,
+  "flagsEnabled": false,
+  "productionQualified": false,
+  "evidenceRule": "UNVERIFIED unless this session recorded a command result. Do not copy V4 29/29 9/9 4/4 6/6 as new results. Do not invent DEPLOYED_TEST.",
+  "sources": [
+    "_docs/v5-pilot-2026-12-13/GROUND_TRUTH.md",
+    "_docs/v4-product-integration-2026-12-13/matrix/V4.md",
+    "_docs/control-center/CLOSURE_MATRIX.md"
+  ],
+  "rows": [
+    {
+      "id": "V5-ID-VERIFY",
+      "priority": "P0",
+      "previousState": "patient-identity country config: EG format-only; SA/AE scaffold; identityClaim never 'verified' (E_COUNTRY_CONFIG, 12 Dec). Consumers pin mix UNVERIFIED this session.",
+      "gap": "No government identity verification. Format check is not a verify gate. Live eKYC / National ID verify OFF.",
+      "repo": "mshall/kiorly-patient-identity (library) + product consumers",
+      "testCommand": "cd kiorex-patient-identity && npm test  # not run this session",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "note": "Docs + prior LOCAL_VERIFIED 319 tests not re-run. This session: no npm test."
+      },
+      "nextAction": "Keep fail-closed copy. Do not ship 'verified national ID'. Adopt country-config 0.4.0 per consumer with pin evidence."
+    },
+    {
+      "id": "V5-PLACEMENT",
+      "priority": "P0",
+      "previousState": "kx-test AWS eu-central-1 in use historically. EG Huawei prod not provisioned. AE/SA scaffolds.",
+      "gap": "EG Huawei disabled; AE me-central-1 disabled; SA deny. Path B cairo (Clinic CDK me-south-1) not activated.",
+      "repo": "mshall/kiorly-workspace (docs); Clinic platform/data-cells.json",
+      "testCommand": "gh run list -R mshall/kiorly-account --workflow 'Deploy to kx-test' --limit 8",
+      "evidence": {
+        "label": "BUILT (docs)",
+        "files": [
+          "_docs/v5-pilot-2026-12-13/PLACEMENT.md",
+          "_docs/v5-pilot-2026-12-13/GROUND_TRUTH.md"
+        ],
+        "accountDeploy": "49142886643 SUCCESS c0f37109"
+      },
+      "nextAction": "Do not enable Huawei/AE/SA. PDPC gate before any EG production PHI."
+    },
+    {
+      "id": "V5-KEYCLOAK-TEST",
+      "priority": "P0",
+      "previousState": "Passport Cognito on TEST. MFA / privileged pool BLOCKED_FOUNDER (Control Center).",
+      "gap": "Self-hosted Keycloak default IdP ADR-115 is OPEN PR, not on main, not TEST-deployed. Must not be used for prod.",
+      "repo": "mshall/kiorly-account",
+      "testCommand": "gh pr view 64 -R mshall/kiorly-account",
+      "evidence": {
+        "label": "UNVERIFIED (OPEN PR)",
+        "pr": "https://github.com/mshall/kiorly-account/pull/64",
+        "head": "70fffea654277306db34b6396e61805c49cc43f7",
+        "merged": false
+      },
+      "nextAction": "Review #64 for TEST-only. Do not merge to prod hosts. Do not enable flags from this ledger."
+    },
+    {
+      "id": "V5-CC-ISOLATION",
+      "priority": "P0",
+      "previousState": "Control Center parallel programme. Isolation rows live in CLOSURE_MATRIX (refresh 29). Marketplace tip then 7ec582ab; DEPLOYED_TEST claims in that file are CC's, not restated here.",
+      "gap": "This session marketplace tip 82ee2fae CI queued / Deploy pending — isolation on this tip UNVERIFIED. Do not collide with CC matrix PRs.",
+      "repo": "mshall/kiorly-marketplace",
+      "testCommand": "gh run list -R mshall/kiorly-marketplace --branch main --limit 8",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "pointer": "_docs/control-center/CLOSURE_MATRIX.md",
+        "tipSha": "82ee2fae7357289f9ce615a295698c884493a01f",
+        "tipDeploy": "49144502017 pending"
+      },
+      "nextAction": "Leave CC merge order to CC agents. V5 only points. No PRODUCTION_QUALIFIED."
+    },
+    {
+      "id": "V5-J01-01",
+      "priority": "P0",
+      "previousState": "V4 matrix: J01 connected journey 01–21 blocked (TEST auth + flags). No per-checkpoint pass recorded as V5 evidence. Do not reuse V4 fixture counts as new results.",
+      "gap": "Checkpoint 1/21 — Passport identity present. Not executed this session.",
+      "repo": "multi (kiorly-marketplace + kiorly-clinic + kiorly-account)",
+      "testCommand": "none this session; V4 residual J01 / L4",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "v4Pointer": "_docs/v4-product-integration-2026-12-13/matrix/V4.md"
+      },
+      "nextAction": "Need TEST accounts + flags still OFF until founder. Gate D blocks payment checkpoints."
+    },
+    {
+      "id": "V5-J01-02",
+      "priority": "P0",
+      "previousState": "V4 matrix: J01 connected journey 01–21 blocked (TEST auth + flags). No per-checkpoint pass recorded as V5 evidence. Do not reuse V4 fixture counts as new results.",
+      "gap": "Checkpoint 2/21 — Market availability notice. Not executed this session.",
+      "repo": "multi (kiorly-marketplace + kiorly-clinic + kiorly-account)",
+      "testCommand": "none this session; V4 residual J01 / L4",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "v4Pointer": "_docs/v4-product-integration-2026-12-13/matrix/V4.md"
+      },
+      "nextAction": "Need TEST accounts + flags still OFF until founder. Gate D blocks payment checkpoints."
+    },
+    {
+      "id": "V5-J01-03",
+      "priority": "P0",
+      "previousState": "V4 matrix: J01 connected journey 01–21 blocked (TEST auth + flags). No per-checkpoint pass recorded as V5 evidence. Do not reuse V4 fixture counts as new results.",
+      "gap": "Checkpoint 3/21 — Provider search / listing. Not executed this session.",
+      "repo": "multi (kiorly-marketplace + kiorly-clinic + kiorly-account)",
+      "testCommand": "none this session; V4 residual J01 / L4",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "v4Pointer": "_docs/v4-product-integration-2026-12-13/matrix/V4.md"
+      },
+      "nextAction": "Need TEST accounts + flags still OFF until founder. Gate D blocks payment checkpoints."
+    },
+    {
+      "id": "V5-J01-04",
+      "priority": "P0",
+      "previousState": "V4 matrix: J01 connected journey 01–21 blocked (TEST auth + flags). No per-checkpoint pass recorded as V5 evidence. Do not reuse V4 fixture counts as new results.",
+      "gap": "Checkpoint 4/21 — Slot query. Not executed this session.",
+      "repo": "multi (kiorly-marketplace + kiorly-clinic + kiorly-account)",
+      "testCommand": "none this session; V4 residual J01 / L4",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "v4Pointer": "_docs/v4-product-integration-2026-12-13/matrix/V4.md"
+      },
+      "nextAction": "Need TEST accounts + flags still OFF until founder. Gate D blocks payment checkpoints."
+    },
+    {
+      "id": "V5-J01-05",
+      "priority": "P0",
+      "previousState": "V4 matrix: J01 connected journey 01–21 blocked (TEST auth + flags). No per-checkpoint pass recorded as V5 evidence. Do not reuse V4 fixture counts as new results.",
+      "gap": "Checkpoint 5/21 — Clinic slot hold. Not executed this session.",
+      "repo": "multi (kiorly-marketplace + kiorly-clinic + kiorly-account)",
+      "testCommand": "none this session; V4 residual J01 / L4",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "v4Pointer": "_docs/v4-product-integration-2026-12-13/matrix/V4.md"
+      },
+      "nextAction": "Need TEST accounts + flags still OFF until founder. Gate D blocks payment checkpoints."
+    },
+    {
+      "id": "V5-J01-06",
+      "priority": "P0",
+      "previousState": "V4 matrix: J01 connected journey 01–21 blocked (TEST auth + flags). No per-checkpoint pass recorded as V5 evidence. Do not reuse V4 fixture counts as new results.",
+      "gap": "Checkpoint 6/21 — Marketplace booking POST. Not executed this session.",
+      "repo": "multi (kiorly-marketplace + kiorly-clinic + kiorly-account)",
+      "testCommand": "none this session; V4 residual J01 / L4",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "v4Pointer": "_docs/v4-product-integration-2026-12-13/matrix/V4.md"
+      },
+      "nextAction": "Need TEST accounts + flags still OFF until founder. Gate D blocks payment checkpoints."
+    },
+    {
+      "id": "V5-J01-07",
+      "priority": "P0",
+      "previousState": "V4 matrix: J01 connected journey 01–21 blocked (TEST auth + flags). No per-checkpoint pass recorded as V5 evidence. Do not reuse V4 fixture counts as new results.",
+      "gap": "Checkpoint 7/21 — Clinic Appointment SoT (externalReference). Not executed this session.",
+      "repo": "multi (kiorly-marketplace + kiorly-clinic + kiorly-account)",
+      "testCommand": "none this session; V4 residual J01 / L4",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "v4Pointer": "_docs/v4-product-integration-2026-12-13/matrix/V4.md"
+      },
+      "nextAction": "Need TEST accounts + flags still OFF until founder. Gate D blocks payment checkpoints."
+    },
+    {
+      "id": "V5-J01-08",
+      "priority": "P0",
+      "previousState": "V4 matrix: J01 connected journey 01–21 blocked (TEST auth + flags). No per-checkpoint pass recorded as V5 evidence. Do not reuse V4 fixture counts as new results.",
+      "gap": "Checkpoint 8/21 — Reception list after reload (API). Not executed this session.",
+      "repo": "multi (kiorly-marketplace + kiorly-clinic + kiorly-account)",
+      "testCommand": "none this session; V4 residual J01 / L4",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "v4Pointer": "_docs/v4-product-integration-2026-12-13/matrix/V4.md"
+      },
+      "nextAction": "Need TEST accounts + flags still OFF until founder. Gate D blocks payment checkpoints."
+    },
+    {
+      "id": "V5-J01-09",
+      "priority": "P0",
+      "previousState": "V4 matrix: J01 connected journey 01–21 blocked (TEST auth + flags). No per-checkpoint pass recorded as V5 evidence. Do not reuse V4 fixture counts as new results.",
+      "gap": "Checkpoint 9/21 — Reception UI after reload (L4). Not executed this session.",
+      "repo": "multi (kiorly-marketplace + kiorly-clinic + kiorly-account)",
+      "testCommand": "none this session; V4 residual J01 / L4",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "v4Pointer": "_docs/v4-product-integration-2026-12-13/matrix/V4.md"
+      },
+      "nextAction": "Need TEST accounts + flags still OFF until founder. Gate D blocks payment checkpoints."
+    },
+    {
+      "id": "V5-J01-10",
+      "priority": "P0",
+      "previousState": "V4 matrix: J01 connected journey 01–21 blocked (TEST auth + flags). No per-checkpoint pass recorded as V5 evidence. Do not reuse V4 fixture counts as new results.",
+      "gap": "Checkpoint 10/21 — Confirm / pending-clinic. Not executed this session.",
+      "repo": "multi (kiorly-marketplace + kiorly-clinic + kiorly-account)",
+      "testCommand": "none this session; V4 residual J01 / L4",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "v4Pointer": "_docs/v4-product-integration-2026-12-13/matrix/V4.md"
+      },
+      "nextAction": "Need TEST accounts + flags still OFF until founder. Gate D blocks payment checkpoints."
+    },
+    {
+      "id": "V5-J01-11",
+      "priority": "P0",
+      "previousState": "V4 matrix: J01 connected journey 01–21 blocked (TEST auth + flags). No per-checkpoint pass recorded as V5 evidence. Do not reuse V4 fixture counts as new results.",
+      "gap": "Checkpoint 11/21 — Check-in. Not executed this session.",
+      "repo": "multi (kiorly-marketplace + kiorly-clinic + kiorly-account)",
+      "testCommand": "none this session; V4 residual J01 / L4",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "v4Pointer": "_docs/v4-product-integration-2026-12-13/matrix/V4.md"
+      },
+      "nextAction": "Need TEST accounts + flags still OFF until founder. Gate D blocks payment checkpoints."
+    },
+    {
+      "id": "V5-J01-12",
+      "priority": "P0",
+      "previousState": "V4 matrix: J01 connected journey 01–21 blocked (TEST auth + flags). No per-checkpoint pass recorded as V5 evidence. Do not reuse V4 fixture counts as new results.",
+      "gap": "Checkpoint 12/21 — Encounter / visit record. Not executed this session.",
+      "repo": "multi (kiorly-marketplace + kiorly-clinic + kiorly-account)",
+      "testCommand": "none this session; V4 residual J01 / L4",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "v4Pointer": "_docs/v4-product-integration-2026-12-13/matrix/V4.md"
+      },
+      "nextAction": "Need TEST accounts + flags still OFF until founder. Gate D blocks payment checkpoints."
+    },
+    {
+      "id": "V5-J01-13",
+      "priority": "P0",
+      "previousState": "V4 matrix: J01 connected journey 01–21 blocked (TEST auth + flags). No per-checkpoint pass recorded as V5 evidence. Do not reuse V4 fixture counts as new results.",
+      "gap": "Checkpoint 13/21 — Payment / deposit (Gate D). Not executed this session.",
+      "repo": "multi (kiorly-marketplace + kiorly-clinic + kiorly-account)",
+      "testCommand": "none this session; V4 residual J01 / L4",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "v4Pointer": "_docs/v4-product-integration-2026-12-13/matrix/V4.md"
+      },
+      "nextAction": "Need TEST accounts + flags still OFF until founder. Gate D blocks payment checkpoints."
+    },
+    {
+      "id": "V5-J01-14",
+      "priority": "P0",
+      "previousState": "V4 matrix: J01 connected journey 01–21 blocked (TEST auth + flags). No per-checkpoint pass recorded as V5 evidence. Do not reuse V4 fixture counts as new results.",
+      "gap": "Checkpoint 14/21 — Receipt document. Not executed this session.",
+      "repo": "multi (kiorly-marketplace + kiorly-clinic + kiorly-account)",
+      "testCommand": "none this session; V4 residual J01 / L4",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "v4Pointer": "_docs/v4-product-integration-2026-12-13/matrix/V4.md"
+      },
+      "nextAction": "Need TEST accounts + flags still OFF until founder. Gate D blocks payment checkpoints."
+    },
+    {
+      "id": "V5-J01-15",
+      "priority": "P0",
+      "previousState": "V4 matrix: J01 connected journey 01–21 blocked (TEST auth + flags). No per-checkpoint pass recorded as V5 evidence. Do not reuse V4 fixture counts as new results.",
+      "gap": "Checkpoint 15/21 — Consent grant. Not executed this session.",
+      "repo": "multi (kiorly-marketplace + kiorly-clinic + kiorly-account)",
+      "testCommand": "none this session; V4 residual J01 / L4",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "v4Pointer": "_docs/v4-product-integration-2026-12-13/matrix/V4.md"
+      },
+      "nextAction": "Need TEST accounts + flags still OFF until founder. Gate D blocks payment checkpoints."
+    },
+    {
+      "id": "V5-J01-16",
+      "priority": "P0",
+      "previousState": "V4 matrix: J01 connected journey 01–21 blocked (TEST auth + flags). No per-checkpoint pass recorded as V5 evidence. Do not reuse V4 fixture counts as new results.",
+      "gap": "Checkpoint 16/21 — Consent revoke / share stop. Not executed this session.",
+      "repo": "multi (kiorly-marketplace + kiorly-clinic + kiorly-account)",
+      "testCommand": "none this session; V4 residual J01 / L4",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "v4Pointer": "_docs/v4-product-integration-2026-12-13/matrix/V4.md"
+      },
+      "nextAction": "Need TEST accounts + flags still OFF until founder. Gate D blocks payment checkpoints."
+    },
+    {
+      "id": "V5-J01-17",
+      "priority": "P0",
+      "previousState": "V4 matrix: J01 connected journey 01–21 blocked (TEST auth + flags). No per-checkpoint pass recorded as V5 evidence. Do not reuse V4 fixture counts as new results.",
+      "gap": "Checkpoint 17/21 — Waitlist offer path. Not executed this session.",
+      "repo": "multi (kiorly-marketplace + kiorly-clinic + kiorly-account)",
+      "testCommand": "none this session; V4 residual J01 / L4",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "v4Pointer": "_docs/v4-product-integration-2026-12-13/matrix/V4.md"
+      },
+      "nextAction": "Need TEST accounts + flags still OFF until founder. Gate D blocks payment checkpoints."
+    },
+    {
+      "id": "V5-J01-18",
+      "priority": "P0",
+      "previousState": "V4 matrix: J01 connected journey 01–21 blocked (TEST auth + flags). No per-checkpoint pass recorded as V5 evidence. Do not reuse V4 fixture counts as new results.",
+      "gap": "Checkpoint 18/21 — Pharmacy connected slice. Not executed this session.",
+      "repo": "multi (kiorly-marketplace + kiorly-clinic + kiorly-account)",
+      "testCommand": "none this session; V4 residual J01 / L4",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "v4Pointer": "_docs/v4-product-integration-2026-12-13/matrix/V4.md"
+      },
+      "nextAction": "Need TEST accounts + flags still OFF until founder. Gate D blocks payment checkpoints."
+    },
+    {
+      "id": "V5-J01-19",
+      "priority": "P0",
+      "previousState": "V4 matrix: J01 connected journey 01–21 blocked (TEST auth + flags). No per-checkpoint pass recorded as V5 evidence. Do not reuse V4 fixture counts as new results.",
+      "gap": "Checkpoint 19/21 — Lab connected slice. Not executed this session.",
+      "repo": "multi (kiorly-marketplace + kiorly-clinic + kiorly-account)",
+      "testCommand": "none this session; V4 residual J01 / L4",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "v4Pointer": "_docs/v4-product-integration-2026-12-13/matrix/V4.md"
+      },
+      "nextAction": "Need TEST accounts + flags still OFF until founder. Gate D blocks payment checkpoints."
+    },
+    {
+      "id": "V5-J01-20",
+      "priority": "P0",
+      "previousState": "V4 matrix: J01 connected journey 01–21 blocked (TEST auth + flags). No per-checkpoint pass recorded as V5 evidence. Do not reuse V4 fixture counts as new results.",
+      "gap": "Checkpoint 20/21 — Radiology connected slice. Not executed this session.",
+      "repo": "multi (kiorly-marketplace + kiorly-clinic + kiorly-account)",
+      "testCommand": "none this session; V4 residual J01 / L4",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "v4Pointer": "_docs/v4-product-integration-2026-12-13/matrix/V4.md"
+      },
+      "nextAction": "Need TEST accounts + flags still OFF until founder. Gate D blocks payment checkpoints."
+    },
+    {
+      "id": "V5-J01-21",
+      "priority": "P0",
+      "previousState": "V4 matrix: J01 connected journey 01–21 blocked (TEST auth + flags). No per-checkpoint pass recorded as V5 evidence. Do not reuse V4 fixture counts as new results.",
+      "gap": "Checkpoint 21/21 — Dental connected slice. Not executed this session.",
+      "repo": "multi (kiorly-marketplace + kiorly-clinic + kiorly-account)",
+      "testCommand": "none this session; V4 residual J01 / L4",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "v4Pointer": "_docs/v4-product-integration-2026-12-13/matrix/V4.md"
+      },
+      "nextAction": "Need TEST accounts + flags still OFF until founder. Gate D blocks payment checkpoints."
+    },
+    {
+      "id": "V5-MONEY-500-300-200",
+      "priority": "P0",
+      "previousState": "V4 matrix 03.2.fixtures: capacity/queue/500 split described as verified on TEST for the guided clinic simulation (prior programme). Not re-run as a test here.",
+      "gap": "Unauthenticated GET /ar/try/ is HTTP 200 SPA shell only. Interactive 500 / 300+200 split not observed as a test result this session.",
+      "repo": "mshall/kiorly-account (kiorly-site /try/)",
+      "testCommand": "curl -sS -o /dev/null -w '%{http_code}' https://business.test.kiorly.com/ar/try/",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "http": "200 on /ar/try/ (13 Dec 2026 this session)",
+        "note": "Do not treat substring 500/300/200 in HTML/assets as the money fixture."
+      },
+      "nextAction": "Signed-in or guided Playwright on TEST after tip image. Gate D still OPEN for real money."
+    },
+    {
+      "id": "V5-T22",
+      "priority": "P0",
+      "previousState": "Clinic #182 daily-close export mismatch guard merged; flag clinic.ops_depth_v4 OFF. V4 claimed fixture tests on that PR — not re-run here; do not copy old n/n as V5 results.",
+      "gap": "Flag OFF. UI/worklist feeds missing. Clinic tip #181 [skip ci] — T22 not on a new AWS image from this SHA.",
+      "repo": "mshall/kiorly-clinic",
+      "testCommand": "not run this session (clinic daily-close / t22 suites)",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "mergedPrior": "clinic #182 on main history",
+        "flag": "clinic.ops_depth_v4 OFF",
+        "clinicTip": "f389a26ad1b00b2104825e9fc60b05479cf8d783 [skip ci]"
+      },
+      "nextAction": "Keep flag OFF. Additive migration only. Do not enable for Dr Ahmed Shall Group."
+    },
+    {
+      "id": "V5-CONSENT",
+      "priority": "P0",
+      "previousState": "Handoff: G-P0-01/02/03 IMPLEMENTED_UNVERIFIED (Clinic consent outbox; platform handlers). Family consent-gated. No new consent run this session.",
+      "gap": "Live consent grant/revoke on TEST UNVERIFIED. No flag ON.",
+      "repo": "mshall/kiorly-clinic + mshall/kiorly-marketplace",
+      "testCommand": "not run this session",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "pointer": "_docs/LLM_HANDOFF.md §11 G-P0"
+      },
+      "nextAction": "Prove grant/revoke on synthetic TEST without PHI. Do not enable acquisition/messaging."
+    },
+    {
+      "id": "V5-SIX-PRODUCTS-DEPTH",
+      "priority": "P0",
+      "previousState": "Six Kiorly products exist (Clinic+Nurse edition, Pharmacy, Lab, Dental, Radiology, staff app). Depth programmes in _docs/v5/ and vertical repos. Pins drift (V4 COMPAT_PINS).",
+      "gap": "No V5 depth suite re-run this session. Vertical Deploy to kx-test UNVERIFIED this session.",
+      "repo": "mshall/kiorly-clinic, kiorly-pharmacy, kiorly-lab, kiorly-dental, kiorly-radiology, kiorly",
+      "testCommand": "gh api repos/mshall/<repo>/commits/main  # SHAs in GROUND_TRUTH.md",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "tipsFetched": true,
+        "testsRun": false
+      },
+      "nextAction": "Per-product depth against coverage-ledger, not against stale n/n scores."
+    },
+    {
+      "id": "V5-QUOTE-ONLY",
+      "priority": "P0",
+      "previousState": "Egypt SaaS: Enterprise quote-only on public plans (handoff 8 Dec LOCAL_E2E_TESTED at that time). Lab/Pharmacy PlanPrices still draft.",
+      "gap": "Quote-only must stay quote-only (no silent checkout). This session did not re-hit GET /public/plans.",
+      "repo": "mshall/kiorly-clinic + mshall/kiorly-account (business site)",
+      "testCommand": "curl https://business.test.kiorly.com/ar/  # HTTP 200 only this session",
+      "evidence": {
+        "label": "UNVERIFIED",
+        "httpHome": 200,
+        "plansApi": "not called"
+      },
+      "nextAction": "Confirm Enterprise remains quote-only on TEST. No sandbox charge without Gate D."
+    }
+  ]
+}
