@@ -1,7 +1,7 @@
 # Egypt Pilot — Control Center P0 checklist
 
 Classify: READY | PARTIALLY READY | NOT READY | BLOCKED.  
-Updated after foundation merge (marketplace #124, workspace #118) + continuation wave. **13 Dec 2026:** downgraded to match [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md) (authoritative). Nothing below is DEPLOYED_TEST: marketplace `main` last completed CI red since #127; tip `dc17404a` (#131 merged) CI still queued (Actions capacity); Deploy skipped.
+Updated after foundation merge (marketplace #124, workspace #118) + continuation wave. **13 Dec 2026 (refresh 8):** match [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md) (authoritative). Nothing below is DEPLOYED_TEST / CI_VERIFIED: marketplace `main` last completed CI red since #127; tip `dc17404` (#131 merged) CI run `49047674356` still QUEUED (agent cancel 403); Deploy to kx-test SKIPPED.
 
 | P0 item | Class | Notes |
 |---|---|---|
@@ -23,7 +23,7 @@ Updated after foundation merge (marketplace #124, workspace #118) + continuation
 | Approvals inbox | READY (aggregate) | `GET …/approvals-inbox` + `/control-center/approvals`; no new ticket SoR |
 | Effective permissions | READY | `admin/internal/me` + `/control-center/permissions` |
 | Admin search | PARTIALLY READY | Wrapper over masked support lookup on `main`; permission-aware multi-category search IN_PROGRESS ([#151](https://github.com/mshall/kiorly-marketplace/pull/151), unit-tested on branch, CI pending, not deployed) |
-| Customer support | PARTIALLY READY | Lookup + resolution; ticket list/patch not market-scoped, free text unfiltered (R-10, R-11 IN_PROGRESS) |
+| Customer support | PARTIALLY READY | Lookup + resolution; tip still status-only; product+country ABAC + `supportTicketFreeTextWarnings` OPEN await CI on [#136](https://github.com/mshall/kiorly-marketplace/pull/136) `c471e340` (FIXTURE_TESTED on branch; R-10/R-11) |
 | Compliance admin | PARTIALLY READY | License/onboarding docs |
 | Audit logging | PARTIALLY READY | Seal + growth audit; migration preview audited |
 | Approvals | READY (aggregate) | Unified inbox over domain maker-checker queues |
@@ -33,6 +33,6 @@ Updated after foundation merge (marketplace #124, workspace #118) + continuation
 | Platform health dashboards | PARTIALLY READY | Outbox / ops; not full observability embed |
 | Executive dashboard | PARTIALLY READY | `/executive` reuses aggregates; no fabricated GMV/PHI |
 | Account migration dry-run | READY (dry-run) | API + UI; Passport apply BLOCKED until founder |
-| Regression + security tests | NOT READY | Merged: A–O = predicates + 6 Playwright. Open [#140](https://github.com/mshall/kiorly-marketplace/pull/140): real HTTP C/H/J (CI pending, not deployed; R-14 IN_PROGRESS). Tip `dc17404a` local suites PASS; GHA CI still queued (R-15 Actions capacity) |
+| Regression + security tests | NOT READY | Merged: A–O = predicates + 6 Playwright. Open [#140](https://github.com/mshall/kiorly-marketplace/pull/140): real HTTP C/H/J (await CI, not deployed; R-14). Tip `dc17404` GHA CI still QUEUED run `49047674356` (R-15; not CI_VERIFIED) |
 
 **Pilot rule:** do not delay Egypt provider pilot for P1/P2 Control Center depth. Ship foundation + REUSE modules first; keep flags OFF for unapproved money/messaging.
