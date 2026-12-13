@@ -8,6 +8,7 @@
     "https://github.com/mshall/kiorly-account/pull/60",
     "https://github.com/mshall/kiorly-account/pull/61",
     "https://github.com/mshall/kiorly-marketplace/pull/191",
+    "https://github.com/mshall/kiorly-marketplace/pull/199",
     "https://github.com/mshall/kiorly-clinic/pull/182",
     "https://github.com/mshall/kiorly-workspace/pull/146"
   ],
@@ -84,7 +85,8 @@
     }
   ],
   "acceptance": {
-    "T01": "FIXTURE_TESTED PR #191; L6 blocked on deploy",
+    "T01": "FIXTURE_TESTED PR #191 web + #199 launch-interest withdraw/dedupe/mock gate; L6 blocked on deploy",
+    "T14": "DISCOVERED COMPAT_PINS.md; namespace skew @kiorex vs @kiorly; Clinic INTEGRITY_MISMATCH",
     "T17": "FIXTURE_TESTED PR #60 66/66; Playwright+AWS lead UNVERIFIED",
     "T21": "FIXTURE_TESTED local guided",
     "T25": "FIXTURE_TESTED local guided PR #58",
