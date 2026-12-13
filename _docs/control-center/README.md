@@ -1,6 +1,6 @@
 # Kiorly Control Center
 
-**Status:** ENABLED by default for test / pilot / production (founder GO 12 Dec 2026). See [ENABLEMENT.md](./ENABLEMENT.md).  
+**Status:** ENABLED by default (config; founder GO 12 Dec 2026) — code BUILT, **not deployed** on kx-test as of 13 Dec 2026. Authoritative status: [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md).  
 **Programme start:** 13 Dec 2026 (founder Control Center assignment).  
 **Canonical admin UI today:** `kiorly-marketplace` `apps/ops` (`@kiorly/admin-web`) — one SPA on two host families (`admin.<env>.kiorex.com` marketplace edition, `admin.<env>.kiorly.com` Business edition).  
 **Do not** implement two permanently independent Super Admin platforms.  
@@ -19,6 +19,7 @@
 | [ENABLEMENT.md](./ENABLEMENT.md) | Founder GO: enabled for test/pilot/prod |
 | [HOLDERS.md](./HOLDERS.md) | Passport seat emails + MFA / reassignment |
 | [ACCEPTANCE_SCENARIOS_AO.md](./ACCEPTANCE_SCENARIOS_AO.md) | Founder A–O scenarios + harness evidence |
+| [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md) | **Authoritative** closure status: Master Prompt P0 themes + review findings R-01..R-20 |
 
 Related Depth Master briefs:
 

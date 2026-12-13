@@ -1,15 +1,15 @@
 # Egypt Pilot — Control Center P0 checklist
 
 Classify: READY | PARTIALLY READY | NOT READY | BLOCKED.  
-Updated after foundation merge (marketplace #124, workspace #118) + continuation wave.
+Updated after foundation merge (marketplace #124, workspace #118) + continuation wave. **13 Dec 2026:** downgraded to match [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md) (authoritative). Nothing below is DEPLOYED_TEST: marketplace `main` CI red since #127, Deploy skipped.
 
 | P0 item | Class | Notes |
 |---|---|---|
 | Unified application shell | READY | Control Center branding, workspace switcher, env + EG country indicators |
 | Marketplace / Business / Global workspaces | READY | Switcher + scopes + API tags; legacy ops multi-workspace during migration |
-| Admin auth + MFA step-up | PARTIALLY READY | Step-up exists; founder seats seeded (Passport); Cognito real-pool MFA enrol on first login |
-| Control Center enablement | READY | ENABLED default ON for test/pilot/prod (founder GO 12 Dec 2026); kill switch `CONTROL_CENTER_ENABLED=false` |
-| Scoped RBAC + backend enforce | READY | productScope + FORBIDDEN_WORKSPACE; product supers blocked from Global `@Roles(super_admin)` |
+| Admin auth + MFA step-up | PARTIALLY READY | Step-up exists; Passport `14e30e7` DEPLOYED_TEST; Cognito holder apply UNVERIFIED (R-04) |
+| Control Center enablement | PARTIALLY READY | ENABLED is config only; code NOT DEPLOYED; kill switch covers CC endpoints only (R-05, R-13) |
+| Scoped RBAC + backend enforce | PARTIALLY READY | Fail-closed classification BUILT (#134/#135, R-02); legacy-broad bypass ON by default (R-01); missing route key still fails open |
 | Tenant isolation | READY (products) | Admin must not bypass product SoR |
 | Sensitive data protection | PARTIALLY READY | support-lookup masked; expand audits |
 | Org / provider registry | PARTIALLY READY | Identity modules exist |
@@ -23,7 +23,7 @@ Updated after foundation merge (marketplace #124, workspace #118) + continuation
 | Approvals inbox | READY (aggregate) | `GET …/approvals-inbox` + `/control-center/approvals`; no new ticket SoR |
 | Effective permissions | READY | `admin/internal/me` + `/control-center/permissions` |
 | Admin search | PARTIALLY READY | Wrapper over masked support lookup |
-| Customer support | PARTIALLY READY | Lookup + resolution; not full shared ticket desk |
+| Customer support | PARTIALLY READY | Lookup + resolution; ticket list/patch not market-scoped, free text unfiltered (R-10, R-11 IN_PROGRESS) |
 | Compliance admin | PARTIALLY READY | License/onboarding docs |
 | Audit logging | PARTIALLY READY | Seal + growth audit; migration preview audited |
 | Approvals | READY (aggregate) | Unified inbox over domain maker-checker queues |
@@ -33,6 +33,6 @@ Updated after foundation merge (marketplace #124, workspace #118) + continuation
 | Platform health dashboards | PARTIALLY READY | Outbox / ops; not full observability embed |
 | Executive dashboard | PARTIALLY READY | `/executive` reuses aggregates; no fabricated GMV/PHI |
 | Account migration dry-run | READY (dry-run) | API + UI; Passport apply BLOCKED until founder |
-| Regression + security tests | READY (harness) | A–O FIXTURE_TESTED + LOCAL_E2E_TESTED shell; founder live-holder UAT optional |
+| Regression + security tests | NOT READY | A–O = 18 pure predicates + 6 local Playwright, no HTTP-level guard tests (R-14 IN_PROGRESS); main CI red (R-15) |
 
 **Pilot rule:** do not delay Egypt provider pilot for P1/P2 Control Center depth. Ship foundation + REUSE modules first; keep flags OFF for unapproved money/messaging.

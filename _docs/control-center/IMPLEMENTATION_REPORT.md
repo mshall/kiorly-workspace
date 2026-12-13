@@ -22,7 +22,8 @@ Merged: marketplace PR #124 + #125 + #126 + **#127** (`9978ba74`, 13 Dec 2026); 
 | Workspace shell | Dual-host edition filter | Workspace switcher + env/country indicators | BUILT | `OpsLayout`, `workspaces.ts` |
 | productScope RBAC | Brand/edition only | Global / marketplace / business + FORBIDDEN_WORKSPACE | BUILT / FIXTURE_TESTED | `internal-roles.ts`, unit specs |
 | Product supers | Single `super_admin` | `platform_owner`, `marketplace_super_admin`, `business_super_admin` | BUILT | Roles matrix |
-| Legacy OpsOnly continuity | Broad ops_admin | Multi-workspace during migration | BUILT | canAccessWorkspace policy |
+| Legacy OpsOnly continuity | Broad ops_admin | Governed exception `NX-CC-LEGACY-BROAD-WORKSPACE`, env-killable (#134) | BUILT / FIXTURE_TESTED (not retired) | `LEGACY_BROAD_WORKSPACE_EXCEPTION` |
+| Fail-closed admin routes | Untagged routes skipped | `classifyAdminRoute` + lint fitness; unclassified admin → 403 (#134, #135) | BUILT / FIXTURE_TESTED | `admin-route-classification.ts` |
 | Migration dry-run | None | `GET …/migration-preview` + ops page | BUILT / FIXTURE_TESTED | unit + UI |
 | Executive strip | Role homes only | `/executive` reuses aggregates; no fabricated metrics | BUILT | `ControlCenterExecutivePage` |
 | Live PSP / production enablement | — | — | **BLOCKED** Gate D / counsel | flags OFF |
@@ -32,7 +33,7 @@ Merged: marketplace PR #124 + #125 + #126 + **#127** (`9978ba74`, 13 Dec 2026); 
 | Admin search / favorites | Support lookup page | Search wrapper + sessionStorage favorites | BUILT | ops pages + `favorites.ts` |
 | Support tickets (P1) | Lookup only | Masked ticket SoR + ops page | BUILT / FIXTURE_TESTED | `ControlCenterSupportTicket`, `/control-center/support` |
 | JIT elevation (P1) | None | Time-boxed grants + JWT merge | BUILT / FIXTURE_TESTED | `ControlCenterJitGrant`, step-up grant/revoke |
-| Country ABAC shell (P2) | None | `CONTROL_CENTER_MARKETS` + header deny | BUILT / FIXTURE_TESTED | `FORBIDDEN_COUNTRY`, markets endpoint |
+| Country ABAC (P2) | None | Role-scoped markets (non-governance = EG), conflicting headers fail closed (#133) | BUILT / FIXTURE_TESTED (partial) | `FORBIDDEN_COUNTRY`, markets endpoint |
 | CMS hub (P1) | Separate SEO/plans | `/control-center/content` hub | BUILT | links `/seo` + `/kiorly-plans` |
 | Commercial simulate (P2) | None | Dry-run `SIMULATED` only | BUILT / FIXTURE_TESTED | `…/commercial-simulate` |
 
@@ -60,6 +61,8 @@ No new infrastructure. Reuses existing ops SPA, Nest API, Passport workforce cli
 - Migration preview bugfix: `OpsStaffContact.lastSeenAt` (was invalid `updatedAt`).
 
 ## Remaining (honest)
+
+**Authoritative status is [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md) (13 Dec 2026).** None of the marketplace Control Center code is DEPLOYED_TEST: `main` CI red since #127 (fix PR #131 open), Deploy skipped.
 
 - Control Center shell: **ENABLED** for test/pilot/prod (founder GO 12 Dec 2026) — see `ENABLEMENT.md`.
 - Passport holders **named + seeded** (local / Cognito demo path) — see `HOLDERS.md`. Staging/pilot **real** Cognito still human MFA apply.
