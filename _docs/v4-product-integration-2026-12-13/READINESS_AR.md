@@ -6,7 +6,8 @@
 
 | السطح | محلي / FIXTURE | TEST منشور | إنتاج |
 |---|---|---|---|
-| محاكاة يوم عمل العيادة `/ar/try/` + إيصال وهمي T25 | نعم (PR #58) | لا بعد — انتظار الدمج/النشر | لا |
+| محاكاة يوم عمل العيادة `/ar/try/` + إيصال وهمي T25 | نعم — **#58 مدمج** | نشر TEST معلّق | لا |
+| محاكاة ستة قطاعات + عزل الحالة | نعم (#62، 29/29) | لا بعد | لا |
 | إشعار واحد لتوفر السوق على الصفحة الرئيسية + نص OTP | نعم (#191) | لا بعد | لا |
 | سحب موافقة الإطلاق / منع إرسال حقيقي خارج mock | نعم (#199، int 9/9) | لا بعد — بعد #191 | لا |
 | حجز سوق → موعد عيادة → قائمة استقبال (API) | **L3 FIXTURE** — kx04 **4/4** على [clinic#182](https://github.com/mshall/kiorly-clinic/pull/182) `247c533f` | لا (`[skip ci]`) | لا |
@@ -37,9 +38,11 @@
 
 ## ترتيب دمج حساب الأعمال (account)
 
-1. [#58](https://github.com/mshall/kiorly-account/pull/58) إيصال `/try/` + ثقة  
-2. [#60](https://github.com/mshall/kiorly-account/pull/60) اختيار تجاري (من `main` — قد يحتاج rebase بعد #58)  
-3. [#61](https://github.com/mshall/kiorly-account/pull/61) حاسبات القطاعات (مبني على فرع try-receipt — يُفضَّل بعد #58)
+1. [#58](https://github.com/mshall/kiorly-account/pull/58) **مدمج** — إيصال `/try/`  
+2. [#60](https://github.com/mshall/kiorly-account/pull/60) **مدمج** — اختيار تجاري  
+3. [#61](https://github.com/mshall/kiorly-account/pull/61) **مدمج** — حاسبات القطاعات  
+4. [#62](https://github.com/mshall/kiorly-account/pull/62) **مفتوح** — عزل ستة قطاعات  
+5. نشر `business.test` بعد اخضرار CI على `main` (Deploy كان skipped سابقاً)
 
 ## القرارات الثلاثة التالية (حسب الأثر)
 

@@ -1,12 +1,15 @@
 {
   "programme": "V4-product-integration-2026-12-13",
-  "generatedAt": "2026-12-13T13:20:00Z",
+  "generatedAt": "2026-12-13T14:10:00Z",
   "aiExcluded": true,
   "evidenceLadderNote": "highestImplementation vs highestEvidenced kept separate; UNKNOWN when proof missing",
-  "openPrs": [
+  "mergedPrs": [
     "https://github.com/mshall/kiorly-account/pull/58",
     "https://github.com/mshall/kiorly-account/pull/60",
-    "https://github.com/mshall/kiorly-account/pull/61",
+    "https://github.com/mshall/kiorly-account/pull/61"
+  ],
+  "openPrs": [
+    "https://github.com/mshall/kiorly-account/pull/62",
     "https://github.com/mshall/kiorly-marketplace/pull/191",
     "https://github.com/mshall/kiorly-marketplace/pull/199",
     "https://github.com/mshall/kiorly-clinic/pull/182",
@@ -14,17 +17,16 @@
   ],
   "workflows": [
     {
-      "id": "W-TRY-CLINIC",
-      "name": "Business guided clinic day (simulation)",
+      "id": "W-TRY-SIX",
+      "name": "Business guided day — six sectors (simulation)",
       "highestImplementation": "L4",
       "highestEvidenced": "L2",
       "path": [
-        "guest → /ar/try/ → clinic steps → fictitious receipt → T25 CTAs"
+        "guest → /ar/try/ → clinic|dental|nurse|pharmacy|lab|radiology → resettable fixtures; switchTask no leak"
       ],
       "owner": "kiorly-account/apps/kiorly-site",
-      "flags": [],
-      "tests": ["guided.test.ts T21/T25"],
-      "notes": "Simulation only. PR #58 pending merge/deploy for L6 on business.test."
+      "tests": ["guided.test + guided-mount 29/29"],
+      "notes": "#58 MERGED T25. #62 OPEN isolation. L6 after business.test deploy (Deploy may wait green CI)."
     },
     {
       "id": "W-BOOK-CONNECTED",
@@ -32,66 +34,61 @@
       "highestImplementation": "L5",
       "highestEvidenced": "L3",
       "path": [
-        "marketplace POST /bookings → Clinic holds|bookings → Appointment.externalReference → reception AppointmentsService.list ×2 + capacity drop"
+        "marketplace POST /bookings → Clinic holds|bookings → Appointment.externalReference → reception list ×2"
       ],
       "owner": "kiorly-clinic + kiorly-marketplace",
-      "flags": ["marketplace acquisition OFF does not block standalone Clinic"],
-      "tests": ["kx04-marketplace-booking.integration.test.ts 4/4 @ 247c533f"],
-      "notes": "FIXTURE_TESTED L3 on PR #182. L4 browser reception UI and joint golden e2e still missing. No deploy ([skip ci])."
+      "tests": ["kx04 4/4 @ 247c533f"],
+      "notes": "PR #182 OPEN [skip ci]. L4 UI missing."
     },
     {
       "id": "W-AVAILABILITY",
-      "name": "Single availability decision EG",
+      "name": "Single availability decision EG + launch notify",
       "highestImplementation": "L4",
       "highestEvidenced": "L2",
-      "path": [
-        "resolveLandingNotice → LandingPage single notice; MarketNotLiveBanner suppressed on /"
-      ],
+      "path": ["resolveLandingNotice; launch-interest withdraw; LAUNCH_NOTICE_MOCK_ONLY"],
       "owner": "kiorly-marketplace",
-      "tests": ["T01 vitest core 14/14 coordinator; agent reported 23/23 with full suite"],
-      "notes": "PR #191 OPEN; CI running. L6 needs kx-test deploy + browser one-notice check."
+      "tests": ["T01 web; availability.int 9/9"],
+      "notes": "#191 + #199 OPEN; merge #191 then #199."
     },
     {
       "id": "W-COMMERCIAL-SELECTION",
       "name": "Atomic product/plan selection on pricing",
       "highestImplementation": "L4",
       "highestEvidenced": "L2",
-      "path": [
-        "pricing tab → switchProduct+reconcile → summary/URL/draft/commercialNow; visible tab wins stale plan"
-      ],
+      "path": ["switchProduct+reconcile"],
       "owner": "kiorly-account/apps/kiorly-site",
-      "tests": ["commercial.test + commercial-mount + plans 66/66"],
-      "notes": "PR #60 depth/v4-commercial-selection (isolated from #58). Playwright + live lead recalculate UNVERIFIED. [skip ci]."
+      "tests": ["66/66"],
+      "notes": "#60 MERGED. Playwright + AWS lead UNVERIFIED. L6 pending deploy."
     },
     {
       "id": "W-SECTOR-CALCULATORS",
       "name": "Per-sector ROI calculators",
       "highestImplementation": "L4",
       "highestEvidenced": "L2",
-      "path": ["six sector forms → conservative/expected/optimistic → recovered vs contribution vs cash → break-even; sector change resets clinic fields"],
+      "path": ["six sector forms → break-even"],
       "owner": "kiorly-account/apps/kiorly-site",
-      "tests": ["sector-roi.test + roi.test 18/18"],
-      "notes": "PR #61 off try-receipt base; commercial selection untouched. Playwright T24 not re-run; pharmacy margin-only (no cash-lag model)."
+      "tests": ["18/18"],
+      "notes": "#61 MERGED. Playwright T24 UNVERIFIED."
     },
     {
       "id": "W-TRUST-LEGAL",
       "name": "Trust / status / support / privacy publishability",
       "highestImplementation": "L1",
       "highestEvidenced": "L0",
-      "path": ["public pages → verified facts only; owners for unpublished legal"],
-      "owner": "kiorly-account legal.ts + ops",
+      "path": ["legal owners; unknown health"],
+      "owner": "kiorly-account",
       "tests": ["T15"],
-      "notes": "PR #58 adds owners/status/support scaffolding; formal privacy/terms still gated on counsel."
+      "notes": "Formal privacy/terms counsel-gated."
     }
   ],
   "acceptance": {
-    "T01": "FIXTURE_TESTED PR #191 web + #199 launch-interest withdraw/dedupe/mock gate; L6 blocked on deploy",
-    "T14": "DISCOVERED COMPAT_PINS.md; namespace skew @kiorex vs @kiorly; Clinic INTEGRITY_MISMATCH",
-    "T17": "FIXTURE_TESTED PR #60 66/66; Playwright+AWS lead UNVERIFIED",
-    "T21": "FIXTURE_TESTED local guided",
-    "T25": "FIXTURE_TESTED local guided PR #58",
-    "T26": "FIXTURE_TESTED PR #61 18/18; Playwright T24 UNVERIFIED",
-    "booking.L3": "FIXTURE_TESTED PR #182 kx04 4/4 tip 247c533f",
-    "J01": "UNTESTED this session; path documented"
+    "T01": "FIXTURE #191+#199; L6 blocked",
+    "T14": "DISCOVERED COMPAT_PINS.md",
+    "T17": "MERGED #60 66/66; Playwright UNVERIFIED",
+    "T21": "FIXTURE #62 29/29 OPEN",
+    "T25": "MERGED #58; L6 pending deploy",
+    "T26": "MERGED #61 18/18",
+    "booking.L3": "FIXTURE #182",
+    "J01": "BLOCKED TEST auth/flags"
   }
 }
