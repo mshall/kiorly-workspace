@@ -166,6 +166,7 @@ P0 (reconciled 8 Dec 2026 in Final Product Depth): **G-P0-01 / G-P0-02 / G-P0-03
 
 ## 12. Decisions and sessions log (newest first; details in the files named)
 
+- **13 Dec 2026 — V4 integration merge wave + kx-test deploy push (AI excluded).** Product PRs merged per matrix; workspace V4 folder `a60b9d8` on `main`; account/marketplace Deploy dispatched post-CI. Clinic #182 on `main` (additive `OpsDailyClose` only; `clinic.ops_depth_v4` OFF). Enablement **NO-GO** until smoke in `READINESS_AR.md`.
 - **13 Dec 2026 — Control Center matrix refresh 28 (docs) — #196 MERGED tip `6a8ea996`.** Marketplace squashed [#196](https://github.com/mshall/kiorly-marketplace/pull/196) (`ci` `49133400002` **SUCCESS**); tip `ci` `49138357201` **in progress**. #205 rebased to `e84dc814` on `6a8ea996` (CI queued). Merge wave: #205 → #206 → #201/#207/#203/#204 (latter four **13/13** on heads). Newest tip-`DEPLOYED_TEST` still `5a8d8b95`. Founder blocks unchanged.
 - **13 Dec 2026 — Control Center matrix refresh 27 (docs) — tip HTTP smoke + #201 ledger `8ee60eb0`.** Superseded by refresh 28 (#196 merged).
 - **13 Dec 2026 — Control Center matrix refresh 26 (docs) — tip `5a8d8b95` DEPLOYED_TEST.** Tip Deploy `49132977455` **SUCCESS** → tip-`CI_VERIFIED` + tip-`DEPLOYED_TEST` (R-13/SUP-007 on kx-test). Superseded for HTTP smoke / #201 ledger by refresh 27.
