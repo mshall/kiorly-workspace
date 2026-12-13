@@ -5,6 +5,7 @@
   "evidenceLadderNote": "highestImplementation vs highestEvidenced kept separate; UNKNOWN when proof missing",
   "openPrs": [
     "https://github.com/mshall/kiorly-account/pull/58",
+    "https://github.com/mshall/kiorly-account/pull/60",
     "https://github.com/mshall/kiorly-marketplace/pull/191",
     "https://github.com/mshall/kiorly-clinic/pull/182",
     "https://github.com/mshall/kiorly-workspace/pull/146"
@@ -51,14 +52,14 @@
     {
       "id": "W-COMMERCIAL-SELECTION",
       "name": "Atomic product/plan selection on pricing",
-      "highestImplementation": "UNKNOWN",
-      "highestEvidenced": "UNKNOWN",
+      "highestImplementation": "L4",
+      "highestEvidenced": "L2",
       "path": [
-        "pricing URL → selection object → summary/CTA → quote/lead payload"
+        "pricing tab → switchProduct+reconcile → summary/URL/draft/commercialNow; visible tab wins stale plan"
       ],
       "owner": "kiorly-account/apps/kiorly-site",
-      "tests": ["T17 in flight"],
-      "notes": "Historical nursing/clinic Solo leak; agent implementing atomic invalidate."
+      "tests": ["commercial.test + commercial-mount + plans 66/66"],
+      "notes": "PR #60 depth/v4-commercial-selection (isolated from #58). Playwright + live lead recalculate UNVERIFIED. [skip ci]."
     },
     {
       "id": "W-SECTOR-CALCULATORS",
@@ -83,7 +84,7 @@
   ],
   "acceptance": {
     "T01": "FIXTURE_TESTED PR #191; L6 blocked on deploy",
-    "T17": "IN_PROGRESS agent a4dea86f",
+    "T17": "FIXTURE_TESTED PR #60 66/66; Playwright+AWS lead UNVERIFIED",
     "T21": "FIXTURE_TESTED local guided",
     "T25": "FIXTURE_TESTED local guided PR #58",
     "T26": "IN_PROGRESS agent 7e917004",
