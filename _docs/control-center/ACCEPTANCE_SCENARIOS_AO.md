@@ -18,7 +18,7 @@
 | I | Regional Isolation | FIXTURE_TESTED + LOCAL_E2E_TESTED | `FORBIDDEN_COUNTRY` for SA; role-scoped since #133; no header ⇒ no check (R-06) |
 | J | Control Center Outage / kill switch | FIXTURE_TESTED (predicate) | Kill switch covers CC endpoints only (R-13) |
 | K | Provider License Expiry | REUSE | Code label `REUSE`; JIT cannot mint clinical roles |
-| L | Multi-Role Administrator | FIXTURE_TESTED (predicate) | `FORBIDDEN_MIXED_ROLES`; per-seat country assignment not built |
+| L | Multi-Role Administrator | FIXTURE_TESTED (predicate) | `FORBIDDEN_MIXED_ROLES`. Per-seat countries **BUILT** on Passport #56 (EG for department seats, `*` for governance). Second-market seat rows are founder-blocked |
 | M | Legacy Migration | FIXTURE_TESTED + LOCAL_E2E_TESTED (dry-run) | No apply path (R-17) |
 | N | Configuration Rollback | PARTIAL | Simulate is pure; no rollback exercised |
 | O | Provider Data Export | PARTIAL | Existing export modules REUSE; no CC export SoR |
