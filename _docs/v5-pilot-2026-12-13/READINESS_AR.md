@@ -22,7 +22,7 @@
 | تموضع البيئات | TEST = AWS `eu-central-1`؛ إنتاج مصر هواوي **معطّل**؛ الإمارات `me-central-1` **معطّل**؛ السعودية **رفض** | `PLACEMENT.md` |
 | جرد أسماء Kiorex | حصر خفيف بدون إعادة تسمية جماعية | `KIROEX_ALIASES.md` |
 | Keycloak | طلب مفتوح على Passport لـ TEST فقط — **ممنوع الدمج/التحويل** حسب تعليمات المؤسس | [account #64](https://github.com/mshall/kiorly-account/pull/64) **غير مدمج** |
-| موجات 4–7 (موازية) | هوية [#65](https://github.com/mshall/kiorly-account/pull/65) تسعير اقتباس فقط؛ [#66](https://github.com/mshall/kiorly-account/pull/66) تحقق K01–K20 على fixtures محلية **UNVERIFIED** لـ TEST؛ عمق صيدلية/مختبر/أشعة/أسنان + نسخة طلب السوق — طلبات **مفتوحة**، أعلام **OFF** | `LLM_HANDOFF.md` §11 |
+| موجات 1–7 (مغلقة في الدمج) | عيادة [#183–#186](https://github.com/mshall/kiorly-clinic/pull/186) `5c37f046` **CI_VERIFIED**؛ حساب [#65](https://github.com/mshall/kiorly-account/pull/65)+[#66](https://github.com/mshall/kiorly-account/pull/66) `0738b8e4`؛ صيدلية/مختبر/أشعة/أسنان مدمجة؛ سوق [#204](https://github.com/mshall/kiorly-marketplace/pull/204)+#206–#210 `d806f694`. Keycloak [#64](https://github.com/mshall/kiorly-account/pull/64) **مفتوح**. أعلام **OFF**. K01–K20 و J01 1–21 على TEST **UNVERIFIED** | `LLM_HANDOFF.md` §11 |
 
 **K01–K20:** خريطة fixtures فقط — **ليست** PASS على AWS TEST ولا تفتح الإنتاج.
 
@@ -32,9 +32,9 @@
 
 | المستودع | طرف `main` | ماذا ثبت | ماذا لم يثبت |
 |---|---|---|---|
-| حساب / Passport / موقع الأعمال | `c0f37109…` | `ci` نجاح؛ Deploy kx-test `49142886643` **نجاح** → **`DEPLOYED_TEST` لهذا الـ SHA** | MFA موقّع؛ Keycloak |
-| السوق | `82ee2fae…` | الطرف موجود على GitHub | `ci` في الطابور؛ Deploy **معلّق** — **ليس** `DEPLOYED_TEST` للطرف |
-| العيادة | `f389a26a…` | دمج تسمية #181 مع `[skip ci]` | **لا** Deploy AWS لهذا الـ SHA — **لا تخترع** `DEPLOYED_TEST` |
+| حساب / Passport / موقع الأعمال | `0738b8e4…` | #65+#66 **مدمجة** و`ci` أخضر | أحدث **`DEPLOYED_TEST`** ما زال `c0f37109`؛ MFA؛ Keycloak #64 |
+| السوق | `d806f694…` | #204+#206–#210 **مدمجة** | أحدث **`DEPLOYED_TEST`** ما زال `5a8d8b95` |
+| العيادة | `5c37f046…` | #183–#186 **مدمجة** وCI أخضر؛ العلم `clinic.ops_depth_v4` **OFF**؛ البذرة تراكمية | Deploy AWS لهذا الطرف **UNVERIFIED** — **لا** `DEPLOYED_TEST` |
 | مساحة العمل | `5953933d…` | وثائق | لا نشر منتج |
 
 صفحات بلا تسجيل: `business.test.kiorly.com/ar/` و`/ar/try/` و`test.kiorly.com/ar` أعادت HTTP **200**. Passport أعاد **302**. هذا يثبت أن المضيف يجيب، **لا** يثبت رحلة المال 500/300+200 ولا J01.
