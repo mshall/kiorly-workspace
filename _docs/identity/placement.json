@@ -1,0 +1,20 @@
+{
+  "$comment": "Canonical copy of kiorly-account/config/placement.json. Change both in the same programme. Binding 13 Dec 2026.",
+  "schemaVersion": 1,
+  "updated": "2026-12-13",
+  "unknownTarget": "deny",
+  "hosted_test": {
+    "provider": "aws",
+    "targetRef": "existingApprovedAwsTest",
+    "accountId": "990597228737",
+    "region": "eu-central-1",
+    "productionDataAllowed": false,
+    "huaweiForbidden": true
+  },
+  "local": { "provider": "workstation", "productionDataAllowed": false },
+  "production": {
+    "EG": { "provider": "huawei", "region": "af-north-1", "enabled": false, "approvalRequired": true, "awsForbidden": true },
+    "AE": { "provider": "aws", "region": "me-central-1", "enabled": false, "approvalRequired": true, "inheritFromTestAccountForbidden": true },
+    "SA": { "provider": null, "region": null, "enabled": false, "approvalRequired": true }
+  }
+}
