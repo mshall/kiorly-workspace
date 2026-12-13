@@ -1,7 +1,7 @@
 # Egypt Pilot — Control Center P0 checklist
 
 Classify: READY | PARTIALLY READY | NOT READY | BLOCKED.  
-Updated after foundation merge (marketplace #124, workspace #118) + continuation wave. **13 Dec 2026:** downgraded to match [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md) (authoritative). Nothing below is DEPLOYED_TEST: marketplace `main` CI red since #127, Deploy skipped.
+Updated after foundation merge (marketplace #124, workspace #118) + continuation wave. **13 Dec 2026:** downgraded to match [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md) (authoritative). Nothing below is DEPLOYED_TEST: marketplace `main` last completed CI red since #127; tip `dc17404a` (#131 merged) CI still queued (Actions capacity); Deploy skipped.
 
 | P0 item | Class | Notes |
 |---|---|---|
@@ -33,6 +33,6 @@ Updated after foundation merge (marketplace #124, workspace #118) + continuation
 | Platform health dashboards | PARTIALLY READY | Outbox / ops; not full observability embed |
 | Executive dashboard | PARTIALLY READY | `/executive` reuses aggregates; no fabricated GMV/PHI |
 | Account migration dry-run | READY (dry-run) | API + UI; Passport apply BLOCKED until founder |
-| Regression + security tests | NOT READY | A–O = 18 pure predicates + 6 local Playwright, no HTTP-level guard tests (R-14 IN_PROGRESS); main CI red (R-15) |
+| Regression + security tests | NOT READY | Merged: A–O = predicates + 6 Playwright. Open [#140](https://github.com/mshall/kiorly-marketplace/pull/140): real HTTP C/H/J (CI pending, not deployed; R-14 IN_PROGRESS). Tip `dc17404a` local suites PASS; GHA CI still queued (R-15 Actions capacity) |
 
 **Pilot rule:** do not delay Egypt provider pilot for P1/P2 Control Center depth. Ship foundation + REUSE modules first; keep flags OFF for unapproved money/messaging.
