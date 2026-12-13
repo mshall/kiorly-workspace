@@ -109,6 +109,26 @@
       "reason": "Audited temporary raise: package 248 vs 242 during Control Center fitness; shrink before expiry.",
       "owner": "workspace",
       "approvedBy": "founder-cc-leftovers-2026-12-12"
+    },
+    {
+      "id": "NX-V4-PLATFORM-CODEID-2026-12",
+      "repo": "kiorex-platform",
+      "class": "code-identifier",
+      "extraHits": 10,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: code-identifier 306 vs ceiling 300 on marketplace tip during V4/CC wave; shrink in a naming cleanup PR before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-enablement-2026-12-12"
+    },
+    {
+      "id": "NX-V4-DENTAL-CODEID-2026-12",
+      "repo": "kiorly-dental",
+      "class": "code-identifier",
+      "extraHits": 5,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: code-identifier 42 vs ceiling 41; shrink in a naming cleanup PR before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-enablement-2026-12-12"
     }
   ]
 }
