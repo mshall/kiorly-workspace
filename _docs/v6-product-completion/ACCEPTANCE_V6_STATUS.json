@@ -1,11 +1,11 @@
 {
   "programme": "v6-product-completion",
-  "asOf": "2026-12-14T05:05:00+04:00",
+  "asOf": "2026-12-14T05:30:00+04:00",
   "aiInScope": false,
   "controlCenterTouched": false,
   "productionQualified": false,
   "pilotConnected": "NO-GO",
-  "summary": "Engineering maxed on in-scope P0/P1. DEPLOYED_TEST: marketplace 837b0e30, account 1e5400b, rad 8fc2fa8, dental 73b939a. Clinic AWS + J01 full + Gate D remain founder/external.",
+  "summary": "Engineering maxed on in-scope P0/P1. DEPLOYED_TEST: marketplace 837b0e30, account 1e5400b, pharmacy dc382ba, lab a7e2042, rad 8fc2fa8, dental 73b939a. Clinic AWS + J01 full + Gate D remain founder/external.",
   "products": {
     "Clinic": {
       "tip": "cb54e4de",
@@ -21,9 +21,10 @@
       "deployedAws": "UNVERIFIED ([skip ci]; founder deploy auth required)"
     },
     "Pharmacy": {
-      "tip": "595b631",
-      "highlights": ["profit-center quote/transfer/stockout", "migration-order stockout", "check-invoice-duplicate advisory HTTP"],
-      "ci": "PENDING_Actions"
+      "tip": "dc382ba",
+      "highlights": ["profit-center quote/transfer/stockout", "migration-order stockout", "check-invoice-duplicate advisory HTTP + OpenAPI"],
+      "ci": "CI_VERIFIED",
+      "deployedTest": "DEPLOYED_TEST dc382ba (Actions 49190790309 SUCCESS)"
     },
     "Radiology": {
       "tip": "8fc2fa8",
