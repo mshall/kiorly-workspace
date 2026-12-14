@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T02:27:26Z",
+  "updatedAt": "2026-12-14T02:28:50Z",
   "policy": "Auto-merge eligible PRs after required checks; never bypass protection; no self-approve when independent review required",
   "baselineTips": {
     "kiorly-clinic": "c36a16b4745e8b6a642a9c5335ca5c940a7f279e",
@@ -51,26 +51,56 @@
       "mergeCommit": "df841bf1e2e2431f8409c7785071b1cd16451f7e",
       "url": "https://github.com/mshall/kiorly-radiology/pull/24",
       "agent": 6
+    },
+    {
+      "repo": "mshall/kiorly-clinic",
+      "pr": 191,
+      "title": "feat(enterprise): org hierarchy, policies, approval hooks",
+      "mergedAt": "2026-12-14T02:27:54Z",
+      "mergeCommit": "5955d03a447de6edc6887ca0c371e3854824ccdc",
+      "url": "https://github.com/mshall/kiorly-clinic/pull/191",
+      "agent": 3
+    },
+    {
+      "repo": "mshall/kiorly-pharmacy",
+      "pr": 28,
+      "title": "feat(pharmacy): enterprise \u00a727 mandatory Rx and procurement match queue",
+      "mergedAt": "2026-12-14T02:28:00Z",
+      "mergeCommit": "5ef047f890c9796f06512a8a63763ba55005678f",
+      "url": "https://github.com/mshall/kiorly-pharmacy/pull/28",
+      "agent": 5
+    },
+    {
+      "repo": "mshall/kiorly-marketplace",
+      "pr": 235,
+      "title": "fix(web): V6 search recent-opt-in persistence",
+      "mergedAt": "2026-12-14T02:28:04Z",
+      "mergeCommit": "41ec8c27af36f18da417e3f678d760f19dbac343",
+      "url": "https://github.com/mshall/kiorly-marketplace/pull/235",
+      "agent": 8
+    },
+    {
+      "repo": "mshall/kiorly-lab",
+      "pr": 21,
+      "title": "feat(plans): FINAL-017 Lab billing-projection partner read",
+      "mergedAt": "2026-12-14T02:27:19Z",
+      "mergeCommit": "1a820773599daf073540c2db247d3881751cd9eb",
+      "url": "https://github.com/mshall/kiorly-lab/pull/21",
+      "agent": 1
     }
   ],
   "open": [
     {
       "repo": "mshall/kiorly-clinic",
-      "pr": 187,
-      "title": "FINAL-017 Clinic/Nurse billing-projection",
-      "blocker": "no checks reported on branch"
+      "pr": 190,
+      "title": "patient CRM lifecycle segments",
+      "blocker": "CI pending \u2014 merge when green"
     },
     {
       "repo": "mshall/kiorly-clinic",
-      "pr": 178,
-      "title": "schedule-change overlap guard",
-      "blocker": "CONFLICTING"
-    },
-    {
-      "repo": "mshall/kiorly-lab",
-      "pr": 21,
-      "title": "FINAL-017 Lab billing-projection",
-      "blocker": "CI in progress"
+      "pr": 192,
+      "title": "nursing \u00a730.1 scenario",
+      "blocker": "CI pending \u2014 merge when green"
     }
   ],
   "blocked": []
