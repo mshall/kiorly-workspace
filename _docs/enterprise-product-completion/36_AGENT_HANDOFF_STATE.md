@@ -29,8 +29,8 @@
 | 5 | Pharmacy, inventory, procurement | LAUNCHED |
 | 6 | Laboratory + Radiology | ACTIVE — §28/§29 FIXTURE_TESTED slices on feat branches |
 | 7 | Nursing, workforce, home healthcare | LAUNCHED |
-| 8 | Patient experience, CRM, business websites | LAUNCHED |
-| 9 | Interoperability, data governance, integrations | LAUNCHED |
+| 8 | Patient experience, CRM, business websites | **DELIVERED (14 Dec)** — V6 web on `main` (`837b0e30`); search prefs [PR #235](https://github.com/mshall/kiorly-marketplace/pull/235); CRM [PR #190](https://github.com/mshall/kiorly-clinic/pull/190); business calc `1e5400b` **FIXTURE_TESTED**; reports `18_` / `19_` |
+| 9 | Interoperability, data governance, integrations | DELIVERED (MPI lineage + interop scaffolds; flags OFF) |
 | 10 | E2E, reliability, release verification | ACTIVE — J01 matrix + TEST plan (`23_`, `24_`, `27_`, `scripts/j01-aws-test-plan.sh`) |
 
 ## Baseline tips (Wave 0 start)
@@ -42,7 +42,7 @@
 | kiorly-lab | `a7e2042` | main |
 | kiorly-radiology | `48f8877` | main |
 | kiorly-dental | `c9a4824` | main |
-| marketplace (platform) | `837b0e30` | v6/p1-patient-web |
+| marketplace (platform) | `92424682` | main (+ PR #235 search prefs) |
 | account | `fc4e4c7` | depth/v5-identity-verify |
 
 ## Immediate Wave 0/1 priorities
