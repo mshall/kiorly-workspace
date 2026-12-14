@@ -18,12 +18,12 @@
 | Auto-deploy eligible releases to AWS TEST | YES |
 | Concurrent isolated agents / worktrees | YES |
 
-## Orchestrator snapshot (2026-12-14T09:35Z / local 13:35 GST)
+## Orchestrator snapshot (2026-12-14T09:40Z)
 
 | Repo | Main tip | Notes |
 |---|---|---|
-| kiorly-clinic | `aa64ccd4` (#197) | AWS Deploy **SUCCESS** run 49204282852 |
-| Open PRs | #190 CRM, #192 nursing, #194 MPI, #195 migration | All CI-red vs pre-#197 base; rebasing |
+| kiorly-clinic | `35779825` (#198 R01–R04 + #190 CRM + #192 nursing) | AWS Deploy **in progress** run 49256008967 |
+| Open PRs | #194 MPI, #195 migration | #190 **MERGED** `49d91b56`; #192 **MERGED** `725bbc6a` |
 | Closed ≠ merged | #193 interop | Recover into MPI / follow-up |
 | Conflicting | #178 reschedule guard | Separate; not Wave 1 critical |
 
@@ -31,19 +31,16 @@
 
 | ID | Location | Defect |
 |---|---|---|
-| R01 | `financial-integrity.core.ts` `recoveryNetAndDue` | Outstanding uses arrival-order `Map`; collected uses fold |
-| R02 | `recovery-queue.core.ts` `monthlyImpactMinor` | Cross-currency numeric sum |
-| R03 | `balanceDueMinor` | `max(potential, booked)` creates false receivable |
-| R04 | fold vs consumers | Conflicts detected but totals can finalize silently |
+| R01–R04 | recovery + financial-integrity cores | **FIXED** on main `#198` `35779825` (FIXTURE_TESTED) |
 | R05–R07 | `csv-import.core.ts` | Extra columns / empty name / malformed quote accepted |
 
 ## Concurrent agent roster (this session)
 
 | Agent | Focus | Status |
 |---|---|---|
-| FIN | R01–R04 financial integrity PR | RUNNING |
-| CRM | Rebase/fix/automerge #190 | PUSHED 05326547 (rebased on origin/main ce63827c; PL-04 policy + module-contexts + clinic.patient_crm_v1 flag + AppModule wiring; FIXTURE_TESTED 499 targeted unit tests, tsc clean); CI pending on GitHub Actions; gh auto-merge refused (repo allow_auto_merge=false, main unprotected) - squash-merge manually when green |
-| NURSE | Rebase/fix/automerge #192 | RUNNING |
+| FIN | R01–R04 financial integrity PR | **MERGED** #198 |
+| CRM | #190 patient CRM | **MERGED** `49d91b56` ([CRM](6b0d55e0-f726-45f7-8a38-794e38e3918c) rebase/fix; manual squash — no `allow_auto_merge`) |
+| NURSE | #192 nursing | **MERGED** `725bbc6a` |
 | MPI | Rebase/fix/automerge #194 + recover #193 | RUNNING |
 | MIG | Rebase/fix/automerge #195 + CSV R05–R07 | RUNNING |
 | J01 | Expand j01-aws-test-plan beyond smoke | RUNNING |
@@ -53,8 +50,8 @@
 
 ## Immediate priority order
 
-1. Land financial integrity PR (R01–R04) → merge → deploy
-2. Rebase open Clinic PRs onto `aa64ccd4` → CI green → automerge (dependency: shared registry already on main)
+1. ~~Land financial integrity PR~~ → watch Deploy on `35779825`
+2. Finish #194 / #195; squash-merge when CI green (`allow_auto_merge=false` on clinic repo)
 3. Migration CSV strict validation + materialisation (#195)
 4. J01 real journey orchestration (R20)
 5. Public UX / Business enrollment (R11–R15)

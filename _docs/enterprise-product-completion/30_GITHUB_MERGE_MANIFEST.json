@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T03:12:11Z",
+  "updatedAt": "2026-12-14T09:40:00Z",
   "policy": "Auto-merge eligible PRs after required checks; never bypass protection; exclude Control Center / IdP / AI per programme charter",
   "baselineTips": {
     "kiorly-clinic": "c36a16b4",
@@ -9,7 +9,7 @@
     "kiorly-dental": "c9a4824"
   },
   "currentMainTips": {
-    "mshall/kiorly-clinic": "ce63827c",
+    "mshall/kiorly-clinic": "35779825",
     "mshall/kiorly-pharmacy": "8a6c0270",
     "mshall/kiorly-lab": "1a820773",
     "mshall/kiorly-radiology": "df841bf1",
@@ -76,17 +76,39 @@
       "title": "V6 search recent-opt-in persistence",
       "mergeCommit": "41ec8c27",
       "agent": 8
-    }
-  ],
-  "open": [
+    },
     {
       "repo": "mshall/kiorly-clinic",
       "pr": 197,
-      "head": "a4478933",
       "title": "PL-04 enterprise_org EntitlementGuard",
-      "blocker": "CI in progress",
-      "priority": 0
+      "mergeCommit": "aa64ccd4",
+      "ci": "SUCCESS",
+      "agent": 3
     },
+    {
+      "repo": "mshall/kiorly-clinic",
+      "pr": 192,
+      "title": "nursing §30.1",
+      "mergeCommit": "725bbc6a",
+      "agent": 7
+    },
+    {
+      "repo": "mshall/kiorly-clinic",
+      "pr": 190,
+      "title": "patient CRM lifecycle segments",
+      "mergeCommit": "49d91b56",
+      "note": "Squash-merged after [CRM](6b0d55e0-f726-45f7-8a38-794e38e3918c) rebase/fix; repo allow_auto_merge=false",
+      "agent": 8
+    },
+    {
+      "repo": "mshall/kiorly-clinic",
+      "pr": 198,
+      "title": "R01–R04 financial integrity",
+      "mergeCommit": "35779825",
+      "agent": 2
+    }
+  ],
+  "open": [
     {
       "repo": "mshall/kiorly-clinic",
       "pr": 195,
@@ -104,32 +126,15 @@
       "blocker": "CI after rebase",
       "priority": 2,
       "agent": 9
-    },
-    {
-      "repo": "mshall/kiorly-clinic",
-      "pr": 192,
-      "head": "4fb013a1",
-      "title": "nursing \u00a730.1",
-      "blocker": "CI after rebase",
-      "priority": 3,
-      "agent": 7
-    },
-    {
-      "repo": "mshall/kiorly-clinic",
-      "pr": 190,
-      "head": "05326547",
-      "title": "patient CRM",
-      "blocker": "CI running on rebased head (aa64ccd4+ ce63827c base); PL-04 policy, module-contexts, FF01 flag key, AppModule wiring fixed; auto-merge NOT available: repo allow_auto_merge=false; merge manually after CI green",
-      "priority": 4,
-      "agent": 8
     }
   ],
   "agent1Actions": {
     "attemptedMerge": [
       "kiorly-pharmacy#27",
-      "kiorly-lab#21"
+      "kiorly-lab#21",
+      "kiorly-clinic#190"
     ],
-    "result": "Already merged by siblings",
-    "confirmed": "Clinic c36a16b4 Deploy to AWS SUCCESS run 49193387287"
+    "result": "190/192/198 merged; deploy in progress on 35779825 run 49256008967",
+    "confirmed": "Clinic main 35779825; #190 CRM 49d91b56 included"
   }
 }
