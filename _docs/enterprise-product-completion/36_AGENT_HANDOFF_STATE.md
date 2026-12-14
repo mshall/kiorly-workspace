@@ -1,0 +1,65 @@
+# Enterprise Product Completion — Agent Handoff State
+
+**Programme:** Kiorly Enterprise Product Completion & Commercial Excellence (V7→V10→Commercial V1.0)  
+**Started:** 2026-12-14  
+**Wave:** 0 (Discovery) → concurrent Wave 1 integrity where independent  
+**Market:** Egypt primary; AWS TEST eu-central-1 only for deploy  
+**Exclusions:** AI, Control Center, IdP switching, production deploy, Huawei EG prod changes
+
+## Founder decisions locked (2026-12-14)
+
+| Decision | Authorization |
+|---|---|
+| Deploy push without `[skip ci]` for eligible TEST ships | YES |
+| Enable `clinic.ops_depth_v4` on synthetic TEST tenants | YES |
+| Patient CSV row materialisation | YES |
+| Full J01 01–21 on AWS TEST | YES |
+| Remaining V6/enterprise items in master prompt | YES |
+| Auto-merge eligible PRs after required checks | YES |
+| Auto-deploy eligible releases to AWS TEST | YES |
+
+## Agent roster
+
+| Agent | Responsibility | Status |
+|---|---|---|
+| 1 | Programme orchestration, GitHub merge, AWS TEST deploy | ACTIVE |
+| 2 | Financial engine, accounting, compensation | **Wave 1 L2 cores** — `feat/enterprise-financial-ledger` (reports 09/10/12) |
+| 3 | Enterprise org, policies, workflows | LAUNCHED |
+| 4 | Clinic + Dental | LAUNCHED |
+| 5 | Pharmacy, inventory, procurement | LAUNCHED |
+| 6 | Laboratory + Radiology | LAUNCHED |
+| 7 | Nursing, workforce, home healthcare | LAUNCHED |
+| 8 | Patient experience, CRM, business websites | LAUNCHED |
+| 9 | Interoperability, data governance, integrations | LAUNCHED |
+| 10 | E2E, reliability, release verification | LAUNCHED |
+
+## Baseline tips (Wave 0 start)
+
+| Repo | Tip | Branch |
+|---|---|---|
+| kiorly-clinic | `c36a16b4` | main (AWS Deploy SUCCESS) |
+| kiorly-pharmacy | `8de11a2` | main |
+| kiorly-lab | `a7e2042` | main |
+| kiorly-radiology | `48f8877` | main |
+| kiorly-dental | `c9a4824` | main |
+| marketplace (platform) | `837b0e30` | v6/p1-patient-web |
+| account | `fc4e4c7` | depth/v5-identity-verify |
+
+## Immediate Wave 0/1 priorities
+
+1. Capability register + maturity matrix scaffolding
+2. Patient CSV materialisation (Clinic Migration Center)
+3. Synthetic TEST flag enable for `clinic.ops_depth_v4`
+4. J01 01–21 TEST harness execution plan + first runnable steps
+5. Financial order-independence / revenue recovery verification
+6. Vertical CI green → merge → kx-test deploy where pending
+
+## Hard rules (all agents)
+
+- CI only on GitHub Actions (no local `ci:test` unless founder one-time ask)
+- Additive Prisma migrations only; no production patient/S3 wipe
+- Never merge patients on phone alone; no placeholder-phone auto-merge
+- No AI features; no Control Center edits; no IdP switch
+- AWS TEST only; no production / Huawei deploy
+- Evidence labels only (BUILT / FIXTURE_TESTED / DEPLOYED_TEST / UNVERIFIED…)
+- Update this file + capability register after each meaningful delivery
