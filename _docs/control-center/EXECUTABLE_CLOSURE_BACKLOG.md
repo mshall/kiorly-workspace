@@ -3,7 +3,7 @@
 **Status of this file:** executable residual backlog for the Control Center programme after the residual PR wave closed.  
 **Where this file and [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md) disagree on tip/CI/Deploy facts, the matrix wins after re-verify; where either disagrees with code, code wins.**  
 **Canonical ID → title meanings (FINAL-001):** [`CANONICAL_REQUIREMENTS.md`](./CANONICAL_REQUIREMENTS.md) (+ [`CANONICAL_REQUIREMENTS.yaml`](./CANONICAL_REQUIREMENTS.yaml)). Tip/CI evidence tables in this file remain owned by matrix refresh / PR [#167](https://github.com/mshall/kiorly-workspace/pull/167) — do **not** wipe them when remapping titles; historical alternate meanings live under `HIST-*` (see §HIST below).  
-**Verified:** 14 Dec 2026 ~09:44 Europe/Madrid (UTC+1) — matrix **refresh 126**: Marketplace tip **`ca526a30` tip-`DEPLOYED_TEST`** — tip CI [`49241204670`](https://github.com/mshall/kiorly-marketplace/actions/runs/49241204670) **SUCCESS** + Deploy [`49245085024`](https://github.com/mshall/kiorly-marketplace/actions/runs/49245085024) **SUCCESS** (#229 MERGED; **flag OFF**). Prior tip **`ec4d2766` tip-`DEPLOYED_TEST`**. Workspace #170 MERGED tip **`ffe031d3`**; evidence follow-up [#171](https://github.com/mshall/kiorly-workspace/pull/171) rebased onto `ffe031d3`. Clinic/Pharmacy/Lab/Account tip-`DEPLOYED_TEST`. Never #64. FINAL-001 [#168](https://github.com/mshall/kiorly-workspace/pull/168) **MERGED**.
+**Verified:** 14 Dec 2026 ~09:44 Europe/Madrid (UTC+1) — matrix **refresh 126**: Marketplace tip **`ca526a30` tip-`DEPLOYED_TEST`** — tip CI [`49241204670`](https://github.com/mshall/kiorly-marketplace/actions/runs/49241204670) **SUCCESS** + Deploy [`49245085024`](https://github.com/mshall/kiorly-marketplace/actions/runs/49245085024) **SUCCESS** (#229 MERGED; **flag OFF**). Prior tip **`ec4d2766` tip-`DEPLOYED_TEST`**. Workspace #170 MERGED tip **`ffe031d3`**; evidence follow-up [#171](https://github.com/mshall/kiorly-workspace/pull/171) rebased onto `ffe031d3`. Clinic/Pharmacy/Lab/Account tip-`DEPLOYED_TEST`. Never #64; FINAL-016 held. **WS6** [`WS6_RELEASE_QUALIFICATION_2026-12-14.md`](./WS6_RELEASE_QUALIFICATION_2026-12-14.md). FINAL-001 [#168](https://github.com/mshall/kiorly-workspace/pull/168) **MERGED**.
 **Companion:** [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md) (authoritative tip ledger + R/MP/SUP rows).
 
 ## Non-negotiable programme statement
@@ -775,6 +775,8 @@ Residual MATRIX_CROSSWALK OPS hubs remain CLOSED on tip under **HIST-OPS-04..07*
 
 # 8. Acceptance scenarios A–Z
 
+**WS6 tip-`DEPLOYED_TEST` snapshot (14 Dec 2026):** [`WS6_RELEASE_QUALIFICATION_2026-12-14.md`](./WS6_RELEASE_QUALIFICATION_2026-12-14.md) vs marketplace **`ca526a30`**. Tip Deploy ≠ `SIGNED_IN_VERIFIED` / `PRODUCTION_QUALIFIED`.
+
 ## A–O (founder mega-brief §40) — authoritative harness: ACCEPTANCE_SCENARIOS_AO.md
 
 | Letter | Name | Status | Remaining | Gate |
@@ -809,6 +811,8 @@ Programme text says **A–Z**. Letters **P–Z** are not specified in-repo; trac
 ---
 
 # 9. Identity K01–K20
+
+**WS6:** hosted rows remain **UNVERIFIED** — see [`WS6_RELEASE_QUALIFICATION_2026-12-14.md`](./WS6_RELEASE_QUALIFICATION_2026-12-14.md).
 
 Source: `kiorly-account` `config/identity-k-suite.json` @ tip `0738b8e4` (**CI_VERIFIED** + tip-**DEPLOYED_TEST**).  
 **All `awsTestStatus=UNVERIFIED`. Mapping ≠ PASS.**
