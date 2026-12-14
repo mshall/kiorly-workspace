@@ -34,7 +34,7 @@ jobs:
           for r in kiorex-contracts kiorex-platform kiorex-account kiorly-pharmacy kiorly-lab kiorly-radiology kiorly-dental kiorly kiorex-patient-identity kiorex-erx-core; do
             git clone --quiet --depth 1 "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/$r.git" "$r" || { echo "::warning::could not clone $r (the read token has no access to it)"; echo "$r" >> ../missing-repos.txt; }
           done
-          git clone --quiet --depth 1 --branch kiorex "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/kiorly-clinic.git" clinics-management || { echo "::warning::could not clone clinics-management"; echo clinics-management >> ../missing-repos.txt; }
+          git clone --quiet --depth 1 --branch kiorex "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/kiorly-clinic.git" clinics-management             || git clone --quiet --depth 1 "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/kiorly-clinic.git" clinics-management             || { echo "::warning::could not clone clinics-management"; echo clinics-management >> ../missing-repos.txt; }
           # optional (naming and compatibility gates skip them when absent): a token without access to these is a warning, never a failure
           for r in kiorex-pay-contract kiorex-health-twin; do
             git clone --quiet --depth 1 "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/$r.git" "$r" || echo "::warning::optional repository $r could not be cloned (its naming and package checks are skipped)"

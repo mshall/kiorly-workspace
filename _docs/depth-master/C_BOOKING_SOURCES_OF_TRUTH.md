@@ -19,6 +19,8 @@ The advertised "five minutes": default of both clocks is 5, so the copy is true 
 Booking (`booking-state.ts`, KX-03 section 05): INTENT -> HELD -> PENDING_CLINIC | CONFIRMED -> CHECKED_IN -> COMPLETED; HELD/PENDING_CLINIC -> EXPIRED; CONFIRMED/PENDING_CLINIC -> CANCELLED | NO_SHOW; terminal states have no exits.
 Payment: CREATED -> AUTHORIZED -> CAPTURED -> PARTIALLY_REFUNDED -> REFUNDED; CREATED/AUTHORIZED -> VOIDED; CREATED -> FAILED. Capture may now also be claimed from FAILED and VOIDED (the PSP's word that money moved wins, audited as `pay.capture_after_failed` / `pay.capture_after_void`).
 Waitlist offer: OFFERED -> ACCEPTED (claimed first, atomically) | DECLINED | EXPIRED; an ACCEPTED offer without a booking returns to OFFERED on a transient failure and to EXPIRED on SLOT_TAKEN.
+Queue stage (Clinic `AppointmentQueueStage`): WAITING -> CALLED -> IN_EXAM (stamps `examStartedAt`; finalize stamps `examEndedAt`); WAITING | CALLED -> SKIPPED (`skippedAt`, leaves the live queue); SKIPPED -> CALLED by a new Call. A skipped ticket is not counted ahead of anyone and not shown on the waiting-room display.
+Waitlist swap (entry has `replacesBookingId`): only offered slots earlier than the original; accept = Clinic reschedule of the SAME booking (atomic); Clinic refuses -> original untouched, entry back to WAITING; original no longer CONFIRMED -> entry CANCELLED.
 Slot: free -> HELD (`SlotHold`) -> appointment (hold consumed) | lapsed (swept, or replaced under the same reference).
 
 ## Defects found and fixed in this slice
@@ -34,8 +36,8 @@ Slot: free -> HELD (`SlotHold`) -> appointment (hold consumed) | lapsed (swept, 
 
 ## Not done, and why
 
-- Queue estimate: engine, Cairo DST handling, uncertainty and error measurement are built and unit tested; no service or endpoint reads the live queue yet, and the Clinic has no "skipped" stage or actual-start timestamp on the appointment. Patient UI not built. Gated by `clinic.queue_display_v2` (OFF).
-- Waitlist offers for an existing booking (move earlier, original reservation kept until the change succeeds): the waitlist today serves patients without a booking. Not built.
-- Patient cancel after a provider disruption can still be refused by the Clinic's own cancellation window (`CANCELLATION_WINDOW_CLOSED`); the Clinic must cancel (then refund is automatic) or ops intervene. Contract change needed.
+- Queue estimate: wired in Clinic PR (skipped stage, exam start/end times, `GET /marketplace/v1/bookings/:ref/queue-estimate`, staff Skip button) and marketplace pass-through plus booking card, all behind `clinic.queue_display_v2` (OFF). Needs the per-organisation CM12 gate before any patient sees it.
+- Waitlist swap: built (marketplace PR), uses the Clinic's own reschedule so the original reservation is kept until the move succeeds. A swap does not re-take a deposit; the existing booking's deposit carries over.
+- Patient cancel after a provider disruption can still be refused by the Clinic's own cancellation window (`CANCELLATION_WINDOW_CLOSED`); the Clinic must cancel (then refund is automatic) or ops intervene. Contract change proposed as kiorly-contracts PR 9 (docs only, merged); the Clinic and marketplace implementation is not done. Contract change needed.
 - Partial refund by ops and reconciliation of provider settlement are covered by existing suites (PAY-02, PAY-05, scenarios F and H); only the interplay with a dying booking is new here.
 - Gate D and Kiorly Pay live readiness untouched; PSP stays `sandbox-fake`.

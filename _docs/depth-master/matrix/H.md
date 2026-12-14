@@ -1,35 +1,41 @@
-# Depth Master matrix, slice H (AI, Health Twin staging, demo mode, T16), 12 Dec 2026
+# Depth Master matrix, slice H (Health Twin staging, investor demo mode, T16), 12 Dec 2026
 
-Evidence labels: BUILT, FIXTURE_TESTED, LOCAL_VERIFIED, UNVERIFIED, BLOCKED. Nothing here is deployed or enabled. Columns: ID, repo, code ref, status, change, test, result, residual risk.
+Evidence labels: BUILT, FIXTURE_TESTED, LOCAL_VERIFIED, UNVERIFIED, BLOCKED. Nothing here is deployed or enabled.
+
+**AI is excluded by founder V3.** Every section 12 AI row below is "excluded by founder V3": nothing was built, procured, evaluated or planned for it, and nothing depends on it. The AI engine, evaluation fixtures and help assistant built earlier in this slice were removed again (workspace and marketplace PRs of 12 Dec). The assistant that already existed in the marketplace before this programme was not touched.
+
+| ID | Repo | Status | Note |
+|---|---|---|---|
+| 12.01 navigation, reception and onboarding assistance | marketplace | excluded by founder V3 | removed |
+| 12.02 drafts (follow-up, documents, clinician notes, revenue, inventory, branch operations) | workspace | excluded by founder V3 | removed |
+| 12.03 permission-aware retrieval | workspace | excluded by founder V3 | removed |
+| 12.04 approved providers only | workspace; marketplace | excluded by founder V3 | removed |
+| 12.05 Arabic and English evaluation fixtures | workspace | excluded by founder V3 | removed |
+| 12.06 uncertainty and escalation | workspace | excluded by founder V3 | removed |
+| 12.07 cost controls, opt-out, manual fallback | workspace | excluded by founder V3 | removed |
+| 12.08 no clinical decisions, silent financial change or automatic send | workspace | excluded by founder V3 | removed |
+| 12.09 AI metrics | workspace | excluded by founder V3 | removed |
+| T16 assistant unavailable, wrong-context assistant request | workspace | excluded by founder V3 | removed |
+
+## Health Twin (V1 and V2)
 
 | ID | Repo | Code ref | Status | Change | Test | Result | Residual risk |
 |---|---|---|---|---|---|---|---|
-| 12.01 appointment navigation, reception, onboarding assistance first | marketplace; workspace | marketplace `apps/api/src/ai-gateway/assistant/*` (WhatsApp booking assistant, policy, escalation, cost, retention); workspace `platform/engines/receptionist.ts` | partial | `ai-assist.ts` adds the answer kinds NAVIGATION, RECEPTION, ONBOARDING as grounded, permission-scoped answers (`groundedAnswer` is a mock reference responder) | `ai-assist.test.ts` fixtures | FIXTURE_TESTED | No product screen calls it yet |
-| 12.02 auditable drafts: follow-up, documents with source links, clinician notes, revenue discrepancies, inventory | workspace | `platform/engines/ai-assist.ts` `createDraft`, `review`, `release` | partial | Draft lifecycle: every claim needs a retrieved source; reviewer role per kind; approver is the releaser | `ai-assist.test.ts` | FIXTURE_TESTED | Not wired to Clinic, Pharmacy or Finance screens; branch operations drafts not built |
-| 12.03 permission-aware retrieval, minimal data | workspace | `ai-assist.ts` `retrieve` | partial | Tenant, branch, patient, role, consent (E19 ledger) checks; per-purpose field allowlist | `ai-assist.test.ts` | FIXTURE_TESTED | Product must feed real `SourceRecord`s through it |
-| 12.04 approved providers only (mock or sandbox) | workspace; marketplace | `ai-assist.ts` `resolveAssistance`; marketplace `assistant.model.factory.ts` | verified (marketplace gate existed) / partial (engine) | "live" provider refused in the engine; marketplace forces mock when `KIORLY_DEPLOYMENT_MODE` is isolated | unit tests | FIXTURE_TESTED; marketplace factory change LOCAL_VERIFIED by typecheck of touched files only | No real provider contract exists |
-| 12.05 Arabic and English evaluation fixtures | workspace | `platform/test/fixtures/ai-assist-eval.json` (10 cases, 5 AR and 5 EN) scored by `ai-eval.ts` | partial | Grounded, cross-tenant, wrong-role and out-of-scope clinical questions | `ai-assist.test.ts` | FIXTURE_TESTED, 10 of 10 on the mock responder | Marketplace already has 3 booking fixture files and red-team JSONL (verified, not touched). Small set; not a model quality claim |
-| 12.06 uncertainty handling, human escalation | workspace | `createDraft` (NO_PERMITTED_SOURCE, UNSUPPORTED_CLAIMS, LOW_CONFIDENCE at 7000 bps) | partial | Escalated drafts carry the reason | test | FIXTURE_TESTED | Threshold is a default, not calibrated |
-| 12.07 cost controls, opt-out, manual fallback | workspace; marketplace | `resolveAssistance`; marketplace `assistant.cost.service.ts` (verified existing) | partial | Tenant, user and patient opt-out, provider unavailable, budget cap all return MANUAL with a reason | test | FIXTURE_TESTED | UI for opt-out and the manual path not built |
-| 12.08 never clinical decisions, silent financial change, automatic external send | workspace | `release` | partial | CLINICAL_DECISION refused; FINANCIAL_CHANGE refused; clinical and revenue content never sent externally; unapproved drafts release nothing | test | FIXTURE_TESTED | Enforced only where products call `release` |
-| 12.09 metrics: time saved, correction rate, unsupported claims, adoption | workspace | `summarise` | partial | Time saved only from measured baselines (unmeasured counted separately); rates in basis points | test | FIXTURE_TESTED | No measured baselines exist; no dashboard |
-| 12.10 Health Twin V1 educational model: layers, keyboard, reset, pause, 2D/list fallback | health-twin | `src/react/LayerPanel.tsx`, `Stage.tsx` (reset, idle toggle, no-WebGL message with list), `LAYER_EXPLORER.md` | verified (existing, not re-tested here) | none | none this slice | UNVERIFIED for WCAG | Keyboard camera control and a WCAG audit are open in `READINESS.md` |
-| 12.11 Twin V2 region records with source, date, correction history | health-twin | `src/twin/region-records.ts` `recordsForRegion` | partial | New pure view: only authorized records coded to the region; systemic and other people's records excluded; correction history incl. replaced record | `test/region-records.test.ts` 4 tests; typecheck, boundaries and 75 unit tests pass | FIXTURE_TESTED | Not wired; no knee asset (ANATOMY_COVERAGE); vault items carry no anatomy codes, so the marketplace body tab cannot yet filter by region |
-| 12.12 generic anatomy vs sample vs real clearly distinguished | health-twin | `RecordOrigin` groups in `region-records.ts`; existing header in LayerExplorer | partial | Three separate groups, real first | test | FIXTURE_TESTED | UI not built on the new view |
-| 12.13 lazy-load optional graphics; no essential control needs WebGL; BodyParts3D credit visible | health-twin; marketplace | `Stage.tsx` hasWebGL, `i18n.ts` credit, `LayerPanel.tsx` caption; marketplace `features/health-twin` | verified (existing) | none | none this slice | UNVERIFIED in browser this slice | Credit shown in the engine UI; no change |
-| 12.14 defer wearables and V3 | health-twin | none | deferred | none | none | n/a | none |
-| 04.demo Investor demo: persistent label, no external delivery, no production writes, no real reviews or money | workspace; marketplace | `platform/engines/demo-mode.ts` (`guardEffect`, `modeLabel`, `DemoWorkspace`); marketplace `apps/web/src/components/DeploymentModeBanner.tsx`, `apps/api/src/common/deployment-mode.ts` | partial | Mode policy for four modes (unknown fails closed); isolated resettable synthetic workspace with captured, undelivered sends; web label from `VITE_DEPLOYMENT_MODE` (unset shows nothing); API isolated mode forces the mock model | `demo-mode.test.ts` 5, web 2, api unit 2 | FIXTURE_TESTED / LOCAL_VERIFIED | No deployment sets the variable; other senders (WhatsApp, email, payments) do not consult the guard yet; no complete investor fixture journey; no reset endpoint |
-| T16 demo reset | workspace | `DemoWorkspace.reset` | partial | Back to fixtures, captured sends cleared, fixtures never mutated | `demo-mode.test.ts` | FIXTURE_TESTED | Not exercised in a browser or against the API |
-| T16 consent withdrawal | workspace | `retrieve` after `ConsentLedger.revoke`, `voidDraftsForSubject` | partial | Next retrieval denied NO_CONSENT; open drafts become VOID and cannot be reviewed | `ai-assist.test.ts` | FIXTURE_TESTED | Sent items cannot be recalled |
-| T16 assistant unavailable | workspace | `resolveAssistance` | partial | MANUAL path with reason | test | FIXTURE_TESTED | No UI |
-| T16 wrong-context request | workspace | `retrieve` (SUBJECT_MISMATCH, TENANT_MISMATCH, BRANCH_MISMATCH, ROLE_NOT_PERMITTED) | partial | Denials reported for audit, no data returned | test | FIXTURE_TESTED | Audit write is the product's job |
+| 12.10 V1 educational model: layers, keyboard, reset, pause, list fallback | health-twin | `LayerPanel.tsx`, `Stage.tsx`, `session.ts` `rotate` | verified | Keyboard camera added: with the stage focused, arrows turn, plus and minus zoom, 0 resets, Space pauses idle. List fallback without WebGL and keyboard structure list already existed | `test/browser.mjs` (25 checks) | PASS in desktop Chromium; typecheck, boundaries, 75 unit tests, build and build:demo pass | 390 px is emulated; no touch screen reader run |
+| 12.10 WCAG | health-twin | optional axe-core pass (`HT_AXE`) | partial | axe (WCAG 2.x A/AA) found 4 contrast and 5 accessible-name failures; fixed | axe EN and AR | PASS after fix, no serious or critical | Automated rules only. Manual screen reader, zoom and keyboard-only review are a human item; not a conformance claim |
+| 12.11 V2 region records with source, date, correction history | health-twin | `src/twin/region-records.ts` | partial | Only authorized records coded to the region; real, sample and generic anatomy kept apart; correction and replacement history | `test/region-records.test.ts` 4 | FIXTURE_TESTED | Not wired to a product; vault items carry no anatomy codes |
+| 12.11 knee asset | health-twin | none | blocked | Needs an approved anatomy source, licence confirmation and anatomist review | none | n/a | Human item |
+| 12.12 generic vs sample vs real distinguished | health-twin | `RecordOrigin` groups | partial | three groups, real first | test | FIXTURE_TESTED | No UI on the new view |
+| 12.13 lazy load, no essential control needs WebGL, BodyParts3D credit visible | health-twin | `Stage.tsx`, `LayerPanel.tsx`, atlas assets load on open | verified (existing) | none | browser tests | PASS | none new |
+| 12.14 wearables, V3 | health-twin | none | deferred | none | none | n/a | none |
 
-## Commands run
+## Investor demo mode (section 04) and T16
 
-- workspace `platform`: `node --test test/ai-assist.test.ts test/demo-mode.test.ts` 12 of 12 pass. Full `npm test`: 676 pass, 5 fail, 39 skipped; the 5 failures are the missing sibling checkouts (radiology and dental manifests) and one engine-architecture test that fails identically on a clean main.
-- health-twin: `npm run typecheck`, `npm run boundaries`, `npm run test:unit` (75 pass). Browser tests and build not re-run.
-- marketplace web: `vitest run` on the new banner test (2 pass), `tsc -b --noEmit` clean, eslint clean on the new files. API: unit spec for deployment-mode passes; full API typecheck and integration tests need a generated prisma client and a database not present here.
-
-## Not done
-
-Wiring of drafts into product screens, opt-out UI, investor-demo fixture journey and reset endpoint, a knee asset, keyboard camera control, WCAG audit, real provider (none approved), measured time-saved baselines.
+| ID | Repo | Code ref | Status | Change | Test | Result | Residual risk |
+|---|---|---|---|---|---|---|---|
+| 04.demo modes | workspace | `platform/engines/demo-mode.ts` | partial | Four deployment modes fail closed; persistent label text (AR, EN); `DemoWorkspace` isolated, resettable, captured undelivered sends | `demo-mode.test.ts` 5 | FIXTURE_TESTED | Reference contract; the marketplace has its own copy |
+| 04.demo providers | marketplace | `common/providers/mode-guard.ts` `realModeDecision` | verified after change | One gate for messaging, push and payment adapters: `KIORLY_DEPLOYMENT_MODE` INVESTOR_DEMO, INTERNAL_TEST or unrecognised refuses real mode, approval and exemption notwithstanding | `mode-guard-isolated.unit.spec.ts` 2 | FIXTURE_TESTED (CI is the evidence; jest here cannot load ESM Nest) | A sender that bypasses the gate was not audited line by line; variable set nowhere |
+| 04.demo journey | marketplace | `apps/api/src/demo/*` | partial | `/demo/journey`, `/demo/journey/advance`, `/demo/reset`: search, book, reminder (captured), visit, review (unpublished), payment (simulated, nothing moved), follow-up (captured); 404 unless INVESTOR_DEMO; no database, no provider | `demo-journey.unit.spec.ts` 3 | FIXTURE_TESTED | No screen drives it; staff-side views not included |
+| 04.demo label | marketplace | `DeploymentModeBanner.tsx`, `lib/deployment-mode.ts` | verified | Persistent, non-dismissible AR/EN banner from `VITE_DEPLOYMENT_MODE`; unknown value shows the test label | web test 2 | PASS | Set in no build |
+| T16 demo reset | marketplace; workspace | `DemoJourney.reset`, `DemoWorkspace.reset` | partial | Back to the start, captures cleared, fixtures never mutated | unit tests | FIXTURE_TESTED | Not exercised over HTTP |
+| T16 consent withdrawal | n/a | none | n/a | The only consent-withdrawal behaviour in this slice was AI-related and was removed | none | n/a | Platform consent is covered by other slices |

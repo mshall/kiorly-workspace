@@ -13,10 +13,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": "kiorex.marketplace"
   },
   {
@@ -27,10 +28,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Money path: needs a real PSP or provider credentials; providers stay mock in test.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "clinic.kiorex_listing"
   },
   {
@@ -41,10 +43,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Money path: needs a real PSP or provider credentials; providers stay mock in test.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -55,10 +58,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Money path: needs a real PSP or provider credentials; providers stay mock in test. Also launch-locked (gate: Founder enables per organisation once kiorex-platform serves the product API (KX_PAY_ORCHESTRATION), the control plane has an ACTIVE merchant for the clinic, the Clinic product key and callback secret are set as secret references, and a sandbox run is on file (NEEDS_HUMAN)).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -69,10 +73,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "medium",
    "testEnv": "KEEP_OFF",
    "reason": "Needs a real SMS, email, WhatsApp or push provider account and approved templates; providers stay mock.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -83,10 +88,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "medium",
    "testEnv": "KEEP_OFF",
    "reason": "Needs a real SMS, email, WhatsApp or push provider account and approved templates; providers stay mock.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": "whatsapp_reminders"
   },
   {
@@ -97,10 +103,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "medium",
    "testEnv": "KEEP_OFF",
    "reason": "Money path: needs a real PSP or provider credentials; providers stay mock in test.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -111,10 +118,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "medium",
    "testEnv": "KEEP_OFF",
    "reason": "Money path: needs a real PSP or provider credentials; providers stay mock in test.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -125,10 +133,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "medium",
    "testEnv": "KEEP_OFF",
    "reason": "Money path: needs a real PSP or provider credentials; providers stay mock in test.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -139,10 +148,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder rule: AI features stay OFF until the founder approves each one (clinical AI OFF by default); enabled only through a Kiorex snapshot with the gate recorded (contracts 1.70.1, verification report 4 Dec 2026). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -153,10 +163,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder rule: AI features stay OFF until the founder approves each one (clinical AI OFF by default); enabled only through a Kiorex snapshot with the gate recorded (contracts 1.70.1, verification report 4 Dec 2026). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -167,10 +178,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Needs a real SMS, email, WhatsApp or push provider account and approved templates; providers stay mock. Also launch-locked (gate: Meta approval + consent copy).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "clinic.whatsapp_inbound"
   },
   {
@@ -181,10 +193,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder rule: AI features stay OFF until the founder approves each one (clinical AI OFF by default); enabled only through a Kiorex snapshot with the gate recorded (contracts 1.70.1, verification report 4 Dec 2026). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -195,10 +208,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": "whatsapp_reminders"
   },
   {
@@ -209,10 +223,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": "kiorex.record_vault"
   },
   {
@@ -223,10 +238,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": "pharmacy.module"
   },
   {
@@ -237,10 +253,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": "lab.module"
   },
   {
@@ -251,10 +268,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -265,10 +283,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Specialty board sign-off (NH010); physio: GPR2. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -279,10 +298,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": ""
   },
   {
@@ -293,10 +313,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -307,10 +328,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -321,10 +343,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Money path: needs a real PSP or provider credentials; providers stay mock in test.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "kiorex.marketplace"
   },
   {
@@ -335,10 +358,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "kiorex.marketplace"
   },
   {
@@ -349,10 +373,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -363,10 +388,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -377,10 +403,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "medium",
    "testEnv": "KEEP_OFF",
    "reason": "Needs a real SMS, email, WhatsApp or push provider account and approved templates; providers stay mock.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "kiorex.marketplace"
   },
   {
@@ -391,10 +418,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": "kiorex.marketplace"
   },
   {
@@ -405,10 +433,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Merchant-of-record + counsel memo (Q5). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "pharmacy.kiorex_orders"
   },
   {
@@ -419,10 +448,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Counsel memo. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "lab.kiorex_bookings"
   },
   {
@@ -433,10 +463,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Clinical governance sign-off. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -447,10 +478,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Clinical evaluation (KX11). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -461,10 +493,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Account team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -475,10 +508,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Account team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -489,10 +523,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -503,10 +538,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": "pharmacy.module"
   },
   {
@@ -517,10 +553,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder rule: AI features stay OFF until the founder approves each one (clinical AI OFF by default); enabled only through a Kiorex snapshot with the gate recorded (contracts 1.70.1, verification report 4 Dec 2026). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "pharmacy.module"
   },
   {
@@ -531,10 +568,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": "pharmacy.module"
   },
   {
@@ -545,10 +583,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Lab team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -559,10 +598,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Lab team",
+   "console": "business",
    "risk": "medium",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": "lab.module"
   },
   {
@@ -573,10 +613,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Lab team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": "lab.module"
   },
   {
@@ -587,10 +628,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Lab team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": "lab.module"
   },
   {
@@ -601,10 +643,11 @@
    "scopes": "global",
    "default": "OFF (launch-locked)",
    "owner": "Platform team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Market pack certification + local counsel. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -615,10 +658,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -629,10 +673,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: GHV1 + GHV2. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -643,10 +688,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": "clinic.home_visits"
   },
   {
@@ -657,10 +703,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": "clinic.home_visits"
   },
   {
@@ -671,10 +718,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Clinic team (Nurse edition)",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -685,10 +733,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Clinic team (Nurse edition)",
+   "console": "business",
    "risk": "high",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "nurse.edition"
   },
   {
@@ -699,10 +748,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team (Nurse edition)",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: GKN1. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -713,10 +763,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: GKN1. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -727,10 +778,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team (Nurse edition)",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: GKN1. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -741,10 +793,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team (Nurse edition)",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": "nurse.edition"
   },
   {
@@ -755,10 +808,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team (Nurse edition)",
+   "console": "business",
    "risk": "medium",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": "whatsapp_reminders"
   },
   {
@@ -769,10 +823,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team (Nurse edition)",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: GKN2. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "kiorex.home_visits"
   },
   {
@@ -783,10 +838,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: GHV1 + GHV2. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "clinic.home_visits"
   },
   {
@@ -797,10 +853,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: GPR1. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -811,10 +868,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "kiorex.home_visits, nurse.edition"
   },
   {
@@ -825,10 +883,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "kiorex.home_visits"
   },
   {
@@ -839,10 +898,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": ""
   },
   {
@@ -853,10 +913,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": ""
   },
   {
@@ -867,10 +928,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": ""
   },
   {
@@ -881,10 +943,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": "growth.ssr_public_pages"
   },
   {
@@ -895,10 +958,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": "kiorex.marketplace"
   },
   {
@@ -909,10 +973,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": ""
   },
   {
@@ -923,10 +988,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Counsel opinion on Egypt PDPL for analytics cookies and visitor keys + approved consent wording (NEEDS_HUMAN, work-packages section 7 items 1 and 2). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": ""
   },
   {
@@ -937,10 +1003,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Needs a real SMS, email, WhatsApp or push provider account and approved templates; providers stay mock. Also launch-locked (gate: Counsel opinion on direct electronic marketing consent and the reported marketing licence + approved wording (NEEDS_HUMAN)).",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": ""
   },
   {
@@ -951,10 +1018,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": "growth.attribution"
   },
   {
@@ -965,10 +1033,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Counsel clearance of closed-loop referral rewards and consent wording (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": "growth.attribution"
   },
   {
@@ -979,10 +1048,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Counsel opinion that closed-loop discount credit is outside stored-value licensing (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": "growth.patient_referral"
   },
   {
@@ -993,10 +1063,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Needs a real SMS, email, WhatsApp or push provider account and approved templates; providers stay mock. Also launch-locked (gate: Meta approval + consent copy + clinical-safety review (NEEDS_HUMAN)).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "kiorex.whatsapp_booking"
   },
   {
@@ -1007,10 +1078,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": "growth.analytics_visitor"
   },
   {
@@ -1021,10 +1093,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "medium",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": ""
   },
   {
@@ -1035,10 +1108,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": "growth.campaigns"
   },
   {
@@ -1049,10 +1123,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": ""
   },
   {
@@ -1063,10 +1138,11 @@
    "scopes": "global",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Clinical-safety review of the assistant and the prompt-injection corpus signed by the CMO (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": "kiorex.whatsapp_ai_assistant"
   },
   {
@@ -1077,10 +1153,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": ""
   },
   {
@@ -1091,10 +1168,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": "growth.patient_referral"
   },
   {
@@ -1105,10 +1183,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "medium",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": ""
   },
   {
@@ -1119,10 +1198,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "medium",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": ""
   },
   {
@@ -1133,10 +1213,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "medium",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": ""
   },
   {
@@ -1147,10 +1228,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "medium",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": ""
   },
   {
@@ -1161,10 +1243,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "medium",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": ""
   },
   {
@@ -1175,10 +1258,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "medium",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": ""
   },
   {
@@ -1189,10 +1273,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "medium",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": ""
   },
   {
@@ -1203,10 +1288,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "medium",
    "testEnv": "KEEP_OFF",
    "reason": "Needs a real SMS, email, WhatsApp or push provider account and approved templates; providers stay mock.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": ""
   },
   {
@@ -1217,10 +1303,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "medium",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": ""
   },
   {
@@ -1231,10 +1318,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "medium",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": ""
   },
   {
@@ -1245,10 +1333,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Counsel opinion that closed-loop patient credit is outside stored-value licensing (H-23, NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": "growth.rewards"
   },
   {
@@ -1259,10 +1348,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Counsel opinion on refund-as-credit (H-23, NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": "growth.patient_credit"
   },
   {
@@ -1273,10 +1363,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Counsel opinion on household credit (H-23, NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": "growth.patient_credit"
   },
   {
@@ -1287,10 +1378,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Locked together with growth.rewards (counsel, NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": "growth.rewards"
   },
   {
@@ -1301,10 +1393,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Counsel on advertising and accounting for sponsored discounts (H-26 to H-28, NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": "growth.attribution"
   },
   {
@@ -1315,10 +1408,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -1329,10 +1423,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -1343,10 +1438,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Counsel (employee data processing, benefit tax treatment) and CFO (invoicing); contract template and prices are NEEDS_HUMAN (H-16). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": "growth.attribution"
   },
   {
@@ -1357,10 +1453,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": "growth.attribution"
   },
   {
@@ -1371,10 +1468,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": "growth.attribution"
   },
   {
@@ -1385,10 +1483,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": ""
   },
   {
@@ -1399,10 +1498,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": "growth.lifecycle_journeys"
   },
   {
@@ -1413,10 +1513,11 @@
    "scopes": "global",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: KX-11 governance review of the recommendation model and prompts signed by the CMO and DPO (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": "growth.assistant_real_model"
   },
   {
@@ -1427,10 +1528,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": "growth.ssr_public_pages"
   },
   {
@@ -1441,10 +1543,11 @@
    "scopes": "global",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": ""
   },
   {
@@ -1455,10 +1558,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": "clinic.provider_credit_v2"
   },
   {
@@ -1469,10 +1573,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Money path: needs a real PSP or provider credentials; providers stay mock in test. Also launch-locked (gate: Finance and counsel review of the Kiorly Pay screens (mock providers only until LG-COM-18 funds-flow sign-off)).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -1483,10 +1588,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Counsel (loyalty scheme, consumer promotion and points expiry rules, NH 11 and 18) and finance (points liability); every amount, tier threshold and partner legal text is NEEDS_HUMAN. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Marketing area of the Ops console (Flags page, same service)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
    "dependsOn": "growth.rewards"
   },
   {
@@ -1497,10 +1603,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Dental team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: GDN1: dental clinical safety review by a credentialed dentist (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -1511,10 +1618,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Dental team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: GDN2: marketplace listing, counsel and dental board review (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "kiorex.marketplace, dental.enabled"
   },
   {
@@ -1525,10 +1633,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Dental team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: GDN1: dental clinical safety review by a credentialed dentist (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "dental.enabled"
   },
   {
@@ -1539,10 +1648,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Dental team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": "dental.enabled"
   },
   {
@@ -1553,10 +1663,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Dental team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": "dental.enabled"
   },
   {
@@ -1567,10 +1678,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Dental team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: GDN1: dental clinical safety review by a credentialed dentist (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "dental.enabled, ai_assistant"
   },
   {
@@ -1581,10 +1693,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Dental team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Needs a real SMS, email, WhatsApp or push provider account and approved templates; providers stay mock. Also launch-locked (gate: Messaging provider go-live: provider account, approved templates and sender registration (NEEDS_HUMAN, KX-24)).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "dental.enabled"
   },
   {
@@ -1595,10 +1708,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Dental team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: GDN1 plus the Clinic eRx hand-off endpoint and the prescriber's legal framework confirmed by counsel (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "dental.enabled"
   },
   {
@@ -1609,10 +1723,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Dental team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Counsel sign-off on sharing dental records with the patient app (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "dental.enabled"
   },
   {
@@ -1623,10 +1738,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -1637,10 +1753,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -1651,10 +1768,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder rule: AI features stay OFF until the founder approves each one (clinical AI OFF by default); enabled only through a Kiorex snapshot with the gate recorded (contracts 1.70.1, verification report 4 Dec 2026). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -1665,10 +1783,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder rule: AI features stay OFF until the founder approves each one (clinical AI OFF by default); enabled only through a Kiorex snapshot with the gate recorded (contracts 1.70.1, verification report 4 Dec 2026). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -1679,10 +1798,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": "patients.self_registration"
   },
   {
@@ -1693,10 +1813,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "medium",
    "testEnv": "KEEP_OFF",
    "reason": "Needs a real SMS, email, WhatsApp or push provider account and approved templates; providers stay mock.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": "patients.self_registration, whatsapp_reminders"
   },
   {
@@ -1707,10 +1828,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -1721,10 +1843,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -1735,10 +1858,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -1749,10 +1873,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: ADR-101 cut-over: shadow-mode parity report for the product, provider go-live of the routed channels in the hub, founder approval (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -1763,10 +1888,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: ADR-101 cut-over: shadow-mode parity report for the product, provider go-live of the routed channels in the hub, founder approval (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "kiorex.comms_ingress"
   },
   {
@@ -1777,10 +1903,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: ADR-101 cut-over: shadow-mode parity report for the product, provider go-live of the routed channels in the hub, founder approval (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "kiorex.comms_ingress"
   },
   {
@@ -1791,10 +1918,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Lab team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: ADR-101 cut-over: shadow-mode parity report for the product, provider go-live of the routed channels in the hub, founder approval (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "kiorex.comms_ingress"
   },
   {
@@ -1805,10 +1933,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Lab team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: G-P1-07: PDPL counsel on cross-product identity events, and a consumer that acts on Lab merges (ADR-102 scopes Kiorex to clinic links today) (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "lab.module"
   },
   {
@@ -1819,10 +1948,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Lab team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Analyzer go-live: hardware validation of each device model at a pilot lab (HARDWARE_VALIDATED evidence), vendor interface specification on file, founder approval (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "lab.analyzer_interfaces"
   },
   {
@@ -1833,10 +1963,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: G-P1-07: PDPL counsel on cross-product identity events, and a consumer that acts on Pharmacy merges and conflicts (ADR-102 scopes Kiorex to clinic links today) (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "pharmacy.module"
   },
   {
@@ -1847,10 +1978,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder enables per organisation once the hub's pharmacy.supplier_order template renders the link variable and the public page host is set (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "pharmacy.module"
   },
   {
@@ -1861,10 +1993,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Lab team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder enables per organisation once the hub's lab.supplier_order template renders the link variable and the Lab public page host is set (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "lab.module"
   },
   {
@@ -1875,10 +2008,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Lab team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Money path: needs a real PSP or provider credentials; providers stay mock in test. Also launch-locked (gate: Founder enables per organisation once kiorex-platform serves the product API (KX_PAY_ORCHESTRATION), the control plane has an ACTIVE merchant for the lab (STANDALONE) and for the Kiorly SaaS tenant (SAAS), the Lab product key and callback secret are set as secret references, and a sandbox run is on file (NEEDS_HUMAN)).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "lab.module"
   },
   {
@@ -1889,10 +2023,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Lab team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder enables per organisation once the lab has entered and a second admin has verified its signatories' licences and lab-scientist registrations (the release gate then refuses a signatory without a valid credential); NEEDS_COUNSEL_REVIEW of which credential backs which act. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "lab.module"
   },
   {
@@ -1903,10 +2038,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Lab team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder: OFF until the gate is recorded for the organisation through a Kiorex snapshot; launch-locked is the only class that is OFF with no snapshot. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "lab.credential_register"
   },
   {
@@ -1917,10 +2053,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: ADR-101 cut-over: shadow-mode parity report for the product, provider go-live of the routed channels in the hub, founder approval (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "kiorex.comms_ingress"
   },
   {
@@ -1931,10 +2068,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: G-XP-01: Passport client-credentials issuance for Kiorex, partner registration of the centre, joint test of booking and cancel, founder approval (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -1945,10 +2083,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Dental team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: ADR-101 cut-over: shadow-mode parity report for the product, provider go-live of the routed channels in the hub, founder approval (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "kiorex.comms_ingress, dental.enabled"
   },
   {
@@ -1959,10 +2098,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Needs a real SMS, email, WhatsApp or push provider account and approved templates; providers stay mock. Also launch-locked (gate: ADR-101 cut-over: shadow-mode parity report for the product, provider go-live of the routed channels in the hub, founder approval (NEEDS_HUMAN); real Web Push needs a VAPID key pair in the secret store).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "kiorex.comms_ingress"
   },
   {
@@ -1973,10 +2113,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: G-P1-07: PDPL counsel on cross-product identity events, lab.identity_events on at the Lab, ops review of held results staffed (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -1987,10 +2128,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Account team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: ADR-101 cut-over: shadow-mode parity report for the product, provider go-live of the routed channels in the hub, founder approval (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "kiorex.comms_ingress"
   },
   {
@@ -2001,10 +2143,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Money path: needs a real PSP or provider credentials; providers stay mock in test. Also launch-locked (gate: Founder enables per organisation once kiorex-platform serves the product API (KX_PAY_ORCHESTRATION), the control plane has ACTIVE merchants for the centre (STANDALONE, and MARKETPLACE for Kiorex bookings), the Radiology product key and callback secret are set as secret references, and a sandbox run is on file (NEEDS_HUMAN)).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -2015,10 +2158,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Dental team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Money path: needs a real PSP or provider credentials; providers stay mock in test. Also launch-locked (gate: Founder enables per organisation once kiorex-platform serves the product API (KX_PAY_ORCHESTRATION), the control plane has an ACTIVE STANDALONE merchant for the practice, the Dental product key and callback secret are set as secret references, and a sandbox run is on file (NEEDS_HUMAN)).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -2029,10 +2173,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Money path: needs a real PSP or provider credentials; providers stay mock in test. Also launch-locked (gate: Founder enables per organisation once kiorex-platform serves the product API (KX_PAY_ORCHESTRATION), the control plane has an ACTIVE merchant for the pharmacy (STANDALONE) and for the Kiorly SaaS tenant (SAAS), the Pharmacy product key and callback secret are set as secret references, and a sandbox run is on file (NEEDS_HUMAN)).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "pharmacy.module"
   },
   {
@@ -2043,10 +2188,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Dental team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2057,10 +2203,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2071,10 +2218,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team (Nurse edition)",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2085,10 +2233,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2099,10 +2248,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Dental team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2113,10 +2263,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2127,10 +2278,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2141,10 +2293,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Dental team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2155,10 +2308,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2169,10 +2323,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2183,10 +2338,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team (Nurse edition)",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2197,10 +2353,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2211,10 +2368,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2225,10 +2383,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Dental team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2239,10 +2398,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team (Nurse edition)",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2253,10 +2413,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2267,10 +2428,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Dental team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2281,10 +2443,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2295,10 +2458,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2309,10 +2473,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2323,10 +2488,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Dental team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2337,10 +2503,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2351,10 +2518,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2365,10 +2533,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2379,10 +2548,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Dental team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2393,10 +2563,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2407,10 +2578,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2421,10 +2593,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team (Nurse edition)",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2435,10 +2608,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2449,10 +2623,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2463,10 +2638,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Dental team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2477,10 +2653,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2491,10 +2668,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2505,10 +2683,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team (Nurse edition)",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2519,10 +2698,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2533,10 +2713,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Dental team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2547,10 +2728,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2561,10 +2743,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team (Nurse edition)",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2575,10 +2758,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2589,10 +2773,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Dental team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2603,10 +2788,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2617,10 +2803,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2631,10 +2818,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Dental team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2645,10 +2833,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2659,10 +2848,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2673,10 +2863,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder: OFF until the gate is recorded for the organisation through a Kiorex snapshot, once the Kiorex consumer of ProviderCredentialStatusChanged is proven end to end; launch-locked is the only class that is OFF with no snapshot. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -2687,10 +2878,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team (Nurse edition)",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2701,10 +2893,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2715,10 +2908,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2729,10 +2923,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2743,10 +2938,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Dental team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2757,10 +2953,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team (Nurse edition)",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2771,10 +2968,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2785,10 +2983,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2799,10 +2998,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -2813,10 +3013,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -2827,10 +3028,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Dental team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: VE-WC: the wc-e2e suite proves the Kiorex consumers of the six vertical events (contracts 1.59.0) end to end, plus founder approval. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -2841,10 +3043,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: VE-WC: the wc-e2e suite proves the Kiorex consumers of the six vertical events (contracts 1.59.0) end to end, plus founder approval. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -2855,10 +3058,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: VE-WC: the wc-e2e suite proves the Kiorex consumers of the six vertical events (contracts 1.59.0) end to end, plus founder approval. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -2869,10 +3073,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: VE-WC: the wc-e2e suite proves the Kiorex consumers of the six vertical events (contracts 1.59.0) end to end, plus founder approval. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -2883,10 +3088,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -2897,10 +3103,11 @@
    "scopes": "global/market",
    "default": "ON",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -2911,10 +3118,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder rule: AI features stay OFF until the founder approves each one (clinical AI OFF by default); enabled only through a Kiorex snapshot with the gate recorded (contracts 1.70.1, verification report 4 Dec 2026). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "kiorex.patient_feedback"
   },
   {
@@ -2925,10 +3133,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: GREL1: counsel review (Egypt data protection law 151/2020, medical ethics) before production. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "kiorex.marketplace"
   },
   {
@@ -2939,10 +3148,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: GREL1: counsel review (Egypt data protection law 151/2020, medical ethics) before production. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "kiorex.patient_reliability"
   },
   {
@@ -2953,10 +3163,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Money path: needs a real PSP or provider credentials; providers stay mock in test. Also launch-locked (gate: GREL1 counsel review + GREL2 founder sign-off of the threshold and amount).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "kiorex.patient_reliability, kiorex.pay_deposits"
   },
   {
@@ -2967,10 +3178,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Dental team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2981,10 +3193,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -2995,10 +3208,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3009,10 +3223,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team (Nurse edition)",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3023,10 +3238,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3037,10 +3253,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3051,10 +3268,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Dental team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3065,10 +3283,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3079,10 +3298,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3093,10 +3313,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Dental team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Clinical-use and provider decision for dictation (always OFF: clinical AI). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -3107,10 +3328,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Clinical-use and provider decision for dictation (always OFF: clinical AI). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -3121,10 +3343,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team (Nurse edition)",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Clinical-use and provider decision for dictation (always OFF: clinical AI). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -3135,10 +3358,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Clinical-use and provider decision for dictation (always OFF: clinical AI). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -3149,10 +3373,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Dental team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3163,10 +3388,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3177,10 +3403,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3191,10 +3418,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team (Nurse edition)",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3205,10 +3433,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3219,10 +3448,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Dental team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3233,10 +3463,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Dental team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3247,10 +3478,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3261,10 +3493,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3275,10 +3508,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3289,10 +3523,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3303,10 +3538,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3317,10 +3553,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3331,10 +3568,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3345,10 +3583,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3359,10 +3598,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3373,10 +3613,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3387,10 +3628,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3401,10 +3643,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Modality validation record E-3. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -3415,10 +3658,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Radiology team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Human gate FD-R07. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -3429,10 +3673,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Human gate NH-PH-004 (online ordering rules). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -3443,10 +3688,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team (Nurse edition)",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3457,10 +3703,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team (Nurse edition)",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3471,10 +3718,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team (Nurse edition)",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3485,10 +3733,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team (Nurse edition)",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3499,10 +3748,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team (Nurse edition)",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3513,10 +3763,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team (Nurse edition)",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3527,10 +3778,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3541,10 +3793,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3555,10 +3808,11 @@
    "scopes": "global/market/org",
    "default": "ON",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "low",
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane. Clinic flags are shared with the live pilot (Dr Ahmed): never change pilot values.",
-   "toggle": "Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
    "dependsOn": ""
   },
   {
@@ -3569,10 +3823,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder-approved Clinic modification (CM list, 4 Dec 2026): OFF until the founder enables it per organisation through a Kiorex snapshot with the gate recorded; a Module flag cannot be OFF by default in this contract, so it is launch-locked. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -3583,10 +3838,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder-approved Clinic modification (CM list, 4 Dec 2026): OFF until the founder enables it per organisation through a Kiorex snapshot with the gate recorded; a Module flag cannot be OFF by default in this contract, so it is launch-locked. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -3597,10 +3853,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder-approved Clinic modification (CM list, 4 Dec 2026): OFF until the founder enables it per organisation through a Kiorex snapshot with the gate recorded; a Module flag cannot be OFF by default in this contract, so it is launch-locked. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -3611,10 +3868,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder-approved Clinic modification (CM list, 4 Dec 2026): OFF until the founder enables it per organisation through a Kiorex snapshot with the gate recorded; a Module flag cannot be OFF by default in this contract, so it is launch-locked. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -3625,10 +3883,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder-approved Clinic modification (CM list, 4 Dec 2026): OFF until the founder enables it per organisation through a Kiorex snapshot with the gate recorded; a Module flag cannot be OFF by default in this contract, so it is launch-locked. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -3639,10 +3898,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder: a real document-reading provider (OB-07, OB-39) or an explicit decision to show the FIXTURE in a test environment; its answer is never a verification. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -3653,10 +3913,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Needs a real SMS, email, WhatsApp or push provider account and approved templates; providers stay mock. Also launch-locked (gate: Founder: approved Meta templates for the onboarding updates and the opt-in wording (OB-12); sends only to an opt-in recorded by Kiorex, through the MessagingHub).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -3667,10 +3928,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder-approved Clinic modification: OFF until the founder enables it per organisation through a Kiorex snapshot with the gate recorded (launch-locked is the only class that is OFF with no snapshot). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -3681,10 +3943,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder-approved Clinic modification: OFF until the founder enables it per organisation through a Kiorex snapshot with the gate recorded (launch-locked is the only class that is OFF with no snapshot). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -3695,10 +3958,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder: the provider-policy strip and document reading change an existing Clinic screen (rule 16); OFF until approved, and the document reading stays a FIXTURE that never verifies. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -3709,10 +3973,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder: OFF until the gate is recorded for the organisation through a Kiorex snapshot (Clinic and Nurse editions); launch-locked is the only class that is OFF with no snapshot. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -3723,10 +3988,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder: OFF until the gate is recorded for the organisation through a Kiorex snapshot (Clinic and Nurse editions); launch-locked is the only class that is OFF with no snapshot. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -3737,10 +4003,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder: OFF until the gate is recorded for the organisation through a Kiorex snapshot (Clinic and Nurse editions); launch-locked is the only class that is OFF with no snapshot. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -3751,10 +4018,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder: the applicant portal (OB-14) is reviewed (Arabic, accessibility, document upload with malware scan) before providers use it. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -3765,10 +4033,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: OB-35: counsel and founder approve the non-clinical AI consultant (recommendations only, approved models, PHI guard). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "kiorex.provider_applicant_portal"
   },
   {
@@ -3779,10 +4048,11 @@
    "scopes": "global/market/org",
    "default": "OFF (launch-locked)",
    "owner": "Clinic team",
+   "console": "business",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: ADR-110: Egypt counsel (PDPL/e-comms) + 18-provider pilot approval + MessagingHub templates approved (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorly for Business (business_super_admin, admin.<env>.kiorly.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -3793,10 +4063,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: ADR-110: same counsel + pilot gate as patients.marketplace_acquisition (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "patients.marketplace_acquisition"
   },
   {
@@ -3807,10 +4078,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder: PDPL review for membership identifiers; coverage estimates never shown as payer approval; OCR vendor approved before card capture (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -3821,10 +4093,11 @@
    "scopes": "global",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder: ops trained on partner lifecycle honesty (no LIVE without sandbox evidence); secret refs only. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": ""
   },
   {
@@ -3835,10 +4108,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Surgical Care: clinical governance + Egypt healthcare advertising/tourism counsel + synthetic pilot rehearsal (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "kiorex.marketplace"
   },
   {
@@ -3849,10 +4123,11 @@
    "scopes": "global/market",
    "default": "OFF (launch-locked)",
    "owner": "Platform / marketplace team",
+   "console": "marketplace",
    "risk": "high",
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Surgical travel: partner contracts + tourism licensing review + MANUAL mode ops rehearsal before any sandbox partner (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
-   "toggle": "Super Admin / Ops Flags page (global, market, org)",
+   "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
    "dependsOn": "kiorex.surgical_care"
   },
   {
@@ -3861,6 +4136,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -3873,6 +4149,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "marketplace",
    "risk": "medium",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -3885,6 +4162,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "marketplace",
    "risk": "medium",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -3897,6 +4175,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -3909,6 +4188,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -3921,6 +4201,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "marketplace",
    "risk": "medium",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -3933,6 +4214,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "marketplace",
    "risk": "medium",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -3945,6 +4227,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "marketplace",
    "risk": "medium",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -3957,6 +4240,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "marketplace",
    "risk": "medium",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -3969,6 +4253,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "marketplace",
    "risk": "medium",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -3981,6 +4266,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "marketplace",
    "risk": "medium",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -3993,6 +4279,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "marketplace",
    "risk": "medium",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4005,6 +4292,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "marketplace",
    "risk": "medium",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4017,6 +4305,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "marketplace",
    "risk": "medium",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4029,6 +4318,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "marketplace",
    "risk": "medium",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4041,6 +4331,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "marketplace",
    "risk": "medium",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4053,6 +4344,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4065,6 +4357,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4077,6 +4370,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4089,6 +4383,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4101,6 +4396,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "medium",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4113,6 +4409,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4125,6 +4422,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "medium",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4137,6 +4435,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4149,6 +4448,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4161,6 +4461,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4173,6 +4474,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4185,6 +4487,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "medium",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4197,6 +4500,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Pharmacy team",
+   "console": "business",
    "risk": "medium",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4209,6 +4513,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Lab team",
+   "console": "business",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4221,6 +4526,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Lab team",
+   "console": "business",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4233,6 +4539,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Lab team",
+   "console": "business",
    "risk": "medium",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4245,6 +4552,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Lab team",
+   "console": "business",
    "risk": "medium",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4257,6 +4565,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Lab team",
+   "console": "business",
    "risk": "medium",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4269,6 +4578,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Lab team",
+   "console": "business",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4281,6 +4591,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Lab team",
+   "console": "business",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4293,6 +4604,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Lab team",
+   "console": "business",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4305,6 +4617,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Lab team",
+   "console": "business",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4317,6 +4630,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Lab team",
+   "console": "business",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4329,6 +4643,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "marketplace",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4341,6 +4656,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "business",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4353,6 +4669,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "business",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4365,6 +4682,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "business",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4377,6 +4695,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "business",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4389,6 +4708,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "business",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4401,6 +4721,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "business",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4413,6 +4734,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "business",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4425,6 +4747,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "business",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4437,6 +4760,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "business",
    "risk": "medium",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4449,6 +4773,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "business",
    "risk": "low",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4461,6 +4786,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "business",
    "risk": "medium",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4473,6 +4799,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "business",
    "risk": "medium",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4485,6 +4812,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "business",
    "risk": "medium",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",
@@ -4497,6 +4825,7 @@
    "kind": "env-var",
    "default": "see code",
    "owner": "Platform team",
+   "console": "business",
    "risk": "medium",
    "testEnv": "KEEP_AS_IS",
    "reason": "Deploy-time setting, not a runtime flag. Changing it needs a redeploy; it has no admin toggle by design.",

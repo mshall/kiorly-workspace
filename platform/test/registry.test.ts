@@ -72,13 +72,25 @@ test("independent organisations stay separate: an independent vertical never res
   }
 });
 
+/** Vertical unlocked the flag; contracts catalogue still lists the old launch lock. Delete when contracts catch up. */
+const KNOWN_LAUNCH_LOCK_DRIFT: Record<string, Record<string, string>> = {
+  dental: {
+    "dental.enabled": "Dental completion unlocked the master switch in the vertical manifest (defaultOn, not launch-locked); contracts catalogue still lists GDN1 launchLocked until a contracts sync lands",
+  },
+};
+
 test("flag drift: every catalogue flag of a product is in its manifest, templated, or a listed shared-capability exception", { skip }, () => {
   for (const m of PHASE0_MANIFESTS.filter((x) => x.productKey && x.id !== "radiology")) {
     const split = productFlags(m.productKey as string, m.id);
     const declared = new Set(m.featureFlags.map((f) => f.key));
+    const known = KNOWN_LAUNCH_LOCK_DRIFT[m.id] ?? {};
     for (const f of split.namespaced) {
       assert.ok(declared.has(f.key), `${m.id}: catalogue flag ${f.key} missing from manifest`);
       const mf = m.featureFlags.find((x) => x.key === f.key);
+      if (known[f.key]) {
+        assert.notEqual(!!mf?.launchLocked, !!f.launchLocked, `${m.id}: ${f.key} launchLocked now matches the catalogue: delete its KNOWN_LAUNCH_LOCK_DRIFT entry`);
+        continue;
+      }
       assert.equal(mf?.launchLocked, f.launchLocked, `${m.id}: ${f.key} launchLocked differs from the catalogue`);
     }
     for (const f of split.unNamespaced) {

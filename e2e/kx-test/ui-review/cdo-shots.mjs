@@ -6,7 +6,7 @@ import path from 'node:path';
 const out = process.argv[2]; const tag = process.argv[3] ?? '';
 const T = [
   ['kiorex-landing', 'https://test.kiorex.com/'], ['kiorex-signin', 'https://test.kiorex.com/signin'], ['kiorex-search', 'https://test.kiorex.com/search'],
-  ['passport', 'https://passport.test.kiorex.com/'], ['kiorly-landing', 'https://test.kiorly.com/'], ['kiorly-home', 'https://app.test.kiorly.com/'],
+  ['passport', 'https://passport.test.kiorly.com/'], ['kiorly-landing', 'https://test.kiorly.com/'], ['kiorly-home', 'https://app.test.kiorly.com/'],
   ['clinic-login', 'https://clinics.test.kiorly.com/login'], ['pharmacy-login', 'https://pharmacies.test.kiorly.com/login'], ['lab-login', 'https://labs.test.kiorly.com/login'],
   ['ops-login', 'https://admin.test.kiorex.com/'], ['kadmin-login', 'https://admin.test.kiorly.com/'],
 ];

@@ -3,7 +3,7 @@ import fs from 'node:fs'; import path from 'node:path'; import { createRequire }
 const require = createRequire(import.meta.url); const root = path.resolve(import.meta.dirname, '../../..');
 const { chromium } = require(path.join(root, 'node_modules/playwright-core'));
 const [persona, app, alias] = process.argv.slice(2); const authDir = path.join(root, 'e2e/kx-test/.auth');
-const urls = { ops: 'https://admin.test.kiorex.com/', opsKiorly: 'https://admin.test.kiorly.com/', pharmacy: 'https://pharmacies.test.kiorly.com/login', lab: 'https://labs.test.kiorly.com/login', patient: 'https://test.kiorex.com/', passport: 'https://passport.test.kiorex.com/account' };
+const urls = { ops: 'https://admin.test.kiorex.com/', opsKiorly: 'https://admin.test.kiorly.com/', pharmacy: 'https://pharmacies.test.kiorly.com/login', lab: 'https://labs.test.kiorly.com/login', patient: 'https://test.kiorex.com/', passport: 'https://passport.test.kiorly.com/account' };
 const saved = JSON.parse(fs.readFileSync(path.join(authDir, persona + '.json'), 'utf8'));
 const browser = await chromium.launch({ channel: 'chrome', headless: true }).catch(() => chromium.launch({ headless: true }));
 const ctx = await browser.newContext({ storageState: { cookies: saved.storageState.cookies, origins: [] }, locale: 'en-US' });

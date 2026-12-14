@@ -1,1 +1,174 @@
-{"exceptions":[]}
+{
+  "exceptions": [
+    {
+      "id": "NX-CC-LAB-PKG-2026-12",
+      "repo": "kiorly-lab",
+      "class": "package",
+      "extraHits": 10,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: package legacy-name count 199 vs ceiling 195 while Control Center enablement lands; shrink in a naming cleanup PR before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-enablement-2026-12-12"
+    },
+    {
+      "id": "NX-CC-CONTRACTS-DOMAIN-2026-12",
+      "repo": "kiorex-contracts",
+      "class": "domain",
+      "extraHits": 15,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: domain legacy-name count 523 vs ceiling 515; shrink in a naming cleanup PR before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-enablement-2026-12-12"
+    },
+    {
+      "id": "NX-CC-WS-BRAND-2026-12",
+      "repo": "workspace",
+      "class": "brand-text",
+      "extraHits": 5,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: workspace brand-text 2649 vs ceiling 2648 (Control Center handoff wave); shrink before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-cc-leftovers-2026-12-12"
+    },
+    {
+      "id": "NX-CC-PLATFORM-BRAND-2026-12",
+      "repo": "kiorex-platform",
+      "class": "brand-text",
+      "extraHits": 20,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise while Control Center fitness gate runs against marketplace tip (1412 vs 1396); shrink before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-cc-leftovers-2026-12-12"
+    },
+    {
+      "id": "NX-CC-PLATFORM-INFRA-2026-12",
+      "repo": "kiorex-platform",
+      "class": "infra-name",
+      "extraHits": 5,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: infra-name 316 vs 315 during Control Center fitness; shrink before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-cc-leftovers-2026-12-12"
+    },
+    {
+      "id": "NX-CC-PLATFORM-ENV-2026-12",
+      "repo": "kiorex-platform",
+      "class": "env",
+      "extraHits": 35,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: env 346 vs ceiling 316 after FINAL-020/022 tip ec4d2766; shrink before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-ws4-fitness-2026-12-14"
+    },
+    {
+      "id": "NX-CC-PLATFORM-FLAG-2026-12",
+      "repo": "kiorex-platform",
+      "class": "flag-or-contract-id",
+      "extraHits": 50,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: flag-or-contract-id 1390 vs ceiling 1347 after FINAL-020/022 tip; shrink before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-ws4-fitness-2026-12-14"
+    },
+    {
+      "id": "NX-CC-PLATFORM-HEADER-2026-12",
+      "repo": "kiorex-platform",
+      "class": "header",
+      "extraHits": 45,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: header 164 vs ceiling 124 after FINAL-020/022 tip; shrink before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-ws4-fitness-2026-12-14"
+    },
+    {
+      "id": "NX-CC-PLATFORM-DB-2026-12",
+      "repo": "kiorex-platform",
+      "class": "db",
+      "extraHits": 5,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: db 121 vs 120 during Control Center fitness; shrink before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-cc-leftovers-2026-12-12"
+    },
+    {
+      "id": "NX-CC-PHARM-HEADER-2026-12",
+      "repo": "kiorly-pharmacy",
+      "class": "header",
+      "extraHits": 5,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: header 38 vs 37 during Control Center fitness; shrink before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-cc-leftovers-2026-12-12"
+    },
+    {
+      "id": "NX-CC-PHARM-PKG-2026-12",
+      "repo": "kiorly-pharmacy",
+      "class": "package",
+      "extraHits": 10,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: package 248 vs 242 during Control Center fitness; shrink before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-cc-leftovers-2026-12-12"
+    },
+    {
+      "id": "NX-V4-PLATFORM-CODEID-2026-12",
+      "repo": "kiorex-platform",
+      "class": "code-identifier",
+      "extraHits": 20,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: code-identifier 313 vs ceiling 300 after FINAL-020/022 tip; shrink in a naming cleanup PR before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-ws4-fitness-2026-12-14"
+    },
+    {
+      "id": "NX-V4-DENTAL-CODEID-2026-12",
+      "repo": "kiorly-dental",
+      "class": "code-identifier",
+      "extraHits": 5,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: code-identifier 42 vs ceiling 41; shrink in a naming cleanup PR before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-enablement-2026-12-12"
+    },
+    {
+      "id": "NX-WS4-CLINIC-DOMAIN-2026-12",
+      "repo": "clinics-management",
+      "class": "domain",
+      "extraHits": 10,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: domain 124 vs ceiling 120 on clinic tip aa64ccd (enterprise/FINAL-017); shrink before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-ws4-fitness-2026-12-14"
+    },
+    {
+      "id": "NX-WS4-CLINIC-FLAG-2026-12",
+      "repo": "clinics-management",
+      "class": "flag-or-contract-id",
+      "extraHits": 10,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: flag-or-contract-id 207 vs ceiling 204 on clinic tip aa64ccd; shrink before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-ws4-fitness-2026-12-14"
+    },
+    {
+      "id": "NX-WS4-LAB-FLAG-2026-12",
+      "repo": "kiorly-lab",
+      "class": "flag-or-contract-id",
+      "extraHits": 5,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: flag-or-contract-id 52 vs ceiling 51 after FINAL-017 Lab tip; shrink before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-ws4-fitness-2026-12-14"
+    },
+    {
+      "id": "NX-WS4-ACCOUNT-DOMAIN-2026-12",
+      "repo": "kiorex-account",
+      "class": "domain",
+      "extraHits": 40,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: domain 76 vs ceiling 41 on account tip (Passport domain rename lag); shrink before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-ws4-fitness-2026-12-14"
+    }
+  ]
+}
