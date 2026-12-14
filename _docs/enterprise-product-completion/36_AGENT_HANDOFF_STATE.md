@@ -31,7 +31,7 @@
 | 7 | Nursing, workforce, home healthcare | LAUNCHED |
 | 8 | Patient experience, CRM, business websites | LAUNCHED |
 | 9 | Interoperability, data governance, integrations | LAUNCHED |
-| 10 | E2E, reliability, release verification | LAUNCHED |
+| 10 | E2E, reliability, release verification | ACTIVE — J01 matrix + TEST plan (`23_`, `24_`, `27_`, `scripts/j01-aws-test-plan.sh`) |
 
 ## Baseline tips (Wave 0 start)
 
@@ -50,7 +50,7 @@
 1. Capability register + maturity matrix scaffolding
 2. Patient CSV materialisation (Clinic Migration Center)
 3. Synthetic TEST flag enable for `clinic.ops_depth_v4`
-4. J01 01–21 TEST harness execution plan + first runnable steps
+4. ~~J01 01–21 TEST harness execution plan + first runnable steps~~ → **BUILT** (`23_J01_CONNECTED_JOURNEY.md`, `24_ENTERPRISE_E2E_MATRIX.json`); **blocked** on `SMOKE_*` / KX E2E secret for PASS rows
 5. Financial order-independence / revenue recovery verification
 6. Vertical CI green → merge → kx-test deploy where pending
 
