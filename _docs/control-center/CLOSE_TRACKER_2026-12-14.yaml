@@ -271,9 +271,11 @@ items:
     priority: P0
     maps_to: "AZ-* / IDP-A..L / K01–K20 / AZ-Z"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: CI_VERIFIED
     evidence_refs:
       - "https://github.com/mshall/kiorly-workspace/pull/173"
+      - "merge c68b187b6cff749ef8de14974069b8cdbe7c80fa"
+      - "ci https://github.com/mshall/kiorly-workspace/actions/runs/49259018344"
       - "platform/test/acceptance-az-idp-integrity.test.ts"
     note: "Docs + integrity test landed in workspace; marketplace control-center-ao.ts harness still uses pre-directive A–O names and lacks P–Z suites — stays IN_PROGRESS."
   - id: CLOSE-038

@@ -12,9 +12,10 @@
 
 | Repo | `main` tip | CI | Deploy to kx-test | Label |
 |---|---|---|---|---|
-| `kiorly-marketplace` | `66ed3225` (#244 R11/R12 web) | [`49256461065`](https://github.com/mshall/kiorly-marketplace/actions/runs/49256461065) **queued** | [`49256471018`](https://github.com/mshall/kiorly-marketplace/actions/runs/49256471018) **skipped** (waits for CI) | **BUILT** (tip-`CI_VERIFIED` pending) |
+| `kiorly-workspace` | `c68b187b` ([#173](https://github.com/mshall/kiorly-workspace/pull/173) CLOSE-037 MERGED) | [`49259018344`](https://github.com/mshall/kiorly-workspace/actions/runs/49259018344) SUCCESS | n/a (docs) | **CI_VERIFIED** |
+| `kiorly-marketplace` | `66ed3225` (#244 R11/R12 web) | [`49256461065`](https://github.com/mshall/kiorly-marketplace/actions/runs/49256461065) **in progress** | [`49256471018`](https://github.com/mshall/kiorly-marketplace/actions/runs/49256471018) **skipped** (waits for CI) | **BUILT** (tip-`CI_VERIFIED` pending) |
 | `kiorly-marketplace` (prior) | `ca526a30` (#229) | [`49241204670`](https://github.com/mshall/kiorly-marketplace/actions/runs/49241204670) SUCCESS | [`49245085024`](https://github.com/mshall/kiorly-marketplace/actions/runs/49245085024) SUCCESS | last tip-`DEPLOYED_TEST` |
-| `kiorly-account` | `568abab5` (#71 R13 site) | [`49256449117`](https://github.com/mshall/kiorly-account/actions/runs/49256449117) **in progress** | — | **BUILT** |
+| `kiorly-account` | `568abab5` (#71 R13 site) | [`49256449117`](https://github.com/mshall/kiorly-account/actions/runs/49256449117) SUCCESS | [`49257969957`](https://github.com/mshall/kiorly-account/actions/runs/49257969957) SUCCESS | tip-`DEPLOYED_TEST` |
 | `kiorly-account` (prior) | `6b3df396` (#70 WS2) | [`49198598851`](https://github.com/mshall/kiorly-account/actions/runs/49198598851) SUCCESS | [`49199927880`](https://github.com/mshall/kiorly-account/actions/runs/49199927880) SUCCESS | last tip-`DEPLOYED_TEST` |
 
 No `close/ws1..ws5` PR exists yet in any Kiorly repo at this refresh (checked `gh pr list --search head:close/` across marketplace, account, clinic, pharmacy, lab, dental, radiology, workspace). Nothing from CLOSE-001..036 is merged; every row stays **IN_PROGRESS**.
