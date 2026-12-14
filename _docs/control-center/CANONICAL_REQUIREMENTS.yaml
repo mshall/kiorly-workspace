@@ -3,9 +3,11 @@
 # Status values are evidence labels only (see CANONICAL_REQUIREMENTS.md).
 # Cognito remains default. No forced Keycloak cutover. Do not merge account #64 as cutover.
 
-schema_version: 1
+schema_version: 2
 programme: control-center-final-directive
 authority: FINAL-001
+acceptance_authority: CLOSE-037
+acceptance_spec: ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md
 drive_mirror: N/A/UNVERIFIED
 updated: "2026-12-14"
 notes:
@@ -13,6 +15,9 @@ notes:
   - No forced Keycloak cutover.
   - Account PR #64 stays OPEN/CONFLICTING — packaging harvest only; do not merge as cutover.
   - Tip/CI/Deploy facts live in CLOSURE_MATRIX.md / EXECUTABLE_CLOSURE_BACKLOG.md evidence tables (PR #167 owns tip advances); this file owns titles/meanings only.
+  - CLOSE-037 — A–Z (AZ-A..AZ-Z) and IDP-A..L titles are copied verbatim from ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md (Founder Control Center Final Runtime Integration directive, 14 Dec 2026). P–Z are specified there; they are not placeholders.
+  - Never reinterpret an acceptance scenario to match easier existing functionality. Pre-directive A–O names stay under HIST-AZ-* only.
+  - K01–K20 stay evidence-gated (Account #66) — missing / skipped / stale / blocked / malformed results never count as PASS.
 
 evidence_status_allowed:
   - NOT_STARTED
@@ -244,7 +249,7 @@ requirements:
     family: IDP-ACCEPTANCE
     status: NOT_STARTED
   - id: IDP-H
-    title: Provider failure and secure recovery
+    title: Provider failure
     family: IDP-ACCEPTANCE
     status: NOT_STARTED
   - id: IDP-I
@@ -263,6 +268,222 @@ requirements:
     title: Administrative recovery
     family: IDP-ACCEPTANCE
     status: NOT_STARTED
+
+  # A–Z business acceptance (CLOSE-037; verbatim from ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md)
+  # Status = honest programme status for the canonical meaning at refresh time (not tip Deploy claims).
+  - id: AZ-A
+    title: Standalone Clinic
+    family: AZ
+    status: PARTIAL
+    close: CLOSE-020
+  - id: AZ-B
+    title: Marketplace-Connected Pharmacy
+    family: AZ
+    status: PARTIAL
+    close: CLOSE-017
+  - id: AZ-C
+    title: Marketplace Suspension
+    family: AZ
+    status: PARTIAL
+    close: CLOSE-031
+  - id: AZ-D
+    title: Scoped Operations Employee
+    family: AZ
+    status: IN_PROGRESS
+    close: CLOSE-003
+  - id: AZ-E
+    title: Future Pricing
+    family: AZ
+    status: PARTIAL
+    close: CLOSE-019
+  - id: AZ-F
+    title: Financial Refund
+    family: AZ
+    status: IN_PROGRESS
+    close: CLOSE-019
+  - id: AZ-G
+    title: Executive Intelligence
+    family: AZ
+    status: IN_PROGRESS
+    close: CLOSE-018
+  - id: AZ-H
+    title: Healthcare Data Protection
+    family: AZ
+    status: IN_PROGRESS
+    close: CLOSE-007
+  - id: AZ-I
+    title: Regional Isolation
+    family: AZ
+    status: IN_PROGRESS
+    close: CLOSE-003
+  - id: AZ-J
+    title: Control Center Outage
+    family: AZ
+    status: PARTIAL
+    close: CLOSE-006
+  - id: AZ-K
+    title: Credential Expiry
+    family: AZ
+    status: PARTIAL
+    close: CLOSE-033
+  - id: AZ-L
+    title: Multiple Assignments
+    family: AZ
+    status: IN_PROGRESS
+    close: CLOSE-002
+  - id: AZ-M
+    title: Administrative Migration
+    family: AZ
+    status: IN_PROGRESS
+    close: CLOSE-001
+  - id: AZ-N
+    title: Configuration Rollback
+    family: AZ
+    status: PARTIAL
+    close: CLOSE-036
+  - id: AZ-O
+    title: Secure Export
+    family: AZ
+    status: PARTIAL
+    close: CLOSE-027
+  - id: AZ-P
+    title: Customer Success Lifecycle
+    family: AZ
+    status: IN_PROGRESS
+    close: CLOSE-021
+  - id: AZ-Q
+    title: CMS Publishing Lifecycle
+    family: AZ
+    status: IN_PROGRESS
+    close: CLOSE-024
+  - id: AZ-R
+    title: Marketing Campaign Lifecycle
+    family: AZ
+    status: NOT_STARTED
+    close: CLOSE-032
+  - id: AZ-S
+    title: Compliance Case Lifecycle
+    family: AZ
+    status: NOT_STARTED
+    close: CLOSE-033
+  - id: AZ-T
+    title: Support SLA Lifecycle
+    family: AZ
+    status: PARTIAL
+    close: CLOSE-030
+  - id: AZ-U
+    title: Scheduled Reporting
+    family: AZ
+    status: IN_PROGRESS
+    close: CLOSE-026
+  - id: AZ-V
+    title: Platform Incident Recovery
+    family: AZ
+    status: NOT_STARTED
+    close: CLOSE-034
+  - id: AZ-W
+    title: Custom Role Lifecycle
+    family: AZ
+    status: NOT_STARTED
+    close: CLOSE-035
+  - id: AZ-X
+    title: Subscription and Entitlement Lifecycle
+    family: AZ
+    status: PARTIAL
+    close: CLOSE-017
+  - id: AZ-Y
+    title: Identity Provider Compatibility
+    family: AZ
+    status: NOT_STARTED
+    close: CLOSE-016
+  - id: AZ-Z
+    title: Cross-Vertical Operational Independence
+    family: AZ
+    status: PARTIAL
+    close: CLOSE-037
+
+  # K01–K20 identity acceptance suite (kiorly-account config/identity-k-suite.json; Account #66 evidence gate)
+  # Status = hosted/AWS TEST status. Local fixture mapping never counts as PASS.
+  - id: K01
+    title: Local bootstrap twice
+    family: K
+    status: UNVERIFIED
+  - id: K02
+    title: Client registry
+    family: K
+    status: UNVERIFIED
+  - id: K03
+    title: OIDC
+    family: K
+    status: UNVERIFIED
+  - id: K04
+    title: OTP
+    family: K
+    status: UNVERIFIED
+  - id: K05
+    title: Passkeys
+    family: K
+    status: UNVERIFIED
+  - id: K06
+    title: Privileged MFA
+    family: K
+    status: UNVERIFIED
+  - id: K07
+    title: Linking boundaries
+    family: K
+    status: UNVERIFIED
+  - id: K08
+    title: Seat/JIT invalidation
+    family: K
+    status: UNVERIFIED
+  - id: K09
+    title: Sessions/logout
+    family: K
+    status: UNVERIFIED
+  - id: K10
+    title: Refresh/key rotation
+    family: K
+    status: UNVERIFIED
+  - id: K11
+    title: Synthetic migration
+    family: K
+    status: UNVERIFIED
+  - id: K12
+    title: Replica/restore
+    family: K
+    status: UNVERIFIED
+  - id: K13
+    title: Artifact hygiene
+    family: K
+    status: UNVERIFIED
+  - id: K14
+    title: Portable path
+    family: K
+    status: UNVERIFIED
+  - id: K15
+    title: Placement matrix
+    family: K
+    status: UNVERIFIED
+  - id: K16
+    title: Product smoke
+    family: K
+    status: UNVERIFIED
+  - id: K17
+    title: i18n/a11y
+    family: K
+    status: UNVERIFIED
+  - id: K18
+    title: Prod isolation
+    family: K
+    status: UNVERIFIED
+  - id: K19
+    title: TEST rollback / Huawei
+    family: K
+    status: UNVERIFIED
+  - id: K20
+    title: Ops evidence
+    family: K
+    status: UNVERIFIED
 
 # Historical alternate meanings previously attached to the same IDs (pre–FINAL-001).
 # Keep these under HIST-* only — never reassign them to canonical IDs.
@@ -396,3 +617,45 @@ historical_aliases:
   - id: HIST-UX-02-idp-migration-operator-ux
     former_id: UX-02
     title: IdP / migration operator UX
+  - id: HIST-IDP-H-final001-title
+    former_id: IDP-H
+    title: Provider failure and secure recovery
+  # Pre-directive A–O names (founder mega-brief §40 / marketplace control-center-ao.ts). Evidence for these
+  # narrower meanings does NOT satisfy the canonical AZ-* scenario.
+  - id: HIST-AZ-E-pricing-configuration
+    former_id: AZ-E
+    title: Pricing Configuration
+  - id: HIST-AZ-G-global-executive-view
+    former_id: AZ-G
+    title: Global Executive View
+  - id: HIST-AZ-H-unauthorized-data-access
+    former_id: AZ-H
+    title: Unauthorized Data Access
+  - id: HIST-AZ-J-kill-switch-outage
+    former_id: AZ-J
+    title: Control Center Outage / kill switch
+  - id: HIST-AZ-K-provider-license-expiry
+    former_id: AZ-K
+    title: Provider License Expiry
+  - id: HIST-AZ-L-multi-role-administrator
+    former_id: AZ-L
+    title: Multi-Role Administrator
+  - id: HIST-AZ-M-legacy-migration
+    former_id: AZ-M
+    title: Legacy Migration
+  - id: HIST-AZ-O-provider-data-export
+    former_id: AZ-O
+    title: Provider Data Export
+  # Pre-CLOSE-037 WS6 reconstructed P–Z placeholders — withdrawn; recorded so they are never reintroduced.
+  - id: HIST-AZ-P-R-multi-idp-operator-placeholder
+    former_id: AZ-P
+    title: "Withdrawn WS6 placeholder P–R: Multi-IdP operator scenarios"
+  - id: HIST-AZ-S-U-enterprise-operator-placeholder
+    former_id: AZ-S
+    title: "Withdrawn WS6 placeholder S–U: Enterprise CS / exec / commercial operator paths"
+  - id: HIST-AZ-V-X-cross-workspace-denial-placeholder
+    former_id: AZ-V
+    title: "Withdrawn WS6 placeholder V–X: Cross-workspace denial + audit explainability"
+  - id: HIST-AZ-Y-Z-production-enablement-placeholder
+    former_id: AZ-Y
+    title: "Withdrawn WS6 placeholder Y–Z: Production enablement + holder MFA graduation"

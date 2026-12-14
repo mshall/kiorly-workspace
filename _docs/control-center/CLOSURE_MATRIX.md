@@ -2,6 +2,7 @@
 
 **Status of this file:** the single source of truth for Control Center tip/CI/Deploy and R/MP/SUP rows. Where any other file in `_docs/control-center/` disagrees with this matrix on those facts, this matrix wins. Where this matrix disagrees with code, **code wins** — re-verify and update this file.  
 **Executable residual backlog (Final Directive IDP/SEC/FIN/OPS/ENT/UX/A–Z/K01–K20):** [`EXECUTABLE_CLOSURE_BACKLOG.md`](./EXECUTABLE_CLOSURE_BACKLOG.md) — residual PR wave CLOSED ≠ programme complete.  
+**Canonical acceptance (CLOSE-037, 14 Dec 2026):** A–Z, IDP-A..L and K01–K20 use the exact founder Final Runtime Integration definitions in [`ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md`](./ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md) — see §6. P–Z are specified (not placeholders). CLOSE-001..047 tracker: [`CLOSE_TRACKER_2026-12-14.yaml`](./CLOSE_TRACKER_2026-12-14.yaml).  
 **Canonical requirement titles (FINAL-001):** [`CANONICAL_REQUIREMENTS.md`](./CANONICAL_REQUIREMENTS.md) (+ YAML). Tip/CI/Deploy tables in this matrix remain authoritative for evidence; FINAL-001 does **not** claim Deployed. Drive mirror for canonical titles = **N/A / UNVERIFIED**.
 **Verified:** 14 Dec 2026 ~09:44 Europe/Madrid (UTC+1) — **matrix refresh 126**: Marketplace tip **`ca526a30` tip-`DEPLOYED_TEST`** — tip CI [`49241204670`](https://github.com/mshall/kiorly-marketplace/actions/runs/49241204670) **SUCCESS** + Deploy [`49245085024`](https://github.com/mshall/kiorly-marketplace/actions/runs/49245085024) **SUCCESS** (#229 MERGED; CMS public + OpenAPI; **flag OFF**). Prior tip **`ec4d2766` tip-`DEPLOYED_TEST`**. Workspace #170 MERGED tip **`ffe031d3`**; evidence follow-up [#171](https://github.com/mshall/kiorly-workspace/pull/171) rebased onto `ffe031d3`. Clinic/Pharmacy/Lab/Account tip-`DEPLOYED_TEST`. Never #64. No live flags / `LEGACY_BROAD`. Remain OPEN: FINAL-016 held; Account #64 OPEN (no cutover). **WS6** A–Z/IDP/K notes: [`WS6_RELEASE_QUALIFICATION_2026-12-14.md`](./WS6_RELEASE_QUALIFICATION_2026-12-14.md) (evidence labels only; not `PRODUCTION_QUALIFIED`).
 
@@ -239,7 +240,7 @@ Each theme has its own Requirement ID and cross-links to R-xx where they overlap
 | MP-P0-12 | Product independence (Marketplace / Business separable) | R-14 | FIXTURE_TESTED (A, C, J) | Merged: predicates only. Open [#140](https://github.com/mshall/kiorly-marketplace/pull/140) tip `7d66cead`: **C and J** are real HTTP integration (not route tags); CI pending; **NOT DEPLOYED** | CODE_FIX+TEST | #140 HTTP int (branch) / queued / NOT DEPLOYED | Close when #140 merges + Deploy. |
 | MP-P0-13 | Audit of privileged actions | R-09, R-10 | PARTIALLY READY (denial audit **OPEN** [#141](https://github.com/mshall/kiorly-marketplace/pull/141)) | JIT, tickets, simulate, migration preview audited. Denial audit **OPEN** — marketplace [#141](https://github.com/mshall/kiorly-marketplace/pull/141) tip `7a62da05` (**REBASED onto #139**); merge after #139 | CODE_FIX | unit sanitizer / Queued / NOT DEPLOYED | Close when #141 merges + Deploy; privileged mutation audit already partial. |
 | MP-P0-14 | Production enablement safety + kill switch | R-05, R-13 | READY | ENABLED default ON (config); kill switch narrow | DOCS + FOUNDER + CODE | enablement unit / RED / NOT DEPLOYED | See R-05. Finer switches **IN_PROGRESS** ([#145](https://github.com/mshall/kiorly-marketplace/pull/145)). |
-| MP-P0-15 | Acceptance A–O | R-14 | 13/15 FIXTURE_TESTED | **IN_PROGRESS**. Merged: predicates + 6 Playwright. Open [#140](https://github.com/mshall/kiorly-marketplace/pull/140) `7d66cead`: **C / H / J** real HTTP (CI pending, NOT DEPLOYED). Open [#160](https://github.com/mshall/kiorly-marketplace/pull/160) `cf005ccb` (stacked on #140): **D / N / K** **LOCAL_E2E_TESTED** on branch; **F** StepUp **blocked on [#158](https://github.com/mshall/kiorly-marketplace/pull/158)**. B,K REUSE; E,N,O PARTIAL; F BLOCKED on main labels | CODE_FIX+TEST | as stated | Founder live-holder UAT after deploy. |
+| MP-P0-15 | Acceptance A–O | R-14 | 13/15 FIXTURE_TESTED | **IN_PROGRESS**. Merged: predicates + 6 Playwright. Open [#140](https://github.com/mshall/kiorly-marketplace/pull/140) `7d66cead`: **C / H / J** real HTTP (CI pending, NOT DEPLOYED). Open [#160](https://github.com/mshall/kiorly-marketplace/pull/160) `cf005ccb` (stacked on #140): **D / N / K** **LOCAL_E2E_TESTED** on branch; **F** StepUp **blocked on [#158](https://github.com/mshall/kiorly-marketplace/pull/158)**. B,K REUSE; E,N,O PARTIAL; F BLOCKED on main labels (pre-directive harness labels — canonical A–Z statuses in §6; B is not complete via reusable engines and F is not Gate-D-blocked) | CODE_FIX+TEST | as stated | Founder live-holder UAT after deploy. |
 | MP-P0-16 | CI green + verified deploy | R-15, R-16 | IN_FLIGHT (queue); unblock [#131](https://github.com/mshall/kiorly-marketplace/pull/131) **MERGED** `dc17404` | Marketplace tip **`0fd998f2`**: `ci` `49066651644` **SUCCESS** → **`CI_VERIFIED`**; Deploy `49069531446` **SUCCESS** → **`DEPLOYED_TEST`**. Account tip **`87627625`** **`DEPLOYED_TEST`** (`49061022400`). Cognito MFA UAT still open → no `SIGNED_IN_VERIFIED` / no `PRODUCTION_QUALIFIED` | CODE_FIX + INFRA | tip Actions + Deploy proven | Theme CI+Deploy closed; holder MFA still founder |
 
 ## 4. What would change a row
@@ -254,3 +255,59 @@ Each theme has its own Requirement ID and cross-links to R-xx where they overlap
 Live Pay / PSP (Gate D), AI admin features (excluded by founder), data-residency approval for production PHI. They remain gated elsewhere and are not flipped by Control Center work.
 
 **V5 programme pointer (13 Dec 2026, docs only):** coverage and GO/NO-GO for identity/placement/J01/T22 live in `_docs/v5-pilot-2026-12-13/`. That folder does **not** change any Control Center row, SHA, or `DEPLOYED_TEST` claim in this matrix.
+
+## 6. Canonical acceptance — A–Z, IDP-A..L, K01–K20 (CLOSE-037)
+
+Definitions: [`ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md`](./ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md) (verbatim founder directive). Full evidence / remaining columns: [`EXECUTABLE_CLOSURE_BACKLOG.md`](./EXECUTABLE_CLOSURE_BACKLOG.md) §8 (A–Z), §2 (IDP-A..L), §9 (K01–K20). Pre-directive A–O names live only under `HIST-AZ-*`; evidence against those narrower meanings does not close a canonical letter. **0 / 26 A–Z complete; 0 / 12 IDP-A..L complete; 0 / 20 K hosted PASS.**
+
+### 6a. A–Z
+
+| Letter | Name | Status | CLOSE / owner |
+|---|---|---|---|
+| A | Standalone Clinic | PARTIAL | CLOSE-020 (WS3) |
+| B | Marketplace-Connected Pharmacy | PARTIAL | CLOSE-017 (WS3) |
+| C | Marketplace Suspension | PARTIAL | CLOSE-031 (WS4) |
+| D | Scoped Operations Employee | IN_PROGRESS | CLOSE-003 (WS1) |
+| E | Future Pricing | PARTIAL | CLOSE-019 (WS3) |
+| F | Financial Refund | IN_PROGRESS | CLOSE-019 (WS3) |
+| G | Executive Intelligence | IN_PROGRESS | CLOSE-018 (WS3) |
+| H | Healthcare Data Protection | IN_PROGRESS | CLOSE-007 (WS1) |
+| I | Regional Isolation | IN_PROGRESS | CLOSE-003 (WS1) |
+| J | Control Center Outage | PARTIAL | CLOSE-006 (WS1) |
+| K | Credential Expiry | PARTIAL | CLOSE-033 (WS4) |
+| L | Multiple Assignments | IN_PROGRESS | CLOSE-002 (WS1/WS2) |
+| M | Administrative Migration | IN_PROGRESS | CLOSE-001 (WS1) |
+| N | Configuration Rollback | PARTIAL | CLOSE-036 (WS4) |
+| O | Secure Export | PARTIAL | CLOSE-027 (WS5) |
+| P | Customer Success Lifecycle | IN_PROGRESS | CLOSE-020/021/022 (WS3) |
+| Q | CMS Publishing Lifecycle | IN_PROGRESS | CLOSE-023/024 (WS5) |
+| R | Marketing Campaign Lifecycle | NOT_STARTED | CLOSE-032 (WS4) |
+| S | Compliance Case Lifecycle | NOT_STARTED | CLOSE-033 (WS4) |
+| T | Support SLA Lifecycle | PARTIAL | CLOSE-030 (WS4) |
+| U | Scheduled Reporting | IN_PROGRESS | CLOSE-025/026 (WS5) |
+| V | Platform Incident Recovery | NOT_STARTED | CLOSE-034 (WS4) |
+| W | Custom Role Lifecycle | NOT_STARTED | CLOSE-035 (WS4) |
+| X | Subscription and Entitlement Lifecycle | PARTIAL | CLOSE-017 (WS3) |
+| Y | Identity Provider Compatibility | NOT_STARTED | CLOSE-008..016 (WS2) |
+| Z | Cross-Vertical Operational Independence | PARTIAL | CLOSE-037 (WS6) + CLOSE-020 |
+
+### 6b. IDP-A..L
+
+| ID | Title | Status | CLOSE / owner |
+|---|---|---|---|
+| IDP-A | Cognito continuation | PARTIAL | CLOSE-011 (WS2) |
+| IDP-B | Keycloak independent operation | NOT_STARTED | CLOSE-011/016 (WS2) |
+| IDP-C | Controlled coexistence | NOT_STARTED | CLOSE-013 (WS2) |
+| IDP-D | Cognito-to-Keycloak migration | NOT_STARTED | CLOSE-012 (WS2) |
+| IDP-E | Keycloak-to-Cognito migration | NOT_STARTED | CLOSE-012 (WS2) |
+| IDP-F | Privileged workforce migration | NOT_STARTED | CLOSE-012 (WS2) |
+| IDP-G | Migration rollback | NOT_STARTED | CLOSE-014 (WS2) |
+| IDP-H | Provider failure | NOT_STARTED | CLOSE-013/014 (WS2) |
+| IDP-I | Token confusion prevention | NOT_STARTED | CLOSE-013 (WS2) |
+| IDP-J | Unauthorized provider change denial | NOT_STARTED | CLOSE-015 (WS2) |
+| IDP-K | Concurrent activation protection | NOT_STARTED | CLOSE-015 (WS2) |
+| IDP-L | Administrative recovery | NOT_STARTED | CLOSE-014 (WS2) |
+
+### 6c. K01–K20
+
+All 20 hosted / AWS TEST statuses **UNVERIFIED** (local fixture mapping ≠ PASS; Account [#66](https://github.com/mshall/kiorly-account/pull/66) evidence gate). Titles: [`CANONICAL_REQUIREMENTS.md`](./CANONICAL_REQUIREMENTS.md) §K01–K20.

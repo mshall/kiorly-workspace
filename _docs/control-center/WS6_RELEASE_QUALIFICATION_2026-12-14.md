@@ -1,5 +1,7 @@
 # WS6 release qualification — marketplace tip-DEPLOYED `ca526a30`
 
+> **SUPERSEDED by [`WS6_RELEASE_QUALIFICATION_2026-12-14-R2.md`](./WS6_RELEASE_QUALIFICATION_2026-12-14-R2.md) (CLOSE-037).** Letter names and the P–Z section below were corrected in place to the canonical definitions in [`ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md`](./ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md); tip evidence is unchanged.
+
 **When:** 14 Dec 2026 ~12:45 Asia/Dubai (UTC+4)  
 **Scope:** Control Center programme release-qualification notes for **A–Z**, **IDP (01–15 + IDP-A..L)**, and **K01–K20** against tip-**`DEPLOYED_TEST`** marketplace image.  
 **Evidence vocabulary only:** `BUILT`, `FIXTURE_TESTED`, `LOCAL_E2E_TESTED`, `CI_VERIFIED`, `DEPLOYED_TEST` / tip-`DEPLOYED_TEST`, `SIGNED_IN_VERIFIED`, `ENABLED`, `PARTIAL`, `REUSE`, `UNVERIFIED`, `BLOCKED`, `BLOCKED_FOUNDER`, `NOT_APPLICABLE`, `OPEN`.  
@@ -36,38 +38,31 @@
 Harness SoT: marketplace `control-center-ao` unit + ops Playwright A–O ([ACCEPTANCE_SCENARIOS_AO.md](./ACCEPTANCE_SCENARIOS_AO.md)).  
 **Tip image:** `ca526a30` is tip-`DEPLOYED_TEST`, but **no new signed-in A–Z walk on this Deploy was run in WS6** → do **not** promote letters to `SIGNED_IN_VERIFIED` or invent PASS from Deploy alone.
 
-### A–O (founder mega-brief §40)
+### A–O
 
 | Letter | Name | Evidence on tip `ca526a30` | Remaining |
 |---|---|---|---|
 | A | Standalone Clinic | **FIXTURE_TESTED** (predicate) + prior HTTP wave **PARTIAL**; tip-`DEPLOYED_TEST` hosts code only | Holder UAT → `SIGNED_IN_VERIFIED` **UNVERIFIED** |
-| B | Marketplace-Connected Pharmacy | **REUSE** | — |
+| B | Marketplace-Connected Pharmacy | **PARTIAL** (engines exist; integrated journey unproven) | Integrated journey (CLOSE-017) |
 | C | Marketplace Suspension | **LOCAL_E2E_TESTED** (prior HTTP wave); code on tip-`DEPLOYED_TEST` | Holder UAT **UNVERIFIED** |
 | D | Scoped Operations Employee | **LOCAL_E2E_TESTED** + residual R-01 (legacy broad ON) | Full close needs LEGACY_BROAD=false (**BLOCKED_FOUNDER**) |
-| E | Pricing Configuration | **PARTIAL** (SIMULATED commercial) | ENT-04 depth; no live money |
-| F | Financial Refund | **BLOCKED** (Gate D) | **EXTERNAL_APPROVAL_REQUIRED** |
-| G | Global Executive View | **LOCAL_E2E_TESTED**; on tip-`DEPLOYED_TEST` | Holder UAT **UNVERIFIED** |
-| H | Unauthorized Data Access | **LOCAL_E2E_TESTED** | Continuous free-text NLP ≠ heuristic |
+| E | Future Pricing | **PARTIAL** (SIMULATED commercial) | ENT-04 depth; no live money |
+| F | Financial Refund | **IN_PROGRESS** (#168 sandbox StepUp LOCAL_E2E) | Sandbox refund engineering (CLOSE-019); Gate D is not this scenario's blocker |
+| G | Executive Intelligence | **LOCAL_E2E_TESTED**; on tip-`DEPLOYED_TEST` | Holder UAT **UNVERIFIED** |
+| H | Healthcare Data Protection | **LOCAL_E2E_TESTED** | Continuous free-text NLP ≠ heuristic |
 | I | Regional Isolation | **LOCAL_E2E_TESTED** (EG) | Second markets **BLOCKED_FOUNDER** |
-| J | Kill switch / outage | **LOCAL_E2E_TESTED** / **FIXTURE_TESTED** | — |
-| K | Provider License Expiry | **REUSE** | — |
-| L | Multi-Role Administrator | **FIXTURE_TESTED** + Passport seats **BUILT** | Second-market seats **BLOCKED_FOUNDER** |
-| M | Legacy Migration | Dry-run + apply path **BUILT**; live apply **BLOCKED_FOUNDER** | Live R-17 |
+| J | Control Center Outage | **LOCAL_E2E_TESTED** / **FIXTURE_TESTED** | — |
+| K | Credential Expiry | **PARTIAL** | Compliance case + reverification (CLOSE-033) |
+| L | Multiple Assignments | **FIXTURE_TESTED** + Passport seats **BUILT** | Second-market seats **BLOCKED_FOUNDER** |
+| M | Administrative Migration | Dry-run + apply path **BUILT**; live apply **BLOCKED_FOUNDER** | Live R-17 |
 | N | Configuration Rollback | **PARTIAL** | Deeper rollback drills **UNVERIFIED** |
-| O | Provider Data Export | **PARTIAL** / export modules **REUSE** | CC export SoR depth **UNVERIFIED** |
+| O | Secure Export | **PARTIAL** / export modules **REUSE** | CC export SoR depth **UNVERIFIED** |
 
-### P–Z (extended letters — RECONSTRUCTED placeholders)
+### P–Z
 
-Programme text says A–Z; letters P–Z are **not** specified in-repo. **Do not invent PASS.**
+**Correction (CLOSE-037):** an earlier version of this section treated P–Z as unspecified and listed reconstructed placeholder groupings. That was wrong — P–Z are fully specified by the founder directive ([`ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md`](./ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md)). Canonical P–Z statuses: [`WS6_RELEASE_QUALIFICATION_2026-12-14-R2.md`](./WS6_RELEASE_QUALIFICATION_2026-12-14-R2.md).
 
-| Letters | Working assumption | Status on tip `ca526a30` |
-|---|---|---|
-| P–R | Multi-IdP operator scenarios (overlap IDP-A..L) | **OPEN** / **UNVERIFIED** — execute via IDP-A..L |
-| S–U | Enterprise CS / exec / commercial operator paths | **OPEN** / **UNVERIFIED** — ENT-01..05 |
-| V–X | Cross-workspace denial + audit explainability | **PARTIAL** — `explainEffectiveAccess` **BUILT** / **FIXTURE_TESTED** |
-| Y–Z | Production enablement + holder MFA graduation | **OPEN** / **BLOCKED_FOUNDER** — SEC-06/07, Cognito MFA |
-
-**A–Z verdict:** tip-`DEPLOYED_TEST` advances hosting evidence only. **No letter is `PRODUCTION_QUALIFIED`.** Scenario **F** stays Gate D **BLOCKED**.
+**A–Z verdict:** tip-`DEPLOYED_TEST` advances hosting evidence only. **No letter is `PRODUCTION_QUALIFIED`.**
 
 ---
 
@@ -99,13 +94,13 @@ Account tip under Multi-IdP: **`6b3df396`** (#70 WS2 Operational Identity) tip-`
 | ID | Title | Status on tip-`DEPLOYED_TEST` | Label |
 |---|---|---|---|
 | IDP-A | Cognito continuation | Path exists; holder MFA UAT open | **PARTIAL** / Cognito MFA **BLOCKED_FOUNDER** |
-| IDP-B | Keycloak independent operation | #64 held; no cutover | **NOT_STARTED** / **BLOCKED_FOUNDER** |
+| IDP-B | Keycloak independent operation | #64 held; no cutover | **NOT_STARTED** (isolated-env engineering, CLOSE-011) |
 | IDP-C | Controlled coexistence | — | **NOT_STARTED** / **UNVERIFIED** |
-| IDP-D | Cognito→Keycloak migration | — | **NOT_STARTED** / **UNVERIFIED** |
-| IDP-E | Keycloak→Cognito migration | — | **NOT_STARTED** / **UNVERIFIED** |
+| IDP-D | Cognito-to-Keycloak migration | — | **NOT_STARTED** / **UNVERIFIED** |
+| IDP-E | Keycloak-to-Cognito migration | — | **NOT_STARTED** / **UNVERIFIED** |
 | IDP-F | Privileged workforce migration | — | **NOT_STARTED** / **UNVERIFIED** |
 | IDP-G | Migration rollback | — | **NOT_STARTED** / **UNVERIFIED** |
-| IDP-H | Provider failure / secure recovery | — | **NOT_STARTED** / **UNVERIFIED** |
+| IDP-H | Provider failure | — | **NOT_STARTED** / **UNVERIFIED** |
 | IDP-I | Token confusion prevention | — | **NOT_STARTED** / **UNVERIFIED** |
 | IDP-J | Unauthorized provider change denial | — | **NOT_STARTED** / **UNVERIFIED** |
 | IDP-K | Concurrent activation protection | — | **NOT_STARTED** / **UNVERIFIED** |
@@ -152,7 +147,7 @@ Source: `kiorly-account` `config/identity-k-suite.json` (account tip lineage **`
 | Question | Answer |
 |---|---|
 | Is marketplace tip `ca526a30` tip-`DEPLOYED_TEST`? | **Yes** — CI `49241204670` + Deploy `49245085024` **SUCCESS** |
-| A–Z release-qualified? | **No** — A–O at best **LOCAL_E2E_TESTED** / **PARTIAL** / **REUSE**; P–Z **OPEN**; F **BLOCKED** (Gate D) |
+| A–Z release-qualified? | **No** — 0/26 complete under canonical definitions (see R2) |
 | IDP release-qualified? | **No** — **PARTIAL** engineering on Deployed tips; IDP-A..L mostly **NOT_STARTED** / **UNVERIFIED**; #64 **held** |
 | K01–K20 release-qualified? | **No** — all hosted **UNVERIFIED** |
 | Gate D / live flags / FINAL-016 / #64 | **Held as required** — Gate D OPEN; flags OFF; FINAL-016 held; #64 unmerged |

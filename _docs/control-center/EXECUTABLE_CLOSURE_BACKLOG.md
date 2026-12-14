@@ -5,6 +5,7 @@
 **Canonical ID → title meanings (FINAL-001):** [`CANONICAL_REQUIREMENTS.md`](./CANONICAL_REQUIREMENTS.md) (+ [`CANONICAL_REQUIREMENTS.yaml`](./CANONICAL_REQUIREMENTS.yaml)). Tip/CI evidence tables in this file remain owned by matrix refresh / PR [#167](https://github.com/mshall/kiorly-workspace/pull/167) — do **not** wipe them when remapping titles; historical alternate meanings live under `HIST-*` (see §HIST below).  
 **Verified:** 14 Dec 2026 ~09:44 Europe/Madrid (UTC+1) — matrix **refresh 126**: Marketplace tip **`ca526a30` tip-`DEPLOYED_TEST`** — tip CI [`49241204670`](https://github.com/mshall/kiorly-marketplace/actions/runs/49241204670) **SUCCESS** + Deploy [`49245085024`](https://github.com/mshall/kiorly-marketplace/actions/runs/49245085024) **SUCCESS** (#229 MERGED; **flag OFF**). Prior tip **`ec4d2766` tip-`DEPLOYED_TEST`**. Workspace #170 MERGED tip **`ffe031d3`**; evidence follow-up [#171](https://github.com/mshall/kiorly-workspace/pull/171) rebased onto `ffe031d3`. Clinic/Pharmacy/Lab/Account tip-`DEPLOYED_TEST`. Never #64; FINAL-016 held. **WS6** [`WS6_RELEASE_QUALIFICATION_2026-12-14.md`](./WS6_RELEASE_QUALIFICATION_2026-12-14.md). FINAL-001 [#168](https://github.com/mshall/kiorly-workspace/pull/168) **MERGED**.
 **Companion:** [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md) (authoritative tip ledger + R/MP/SUP rows).
+**CLOSE-037 (14 Dec 2026 ~14:00 UTC+4):** A–Z and IDP-A..L now carry the exact founder Final Runtime Integration definitions from [`ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md`](./ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md) (§8, §2). The former "P–Z unspecified / reconstructed" placeholders are withdrawn. CLOSE-001..047 status: [`CLOSE_TRACKER_2026-12-14.yaml`](./CLOSE_TRACKER_2026-12-14.yaml). Integrity: `platform/test/acceptance-az-idp-integrity.test.ts`.
 
 ## Non-negotiable programme statement
 
@@ -158,9 +159,8 @@ A row may list its **current** gate and the **target** gate to close.
 | ENT-08 | Configuration, Feature Flags and Approval Governance | CANONICAL | P2 | NOT_STARTED | ENGINEERING incomplete | marketplace |
 | UX-01 | Complete authenticated administrative workflows | CANONICAL | P0 | NOT_STARTED | ENGINEERING incomplete | marketplace |
 | UX-02 | Enterprise tables, forms and responsive design | CANONICAL | P1 | NOT_STARTED | ENGINEERING incomplete | account + marketplace |
-| A–O | Founder mega-brief §40 scenarios | MATRIX_CROSSWALK | P0 | PARTIAL | see §A–Z | marketplace |
-| P–Z | Extended A–Z letters (beyond §40 A–O) | RECONSTRUCTED | P2 | OPEN / UNVERIFIED | ENGINEERING incomplete | marketplace |
-| K01–K20 | Identity acceptance suite | VERBATIM | P0 | LOCAL only | not LIVE_ACTIVATED | account |
+| AZ-A..AZ-Z | A–Z business acceptance (Final Runtime Integration directive; [`ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md`](./ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md)) | CANONICAL | P0 | IN_PROGRESS (0/26 complete) | see §8 | marketplace + account + verticals |
+| K01–K20 | Identity acceptance suite | CANONICAL | P0 | LOCAL only; hosted UNVERIFIED | not LIVE_ACTIVATED | account |
 
 ---
 
@@ -533,20 +533,22 @@ A row may list its **current** gate and the **target** gate to close.
 
 > Titles are FINAL-001 exact (`CANONICAL_REQUIREMENTS.md`). Pre–FINAL-001 reconstructed scenario titles → §HIST (`HIST-IDP-A-…` … `HIST-IDP-L-…`). Cognito remains default; no forced Keycloak cutover; #64 not a cutover merge.
 
-| ID | Title | Pri | Status | Defect / required change | Gate |
+> **CLOSE-037:** acceptance text is verbatim in [`ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md`](./ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md). Use actual provider-issued tokens and synthetic accounts in approved isolated environments; do not substitute helper tests for actual migration. Real-user production migration is **not** required to qualify these engineering scenarios — so none of them is founder-blocked by default. Owner: WS2 (CLOSE-008..016).
+
+| ID | Title | Pri | Status | Must prove (canonical) | Gate |
 |---|---|---|---|---|---|
-| IDP-A | Cognito continuation | P0 | PARTIAL (prod Cognito path exists; multi-adapter may lag tip) | Prove Cognito-default continuation + holder sign-in | ACTIVATION_READY |
-| IDP-B | Keycloak independent operation | P0 | NOT_STARTED | Independent Keycloak operation without retiring Cognito; #64 not cutover | EXTERNAL + eng |
-| IDP-C | Controlled coexistence | P0 | NOT_STARTED | Both issuers trusted under governed COEXISTENCE | ENGINEERING_COMPLETE |
-| IDP-D | Cognito-to-Keycloak migration | P0 | NOT_STARTED | Bidirectional engine path Cognito→Keycloak (dry-run first) | ENGINEERING_COMPLETE |
-| IDP-E | Keycloak-to-Cognito migration | P0 | NOT_STARTED | Bidirectional engine path Keycloak→Cognito | ENGINEERING_COMPLETE |
-| IDP-F | Privileged workforce migration | P0 | NOT_STARTED | Privileged / break-glass workforce migration controls | ENGINEERING_COMPLETE |
-| IDP-G | Migration rollback | P0 | NOT_STARTED | Rollback keeps Cognito primary / safe restore | ENGINEERING_COMPLETE |
-| IDP-H | Provider failure and secure recovery | P0 | NOT_STARTED | Failure handling without silent failover / insecure recovery | ENGINEERING_COMPLETE |
-| IDP-I | Token confusion prevention | P0 | NOT_STARTED | Issuer/audience / token binding under coexistence | ENGINEERING_COMPLETE |
-| IDP-J | Unauthorized provider change denial | P0 | NOT_STARTED | Deny unauthorized mode/provider mutations | ENGINEERING_COMPLETE |
-| IDP-K | Concurrent activation protection | P0 | NOT_STARTED | Prevent concurrent conflicting activations | ENGINEERING_COMPLETE |
-| IDP-L | Administrative recovery | P0 | NOT_STARTED | Admin lockout recovery path | EXTERNAL for PASS |
+| IDP-A | Cognito continuation | P0 | PARTIAL (prod Cognito path exists; multi-adapter may lag tip) | Existing approved Cognito authentication path continues without migration | ACTIVATION_READY |
+| IDP-B | Keycloak independent operation | P0 | NOT_STARTED | Actual Keycloak-issued authentication, MFA, authorization, logout and session revocation (isolated env; #64 not cutover) | ENGINEERING_COMPLETE |
+| IDP-C | Controlled coexistence | P0 | NOT_STARTED | Different approved populations use different providers without identity duplication or authorization leakage | ENGINEERING_COMPLETE |
+| IDP-D | Cognito-to-Keycloak migration | P0 | NOT_STARTED | Actual isolated provider migration preserving canonical identity and domain ownership | ENGINEERING_COMPLETE |
+| IDP-E | Keycloak-to-Cognito migration | P0 | NOT_STARTED | Supported reverse migration including required credential re-enrollment | ENGINEERING_COMPLETE |
+| IDP-F | Privileged workforce migration | P0 | NOT_STARTED | MFA, scoped assignments, trusted approval, administrative login, session revocation and recovery | ENGINEERING_COMPLETE |
+| IDP-G | Migration rollback | P0 | NOT_STARTED | Restoration of approved routing, identity reconciliation and session invalidation | ENGINEERING_COMPLETE |
+| IDP-H | Provider failure | P0 | NOT_STARTED | Outage handling without authentication bypass, unsafe fallback or assurance downgrade | ENGINEERING_COMPLETE |
+| IDP-I | Token confusion prevention | P0 | NOT_STARTED | Cross-issuer, cross-audience, cross-realm, cross-environment and unauthorized provider tokens denied | ENGINEERING_COMPLETE |
+| IDP-J | Unauthorized provider change denial | P0 | NOT_STARTED | Unauthorized Marketplace, Business and Global staff cannot change authentication-provider configuration | ENGINEERING_COMPLETE |
+| IDP-K | Concurrent activation protection | P0 | NOT_STARTED | Only one authorized configuration transition executes for a given scope and version | ENGINEERING_COMPLETE |
+| IDP-L | Administrative recovery | P0 | NOT_STARTED | Independently recoverable administrative access after an isolated failed provider transition | ENGINEERING_COMPLETE |
 
 ---
 
@@ -773,46 +775,46 @@ Residual MATRIX_CROSSWALK OPS hubs remain CLOSED on tip under **HIST-OPS-04..07*
 
 ---
 
-# 8. Acceptance scenarios A–Z
+# 8. Acceptance scenarios A–Z (CANONICAL — CLOSE-037)
 
-**WS6 tip-`DEPLOYED_TEST` snapshot (14 Dec 2026):** [`WS6_RELEASE_QUALIFICATION_2026-12-14.md`](./WS6_RELEASE_QUALIFICATION_2026-12-14.md) vs marketplace **`ca526a30`**. Tip Deploy ≠ `SIGNED_IN_VERIFIED` / `PRODUCTION_QUALIFIED`.
+**Authority:** Founder Control Center Final Runtime Integration directive (14 Dec 2026), verbatim in [`ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md`](./ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md). All 26 letters are specified. Never reinterpret a scenario to match easier existing functionality — evidence gathered against a pre-directive A–O meaning (`HIST-AZ-*`, e.g. "Pricing Configuration", "Provider License Expiry") is listed as existing evidence only and does **not** close the canonical scenario.
+**Qualification snapshot:** [`WS6_RELEASE_QUALIFICATION_2026-12-14-R2.md`](./WS6_RELEASE_QUALIFICATION_2026-12-14-R2.md). Tip Deploy ≠ `SIGNED_IN_VERIFIED` / `PRODUCTION_QUALIFIED`. **0 / 26 complete.**
+**Harness drift (open):** marketplace `apps/api/src/ops/control-center-ao.ts` still carries pre-directive A–O names and has no P–Z scenarios — tracked under CLOSE-037; harness rename + P–Z executable suites are engineering, not founder-blocked.
 
-## A–O (founder mega-brief §40) — authoritative harness: ACCEPTANCE_SCENARIOS_AO.md
-
-| Letter | Name | Status | Remaining | Gate |
-|---|---|---|---|---|
-| A | Standalone Clinic | PARTIAL→improved HTTP in Wave 1 | Holder UAT | SIGNED_IN_VERIFIED |
-| B | Marketplace-Connected Pharmacy | REUSE | — | REUSE |
-| C | Marketplace Suspension | LOCAL_E2E_TESTED (HTTP wave) | Holder UAT | ACTIVATION_READY |
-| D | Scoped Operations Employee | LOCAL_E2E + residual R-01 | SEC-06 env flip | EXTERNAL for full close |
-| E | Pricing Configuration | PARTIAL (SIMULATED) | ENT-04 depth | ENGINEERING_COMPLETE |
-| F | Financial Refund | BLOCKED Gate D | FIN-03 | EXTERNAL_APPROVAL_REQUIRED |
-| G | Global Executive View | LOCAL_E2E | — | ACTIVATION_READY |
-| H | Unauthorized Data Access | LOCAL_E2E | Continuous free-text NLP ≠ heuristic | ACTIVATION_READY |
-| I | Regional Isolation | LOCAL_E2E | Second markets EXTERNAL | ACTIVATION_READY (EG) |
-| J | Kill switch outage | LOCAL_E2E | — | ACTIVATION_READY |
-| K | Provider License Expiry | REUSE | — | REUSE |
-| L | Multi-Role Administrator | FIXTURE + seats | — | ACTIVATION_READY |
-| M | Legacy Migration | Dry-run + apply path BUILT | Live apply EXTERNAL (ENT-06) | EXTERNAL for LIVE |
-| N | Configuration Rollback | PARTIAL | Deeper rollback drills | ENGINEERING incomplete |
-| O | Provider Data Export | PARTIAL | TTL export REUSE | ENGINEERING_COMPLETE |
-
-## P–Z (RECONSTRUCTED extended letters)
-
-Programme text says **A–Z**. Letters **P–Z** are not specified in-repo; track as **OPEN / UNVERIFIED** placeholders (do not invent PASS):
-
-| Letters | Working assumption | Status |
-|---|---|---|
-| P–R | Multi-IdP operator scenarios (overlap IDP-A..L) | OPEN — execute via IDP-A..L |
-| S–U | Enterprise CS / exec / commercial operator paths | OPEN — ENT-01..05 |
-| V–X | Cross-workspace denial + audit explainability | PARTIAL — explainEffectiveAccess BUILT |
-| Y–Z | Production enablement + holder MFA graduation | OPEN — SEC-06/07, R-05 |
+| Letter | Name | Status | Existing evidence (honest) | Remaining to meet the canonical meaning | CLOSE / owner | Gate |
+|---|---|---|---|---|---|---|
+| A | Standalone Clinic | PARTIAL | Marketplace predicate FIXTURE_TESTED + #140 HTTP LOCAL_E2E_TESTED (workspace isolation); Clinic tip-`DEPLOYED_TEST` | Walk actual organization registration → Clinic activation → subscription/entitlement → representative real Clinic workflow with no Marketplace participation. An "optional" predicate is insufficient | CLOSE-020 (WS3) | ENGINEERING_COMPLETE |
+| B | Marketplace-Connected Pharmacy | PARTIAL | Pharmacy, Pay and commission engines exist (reusable engines ≠ complete); no single integrated journey test | One journey on the same canonical org: Pharmacy activation → Marketplace connection → order → acceptance → fulfilment → approved sandbox payment → commission → settlement → authorized reporting; independent Pharmacy operation; unrelated orgs denied order + settlement | CLOSE-017 (WS3) | ENGINEERING_COMPLETE |
+| C | Marketplace Suspension | PARTIAL | #140 HTTP suspension gate LOCAL_E2E_TESTED | Prove Business subscription validity, independent product workflows, financial obligations and historical records stay intact after suspension | CLOSE-031 (WS4) | ENGINEERING_COMPLETE |
+| D | Scoped Operations Employee | IN_PROGRESS | #140 Scenario D with legacy exception OFF LOCAL_E2E_TESTED; SEC-01 ABAC lineage | Full structured ABAC with synthetic isolated accounts and legacy broad access disabled in the test env, across product, country, vertical, organization, tenant, facility, branch, resource, action, list, search, aggregate, mutation and export. (Live `LEGACY_BROAD=false` env flip is a separate founder item, not this scenario's blocker) | CLOSE-003 (WS1) | ENGINEERING_COMPLETE |
+| E | Future Pricing | PARTIAL | CC commercial SIMULATED only (R-12) | Draft → simulation → independent approval → future effective date → actual activation → new contractual terms → historical preservation → audit | CLOSE-019 (WS3) | ENGINEERING_COMPLETE |
+| F | Financial Refund | IN_PROGRESS | #168 F1/F2 StepUp refund LOCAL_E2E_TESTED (sandbox; Gate D untouched) | Actual approved isolated sandbox refund: initiation, maker-checker, fresh MFA, execution, idempotency, ledger entries, reconciliation, audit. Gate D / live PSP is **not** a blocker here; only a named missing sandbox credential may be recorded | CLOSE-019 (WS3) | ENGINEERING_COMPLETE |
+| G | Executive Intelligence | IN_PROGRESS | Executive dashboard BUILT (#147); SaaS billing projections BUILT flag OFF (#206); subscription MRR `unavailable` | Authoritative Marketplace + cross-vertical SaaS billing data, GMV, MRR, ARR, currency treatment, scope restrictions, no double counting | CLOSE-018 (WS3) | ENGINEERING_COMPLETE |
+| H | Healthcare Data Protection | IN_PROGRESS | Masked lookup LOCAL_E2E_TESTED; ticket free text unfiltered (R-11) | Unauthorized disclosure prevented through direct APIs, support, search, reports, exports, audit, logs, caches and notifications | CLOSE-007 (WS1) | ENGINEERING_COMPLETE |
+| I | Regional Isolation | IN_PROGRESS | EG `FORBIDDEN_COUNTRY` LOCAL_E2E_TESTED; no header ⇒ no check (R-06) | Real structured multi-country resource authorization using synthetic regional records (no real future-country activation required) | CLOSE-003 (WS1) | ENGINEERING_COMPLETE |
+| J | Control Center Outage | PARTIAL | Kill switch covers CC endpoints only (R-13) — Boolean switch evidence only | Isolated administrative failure while representative patient-facing and independent Business workflows stay operational | CLOSE-006 (WS1) | ENGINEERING_COMPLETE |
+| K | Credential Expiry | PARTIAL | Vertical licence-expiry logic exists; #160 K LOCAL_E2E_TESTED (JIT cannot mint clinical roles) | Expiry → eligibility restrictions → compliance case → historical preservation → reverification → restoration across relevant vertical models | CLOSE-033 (WS4) | ENGINEERING_COMPLETE |
+| L | Multiple Assignments | IN_PROGRESS | `FORBIDDEN_MIXED_ROLES` FIXTURE_TESTED; Passport per-seat countries BUILT (#56) | No unauthorized Cartesian combination of roles, permissions, products, countries, verticals, organizations, tenants, resources and actions | CLOSE-002 (WS1/WS2) | ENGINEERING_COMPLETE |
+| M | Administrative Migration | IN_PROGRESS | Dry-run + apply path BUILT; MAPR (#59); trusted approval provenance in flight | Passport-persisted structured assignment migration: inventory → proposal → trusted approval → execution → session revocation → authorization verification → governed recovery. (Live R-17 on real holders is a separate founder item) | CLOSE-001 (WS1) | ENGINEERING_COMPLETE |
+| N | Configuration Rollback | PARTIAL | Simulate is pure; #160 N LOCAL_E2E_TESTED | Versioned publication → subsequent transactions → preserved historical terms → approved rollback → audit | CLOSE-036 (WS4) | ENGINEERING_COMPLETE |
+| O | Secure Export | PARTIAL | Export modules + TTL export exist; no shared durable artifact storage | Authorized scoped rows and fields, shared durable storage, download authorization, expiration, revocation, offboarding denial, audit | CLOSE-027 (WS5) | ENGINEERING_COMPLETE |
+| P | Customer Success Lifecycle | IN_PROGRESS | CS Center API/UI BUILT flag OFF (#197, #216) | Onboarding, activation, actual standalone product adoption, customer health, account ownership, tasks, escalation, renewal, reporting | CLOSE-020/021/022 (WS3) | ENGINEERING_COMPLETE |
+| Q | CMS Publishing Lifecycle | IN_PROGRESS | CMS publish (#219) + public consumer JSON (#229) BUILT flag OFF | Draft, preview, approval, automatic scheduled publication, actual public website rendering, cache invalidation, version history, rollback | CLOSE-023/024 (WS5) | ENGINEERING_COMPLETE |
+| R | Marketing Campaign Lifecycle | NOT_STARTED | Growth Engine is a reuse candidate only | Campaign configuration, approval, scheduling, synthetic conversion attribution, budget visibility where supported, performance reporting, completion; no unapproved real campaigns | CLOSE-032 (WS4) | ENGINEERING_COMPLETE |
+| S | Compliance Case Lifecycle | NOT_STARTED | Licence badges only | Credential issue → compliance case → assignment → evidence → decision → restriction → reverification → restoration → audit | CLOSE-033 (WS4) | ENGINEERING_COMPLETE |
+| T | Support SLA Lifecycle | PARTIAL | Marketplace #231 queue SLA from priority age MERGED | Ticket creation, assignment, priority, SLA calculation, escalation, resolution, reopening, reporting | CLOSE-030 (WS4) | ENGINEERING_COMPLETE |
+| U | Scheduled Reporting | IN_PROGRESS | Reporting center BUILT; no automatic scheduler | Saved report → automatic authorized schedule → scoped generation → durable storage → download → revocation → audit | CLOSE-025/026 (WS5) | ENGINEERING_COMPLETE |
+| V | Platform Incident Recovery | NOT_STARTED | Platform health hubs (`HIST-OPS-07`) only | Actual isolated operational failure → incident visibility → ownership → approved recovery → recovery result → audit + timeline | CLOSE-034 (WS4) | ENGINEERING_COMPLETE |
+| W | Custom Role Lifecycle | NOT_STARTED | — | Role creation, permissions, scoped assignment, approval, actual authorized action, actual unauthorized denial, revocation, access review | CLOSE-035 (WS4) | ENGINEERING_COMPLETE |
+| X | Subscription and Entitlement Lifecycle | PARTIAL | Clinic subscriptions PARTIAL; vertical entitlement gating BUILT | Activation, entitlement provisioning, plan changes, renewal, approved cancellation, authoritative billing projection, historical preservation | CLOSE-017 (WS3) | ENGINEERING_COMPLETE |
+| Y | Identity Provider Compatibility | NOT_STARTED | IDP-A PARTIAL only; IDP-B..L NOT_STARTED | Provider-independent authentication contract proven with actual provider acceptance evidence from IDP-A through IDP-L | CLOSE-008..016 (WS2) | ENGINEERING_COMPLETE |
+| Z | Cross-Vertical Operational Independence | PARTIAL | Clinic / Pharmacy / Lab standalone tip-`DEPLOYED_TEST`; Dental / Radiology UNVERIFIED this refresh; no failure-isolation drill | Representative standalone + connected workflows across applicable verticals; failure or suspension in one product does not disable unrelated products | CLOSE-037 (WS6) + CLOSE-020 | ENGINEERING_COMPLETE |
 
 ---
 
 # 9. Identity K01–K20
 
-**WS6:** hosted rows remain **UNVERIFIED** — see [`WS6_RELEASE_QUALIFICATION_2026-12-14.md`](./WS6_RELEASE_QUALIFICATION_2026-12-14.md).
+**WS6:** hosted rows remain **UNVERIFIED** — see [`WS6_RELEASE_QUALIFICATION_2026-12-14-R2.md`](./WS6_RELEASE_QUALIFICATION_2026-12-14-R2.md). Account [#66](https://github.com/mshall/kiorly-account/pull/66) (MERGED) evidence gate: missing / skipped / stale / blocked / malformed results never count as PASS; evidence binds to git commit, environment, market, run id, manifest version and evidence digest. Canonical K titles: [`CANONICAL_REQUIREMENTS.md`](./CANONICAL_REQUIREMENTS.md) §K01–K20.
 
 Source: `kiorly-account` `config/identity-k-suite.json` @ tip `0738b8e4` (**CI_VERIFIED** + tip-**DEPLOYED_TEST**).  
 **All `awsTestStatus=UNVERIFIED`. Mapping ≠ PASS.**
@@ -913,6 +915,15 @@ Canonical ID titles live in [`CANONICAL_REQUIREMENTS.md`](./CANONICAL_REQUIREMEN
 | HIST-ENT-08-enterprise-depth-shells | ENT-08 | Enterprise depth shells (insurance CC, etc.) | OPEN / PARTIAL |
 | HIST-UX-01-cc-shell-workspaces | UX-01 | Control Center shell / workspaces / AR+EN | **CLOSED** / tip Deployed lineage |
 | HIST-UX-02-idp-migration-operator-ux | UX-02 | IdP / migration operator UX | Tracks IDP-05 |
+| HIST-IDP-H-final001-title | IDP-H | Provider failure and secure recovery | FINAL-001 wording; canonical is "Provider failure" (CLOSE-037) |
+| HIST-AZ-E-pricing-configuration | AZ-E | Pricing Configuration | SIMULATED commercial evidence; does not close Future Pricing |
+| HIST-AZ-G-global-executive-view | AZ-G | Global Executive View | `/executive` LOCAL_E2E; does not close Executive Intelligence |
+| HIST-AZ-H-unauthorized-data-access | AZ-H | Unauthorized Data Access | Masked lookup LOCAL_E2E; does not close Healthcare Data Protection |
+| HIST-AZ-J-kill-switch-outage | AZ-J | Control Center Outage / kill switch | Boolean switch only; does not close Control Center Outage |
+| HIST-AZ-K-provider-license-expiry | AZ-K | Provider License Expiry | `REUSE` label; does not close Credential Expiry |
+| HIST-AZ-L-multi-role-administrator | AZ-L | Multi-Role Administrator | `FORBIDDEN_MIXED_ROLES` fixture; does not close Multiple Assignments |
+| HIST-AZ-M-legacy-migration | AZ-M | Legacy Migration | Dry-run + apply path; does not close Administrative Migration |
+| HIST-AZ-O-provider-data-export | AZ-O | Provider Data Export | TTL export; does not close Secure Export |
 
 ---
 

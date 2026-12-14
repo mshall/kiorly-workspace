@@ -133,7 +133,7 @@ function extractIndexTitles(md: string, startMarker: string, endMarker: string |
 function extractMdCanonicalTitles(md: string): Map<string, string> {
   const out = new Map<string, string>();
   for (const line of md.split("\n")) {
-    const m = line.match(/^\|\s*((?:IDP|SEC|FIN|OPS|ENT|UX)-(?:\d{2}|[A-L]))\s*\|\s*([^|]+?)\s*\|\s*([A-Z_]+)\s*\|/);
+    const m = line.match(/^\|\s*((?:IDP|SEC|FIN|OPS|ENT|UX)-(?:\d{2}|[A-L])|AZ-[A-Z]|K\d{2})\s*\|\s*([^|]+?)\s*\|\s*([A-Z_]+)\s*\|/);
     if (!m) continue;
     const title = m[2].trim();
     if (title === "Title (exact)" || title.startsWith("---")) continue;
@@ -181,6 +181,7 @@ test("FINAL-001: backlog §0 index must not redefine canonical IDs with conflict
   const conflicts: string[] = [];
   for (const [id, expected] of byId) {
     if (/^IDP-[A-L]$/.test(id)) continue; // acceptance IDs live in §2 table
+    if (/^(AZ-[A-Z]|K\d{2})$/.test(id)) continue; // §8 / §9 — acceptance-az-idp-integrity.test.ts
     const got = indexTitles.get(id);
     if (got === undefined) {
       conflicts.push(`${id}: missing from backlog §0 index (expected "${expected}")`);

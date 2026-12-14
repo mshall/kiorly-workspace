@@ -103,11 +103,81 @@ Statuses below are **definition-time programme status** for the canonical meanin
 | IDP-E | Keycloak-to-Cognito migration | NOT_STARTED |
 | IDP-F | Privileged workforce migration | NOT_STARTED |
 | IDP-G | Migration rollback | NOT_STARTED |
-| IDP-H | Provider failure and secure recovery | NOT_STARTED |
+| IDP-H | Provider failure | NOT_STARTED |
 | IDP-I | Token confusion prevention | NOT_STARTED |
 | IDP-J | Unauthorized provider change denial | NOT_STARTED |
 | IDP-K | Concurrent activation protection | NOT_STARTED |
 | IDP-L | Administrative recovery | NOT_STARTED |
+
+Full acceptance text (what each IDP-A..L must prove): [`ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md`](./ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md) §IDP-A–L. Use actual provider-issued tokens and synthetic accounts in approved isolated environments; helper tests do not substitute for actual migration.
+
+## A–Z business acceptance (CLOSE-037)
+
+**Authority:** Founder Control Center Final Runtime Integration directive (14 Dec 2026), verbatim in [`ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md`](./ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md). All 26 letters are specified — **P–Z are not placeholders**. Never reinterpret a scenario to match easier existing functionality; evidence for a pre-directive A–O meaning (HIST-AZ-*) does **not** satisfy the canonical scenario.
+
+| ID | Title (exact) | Status | Primary CLOSE item |
+|---|---|---|---|
+| AZ-A | Standalone Clinic | PARTIAL | CLOSE-020 |
+| AZ-B | Marketplace-Connected Pharmacy | PARTIAL | CLOSE-017 |
+| AZ-C | Marketplace Suspension | PARTIAL | CLOSE-031 |
+| AZ-D | Scoped Operations Employee | IN_PROGRESS | CLOSE-003 |
+| AZ-E | Future Pricing | PARTIAL | CLOSE-019 |
+| AZ-F | Financial Refund | IN_PROGRESS | CLOSE-019 |
+| AZ-G | Executive Intelligence | IN_PROGRESS | CLOSE-018 |
+| AZ-H | Healthcare Data Protection | IN_PROGRESS | CLOSE-007 |
+| AZ-I | Regional Isolation | IN_PROGRESS | CLOSE-003 |
+| AZ-J | Control Center Outage | PARTIAL | CLOSE-006 |
+| AZ-K | Credential Expiry | PARTIAL | CLOSE-033 |
+| AZ-L | Multiple Assignments | IN_PROGRESS | CLOSE-002 |
+| AZ-M | Administrative Migration | IN_PROGRESS | CLOSE-001 |
+| AZ-N | Configuration Rollback | PARTIAL | CLOSE-036 |
+| AZ-O | Secure Export | PARTIAL | CLOSE-027 |
+| AZ-P | Customer Success Lifecycle | IN_PROGRESS | CLOSE-021 |
+| AZ-Q | CMS Publishing Lifecycle | IN_PROGRESS | CLOSE-024 |
+| AZ-R | Marketing Campaign Lifecycle | NOT_STARTED | CLOSE-032 |
+| AZ-S | Compliance Case Lifecycle | NOT_STARTED | CLOSE-033 |
+| AZ-T | Support SLA Lifecycle | PARTIAL | CLOSE-030 |
+| AZ-U | Scheduled Reporting | IN_PROGRESS | CLOSE-026 |
+| AZ-V | Platform Incident Recovery | NOT_STARTED | CLOSE-034 |
+| AZ-W | Custom Role Lifecycle | NOT_STARTED | CLOSE-035 |
+| AZ-X | Subscription and Entitlement Lifecycle | PARTIAL | CLOSE-017 |
+| AZ-Y | Identity Provider Compatibility | NOT_STARTED | CLOSE-016 |
+| AZ-Z | Cross-Vertical Operational Independence | PARTIAL | CLOSE-037 |
+
+Scenario-specific rules carried from the directive (enforced by the integrity test):
+
+- **B** is not complete merely because reusable pharmacy / financial engines exist (`REUSE` / `CLOSED` forbidden until the integrated journey is proven).
+- **F** must not be classified blocked solely because Gate D or live PSP is not approved (`BLOCKED` / `BLOCKED_FOUNDER` forbidden); only a named missing sandbox credential may be recorded as the exact blocker.
+- **D** and **I** are verified with synthetic isolated accounts / regional records — engineering, not founder-blocked.
+- **J** is not satisfied by a Boolean feature switch test alone.
+- **Y** depends on actual provider acceptance evidence from IDP-A through IDP-L.
+
+## K01–K20 identity acceptance suite
+
+Source: `kiorly-account` `config/identity-k-suite.json`. Status = hosted / AWS TEST status. Account [#66](https://github.com/mshall/kiorly-account/pull/66) evidence gate: missing, skipped, stale, blocked or malformed results never count as PASS; evidence binds to git commit, environment, market, run id, manifest version and evidence digest.
+
+| ID | Title (exact) | Status |
+|---|---|---|
+| K01 | Local bootstrap twice | UNVERIFIED |
+| K02 | Client registry | UNVERIFIED |
+| K03 | OIDC | UNVERIFIED |
+| K04 | OTP | UNVERIFIED |
+| K05 | Passkeys | UNVERIFIED |
+| K06 | Privileged MFA | UNVERIFIED |
+| K07 | Linking boundaries | UNVERIFIED |
+| K08 | Seat/JIT invalidation | UNVERIFIED |
+| K09 | Sessions/logout | UNVERIFIED |
+| K10 | Refresh/key rotation | UNVERIFIED |
+| K11 | Synthetic migration | UNVERIFIED |
+| K12 | Replica/restore | UNVERIFIED |
+| K13 | Artifact hygiene | UNVERIFIED |
+| K14 | Portable path | UNVERIFIED |
+| K15 | Placement matrix | UNVERIFIED |
+| K16 | Product smoke | UNVERIFIED |
+| K17 | i18n/a11y | UNVERIFIED |
+| K18 | Prod isolation | UNVERIFIED |
+| K19 | TEST rollback / Huawei | UNVERIFIED |
+| K20 | Ops evidence | UNVERIFIED |
 
 ---
 
@@ -123,9 +193,28 @@ Pre–FINAL-001 backlog / MATRIX_CROSSWALK / RECONSTRUCTED titles that previousl
 | HIST-SEC-06-legacy-broad-retirement | SEC-06 | Legacy broad retirement (`NX-CC-LEGACY-BROAD`) |
 | HIST-FIN-03-live-money-gate-d | FIN-03 | Live money / Gate D |
 | HIST-IDP-A-cognito-only-happy-path | IDP-A | Cognito-only happy path (default) |
+| HIST-IDP-H-final001-title | IDP-H | Provider failure and secure recovery |
+| HIST-AZ-E-pricing-configuration | AZ-E | Pricing Configuration |
+| HIST-AZ-G-global-executive-view | AZ-G | Global Executive View |
+| HIST-AZ-H-unauthorized-data-access | AZ-H | Unauthorized Data Access |
+| HIST-AZ-J-kill-switch-outage | AZ-J | Control Center Outage / kill switch |
+| HIST-AZ-K-provider-license-expiry | AZ-K | Provider License Expiry |
+| HIST-AZ-L-multi-role-administrator | AZ-L | Multi-Role Administrator |
+| HIST-AZ-M-legacy-migration | AZ-M | Legacy Migration |
+| HIST-AZ-O-provider-data-export | AZ-O | Provider Data Export |
+
+The withdrawn WS6 P–Z placeholder groupings (P–R / S–U / V–X / Y–Z) are recorded in YAML `historical_aliases` only so they are never reintroduced.
 
 Executable residual notes for historical work remain in [`EXECUTABLE_CLOSURE_BACKLOG.md`](./EXECUTABLE_CLOSURE_BACKLOG.md) under the `HIST-*` section. Canonical IDs above must **not** be redefined with conflicting titles in the backlog index.
 
 ## Integrity
 
 `platform/test/canonical-requirements-integrity.test.ts` fails if `EXECUTABLE_CLOSURE_BACKLOG.md` redefines a canonical ID with a conflicting title in the §0 index or IDP-A..L acceptance table.
+
+`platform/test/acceptance-az-idp-integrity.test.ts` (CLOSE-037) fails if:
+
+- YAML AZ-A..AZ-Z / IDP-A..L titles differ from the headings in `ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md`, or any letter is missing;
+- any A–Z / IDP-A..L table in `CANONICAL_REQUIREMENTS.md`, `EXECUTABLE_CLOSURE_BACKLOG.md` §8/§2, `CLOSURE_MATRIX.md` §6, `ACCEPTANCE_SCENARIOS_AO.md` or any `WS6_RELEASE_QUALIFICATION_*.md` uses a different name for a letter;
+- any of those files describes P–Z as unspecified / reconstructed placeholders;
+- K01–K20 are incomplete in YAML or any K row claims a hosted PASS;
+- B is labelled `REUSE`/`CLOSED`, or F is labelled `BLOCKED`/`BLOCKED_FOUNDER`.
