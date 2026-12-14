@@ -19,7 +19,8 @@ Order-independent patient money semantics: collections, refunds, invoice obligat
 | Currency-aware aggregation (R02) | **L2** **FIXTURE_TESTED** | `monthlyImpactByCurrency`; mixed → no scalar |
 | Obligation-only receivable (R03) | **L2** **FIXTURE_TESTED** | `obligationMinor` / void; potential≠due |
 | Conflict reconciliation state (R04) | **L2** **FIXTURE_TESTED** | `summarizeRecovery` statuses |
-| AWS TEST deployed verification | **UNVERIFIED** until #198 merges + Deploy | |
+| Recovery ingest → DB outstanding (R03) | **L2→L3 gap** | `OpsRecoveryOpportunity` has no `obligationMinor` / `obligationVoided` columns yet; persisted rows fold with due **0** until additive migration + ingest (safe default). |
+| AWS TEST deployed verification | **UNVERIFIED** | Main `35779825`; bundled in later main deploys after #190/#195 |
 
 ## Regressions proved (synthetic)
 
@@ -38,6 +39,13 @@ cd apps/api && node --import tsx --test \
   src/ops-depth/recovery-queue.node.test.ts
 ```
 
+## Next (Wave 1b)
+
+1. Additive Prisma columns on `OpsRecoveryOpportunity` + map in `ops-depth-recovery.service` ingest/dashboard.
+2. Optional: derive `obligationMinor` from linked invoice id when ingest carries only legacy potential/booked fields (explicit mapping, never `max(potential, booked)`).
+
+Duplicate agent PR [#199](https://github.com/mshall/kiorly-clinic/pull/199) was closed after [#198](https://github.com/mshall/kiorly-clinic/pull/198) landed the same R01–R04 work (`35779825`).
+
 ## Data safety
 
-No seed wipe, no production deploy. Additive pure-core + recovery dashboard read fields only.
+No seed wipe, no production deploy. Future migration is additive columns only.
