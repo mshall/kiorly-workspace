@@ -1,0 +1,112 @@
+{
+  "programme": "V4-product-integration-2026-12-13",
+  "generatedAt": "2026-12-13T14:10:00Z",
+  "aiExcluded": true,
+  "evidenceLadderNote": "highestImplementation vs highestEvidenced kept separate; UNKNOWN when proof missing",
+  "mergedPrs": [
+    "https://github.com/mshall/kiorly-account/pull/58",
+    "https://github.com/mshall/kiorly-account/pull/60",
+    "https://github.com/mshall/kiorly-account/pull/61"
+  ],
+  "accountMainTip": "9b54b74 (site.js budget raise after T26; ci SUCCESS)",
+  "openPrs": [
+    "https://github.com/mshall/kiorly-account/pull/62",
+    "https://github.com/mshall/kiorly-account/pull/63",
+    "https://github.com/mshall/kiorly-marketplace/pull/191",
+    "https://github.com/mshall/kiorly-marketplace/pull/199",
+    "https://github.com/mshall/kiorly-clinic/pull/182",
+    "https://github.com/mshall/kiorly-workspace/pull/146"
+  ],
+  "deployResidual": "account Deploy to kx-test failing passport.test OIDC well-known smoke — not site V4",
+  "workflows": [
+    {
+      "id": "W-TRY-SIX",
+      "name": "Business guided day — six sectors (simulation)",
+      "highestImplementation": "L4",
+      "highestEvidenced": "L2",
+      "path": [
+        "guest → /ar/try/ → clinic|dental|nurse|pharmacy|lab|radiology → resettable fixtures; switchTask no leak"
+      ],
+      "owner": "kiorly-account/apps/kiorly-site",
+      "tests": ["guided.test + guided-mount 29/29"],
+      "notes": "#58 MERGED T25. #62 OPEN isolation. L6 after business.test deploy (Deploy may wait green CI)."
+    },
+    {
+      "id": "W-BOOK-CONNECTED",
+      "name": "Marketplace book → Clinic reception",
+      "highestImplementation": "L5",
+      "highestEvidenced": "L3",
+      "path": [
+        "marketplace POST /bookings → Clinic holds|bookings → Appointment.externalReference → reception list ×2"
+      ],
+      "owner": "kiorly-clinic + kiorly-marketplace",
+      "tests": ["kx04 4/4"],
+      "notes": "PR #182 OPEN [skip ci]. L4 UI missing."
+    },
+    {
+      "id": "W-OPS-DAILY-CLOSE",
+      "name": "Clinic ops-depth daily close guard (T22)",
+      "highestImplementation": "L3",
+      "highestEvidenced": "L2",
+      "path": [
+        "clinic.ops_depth_v4 OFF → preview → close blocked on export mismatch → reopen with reason; audit"
+      ],
+      "owner": "kiorly-clinic OpsDepthModule",
+      "flags": ["clinic.ops_depth_v4 launch-locked OFF"],
+      "tests": ["daily-close-session + t22-daily-close-guard 6/6 @ 553d4a81"],
+      "notes": "Additive OpsDailyClose migration. No live org change until flag ON. Worklist/exceptions UI still unwired."
+    },
+    {
+      "id": "W-AVAILABILITY",
+      "name": "Single availability decision EG + launch notify",
+      "highestImplementation": "L4",
+      "highestEvidenced": "L2",
+      "path": ["resolveLandingNotice; launch-interest withdraw; LAUNCH_NOTICE_MOCK_ONLY"],
+      "owner": "kiorly-marketplace",
+      "tests": ["T01 web; availability.int 9/9"],
+      "notes": "#191 + #199 OPEN; merge #191 then #199."
+    },
+    {
+      "id": "W-COMMERCIAL-SELECTION",
+      "name": "Atomic product/plan selection on pricing",
+      "highestImplementation": "L4",
+      "highestEvidenced": "L2",
+      "path": ["switchProduct+reconcile"],
+      "owner": "kiorly-account/apps/kiorly-site",
+      "tests": ["66/66"],
+      "notes": "#60 MERGED. Playwright + AWS lead UNVERIFIED. L6 pending deploy."
+    },
+    {
+      "id": "W-SECTOR-CALCULATORS",
+      "name": "Per-sector ROI calculators",
+      "highestImplementation": "L4",
+      "highestEvidenced": "L2",
+      "path": ["six sector forms → break-even"],
+      "owner": "kiorly-account/apps/kiorly-site",
+      "tests": ["18/18"],
+      "notes": "#61 MERGED. Main unblocked via 9b54b74 budget raise (ci green). Alt #63 deferred calc.*.js still OPEN (prefer merge for leaner all-pages bundle). Deploy blocked by passport OIDC smoke."
+    },
+    {
+      "id": "W-TRUST-LEGAL",
+      "name": "Trust / status / support / privacy publishability",
+      "highestImplementation": "L1",
+      "highestEvidenced": "L0",
+      "path": ["legal owners; unknown health"],
+      "owner": "kiorly-account",
+      "tests": ["T15"],
+      "notes": "Formal privacy/terms counsel-gated."
+    }
+  ],
+  "acceptance": {
+    "T01": "FIXTURE #191+#199; L6 blocked",
+    "T14": "DISCOVERED COMPAT_PINS.md",
+    "T17": "MERGED #60 66/66; Playwright UNVERIFIED",
+    "T21": "FIXTURE #62 29/29 OPEN",
+    "T25": "MERGED #58; L6 pending deploy",
+    "T26": "MERGED #61 18/18",
+    "booking.L3": "FIXTURE #182",
+    "T22": "FIXTURE daily-close guard 6/6; flag OFF; UI missing",
+    "J01": "BLOCKED TEST auth/flags"
+  }
+}
+

@@ -273,6 +273,14 @@
         "evidence": "founder chat 10 Dec 2026, confirm all, flags as they stand (kiorly-radiology 70744e8); _docs/founder-approvals/ANSWERS_2026-12-10.md and DECISIONS.json FA-02"
       }
     },
+    "radiology.reading_assignment": {
+      "defaultOn": true,
+      "launchLocked": false,
+      "approval": {
+        "status": "BASELINE_2026_12_14",
+        "evidence": "V6 Wave 3 radiology tip 754d9b7: workforce reading proposals (proposal only; never auto-assigns); recorded to clear feature-gate drift"
+      }
+    },
     "radiology.referrer_portal": {
       "defaultOn": true,
       "launchLocked": false,

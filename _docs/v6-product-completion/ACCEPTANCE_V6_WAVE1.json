@@ -1,0 +1,105 @@
+{
+  "programme": "v6-product-completion",
+  "wave": 1,
+  "asOf": "2026-12-14",
+  "aiInScope": false,
+  "controlCenterTouched": false,
+  "cases": [
+    {
+      "id": "V6-001",
+      "status": "PASS",
+      "maturity": "L2",
+      "evidence": "kiorly-clinic apps/api/src/import/csv-import.node.test.ts",
+      "environment": "local unit"
+    },
+    {
+      "id": "V6-002",
+      "status": "PASS",
+      "maturity": "L2",
+      "evidence": "kiorly-clinic apps/api/src/import/csv-import.node.test.ts",
+      "environment": "local unit"
+    },
+    {
+      "id": "V6-003",
+      "status": "PASS",
+      "maturity": "L2",
+      "evidence": "kiorly-clinic apps/api/src/import/csv-import.node.test.ts",
+      "environment": "local unit"
+    },
+    {
+      "id": "V6-004",
+      "status": "PASS",
+      "maturity": "L2",
+      "evidence": "kiorly-clinic apps/api/src/import/csv-import.node.test.ts",
+      "environment": "local unit"
+    },
+    {
+      "id": "V6-008",
+      "status": "PASS",
+      "maturity": "L2",
+      "evidence": "kiorly-clinic apps/api/src/ops-depth/recovery-queue.node.test.ts",
+      "environment": "local unit"
+    },
+    {
+      "id": "V6-009",
+      "status": "PASS",
+      "maturity": "L2",
+      "evidence": "kiorly-clinic apps/api/src/ops-depth/recovery-queue.node.test.ts",
+      "environment": "local unit"
+    },
+    {
+      "id": "V6-010",
+      "status": "PASS",
+      "maturity": "L2",
+      "evidence": "kiorly-clinic apps/api/src/ops-depth/recovery-queue.node.test.ts",
+      "environment": "local unit"
+    },
+    {
+      "id": "V6-011",
+      "status": "PASS",
+      "maturity": "L2",
+      "evidence": "kiorly-clinic apps/api/src/continuity/referral-loop.node.test.ts",
+      "environment": "local unit",
+      "note": "State machine only; Nest persistence NOT_RUN"
+    },
+    {
+      "id": "V6-012",
+      "status": "PASS",
+      "maturity": "L2",
+      "evidence": "kiorly-clinic apps/api/src/continuity/referral-loop.node.test.ts",
+      "environment": "local unit",
+      "note": "Pure consent gate; cross-product access NOT_RUN"
+    },
+    {
+      "id": "V6-005",
+      "status": "PARTIAL",
+      "maturity": "L3_job_fingerprint",
+      "evidence": "kiorly-clinic OpsDepthMigrationService commitPatients → OpsMigrationJob; /ops-depth preview UI",
+      "environment": "local",
+      "note": "Fingerprint commit + job row only; does not insert Patient rows",
+      "blocker": "Patient materialisation behind clinic.ops_depth_v4 + founder synthetic enablement"
+    },
+    {
+      "id": "V6-013",
+      "status": "PARTIAL",
+      "maturity": "L4_local_demo",
+      "evidence": "kiorly-clinic apps/web/e2e/qa01-golden-flow.spec.ts J01 describe",
+      "environment": "local Playwright demo seed",
+      "note": "Synthetic KIOREX_MARKETPLACE staff POST; not joint marketplace confirm",
+      "blocker": "DEPLOYED_TEST + 03-booking-golden.e2e.ts"
+    },
+    {
+      "id": "V6-014",
+      "status": "PARTIAL",
+      "maturity": "L4_local_reload",
+      "evidence": "kiorly-clinic qa01 hard reload + kx04 API reload-equivalent list",
+      "environment": "local",
+      "blocker": "Full J01 cross-product path"
+    },
+    {
+      "id": "V6-065",
+      "status": "NOT_RUN",
+      "blocker": "J01 full suite on TEST"
+    }
+  ]
+}

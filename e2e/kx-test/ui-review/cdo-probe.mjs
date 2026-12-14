@@ -1,6 +1,6 @@
 // CDO review: console errors (CSP, 4xx/5xx), overflow, fonts, h1, tap targets on public pages.
 import { chromium } from '@playwright/test';
-const T = process.env.URLS ? process.env.URLS.split(',') : ['https://test.kiorex.com/','https://test.kiorex.com/signin','https://test.kiorex.com/search','https://passport.test.kiorex.com/','https://test.kiorly.com/','https://app.test.kiorly.com/','https://clinics.test.kiorly.com/login','https://clinics.test.kiorly.com/pricing','https://pharmacies.test.kiorly.com/login','https://labs.test.kiorly.com/login','https://admin.test.kiorex.com/','https://admin.test.kiorly.com/'];
+const T = process.env.URLS ? process.env.URLS.split(',') : ['https://test.kiorex.com/','https://test.kiorex.com/signin','https://test.kiorex.com/search','https://passport.test.kiorly.com/','https://test.kiorly.com/','https://app.test.kiorly.com/','https://clinics.test.kiorly.com/login','https://clinics.test.kiorly.com/pricing','https://pharmacies.test.kiorly.com/login','https://labs.test.kiorly.com/login','https://admin.test.kiorex.com/','https://admin.test.kiorly.com/'];
 const b = await chromium.launch();
 for (const url of T) for (const w of [360, 1440]) {
   const p = await b.newPage({ viewport: { width: w, height: 800 } }); const errs = new Set();

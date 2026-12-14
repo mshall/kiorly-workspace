@@ -1,0 +1,357 @@
+# CLOSE-001..047 tracker — Control Center final closure programme (14 Dec 2026)
+# Seeded by the programme lead; refreshed by WS6 (CLOSE-037). Evidence labels only.
+# status: IN_PROGRESS while an owning workstream is active. Never mark CLOSED without
+#   merged SHA + CI run id (+ Deploy run id for runtime changes) recorded under evidence_refs.
+# evidence: highest evidence label reached on main (NOT_STARTED until something merges).
+# Titles for CLOSE-001..037 come from the workstream briefs; CLOSE-009/010 and CLOSE-038..047
+#   carry no title in-repo — they stay UNSPECIFIED_IN_REPO rather than being invented.
+refreshed: "2026-12-14T14:00+04:00"
+refreshed_by: WS6
+items:
+  - id: CLOSE-001
+    title: "Trusted MAPR approval provenance"
+    owner_ws: WS1
+    priority: P0
+    maps_to: "SEC-04 / AZ-M"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-002
+    title: "Unify assignment authority (Passport structured assignments)"
+    owner_ws: WS1
+    maps_to: "SEC-01 / AZ-L"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-003
+    title: "Full-dimensional ABAC"
+    owner_ws: WS1
+    maps_to: "SEC-01 / AZ-D / AZ-I"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-004
+    title: "CS / Adoption / Renewal authorization completion"
+    owner_ws: WS1
+    maps_to: "SEC-03"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-005
+    title: "Privileged MFA / JIT / Break Glass / legacy retirement engineering"
+    owner_ws: WS1
+    maps_to: "SEC-05"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-006
+    title: "Extend auth / emergency inventories + fitness gates"
+    owner_ws: WS1
+    maps_to: "SEC-02 / SEC-06 / AZ-J"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-007
+    title: "Healthcare data protection engineering (not founder-gated activation)"
+    owner_ws: WS1
+    maps_to: "SEC-07 / AZ-H"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-008
+    title: "Passport authoritative structured assignment model / lifecycle"
+    owner_ws: WS2
+    maps_to: "IDP-02 / IDP-06"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-009
+    title: "UNSPECIFIED_IN_REPO"
+    owner_ws: WS2
+    priority: P0  # brief: CRITICAL
+    maps_to: "IDP-01..04"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+    note: "Listed as critical in the WS2 brief (CLOSE-009/010); exact title not in repo."
+  - id: CLOSE-010
+    title: "UNSPECIFIED_IN_REPO"
+    owner_ws: WS2
+    priority: P0  # brief: CRITICAL
+    maps_to: "IDP-01..04"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+    note: "Listed as critical in the WS2 brief (CLOSE-009/010); exact title not in repo."
+  - id: CLOSE-011
+    title: "Real Cognito & Keycloak adapters"
+    owner_ws: WS2
+    maps_to: "IDP-01 / IDP-A / IDP-B"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-012
+    title: "Bidirectional migration Cognito↔Keycloak"
+    owner_ws: WS2
+    maps_to: "IDP-08 / IDP-D / IDP-E / IDP-F"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-013
+    title: "Coexistence token security"
+    owner_ws: WS2
+    maps_to: "IDP-09 / IDP-C / IDP-H / IDP-I"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-014
+    title: "Rollback + admin recovery"
+    owner_ws: WS2
+    maps_to: "IDP-10 / IDP-11 / IDP-G / IDP-L"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-015
+    title: "IdP Management Center UX (EN/AR)"
+    owner_ws: WS2
+    maps_to: "IDP-05 / IDP-07 / IDP-J / IDP-K"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-016
+    title: "Regional / Keycloak qualification docs + isolated env packaging (not live cutover)"
+    owner_ws: WS2
+    maps_to: "IDP-13 / IDP-14 / IDP-15 / AZ-Y"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-017
+    title: "Six-vertical authoritative billing runtime"
+    owner_ws: WS3
+    maps_to: "FIN-01 / AZ-B / AZ-X"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-018
+    title: "Executive Intelligence real data"
+    owner_ws: WS3
+    maps_to: "FIN-02 / AZ-G"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-019
+    title: "Financial admin + commercial governance (sandbox)"
+    owner_ws: WS3
+    maps_to: "FIN-03 / AZ-E / AZ-F"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-020
+    title: "Standalone adoption signals all verticals"
+    owner_ws: WS3
+    maps_to: "OPS-02 / AZ-A / AZ-P"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-021
+    title: "CS operational depth"
+    owner_ws: WS3
+    maps_to: "OPS-01 / AZ-P"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-022
+    title: "Real renewal lifecycle"
+    owner_ws: WS3
+    maps_to: "OPS-03 / AZ-P"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-023
+    title: "Actual website CMS consumption"
+    owner_ws: WS5
+    maps_to: "ENT-02 / AZ-Q"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-024
+    title: "Durable automatic CMS publishing"
+    owner_ws: WS5
+    maps_to: "ENT-02 / AZ-Q"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-025
+    title: "Real reporting domain adapters"
+    owner_ws: WS5
+    maps_to: "ENT-03 / AZ-U"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-026
+    title: "Automatic reporting scheduler"
+    owner_ws: WS5
+    maps_to: "ENT-03 / AZ-U"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-027
+    title: "Shared cloud export storage"
+    owner_ws: WS5
+    maps_to: "ENT-04 / AZ-O"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-028
+    title: "Organization / Facility / Branch registry lifecycle"
+    owner_ws: WS4
+    maps_to: "OPS-04"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-029
+    title: "Patient account administration (masked, no clinical histories)"
+    owner_ws: WS4
+    maps_to: "OPS-05"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-030
+    title: "Enterprise support + unified operations"
+    owner_ws: WS4
+    maps_to: "OPS-06 / AZ-T"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-031
+    title: "Marketplace + Business administration + Trust & Safety"
+    owner_ws: WS4
+    maps_to: "OPS-07 / AZ-C"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-032
+    title: "Marketing / Growth (no AI; no unapproved live campaigns)"
+    owner_ws: WS4
+    maps_to: "ENT-01 / AZ-R"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-033
+    title: "Compliance Center (beyond licence badges)"
+    owner_ws: WS4
+    maps_to: "ENT-05 / AZ-K / AZ-S"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-034
+    title: "Platform Health / Incidents (no arbitrary SQL/shell)"
+    owner_ws: WS4
+    maps_to: "ENT-06 / AZ-V"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-035
+    title: "Custom roles, delegation, access reviews"
+    owner_ws: WS4
+    maps_to: "ENT-07 / AZ-W"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-036
+    title: "Configuration / feature flags / approval governance"
+    owner_ws: WS4
+    maps_to: "ENT-08 / AZ-N"
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+  - id: CLOSE-037
+    title: "Eliminate acceptance mapping drift (exact A–Z, IDP-A..L, K01–K20)"
+    owner_ws: WS6
+    priority: P0
+    maps_to: "AZ-* / IDP-A..L / K01–K20 / AZ-Z"
+    status: IN_PROGRESS
+    evidence: CI_VERIFIED
+    evidence_refs:
+      - "https://github.com/mshall/kiorly-workspace/pull/173"
+      - "merge c68b187b6cff749ef8de14974069b8cdbe7c80fa"
+      - "ci https://github.com/mshall/kiorly-workspace/actions/runs/49259018344"
+      - "platform/test/acceptance-az-idp-integrity.test.ts"
+    note: "Docs + integrity test landed in workspace; marketplace control-center-ao.ts harness still uses pre-directive A–O names and lacks P–Z suites — stays IN_PROGRESS."
+  - id: CLOSE-038
+    title: UNSPECIFIED_IN_REPO
+    owner_ws: WS6
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+    note: "WS6 programme-governance slot; founder title not present in repo — do not invent."
+  - id: CLOSE-039
+    title: UNSPECIFIED_IN_REPO
+    owner_ws: WS6
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+    note: "WS6 programme-governance slot; founder title not present in repo — do not invent."
+  - id: CLOSE-040
+    title: UNSPECIFIED_IN_REPO
+    owner_ws: WS6
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+    note: "WS6 programme-governance slot; founder title not present in repo — do not invent."
+  - id: CLOSE-041
+    title: UNSPECIFIED_IN_REPO
+    owner_ws: WS6
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+    note: "WS6 programme-governance slot; founder title not present in repo — do not invent."
+  - id: CLOSE-042
+    title: UNSPECIFIED_IN_REPO
+    owner_ws: WS6
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+    note: "WS6 programme-governance slot; founder title not present in repo — do not invent."
+  - id: CLOSE-043
+    title: UNSPECIFIED_IN_REPO
+    owner_ws: WS6
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+    note: "WS6 programme-governance slot; founder title not present in repo — do not invent."
+  - id: CLOSE-044
+    title: UNSPECIFIED_IN_REPO
+    owner_ws: WS6
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+    note: "WS6 programme-governance slot; founder title not present in repo — do not invent."
+  - id: CLOSE-045
+    title: UNSPECIFIED_IN_REPO
+    owner_ws: WS6
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+    note: "WS6 programme-governance slot; founder title not present in repo — do not invent."
+  - id: CLOSE-046
+    title: UNSPECIFIED_IN_REPO
+    owner_ws: WS6
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+    note: "WS6 programme-governance slot; founder title not present in repo — do not invent."
+  - id: CLOSE-047
+    title: UNSPECIFIED_IN_REPO
+    owner_ws: WS6
+    status: IN_PROGRESS
+    evidence: NOT_STARTED
+    evidence_refs: []
+    note: "WS6 programme-governance slot; founder title not present in repo — do not invent."
+
+# WS6 coordination activities (not mapped to a CLOSE id until titles are confirmed)
+ws6_activities:
+  - merge_coordination: "Merge green close/* PRs in order WS1 → WS2 → WS3 → WS4 → WS5 → docs"
+  - ci_deploy_verification: "After marketplace/account merges, record GitHub Actions ci + Deploy to kx-test run ids and deployed SHAs"
+  - final_delivery_report: "FINAL_DELIVERY_REPORT_DRAFT_2026-12-14.md"
+  - founder_action_register: "FOUNDER_ACTION_REGISTER_2026-12-14.md"

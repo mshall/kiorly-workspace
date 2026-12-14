@@ -1,0 +1,218 @@
+{
+  "programme": "Kiorly Enterprise Product Completion & Commercial Excellence",
+  "updatedAt": "2026-12-14T02:32:58Z",
+  "wave": 0,
+  "founderAuthorizations": {
+    "deployWithoutSkipCi": true,
+    "opsDepthV4SyntheticTest": true,
+    "patientCsvMaterialisation": true,
+    "j01Full01to21OnTest": true,
+    "autoMergeEligiblePrs": true,
+    "autoDeployAwsTest": true,
+    "exclusions": [
+      "AI",
+      "ControlCenter",
+      "IdPSwitching",
+      "ProductionDeploy"
+    ]
+  },
+  "capabilities": [
+    {
+      "capabilityId": "V6-MIG-PATIENT-CSV",
+      "product": "clinic",
+      "requirement": "Patient CSV row materialisation (preview\u2192commit idempotent)",
+      "priority": "P0",
+      "previousMaturity": "L3",
+      "currentMaturity": "L3",
+      "targetMaturity": "L6",
+      "owner": "agent-4",
+      "merged": true,
+      "mergePr": 195,
+      "mergeCommit": "983398a0",
+      "deploymentStatus": "pending",
+      "environment": "aws-test",
+      "evidence": [
+        "PR #195 merged 2026-12-14; 11_MIGRATION_CENTER_REPORT.md",
+        "FIXTURE_TESTED R05–R07 csv-import + OpsMigrationPatient idempotent commit"
+      ],
+      "remainingGaps": [
+        "opening-balance ledger posting",
+        "waitlist HTTP/UI",
+        "DEPLOYED_TEST"
+      ],
+      "nextAction": "AWS TEST migration dry-run on synthetic tenant; [MIG](14657543-2404-444b-8390-2cb9672f3282) abort — no agent rerun",
+      "pullRequests": [
+        "https://github.com/mshall/kiorly-clinic/pull/195"
+      ]
+    },
+    {
+      "capabilityId": "V6-OPS-DEPTH-V4",
+      "product": "clinic",
+      "requirement": "clinic.ops_depth_v4 Module ON + synthetic TEST tenant enablement",
+      "priority": "P0",
+      "previousMaturity": "L6",
+      "currentMaturity": "L6",
+      "targetMaturity": "L6",
+      "owner": "agent-4",
+      "merged": true,
+      "mergedSha": "c36a16b4745e8b6a642a9c5335ca5c940a7f279e",
+      "deploymentStatus": "DEPLOYED",
+      "deployedSha": "c36a16b4745e8b6a642a9c5335ca5c940a7f279e",
+      "environment": "aws-test",
+      "evidence": [
+        "https://github.com/mshall/kiorly-clinic/actions/runs/49193387287",
+        "GET /ops-depth/status enabled:true on owner@kx-e2e.kiorly.test"
+      ],
+      "remainingGaps": [],
+      "nextAction": "none \u2014 synthetic TEST verified",
+      "verifiedAt": "2026-12-14T02:24:15Z"
+    },
+    {
+      "capabilityId": "J01-CONNECTED-JOURNEY",
+      "product": "cross-product",
+      "requirement": "J01.01\u2013J01.21 on AWS TEST synthetic",
+      "priority": "P0",
+      "previousMaturity": "L2",
+      "currentMaturity": "L3",
+      "targetMaturity": "L6",
+      "owner": "agent-10",
+      "merged": false,
+      "deploymentStatus": "in_progress",
+      "environment": "aws-test",
+      "evidence": [
+        "J01.01 PASS auth; ops-depth+appointments API slice; 17 NOT_RUN"
+      ],
+      "remainingGaps": [
+        "J01.02\u201321 full cross-product"
+      ],
+      "nextAction": "Continue harness with marketplace patient + staff browser",
+      "verifiedAt": "2026-12-14T02:24:15Z"
+    },
+    {
+      "capabilityId": "FIN-REV-ORDER-INDEP",
+      "product": "clinic",
+      "requirement": "Order-independent revenue recovery (300 collect / 100 refund = 200)",
+      "priority": "P0",
+      "previousMaturity": "L2",
+      "currentMaturity": "UNVERIFIED",
+      "targetMaturity": "L6",
+      "owner": "agent-2",
+      "merged": false,
+      "deploymentStatus": "pending",
+      "evidence": [],
+      "nextAction": "Agent 2 verify/fix + tests"
+    },
+    {
+      "capabilityId": "ENT-ORG-HIERARCHY",
+      "product": "clinic",
+      "requirement": "Enterprise org hierarchy (holding/entity/branch) + provider UI + refund policy hook",
+      "priority": "P1",
+      "previousMaturity": "L1",
+      "currentMaturity": "BUILT",
+      "targetMaturity": "L6",
+      "owner": "agent-3",
+      "merged": true,
+      "mergePr": 201,
+      "mergeCommit": "c40163b2",
+      "deploymentStatus": "pending",
+      "environment": "aws-test",
+      "evidence": [
+        "Docs/ENTERPRISE_ORG.md",
+        "apps/web/src/features/enterprise-org/*",
+        "refund-policy.node.test.ts + createRefund threshold hook",
+        "clinic.enterprise_org launch-locked OFF"
+      ],
+      "remainingGaps": [
+        "discount/PO enforcement",
+        "DEPLOYED_TEST with flag ON on synthetic tenant only"
+      ],
+      "nextAction": "[ORGUI](32a573cc-1f05-4a62-9a53-546b2a369fcd) abort — enablement review on TEST only; no second PR"
+    },
+    {
+      "capabilityId": "ENT-LAB-S28-REJECT-CORRECT",
+      "product": "lab",
+      "requirement": "\u00a728 reject \u2192 replacement \u2192 release \u2192 corrected report version history",
+      "priority": "P1",
+      "previousMaturity": "L2",
+      "currentMaturity": "L3",
+      "targetMaturity": "L6",
+      "owner": "agent-6",
+      "merged": false,
+      "deploymentStatus": "pending",
+      "evidence": [
+        "kiorly-lab: v5-reject-report-lifecycle.node.test.ts FIXTURE_TESTED",
+        "28_LABORATORY_ENTERPRISE_DEPTH.md"
+      ],
+      "remainingGaps": [
+        "private-DB e2e for full \u00a728 chain"
+      ],
+      "nextAction": "Merge feat/enterprise-lab-depth; optional e2e wire"
+    },
+    {
+      "capabilityId": "ENT-RAD-S29-ROOM-AMEND-SHARE",
+      "product": "radiology",
+      "requirement": "\u00a729 device/room conflicts; amend preserves approved; share revoke",
+      "priority": "P1",
+      "previousMaturity": "L2",
+      "currentMaturity": "L3",
+      "targetMaturity": "L6",
+      "owner": "agent-6",
+      "merged": false,
+      "deploymentStatus": "pending",
+      "evidence": [
+        "kiorly-radiology: v5-enterprise-radiology-depth.test.ts FIXTURE_TESTED",
+        "29_RADIOLOGY_ENTERPRISE_DEPTH.md"
+      ],
+      "remainingGaps": [
+        "room_id DB exclusion on bookings"
+      ],
+      "nextAction": "Merge feat/enterprise-radiology-depth"
+    },
+    {
+      "capabilityId": "ENT-NU-HOME-CARE-30",
+      "product": "clinic",
+      "requirement": "\u00a730.1 mandatory nursing scenario (recurring \u2192 reassign \u2192 one bill \u2192 travel reconcile)",
+      "priority": "P0",
+      "previousMaturity": "L2",
+      "currentMaturity": "FIXTURE_TESTED",
+      "targetMaturity": "L6",
+      "owner": "agent-7",
+      "merged": true,
+      "mergePr": 192,
+      "mergeCommit": "725bbc6a",
+      "deploymentStatus": "pending",
+      "environment": "aws-test",
+      "evidence": [
+        "kiorly-clinic PR #192 merged 2026-12-14",
+        "kiorly-clinic PR #196 RevenueStatus.POSTED hotfix in §30.1 scenario",
+        "apps/api/src/enterprise/enterprise-nursing-mandatory-scenario.integration.test.ts"
+      ],
+      "remainingGaps": [
+        "DEPLOYED_TEST",
+        "replacement flag enablement review"
+      ],
+      "nextAction": "J01 nursing slice on AWS TEST ([NURSE](945a771a-b8b1-464f-b512-3a287a2c4399) aborted on model limit — no rerun; ship already on main)"
+    },
+    {
+      "capabilityId": "ENT-WF-LEAVE-HOOK",
+      "product": "clinic",
+      "requirement": "\u00a713.2 HR approved leave in nurse workforce replacement ranking",
+      "priority": "P1",
+      "previousMaturity": "UNVERIFIED",
+      "currentMaturity": "FIXTURE_TESTED",
+      "targetMaturity": "L6",
+      "owner": "agent-7",
+      "merged": false,
+      "deploymentStatus": "pending",
+      "evidence": [
+        "workforce-leave-days.ts",
+        "nurse-workforce.service.ts"
+      ],
+      "remainingGaps": [
+        "assign-time leave hard block",
+        "capacity dashboard"
+      ],
+      "nextAction": "Optional dispatch hard gate after clinical review"
+    }
+  ]
+}

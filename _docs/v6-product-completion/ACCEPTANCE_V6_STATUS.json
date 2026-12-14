@@ -1,0 +1,64 @@
+{
+  "programme": "v6-product-completion",
+  "asOf": "2026-12-14T06:20:00+04:00",
+  "aiInScope": false,
+  "controlCenterTouched": false,
+  "productionQualified": false,
+  "pilotConnected": "CONDITIONAL \u2014 flags ON on unmanaged AWS; Gate D / PDPC / J01 full still open",
+  "summary": "Clinic tip c36a16b4 DEPLOYED to AWS with ops-depth ON and unmanaged product flag whitelist. Pharmacy 8de11a2 DEPLOYED_TEST. Rad/Dental conformance CI fix shipping.",
+  "products": {
+    "Clinic": {
+      "tip": "c36a16b4",
+      "highlights": [
+        "clinic.ops_depth_v4 Module ON",
+        "unmanaged product launch-locked default ON",
+        "V6 migration/recovery/referral + /ops-depth UI",
+        "J01 reception L4 partial"
+      ],
+      "deployedAws": "DEPLOYED Actions 49193387287 SUCCESS",
+      "dataSafety": "incremental seed; no Dr Ahmed / S3 wipe"
+    },
+    "Pharmacy": {
+      "tip": "8de11a2",
+      "highlights": [
+        "procurement_draft + redistribution ON by default",
+        "check-invoice-duplicate"
+      ],
+      "deployedTest": "DEPLOYED_TEST 8de11a2 (Actions 49193403789)"
+    },
+    "Radiology": {
+      "tip": "098cdf3",
+      "highlights": [
+        "reading_assignment default ON"
+      ],
+      "deployedTest": "prior 8fc2fa8 DEPLOYED_TEST; tip Deploy pending CI"
+    },
+    "Dental": {
+      "tip": "dfef0f6",
+      "highlights": [
+        "dental.enabled + FI + economics + presentation default ON"
+      ],
+      "deployedTest": "prior 73b939a DEPLOYED_TEST; tip Deploy pending CI"
+    },
+    "Lab": {
+      "tip": "a7e2042",
+      "deployedTest": "DEPLOYED_TEST a7e2042"
+    },
+    "Account/Business": {
+      "tip": "fc4e4c7",
+      "deployedTest": "DEPLOYED_TEST 1e5400b"
+    },
+    "Marketplace/Patient web": {
+      "tip": "837b0e30",
+      "deployedTest": "DEPLOYED_TEST 837b0e30"
+    }
+  },
+  "stillLocked": [
+    "AI / clinical dictation",
+    "Kiorly Pay real PSP (Gate D)",
+    "marketplace acquisition invite send",
+    "agency requests (counsel)",
+    "vertical_events (VE-WC)",
+    "Egypt PDPC production residency"
+  ]
+}

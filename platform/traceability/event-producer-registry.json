@@ -94,7 +94,7 @@
    "localHead": "c90fa2c8",
    "source": "remote-tip snapshot (git archive)"
   },
-  "indexCount": 186,
+  "indexCount": 190,
   "byStatus": {
    "emitted": 19,
    "kiorly-extra": 4,
@@ -119,7 +119,7 @@
    "TelehealthSessionMissed": "telehealth.session.missed"
   }
  },
- "count": 186,
+ "count": 190,
  "byEmissionStatus": {
   "EMITTED_VIA_CONSTANT_OR_MAPPER": 14,
   "EMITTED_DIRECT_SITE": 163,
@@ -4337,6 +4337,90 @@
    "otherReposMentioningEmission": [],
    "transactionBoundary": "UNVERIFIED",
    "disposition": null,
+   "evidenceLevel": "UNVERIFIED"
+  },
+  {
+   "eventType": "ResultReviewed",
+   "aliases": [],
+   "ownerEngine": "E17",
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Referral",
+   "schemaRef": "kiorex-contracts/events/ResultReviewed.schema.json",
+   "contractVersion": "1.73.0",
+   "productProducerRepo": "kiorly-clinic",
+   "emissionStatus": "NO_EMISSION_SITE_FOUND",
+   "sites": [],
+   "constantOrMapperSites": [],
+   "otherReposMentioningEmission": [],
+   "transactionBoundary": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_WITHOUT_EMISSION",
+    "rationale": "Registered from contracts index (ResultReviewed) for Control Center leftovers R7 sync; no emission site scanned yet."
+   },
+   "evidenceLevel": "UNVERIFIED"
+  },
+  {
+   "eventType": "RecallInstructionIssued",
+   "aliases": [],
+   "ownerEngine": "E22",
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Recall",
+   "schemaRef": "kiorex-contracts/events/RecallInstructionIssued.schema.json",
+   "contractVersion": "1.73.0",
+   "productProducerRepo": "kiorly-clinic",
+   "emissionStatus": "NO_EMISSION_SITE_FOUND",
+   "sites": [],
+   "constantOrMapperSites": [],
+   "otherReposMentioningEmission": [],
+   "transactionBoundary": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_WITHOUT_EMISSION",
+    "rationale": "Registered from contracts index (RecallInstructionIssued) for Control Center leftovers R7 sync; no emission site scanned yet."
+   },
+   "evidenceLevel": "UNVERIFIED"
+  },
+  {
+   "eventType": "PrescriptionClarificationRequested",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-pharmacy",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Prescription",
+   "schemaRef": "kiorex-contracts/events/PrescriptionClarificationRequested.schema.json",
+   "contractVersion": "1.73.0",
+   "productProducerRepo": "kiorly-pharmacy",
+   "emissionStatus": "NO_EMISSION_SITE_FOUND",
+   "sites": [],
+   "constantOrMapperSites": [],
+   "otherReposMentioningEmission": [],
+   "transactionBoundary": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_WITHOUT_EMISSION",
+    "rationale": "Registered from contracts index (PrescriptionClarificationRequested) for Control Center leftovers R7 sync; no emission site scanned yet."
+   },
+   "evidenceLevel": "UNVERIFIED"
+  },
+  {
+   "eventType": "PrescriptionClarificationAnswered",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Prescription",
+   "schemaRef": "kiorex-contracts/events/PrescriptionClarificationAnswered.schema.json",
+   "contractVersion": "1.73.0",
+   "productProducerRepo": "kiorly-clinic",
+   "emissionStatus": "NO_EMISSION_SITE_FOUND",
+   "sites": [],
+   "constantOrMapperSites": [],
+   "otherReposMentioningEmission": [],
+   "transactionBoundary": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_WITHOUT_EMISSION",
+    "rationale": "Registered from contracts index (PrescriptionClarificationAnswered) for Control Center leftovers R7 sync; no emission site scanned yet."
+   },
    "evidenceLevel": "UNVERIFIED"
   }
  ],
