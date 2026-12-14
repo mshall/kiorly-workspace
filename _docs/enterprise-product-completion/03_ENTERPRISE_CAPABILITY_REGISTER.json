@@ -105,15 +105,28 @@
     {
       "capabilityId": "ENT-ORG-HIERARCHY",
       "product": "clinic",
-      "requirement": "Enterprise org hierarchy (holding/entity/branch)",
+      "requirement": "Enterprise org hierarchy (holding/entity/branch) + provider UI + refund policy hook",
       "priority": "P1",
       "previousMaturity": "L1",
-      "currentMaturity": "UNVERIFIED",
+      "currentMaturity": "BUILT",
       "targetMaturity": "L6",
       "owner": "agent-3",
-      "merged": false,
-      "evidence": [],
-      "nextAction": "Agent 3 discover + implement slice"
+      "merged": true,
+      "mergePr": 201,
+      "mergeCommit": "c40163b2",
+      "deploymentStatus": "pending",
+      "environment": "aws-test",
+      "evidence": [
+        "Docs/ENTERPRISE_ORG.md",
+        "apps/web/src/features/enterprise-org/*",
+        "refund-policy.node.test.ts + createRefund threshold hook",
+        "clinic.enterprise_org launch-locked OFF"
+      ],
+      "remainingGaps": [
+        "discount/PO enforcement",
+        "DEPLOYED_TEST with flag ON on synthetic tenant only"
+      ],
+      "nextAction": "[ORGUI](32a573cc-1f05-4a62-9a53-546b2a369fcd) abort — enablement review on TEST only; no second PR"
     },
     {
       "capabilityId": "ENT-LAB-S28-REJECT-CORRECT",
