@@ -1,6 +1,6 @@
 {
   "programme": "Kiorly Enterprise Product Completion & Commercial Excellence",
-  "updatedAt": "2026-12-14T02:24:15Z",
+  "updatedAt": "2026-12-14T02:32:58Z",
   "wave": 0,
   "founderAuthorizations": {
     "deployWithoutSkipCi": true,
@@ -23,17 +23,24 @@
       "requirement": "Patient CSV row materialisation (preview\u2192commit idempotent)",
       "priority": "P0",
       "previousMaturity": "L3",
-      "currentMaturity": "UNVERIFIED",
+      "currentMaturity": "L3",
       "targetMaturity": "L6",
       "owner": "agent-4",
       "merged": false,
       "deploymentStatus": "pending",
       "environment": "aws-test",
-      "evidence": [],
-      "remainingGaps": [
-        "materialisation commit path verification"
+      "evidence": [
+        "FIXTURE_TESTED 7 tests; OpsMigrationPatient idempotent commit"
       ],
-      "nextAction": "Agent 4 implement + test"
+      "remainingGaps": [
+        "opening-balance ledger posting",
+        "waitlist HTTP/UI",
+        "DEPLOYED_TEST"
+      ],
+      "nextAction": "Merge #195 after Actions green then AWS TEST verify",
+      "pullRequests": [
+        "https://github.com/mshall/kiorly-clinic/pull/195"
+      ]
     },
     {
       "capabilityId": "V6-OPS-DEPTH-V4",
@@ -148,7 +155,7 @@
     {
       "capabilityId": "ENT-NU-HOME-CARE-30",
       "product": "clinic",
-      "requirement": "§30.1 mandatory nursing scenario (recurring → reassign → one bill → travel reconcile)",
+      "requirement": "\u00a730.1 mandatory nursing scenario (recurring \u2192 reassign \u2192 one bill \u2192 travel reconcile)",
       "priority": "P0",
       "previousMaturity": "L2",
       "currentMaturity": "FIXTURE_TESTED",
@@ -157,14 +164,19 @@
       "merged": false,
       "deploymentStatus": "pending",
       "environment": "aws-test",
-      "evidence": ["kiorly-clinic apps/api/src/enterprise/enterprise-nursing-mandatory-scenario.integration.test.ts"],
-      "remainingGaps": ["DEPLOYED_TEST", "replacement flag enablement review"],
+      "evidence": [
+        "kiorly-clinic apps/api/src/enterprise/enterprise-nursing-mandatory-scenario.integration.test.ts"
+      ],
+      "remainingGaps": [
+        "DEPLOYED_TEST",
+        "replacement flag enablement review"
+      ],
       "nextAction": "Merge feat/enterprise-nursing; Agent 10 AWS TEST"
     },
     {
       "capabilityId": "ENT-WF-LEAVE-HOOK",
       "product": "clinic",
-      "requirement": "§13.2 HR approved leave in nurse workforce replacement ranking",
+      "requirement": "\u00a713.2 HR approved leave in nurse workforce replacement ranking",
       "priority": "P1",
       "previousMaturity": "UNVERIFIED",
       "currentMaturity": "FIXTURE_TESTED",
@@ -172,8 +184,14 @@
       "owner": "agent-7",
       "merged": false,
       "deploymentStatus": "pending",
-      "evidence": ["workforce-leave-days.ts", "nurse-workforce.service.ts"],
-      "remainingGaps": ["assign-time leave hard block", "capacity dashboard"],
+      "evidence": [
+        "workforce-leave-days.ts",
+        "nurse-workforce.service.ts"
+      ],
+      "remainingGaps": [
+        "assign-time leave hard block",
+        "capacity dashboard"
+      ],
       "nextAction": "Optional dispatch hard gate after clinical review"
     }
   ]

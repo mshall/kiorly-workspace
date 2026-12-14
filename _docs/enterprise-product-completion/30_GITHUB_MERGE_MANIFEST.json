@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T02:30:21Z",
+  "updatedAt": "2026-12-14T02:32:58Z",
   "policy": "Auto-merge eligible PRs after required checks; never bypass protection; no self-approve when independent review required",
   "baselineTips": {
     "kiorly-clinic": "c36a16b4745e8b6a642a9c5335ca5c940a7f279e",
@@ -93,7 +93,7 @@
     {
       "repo": "mshall/kiorly-clinic",
       "pr": 190,
-      "title": "patient CRM lifecycle segments",
+      "title": "patient CRM",
       "blocker": "CI pending"
     },
     {
@@ -105,8 +105,22 @@
     {
       "repo": "mshall/kiorly-clinic",
       "pr": 194,
-      "title": "enterprise MPI + interop (5cf5de63)",
-      "blocker": "CI pending; #193 closed as duplicate"
+      "title": "MPI + interop",
+      "blocker": "CI pending"
+    },
+    {
+      "repo": "mshall/kiorly-clinic",
+      "pr": 195,
+      "title": "Migration Center patient CSV materialisation",
+      "blocker": "CI pending",
+      "agent": 4
+    },
+    {
+      "repo": "mshall/kiorly-dental",
+      "pr": 27,
+      "title": "enterprise staged plan depth",
+      "blocker": "CI pending",
+      "agent": 4
     }
   ],
   "blocked": [],
