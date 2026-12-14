@@ -78,9 +78,20 @@
     },
     {
       "id": "V6-013",
-      "status": "NOT_RUN",
-      "maturity": "L3_prior_api_only",
-      "blocker": "Reception browser L4 + DEPLOYED_TEST"
+      "status": "PARTIAL",
+      "maturity": "L4_local_demo",
+      "evidence": "kiorly-clinic apps/web/e2e/qa01-golden-flow.spec.ts J01 describe",
+      "environment": "local Playwright demo seed",
+      "note": "Synthetic KIOREX_MARKETPLACE staff POST; not joint marketplace confirm",
+      "blocker": "DEPLOYED_TEST + 03-booking-golden.e2e.ts"
+    },
+    {
+      "id": "V6-014",
+      "status": "PARTIAL",
+      "maturity": "L4_local_reload",
+      "evidence": "kiorly-clinic qa01 hard reload + kx04 API reload-equivalent list",
+      "environment": "local",
+      "blocker": "Full J01 cross-product path"
     },
     {
       "id": "V6-065",
