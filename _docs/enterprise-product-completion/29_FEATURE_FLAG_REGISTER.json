@@ -1,13 +1,14 @@
 {
-  "updatedAt": "2026-12-14T02:20:00Z",
+  "updatedAt": "2026-12-14T02:24:15Z",
   "flags": [
     {
       "key": "clinic.ops_depth_v4",
       "product": "clinic",
       "defaultOn": true,
       "awsTest": "DEPLOYED_DEFAULT_ON",
-      "syntheticTenantOverride": "PENDING_VERIFY",
-      "productionNote": "Module ON via whitelist; do not wipe PHI"
+      "syntheticTenantOverride": "VERIFIED_ENABLED_TRUE",
+      "productionNote": "Module ON via whitelist; do not wipe PHI",
+      "evidence": "KX E2E owner GET /ops-depth/status enabled:true"
     },
     {
       "key": "pharmacy.procurement_draft",

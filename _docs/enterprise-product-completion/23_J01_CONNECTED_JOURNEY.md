@@ -191,3 +191,9 @@ Local equivalents: `npm run api:ensure` → branch `/api/v1/health/ready`; perf 
 2. Agent 6: confirm radiology/dental TEST health URLs in [`31_AWS_TEST_DEPLOYMENT_MANIFEST.json`](./31_AWS_TEST_DEPLOYMENT_MANIFEST.json).
 3. Agent 4: synthetic tenant `ops_depth_v4` override + migration materialisation → unblocks J01 money/T22 checkpoints on TEST.
 4. Schedule `03-booking-golden.e2e.ts` against kx-test credentials for J01.04–07.
+
+## Credentials / ops_depth (2026-12-14 follow-up)
+
+- Synthetic: `owner@kx-e2e.kiorly.test` via Secrets Manager `/kx/test/e2e` (`CLINIC_E2E_OWNER_PASSWORD`).
+- `GET /ops-depth/status` → `enabled: true` (`clinic.ops_depth_v4`).
+- Script PR: https://github.com/mshall/kiorly-clinic/pull/189 **MERGED**.

@@ -1,7 +1,7 @@
 {
   "programme": "enterprise-product-completion",
   "agent": "agent-10",
-  "asOf": "2026-12-14T06:35:00+04:00",
+  "asOf": "2026-12-14T02:24:04Z",
   "environment": "aws-test",
   "region": "eu-central-1",
   "clinicDeploySha": "c36a16b4745e8b6a642a9c5335ca5c940a7f279e",
@@ -11,10 +11,10 @@
   },
   "summary": {
     "j01": {
-      "pass": 0,
+      "pass": 1,
       "fail": 0,
       "blocked": 3,
-      "notRun": 18
+      "notRun": 17
     },
     "enginesE01E50": {
       "pass": 1,
@@ -29,12 +29,16 @@
     {
       "id": "J01.01",
       "title": "Passport identity present",
-      "status": "NOT_RUN",
+      "status": "PASS",
       "environment": "aws-test",
-      "evidence": [],
-      "blockers": [
-        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell"
-      ]
+      "evidence": [
+        {
+          "label": "AWS_TEST",
+          "detail": "POST /api/v1/auth/login owner@kx-e2e.kiorly.test \u2192 OK; GET /admin/users total=4; Clinic tip c36a16b4",
+          "at": "2026-12-14T02:24:04Z"
+        }
+      ],
+      "blockers": []
     },
     {
       "id": "J01.02",
@@ -44,7 +48,7 @@
       "evidence": [
         {
           "label": "PROBE",
-          "detail": "GET https://test.kiorly.com/ar → HTTP 200 HTML (surface only; not journey pass)"
+          "detail": "GET https://test.kiorly.com/ar \u2192 HTTP 200 HTML (surface only; not journey pass)"
         }
       ],
       "blockers": []
@@ -55,9 +59,7 @@
       "status": "NOT_RUN",
       "environment": "aws-test",
       "evidence": [],
-      "blockers": [
-        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell"
-      ]
+      "blockers": []
     },
     {
       "id": "J01.04",
@@ -65,9 +67,7 @@
       "status": "NOT_RUN",
       "environment": "aws-test",
       "evidence": [],
-      "blockers": [
-        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell"
-      ]
+      "blockers": []
     },
     {
       "id": "J01.05",
@@ -75,9 +75,7 @@
       "status": "NOT_RUN",
       "environment": "aws-test",
       "evidence": [],
-      "blockers": [
-        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell"
-      ]
+      "blockers": []
     },
     {
       "id": "J01.06",
@@ -102,9 +100,7 @@
       "status": "NOT_RUN",
       "environment": "aws-test",
       "evidence": [],
-      "blockers": [
-        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell"
-      ]
+      "blockers": []
     },
     {
       "id": "J01.08",
@@ -119,9 +115,16 @@
         {
           "label": "NOTE",
           "detail": "FIXTURE_TESTED local kx04 + qa01 API path; AWS TEST not run"
+        },
+        {
+          "label": "AWS_TEST",
+          "detail": "GET /appointments \u2192 HTTP 200 as synthetic owner",
+          "at": "2026-12-14T02:24:04Z"
         }
       ],
-      "blockers": []
+      "blockers": [
+        "Reception browser L4 not re-run on AWS TEST this session; API list PASS separately"
+      ]
     },
     {
       "id": "J01.09",
@@ -136,19 +139,30 @@
         {
           "label": "NOTE",
           "detail": "LOCAL_E2E_TESTED demo seed only (3 Playwright)"
+        },
+        {
+          "label": "AWS_TEST",
+          "detail": "GET /appointments \u2192 HTTP 200 as synthetic owner",
+          "at": "2026-12-14T02:24:04Z"
         }
       ],
-      "blockers": []
+      "blockers": [
+        "Reception browser L4 not re-run on AWS TEST this session; API list PASS separately"
+      ]
     },
     {
       "id": "J01.10",
       "title": "Confirm / pending-clinic",
       "status": "NOT_RUN",
       "environment": "aws-test",
-      "evidence": [],
-      "blockers": [
-        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell"
-      ]
+      "evidence": [
+        {
+          "label": "AWS_TEST",
+          "detail": "GET /ops-depth/status \u2192 enabled:true clinic.ops_depth_v4 on KX E2E synthetic org",
+          "at": "2026-12-14T02:24:04Z"
+        }
+      ],
+      "blockers": []
     },
     {
       "id": "J01.11",
@@ -156,9 +170,7 @@
       "status": "NOT_RUN",
       "environment": "aws-test",
       "evidence": [],
-      "blockers": [
-        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell"
-      ]
+      "blockers": []
     },
     {
       "id": "J01.12",
@@ -166,9 +178,7 @@
       "status": "NOT_RUN",
       "environment": "aws-test",
       "evidence": [],
-      "blockers": [
-        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell"
-      ]
+      "blockers": []
     },
     {
       "id": "J01.13",
@@ -177,7 +187,6 @@
       "environment": "aws-test",
       "evidence": [],
       "blockers": [
-        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell",
         "Gate D: no real PSP; use InstaPay/mock paths only on synthetic tenant"
       ]
     },
@@ -188,7 +197,6 @@
       "environment": "aws-test",
       "evidence": [],
       "blockers": [
-        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell",
         "Gate D: no real PSP; use InstaPay/mock paths only on synthetic tenant"
       ]
     },
@@ -198,9 +206,7 @@
       "status": "NOT_RUN",
       "environment": "aws-test",
       "evidence": [],
-      "blockers": [
-        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell"
-      ]
+      "blockers": []
     },
     {
       "id": "J01.16",
@@ -208,9 +214,7 @@
       "status": "NOT_RUN",
       "environment": "aws-test",
       "evidence": [],
-      "blockers": [
-        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell"
-      ]
+      "blockers": []
     },
     {
       "id": "J01.17",
@@ -218,9 +222,7 @@
       "status": "NOT_RUN",
       "environment": "aws-test",
       "evidence": [],
-      "blockers": [
-        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell"
-      ]
+      "blockers": []
     },
     {
       "id": "J01.18",
@@ -229,7 +231,6 @@
       "environment": "aws-test",
       "evidence": [],
       "blockers": [
-        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell",
         "Cross-vertical TEST credentials + product deploy verify (rad/dental health path 404 on 14 Dec probe)"
       ]
     },
@@ -240,7 +241,6 @@
       "environment": "aws-test",
       "evidence": [],
       "blockers": [
-        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell",
         "Cross-vertical TEST credentials + product deploy verify (rad/dental health path 404 on 14 Dec probe)"
       ]
     },
@@ -251,7 +251,6 @@
       "environment": "aws-test",
       "evidence": [],
       "blockers": [
-        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell",
         "Cross-vertical TEST credentials + product deploy verify (rad/dental health path 404 on 14 Dec probe)"
       ]
     },
@@ -262,7 +261,6 @@
       "environment": "aws-test",
       "evidence": [],
       "blockers": [
-        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell",
         "Cross-vertical TEST credentials + product deploy verify (rad/dental health path 404 on 14 Dec probe)"
       ]
     }
@@ -767,22 +765,22 @@
         {
           "label": "HTTP_PROBE",
           "at": "2026-12-14T06:35:00+04:00",
-          "detail": "GET https://clinics.test.kiorly.com/api/v1/health/ready → 200 {\"status\":\"ok\",\"database\":\"ok\"}"
+          "detail": "GET https://clinics.test.kiorly.com/api/v1/health/ready \u2192 200 {\"status\":\"ok\",\"database\":\"ok\"}"
         },
         {
           "label": "HTTP_PROBE",
           "at": "2026-12-14T06:35:00+04:00",
-          "detail": "GET https://pharmacies.test.kiorly.com/api/v1/health/ready → 200 database ok"
+          "detail": "GET https://pharmacies.test.kiorly.com/api/v1/health/ready \u2192 200 database ok"
         },
         {
           "label": "HTTP_PROBE",
           "at": "2026-12-14T06:35:00+04:00",
-          "detail": "GET https://labs.test.kiorly.com/api/v1/health/ready → 200 database ok"
+          "detail": "GET https://labs.test.kiorly.com/api/v1/health/ready \u2192 200 database ok"
         },
         {
           "label": "HTTP_PROBE",
           "at": "2026-12-14T06:35:00+04:00",
-          "detail": "GET https://api.test.kiorex.com/api/v1/health/ready → 200"
+          "detail": "GET https://api.test.kiorex.com/api/v1/health/ready \u2192 200"
         }
       ],
       "blockers": [
@@ -808,7 +806,7 @@
       "environment": "aws-test",
       "evidence": [],
       "blockers": [
-        "J01.01–J01.21 blocked on credentials"
+        "J01.01\u2013J01.21 blocked on credentials"
       ]
     },
     {
@@ -997,5 +995,11 @@
         "Live RDS restore rehearsal not executed (NH-018); isolated TEST restore UNVERIFIED"
       ]
     }
-  ]
+  ],
+  "credentialsResolved": true,
+  "opsDepthV4SyntheticVerified": true,
+  "followUp": {
+    "j01ScriptPr": "https://github.com/mshall/kiorly-clinic/pull/189",
+    "remaining": "Full J01.02\u201321 product journey still NOT_RUN; need marketplace patient + staff browser + verticals"
+  }
 }

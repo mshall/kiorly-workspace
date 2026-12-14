@@ -24,7 +24,7 @@
 |---|---|---|
 | 1 | Programme orchestration, GitHub merge, AWS TEST deploy | ACTIVE |
 | 2 | Financial engine, accounting, compensation | **Wave 1 L2 cores** — `feat/enterprise-financial-ledger` (reports 09/10/12) |
-| 3 | Enterprise org, policies, workflows | LAUNCHED |
+| 3 | Enterprise org, policies, workflows | **DELIVERED (Wave 0 slice)** — `feat/enterprise-organization`: schema + `/enterprise-org` API, docs 06/07, flag `clinic.enterprise_org` OFF |
 | 4 | Clinic + Dental | LAUNCHED |
 | 5 | Pharmacy, inventory, procurement | LAUNCHED |
 | 6 | Laboratory + Radiology | ACTIVE — §28/§29 FIXTURE_TESTED slices on feat branches |
