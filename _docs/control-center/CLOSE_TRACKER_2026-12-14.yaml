@@ -272,7 +272,9 @@ items:
     maps_to: "AZ-* / IDP-A..L / K01–K20 / AZ-Z"
     status: IN_PROGRESS
     evidence: BUILT
-    evidence_refs: ["kiorly-workspace PR (this CLOSE-037 docs + integrity test) — see LLM_HANDOFF §12"]
+    evidence_refs:
+      - "https://github.com/mshall/kiorly-workspace/pull/173"
+      - "platform/test/acceptance-az-idp-integrity.test.ts"
     note: "Docs + integrity test landed in workspace; marketplace control-center-ao.ts harness still uses pre-directive A–O names and lacks P–Z suites — stays IN_PROGRESS."
   - id: CLOSE-038
     title: UNSPECIFIED_IN_REPO
