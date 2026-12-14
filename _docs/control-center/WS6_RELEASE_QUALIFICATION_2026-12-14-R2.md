@@ -10,17 +10,17 @@
 
 ## Tips observed at this refresh
 
-> **FINAL-GAP-21 tip revalidation (14 Dec 2026 ~14:08 Europe/Madrid):** supersedes the earlier R2 tip table below for tip/CI/Deploy facts. A–Z / IDP / K status tables in this file are unchanged (still 0 complete).
+> **FINAL-GAP-21 tip revalidation (14 Dec 2026 ~18:05 Africa/Algiers):** supersedes prior tip tables for tip/CI/Deploy facts. A–Z / IDP / K status tables in this file are unchanged (**still 0 complete** — tip Deploy ≠ PASS).
 
 | Repo | `main` tip | CI | Deploy to kx-test | Label |
 |---|---|---|---|---|
 | `kiorly-workspace` | `c68b187b` ([#173](https://github.com/mshall/kiorly-workspace/pull/173) CLOSE-037 MERGED; later tip includes handoff merges) | [`49259018344`](https://github.com/mshall/kiorly-workspace/actions/runs/49259018344) SUCCESS | n/a (docs) | **CI_VERIFIED** |
-| `kiorly-marketplace` | `44b96657` ([#246](https://github.com/mshall/kiorly-marketplace/pull/246) WS4 CLOSE-028..036 MERGED; contains WS1/WS3/WS5 CLOSE merges) | [`49280130621`](https://github.com/mshall/kiorly-marketplace/actions/runs/49280130621) **FAILURE** (`Duplicate identifier 'siteCfg'`) | skipped | **BUILT** — **FINAL-GAP-01 IN_PROGRESS** (not tip-`DEPLOYED_TEST`) |
-| `kiorly-marketplace` (prior) | `ca526a30` (#229) | [`49241204670`](https://github.com/mshall/kiorly-marketplace/actions/runs/49241204670) SUCCESS | [`49245085024`](https://github.com/mshall/kiorly-marketplace/actions/runs/49245085024) SUCCESS | last tip-`DEPLOYED_TEST` |
-| `kiorly-account` | `2ad7f5ca` ([#64](https://github.com/mshall/kiorly-account/pull/64) packaging MERGED; cutover OFF; contains [#72](https://github.com/mshall/kiorly-account/pull/72)) | [`49279619200`](https://github.com/mshall/kiorly-account/actions/runs/49279619200) SUCCESS | [`49280968270`](https://github.com/mshall/kiorly-account/actions/runs/49280968270) SUCCESS | tip-`DEPLOYED_TEST` |
+| `kiorly-marketplace` | `22ad3729` ([#270](https://github.com/mshall/kiorly-marketplace/pull/270); contains WS1–WS5 CLOSE + #246) | [`49331201731`](https://github.com/mshall/kiorly-marketplace/actions/runs/49331201731) SUCCESS | [`49339878736`](https://github.com/mshall/kiorly-marketplace/actions/runs/49339878736) SUCCESS | tip-`DEPLOYED_TEST` — **FINAL-GAP-01 CLOSED** |
+| `kiorly-account` | `8efec53` (FINAL-SEC-01..04 stack; cutover OFF) | [`49338556678`](https://github.com/mshall/kiorly-account/actions/runs/49338556678) SUCCESS | [`49340482287`](https://github.com/mshall/kiorly-account/actions/runs/49340482287) SUCCESS | tip-`DEPLOYED_TEST` |
+| `kiorly-dental` | `29c0cbea` (FINAL-GAP-12 #31+#32) | [`49337252894`](https://github.com/mshall/kiorly-dental/actions/runs/49337252894) SUCCESS | [`49338381710`](https://github.com/mshall/kiorly-dental/actions/runs/49338381710) SUCCESS | tip-`DEPLOYED_TEST` (PlanPrice residual founder) |
 | `kiorly-clinic` | `df24cc24` | Deploy to AWS | [`49279950391`](https://github.com/mshall/kiorly-clinic/actions/runs/49279950391) SUCCESS | tip-`DEPLOYED_TEST` |
 
-CLOSE-001..036 code has **MERGED** (WS1–WS5 `close/*` PRs) but every CLOSE row stays **IN_PROGRESS** — tip marketplace Deploy blocked by FINAL-GAP-01; acceptance evidence incomplete; CLOSE-009/010 / CLOSE-038..047 titles remain `UNSPECIFIED_IN_REPO`.
+CLOSE-001..036 code is **MERGED** and on marketplace tip-`DEPLOYED_TEST`, but every CLOSE row stays **IN_PROGRESS** — acceptance evidence incomplete; CLOSE-009/010 / CLOSE-038..047 titles remain `UNSPECIFIED_IN_REPO`. **Do not invent A–Z / IDP / K PASS.**
 
 ## Held / non-negotiable gates
 
@@ -132,7 +132,7 @@ Source `kiorly-account` `config/identity-k-suite.json`; Account [#66](https://gi
 
 ## Remaining programme gaps (engineering unless stated)
 
-1. **FINAL-GAP-01** — marketplace tip `44b96657` CI FAILURE (`Duplicate identifier 'siteCfg'`); Deploy skipped until green tip Deploy ([`FINAL_RESIDUAL_REPORT_WAVE4_2026-12-14.md`](./FINAL_RESIDUAL_REPORT_WAVE4_2026-12-14.md)).
+1. **FINAL-GAP-01 CLOSED** — marketplace tip `22ad3729` tip-`DEPLOYED_TEST` (ci `49331201731` / Deploy `49339878736`). Residual Wave 4 items: FINAL-SEC founder MFA/recovery seating, FINAL-GAP-12 PlanPrice publish, A–Z/IDP/K acceptance still **0 complete** ([`FINAL_RESIDUAL_REPORT_WAVE4_2026-12-14.md`](./FINAL_RESIDUAL_REPORT_WAVE4_2026-12-14.md)).
 2. Marketplace A–O harness (`control-center-ao.ts`) still uses pre-directive names / predicates and has no P–Z suites — rename + executable P–Z suites (CLOSE-037 follow-up, marketplace).
 3. Integrated journeys B, P, Q, U, X, Z have no end-to-end test anywhere.
 4. R, S, V, W canonical lifecycles incomplete vs acceptance (WS4 CLOSE-032..035 MERGED as code **BUILT**; acceptance still open).

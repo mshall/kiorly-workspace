@@ -9,7 +9,7 @@
 
 ## 1. Executive summary
 
-_Last refresh 14 Dec 2026 ~14:08 Europe/Madrid (CET) — FINAL-GAP-21._ Marketplace tip `44b96657` is **BUILT** (WS1–WS5 CLOSE merges including WS4 #246) but tip CI **FAILURE** (`Duplicate identifier 'siteCfg'`) — **FINAL-GAP-01 IN_PROGRESS**; Deploy skipped. Newest tip-`DEPLOYED_TEST` remains `ca526a30`. Account tip `2ad7f5ca` tip-`DEPLOYED_TEST` (#64 packaging, cutover OFF). Clinic runtime tip `df24cc24` tip-`DEPLOYED_TEST`. **0 / 47** CLOSE CLOSED; **0 / 26** A–Z complete. Founder decisions: [`FOUNDER_ACTION_REGISTER_2026-12-14.md`](./FOUNDER_ACTION_REGISTER_2026-12-14.md).
+_Last refresh 14 Dec 2026 ~18:05 Africa/Algiers (UTC+1) — FINAL-GAP-21 refresh 129._ Marketplace tip `22ad3729` tip-`DEPLOYED_TEST` (#270; CI `49331201731` + Deploy `49339878736`) — **FINAL-GAP-01 CLOSED** (#269 CLOSED superseded). Account tip `8efec53` tip-`DEPLOYED_TEST` (FINAL-SEC-01..04; Cognito default; cutover OFF). Dental tip `29c0cbea` tip-`DEPLOYED_TEST` (FINAL-GAP-12; PlanPrice residual founder). Clinic runtime tip `df24cc24` tip-`DEPLOYED_TEST`. **0 / 47** CLOSE CLOSED; **0 / 26** A–Z complete (do not invent PASS). Founder decisions: [`FOUNDER_ACTION_REGISTER_2026-12-14.md`](./FOUNDER_ACTION_REGISTER_2026-12-14.md).
 
 | Measure | Value at last refresh |
 |---|---|
@@ -22,12 +22,12 @@ _Last refresh 14 Dec 2026 ~14:08 Europe/Madrid (CET) — FINAL-GAP-21._ Marketpl
 
 | # | Workstream | Repo | PR | Merge SHA | PR CI run | Tip CI run | Deploy to kx-test run | Deployed SHA | Label |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | WS1 critical security | kiorly-marketplace | [#254](https://github.com/mshall/kiorly-marketplace/pull/254) (+ [#253](https://github.com/mshall/kiorly-marketplace/pull/253)) | `ccca95f7` | — | tip `44b96657` [`49280130621`](https://github.com/mshall/kiorly-marketplace/actions/runs/49280130621) **FAILURE** | skipped | — | **BUILT** (FINAL-GAP-01) |
-| 2 | WS2 identity governance | kiorly-account | [#72](https://github.com/mshall/kiorly-account/pull/72) + [#64](https://github.com/mshall/kiorly-account/pull/64) packaging | `23aad33` → tip `2ad7f5ca` | [`49259645005`](https://github.com/mshall/kiorly-account/actions/runs/49259645005) / tip [`49279619200`](https://github.com/mshall/kiorly-account/actions/runs/49279619200) | tip SUCCESS | [`49280968270`](https://github.com/mshall/kiorly-account/actions/runs/49280968270) | `2ad7f5ca` | tip-`DEPLOYED_TEST` (cutover OFF) |
-| 3 | WS3 billing / EI | kiorly-marketplace | [#247](https://github.com/mshall/kiorly-marketplace/pull/247) | contained in tip `44b96657` | — | tip CI FAILURE | skipped | — | **BUILT** (FINAL-GAP-01) |
-| 3b | WS3 billing adoption | kiorly-clinic / pharmacy / lab / dental / radiology | Clinic [#203](https://github.com/mshall/kiorly-clinic/pull/203) + peers | — | — | Clinic tip `df24cc24` Deploy SUCCESS | [`49279950391`](https://github.com/mshall/kiorly-clinic/actions/runs/49279950391) | `df24cc24` | Clinic tip-`DEPLOYED_TEST` |
-| 4 | WS4 enterprise ops | kiorly-marketplace | [#246](https://github.com/mshall/kiorly-marketplace/pull/246) | `44b96657` | — | tip CI FAILURE (`siteCfg`) | skipped | — | **BUILT** (FINAL-GAP-01) |
-| 5 | WS5 CMS / reporting / exports | kiorly-marketplace | [#245](https://github.com/mshall/kiorly-marketplace/pull/245) / [#249](https://github.com/mshall/kiorly-marketplace/pull/249) | contained in tip `44b96657` | — | tip CI FAILURE | skipped | — | **BUILT** (FINAL-GAP-01) |
+| 1 | WS1 critical security | kiorly-marketplace | [#254](https://github.com/mshall/kiorly-marketplace/pull/254) (+ [#253](https://github.com/mshall/kiorly-marketplace/pull/253)) | `ccca95f7` | — | tip `22ad3729` [`49331201731`](https://github.com/mshall/kiorly-marketplace/actions/runs/49331201731) SUCCESS | [`49339878736`](https://github.com/mshall/kiorly-marketplace/actions/runs/49339878736) | `22ad3729` | tip-`DEPLOYED_TEST` |
+| 2 | WS2 identity + FINAL-SEC | kiorly-account | [#72](https://github.com/mshall/kiorly-account/pull/72) + [#64](https://github.com/mshall/kiorly-account/pull/64) + FINAL-SEC [#79](https://github.com/mshall/kiorly-account/pull/79)/[#80](https://github.com/mshall/kiorly-account/pull/80)/[#81](https://github.com/mshall/kiorly-account/pull/81) | tip `8efec53` | tip [`49338556678`](https://github.com/mshall/kiorly-account/actions/runs/49338556678) | tip SUCCESS | [`49340482287`](https://github.com/mshall/kiorly-account/actions/runs/49340482287) | `8efec53` | tip-`DEPLOYED_TEST` (cutover OFF) |
+| 3 | WS3 billing / EI | kiorly-marketplace | [#247](https://github.com/mshall/kiorly-marketplace/pull/247) | contained in tip `22ad3729` | — | tip CI SUCCESS | Deploy SUCCESS | `22ad3729` | tip-`DEPLOYED_TEST` |
+| 3b | WS3 billing adoption | kiorly-clinic / pharmacy / lab / dental / radiology | Clinic [#203](https://github.com/mshall/kiorly-clinic/pull/203) + Dental FINAL-GAP-12 [#31](https://github.com/mshall/kiorly-dental/pull/31)/[#32](https://github.com/mshall/kiorly-dental/pull/32) | Dental tip `29c0cbea` | Dental [`49337252894`](https://github.com/mshall/kiorly-dental/actions/runs/49337252894) | Clinic tip `df24cc24` / Dental tip Deploy | Clinic [`49279950391`](https://github.com/mshall/kiorly-clinic/actions/runs/49279950391); Dental [`49338381710`](https://github.com/mshall/kiorly-dental/actions/runs/49338381710) | `df24cc24` / `29c0cbea` | tip-`DEPLOYED_TEST` |
+| 4 | WS4 enterprise ops | kiorly-marketplace | [#246](https://github.com/mshall/kiorly-marketplace/pull/246) + [#270](https://github.com/mshall/kiorly-marketplace/pull/270) | `22ad3729` | — | tip CI SUCCESS | Deploy SUCCESS | `22ad3729` | tip-`DEPLOYED_TEST` (FINAL-GAP-01 CLOSED) |
+| 5 | WS5 CMS / reporting / exports | kiorly-marketplace | [#245](https://github.com/mshall/kiorly-marketplace/pull/245) / [#249](https://github.com/mshall/kiorly-marketplace/pull/249) | contained in tip `22ad3729` | — | tip CI SUCCESS | Deploy SUCCESS | `22ad3729` | tip-`DEPLOYED_TEST` |
 | 6 | WS6 docs (CLOSE-037) | kiorly-workspace | [#173](https://github.com/mshall/kiorly-workspace/pull/173) | `c68b187b` | [`49259018344`](https://github.com/mshall/kiorly-workspace/actions/runs/49259018344) | — | n/a (docs) | — | **CI_VERIFIED** |
 
 ## 3. CLOSE-001..047 outcome
@@ -44,22 +44,22 @@ Source: [`CLOSE_TRACKER_2026-12-14.yaml`](./CLOSE_TRACKER_2026-12-14.yaml). Copy
 
 | Repo | SHA | ci run | Deploy run | Result | Smoke |
 |---|---|---|---|---|---|
-| kiorly-marketplace | `44b96657` | 49280130621 | skipped | tip CI **FAILURE** (`siteCfg`) | FINAL-GAP-01 **IN_PROGRESS** |
-| kiorly-marketplace (prior) | `ca526a30` | 49241204670 | 49245085024 | SUCCESS | last tip-`DEPLOYED_TEST` |
-| kiorly-account | `2ad7f5ca` | 49279619200 | 49280968270 | SUCCESS | tip-`DEPLOYED_TEST` (cutover OFF) |
+| kiorly-marketplace | `22ad3729` | 49331201731 | 49339878736 | SUCCESS | tip-`DEPLOYED_TEST` (FINAL-GAP-01 **CLOSED**) |
+| kiorly-account | `8efec53` | 49338556678 | 49340482287 | SUCCESS | tip-`DEPLOYED_TEST` (FINAL-SEC; cutover OFF) |
+| kiorly-dental | `29c0cbea` | 49337252894 | 49338381710 | SUCCESS | tip-`DEPLOYED_TEST` (FINAL-GAP-12; PlanPrice residual founder) |
 | kiorly-clinic | `df24cc24` | — | 49279950391 (Deploy to AWS) | SUCCESS | tip-`DEPLOYED_TEST` |
 
 ## 6. Founder decisions
 
-See [`FOUNDER_ACTION_REGISTER_2026-12-14.md`](./FOUNDER_ACTION_REGISTER_2026-12-14.md). Only genuine external approvals; engineering gaps stay in §7 / Wave 4 residual report. FA-10 updated: Account #64 **MERGED as packaging** (cutover OFF) — not a live cutover approval.
+See [`FOUNDER_ACTION_REGISTER_2026-12-14.md`](./FOUNDER_ACTION_REGISTER_2026-12-14.md). Genuine blockers only: physical MFA/recovery authenticator; recovery principal seating; Egypt Dental PlanPrice publish; AWS tofu plan role (if still needed); live Keycloak cutover (HELD OFF); real-user migration; live Pay/messaging. Cognito default.
 
 ## 7. Remaining engineering gaps
 
-1. **FINAL-GAP-01** — marketplace tip CI `siteCfg` duplicate identifier (blocks tip Deploy).
-2. Marketplace A–O harness (`control-center-ao.ts`) still uses pre-directive names and lacks P–Z suites (CLOSE-037 follow-up).
-3. Integrated journeys B/P/Q/U/X/Z have no end-to-end test; R/S/V/W depth still incomplete vs canonical acceptance.
-4. IDP-B..L need isolated provider acceptance evidence (packaging alone ≠ PASS).
-5. CLOSE-009/010 / CLOSE-038..047 titles remain `UNSPECIFIED_IN_REPO` — recovered notes only; do not invent titles.
+1. Marketplace A–O harness (`control-center-ao.ts`) still uses pre-directive names and lacks P–Z suites (CLOSE-037 follow-up) — **0/26 A–Z PASS**.
+2. Integrated journeys B/P/Q/U/X/Z have no end-to-end test; R/S/V/W depth still incomplete vs canonical acceptance.
+3. IDP-B..L need isolated provider acceptance evidence (FINAL-SEC tip-`DEPLOYED_TEST` ≠ hosted PASS).
+4. CLOSE-009/010 / CLOSE-038..047 titles remain `UNSPECIFIED_IN_REPO` — recovered notes only; do not invent titles.
+5. K01–K20 hosted PASS still **0/20** (mapping ≠ PASS).
 
 ## 8. Data-safety statement
 
