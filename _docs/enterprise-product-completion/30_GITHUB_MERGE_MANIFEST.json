@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T02:20:00Z",
+  "updatedAt": "2026-12-14T02:24:25Z",
   "policy": "Auto-merge eligible PRs after required checks; never bypass protection; no self-approve when independent review required",
   "baselineTips": {
     "kiorly-clinic": "c36a16b4745e8b6a642a9c5335ca5c940a7f279e",
@@ -16,6 +16,14 @@
       "mergedAt": "2026-12-14T02:21:29Z",
       "mergeCommit": "c151b040fb96b1fef924e34ccada747a1ce0ef82",
       "url": "https://github.com/mshall/kiorly-pharmacy/pull/27"
+    },
+    {
+      "repo": "mshall/kiorly-clinic",
+      "pr": 189,
+      "title": "test(enterprise): J01 AWS TEST plan script",
+      "mergedAt": "2026-12-14T02:23:51Z",
+      "url": "https://github.com/mshall/kiorly-clinic/pull/189",
+      "note": "[skip ci] harness only"
     }
   ],
   "open": [
