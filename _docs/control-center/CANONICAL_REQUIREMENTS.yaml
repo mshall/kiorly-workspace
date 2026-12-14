@@ -1,0 +1,581 @@
+# FINAL-001 — Canonical Control Center / Multi-IdP requirement registry
+# Source of truth for ID meanings: FINAL INTEGRATION directive §4 (FINAL-001) + §41 (IDP-A–L).
+# Drive mirror of the 66-section directive: N/A / UNVERIFIED (repo-only evidence).
+# Tip SHA / CI table ownership: evidence sibling (workspace #167). This file owns definitions only.
+# Do not overwrite historical meanings onto canonical IDs — use namespaced HIST-* rows below.
+
+version: 1
+programme: FINAL_INTEGRATION
+final_item: FINAL-001
+updated_at: "2026-12-14T02:00:00Z"
+source_directive: "FINAL INTEGRATION, IMPLEMENTATION DEPTH, RESIDUAL GAP CLOSURE & RELEASE QUALIFICATION DIRECTIVE"
+drive_mirror: N/A_UNVERIFIED
+
+evidence_statuses:
+  - NOT_STARTED
+  - IN_PROGRESS
+  - BUILT
+  - FIXTURE_TESTED
+  - INTEGRATION_TESTED
+  - LOCAL_E2E_TESTED
+  - PR_CI_VERIFIED
+  - MERGED
+  - MAIN_CI_VERIFIED
+  - DEPLOYED_TEST
+  - SIGNED_IN_VERIFIED
+  - PILOT_VERIFIED
+  - PRODUCTION_QUALIFIED
+  - BLOCKED_FOUNDER
+  - BLOCKED_EXTERNAL
+  - NOT_APPLICABLE
+
+# Revalidated 14 Dec 2026 vs directive §2 historical baseline (do not treat §2 SHAs as current).
+# Evidence sibling owns ongoing tip-table noise; this block is a one-shot FINAL-001 revalidation note.
+tip_revalidation:
+  verified_at_utc: "2026-12-14T01:55:00Z"
+  verified_at_asia_dubai: "2026-12-14 05:55 Asia/Dubai"
+  directive_section_2_baseline:
+    marketplace_main: "837b0e30cc664c346a3a0bfcf71f4ff5013e7732"
+    marketplace_last_verified_cc_deploy: "d806f694ef13c296092975377f4fcb591f9f6bd4"
+    marketplace_ci: "49158239329"
+    marketplace_deploy: "49161508606"
+    account_main: "1e5400b37f1fb9ec2170e11ac1a117e934b34387"
+    account_ci: "49186084339"
+    account_last_verified_deploy: "0738b8e43a9eb14c9b62201f9a31ab0b32145cc4"
+    account_deploy: "49151934327"
+    workspace_main: "8142d6c425139b1d97513c7e9e21ba46a2756602"
+  current_main:
+    marketplace:
+      tip: "92424682c581ccdc1a98c3477a992f74f9be28ca"
+      note: "SEC-04 #214 merged; tip ci IN_PROGRESS (49193279481); Deploy skipped — do not claim MAIN_CI_VERIFIED or DEPLOYED_TEST for this tip yet"
+    account:
+      tip: "0840927767c56edb6c915803bddf8295642ef7b9"
+      note: "IDP Wave 1 #67 merged; tip ci FAILURE (49193246087 test job) — MERGED ≠ MAIN_CI_VERIFIED; not tip DEPLOYED_TEST"
+    workspace:
+      tip: "5fa8359f217eece400fc7483ff56c962be92519c"
+      note: "#165 on main (refresh 39 backlog). Advanced past §2 baseline 8142d6c4."
+  non_claims:
+    - "No PRODUCTION_QUALIFIED / SIGNED_IN_VERIFIED / IdP cutover"
+    - "Account #64 stays OPEN/CONFLICTING — packaging only"
+    - "Google Drive directive mirror N/A_UNVERIFIED"
+
+canonical_requirements:
+  # --- Identity IDP-01..15 ---
+  - id: IDP-01
+    meaning: Provider abstraction layer
+    family: IDP
+    owning_repo: kiorly-account
+    status: MERGED
+    status_note: "#67 merged on account tip 08409277; MAIN_CI_VERIFIED blocked by tip ci FAILURE"
+  - id: IDP-02
+    meaning: Canonical identity independence
+    family: IDP
+    owning_repo: kiorly-account
+    status: MERGED
+    status_note: "Shipped with #67 wave; durable binding depth may remain incomplete — not DEPLOYED_TEST"
+  - id: IDP-03
+    meaning: Identity provider configuration model
+    family: IDP
+    owning_repo: kiorly-account
+    status: MERGED
+  - id: IDP-04
+    meaning: Supported operating modes
+    family: IDP
+    owning_repo: kiorly-account
+    status: MERGED
+  - id: IDP-05
+    meaning: Identity Provider Management Center
+    family: IDP
+    owning_repo: kiorly-marketplace
+    status: IN_PROGRESS
+    status_note: "Open PR #213 — unmerged; not Deployed"
+  - id: IDP-06
+    meaning: Identity provider permissions and governance
+    family: IDP
+    owning_repo: kiorly-account
+    status: MERGED
+  - id: IDP-07
+    meaning: Safe identity provider change lifecycle
+    family: IDP
+    owning_repo: kiorly-marketplace
+    status: IN_PROGRESS
+    status_note: "Scaffold on #213 with IDP-05; unmerged"
+  - id: IDP-08
+    meaning: Bidirectional migration engine
+    family: IDP
+    owning_repo: kiorly-account
+    status: IN_PROGRESS
+    status_note: "Open account #68 — unmerged; not Deployed"
+  - id: IDP-09
+    meaning: Session and token security during coexistence
+    family: IDP
+    owning_repo: kiorly-account
+    status: NOT_STARTED
+  - id: IDP-10
+    meaning: Prevention of administrative lockout
+    family: IDP
+    owning_repo: kiorly-account
+    status: NOT_STARTED
+    status_note: "Related Cognito MFA UAT remains BLOCKED_FOUNDER; that is not this ID's meaning"
+  - id: IDP-11
+    meaning: Controlled rollback
+    family: IDP
+    owning_repo: kiorly-account
+    status: NOT_STARTED
+  - id: IDP-12
+    meaning: Monitoring, reliability and provider comparison
+    family: IDP
+    owning_repo: kiorly-account
+    status: NOT_STARTED
+  - id: IDP-13
+    meaning: Cloud placement and regional independence
+    family: IDP
+    owning_repo: kiorly-account
+    status: NOT_STARTED
+    status_note: "Infra/tofu aspects likely BLOCKED_FOUNDER when started"
+  - id: IDP-14
+    meaning: Completion of existing Keycloak work
+    family: IDP
+    owning_repo: kiorly-account
+    status: IN_PROGRESS
+    status_note: "#64 OPEN/CONFLICTING packaging harvest only — do not merge as cutover"
+  - id: IDP-15
+    meaning: Multi-provider acceptance tests
+    family: IDP
+    owning_repo: kiorly-account
+    status: NOT_STARTED
+    status_note: "Executed via IDP-A–L; hosted proof UNVERIFIED"
+
+  # --- Security SEC-01..07 ---
+  - id: SEC-01
+    meaning: Full-dimensional ABAC
+    family: SEC
+    owning_repo: kiorly-marketplace
+    status: IN_PROGRESS
+    status_note: "Open #212 — unmerged"
+  - id: SEC-02
+    meaning: Authorization coverage across all domains
+    family: SEC
+    owning_repo: kiorly-marketplace
+    status: IN_PROGRESS
+    status_note: "Open #217 admin inventory/fitness — partial coverage work; unmerged"
+  - id: SEC-03
+    meaning: Customer Success authorization correction
+    family: SEC
+    owning_repo: kiorly-marketplace
+    status: IN_PROGRESS
+    status_note: "Open #211 — unmerged"
+  - id: SEC-04
+    meaning: Generalized persistent role migration
+    family: SEC
+    owning_repo: kiorly-marketplace
+    status: MERGED
+    status_note: "#214 on marketplace tip 92424682; tip ci IN_PROGRESS — not MAIN_CI_VERIFIED / not DEPLOYED_TEST"
+  - id: SEC-05
+    meaning: Privileged MFA, JIT and Break Glass
+    family: SEC
+    owning_repo: kiorly-marketplace
+    status: IN_PROGRESS
+    status_note: "Open #221 scaffolding; Cognito MFA UAT BLOCKED_FOUNDER"
+  - id: SEC-06
+    meaning: Cross-service emergency controls
+    family: SEC
+    owning_repo: kiorly-marketplace
+    status: NOT_STARTED
+    status_note: "Do not close via HIST-MATRIX-SEC-06 (legacy broad retirement) or kill-switch residual work alone"
+  - id: SEC-07
+    meaning: Healthcare data protection and audit
+    family: SEC
+    owning_repo: kiorly-marketplace
+    status: NOT_STARTED
+    status_note: "Do not close via HIST-MATRIX-SEC-07 (Cognito MFA holder proof)"
+
+  # --- Financial FIN-01..03 ---
+  - id: FIN-01
+    meaning: Authoritative cross-vertical billing contracts
+    family: FIN
+    owning_repo: kiorly-marketplace
+    status: IN_PROGRESS
+    status_note: "Open #215 — unmerged; Gate D untouched"
+  - id: FIN-02
+    meaning: Executive Intelligence Center
+    family: FIN
+    owning_repo: kiorly-marketplace
+    status: IN_PROGRESS
+    status_note: "Open #218; flag OFF; not Deployed"
+  - id: FIN-03
+    meaning: Financial management and commercial governance
+    family: FIN
+    owning_repo: kiorly-marketplace
+    status: NOT_STARTED
+    status_note: "Live money / Gate D is HIST-MATRIX-FIN-03 (related blocker), not this ID's full meaning"
+
+  # --- Operational OPS-01..07 ---
+  - id: OPS-01
+    meaning: Complete Customer Success Center
+    family: OPS
+    owning_repo: kiorly-marketplace
+    status: IN_PROGRESS
+    status_note: "Open #216 CS UI + #197 API on tip flag OFF — complete CS Center not closed"
+  - id: OPS-02
+    meaning: Product Adoption Analytics
+    family: OPS
+    owning_repo: kiorly-marketplace
+    status: IN_PROGRESS
+    status_note: "Open #223; flag OFF; not Deployed"
+  - id: OPS-03
+    meaning: Renewal and Retention Management
+    family: OPS
+    owning_repo: kiorly-marketplace
+    status: IN_PROGRESS
+    status_note: "Open #220; not Deployed"
+  - id: OPS-04
+    meaning: Organization, Facility and Branch Registry
+    family: OPS
+    owning_repo: kiorly-marketplace
+    status: NOT_STARTED
+    status_note: "Prior CLOSED JIT PAM work preserved as HIST-MATRIX-OPS-04"
+  - id: OPS-05
+    meaning: Patient Account Administration
+    family: OPS
+    owning_repo: kiorly-marketplace
+    status: NOT_STARTED
+    status_note: "Prior CLOSED kill-switch work preserved as HIST-MATRIX-OPS-05"
+  - id: OPS-06
+    meaning: Enterprise Support and Unified Operations
+    family: OPS
+    owning_repo: kiorly-marketplace
+    status: NOT_STARTED
+    status_note: "Prior CLOSED admin search/audit work preserved as HIST-MATRIX-OPS-06"
+  - id: OPS-07
+    meaning: Marketplace and Business Administration
+    family: OPS
+    owning_repo: kiorly-marketplace
+    status: NOT_STARTED
+    status_note: "Prior CLOSED health/compliance hubs preserved as HIST-MATRIX-OPS-07"
+
+  # --- Enterprise ENT-01..08 ---
+  - id: ENT-01
+    meaning: Marketing and Growth Center
+    family: ENT
+    owning_repo: kiorly-marketplace
+    status: NOT_STARTED
+    status_note: "Prior CS Center API CLOSED work preserved as HIST-MATRIX-ENT-01"
+  - id: ENT-02
+    meaning: Enterprise Content Management System
+    family: ENT
+    owning_repo: kiorly-marketplace
+    status: IN_PROGRESS
+    status_note: "Open #219 CMS publish depth; flag OFF; CS UI is OPS-01 not ENT-02 alias"
+  - id: ENT-03
+    meaning: Unified Reporting Center
+    family: ENT
+    owning_repo: kiorly-marketplace
+    status: IN_PROGRESS
+    status_note: "Open #222; flag OFF; not Deployed"
+  - id: ENT-04
+    meaning: Generalized Secure Export Framework
+    family: ENT
+    owning_repo: kiorly-marketplace
+    status: IN_PROGRESS
+    status_note: "Open #222; flag OFF; not Deployed"
+  - id: ENT-05
+    meaning: Compliance Center
+    family: ENT
+    owning_repo: kiorly-marketplace
+    status: NOT_STARTED
+    status_note: "Prior CMS hub links CLOSED work preserved as HIST-MATRIX-ENT-05"
+  - id: ENT-06
+    meaning: Platform Health and Incident Operations
+    family: ENT
+    owning_repo: kiorly-marketplace
+    status: NOT_STARTED
+    status_note: "Prior trusted migration apply work preserved as HIST-MATRIX-ENT-06"
+  - id: ENT-07
+    meaning: Custom Roles and Access Reviews
+    family: ENT
+    owning_repo: kiorly-marketplace
+    status: NOT_STARTED
+    status_note: "Prior per-seat EG countries work preserved as HIST-MATRIX-ENT-07"
+  - id: ENT-08
+    meaning: Configuration, Feature Flags and Approval Governance
+    family: ENT
+    owning_repo: kiorly-marketplace
+    status: NOT_STARTED
+    status_note: "Prior enterprise shells work preserved as HIST-MATRIX-ENT-08"
+
+  # --- UX UX-01..02 ---
+  - id: UX-01
+    meaning: Complete authenticated administrative workflows
+    family: UX
+    owning_repo: kiorly-marketplace
+    status: NOT_STARTED
+    status_note: "Prior shell/workspaces/i18n CLOSED work preserved as HIST-MATRIX-UX-01 — not sufficient for this meaning"
+  - id: UX-02
+    meaning: Enterprise tables, forms and responsive design
+    family: UX
+    owning_repo: kiorly-marketplace
+    status: NOT_STARTED
+    status_note: "Prior IdP operator UX reconstruction preserved as HIST-RECON-UX-02"
+
+  # --- IDP-A..L acceptance scenarios (§41) ---
+  - id: IDP-A
+    meaning: Cognito continuation
+    family: IDP_ACCEPTANCE
+    owning_repo: kiorly-account
+    status: NOT_STARTED
+  - id: IDP-B
+    meaning: Keycloak independent operation
+    family: IDP_ACCEPTANCE
+    owning_repo: kiorly-account
+    status: NOT_STARTED
+  - id: IDP-C
+    meaning: Controlled coexistence
+    family: IDP_ACCEPTANCE
+    owning_repo: kiorly-account
+    status: NOT_STARTED
+  - id: IDP-D
+    meaning: Cognito-to-Keycloak migration
+    family: IDP_ACCEPTANCE
+    owning_repo: kiorly-account
+    status: NOT_STARTED
+  - id: IDP-E
+    meaning: Keycloak-to-Cognito migration
+    family: IDP_ACCEPTANCE
+    owning_repo: kiorly-account
+    status: NOT_STARTED
+  - id: IDP-F
+    meaning: Privileged workforce migration
+    family: IDP_ACCEPTANCE
+    owning_repo: kiorly-account
+    status: NOT_STARTED
+  - id: IDP-G
+    meaning: Migration rollback
+    family: IDP_ACCEPTANCE
+    owning_repo: kiorly-account
+    status: NOT_STARTED
+  - id: IDP-H
+    meaning: Provider failure and secure recovery
+    family: IDP_ACCEPTANCE
+    owning_repo: kiorly-account
+    status: NOT_STARTED
+  - id: IDP-I
+    meaning: Token confusion prevention
+    family: IDP_ACCEPTANCE
+    owning_repo: kiorly-account
+    status: NOT_STARTED
+  - id: IDP-J
+    meaning: Unauthorized provider change denial
+    family: IDP_ACCEPTANCE
+    owning_repo: kiorly-account
+    status: NOT_STARTED
+  - id: IDP-K
+    meaning: Concurrent activation protection
+    family: IDP_ACCEPTANCE
+    owning_repo: kiorly-account
+    status: NOT_STARTED
+  - id: IDP-L
+    meaning: Administrative recovery
+    family: IDP_ACCEPTANCE
+    owning_repo: kiorly-account
+    status: NOT_STARTED
+
+# Historical meanings previously attached to bare Final Directive IDs.
+# Namespaced so original meanings are never overwritten onto canonical IDs.
+historical_requirements:
+  - id: HIST-MATRIX-SEC-04
+    former_id: SEC-04
+    meaning: Fail-closed claims + assignment tuple isolation
+    provenance: MATRIX_CROSSWALK
+    note: "Closed on tip via #196/#205; not Final Directive SEC-04 (role migration)"
+  - id: HIST-MATRIX-SEC-05
+    former_id: SEC-05
+    meaning: Emergency mutation gates at real boundaries
+    provenance: MATRIX_CROSSWALK
+    note: "Closed via #186 / CC-SUP-007; not Final Directive SEC-05 (Privileged MFA, JIT and Break Glass)"
+  - id: HIST-MATRIX-SEC-06
+    former_id: SEC-06
+    meaning: Legacy broad retirement (NX-CC-LEGACY-BROAD-WORKSPACE)
+    provenance: MATRIX_CROSSWALK
+    note: "Still BLOCKED_FOUNDER for env flip; not Final Directive SEC-06 (Cross-service emergency controls)"
+  - id: HIST-MATRIX-SEC-07
+    former_id: SEC-07
+    meaning: Cognito MFA / Break Glass holder proof
+    provenance: MATRIX_CROSSWALK
+    note: "BLOCKED_FOUNDER; not Final Directive SEC-07 (Healthcare data protection and audit)"
+  - id: HIST-MATRIX-FIN-01
+    former_id: FIN-01
+    meaning: Finance scope isolation
+    provenance: MATRIX_CROSSWALK
+    note: "Closed on tip via #142; not Final Directive FIN-01 (Authoritative cross-vertical billing contracts)"
+  - id: HIST-MATRIX-FIN-03
+    former_id: FIN-03
+    meaning: Live money / Gate D
+    provenance: MATRIX_CROSSWALK
+    note: "Related BLOCKED_EXTERNAL/FOUNDER; not the full Final Directive FIN-03 meaning"
+  - id: HIST-MATRIX-OPS-01
+    former_id: OPS-01
+    meaning: Operations queues board
+    provenance: MATRIX_CROSSWALK
+    note: "Closed on tip via #143; not Final Directive OPS-01 (Complete Customer Success Center)"
+  - id: HIST-MATRIX-OPS-02
+    former_id: OPS-02
+    meaning: Approvals inbox
+    provenance: MATRIX_CROSSWALK
+    note: "Closed on tip via #156/#204; not Final Directive OPS-02 (Product Adoption Analytics)"
+  - id: HIST-MATRIX-OPS-03
+    former_id: OPS-03
+    meaning: Ticket ABAC / sensitive free-text hard-block
+    provenance: MATRIX_CROSSWALK
+    note: "Closed on tip via #182/#192/#209; not Final Directive OPS-03 (Renewal and Retention Management)"
+  - id: HIST-MATRIX-OPS-04
+    former_id: OPS-04
+    meaning: JIT PAM lifecycle (API+UI)
+    provenance: MATRIX_CROSSWALK
+    note: "Closed on tip; not Final Directive OPS-04 (Organization, Facility and Branch Registry)"
+  - id: HIST-MATRIX-OPS-05
+    former_id: OPS-05
+    meaning: Kill switches (shell + finer)
+    provenance: MATRIX_CROSSWALK
+    note: "Closed on tip; not Final Directive OPS-05 (Patient Account Administration)"
+  - id: HIST-MATRIX-OPS-06
+    former_id: OPS-06
+    meaning: Admin search + audit center
+    provenance: MATRIX_CROSSWALK
+    note: "Closed on tip; not Final Directive OPS-06 (Enterprise Support and Unified Operations)"
+  - id: HIST-MATRIX-OPS-07
+    former_id: OPS-07
+    meaning: Platform health + compliance hubs
+    provenance: MATRIX_CROSSWALK
+    note: "Closed on tip; not Final Directive OPS-07 (Marketplace and Business Administration)"
+  - id: HIST-MATRIX-ENT-01
+    former_id: ENT-01
+    meaning: Customer Success Center API
+    provenance: MATRIX_CROSSWALK
+    note: "BUILT flag OFF via #197; not Final Directive ENT-01 (Marketing and Growth Center)"
+  - id: HIST-MATRIX-ENT-02
+    former_id: ENT-02
+    meaning: CS ops UI alias of OPS-01 / CMS publish depth conflation
+    provenance: MATRIX_CROSSWALK
+    note: "CS UI tracks OPS-01; CMS tracks ENT-02 Enterprise Content Management System"
+  - id: HIST-MATRIX-ENT-03
+    former_id: ENT-03
+    meaning: Executive dashboard aggregates
+    provenance: MATRIX_CROSSWALK
+    note: "Closed on tip via #147/#206; not Final Directive ENT-03 (Unified Reporting Center)"
+  - id: HIST-MATRIX-ENT-04
+    former_id: ENT-04
+    meaning: Commercial simulation (SIMULATED)
+    provenance: MATRIX_CROSSWALK
+    note: "Closed on tip via #144; not Final Directive ENT-04 (Generalized Secure Export Framework)"
+  - id: HIST-MATRIX-ENT-05
+    former_id: ENT-05
+    meaning: CMS / content hub links
+    provenance: MATRIX_CROSSWALK
+    note: "Shell links CLOSED; not Final Directive ENT-05 (Compliance Center)"
+  - id: HIST-MATRIX-ENT-06
+    former_id: ENT-06
+    meaning: Trusted migration approval apply path
+    provenance: MATRIX_CROSSWALK
+    note: "MAPR path BUILT; live apply BLOCKED_FOUNDER; not Final Directive ENT-06 (Platform Health and Incident Operations)"
+  - id: HIST-MATRIX-ENT-07
+    former_id: ENT-07
+    meaning: Per-seat EG countries (+ second market)
+    provenance: MATRIX_CROSSWALK
+    note: "EG seats BUILT; not Final Directive ENT-07 (Custom Roles and Access Reviews)"
+  - id: HIST-MATRIX-ENT-08
+    former_id: ENT-08
+    meaning: Enterprise depth shells (insurance CC, etc.)
+    provenance: MATRIX_CROSSWALK
+    note: "Not Final Directive ENT-08 (Configuration, Feature Flags and Approval Governance)"
+  - id: HIST-MATRIX-UX-01
+    former_id: UX-01
+    meaning: Control Center shell / workspaces / AR+EN
+    provenance: MATRIX_CROSSWALK
+    note: "Shell DEPLOYED_TEST historically; not Final Directive UX-01 (Complete authenticated administrative workflows)"
+  - id: HIST-RECON-UX-02
+    former_id: UX-02
+    meaning: IdP / migration operator UX
+    provenance: RECONSTRUCTED
+    note: "Not Final Directive UX-02 (Enterprise tables, forms and responsive design)"
+  - id: HIST-RECON-IDP-02
+    former_id: IDP-02
+    meaning: Canonical identity mapping
+    provenance: RECONSTRUCTED
+    note: "Superseded wording; canonical is Canonical identity independence"
+  - id: HIST-RECON-IDP-09
+    former_id: IDP-09
+    meaning: Session revoke + back-channel across providers
+    provenance: RECONSTRUCTED
+  - id: HIST-RECON-IDP-10
+    former_id: IDP-10
+    meaning: MFA / step-up parity (Cognito + Keycloak)
+    provenance: RECONSTRUCTED
+  - id: HIST-RECON-IDP-11
+    former_id: IDP-11
+    meaning: Client registry portability
+    provenance: RECONSTRUCTED
+  - id: HIST-RECON-IDP-12
+    former_id: IDP-12
+    meaning: IdP health / observability
+    provenance: RECONSTRUCTED
+  - id: HIST-RECON-IDP-13
+    former_id: IDP-13
+    meaning: Secret refs + tofu wiring (no secrets in git)
+    provenance: RECONSTRUCTED
+  - id: HIST-RECON-IDP-14
+    former_id: IDP-14
+    meaning: kx-test dual-provider rehearsal (non-prod)
+    provenance: RECONSTRUCTED
+  - id: HIST-RECON-IDP-15
+    former_id: IDP-15
+    meaning: Evidence pack K01–K20 under chosen modes
+    provenance: RECONSTRUCTED
+  - id: HIST-RECON-IDP-A
+    former_id: IDP-A
+    meaning: Cognito-only happy path (default)
+    provenance: RECONSTRUCTED
+  - id: HIST-RECON-IDP-B
+    former_id: IDP-B
+    meaning: Keycloak-only happy path (non-prod)
+    provenance: RECONSTRUCTED
+  - id: HIST-RECON-IDP-C
+    former_id: IDP-C
+    meaning: Coexistence both issuers trusted
+    provenance: RECONSTRUCTED
+  - id: HIST-RECON-IDP-D
+    former_id: IDP-D
+    meaning: Reject invalid mode transition
+    provenance: RECONSTRUCTED
+  - id: HIST-RECON-IDP-E
+    former_id: IDP-E
+    meaning: No silent failover on auth failure
+    provenance: RECONSTRUCTED
+  - id: HIST-RECON-IDP-F
+    former_id: IDP-F
+    meaning: Canonical bind without email/phone auto-link
+    provenance: RECONSTRUCTED
+  - id: HIST-RECON-IDP-G
+    former_id: IDP-G
+    meaning: Permission deny for product supers on IdP mutate
+    provenance: RECONSTRUCTED
+  - id: HIST-RECON-IDP-H
+    former_id: IDP-H
+    meaning: Migration dry-run only by default
+    provenance: RECONSTRUCTED
+  - id: HIST-RECON-IDP-I
+    former_id: IDP-I
+    meaning: Migration apply requires founder + permission
+    provenance: RECONSTRUCTED
+  - id: HIST-RECON-IDP-J
+    former_id: IDP-J
+    meaning: Rollback keeps Cognito primary
+    provenance: RECONSTRUCTED
+  - id: HIST-RECON-IDP-K
+    former_id: IDP-K
+    meaning: MFA step-up works on privileged pool
+    provenance: RECONSTRUCTED
+  - id: HIST-RECON-IDP-L
+    former_id: IDP-L
+    meaning: Evidence K-suite under mode under test
+    provenance: RECONSTRUCTED
