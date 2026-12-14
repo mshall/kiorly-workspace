@@ -1,35 +1,18 @@
 # Founder action: create `mshall/kiorly-migration-hub`
 
-Cloud agents authenticate as a GitHub App integration that **cannot** `createRepository` (`Resource not accessible by integration` / secondary rate limit). Everything else (push, PR, CI) works once the empty repo exists.
+**Status (15 Dec 2026):** **DONE** — founder created `https://github.com/mshall/kiorly-migration-hub`. Agent pushed Waves 0–3 to `main` (`424d923`). Depth PRs: [#1](https://github.com/mshall/kiorly-migration-hub/pull/1), [#2](https://github.com/mshall/kiorly-migration-hub/pull/2).
 
-## One-shot (GitHub UI or your laptop)
+Cloud agents authenticate as a GitHub App integration that **cannot** `createRepository`. Push/PR/CI work once the repo exists.
 
-```bash
-# On a machine authenticated as mshall (not the Cursor integration):
-gh repo create mshall/kiorly-migration-hub \
-  --private \
-  --description "Kiorly Universal Migration Platform — independent shared service" \
-  --disable-wiki \
-  --disable-issues=false
-
-# Then reply in the agent thread: "repo created" (or @ the agent).
-# Agent will: git remote add origin && git push -u origin main && open CI.
-```
-
-## Bootstrap without waiting for agent VM clone
-
-A Wave 0 source archive is attached next to this file:
-
-- `_docs/migration-hub/kiorly-migration-hub-wave0.tar.gz` (local scaffold tip at archive time)
+## Historical one-shot (completed)
 
 ```bash
-mkdir -p /tmp/mh && tar -xzf kiorly-migration-hub-wave0.tar.gz -C /tmp/mh
-cd /tmp/mh
-git init
-git add -A && git commit -m "chore: import Wave 0 Migration Hub scaffold"
-git branch -M main
-git remote add origin git@github.com:mshall/kiorly-migration-hub.git
-git push -u origin main
+gh repo create mshall/kiorly-migration-hub --private \
+  --description "Kiorly Universal Migration Platform — independent shared service"
 ```
 
-Canonical ownership: **ADR-211** (Clinic ADR-210 ownership superseded). Clinic Nest module remains a temporary façade.
+## Wave 0 archive (historical)
+
+- `_docs/migration-hub/kiorly-migration-hub-wave0.tar.gz` — scaffold tip at archive time (superseded by GitHub `main`)
+
+Canonical ownership: **ADR-211**. Clinic Nest module remains a temporary façade. Not AUTHORIZED_LIVE.
