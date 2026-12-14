@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T02:57:47Z",
+  "updatedAt": "2026-12-14T03:12:11Z",
   "policy": "Auto-merge eligible PRs after required checks; never bypass protection; exclude Control Center / IdP / AI per programme charter",
   "baselineTips": {
     "kiorly-clinic": "c36a16b4",
@@ -35,7 +35,7 @@
     {
       "repo": "mshall/kiorly-pharmacy",
       "pr": 28,
-      "title": "feat(pharmacy): enterprise §27 mandatory Rx and procurement match queue",
+      "title": "feat(pharmacy): enterprise \u00a727 mandatory Rx and procurement match queue",
       "mergeCommit": "5ef047f8",
       "ci": "FAILURE OpenAPI drift",
       "agent": 5
@@ -51,7 +51,7 @@
     {
       "repo": "mshall/kiorly-radiology",
       "pr": 24,
-      "title": "Enterprise §29 room conflict, amend seal, share revoke",
+      "title": "Enterprise \u00a729 room conflict, amend seal, share revoke",
       "mergeCommit": "df841bf1",
       "ci": "FAILURE reading-assignment e2e",
       "agent": 6
@@ -82,58 +82,53 @@
     {
       "repo": "mshall/kiorly-clinic",
       "pr": 197,
-      "title": "fix(enterprise-org): PL-04 registry + EntitlementGuard",
-      "blocker": "CI in progress"
+      "head": "a4478933",
+      "title": "PL-04 enterprise_org EntitlementGuard",
+      "blocker": "CI in progress",
+      "priority": 0
     },
     {
       "repo": "mshall/kiorly-clinic",
       "pr": 195,
-      "title": "Migration Center patient CSV materialisation",
-      "blocker": "CI FAILURE",
+      "head": "16062aec",
+      "title": "CSV patient materialisation",
+      "blocker": "CI after Gender fix",
+      "priority": 1,
       "agent": 4
     },
     {
       "repo": "mshall/kiorly-clinic",
       "pr": 194,
-      "title": "enterprise MPI lineage and review queue",
-      "blocker": "CI FAILURE",
+      "head": "00269b14",
+      "title": "MPI + interop",
+      "blocker": "CI after rebase",
+      "priority": 2,
       "agent": 9
     },
     {
       "repo": "mshall/kiorly-clinic",
       "pr": 192,
-      "title": "nursing §30.1 scenario",
-      "blocker": "CI FAILURE",
+      "head": "4fb013a1",
+      "title": "nursing \u00a730.1",
+      "blocker": "CI after rebase",
+      "priority": 3,
       "agent": 7
     },
     {
       "repo": "mshall/kiorly-clinic",
       "pr": 190,
-      "title": "patient CRM lifecycle segments",
-      "blocker": "CI FAILURE",
+      "head": "5ff11e33",
+      "title": "patient CRM",
+      "blocker": "CI after rebase",
+      "priority": 4,
       "agent": 8
-    },
-    {
-      "repo": "mshall/kiorly-clinic",
-      "pr": 178,
-      "title": "appointments schedule-change overlap guard",
-      "blocker": "merge conflicts with main"
-    },
-    {
-      "repo": "mshall/kiorex-platform",
-      "pr": 238,
-      "title": "FINAL-015 inventory enforcement fitness",
-      "blocker": "CI pending; programme excludes Control Center PRs 216/228"
-    },
-    {
-      "repo": "mshall/kiorex-account",
-      "pr": 64,
-      "title": "Keycloak IdP (excluded)",
-      "blocker": "CONFLICTING + charter excludes IdP"
     }
   ],
   "agent1Actions": {
-    "attemptedMerge": ["kiorly-pharmacy#27", "kiorly-lab#21"],
+    "attemptedMerge": [
+      "kiorly-pharmacy#27",
+      "kiorly-lab#21"
+    ],
     "result": "Already merged by siblings",
     "confirmed": "Clinic c36a16b4 Deploy to AWS SUCCESS run 49193387287"
   }
