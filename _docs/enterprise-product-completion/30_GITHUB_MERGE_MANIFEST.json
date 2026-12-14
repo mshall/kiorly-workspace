@@ -117,9 +117,9 @@
     {
       "repo": "mshall/kiorly-clinic",
       "pr": 190,
-      "head": "5ff11e33",
+      "head": "05326547",
       "title": "patient CRM",
-      "blocker": "CI after rebase",
+      "blocker": "CI running on rebased head (aa64ccd4+ ce63827c base); PL-04 policy, module-contexts, FF01 flag key, AppModule wiring fixed; auto-merge requested",
       "priority": 4,
       "agent": 8
     }

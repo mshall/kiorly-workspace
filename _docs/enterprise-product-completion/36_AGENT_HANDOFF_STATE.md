@@ -42,7 +42,7 @@
 | Agent | Focus | Status |
 |---|---|---|
 | FIN | R01–R04 financial integrity PR | RUNNING |
-| CRM | Rebase/fix/automerge #190 | RUNNING |
+| CRM | Rebase/fix/automerge #190 | PUSHED 05326547 (rebased on origin/main ce63827c; PL-04 policy + module-contexts + clinic.patient_crm_v1 flag + AppModule wiring; FIXTURE_TESTED 499 targeted unit tests, tsc clean); CI pending on GitHub Actions; automerge requested |
 | NURSE | Rebase/fix/automerge #192 | RUNNING |
 | MPI | Rebase/fix/automerge #194 + recover #193 | RUNNING |
 | MIG | Rebase/fix/automerge #195 + CSV R05–R07 | RUNNING |
