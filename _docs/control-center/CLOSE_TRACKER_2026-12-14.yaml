@@ -67,8 +67,9 @@ items:
       - "merge ccca95f71fd22c800c21e36fd9f4b019f44a0999"
       - "https://github.com/mshall/kiorly-account/pull/77"
       - "https://github.com/mshall/kiorly-marketplace/pull/261"
-      - "account 202b1c1 / marketplace 9bfa131c FINAL-GAP-04 OPEN"
-    note: "FINAL-GAP-04: Passport workforce_role_assignments SoR + marketplace prefers structuredAssignments; projection not authz authority. Awaiting PR CI / merge; tip-DEPLOYED_TEST not claimed."
+      - "https://github.com/mshall/kiorly-account/pull/77 MERGED 272fd799 (tip d36bd04b tip-DEPLOYED_TEST)"
+      - "https://github.com/mshall/kiorly-marketplace/pull/261 OPEN held for tip #259"
+    note: "FINAL-GAP-04: Passport workforce_role_assignments SoR MERGED (#77); marketplace #261 prefers structuredAssignments (OPEN held for tip #259); projection not authz authority."
   - id: CLOSE-003
     title: "Full-dimensional ABAC"
     owner_ws: WS1
@@ -123,8 +124,8 @@ items:
       - "merge 23aad33eb17b5fcaa4f0dde02e8f3b8922c96cc7"
       - "tip 2ad7f5ca (contains #72) ci 49279619200 Deploy 49280968270"
       - "https://github.com/mshall/kiorly-account/pull/77"
-      - "account 202b1c1 FINAL-GAP-04 OPEN — vitest workforce+seats 24/24"
-    note: "FINAL-GAP-04 (#77 OPEN): durable workforce_role_assignments SoR; JWT from ACTIVE rows; MAPR/seat writers; reconcile fail-closed. Residual seat-derived authz closed in code (FIXTURE_TESTED). Not tip-DEPLOYED_TEST until #77 merges + Deploy."
+      - "https://github.com/mshall/kiorly-account/pull/77 MERGED 272fd799 — vitest workforce+seats 24/24; tip d36bd04b tip-DEPLOYED_TEST"
+    note: "FINAL-GAP-04 (#77 MERGED): durable workforce_role_assignments SoR; JWT from ACTIVE rows; MAPR/seat writers; reconcile fail-closed. Residual seat-derived authz closed in Passport (FIXTURE_TESTED). Marketplace #261 still OPEN held for tip #259."
   - id: CLOSE-009
     title: "UNSPECIFIED_IN_REPO"
     owner_ws: WS2
