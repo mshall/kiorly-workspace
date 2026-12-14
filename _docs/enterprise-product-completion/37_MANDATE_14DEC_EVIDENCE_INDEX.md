@@ -64,3 +64,17 @@ Clinic core change is pure fold semantics (quarantine conflicts instead of lexic
 | P0.05 CSV R05–R07 | **PASS** FIXTURE_TESTED | L2 | 26/26 import node tests |
 | P0.01 J01 journey | **BLOCKED** | — | No e2e login secrets in agent env |
 | Clinic/Pharmacy/Lab ready | **PASS** | L6-readiness | `/api/v1/health/ready` HTTP 200 database:ok |
+
+## Batch 1c — AWS TEST deploys (Europe/Madrid ~18:00)
+
+| ID | Outcome | Highest L | Evidence |
+|---|---|---|---|
+| Clinic AWS Deploy (full) | **PASS** DEPLOYED_TEST | L6-deploy | [Deploy run 49314594874](https://github.com/mshall/kiorly-clinic/actions/runs/49314594874) tip `76f75e9d` (#211); scope=full App Runner + web |
+| Marketplace tip CI | **PASS** | L2–CI | [CI 49331201731](https://github.com/mshall/kiorly-marketplace/actions/runs/49331201731) tip `22ad3729` (#270) |
+| Marketplace Deploy to kx-test | **PASS** DEPLOYED_TEST | L6-deploy | [Deploy 49339878736](https://github.com/mshall/kiorly-marketplace/actions/runs/49339878736) build-push + release success |
+| Financial #208 on live TEST tip | **PASS** (via #211 full deploy) | L6-deploy | Tip includes #208/#209/#210/#211/#212 |
+| Open PRs remaining | Clinic [#216](https://github.com/mshall/kiorly-clinic/pull/216), [#218](https://github.com/mshall/kiorly-clinic/pull/218) CONFLICTING (migration-hub follow-ons) | — | Marketplace open: none |
+
+### Verdict
+
+**AWS TEST GO** for Clinic (full) + Marketplace (kx-test) on the merged tip set above. Full J01 journey remains **BLOCKED** without e2e secrets.

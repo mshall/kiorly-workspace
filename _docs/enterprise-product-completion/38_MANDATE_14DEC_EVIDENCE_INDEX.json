@@ -1,7 +1,7 @@
 {
   "programme": "kiorly-enterprise-product-completion-verification",
   "assessmentBaseline": "2026-12-14",
-  "asOf": "2026-12-14T14:48:15+01:00",
+  "asOf": "2026-12-14T18:00:00+01:00",
   "exclusions": [
     "ai-features",
     "control-center",
@@ -18,11 +18,11 @@
     "09_FINANCIAL_INTEGRITY_REPORT.md"
   ],
   "summary": {
-    "pass": 5,
+    "pass": 8,
     "fail": 0,
     "blocked": 1,
     "notRun": 45,
-    "note": "Batch 1b: #208 financial, #209 J01 probes, CSV R05\u2013R07 FIXTURE_TESTED; full J01 journey BLOCKED (no e2e secrets)"
+    "note": "Batch 1c: Clinic Deploy full SUCCESS 49314594874 (76f75e9d); Marketplace tip CI + Deploy to kx-test SUCCESS 49339878736 (22ad3729). J01 journey still BLOCKED (no e2e secrets). Clinic PRs #216/#218 still CONFLICTING."
   },
   "rows": [
     {
@@ -243,9 +243,35 @@
       "highestLevel": "L6-readiness-only"
     }
   ],
+  "awsTestDeploys": {
+    "clinic": {
+      "id": "AWS.CLINIC.FULL",
+      "outcome": "PASS",
+      "status": "DEPLOYED_TEST",
+      "runUrl": "https://github.com/mshall/kiorly-clinic/actions/runs/49314594874",
+      "sha": "76f75e9d49970e63416d659dceefeadb3d2175ff",
+      "pr": "https://github.com/mshall/kiorly-clinic/pull/211",
+      "scope": "full",
+      "timestamp": "2026-12-14T16:27:00+01:00"
+    },
+    "marketplace": {
+      "id": "AWS.MARKETPLACE.KX_TEST",
+      "outcome": "PASS",
+      "status": "DEPLOYED_TEST",
+      "runUrl": "https://github.com/mshall/kiorly-marketplace/actions/runs/49339878736",
+      "sha": "22ad3729f72465f1a3e1f11ad55c953cbb53eeb2",
+      "pr": "https://github.com/mshall/kiorly-marketplace/pull/270",
+      "tipCi": "https://github.com/mshall/kiorly-marketplace/actions/runs/49331201731",
+      "timestamp": "2026-12-14T17:50:00+01:00"
+    }
+  },
   "nextResume": {
     "command": "Provide CLINIC_E2E_EMAIL/PASSWORD (owner@kx-e2e.kiorly.test) then: J01_ALLOW_SYNTHETIC_WRITES=1 bash scripts/j01-aws-test-plan.sh journey",
-    "branchClinic": "main (includes #208 #209)",
-    "dependency": "kx-e2e credentials in agent secrets or env"
+    "branchClinic": "main (includes #208 #209 #210 #211)",
+    "dependency": "kx-e2e credentials in agent secrets or env",
+    "openConflictingPrs": [
+      "https://github.com/mshall/kiorly-clinic/pull/216",
+      "https://github.com/mshall/kiorly-clinic/pull/218"
+    ]
   }
 }
