@@ -53,3 +53,14 @@ Result (batch 1): **30/30 pass**.
 ## Rollback
 
 Clinic core change is pure fold semantics (quarantine conflicts instead of lexicographic money pick). Revert the PR commit to restore prior fold. No migrations in batch 1.
+
+
+## Batch 1b outcomes (Europe/Madrid)
+
+| ID | Outcome | Highest L | Evidence |
+|---|---|---|---|
+| P0.03 / P0.04 | **PASS** FIXTURE_TESTED → merged | L2 | Clinic [#208](https://github.com/mshall/kiorly-clinic/pull/208) `d4d0e0e2` |
+| P0.11 readiness probes | **PASS** DEPLOYED_TEST (readiness-only) | L6-readiness | Clinic [#209](https://github.com/mshall/kiorly-clinic/pull/209); rad/dental `/healthz` |
+| P0.05 CSV R05–R07 | **PASS** FIXTURE_TESTED | L2 | 26/26 import node tests |
+| P0.01 J01 journey | **BLOCKED** | — | No e2e login secrets in agent env |
+| Clinic/Pharmacy/Lab ready | **PASS** | L6-readiness | `/api/v1/health/ready` HTTP 200 database:ok |
