@@ -32,7 +32,7 @@
 | ID | Location | Defect |
 |---|---|---|
 | R01–R04 | recovery + financial-integrity cores | **FIXED** on main `#198` `35779825` (FIXTURE_TESTED) |
-| R05–R07 | `csv-import.core.ts` | Extra columns / empty name / malformed quote accepted |
+| R05–R07 | `csv-import.core.ts` | ~~Extra columns / empty name / malformed quote accepted~~ FIXED on #195 (FIXTURE_TESTED; awaiting merge) |
 
 ## Concurrent agent roster (this session)
 
@@ -42,7 +42,7 @@
 | CRM | #190 patient CRM | **MERGED** `49d91b56` ([CRM](6b0d55e0-f726-45f7-8a38-794e38e3918c) rebase/fix; manual squash — no `allow_auto_merge`) |
 | NURSE | #192 nursing | **MERGED** `725bbc6a` |
 | MPI | Rebase/fix/automerge #194 + recover #193 | PUSHED 96ff5578 (rebased on aa64ccd4; FF01 pending keys + FEATURE_FLAGS.md, module-contexts, BoundedObjectPipe; FIXTURE_TESTED 38 targeted unit tests, api tsc clean); CI pending on GitHub Actions; #193 verified identical to #194 (nothing orphaned); gh auto-merge refused (allow_auto_merge=false) - merge manually when green |
-| MIG | Rebase/fix/automerge #195 + CSV R05–R07 | RUNNING |
+| MIG | Rebase/fix/automerge #195 + CSV R05–R07 | PUSHED 8f18bc9e rebased on b37f6278: strict CSV validation, DB-authoritative idempotency, effect-reversing rollback (soft-delete untouched, retain active), Dockerfile.seed COPY; module-contexts/PL-04 already on main; 40 targeted unit tests pass, api tsc clean; CI on Actions; `allow_auto_merge=false` so squash manually when green; gaps in `11_MIGRATION_CENTER_REPORT.md` |
 | J01 | Expand j01-aws-test-plan beyond smoke | RUNNING |
 | UX | Marketplace + Business public UX R11–R15 | RUNNING |
 | VERT | Pharmacy/Radiology/Lab/Dental CI+deploy | RUNNING |
