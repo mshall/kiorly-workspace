@@ -52,15 +52,19 @@
       "requirement": "J01.01–J01.21 on AWS TEST synthetic",
       "priority": "P0",
       "previousMaturity": "L2",
-      "currentMaturity": "NOT_RUN",
+      "currentMaturity": "L2",
       "targetMaturity": "L6",
       "owner": "agent-10",
       "merged": false,
-      "deploymentStatus": "pending",
+      "deploymentStatus": "in_progress",
       "environment": "aws-test",
-      "evidence": [],
-      "remainingGaps": ["full 21-step execution"],
-      "nextAction": "Agent 10 execute + evidence"
+      "evidence": [
+        "_docs/enterprise-product-completion/23_J01_CONNECTED_JOURNEY.md",
+        "_docs/enterprise-product-completion/24_ENTERPRISE_E2E_MATRIX.json",
+        "kiorly-clinic/scripts/j01-aws-test-plan.sh"
+      ],
+      "remainingGaps": ["21-step PASS on TEST", "SMOKE_LOGIN or KX E2E credentials", "rad/dental health URL verify"],
+      "nextAction": "Operator creds → re-run plan; Agent 6 fix TEST health paths; cherry-pick script to main"
     },
     {
       "capabilityId": "FIN-REV-ORDER-INDEP",

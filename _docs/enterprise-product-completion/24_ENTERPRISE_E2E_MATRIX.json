@@ -1,0 +1,1001 @@
+{
+  "programme": "enterprise-product-completion",
+  "agent": "agent-10",
+  "asOf": "2026-12-14T06:35:00+04:00",
+  "environment": "aws-test",
+  "region": "eu-central-1",
+  "clinicDeploySha": "c36a16b4745e8b6a642a9c5335ca5c940a7f279e",
+  "founderAuthorization": {
+    "j01Full01to21OnTest": true,
+    "opsDepthV4SyntheticTest": true
+  },
+  "summary": {
+    "j01": {
+      "pass": 0,
+      "fail": 0,
+      "blocked": 3,
+      "notRun": 18
+    },
+    "enginesE01E50": {
+      "pass": 1,
+      "notRun": 49
+    },
+    "extensionsE51E70": {
+      "pass": 0,
+      "notRun": 20
+    }
+  },
+  "j01ConnectedJourney": [
+    {
+      "id": "J01.01",
+      "title": "Passport identity present",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell"
+      ]
+    },
+    {
+      "id": "J01.02",
+      "title": "Market availability notice",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [
+        {
+          "label": "PROBE",
+          "detail": "GET https://test.kiorly.com/ar → HTTP 200 HTML (surface only; not journey pass)"
+        }
+      ],
+      "blockers": []
+    },
+    {
+      "id": "J01.03",
+      "title": "Provider search / listing",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell"
+      ]
+    },
+    {
+      "id": "J01.04",
+      "title": "Slot query",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell"
+      ]
+    },
+    {
+      "id": "J01.05",
+      "title": "Clinic slot hold",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell"
+      ]
+    },
+    {
+      "id": "J01.06",
+      "title": "Marketplace booking POST",
+      "status": "BLOCKED",
+      "environment": "aws-test",
+      "evidence": [
+        {
+          "label": "HARNESS_POINTER",
+          "detail": "kiorex-v2/e2e/test/03-booking-golden.e2e.ts"
+        },
+        {
+          "label": "NOTE",
+          "detail": "Joint kiorex-v2 03-booking-golden.e2e.ts; needs kx-test stack tokens"
+        }
+      ],
+      "blockers": []
+    },
+    {
+      "id": "J01.07",
+      "title": "Clinic Appointment SoT (externalReference)",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell"
+      ]
+    },
+    {
+      "id": "J01.08",
+      "title": "Reception list after reload (API)",
+      "status": "BLOCKED",
+      "environment": "aws-test",
+      "evidence": [
+        {
+          "label": "HARNESS_POINTER",
+          "detail": "apps/api/src/marketplace/kx04-marketplace-booking.integration.test.ts"
+        },
+        {
+          "label": "NOTE",
+          "detail": "FIXTURE_TESTED local kx04 + qa01 API path; AWS TEST not run"
+        }
+      ],
+      "blockers": []
+    },
+    {
+      "id": "J01.09",
+      "title": "Reception UI after reload (L4)",
+      "status": "BLOCKED",
+      "environment": "aws-test",
+      "evidence": [
+        {
+          "label": "HARNESS_POINTER",
+          "detail": "apps/web/e2e/qa01-golden-flow.spec.ts J01 describe"
+        },
+        {
+          "label": "NOTE",
+          "detail": "LOCAL_E2E_TESTED demo seed only (3 Playwright)"
+        }
+      ],
+      "blockers": []
+    },
+    {
+      "id": "J01.10",
+      "title": "Confirm / pending-clinic",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell"
+      ]
+    },
+    {
+      "id": "J01.11",
+      "title": "Check-in",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell"
+      ]
+    },
+    {
+      "id": "J01.12",
+      "title": "Encounter / visit record",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell"
+      ]
+    },
+    {
+      "id": "J01.13",
+      "title": "Payment / deposit (Gate D)",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell",
+        "Gate D: no real PSP; use InstaPay/mock paths only on synthetic tenant"
+      ]
+    },
+    {
+      "id": "J01.14",
+      "title": "Receipt document",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell",
+        "Gate D: no real PSP; use InstaPay/mock paths only on synthetic tenant"
+      ]
+    },
+    {
+      "id": "J01.15",
+      "title": "Consent grant",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell"
+      ]
+    },
+    {
+      "id": "J01.16",
+      "title": "Consent revoke / share stop",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell"
+      ]
+    },
+    {
+      "id": "J01.17",
+      "title": "Waitlist offer path",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell"
+      ]
+    },
+    {
+      "id": "J01.18",
+      "title": "Pharmacy connected slice",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell",
+        "Cross-vertical TEST credentials + product deploy verify (rad/dental health path 404 on 14 Dec probe)"
+      ]
+    },
+    {
+      "id": "J01.19",
+      "title": "Lab connected slice",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell",
+        "Cross-vertical TEST credentials + product deploy verify (rad/dental health path 404 on 14 Dec probe)"
+      ]
+    },
+    {
+      "id": "J01.20",
+      "title": "Radiology connected slice",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell",
+        "Cross-vertical TEST credentials + product deploy verify (rad/dental health path 404 on 14 Dec probe)"
+      ]
+    },
+    {
+      "id": "J01.21",
+      "title": "Dental connected slice",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "SMOKE_LOGIN_EMAIL / SMOKE_LOGIN_PASSWORD unset; KX E2E org password in Secrets Manager /kx/test/e2e not available in agent shell",
+        "Cross-vertical TEST credentials + product deploy verify (rad/dental health path 404 on 14 Dec probe)"
+      ]
+    }
+  ],
+  "enginesE01E50": [
+    {
+      "id": "E01",
+      "name": "Identity/Authentication",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E02",
+      "name": "Authorization",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E03",
+      "name": "Multi-Tenancy",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E04",
+      "name": "Organization Management",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E05",
+      "name": "Module and Vertical Registry",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E06",
+      "name": "Entitlement and Feature Flag",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E07",
+      "name": "Configuration",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E08",
+      "name": "Localization",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E09",
+      "name": "Provider Onboarding",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E10",
+      "name": "Patient Identity",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E11",
+      "name": "Patient Management",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E12",
+      "name": "Clinical Records",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E13",
+      "name": "Scheduling",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E14",
+      "name": "Queue Management",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E15",
+      "name": "Clinical Order Engine",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E16",
+      "name": "Prescription Engine",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E17",
+      "name": "Diagnostic Results",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E18",
+      "name": "Referral",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E19",
+      "name": "Consent and Data Sharing",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E20",
+      "name": "Clinical Terminology",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E21",
+      "name": "Care Pathway",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E22",
+      "name": "Clinical Safety",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E23",
+      "name": "Catalog",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E24",
+      "name": "Pricing",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E25",
+      "name": "Commerce Order",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E26",
+      "name": "Inventory",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E27",
+      "name": "Procurement",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E28",
+      "name": "Fulfillment",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E29",
+      "name": "Billing and Invoicing",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E30",
+      "name": "Kiorly Pay",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E31",
+      "name": "Financial Ledger",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E32",
+      "name": "Reconciliation and Settlement",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E33",
+      "name": "Subscription",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E34",
+      "name": "Insurance and Claims",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E35",
+      "name": "Commission and Revenue Sharing",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E36",
+      "name": "Marketplace",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E37",
+      "name": "Search",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E38",
+      "name": "Notification",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E39",
+      "name": "Communication",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E40",
+      "name": "CRM and Engagement",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E41",
+      "name": "Ratings and Reputation",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E42",
+      "name": "AI Orchestration",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E43",
+      "name": "Knowledge and RAG",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E44",
+      "name": "Workflow and Business Rules",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E45",
+      "name": "Integration and Interoperability",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E46",
+      "name": "Event and Messaging",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E47",
+      "name": "Document and Media",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E48",
+      "name": "Audit and Compliance",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E49",
+      "name": "Reporting and Analytics",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    },
+    {
+      "id": "E50",
+      "name": "Observability",
+      "status": "PASS",
+      "environment": "aws-test",
+      "evidence": [
+        {
+          "label": "HTTP_PROBE",
+          "at": "2026-12-14T06:35:00+04:00",
+          "detail": "GET https://clinics.test.kiorly.com/api/v1/health/ready → 200 {\"status\":\"ok\",\"database\":\"ok\"}"
+        },
+        {
+          "label": "HTTP_PROBE",
+          "at": "2026-12-14T06:35:00+04:00",
+          "detail": "GET https://pharmacies.test.kiorly.com/api/v1/health/ready → 200 database ok"
+        },
+        {
+          "label": "HTTP_PROBE",
+          "at": "2026-12-14T06:35:00+04:00",
+          "detail": "GET https://labs.test.kiorly.com/api/v1/health/ready → 200 database ok"
+        },
+        {
+          "label": "HTTP_PROBE",
+          "at": "2026-12-14T06:35:00+04:00",
+          "detail": "GET https://api.test.kiorex.com/api/v1/health/ready → 200"
+        }
+      ],
+      "blockers": [
+        "Full engine E2E on kx-test not executed this session"
+      ]
+    }
+  ],
+  "extensionsE51E70": [
+    {
+      "id": "E51",
+      "name": "F1-registration (enterprise flow smoke)",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Not scheduled this wave"
+      ]
+    },
+    {
+      "id": "E52",
+      "name": "F2-appointment-booking (J01 backbone)",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "J01.01–J01.21 blocked on credentials"
+      ]
+    },
+    {
+      "id": "E53",
+      "name": "F3-erx connected slice",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Not scheduled this wave"
+      ]
+    },
+    {
+      "id": "E54",
+      "name": "F4-lab order-to-release",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Not scheduled this wave"
+      ]
+    },
+    {
+      "id": "E55",
+      "name": "F5-radiology referral-to-report",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Not scheduled this wave"
+      ]
+    },
+    {
+      "id": "E56",
+      "name": "F6-payment ledger path",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Not scheduled this wave"
+      ]
+    },
+    {
+      "id": "E57",
+      "name": "Nurse home-visit slice",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Not scheduled this wave"
+      ]
+    },
+    {
+      "id": "E58",
+      "name": "Pharmacy procurement + dispense slice",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Not scheduled this wave"
+      ]
+    },
+    {
+      "id": "E59",
+      "name": "Dental FI / economics slice",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Not scheduled this wave"
+      ]
+    },
+    {
+      "id": "E60",
+      "name": "Business website + CRM slice",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Not scheduled this wave"
+      ]
+    },
+    {
+      "id": "E61",
+      "name": "Enterprise org hierarchy",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Not scheduled this wave"
+      ]
+    },
+    {
+      "id": "E62",
+      "name": "Practitioner compensation run",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Not scheduled this wave"
+      ]
+    },
+    {
+      "id": "E63",
+      "name": "Migration Center CSV materialisation",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Not scheduled this wave"
+      ]
+    },
+    {
+      "id": "E64",
+      "name": "Ops depth daily close (T22 guard)",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Not scheduled this wave"
+      ]
+    },
+    {
+      "id": "E65",
+      "name": "Revenue recovery queue",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Not scheduled this wave"
+      ]
+    },
+    {
+      "id": "E66",
+      "name": "Closed-loop referral",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Not scheduled this wave"
+      ]
+    },
+    {
+      "id": "E67",
+      "name": "Interoperability / FHIR export smoke",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Not scheduled this wave"
+      ]
+    },
+    {
+      "id": "E68",
+      "name": "Data governance retention hold",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Not scheduled this wave"
+      ]
+    },
+    {
+      "id": "E69",
+      "name": "AWS TEST deploy manifest parity",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [],
+      "blockers": [
+        "Not scheduled this wave"
+      ]
+    },
+    {
+      "id": "E70",
+      "name": "Backup / restore quarterly drill (SC-08)",
+      "status": "NOT_RUN",
+      "environment": "aws-test",
+      "evidence": [
+        {
+          "label": "DRY_RUN",
+          "at": "2026-12-14T06:35:00+04:00",
+          "detail": "scripts/backup-restore-drill.sh --mode dry-run PASS (artefacts only)"
+        }
+      ],
+      "blockers": [
+        "Live RDS restore rehearsal not executed (NH-018); isolated TEST restore UNVERIFIED"
+      ]
+    }
+  ]
+}
