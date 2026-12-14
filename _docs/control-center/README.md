@@ -1,10 +1,11 @@
 # Kiorly Control Center
 
-**Status:** ENABLED by default (config; founder GO 12 Dec 2026) — code BUILT / FIXTURE_TESTED on marketplace `main`, **not** CI_VERIFIED and **not deployed** on kx-test as of 13 Dec 2026 (matrix refresh 8). Authoritative status: [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md).  
+**Status:** ENABLED by default (config; founder GO 12 Dec 2026). Marketplace tip **`d806f694`** is tip-**`CI_VERIFIED`** + tip-**`DEPLOYED_TEST`** (matrix **refresh 39**). Residual CC PR wave **CLOSED** ≠ programme complete — Wave 1–2/3 Final Directive PRs **OPEN** (#211–#223, account #67/#68); Wave 2 PR-`CI_VERIFIED`; Wave 3 open-PR set complete (#68+#217 PR-`CI_VERIFIED`; #218 CI **FAILURE** OpenAPI/`Docs/API.md` drift; #219 tip `11f1f1c4` CI **IN_PROGRESS**; #220–#223 CI pending / flags OFF / not Deployed). Authoritative tip ledger: [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md). Executable residuals: [EXECUTABLE_CLOSURE_BACKLOG.md](./EXECUTABLE_CLOSURE_BACKLOG.md).  
 **Programme start:** 13 Dec 2026 (founder Control Center assignment).  
 **Canonical admin UI today:** `kiorly-marketplace` `apps/ops` (`@kiorly/admin-web`) — one SPA on two host families (`admin.<env>.kiorex.com` marketplace edition, `admin.<env>.kiorly.com` Business edition).  
 **Do not** implement two permanently independent Super Admin platforms.  
 **Do not** leave day-to-day work on an unrestricted monolithic `super_admin`.  
+**Do not** force Keycloak-only cutover — support Cognito **and** Keycloak; Passport remains governance (13 Dec 2026).  
 **AI excluded** from this programme (still separately gated).
 
 ## Documents in this folder
@@ -20,7 +21,8 @@
 | [HOLDERS.md](./HOLDERS.md) | Passport seat emails + MFA / reassignment |
 | [COGNITO_MFA_PILOT_RUNBOOK.md](./COGNITO_MFA_PILOT_RUNBOOK.md) | Founder AWS / kx-test Cognito + mandatory MFA qualification (R-04 / MP-P0-06) |
 | [ACCEPTANCE_SCENARIOS_AO.md](./ACCEPTANCE_SCENARIOS_AO.md) | Founder A–O scenarios + harness evidence |
-| [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md) | **Authoritative** closure status: Master Prompt P0 themes + review findings R-01..R-20 |
+| [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md) | **Authoritative** tip/CI/Deploy + Master Prompt P0 themes + R-01..R-20 + CC-SUP |
+| [EXECUTABLE_CLOSURE_BACKLOG.md](./EXECUTABLE_CLOSURE_BACKLOG.md) | **Final Directive** executable residual backlog (IDP/SEC/FIN/OPS/ENT/UX/A–Z/K01–K20) |
 
 Related Depth Master briefs:
 
