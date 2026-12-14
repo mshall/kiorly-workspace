@@ -5,36 +5,108 @@
 # evidence: highest evidence label reached on main (NOT_STARTED until something merges).
 # Titles for CLOSE-001..037 come from the workstream briefs; CLOSE-009/010 and CLOSE-038..047
 #   carry no title in-repo — they stay UNSPECIFIED_IN_REPO rather than being invented.
-refreshed: "2026-12-14T14:08+01:00"
+refreshed: "2026-12-14T18:05+01:00"
 refreshed_by: FINAL-GAP-21
 tips_observed:
   kiorly-marketplace:
-    tip: "44b966574a840b66c3153f1e32903f8d42a69b3d"
-    label: BUILT
-    note: "WS4 #246 MERGED (CLOSE-028..036). Tip ci 49280130621 FAILURE (api Duplicate identifier siteCfg + web unit); Deploy skipped. FINAL-GAP-01 IN_PROGRESS until green tip Deploy. Newest tip-DEPLOYED_TEST remains ca526a30 (49245085024)."
-    ci_run: "https://github.com/mshall/kiorly-marketplace/actions/runs/49280130621"
+    tip: "22ad3729f72465f1a3e1f11ad55c953cbb53eeb2"
+    label: tip-DEPLOYED_TEST
+    note: "#270 enterprise-ops OpenAPI MERGED (clears FINAL-GAP-01 tip Deploy block). Tip ci 49331201731 SUCCESS; Deploy to kx-test 49339878736 SUCCESS. #269 CLOSED superseded. Contains WS1–WS5 CLOSE merges + #246 enterprise-ops. Flags OFF. Prior BUILT-only tip 44b96657 / prior tip-DEPLOYED_TEST ca526a30."
+    ci_run: "https://github.com/mshall/kiorly-marketplace/actions/runs/49331201731"
+    deploy_run: "https://github.com/mshall/kiorly-marketplace/actions/runs/49339878736"
     prior_tip_deployed: "ca526a30838105ad926ed74ea0960305909ad676"
   kiorly-account:
-    tip: "2ad7f5ca65b318c1c403adb2c3a057a93c367659"
+    tip: "8efec53094c0c9d30b00f04d1696dad1410a436e"
     label: tip-DEPLOYED_TEST
-    note: "#64 Keycloak packaging MERGED with cutover OFF (Cognito default). Prior WS2 #72 23aad33 contained. Not a live Keycloak cutover."
-    ci_run: "https://github.com/mshall/kiorly-account/actions/runs/49279619200"
-    deploy_run: "https://github.com/mshall/kiorly-account/actions/runs/49280968270"
+    note: "FINAL-SEC stack on tip: #79 FINAL-SEC-04 (8b5cebb) → #80 FINAL-SEC-01 (d8634e9) → #81 FINAL-SEC-02/03 (8efec53). Cognito default; Keycloak cutover OFF. Not live Keycloak / real-user migration / live messaging."
+    ci_run: "https://github.com/mshall/kiorly-account/actions/runs/49338556678"
+    deploy_run: "https://github.com/mshall/kiorly-account/actions/runs/49340482287"
+    stack:
+      - id: FINAL-SEC-04
+        pr: 79
+        tip_at_merge: "8b5cebb4a807488f1649c6abf0277d290dd88a54"
+        ci_run: "49333250255"
+        deploy_run: "49335477189"
+      - id: FINAL-SEC-01
+        pr: 80
+        tip_at_merge: "d8634e9abaed455f132037c2055ef3f62dbd1f91"
+        ci_run: "49336215325"
+        deploy_run: "49338054975"
+      - id: FINAL-SEC-02_03
+        pr: 81
+        tip_at_merge: "8efec53094c0c9d30b00f04d1696dad1410a436e"
+        ci_run: "49338556678"
+        deploy_run: "49340482287"
+  kiorly-dental:
+    tip: "29c0cbea6a01bff328935d3d3dd1ea2f170f9be3"
+    label: tip-DEPLOYED_TEST
+    note: "FINAL-GAP-12 #31 SaaS SoR + #32 plan_prices allow-list hotfix. Tip ci 49337252894 (+compat/integrity) SUCCESS; Deploy 49338381710 SUCCESS. Residual Egypt PlanPrice unpublished = founder commercial ops."
+    ci_run: "https://github.com/mshall/kiorly-dental/actions/runs/49337252894"
+    deploy_run: "https://github.com/mshall/kiorly-dental/actions/runs/49338381710"
   kiorly-clinic:
     tip_runtime: "df24cc244efb1ae2b7d622265705c46338c7634f"
     label: tip-DEPLOYED_TEST
-    note: "Deploy to AWS 49279950391 SUCCESS. Later docs tip ff341329 (#207 [skip ci]) records the same Deploy evidence."
+    note: "Prior Control Center runtime tip Deploy to AWS 49279950391 SUCCESS. Later enterprise AWS TEST tips exist outside this CC reconcile — do not invent A–Z PASS."
     deploy_run: "https://github.com/mshall/kiorly-clinic/actions/runs/49279950391"
 final_gaps:
   - id: FINAL-GAP-01
     title: "Marketplace tip CI red — Duplicate identifier siteCfg (blocks tip Deploy)"
-    status: IN_PROGRESS
-    evidence: UNVERIFIED
+    status: CLOSED
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
-      - "tip 44b96657"
-      - "ci https://github.com/mshall/kiorly-marketplace/actions/runs/49280130621"
-      - "annotation: Duplicate identifier 'siteCfg' (api lint job)"
-    note: "Stay IN_PROGRESS until tip CI SUCCESS triggers Deploy to kx-test SUCCESS on a tip containing the fix. Do not claim tip-DEPLOYED_TEST for 44b96657."
+      - "cleared on tip 22ad3729 (#270 enterprise-ops OpenAPI)"
+      - "ci https://github.com/mshall/kiorly-marketplace/actions/runs/49331201731 SUCCESS"
+      - "deploy https://github.com/mshall/kiorly-marketplace/actions/runs/49339878736 SUCCESS"
+      - "https://github.com/mshall/kiorly-marketplace/pull/269 CLOSED superseded"
+    note: "Engineering Deploy block cleared. Does not close A–Z / CLOSE acceptance."
+  - id: FINAL-GAP-12
+    title: "Dental SaaS subscription SoR + plan_prices allow-list"
+    status: IN_PROGRESS
+    evidence: tip-DEPLOYED_TEST
+    evidence_refs:
+      - "https://github.com/mshall/kiorly-dental/pull/31 MERGED 23609d54 (SaaS SoR)"
+      - "https://github.com/mshall/kiorly-dental/pull/32 MERGED 29c0cbea (plan_prices allow-list hotfix)"
+      - "tip 29c0cbea"
+      - "ci https://github.com/mshall/kiorly-dental/actions/runs/49337252894 SUCCESS"
+      - "deploy https://github.com/mshall/kiorly-dental/actions/runs/49338381710 SUCCESS"
+    note: "Engineering tip-DEPLOYED_TEST. Residual Egypt Dental PlanPrice unpublished = founder commercial ops (FA-11); not an engineering defect."
+  - id: FINAL-SEC-01
+    title: "Recovery trust boundary (IDP-L) — refuse client-supplied recovery trust"
+    status: IN_PROGRESS
+    evidence: tip-DEPLOYED_TEST
+    evidence_refs:
+      - "https://github.com/mshall/kiorly-account/pull/80 MERGED d8634e9"
+      - "ci https://github.com/mshall/kiorly-account/actions/runs/49336215325 SUCCESS"
+      - "deploy https://github.com/mshall/kiorly-account/actions/runs/49338054975 SUCCESS"
+      - "contained in tip 8efec53"
+    note: "Engineering FIXTURE_TESTED + tip-DEPLOYED_TEST. Residual BLOCKED_FOUNDER: physical/hardware MFA + recovery authenticator enrolment; recovery principal seating."
+  - id: FINAL-SEC-02
+    title: "Durable IdP configuration governs auth runtime"
+    status: IN_PROGRESS
+    evidence: tip-DEPLOYED_TEST
+    evidence_refs:
+      - "https://github.com/mshall/kiorly-account/pull/81 MERGED 8efec53 (FINAL-SEC-02/03)"
+      - "ci https://github.com/mshall/kiorly-account/actions/runs/49338556678 SUCCESS"
+      - "deploy https://github.com/mshall/kiorly-account/actions/runs/49340482287 SUCCESS"
+    note: "Engineering tip-DEPLOYED_TEST on Account tip. Cognito default; cutover OFF. Live provider activation / IDP-B..L acceptance still incomplete — do not invent PASS."
+  - id: FINAL-SEC-03
+    title: "Provider token security (Cognito/Keycloak claim validation)"
+    status: IN_PROGRESS
+    evidence: tip-DEPLOYED_TEST
+    evidence_refs:
+      - "https://github.com/mshall/kiorly-account/pull/81 MERGED 8efec53"
+      - "ci 49338556678 / deploy 49340482287"
+    note: "Same tip as FINAL-SEC-02. Hosted IDP / K-suite PASS not claimed."
+  - id: FINAL-SEC-04
+    title: "Passport-mediated Keycloak phone OTP path (K04 engineering)"
+    status: IN_PROGRESS
+    evidence: tip-DEPLOYED_TEST
+    evidence_refs:
+      - "https://github.com/mshall/kiorly-account/pull/79 MERGED 8b5cebb"
+      - "ci https://github.com/mshall/kiorly-account/actions/runs/49333250255 SUCCESS"
+      - "deploy https://github.com/mshall/kiorly-account/actions/runs/49335477189 SUCCESS"
+      - "contained in tip 8efec53"
+    note: "Passport-mediated path tip-DEPLOYED_TEST; Cognito default; bridge/cutover OFF. K04 live OTP / live messaging remain EXTERNAL / UNVERIFIED — not hosted PASS."
   - id: FINAL-GAP-21
     title: "Control Center closure tracking reconcile (this refresh)"
     status: IN_PROGRESS
@@ -42,7 +114,8 @@ final_gaps:
     evidence_refs:
       - "_docs/control-center/CLOSE_TRACKER_2026-12-14.yaml"
       - "_docs/control-center/FINAL_RESIDUAL_REPORT_WAVE4_2026-12-14.md"
-    note: "Docs-only reconcile against remote tips; Wave4 residual skeleton started. Not PRODUCTION_QUALIFIED."
+      - "_docs/control-center/CLOSURE_MATRIX.md"
+    note: "Docs-only reconcile after Wave 1 marketplace tip-DEPLOYED + FINAL-SEC Account tip-DEPLOYED + Dental FINAL-GAP-12 tip-DEPLOYED. Evidence labels only. Not PRODUCTION_QUALIFIED. A–Z/IDP/K still 0 complete."
 items:
   - id: CLOSE-001
     title: "Trusted MAPR approval provenance"
@@ -50,12 +123,12 @@ items:
     priority: P0
     maps_to: "SEC-04 / AZ-M"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/254"
       - "merge ccca95f71fd22c800c21e36fd9f4b019f44a0999"
-      - "contained in tip 44b96657 (tip CI red — FINAL-GAP-01)"
-    note: "Merged on main; tip-DEPLOYED_TEST blocked by FINAL-GAP-01."
+      - "contained in marketplace tip 22ad3729 tip-DEPLOYED_TEST (ci 49331201731 / deploy 49339878736)"
+    note: "Merged + tip Deployed on kx-test. Acceptance / SIGNED_IN_VERIFIED not claimed."
   - id: CLOSE-002
     title: "Unify assignment authority (Passport structured assignments)"
     owner_ws: WS1
@@ -64,92 +137,90 @@ items:
     evidence: FIXTURE_TESTED
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/254"
-      - "merge ccca95f71fd22c800c21e36fd9f4b019f44a0999"
       - "https://github.com/mshall/kiorly-account/pull/77"
       - "https://github.com/mshall/kiorly-marketplace/pull/261"
-      - "https://github.com/mshall/kiorly-account/pull/77 MERGED 272fd799 (tip d36bd04b tip-DEPLOYED_TEST)"
-      - "https://github.com/mshall/kiorly-marketplace/pull/261 OPEN held for tip #259"
-    note: "FINAL-GAP-04: Passport workforce_role_assignments SoR MERGED (#77); marketplace #261 prefers structuredAssignments (OPEN held for tip #259); projection not authz authority."
+      - "Account tip 8efec53 tip-DEPLOYED_TEST contains #77 lineage"
+    note: "Passport SoR FIXTURE_TESTED + tip-DEPLOYED lineage. Marketplace #261 consumer may still be open historically — do not invent CLOSED."
   - id: CLOSE-003
     title: "Full-dimensional ABAC"
     owner_ws: WS1
     maps_to: "SEC-01 / AZ-D / AZ-I"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/254"
-      - "merge ccca95f71fd22c800c21e36fd9f4b019f44a0999"
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST"
   - id: CLOSE-004
     title: "CS / Adoption / Renewal authorization completion"
     owner_ws: WS1
     maps_to: "SEC-03"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/253"
       - "https://github.com/mshall/kiorly-marketplace/pull/254"
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST"
   - id: CLOSE-005
     title: "Privileged MFA / JIT / Break Glass / legacy retirement engineering"
     owner_ws: WS1
     maps_to: "SEC-05"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/254"
-    note: "Cognito holder MFA UAT remains BLOCKED_FOUNDER (FA-03)."
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST"
+    note: "Cognito holder MFA UAT + physical recovery authenticator remain BLOCKED_FOUNDER (FA-03 / FA-12)."
   - id: CLOSE-006
     title: "Extend auth / emergency inventories + fitness gates"
     owner_ws: WS1
     maps_to: "SEC-02 / SEC-06 / AZ-J"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/254"
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST"
   - id: CLOSE-007
     title: "Healthcare data protection engineering (not founder-gated activation)"
     owner_ws: WS1
     maps_to: "SEC-07 / AZ-H"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/254"
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST"
   - id: CLOSE-008
     title: "Passport authoritative structured assignment model / lifecycle"
     owner_ws: WS2
     maps_to: "IDP-02 / IDP-06"
     status: IN_PROGRESS
-    evidence: FIXTURE_TESTED
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-account/pull/72"
-      - "merge 23aad33eb17b5fcaa4f0dde02e8f3b8922c96cc7"
-      - "tip 2ad7f5ca (contains #72) ci 49279619200 Deploy 49280968270"
       - "https://github.com/mshall/kiorly-account/pull/77"
-      - "https://github.com/mshall/kiorly-account/pull/77 MERGED 272fd799 — vitest workforce+seats 24/24; tip d36bd04b tip-DEPLOYED_TEST"
-    note: "FINAL-GAP-04 (#77 MERGED): durable workforce_role_assignments SoR; JWT from ACTIVE rows; MAPR/seat writers; reconcile fail-closed. Residual seat-derived authz closed in Passport (FIXTURE_TESTED). Marketplace #261 still OPEN held for tip #259."
+      - "Account tip 8efec53 tip-DEPLOYED_TEST (ci 49338556678 / deploy 49340482287)"
+    note: "FINAL-GAP-04 SoR on tip; FINAL-SEC stack also on tip. Cognito default; cutover OFF."
   - id: CLOSE-009
     title: "UNSPECIFIED_IN_REPO"
     owner_ws: WS2
     priority: P0  # brief: CRITICAL
     maps_to: "IDP-01..04"
     status: IN_PROGRESS
-    evidence: FIXTURE_TESTED
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-account/pull/72"
-      - "PR body CLOSE mapping: CLOSE-009..014 BUILT/FIXTURE_TESTED (no exact title published)"
-      - "tip 2ad7f5ca tip-DEPLOYED_TEST"
-    note: "Listed as critical in the WS2 brief (CLOSE-009/010). Exact title not in repo. Recovered meaning only: maps_to IDP-01..04; PR #72 claims engineering BUILT/FIXTURE_TESTED without naming the slot."
+      - "Account tip 8efec53 tip-DEPLOYED_TEST"
+    note: "Exact title not in repo. Do not invent. Engineering packaging on tip ≠ IDP acceptance PASS."
   - id: CLOSE-010
     title: "UNSPECIFIED_IN_REPO"
     owner_ws: WS2
     priority: P0  # brief: CRITICAL
     maps_to: "IDP-01..04"
     status: IN_PROGRESS
-    evidence: FIXTURE_TESTED
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-account/pull/72"
-      - "PR body CLOSE mapping: CLOSE-009..014 BUILT/FIXTURE_TESTED (no exact title published)"
-      - "tip 2ad7f5ca tip-DEPLOYED_TEST"
-    note: "Listed as critical in the WS2 brief (CLOSE-009/010). Exact title not in repo. Recovered meaning only: maps_to IDP-01..04; PR #72 claims engineering BUILT/FIXTURE_TESTED without naming the slot."
+      - "Account tip 8efec53 tip-DEPLOYED_TEST"
+    note: "Exact title not in repo. Do not invent."
   - id: CLOSE-011
     title: "Real Cognito & Keycloak adapters"
     owner_ws: WS2
@@ -159,8 +230,8 @@ items:
     evidence_refs:
       - "https://github.com/mshall/kiorly-account/pull/72"
       - "https://github.com/mshall/kiorly-account/pull/64"
-      - "tip 2ad7f5ca (#64 packaging MERGED; cutover OFF)"
-    note: "Adapters + packaging on tip-DEPLOYED_TEST. IDP-B live independent operation still NOT_STARTED (isolated env). Not a cutover."
+      - "FINAL-SEC-02/03 #81 on tip 8efec53 tip-DEPLOYED_TEST"
+    note: "Adapters + durable config + token security on tip-DEPLOYED_TEST. IDP-B live independent operation still NOT_STARTED. Not a cutover."
   - id: CLOSE-012
     title: "Bidirectional migration Cognito↔Keycloak"
     owner_ws: WS2
@@ -170,7 +241,8 @@ items:
     evidence_refs:
       - "https://github.com/mshall/kiorly-account/pull/70"
       - "https://github.com/mshall/kiorly-account/pull/72"
-    note: "Synthetic migration orchestration BUILT; real-user migration BLOCKED_FOUNDER."
+      - "Account tip 8efec53"
+    note: "Synthetic migration orchestration BUILT; real-user migration BLOCKED_FOUNDER (FA-14)."
   - id: CLOSE-013
     title: "Coexistence token security"
     owner_ws: WS2
@@ -179,7 +251,8 @@ items:
     evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-account/pull/72"
-    note: "CoexistenceTokenVerifier package present; not yet in live OIDC path."
+      - "FINAL-SEC-03 on tip 8efec53 tip-DEPLOYED_TEST"
+    note: "Provider claim validation tip-DEPLOYED_TEST; not yet live cutover path."
   - id: CLOSE-014
     title: "Rollback + admin recovery"
     owner_ws: WS2
@@ -188,6 +261,8 @@ items:
     evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-account/pull/72"
+      - "FINAL-SEC-01 #80 recovery trust on tip 8efec53 tip-DEPLOYED_TEST"
+    note: "Engineering trust-boundary closed on tip. Physical MFA + recovery principal seating remain BLOCKED_FOUNDER."
   - id: CLOSE-015
     title: "IdP Management Center UX (EN/AR)"
     owner_ws: WS2
@@ -198,7 +273,8 @@ items:
       - "https://github.com/mshall/kiorly-account/pull/72"
       - "https://github.com/mshall/kiorly-marketplace/pull/251"
       - "https://github.com/mshall/kiorly-marketplace/pull/252"
-    note: "PR #72: minimal Passport ops page; Marketplace IdP client #251/#252 MERGED on tip 44b96657 (FINAL-GAP-01 blocks tip Deploy)."
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST"
+    note: "Marketplace IdP client on tip-DEPLOYED_TEST. Acceptance incomplete."
   - id: CLOSE-016
     title: "Regional / Keycloak qualification docs + isolated env packaging (not live cutover)"
     owner_ws: WS2
@@ -208,171 +284,193 @@ items:
     evidence_refs:
       - "https://github.com/mshall/kiorly-account/pull/72"
       - "https://github.com/mshall/kiorly-account/pull/64"
-    note: "#64 packaging MERGED cutover OFF. Live Keycloak enablement not claimed."
+      - "Account tip 8efec53 tip-DEPLOYED_TEST"
+    note: "#64 packaging + FINAL-SEC stack tip-DEPLOYED_TEST; cutover OFF. Live Keycloak enablement not claimed (FA-10/FA-13)."
   - id: CLOSE-017
     title: "Six-vertical authoritative billing runtime"
     owner_ws: WS3
     maps_to: "FIN-01 / AZ-B / AZ-X"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/247"
-      - "contained in tip 44b96657 (FINAL-GAP-01)"
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST"
+      - "Dental FINAL-GAP-12 tip 29c0cbea tip-DEPLOYED_TEST (SaaS SoR)"
   - id: CLOSE-018
     title: "Executive Intelligence real data"
     owner_ws: WS3
     maps_to: "FIN-02 / AZ-G"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/247"
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST"
   - id: CLOSE-019
     title: "Financial admin + commercial governance (sandbox)"
     owner_ws: WS3
     maps_to: "FIN-03 / AZ-E / AZ-F"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/247"
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST"
+    note: "Sandbox engineering on tip. Live Pay / Gate D remain BLOCKED_FOUNDER (FA-01 / FA-15)."
   - id: CLOSE-020
     title: "Standalone adoption signals all verticals"
     owner_ws: WS3
     maps_to: "OPS-02 / AZ-A / AZ-P"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/247"
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST"
   - id: CLOSE-021
     title: "CS operational depth"
     owner_ws: WS3
     maps_to: "OPS-01 / AZ-P"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/247"
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST"
   - id: CLOSE-022
     title: "Real renewal lifecycle"
     owner_ws: WS3
     maps_to: "OPS-03 / AZ-P"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/247"
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST"
   - id: CLOSE-023
     title: "Actual website CMS consumption"
     owner_ws: WS5
     maps_to: "ENT-02 / AZ-Q"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/245"
       - "https://github.com/mshall/kiorly-marketplace/pull/249"
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST"
   - id: CLOSE-024
     title: "Durable automatic CMS publishing"
     owner_ws: WS5
     maps_to: "ENT-02 / AZ-Q"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/245"
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST"
   - id: CLOSE-025
     title: "Real reporting domain adapters"
     owner_ws: WS5
     maps_to: "ENT-03 / AZ-U"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/245"
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST"
   - id: CLOSE-026
     title: "Automatic reporting scheduler"
     owner_ws: WS5
     maps_to: "ENT-03 / AZ-U"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/245"
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST"
   - id: CLOSE-027
     title: "Shared cloud export storage"
     owner_ws: WS5
     maps_to: "ENT-04 / AZ-O"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/245"
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST"
   - id: CLOSE-028
     title: "Organization / Facility / Branch registry lifecycle"
     owner_ws: WS4
     maps_to: "OPS-04"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/246"
-      - "merge 44b966574a840b66c3153f1e32903f8d42a69b3d"
-    note: "WS4 MERGED; tip CI red (FINAL-GAP-01) — not tip-DEPLOYED_TEST."
+      - "https://github.com/mshall/kiorly-marketplace/pull/270"
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST (ci 49331201731 / deploy 49339878736)"
+    note: "WS4 + OpenAPI hotfix tip-DEPLOYED_TEST. Flags OFF. A–Z not PASS."
   - id: CLOSE-029
     title: "Patient account administration (masked, no clinical histories)"
     owner_ws: WS4
     maps_to: "OPS-05"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/246"
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST"
   - id: CLOSE-030
     title: "Enterprise support + unified operations"
     owner_ws: WS4
     maps_to: "OPS-06 / AZ-T"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/246"
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST"
   - id: CLOSE-031
     title: "Marketplace + Business administration + Trust & Safety"
     owner_ws: WS4
     maps_to: "OPS-07 / AZ-C"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/246"
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST"
   - id: CLOSE-032
     title: "Marketing / Growth (no AI; no unapproved live campaigns)"
     owner_ws: WS4
     maps_to: "ENT-01 / AZ-R"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/246"
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST"
   - id: CLOSE-033
     title: "Compliance Center (beyond licence badges)"
     owner_ws: WS4
     maps_to: "ENT-05 / AZ-K / AZ-S"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/246"
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST"
   - id: CLOSE-034
     title: "Platform Health / Incidents (no arbitrary SQL/shell)"
     owner_ws: WS4
     maps_to: "ENT-06 / AZ-V"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/246"
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST"
   - id: CLOSE-035
     title: "Custom roles, delegation, access reviews"
     owner_ws: WS4
     maps_to: "ENT-07 / AZ-W"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/246"
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST"
   - id: CLOSE-036
     title: "Configuration / feature flags / approval governance"
     owner_ws: WS4
     maps_to: "ENT-08 / AZ-N"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: tip-DEPLOYED_TEST
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/246"
+      - "marketplace tip 22ad3729 tip-DEPLOYED_TEST"
   - id: CLOSE-037
     title: "Eliminate acceptance mapping drift (exact A–Z, IDP-A..L, K01–K20)"
     owner_ws: WS6
@@ -385,14 +483,14 @@ items:
       - "merge c68b187b6cff749ef8de14974069b8cdbe7c80fa"
       - "ci https://github.com/mshall/kiorly-workspace/actions/runs/49259018344"
       - "platform/test/acceptance-az-idp-integrity.test.ts"
-    note: "Docs + integrity test landed in workspace; marketplace control-center-ao.ts harness still uses pre-directive A–O names and lacks P–Z suites — stays IN_PROGRESS. FINAL-GAP-21 reconciles tip evidence only."
+    note: "Docs + integrity test landed; marketplace harness drift remains. Tip Deploy of WS1–WS5 does NOT invent A–Z/IDP/K PASS. FINAL-GAP-21 reconciles tip evidence only."
   - id: CLOSE-038
     title: UNSPECIFIED_IN_REPO
     owner_ws: WS6
     status: IN_PROGRESS
     evidence: NOT_STARTED
     evidence_refs: []
-    note: "WS6 programme-governance slot. Existing docs name ws6_activities (merge_coordination, ci_deploy_verification, final_delivery_report, founder_action_register) but do not bind those names to CLOSE-038..047 — do not invent titles."
+    note: "WS6 programme-governance slot. Existing docs name ws6_activities but do not bind those names to CLOSE-038..047 — do not invent titles."
   - id: CLOSE-039
     title: UNSPECIFIED_IN_REPO
     owner_ws: WS6
@@ -462,5 +560,5 @@ ws6_activities:
   - merge_coordination: "Merge green close/* PRs in order WS1 → WS2 → WS3 → WS4 → WS5 → docs"
   - ci_deploy_verification: "After marketplace/account merges, record GitHub Actions ci + Deploy to kx-test run ids and deployed SHAs"
   - final_delivery_report: "FINAL_DELIVERY_REPORT_DRAFT_2026-12-14.md"
-  - founder_action_register: "FOUNDER_ACTION_REGISTER_2026-12-14.md"
-  - residual_wave4: "FINAL_RESIDUAL_REPORT_WAVE4_2026-12-14.md (skeleton; FINAL-GAP fill-in)"
+  - founder_action_register: "FOUNDER_ACTION_REGISTER_2026-12-14.md — genuine blockers only"
+  - residual_wave4: "FINAL_RESIDUAL_REPORT_WAVE4_2026-12-14.md (FINAL-GAP / FINAL-SEC fill-in)"

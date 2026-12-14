@@ -13,7 +13,9 @@ updated: "2026-12-14"
 notes:
   - Cognito remains the default identity provider.
   - No forced Keycloak cutover.
-  - Account PR #64 packaging MERGED tip 2ad7f5ca tip-DEPLOYED_TEST; cutover OFF; do not treat as live Keycloak cutover.
+  - Account tip 8efec53 tip-DEPLOYED_TEST (FINAL-SEC-01..04 + #64 packaging lineage); cutover OFF; Cognito default; do not treat as live Keycloak cutover.
+  - Marketplace tip 22ad3729 tip-DEPLOYED_TEST; FINAL-GAP-01 CLOSED (#270; #269 CLOSED superseded).
+  - Dental tip 29c0cbea tip-DEPLOYED_TEST (FINAL-GAP-12); Egypt PlanPrice publish residual founder.
   - Tip/CI/Deploy facts live in CLOSURE_MATRIX.md / EXECUTABLE_CLOSURE_BACKLOG.md evidence tables (PR #167 owns tip advances); this file owns titles/meanings only.
   - CLOSE-037 — A–Z (AZ-A..AZ-Z) and IDP-A..L titles are copied verbatim from ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md (Founder Control Center Final Runtime Integration directive, 14 Dec 2026). P–Z are specified there; they are not placeholders.
   - Never reinterpret an acceptance scenario to match easier existing functionality. Pre-directive A–O names stay under HIST-AZ-* only.
