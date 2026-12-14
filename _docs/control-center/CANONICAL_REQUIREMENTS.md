@@ -9,7 +9,7 @@
 
 - **Cognito remains the default** identity provider.
 - **No forced Keycloak cutover.**
-- Account tip **`8efec53` tip-`DEPLOYED_TEST`** (FINAL-SEC-01..04 + [#64](https://github.com/mshall/kiorly-account/pull/64) packaging lineage) — cutover **OFF**; Cognito remains default; **do not** treat as live Keycloak cutover. Marketplace tip **`22ad3729` tip-`DEPLOYED_TEST`** (FINAL-GAP-01 **CLOSED**).
+- Account tip **`8efec53` tip-`DEPLOYED_TEST`** (FINAL-SEC-01..04 + [#64](https://github.com/mshall/kiorly-account/pull/64) packaging lineage) — cutover **OFF**; Cognito remains default; **do not** treat as live Keycloak cutover. Marketplace tip **`e4c48add` tip-`DEPLOYED_TEST`** (FINAL-GAP-03 **CLOSED** eng; prior `22ad3729` FINAL-GAP-01 **CLOSED**).
 - Status fields use **evidence labels only** (see vocabulary below). Never claim `DEPLOYED_TEST` / `ENABLED` / `SIGNED_IN_VERIFIED` without tip evidence in the matrix.
 
 ## Evidence status vocabulary (allowed)

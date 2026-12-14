@@ -15,7 +15,7 @@
 | Repo | `main` tip | CI | Deploy to kx-test | Label |
 |---|---|---|---|---|
 | `kiorly-workspace` | `c68b187b` ([#173](https://github.com/mshall/kiorly-workspace/pull/173) CLOSE-037 MERGED; later tip includes handoff merges) | [`49259018344`](https://github.com/mshall/kiorly-workspace/actions/runs/49259018344) SUCCESS | n/a (docs) | **CI_VERIFIED** |
-| `kiorly-marketplace` | `22ad3729` ([#270](https://github.com/mshall/kiorly-marketplace/pull/270); contains WS1–WS5 CLOSE + #246) | [`49331201731`](https://github.com/mshall/kiorly-marketplace/actions/runs/49331201731) SUCCESS | [`49339878736`](https://github.com/mshall/kiorly-marketplace/actions/runs/49339878736) SUCCESS | tip-`DEPLOYED_TEST` — **FINAL-GAP-01 CLOSED** |
+| `kiorly-marketplace` | `e4c48add` ([#271](https://github.com/mshall/kiorly-marketplace/pull/271) FINAL-GAP-03; contains WS1–WS5 CLOSE + #246 + #270) | [`49352796233`](https://github.com/mshall/kiorly-marketplace/actions/runs/49352796233) SUCCESS | [`49359392496`](https://github.com/mshall/kiorly-marketplace/actions/runs/49359392496) SUCCESS | tip-`DEPLOYED_TEST` — **FINAL-GAP-03 CLOSED** eng (FINAL-GAP-01 still CLOSED on `22ad3729`) |
 | `kiorly-account` | `8efec53` (FINAL-SEC-01..04 stack; cutover OFF) | [`49338556678`](https://github.com/mshall/kiorly-account/actions/runs/49338556678) SUCCESS | [`49340482287`](https://github.com/mshall/kiorly-account/actions/runs/49340482287) SUCCESS | tip-`DEPLOYED_TEST` |
 | `kiorly-dental` | `29c0cbea` (FINAL-GAP-12 #31+#32) | [`49337252894`](https://github.com/mshall/kiorly-dental/actions/runs/49337252894) SUCCESS | [`49338381710`](https://github.com/mshall/kiorly-dental/actions/runs/49338381710) SUCCESS | tip-`DEPLOYED_TEST` (PlanPrice residual founder) |
 | `kiorly-clinic` | `df24cc24` | Deploy to AWS | [`49279950391`](https://github.com/mshall/kiorly-clinic/actions/runs/49279950391) SUCCESS | tip-`DEPLOYED_TEST` |
@@ -132,7 +132,7 @@ Source `kiorly-account` `config/identity-k-suite.json`; Account [#66](https://gi
 
 ## Remaining programme gaps (engineering unless stated)
 
-1. **FINAL-GAP-01 CLOSED** — marketplace tip `22ad3729` tip-`DEPLOYED_TEST` (ci `49331201731` / Deploy `49339878736`). Residual Wave 4 items: FINAL-SEC founder MFA/recovery seating, FINAL-GAP-12 PlanPrice publish, A–Z/IDP/K acceptance still **0 complete** ([`FINAL_RESIDUAL_REPORT_WAVE4_2026-12-14.md`](./FINAL_RESIDUAL_REPORT_WAVE4_2026-12-14.md)).
+1. **FINAL-GAP-01 CLOSED** — marketplace prior tip `22ad3729` tip-`DEPLOYED_TEST` (ci `49331201731` / Deploy `49339878736`). **FINAL-GAP-03 CLOSED** eng — current tip `e4c48add` (ci `49352796233` / Deploy `49359392496`). Residual Wave 4 items: FINAL-SEC founder MFA/recovery seating, FINAL-GAP-12 PlanPrice publish, shared `LEGACY_BROAD=false`, A–Z/IDP/K acceptance still **0 complete** ([`FINAL_RESIDUAL_REPORT_WAVE4_2026-12-14.md`](./FINAL_RESIDUAL_REPORT_WAVE4_2026-12-14.md)).
 2. Marketplace A–O harness (`control-center-ao.ts`) still uses pre-directive names / predicates and has no P–Z suites — rename + executable P–Z suites (CLOSE-037 follow-up, marketplace).
 3. Integrated journeys B, P, Q, U, X, Z have no end-to-end test anywhere.
 4. R, S, V, W canonical lifecycles incomplete vs acceptance (WS4 CLOSE-032..035 MERGED as code **BUILT**; acceptance still open).

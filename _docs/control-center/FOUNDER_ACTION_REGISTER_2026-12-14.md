@@ -1,6 +1,6 @@
 # Founder Action Register — Control Center final closure (14 Dec 2026)
 
-**Owner:** WS6 (Programme Integration and Qualification). **Status:** DRAFT — genuine blockers only after Wave 1 + FINAL-SEC tip-`DEPLOYED_TEST` (refresh 129).  
+**Owner:** WS6 (Programme Integration and Qualification). **Status:** DRAFT — genuine blockers only after Wave 1 + FINAL-SEC tip-`DEPLOYED_TEST` (refresh 130).  
 **Rule:** an item belongs here **only** when the remaining step genuinely needs the founder (or AWS / PSP / counsel / a named human holder). Unfinished engineering is **never** listed here — it stays in [`CLOSE_TRACKER_2026-12-14.yaml`](./CLOSE_TRACKER_2026-12-14.yaml) as `IN_PROGRESS`.  
 **Acceptance authority:** [`ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md`](./ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md).  
 **Cognito remains default. Keycloak cutover stays OFF. No AI scope.**
@@ -21,7 +21,7 @@
 
 | ID | Decision / action | Why founder | Engineering prerequisite | Evidence ready | Unblocks | Status |
 |---|---|---|---|---|---|---|
-| FA-01 | Approve Gate D: live PSP / live money movement + live messaging providers | Live money + real messaging (Gate D / provider go-live) | CLOSE-019 sandbox refund (AZ-F) + FINAL-SEC-04 Passport OTP path tip-`DEPLOYED_TEST` | Marketplace tip `22ad3729` Deploy [`49339878736`](https://github.com/mshall/kiorly-marketplace/actions/runs/49339878736); Account tip `8efec53` Deploy [`49340482287`](https://github.com/mshall/kiorly-account/actions/runs/49340482287); FINAL-SEC-04 #79 Deploy [`49335477189`](https://github.com/mshall/kiorly-account/actions/runs/49335477189) | Live refunds / settlements / live OTP delivery only (sandbox qualification does **not** wait) | READY_FOR_FOUNDER (eng tip-Deployed; providers still mock) |
+| FA-01 | Approve Gate D: live PSP / live money movement + live messaging providers | Live money + real messaging (Gate D / provider go-live) | CLOSE-019 sandbox refund (AZ-F) + FINAL-SEC-04 Passport OTP path tip-`DEPLOYED_TEST` | Marketplace tip `e4c48add` Deploy [`49359392496`](https://github.com/mshall/kiorly-marketplace/actions/runs/49359392496); Account tip `8efec53` Deploy [`49340482287`](https://github.com/mshall/kiorly-account/actions/runs/49340482287); FINAL-SEC-04 #79 Deploy [`49335477189`](https://github.com/mshall/kiorly-account/actions/runs/49335477189) | Live refunds / settlements / live OTP delivery only (sandbox qualification does **not** wait) | READY_FOR_FOUNDER (eng tip-Deployed; providers still mock) |
 | FA-03 | Enrol physical / hardware MFA + recovery authenticator for privileged holders (Cognito pilot pools) | Named human holders + AWS pool + authenticator possession | [COGNITO_MFA_PILOT_RUNBOOK.md](./COGNITO_MFA_PILOT_RUNBOOK.md); CLOSE-005; FINAL-SEC-01 tip-`DEPLOYED_TEST` | Runbook exists; FINAL-SEC-01 #80 Deploy [`49338054975`](https://github.com/mshall/kiorly-account/actions/runs/49338054975) | `SIGNED_IN_VERIFIED` for any letter; K06 hosted; recovery drills | READY_FOR_FOUNDER |
 | FA-10 | Account Keycloak **live cutover** decision (packaging already shipped) | Production identity provider change | IDP-A..L green; CLOSE-011..016; FINAL-SEC-02/03 tip-`DEPLOYED_TEST` | Packaging + FINAL-SEC tip `8efec53` tip-`DEPLOYED_TEST` (ci [`49338556678`](https://github.com/mshall/kiorly-account/actions/runs/49338556678) / Deploy [`49340482287`](https://github.com/mshall/kiorly-account/actions/runs/49340482287)); cutover remains **OFF** (`defaultForNewInstalls=cognito`) | Any **live** cutover (none planned; Cognito remains default) | HELD (do **not** enable live Keycloak cutover) |
 | FA-11 | Publish Egypt Dental PlanPrice / SKU amounts (maker-checker commercial ops) | Commercial pricing decision — not engineering | FINAL-GAP-12 SoR tip-`DEPLOYED_TEST` | Dental tip `29c0cbea` ([#31](https://github.com/mshall/kiorly-dental/pull/31)+[#32](https://github.com/mshall/kiorly-dental/pull/32)); ci [`49337252894`](https://github.com/mshall/kiorly-dental/actions/runs/49337252894) / Deploy [`49338381710`](https://github.com/mshall/kiorly-dental/actions/runs/49338381710) | Dental public checkout activation (`NO_ACTIVE_PRICE` until publish) | READY_FOR_FOUNDER |
@@ -32,7 +32,8 @@
 
 ## Explicitly **not** founder items (engineering — do not move here)
 
-- FINAL-GAP-01 marketplace tip CI/Deploy (now **CLOSED** on tip `22ad3729`).
+- FINAL-GAP-01 marketplace tip CI/Deploy (**CLOSED** on prior tip `22ad3729`).
+- FINAL-GAP-03 empty seats / partner tuple ABAC (**CLOSED** eng on tip `e4c48add`); shared `LEGACY_BROAD=false` still founder.
 - FINAL-SEC-01..04 engineering (tip-`DEPLOYED_TEST` on Account tip `8efec53`).
 - FINAL-GAP-12 Dental SaaS SoR + plan_prices allow-list (tip-`DEPLOYED_TEST`; only PlanPrice **publish** is founder).
 - AZ-F sandbox refund, AZ-D / AZ-I synthetic isolated authorization, AZ-M synthetic Passport migration, IDP-B..L in an approved isolated environment, P–Z lifecycles, marketplace A–O harness rename + P–Z suites, CLOSE-009/010 / CLOSE-038..047 title recovery.
