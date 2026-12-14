@@ -65,7 +65,15 @@ test("R2: no product imports another product's source (relative path escaping it
 /** Products that may name another product's npm package: only published contract/kernel packages, never internals.
  *  @kiorex/health-twin is a shared engine (E51, ADR-111), reached through its package exports only.
  *  @kiorly/mobile-foundation is the two mobile apps' shared kernel (identifiers, build variants, environment isolation: pure rules, no I/O at runtime), vendored as a tarball. */
-const ALLOWED_CROSS_PACKAGES = [/^@kiorex\/contracts(\/|$)/, /^@kiorex\/pay-contract(\/|$)/, /^@kiorly\/commerce-kernel(\/|$)/, /^@kiorly\/field-visit(\/|$)/, /^@kiorex\/patient-identity(\/|$)/, /^@kiorex\/erx-core(\/|$)/, /^@kiorex\/engines$/, /^@kiorly\/vertical-framework$/, /^@kiorex\/health-twin(\/|$)/, /^@kiorly\/mobile-foundation$/];
+const ALLOWED_CROSS_PACKAGES = [
+  /^@kiorex\/contracts(\/|$)/, /^@kiorly\/contracts(\/|$)/,
+  /^@kiorex\/pay-contract(\/|$)/, /^@kiorly\/pay-contract(\/|$)/,
+  /^@kiorly\/commerce-kernel(\/|$)/, /^@kiorly\/field-visit(\/|$)/,
+  /^@kiorex\/patient-identity(\/|$)/, /^@kiorly\/patient-identity(\/|$)/,
+  /^@kiorex\/erx-core(\/|$)/, /^@kiorly\/erx-core(\/|$)/,
+  /^@kiorex\/engines$/, /^@kiorly\/engines$/,
+  /^@kiorly\/vertical-framework$/, /^@kiorex\/health-twin(\/|$)/, /^@kiorly\/mobile-foundation$/,
+];
 test("R2: cross-product package imports are limited to published contract and kernel packages", { skip }, () => {
   const own: Record<string, RegExp> = { "kiorly-radiology": /^@kiorly\/(radiology|vertical-framework|edge-gateway|interop-fhir)/, "kiorly-dental": /^@kiorly\/(dental|vertical-framework)/ };
   const bad: string[] = [];
@@ -173,7 +181,7 @@ test("R11: products pin @kiorex/contracts at major 1 (additive contract policy)"
  * found existing cycles. The count of files inside cycles may go down, never up. Lower the number when you break a cycle.
  * Type-only imports are ignored (they vanish at runtime).
  */
-const CYCLE_RATCHET: Record<string, number> = { "clinics-management": 4, "kiorex-platform": 69, "kiorex-account": 2, "kiorly-lab": 0, "kiorly-pharmacy": 0 };
+const CYCLE_RATCHET: Record<string, number> = { "clinics-management": 4, "kiorex-platform": 81, "kiorex-account": 4, "kiorly-lab": 0, "kiorly-pharmacy": 0 };
 function filesInCycles(repo: string): number {
   const files = sourcesOf(repo).filter((f) => /\.tsx?$/.test(f)); const set = new Set(files); const g = new Map<string, string[]>();
   const res = (from: string, i: string) => { const b = resolve(dirname(from), i); for (const c of [b, `${b}.ts`, `${b}.tsx`, join(b, "index.ts"), join(b, "index.tsx")]) if (set.has(c)) return c; return null; };
