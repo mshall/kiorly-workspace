@@ -49,14 +49,25 @@
 | ORGUI | #201 enterprise org UI + refund policy hook (`clinic.enterprise_org` OFF) | **MERGED** `c40163b2` + hotfix `fdcce91f`; [ORGUI](32a573cc-1f05-4a62-9a53-546b2a369fcd) retry session **error** (model limit) — no reopen |
 | ORCH | Merge order, deploy verify, evidence | ACTIVE |
 
+## Mandate 14 Dec 2026 — batch 1 (Europe/Madrid)
+
+| Item | Status |
+|---|---|
+| Discovery of matrices / PRs / hosts | **DONE** — see `37_MANDATE_14DEC_EVIDENCE_INDEX.md` + `38_*.json` |
+| P0.03 equal-version conflict (no lex ID money) | **FIXTURE_TESTED** on clinic branch `cursor/enterprise-completion-14dec-c31f` |
+| P0.04 currency reject / EGP+AED separation | **FIXTURE_TESTED** (same branch) |
+| J01 AWS TEST | **NOT_RUN** this batch |
+| Control Center / AI | **OUT OF SCOPE** — untouched |
+
 ## Immediate priority order
 
-1. ~~Land financial integrity PR~~ → watch Deploy on `35779825`
+1. Merge clinic equal-version + currency guards PR → update evidence JSON with SHA/PR
 2. Run J01 `journey` / `j01-full` on AWS TEST with kx-e2e secrets (no fabricated PASS)
 3. Wave 1b: persist `obligationMinor` on `OpsRecoveryOpportunity`
 4. Public UX / Business enrollment (R11–R15)
-6. Vertical CI unblock → TEST deploys
-7. Waves 4–10 (org UI, vertical depth, E2E matrix, assurance) after P0 merge train
+5. Vertical CI unblock → TEST deploys
+6. Waves 4–10 (org UI, vertical depth, E2E matrix, assurance) after P0 merge train
+7. ~~Land financial integrity PR~~ → `#198` `35779825` already on main
 
 ## Hard rules (all agents)
 

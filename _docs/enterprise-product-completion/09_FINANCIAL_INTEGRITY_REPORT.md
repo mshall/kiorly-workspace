@@ -19,6 +19,8 @@ Order-independent patient money semantics: collections, refunds, invoice obligat
 | Currency-aware aggregation (R02) | **L2** **FIXTURE_TESTED** | `monthlyImpactByCurrency`; mixed → no scalar |
 | Obligation-only receivable (R03) | **L2** **FIXTURE_TESTED** | `obligationMinor` / void; potential≠due |
 | Conflict reconciliation state (R04) | **L2** **FIXTURE_TESTED** | `summarizeRecovery` statuses |
+| Equal-version divergent deliveries (P0.03) | **L2** **FIXTURE_TESTED** | `EQUAL_VERSION_DIVERGENT_PAYLOAD`; never lex-id money pick |
+| Postable currency gate (P0.04) | **L2** **FIXTURE_TESTED** | `assertPostableCurrency` (EGP/AED); empty/unsupported rejected |
 | Recovery ingest → DB outstanding (R03) | **L2→L3 gap** | `OpsRecoveryOpportunity` has no `obligationMinor` / `obligationVoided` columns yet; persisted rows fold with due **0** until additive migration + ingest (safe default). |
 | AWS TEST deployed verification | **UNVERIFIED** | Main `35779825`; bundled in later main deploys after #190/#195 |
 
