@@ -1,0 +1,43 @@
+{
+  "updatedAt": "2026-12-14T02:20:00Z",
+  "flags": [
+    {
+      "key": "clinic.ops_depth_v4",
+      "product": "clinic",
+      "defaultOn": true,
+      "awsTest": "DEPLOYED_DEFAULT_ON",
+      "syntheticTenantOverride": "PENDING_VERIFY",
+      "productionNote": "Module ON via whitelist; do not wipe PHI"
+    },
+    {
+      "key": "pharmacy.procurement_draft",
+      "product": "pharmacy",
+      "defaultOn": true,
+      "awsTest": "DEPLOYED_TEST"
+    },
+    {
+      "key": "pharmacy.redistribution",
+      "product": "pharmacy",
+      "defaultOn": true,
+      "awsTest": "DEPLOYED_TEST"
+    },
+    {
+      "key": "radiology.reading_assignment",
+      "product": "radiology",
+      "defaultOn": true,
+      "awsTest": "PENDING_VERIFY"
+    },
+    {
+      "key": "dental.enabled / FI / economics / presentation",
+      "product": "dental",
+      "defaultOn": true,
+      "awsTest": "PENDING_VERIFY"
+    },
+    {
+      "key": "AI / Pay acquisition / agency / VE",
+      "product": "platform",
+      "defaultOn": false,
+      "awsTest": "LOCKED_OUT_OF_SCOPE"
+    }
+  ]
+}

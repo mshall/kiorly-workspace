@@ -1,0 +1,40 @@
+{
+  "updatedAt": "2026-12-14T02:20:00Z",
+  "region": "eu-central-1",
+  "environment": "aws-test",
+  "productionDeployAuthorized": false,
+  "deployments": [
+    {
+      "product": "kiorly-clinic",
+      "sha": "c36a16b4745e8b6a642a9c5335ca5c940a7f279e",
+      "workflow": "Deploy to AWS",
+      "runUrl": "https://github.com/mshall/kiorly-clinic/actions/runs/49193387287",
+      "status": "SUCCESS",
+      "notes": "ops_depth_v4 Module ON + whitelist unlock; recall-queue DTO"
+    },
+    {
+      "product": "kiorly-pharmacy",
+      "sha": "8de11a2",
+      "status": "DEPLOYED_TEST",
+      "notes": "procurement draft + redistribution default ON"
+    },
+    {
+      "product": "kiorly-lab",
+      "sha": "a7e2042",
+      "status": "DEPLOYED_TEST",
+      "notes": "Laboratory Control Tower snapshot"
+    },
+    {
+      "product": "kiorly-radiology",
+      "sha": "48f8877",
+      "status": "PENDING_VERIFY",
+      "notes": "reading_assignment ON + GA conformance allowlist — confirm kx-test deploy"
+    },
+    {
+      "product": "kiorly-dental",
+      "sha": "c9a4824",
+      "status": "PENDING_VERIFY",
+      "notes": "V6 FI/economics/presentation ON — confirm kx-test deploy"
+    }
+  ]
+}

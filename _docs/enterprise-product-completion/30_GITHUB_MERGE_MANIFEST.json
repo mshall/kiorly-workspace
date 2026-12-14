@@ -1,0 +1,42 @@
+{
+  "updatedAt": "2026-12-14T02:20:00Z",
+  "policy": "Auto-merge eligible PRs after required checks; never bypass protection; no self-approve when independent review required",
+  "baselineTips": {
+    "kiorly-clinic": "c36a16b4745e8b6a642a9c5335ca5c940a7f279e",
+    "kiorly-pharmacy": "8de11a2",
+    "kiorly-lab": "a7e2042",
+    "kiorly-radiology": "48f8877",
+    "kiorly-dental": "c9a4824"
+  },
+  "merged": [
+    {
+      "repo": "mshall/kiorly-pharmacy",
+      "pr": 27,
+      "title": "feat(plans): FINAL-017 Pharmacy billing-projection partner read",
+      "mergedAt": "2026-12-14T02:21:29Z",
+      "mergeCommit": "c151b040fb96b1fef924e34ccada747a1ce0ef82",
+      "url": "https://github.com/mshall/kiorly-pharmacy/pull/27"
+    }
+  ],
+  "open": [
+    {
+      "repo": "mshall/kiorly-clinic",
+      "pr": 187,
+      "title": "FINAL-017 Clinic/Nurse billing-projection",
+      "blocker": "no checks reported on branch"
+    },
+    {
+      "repo": "mshall/kiorly-clinic",
+      "pr": 178,
+      "title": "schedule-change overlap guard",
+      "blocker": "CONFLICTING"
+    },
+    {
+      "repo": "mshall/kiorly-lab",
+      "pr": 21,
+      "title": "FINAL-017 Lab billing-projection",
+      "blocker": "CI in progress"
+    }
+  ],
+  "blocked": []
+}
