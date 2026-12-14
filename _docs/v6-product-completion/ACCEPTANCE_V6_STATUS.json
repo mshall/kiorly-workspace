@@ -1,0 +1,56 @@
+{
+  "programme": "v6-product-completion",
+  "asOf": "2026-12-14T04:45:00+04:00",
+  "aiInScope": false,
+  "controlCenterTouched": false,
+  "productionQualified": false,
+  "pilotConnected": "NO-GO",
+  "summary": "Engineering maxed on in-scope P0/P1 wires this session. L6 DEPLOYED_TEST + J01 full + Gate D remain blocked on founder/external auth.",
+  "products": {
+    "Clinic": {
+      "tip": "d4a928fd+",
+      "highlights": [
+        "CSV V6-001..004 L2+L3 preview",
+        "Recovery order-independent L2+L3",
+        "Referral SM+Prisma L3",
+        "OpsMigrationJob/Recovery/Referral tables",
+        "/ops-depth UI L4 page",
+        "recall-queue preview API behind flag"
+      ]
+    },
+    "Pharmacy": { "tip": "9d42870", "highlights": ["profit-center quote/transfer/stockout APIs"] },
+    "Radiology": { "tip": "7c66718", "highlights": ["reading-assignment proposals OFF flag"] },
+    "Dental": { "tip": "d1d290b", "highlights": ["economics + treatment presentation routes"] },
+    "Lab": { "tip": "6f7dec1", "highlights": ["control-tower already present; reject/recollect fixtures"] },
+    "Account/Business": { "tip": "1e5400b", "highlights": ["pricing calculator UX + clinic rounding"] },
+    "Marketplace/Patient web": { "tip": "837b0e30", "highlights": ["pre-launch copy dedupe, intent chips, draft wording removed"] }
+  },
+  "acceptance": {
+    "V6-001": "PASS_L2",
+    "V6-002": "PASS_L2",
+    "V6-003": "PASS_L2",
+    "V6-004": "PASS_L2",
+    "V6-008": "PASS_L2",
+    "V6-009": "PASS_L2",
+    "V6-010": "PASS_L2",
+    "V6-011": "PASS_L2_L3_partial",
+    "V6-012": "PASS_L2_L3_partial",
+    "V6-013": "PARTIAL_e2e_extended_UNVERIFIED_browser",
+    "V6-031": "PASS_code_marketplace",
+    "V6-032": "PASS_code_marketplace",
+    "V6-039": "PASS_account_prior",
+    "V6-040": "PASS_account_1e5400b",
+    "V6-041": "PASS_account_1e5400b",
+    "V6-065": "NOT_RUN_full_J01",
+    "V6-070": "PASS_no_CC_edits",
+    "V6-071": "PASS_no_AI"
+  },
+  "blockers": [
+    "Gate D / PSP sandboxes",
+    "clinic.ops_depth_v4 enablement on synthetic TEST only (founder)",
+    "Clinic AWS Deploy without [skip ci] (founder)",
+    "Full J01 01-21 cross-product on TEST auth",
+    "Egypt PDPC residency for production PHI",
+    "Keycloak TEST owned by other workstream"
+  ]
+}
