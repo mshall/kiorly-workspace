@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T02:28:50Z",
+  "updatedAt": "2026-12-14T02:30:21Z",
   "policy": "Auto-merge eligible PRs after required checks; never bypass protection; no self-approve when independent review required",
   "baselineTips": {
     "kiorly-clinic": "c36a16b4745e8b6a642a9c5335ca5c940a7f279e",
@@ -94,14 +94,28 @@
       "repo": "mshall/kiorly-clinic",
       "pr": 190,
       "title": "patient CRM lifecycle segments",
-      "blocker": "CI pending \u2014 merge when green"
+      "blocker": "CI pending"
     },
     {
       "repo": "mshall/kiorly-clinic",
       "pr": 192,
-      "title": "nursing \u00a730.1 scenario",
-      "blocker": "CI pending \u2014 merge when green"
+      "title": "nursing \u00a730.1",
+      "blocker": "CI pending"
+    },
+    {
+      "repo": "mshall/kiorly-clinic",
+      "pr": 194,
+      "title": "enterprise MPI + interop (5cf5de63)",
+      "blocker": "CI pending; #193 closed as duplicate"
     }
   ],
-  "blocked": []
+  "blocked": [],
+  "closed": [
+    {
+      "repo": "mshall/kiorly-clinic",
+      "pr": 193,
+      "reason": "duplicate of #194 same commit 5cf5de63",
+      "agent": 9
+    }
+  ]
 }
