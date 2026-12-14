@@ -1,12 +1,11 @@
 # Enterprise Product Completion — Agent Handoff State
 
-**Programme:** Kiorly Enterprise Product Completion & Commercial Excellence (V7→V10→Commercial V1.0)  
-**Started:** 2026-12-14  
-**Wave:** 0 (Discovery) → concurrent Wave 1 integrity where independent  
+**Programme:** Kiorly Enterprise Final Completion Mandate (V6–V10 reassessment 14 Dec 2026)  
+**Wave:** 0 reconciled → Waves 1–3 concurrent (financial, migration, open PRs)  
 **Market:** Egypt primary; AWS TEST eu-central-1 only for deploy  
 **Exclusions:** AI, Control Center, IdP switching, production deploy, Huawei EG prod changes
 
-## Founder decisions locked (2026-12-14)
+## Founder decisions locked (2026-12-14 reassessment)
 
 | Decision | Authorization |
 |---|---|
@@ -17,64 +16,50 @@
 | Remaining V6/enterprise items in master prompt | YES |
 | Auto-merge eligible PRs after required checks | YES |
 | Auto-deploy eligible releases to AWS TEST | YES |
+| Concurrent isolated agents / worktrees | YES |
 
-## Agent roster
+## Orchestrator snapshot (2026-12-14T09:35Z / local 13:35 GST)
 
-| Agent | Responsibility | Status |
+| Repo | Main tip | Notes |
 |---|---|---|
-| 1 | Programme orchestration, GitHub merge, AWS TEST deploy | ACTIVE |
-| 2 | Financial engine, accounting, compensation | **Wave 1 L2 cores** — `feat/enterprise-financial-ledger` (reports 09/10/12) |
-| 3 | Enterprise org, policies, workflows | **DELIVERED (Wave 0 slice)** — `feat/enterprise-organization`: schema + `/enterprise-org` API, docs 06/07, flag `clinic.enterprise_org` OFF |
-| 4 | Clinic + Dental | LAUNCHED |
-| 5 | Pharmacy, inventory, procurement | LAUNCHED |
-| 6 | Laboratory + Radiology | ACTIVE — §28/§29 FIXTURE_TESTED slices on feat branches |
-| 7 | Nursing, workforce, home healthcare | DELIVERED (PR open) |
-| 8 | Patient experience, CRM, business websites | **DELIVERED (14 Dec)** — V6 web on `main` (`837b0e30`); search prefs [PR #235](https://github.com/mshall/kiorly-marketplace/pull/235); CRM [PR #190](https://github.com/mshall/kiorly-clinic/pull/190); business calc `1e5400b` **FIXTURE_TESTED**; reports `18_` / `19_` |
-| 9 | Interoperability, data governance, integrations | DELIVERED (MPI lineage + interop scaffolds; flags OFF) |
-| 10 | E2E, reliability, release verification | ACTIVE — J01 matrix + TEST plan (`23_`, `24_`, `27_`, `scripts/j01-aws-test-plan.sh`) |
+| kiorly-clinic | `aa64ccd4` (#197) | AWS Deploy **SUCCESS** run 49204282852 |
+| Open PRs | #190 CRM, #192 nursing, #194 MPI, #195 migration | All CI-red vs pre-#197 base; rebasing |
+| Closed ≠ merged | #193 interop | Recover into MPI / follow-up |
+| Conflicting | #178 reschedule guard | Separate; not Wave 1 critical |
 
-## Baseline tips (Wave 0 start)
+### Confirmed P0 defects (reproduced in code on main)
 
-| Repo | Tip | Branch |
+| ID | Location | Defect |
 |---|---|---|
-| kiorly-clinic | `c36a16b4` | main (AWS Deploy SUCCESS) |
-| kiorly-pharmacy | `8de11a2` | main |
-| kiorly-lab | `a7e2042` | main |
-| kiorly-radiology | `48f8877` | main |
-| kiorly-dental | `c9a4824` | main |
-| marketplace (platform) | `92424682` | main (+ PR #235 search prefs) |
-| account | `fc4e4c7` | depth/v5-identity-verify |
+| R01 | `financial-integrity.core.ts` `recoveryNetAndDue` | Outstanding uses arrival-order `Map`; collected uses fold |
+| R02 | `recovery-queue.core.ts` `monthlyImpactMinor` | Cross-currency numeric sum |
+| R03 | `balanceDueMinor` | `max(potential, booked)` creates false receivable |
+| R04 | fold vs consumers | Conflicts detected but totals can finalize silently |
+| R05–R07 | `csv-import.core.ts` | Extra columns / empty name / malformed quote accepted |
 
-## Agent 1 orchestration snapshot (2026-12-14T02:57Z)
+## Concurrent agent roster (this session)
 
-| Repo | Main tip | TEST deploy live | CI on tip |
-|---|---|---|---|
-| kiorly-clinic | `ce63827c` | **`c36a16b4` DEPLOYED_TEST** ([AWS run 49193387287](https://github.com/mshall/kiorly-clinic/actions/runs/49193387287)) | Main AWS deploy **FAILURE** on `ce63827c` — enterprise wave ahead of live TEST |
-| kiorly-pharmacy | `8a6c0270` | `8de11a2` (pre-§27) | `5ef047f` **FAILURE** (OpenAPI drift); follow-up tip CI queued |
-| kiorly-lab | `1a820773` | **DEPLOYED_TEST** ([kx-test 49199847250](https://github.com/mshall/kiorly-lab/actions/runs/49199847250)) | **SUCCESS** |
-| kiorly-radiology | `df841bf1` | prior tip (`48f8877` era) | **FAILURE** — `reading-assignment.e2e` expects `FEATURE_DISABLED` while GA default ON |
-| kiorly-dental | `c684fb3a` | prior tip (`c9a4824` era) | CI **in progress** after #27 merge |
+| Agent | Focus | Status |
+|---|---|---|
+| FIN | R01–R04 financial integrity PR | RUNNING |
+| CRM | Rebase/fix/automerge #190 | RUNNING |
+| NURSE | Rebase/fix/automerge #192 | RUNNING |
+| MPI | Rebase/fix/automerge #194 + recover #193 | RUNNING |
+| MIG | Rebase/fix/automerge #195 + CSV R05–R07 | RUNNING |
+| J01 | Expand j01-aws-test-plan beyond smoke | RUNNING |
+| UX | Marketplace + Business public UX R11–R15 | RUNNING |
+| VERT | Pharmacy/Radiology/Lab/Dental CI+deploy | RUNNING |
+| ORCH | Merge order, deploy verify, evidence | ACTIVE |
 
-Evidence files: `30_GITHUB_MERGE_MANIFEST.json`, `31_AWS_TEST_DEPLOYMENT_MANIFEST.json`.
+## Immediate priority order
 
-**Not merged (charter):** Control Center / IdP platform & account PRs.
-
-## Immediate Wave 0/1 priorities
-
-1. Capability register + maturity matrix scaffolding — **08_PRODUCT_DEPTH_MATRIX.md** (Agent 4)
-2. Patient CSV materialisation (Clinic Migration Center) — **BUILT / FIXTURE_TESTED** (`feat/enterprise-migration-patients`; see **11_MIGRATION_CENTER_REPORT.md**)
-3. Synthetic TEST flag enable for `clinic.ops_depth_v4` — **kx-e2e-org.seed** + doc in report § Agent 10
-4. ~~J01 01–21 TEST harness execution plan + first runnable steps~~ → **BUILT** (`23_J01_CONNECTED_JOURNEY.md`, `24_ENTERPRISE_E2E_MATRIX.json`); **blocked** on `SMOKE_*` / KX E2E secret for PASS rows
-5. Financial order-independence / revenue recovery verification
-6. Vertical CI green → merge → kx-test deploy where pending — **lab shipped**; radiology + pharmacy + clinic main deploy blocked (see Agent 1 snapshot)
-
-## Agent 9 delivery (2026-12-14)
-
-- Clinic branches: `feat/enterprise-mpi`, `feat/enterprise-interoperability` (stacked PRs).
-- Reports: `17_INTEROPERABILITY_REPORT.md`, `28_DATA_GOVERNANCE_REPORT.md`.
-- Flags: `clinic.enterprise_mpi`, `clinic.enterprise_interop` (launch-locked OFF).
-- MPI: `PatientMergeLineage`, review queue API, controlled demographics-only unmerge.
-- Interop: HL7 ADT + DICOM MWL synthetic adapters; webhook JSON schemas v1.0.0 (not partner-certified).
+1. Land financial integrity PR (R01–R04) → merge → deploy
+2. Rebase open Clinic PRs onto `aa64ccd4` → CI green → automerge (dependency: shared registry already on main)
+3. Migration CSV strict validation + materialisation (#195)
+4. J01 real journey orchestration (R20)
+5. Public UX / Business enrollment (R11–R15)
+6. Vertical CI unblock → TEST deploys
+7. Waves 4–10 (org UI, vertical depth, E2E matrix, assurance) after P0 merge train
 
 ## Hard rules (all agents)
 
@@ -85,3 +70,8 @@ Evidence files: `30_GITHUB_MERGE_MANIFEST.json`, `31_AWS_TEST_DEPLOYMENT_MANIFES
 - AWS TEST only; no production / Huawei deploy
 - Evidence labels only (BUILT / FIXTURE_TESTED / DEPLOYED_TEST / UNVERIFIED…)
 - Update this file + capability register after each meaningful delivery
+- Do not declare L6 without deployed evidence
+
+## Continuation
+
+When resuming: refresh `gh pr list` + `origin/main`; do not recreate PRs that agents already opened; prefer rebase/fix existing #190/#192/#194/#195; continue next unmet P0 then Wave 4+.
