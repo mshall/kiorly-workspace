@@ -23,7 +23,12 @@
     "Dental": { "tip": "d1d290b", "highlights": ["economics + treatment presentation routes"] },
     "Lab": { "tip": "6f7dec1", "highlights": ["control-tower already present; reject/recollect fixtures"] },
     "Account/Business": { "tip": "1e5400b", "highlights": ["pricing calculator UX + clinic rounding"] },
-    "Marketplace/Patient web": { "tip": "837b0e30", "highlights": ["pre-launch copy dedupe, intent chips, draft wording removed"] }
+    "Marketplace/Patient web": {
+      "tip": "837b0e30",
+      "highlights": ["pre-launch copy dedupe, intent chips, draft wording removed"],
+      "fixtureTests": "13/13 results-availability + v5-demand-copy",
+      "deployedTest": "UNVERIFIED (Deploy dispatched after [skip ci] push)"
+    }
   },
   "acceptance": {
     "V6-001": "PASS_L2",
@@ -36,11 +41,11 @@
     "V6-011": "PASS_L2_L3_partial",
     "V6-012": "PASS_L2_L3_partial",
     "V6-013": "PARTIAL_e2e_extended_UNVERIFIED_browser",
-    "V6-031": "PASS_code_marketplace",
-    "V6-032": "PASS_code_marketplace",
+    "V6-031": "PASS_FIXTURE_marketplace_13_13",
+    "V6-032": "PASS_FIXTURE_marketplace_13_13",
     "V6-039": "PASS_account_prior",
-    "V6-040": "PASS_account_1e5400b",
-    "V6-041": "PASS_account_1e5400b",
+    "V6-040": "PASS_FIXTURE_account_757",
+    "V6-041": "PASS_FIXTURE_account_757",
     "V6-065": "NOT_RUN_full_J01",
     "V6-070": "PASS_no_CC_edits",
     "V6-071": "PASS_no_AI"
