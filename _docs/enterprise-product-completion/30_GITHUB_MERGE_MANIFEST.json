@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T09:40:00Z",
+  "updatedAt": "2026-12-14T09:38:27Z",
   "policy": "Auto-merge eligible PRs after required checks; never bypass protection; exclude Control Center / IdP / AI per programme charter",
   "baselineTips": {
     "kiorly-clinic": "c36a16b4",
@@ -88,7 +88,7 @@
     {
       "repo": "mshall/kiorly-clinic",
       "pr": 192,
-      "title": "nursing §30.1",
+      "title": "nursing \u00a730.1",
       "mergeCommit": "725bbc6a",
       "agent": 7
     },
@@ -103,7 +103,7 @@
     {
       "repo": "mshall/kiorly-clinic",
       "pr": 198,
-      "title": "R01–R04 financial integrity",
+      "title": "R01\u2013R04 financial integrity",
       "mergeCommit": "35779825",
       "agent": 2
     }
@@ -121,9 +121,9 @@
     {
       "repo": "mshall/kiorly-clinic",
       "pr": 194,
-      "head": "00269b14",
+      "head": "96ff5578",
       "title": "MPI + interop",
-      "blocker": "CI after rebase",
+      "blocker": "Rebased on aa64ccd4; CI fixes pushed (FF01, module-contexts, BoundedObjectPipe); CI running on GitHub Actions; auto-merge unavailable (repo allow_auto_merge=false) - merge manually (merge commit) when green",
       "priority": 2,
       "agent": 9
     }
@@ -136,5 +136,15 @@
     ],
     "result": "190/192/198 merged; deploy in progress on 35779825 run 49256008967",
     "confirmed": "Clinic main 35779825; #190 CRM 49d91b56 included"
-  }
+  },
+  "closedNotMerged": [
+    {
+      "repo": "mshall/kiorly-clinic",
+      "pr": 193,
+      "head": "5cf5de63",
+      "title": "enterprise interoperability scaffolds",
+      "resolution": "Duplicate of #194 (identical commit); verified nothing missing; interop ships via #194",
+      "agent": 9
+    }
+  ]
 }

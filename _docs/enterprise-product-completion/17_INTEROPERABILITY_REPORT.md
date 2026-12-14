@@ -2,8 +2,12 @@
 
 **Programme:** Kiorly Enterprise Product Completion  
 **Date:** 2026-12-14  
-**Repo:** `mshall/kiorly-clinic` branch `feat/enterprise-interoperability`  
+**Repo:** `mshall/kiorly-clinic` PR #194, branch `feat/enterprise-mpi` (interop scaffolds ship in the same commit as MPI)  
 **Evidence:** BUILT + FIXTURE_TESTED (node tests); not partner-certified; AWS TEST deploy UNVERIFIED until CI green.
+
+## #193 recovery (14 Dec 2026)
+
+PR #193 (`feat/enterprise-interoperability`, closed unmerged) pointed at commit `5cf5de63`, the same MPI + interop commit as #194 (`feat/enterprise-mpi`). Tree comparison showed **nothing missing** from #194: all interop files (`enterprise-interop/*`, `contracts/v1/*.schema.json`, `customer-export-manifest.core.ts`) are on #194. Interop is **not orphaned**; it lands with #194. Recovery fixes applied on #194 (`96ff5578`): `BoundedObjectPipe` on the HL7 preview free-form body, flag registry/catalogue-pending/`Docs/FEATURE_FLAGS.md` entries for `clinic.enterprise_interop`, and `enterprise-interop` registered in `platform/module-contexts.ts`.
 
 ## Scope (sections 22 / 39 programme slice)
 

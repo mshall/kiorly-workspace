@@ -3,7 +3,7 @@
 **Programme:** Kiorly Enterprise Product Completion  
 **Date:** 2026-12-14  
 **Repo:** `mshall/kiorly-clinic` branch `feat/enterprise-mpi`  
-**Evidence:** BUILT + FIXTURE_TESTED; additive migration only; Dr Ahmed Shall live org unchanged (flags OFF).
+**Evidence:** BUILT + FIXTURE_TESTED (targeted: FF01, PL-04, inline-DTO ratchet, module-boundaries, MPI unmerge/review-queue, interop; api `tsc` clean); GitHub Actions CI pending on `96ff5578`; additive migration only; Dr Ahmed Shall live org unchanged (flags OFF).
 
 ## MPI / duplicate merge (discovered behaviour)
 
@@ -49,6 +49,15 @@ Merge path records counts **before** row moves and writes lineage in the same tr
 - `mpi-unmerge.node.test.ts` (3)
 - `mpi-review-queue.node.test.ts` (1)
 - Patient identity merge integration test updated for constructor only (lineage requires DB for full path — follow-up integration optional).
+
+## CI fixes after rebase onto #197 (14 Dec 2026)
+
+- Rebased onto `aa64ccd4`; PL-04 / `enterprise_org` failures cleared by #197.
+- `clinic.enterprise_mpi` and `clinic.enterprise_interop` added to `PENDING_CONTRACT_FLAG_KEYS`, `Docs/FEATURE_FLAGS.md`, and enforcement comments on both controllers.
+- `enterprise-mpi` and `enterprise-interop` registered in `module-contexts.ts` (clinical).
+- HL7 preview body bounded with `BoundedObjectPipe`.
+- Preserved: `PatientMergeLineage`, review queue, demographics-only unmerge; no merge on phone alone, placeholder phones (`000…`/`111…`) never an identity.
+- **Dr Ahmed Shall / AWS data impact:** additive migration only, flags launch-locked OFF, no seed/S3/document changes.
 
 ## Blockers / next
 
