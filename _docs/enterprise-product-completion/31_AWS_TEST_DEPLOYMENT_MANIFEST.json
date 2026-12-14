@@ -1,58 +1,89 @@
 {
-  "updatedAt": "2026-12-14T02:27:26Z",
+  "updatedAt": "2026-12-14T02:57:47Z",
   "region": "eu-central-1",
   "environment": "aws-test",
   "productionDeployAuthorized": false,
-  "deployments": [
-    {
-      "product": "kiorly-clinic",
+  "huaweiDeployAuthorized": false,
+  "currentLive": {
+    "kiorly-clinic": {
       "sha": "c36a16b4745e8b6a642a9c5335ca5c940a7f279e",
+      "evidence": "DEPLOYED_TEST",
       "workflow": "Deploy to AWS",
       "runUrl": "https://github.com/mshall/kiorly-clinic/actions/runs/49193387287",
-      "status": "SUCCESS",
-      "notes": "ops_depth_v4 Module ON + whitelist unlock; recall-queue DTO"
+      "notes": "Wave 0 baseline: recall-queue DTO, ops_depth whitelist unlock"
+    },
+    "kiorly-pharmacy": {
+      "sha": "8de11a2e",
+      "evidence": "DEPLOYED_TEST",
+      "notes": "Last green kx-test before enterprise §27 merge; tip 5ef047f CI failed — deploy skipped"
+    },
+    "kiorly-lab": {
+      "sha": "1a820773599daf073540c2db247d3881751cd9eb",
+      "evidence": "DEPLOYED_TEST",
+      "workflow": "Deploy to kx-test",
+      "runUrl": "https://github.com/mshall/kiorly-lab/actions/runs/49199847250",
+      "notes": "FINAL-017 billing-projection + prior Control Tower; enterprise §28 PR #22 on earlier tip still in history"
+    },
+    "kiorly-radiology": {
+      "sha": "48f8877100b4eef3de838529ad44d039c07e9553",
+      "evidence": "DEPLOYED_TEST",
+      "notes": "Last success kx-test on prior tip (run 49187705025); tips 48f8877/df841bf1 CI red — deploy skipped"
+    },
+    "kiorly-dental": {
+      "sha": "c9a48249b7267ed24e4ebba767cc19178e58e07f",
+      "evidence": "DEPLOYED_TEST",
+      "notes": "Last success kx-test before enterprise §32 merge; tip c684fb3 CI in progress"
+    }
+  },
+  "pending": [
+    {
+      "product": "kiorly-clinic",
+      "sha": "ce63827c4e8b38dd9769c17c044fec1d55a8cdb4",
+      "status": "BLOCKED_CI",
+      "workflow": "Deploy to AWS",
+      "runUrl": "https://github.com/mshall/kiorly-clinic/actions/runs/49200816686",
+      "notes": "Main advanced past c36a16b4 (enterprise wave merges); latest AWS deploy FAILURE on ce63827c — clinic still on c36a16b4 in TEST until green main push"
     },
     {
       "product": "kiorly-pharmacy",
-      "sha": "8de11a2",
-      "status": "DEPLOYED_TEST",
-      "notes": "procurement draft + redistribution default ON"
+      "sha": "5ef047f890c9796f06512a8a63763ba55005678f",
+      "status": "BLOCKED_CI",
+      "notes": "PR #28 §27 merged; CI OpenAPI contract drift"
     },
     {
-      "product": "kiorly-lab",
-      "sha": "a7e2042",
-      "status": "DEPLOYED_TEST",
-      "notes": "Laboratory Control Tower snapshot"
-    },
-    {
-      "product": "kiorly-radiology",
-      "sha": "48f8877",
-      "status": "PENDING_VERIFY",
-      "notes": "reading_assignment ON + GA conformance allowlist \u2014 confirm kx-test deploy"
-    },
-    {
-      "product": "kiorly-dental",
-      "sha": "c9a4824",
-      "status": "PENDING_VERIFY",
-      "notes": "V6 FI/economics/presentation ON \u2014 confirm kx-test deploy"
-    },
-    {
-      "product": "kiorly-clinic",
-      "sha": "a4afe5959d43c56c017e6c5457bb6a5bd8b3e45f",
+      "product": "kiorly-pharmacy",
+      "sha": "8a6c0270768a9021f2bafd611ec3b38424ae076e",
       "status": "PENDING_CI_DEPLOY",
-      "notes": "PR #188 finance merged; tip may have advanced further"
-    },
-    {
-      "product": "kiorly-lab",
-      "sha": "f3ca36b7454cdccfcc734914c3aab3e966095f4e",
-      "status": "PENDING_CI_DEPLOY",
-      "notes": "PR #22 \u00a728 merged; tip CI queued"
+      "notes": "Follow-up commit on main; CI queued at Agent 1 snapshot"
     },
     {
       "product": "kiorly-radiology",
       "sha": "df841bf1e2e2431f8409c7785071b1cd16451f7e",
+      "status": "BLOCKED_CI",
+      "notes": "Enterprise §29 merged; reading-assignment e2e still expects FEATURE_DISABLED while GA default ON"
+    },
+    {
+      "product": "kiorly-dental",
+      "sha": "c684fb3af81a11d7818cb30881403622fea9f6d3",
       "status": "PENDING_CI_DEPLOY",
-      "notes": "PR #24 \u00a729 merged; tip CI queued"
+      "notes": "PR #27 enterprise depth merged; CI in progress at snapshot"
+    }
+  ],
+  "blockers": [
+    {
+      "repo": "mshall/kiorly-radiology",
+      "issue": "reading-assignment.e2e.test.ts:12 — FEATURE_DISABLED assertion vs default ON + GA conformance allowlist (tips 48f8877, df841bf1)",
+      "owner": "Agent 6"
+    },
+    {
+      "repo": "mshall/kiorly-pharmacy",
+      "issue": "OpenAPI document is current (contract drift) on 5ef047f main CI",
+      "owner": "Agent 5"
+    },
+    {
+      "repo": "mshall/kiorly-clinic",
+      "issue": "Multiple sibling PRs CI FAILURE; main AWS deploy cancelled/failed on post-baseline merges",
+      "owner": "Agents 2–4, 8, 9"
     }
   ]
 }

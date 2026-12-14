@@ -1,135 +1,140 @@
 {
-  "updatedAt": "2026-12-14T02:32:58Z",
-  "policy": "Auto-merge eligible PRs after required checks; never bypass protection; no self-approve when independent review required",
+  "updatedAt": "2026-12-14T02:57:47Z",
+  "policy": "Auto-merge eligible PRs after required checks; never bypass protection; exclude Control Center / IdP / AI per programme charter",
   "baselineTips": {
-    "kiorly-clinic": "c36a16b4745e8b6a642a9c5335ca5c940a7f279e",
+    "kiorly-clinic": "c36a16b4",
     "kiorly-pharmacy": "8de11a2",
     "kiorly-lab": "a7e2042",
     "kiorly-radiology": "48f8877",
     "kiorly-dental": "c9a4824"
   },
-  "merged": [
-    {
-      "repo": "mshall/kiorly-pharmacy",
-      "pr": 27,
-      "title": "feat(plans): FINAL-017 Pharmacy billing-projection partner read",
-      "mergedAt": "2026-12-14T02:21:29Z",
-      "mergeCommit": "c151b040fb96b1fef924e34ccada747a1ce0ef82",
-      "url": "https://github.com/mshall/kiorly-pharmacy/pull/27"
-    },
-    {
-      "repo": "mshall/kiorly-clinic",
-      "pr": 189,
-      "title": "test(enterprise): J01 AWS TEST plan script",
-      "mergedAt": "2026-12-14T02:23:51Z",
-      "url": "https://github.com/mshall/kiorly-clinic/pull/189",
-      "note": "[skip ci] harness only"
-    },
-    {
-      "repo": "mshall/kiorly-clinic",
-      "pr": 188,
-      "title": "feat(enterprise): Wave 1 financial integrity and compensation",
-      "mergedAt": "2026-12-14T02:24:44Z",
-      "mergeCommit": "a4afe5959d43c56c017e6c5457bb6a5bd8b3e45f",
-      "url": "https://github.com/mshall/kiorly-clinic/pull/188",
-      "agent": 2
-    },
-    {
-      "repo": "mshall/kiorly-lab",
-      "pr": 22,
-      "title": "Enterprise \u00a728: reject to corrected report fixture",
-      "mergedAt": "2026-12-14T02:24:49Z",
-      "mergeCommit": "f3ca36b7454cdccfcc734914c3aab3e966095f4e",
-      "url": "https://github.com/mshall/kiorly-lab/pull/22",
-      "agent": 6
-    },
-    {
-      "repo": "mshall/kiorly-radiology",
-      "pr": 24,
-      "title": "Enterprise \u00a729: room conflict, amend seal, share revoke",
-      "mergedAt": "2026-12-14T02:24:53Z",
-      "mergeCommit": "df841bf1e2e2431f8409c7785071b1cd16451f7e",
-      "url": "https://github.com/mshall/kiorly-radiology/pull/24",
-      "agent": 6
-    },
-    {
-      "repo": "mshall/kiorly-clinic",
-      "pr": 191,
-      "title": "feat(enterprise): org hierarchy, policies, approval hooks",
-      "mergedAt": "2026-12-14T02:27:54Z",
-      "mergeCommit": "5955d03a447de6edc6887ca0c371e3854824ccdc",
-      "url": "https://github.com/mshall/kiorly-clinic/pull/191",
-      "agent": 3
-    },
-    {
-      "repo": "mshall/kiorly-pharmacy",
-      "pr": 28,
-      "title": "feat(pharmacy): enterprise \u00a727 mandatory Rx and procurement match queue",
-      "mergedAt": "2026-12-14T02:28:00Z",
-      "mergeCommit": "5ef047f890c9796f06512a8a63763ba55005678f",
-      "url": "https://github.com/mshall/kiorly-pharmacy/pull/28",
-      "agent": 5
-    },
-    {
-      "repo": "mshall/kiorly-marketplace",
-      "pr": 235,
-      "title": "fix(web): V6 search recent-opt-in persistence",
-      "mergedAt": "2026-12-14T02:28:04Z",
-      "mergeCommit": "41ec8c27af36f18da417e3f678d760f19dbac343",
-      "url": "https://github.com/mshall/kiorly-marketplace/pull/235",
-      "agent": 8
-    },
+  "currentMainTips": {
+    "mshall/kiorly-clinic": "ce63827c",
+    "mshall/kiorly-pharmacy": "8a6c0270",
+    "mshall/kiorly-lab": "1a820773",
+    "mshall/kiorly-radiology": "df841bf1",
+    "mshall/kiorly-dental": "c684fb3a"
+  },
+  "mergedThisWave": [
     {
       "repo": "mshall/kiorly-lab",
       "pr": 21,
       "title": "feat(plans): FINAL-017 Lab billing-projection partner read",
-      "mergedAt": "2026-12-14T02:27:19Z",
       "mergeCommit": "1a820773599daf073540c2db247d3881751cd9eb",
-      "url": "https://github.com/mshall/kiorly-lab/pull/21",
+      "ci": "SUCCESS",
+      "kxTestDeploy": "SUCCESS run 49199847250",
       "agent": 1
-    }
-  ],
-  "open": [
-    {
-      "repo": "mshall/kiorly-clinic",
-      "pr": 190,
-      "title": "patient CRM",
-      "blocker": "CI pending"
     },
     {
-      "repo": "mshall/kiorly-clinic",
-      "pr": 192,
-      "title": "nursing \u00a730.1",
-      "blocker": "CI pending"
+      "repo": "mshall/kiorly-pharmacy",
+      "pr": 27,
+      "title": "feat(plans): FINAL-017 Pharmacy billing-projection partner read",
+      "mergeCommit": "c151b040",
+      "note": "Merged by sibling before Agent 1 merge attempt"
     },
     {
-      "repo": "mshall/kiorly-clinic",
-      "pr": 194,
-      "title": "MPI + interop",
-      "blocker": "CI pending"
-    },
-    {
-      "repo": "mshall/kiorly-clinic",
-      "pr": 195,
-      "title": "Migration Center patient CSV materialisation",
-      "blocker": "CI pending",
-      "agent": 4
+      "repo": "mshall/kiorly-pharmacy",
+      "pr": 28,
+      "title": "feat(pharmacy): enterprise §27 mandatory Rx and procurement match queue",
+      "mergeCommit": "5ef047f8",
+      "ci": "FAILURE OpenAPI drift",
+      "agent": 5
     },
     {
       "repo": "mshall/kiorly-dental",
       "pr": 27,
       "title": "enterprise staged plan depth",
-      "blocker": "CI pending",
+      "mergeCommit": "c684fb3a",
+      "ci": "IN_PROGRESS at snapshot",
       "agent": 4
-    }
-  ],
-  "blocked": [],
-  "closed": [
+    },
+    {
+      "repo": "mshall/kiorly-radiology",
+      "pr": 24,
+      "title": "Enterprise §29 room conflict, amend seal, share revoke",
+      "mergeCommit": "df841bf1",
+      "ci": "FAILURE reading-assignment e2e",
+      "agent": 6
+    },
     {
       "repo": "mshall/kiorly-clinic",
-      "pr": 193,
-      "reason": "duplicate of #194 same commit 5cf5de63",
-      "agent": 9
+      "pr": 188,
+      "title": "Wave 1 financial integrity",
+      "mergeCommit": "a4afe595",
+      "agent": 2
+    },
+    {
+      "repo": "mshall/kiorly-clinic",
+      "pr": 191,
+      "title": "org hierarchy, policies",
+      "mergeCommit": "5955d03a",
+      "agent": 3
+    },
+    {
+      "repo": "mshall/kiorly-marketplace",
+      "pr": 235,
+      "title": "V6 search recent-opt-in persistence",
+      "mergeCommit": "41ec8c27",
+      "agent": 8
     }
-  ]
+  ],
+  "open": [
+    {
+      "repo": "mshall/kiorly-clinic",
+      "pr": 197,
+      "title": "fix(enterprise-org): PL-04 registry + EntitlementGuard",
+      "blocker": "CI in progress"
+    },
+    {
+      "repo": "mshall/kiorly-clinic",
+      "pr": 195,
+      "title": "Migration Center patient CSV materialisation",
+      "blocker": "CI FAILURE",
+      "agent": 4
+    },
+    {
+      "repo": "mshall/kiorly-clinic",
+      "pr": 194,
+      "title": "enterprise MPI lineage and review queue",
+      "blocker": "CI FAILURE",
+      "agent": 9
+    },
+    {
+      "repo": "mshall/kiorly-clinic",
+      "pr": 192,
+      "title": "nursing §30.1 scenario",
+      "blocker": "CI FAILURE",
+      "agent": 7
+    },
+    {
+      "repo": "mshall/kiorly-clinic",
+      "pr": 190,
+      "title": "patient CRM lifecycle segments",
+      "blocker": "CI FAILURE",
+      "agent": 8
+    },
+    {
+      "repo": "mshall/kiorly-clinic",
+      "pr": 178,
+      "title": "appointments schedule-change overlap guard",
+      "blocker": "merge conflicts with main"
+    },
+    {
+      "repo": "mshall/kiorex-platform",
+      "pr": 238,
+      "title": "FINAL-015 inventory enforcement fitness",
+      "blocker": "CI pending; programme excludes Control Center PRs 216/228"
+    },
+    {
+      "repo": "mshall/kiorex-account",
+      "pr": 64,
+      "title": "Keycloak IdP (excluded)",
+      "blocker": "CONFLICTING + charter excludes IdP"
+    }
+  ],
+  "agent1Actions": {
+    "attemptedMerge": ["kiorly-pharmacy#27", "kiorly-lab#21"],
+    "result": "Already merged by siblings",
+    "confirmed": "Clinic c36a16b4 Deploy to AWS SUCCESS run 49193387287"
+  }
 }

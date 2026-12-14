@@ -45,6 +45,20 @@
 | marketplace (platform) | `92424682` | main (+ PR #235 search prefs) |
 | account | `fc4e4c7` | depth/v5-identity-verify |
 
+## Agent 1 orchestration snapshot (2026-12-14T02:57Z)
+
+| Repo | Main tip | TEST deploy live | CI on tip |
+|---|---|---|---|
+| kiorly-clinic | `ce63827c` | **`c36a16b4` DEPLOYED_TEST** ([AWS run 49193387287](https://github.com/mshall/kiorly-clinic/actions/runs/49193387287)) | Main AWS deploy **FAILURE** on `ce63827c` — enterprise wave ahead of live TEST |
+| kiorly-pharmacy | `8a6c0270` | `8de11a2` (pre-§27) | `5ef047f` **FAILURE** (OpenAPI drift); follow-up tip CI queued |
+| kiorly-lab | `1a820773` | **DEPLOYED_TEST** ([kx-test 49199847250](https://github.com/mshall/kiorly-lab/actions/runs/49199847250)) | **SUCCESS** |
+| kiorly-radiology | `df841bf1` | prior tip (`48f8877` era) | **FAILURE** — `reading-assignment.e2e` expects `FEATURE_DISABLED` while GA default ON |
+| kiorly-dental | `c684fb3a` | prior tip (`c9a4824` era) | CI **in progress** after #27 merge |
+
+Evidence files: `30_GITHUB_MERGE_MANIFEST.json`, `31_AWS_TEST_DEPLOYMENT_MANIFEST.json`.
+
+**Not merged (charter):** Control Center / IdP platform & account PRs.
+
 ## Immediate Wave 0/1 priorities
 
 1. Capability register + maturity matrix scaffolding — **08_PRODUCT_DEPTH_MATRIX.md** (Agent 4)
@@ -52,7 +66,7 @@
 3. Synthetic TEST flag enable for `clinic.ops_depth_v4` — **kx-e2e-org.seed** + doc in report § Agent 10
 4. ~~J01 01–21 TEST harness execution plan + first runnable steps~~ → **BUILT** (`23_J01_CONNECTED_JOURNEY.md`, `24_ENTERPRISE_E2E_MATRIX.json`); **blocked** on `SMOKE_*` / KX E2E secret for PASS rows
 5. Financial order-independence / revenue recovery verification
-6. Vertical CI green → merge → kx-test deploy where pending
+6. Vertical CI green → merge → kx-test deploy where pending — **lab shipped**; radiology + pharmacy + clinic main deploy blocked (see Agent 1 snapshot)
 
 ## Agent 9 delivery (2026-12-14)
 
