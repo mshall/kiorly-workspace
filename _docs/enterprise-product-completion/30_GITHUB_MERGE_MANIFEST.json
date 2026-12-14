@@ -128,8 +128,16 @@
       "title": "MPI + interop (#193 recovered)",
       "mergeCommit": "70282272",
       "ci": "PR run failed but targeted main tests pass locally \u2014 watch post-merge Actions",
-      "followUp": "24889182 resolved unresolved conflict markers (ff01-registry.node.test.ts, Docs/FEATURE_FLAGS.md) that #194 merged with; api tsc clean + 38 targeted tests green locally; Actions pending",
+      "followUp": "24889182 ([MPI](ec56a0c8-21ef-4ac5-9f21-a0f54d3be55b)) cleaned ff01 + FEATURE_FLAGS after #194; #201 squash re-leaked markers — fixed fdcce91f on main",
       "agent": 9
+    },
+    {
+      "repo": "mshall/kiorly-clinic",
+      "pr": 201,
+      "title": "Enterprise org provider UI + refund policy (flag OFF)",
+      "mergeCommit": "c40163b2",
+      "followUp": "fdcce91f removed ff01-registry conflict markers from bad squash ancestry (ae6655e4)",
+      "ci": "SUCCESS on PR 49257620402 before merge"
     }
   ],
   "open": [],

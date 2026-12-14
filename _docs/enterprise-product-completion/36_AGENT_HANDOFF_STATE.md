@@ -22,7 +22,7 @@
 
 | Repo | Main tip | Notes |
 |---|---|---|
-| kiorly-clinic | `c40163b2` (#201 enterprise org UI atop `24889182`) | AWS Deploy: watch post-`#201` queue; prior `49257453035` for FF01 cleanup |
+| kiorly-clinic | `fdcce91f` (FF01 conflict markers after `#201`; extends MPI hotfix `24889182`) | AWS Deploy: watch latest `main` push (post-`fdcce91f`); do not deploy broken `c40163b2` tsc |
 | Open PRs (programme) | #178 reschedule guard | #201 **MERGED** `c40163b2`; #194 `70282272`; #195 `983398a0`; #200 `b37f6278` |
 | Closed ≠ merged | #193 interop | Verified: same commit as #194; shipped via #194 (no orphan) |
 | Conflicting | #178 reschedule guard | Separate; not Wave 1 critical |
