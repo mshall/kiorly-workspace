@@ -92,6 +92,36 @@
       "merged": false,
       "evidence": [],
       "nextAction": "Agent 3 discover + implement slice"
+    },
+    {
+      "capabilityId": "ENT-LAB-S28-REJECT-CORRECT",
+      "product": "lab",
+      "requirement": "§28 reject → replacement → release → corrected report version history",
+      "priority": "P1",
+      "previousMaturity": "L2",
+      "currentMaturity": "L3",
+      "targetMaturity": "L6",
+      "owner": "agent-6",
+      "merged": false,
+      "deploymentStatus": "pending",
+      "evidence": ["kiorly-lab: v5-reject-report-lifecycle.node.test.ts FIXTURE_TESTED", "28_LABORATORY_ENTERPRISE_DEPTH.md"],
+      "remainingGaps": ["private-DB e2e for full §28 chain"],
+      "nextAction": "Merge feat/enterprise-lab-depth; optional e2e wire"
+    },
+    {
+      "capabilityId": "ENT-RAD-S29-ROOM-AMEND-SHARE",
+      "product": "radiology",
+      "requirement": "§29 device/room conflicts; amend preserves approved; share revoke",
+      "priority": "P1",
+      "previousMaturity": "L2",
+      "currentMaturity": "L3",
+      "targetMaturity": "L6",
+      "owner": "agent-6",
+      "merged": false,
+      "deploymentStatus": "pending",
+      "evidence": ["kiorly-radiology: v5-enterprise-radiology-depth.test.ts FIXTURE_TESTED", "29_RADIOLOGY_ENTERPRISE_DEPTH.md"],
+      "remainingGaps": ["room_id DB exclusion on bookings"],
+      "nextAction": "Merge feat/enterprise-radiology-depth"
     }
   ]
 }

@@ -27,7 +27,7 @@
 | 3 | Enterprise org, policies, workflows | LAUNCHED |
 | 4 | Clinic + Dental | LAUNCHED |
 | 5 | Pharmacy, inventory, procurement | LAUNCHED |
-| 6 | Laboratory + Radiology | LAUNCHED |
+| 6 | Laboratory + Radiology | ACTIVE — §28/§29 FIXTURE_TESTED slices on feat branches |
 | 7 | Nursing, workforce, home healthcare | LAUNCHED |
 | 8 | Patient experience, CRM, business websites | LAUNCHED |
 | 9 | Interoperability, data governance, integrations | LAUNCHED |
