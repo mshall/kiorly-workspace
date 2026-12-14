@@ -6,7 +6,7 @@ All runs are LOCAL_VERIFIED on synthetic builds on this laptop (Chromium from Pl
 
 | # | Command (cwd) | Result |
 |---|---|---|
-| 1 | `npx vitest run` (kiorex-platform/apps/web, after changes and after rebase) | 592 passed, 2 skipped, 0 failed |
+| 1 | `npx vitest run` (kiorly-marketplace/apps/web, after changes and after rebase) | 592 passed, 2 skipped, 0 failed |
 | 2 | `npx tsc -b --noEmit` (apps/web) and `npx tsc --noEmit -p tsconfig.json` (apps/api, after `prisma generate`) | no output, exit 0 |
 | 3 | `npx eslint src e2e --max-warnings 0` (apps/web) | no output, exit 0 |
 | 4 | `NODE_OPTIONS=--experimental-vm-modules npx jest --selectProjects unit --testPathPatterns 'growth/(experiments\|policy)'` (apps/api) | 4 suites, 52 tests passed |
