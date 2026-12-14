@@ -2,6 +2,7 @@
 
 **Status of this file:** executable residual backlog for the Control Center programme after the residual PR wave closed.  
 **Where this file and [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md) disagree on tip/CI/Deploy facts, the matrix wins after re-verify; where either disagrees with code, code wins.**  
+**Canonical ID → title meanings (FINAL-001):** [`CANONICAL_REQUIREMENTS.md`](./CANONICAL_REQUIREMENTS.md) (+ [`CANONICAL_REQUIREMENTS.yaml`](./CANONICAL_REQUIREMENTS.yaml)). Tip/CI evidence tables in this file remain owned by matrix refresh / PR [#167](https://github.com/mshall/kiorly-workspace/pull/167) — do **not** wipe them when remapping titles; historical alternate meanings live under `HIST-*` (see §HIST below).  
 **Verified:** 14 Dec 2026 ~02:39 Europe/Madrid (UTC+1) — matrix **refresh 39** + Wave 3 (#68/`c5b68b6` + #217/`d1726ad6` PR-`CI_VERIFIED`; #218/`095a63e` CI **IN_PROGRESS**, supersedes `5ee1115e` FAILURE; #219/`11f1f1c4` CI **IN_PROGRESS**; #220/`393a5957` CI **FAILURE**; #221–#223 pending); Wave 2 #211–#216 all PR-`CI_VERIFIED`.  
 **Companion:** [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md) (authoritative tip ledger + R/MP/SUP rows).
 
@@ -31,9 +32,10 @@ A row may list its **current** gate and the **target** gate to close.
 
 | Tag | Meaning |
 |---|---|
-| `VERBATIM` | Title taken from Wave-1 IdP / concurrent SEC agent prompts or `MULTI_PROVIDER_IDENTITY.md` |
-| `MATRIX_CROSSWALK` | Title reconstructed from Closure Matrix R-/MP-/CC-SUP-/CC-ENT rows (Final Directive source file not in repo) |
-| `RECONSTRUCTED` | Best-effort title for a required ID range with no verbatim source; treat as backlog placeholder until founder brief is filed |
+| `CANONICAL` | FINAL-001 founder-approved title from [`CANONICAL_REQUIREMENTS.md`](./CANONICAL_REQUIREMENTS.md) — authoritative |
+| `VERBATIM` | Legacy tag (pre–FINAL-001) from Wave-1 IdP / concurrent SEC prompts; superseded by `CANONICAL` when titles differ |
+| `MATRIX_CROSSWALK` | Title reconstructed from Closure Matrix R-/MP-/CC-SUP-/CC-ENT rows; remapped meanings preserved under `HIST-*` |
+| `RECONSTRUCTED` | Best-effort pre–FINAL-001 placeholder; remapped under `HIST-*` when conflicting with canonical |
 
 ## Tip evidence snapshot (refresh 39)
 
@@ -78,51 +80,53 @@ A row may list its **current** gate and the **target** gate to close.
 
 # 0. Index — all required IDs
 
+> Titles below are **FINAL-001 canonical** (exact). Prior alternate meanings → §HIST. Tip/CI columns in concurrent tables above are unchanged.
+
 | ID | Title | Provenance | Pri | Status | Gate now | Owning repo |
 |---|---|---|---|---|---|---|
-| IDP-01 | Provider abstraction layer | VERBATIM | P0 | IN_PROGRESS | ENGINEERING incomplete | kiorly-account |
-| IDP-02 | Canonical identity mapping | VERBATIM | P0 | IN_PROGRESS | ENGINEERING incomplete | kiorly-account |
-| IDP-03 | Configuration model | VERBATIM | P0 | IN_PROGRESS | ENGINEERING incomplete | kiorly-account |
-| IDP-04 | Operating modes | VERBATIM | P0 | IN_PROGRESS | ENGINEERING incomplete | kiorly-account |
-| IDP-05 | Identity Provider Management Center (provider ops) | VERBATIM | P1 | IN_PROGRESS | ENGINEERING incomplete | marketplace (+ account contracts) |
-| IDP-06 | Permissions constants (`identity.provider.*`) | VERBATIM | P0 | IN_PROGRESS | ENGINEERING incomplete | kiorly-account |
-| IDP-07 | Governed IdP lifecycle (state machine; not boolean toggle) | VERBATIM (Wave #213) | P0 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
-| IDP-08 | Bidirectional Cognito↔Keycloak migration engine | VERBATIM | P0 | IN_PROGRESS | ENGINEERING incomplete | kiorly-account |
-| IDP-09 | Session revoke + back-channel across providers | RECONSTRUCTED | P1 | OPEN | ENGINEERING incomplete | kiorly-account |
-| IDP-10 | MFA / step-up parity (Cognito + Keycloak) | RECONSTRUCTED | P0 | OPEN | EXTERNAL_APPROVAL_REQUIRED (pool) + eng | account |
-| IDP-11 | Client registry portability | RECONSTRUCTED | P1 | PARTIAL (config) | ENGINEERING incomplete | kiorly-account |
-| IDP-12 | IdP health / observability | RECONSTRUCTED | P2 | OPEN | ENGINEERING incomplete | account + marketplace |
-| IDP-13 | Secret refs + tofu wiring (no secrets in git) | RECONSTRUCTED | P0 | OPEN | EXTERNAL_APPROVAL_REQUIRED | account + infra |
-| IDP-14 | kx-test dual-provider rehearsal (non-prod) | RECONSTRUCTED | P1 | OPEN | EXTERNAL_APPROVAL_REQUIRED | account |
-| IDP-15 | Evidence pack: K01–K20 under chosen modes | RECONSTRUCTED | P0 | OPEN | ENGINEERING + EXTERNAL | account |
-| IDP-A..L | Multi-IdP acceptance scenarios A–L | RECONSTRUCTED | P0/P1 | OPEN | see §IDP-A–L | account |
-| SEC-01 | Full-dimensional ABAC extension | VERBATIM | P0 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
-| SEC-02 | Admin operation inventory and fitness gates | VERBATIM | P1 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
-| SEC-03 | Customer Success assignment-scoped markets | VERBATIM | P0 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
-| SEC-04 | Generalized persistent role migration | VERBATIM | P0 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
-| SEC-05 | Privileged MFA / JIT / Break Glass scaffolding | VERBATIM (Wave #221) | P0 | IN_PROGRESS | ENGINEERING incomplete + EXTERNAL for live UAT | marketplace |
-| SEC-06 | Legacy broad retirement (`NX-CC-LEGACY-BROAD`) | MATRIX_CROSSWALK | P0 | OPEN | EXTERNAL_APPROVAL_REQUIRED | marketplace + account |
-| SEC-07 | Cognito MFA / Break Glass holder proof | MATRIX_CROSSWALK | P0 | OPEN | EXTERNAL_APPROVAL_REQUIRED | account |
-| FIN-01 | Cross-vertical billing read contracts | VERBATIM | P0 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
-| FIN-02 | Executive Intelligence Center (flag OFF) | VERBATIM | P2 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
-| FIN-03 | Live money / Gate D | MATRIX_CROSSWALK | P0 | BLOCKED | EXTERNAL_APPROVAL_REQUIRED | marketplace Pay |
-| OPS-01 | Customer Success Center authenticated UI | VERBATIM | P1 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
-| OPS-02 | Product Adoption Analytics (§30) | VERBATIM (Wave #223) | P1 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
-| OPS-03 | Renewal and Retention Management (§31) | VERBATIM (Wave #220) | P1 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
-| OPS-04 | JIT PAM lifecycle (API+UI) | MATRIX_CROSSWALK | P0 | CLOSED (code) | ACTIVATION_READY | marketplace |
-| OPS-05 | Kill switches (shell + finer) | MATRIX_CROSSWALK | P0 | CLOSED (code) | ACTIVATION_READY | marketplace |
-| OPS-06 | Admin search + audit center | MATRIX_CROSSWALK | P1 | CLOSED (code) | ACTIVATION_READY | marketplace |
-| OPS-07 | Platform health + compliance hubs | MATRIX_CROSSWALK | P1 | CLOSED (code) | ACTIVATION_READY | marketplace |
-| ENT-01 | Customer Success Center API | MATRIX_CROSSWALK | P1 | CLOSED (code) | ENGINEERING_COMPLETE (flag OFF) | marketplace |
-| ENT-02 | CMS publish depth (+ CS UI alias OPS-01) | VERBATIM | P1 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
-| ENT-03 | Unified Reporting Center (§38) | VERBATIM (Wave #222) | P2 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
-| ENT-04 | Secure Export framework depth (§39) | VERBATIM (Wave #222) | P2 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
-| ENT-05 | CMS / content hub links | MATRIX_CROSSWALK | P2 | CLOSED (code) | ENGINEERING_COMPLETE | marketplace |
-| ENT-06 | Trusted migration approval apply path | MATRIX_CROSSWALK | P0 | PARTIAL | EXTERNAL_APPROVAL_REQUIRED for live apply | account + marketplace |
-| ENT-07 | Per-seat EG countries (+ second market) | MATRIX_CROSSWALK | P1 | PARTIAL | EG BUILT; SA/AE EXTERNAL | account |
-| ENT-08 | Enterprise depth shells (insurance CC, etc.) | MATRIX_CROSSWALK | P2 | OPEN / PARTIAL | ENGINEERING incomplete | marketplace |
-| UX-01 | Control Center shell / workspaces / AR+EN | MATRIX_CROSSWALK | P0 | CLOSED (code) | ACTIVATION_READY | marketplace |
-| UX-02 | IdP / migration operator UX | RECONSTRUCTED | P1 | OPEN | ENGINEERING incomplete | account + marketplace |
+| IDP-01 | Provider abstraction layer | CANONICAL | P0 | IN_PROGRESS | ENGINEERING incomplete | kiorly-account |
+| IDP-02 | Canonical identity independence | CANONICAL | P0 | IN_PROGRESS | ENGINEERING incomplete | kiorly-account |
+| IDP-03 | Identity provider configuration model | CANONICAL | P0 | IN_PROGRESS | ENGINEERING incomplete | kiorly-account |
+| IDP-04 | Supported operating modes | CANONICAL | P0 | IN_PROGRESS | ENGINEERING incomplete | kiorly-account |
+| IDP-05 | Identity Provider Management Center | CANONICAL | P1 | IN_PROGRESS | ENGINEERING incomplete | marketplace (+ account contracts) |
+| IDP-06 | Identity provider permissions and governance | CANONICAL | P0 | IN_PROGRESS | ENGINEERING incomplete | kiorly-account |
+| IDP-07 | Safe identity provider change lifecycle | CANONICAL | P0 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
+| IDP-08 | Bidirectional migration engine | CANONICAL | P0 | IN_PROGRESS | ENGINEERING incomplete | kiorly-account |
+| IDP-09 | Session and token security during coexistence | CANONICAL | P1 | NOT_STARTED | ENGINEERING incomplete | kiorly-account |
+| IDP-10 | Prevention of administrative lockout | CANONICAL | P0 | NOT_STARTED | ENGINEERING incomplete | account |
+| IDP-11 | Controlled rollback | CANONICAL | P1 | NOT_STARTED | ENGINEERING incomplete | kiorly-account |
+| IDP-12 | Monitoring, reliability and provider comparison | CANONICAL | P2 | NOT_STARTED | ENGINEERING incomplete | account + marketplace |
+| IDP-13 | Cloud placement and regional independence | CANONICAL | P0 | NOT_STARTED | EXTERNAL_APPROVAL_REQUIRED | account + infra |
+| IDP-14 | Completion of existing Keycloak work | CANONICAL | P1 | NOT_STARTED | EXTERNAL_APPROVAL_REQUIRED | account |
+| IDP-15 | Multi-provider acceptance tests | CANONICAL | P0 | NOT_STARTED | ENGINEERING + EXTERNAL | account |
+| IDP-A..L | see §2 (canonical acceptance titles) | CANONICAL | P0/P1 | see §2 | see §2 | account |
+| SEC-01 | Full-dimensional ABAC | CANONICAL | P0 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
+| SEC-02 | Authorization coverage across all domains | CANONICAL | P1 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
+| SEC-03 | Customer Success authorization correction | CANONICAL | P0 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
+| SEC-04 | Generalized persistent role migration | CANONICAL | P0 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
+| SEC-05 | Privileged MFA, JIT and Break Glass | CANONICAL | P0 | IN_PROGRESS | ENGINEERING incomplete + EXTERNAL for live UAT | marketplace |
+| SEC-06 | Cross-service emergency controls | CANONICAL | P0 | NOT_STARTED | ENGINEERING incomplete | marketplace + account |
+| SEC-07 | Healthcare data protection and audit | CANONICAL | P0 | NOT_STARTED | ENGINEERING incomplete | account |
+| FIN-01 | Authoritative cross-vertical billing contracts | CANONICAL | P0 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
+| FIN-02 | Executive Intelligence Center | CANONICAL | P2 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
+| FIN-03 | Financial management and commercial governance | CANONICAL | P0 | NOT_STARTED | ENGINEERING incomplete | marketplace Pay |
+| OPS-01 | Complete Customer Success Center | CANONICAL | P1 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
+| OPS-02 | Product Adoption Analytics | CANONICAL | P1 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
+| OPS-03 | Renewal and Retention Management | CANONICAL | P1 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
+| OPS-04 | Organization, Facility and Branch Registry | CANONICAL | P0 | NOT_STARTED | ENGINEERING incomplete | marketplace |
+| OPS-05 | Patient Account Administration | CANONICAL | P0 | NOT_STARTED | ENGINEERING incomplete | marketplace |
+| OPS-06 | Enterprise Support and Unified Operations | CANONICAL | P1 | NOT_STARTED | ENGINEERING incomplete | marketplace |
+| OPS-07 | Marketplace and Business Administration | CANONICAL | P1 | NOT_STARTED | ENGINEERING incomplete | marketplace |
+| ENT-01 | Marketing and Growth Center | CANONICAL | P1 | NOT_STARTED | ENGINEERING incomplete | marketplace |
+| ENT-02 | Enterprise Content Management System | CANONICAL | P1 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
+| ENT-03 | Unified Reporting Center | CANONICAL | P2 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
+| ENT-04 | Generalized Secure Export Framework | CANONICAL | P2 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
+| ENT-05 | Compliance Center | CANONICAL | P2 | NOT_STARTED | ENGINEERING incomplete | marketplace |
+| ENT-06 | Platform Health and Incident Operations | CANONICAL | P0 | NOT_STARTED | ENGINEERING incomplete | account + marketplace |
+| ENT-07 | Custom Roles and Access Reviews | CANONICAL | P1 | NOT_STARTED | ENGINEERING incomplete | account |
+| ENT-08 | Configuration, Feature Flags and Approval Governance | CANONICAL | P2 | NOT_STARTED | ENGINEERING incomplete | marketplace |
+| UX-01 | Complete authenticated administrative workflows | CANONICAL | P0 | NOT_STARTED | ENGINEERING incomplete | marketplace |
+| UX-02 | Enterprise tables, forms and responsive design | CANONICAL | P1 | NOT_STARTED | ENGINEERING incomplete | account + marketplace |
 | A–O | Founder mega-brief §40 scenarios | MATRIX_CROSSWALK | P0 | PARTIAL | see §A–Z | marketplace |
 | P–Z | Extended A–Z letters (beyond §40 A–O) | RECONSTRUCTED | P2 | OPEN / UNVERIFIED | ENGINEERING incomplete | marketplace |
 | K01–K20 | Identity acceptance suite | VERBATIM | P0 | LOCAL only | not LIVE_ACTIVATED | account |
@@ -137,6 +141,7 @@ A row may list its **current** gate and the **target** gate to close.
 | Field | Value |
 |---|---|
 | Requirement ID | IDP-01 |
+| Title | Provider abstraction layer |
 | Parent | Multi-IdP |
 | Priority | P0 |
 | Owning repo | kiorly-account |
@@ -160,6 +165,7 @@ A row may list its **current** gate and the **target** gate to close.
 | Field | Value |
 |---|---|
 | Requirement ID | IDP-02 |
+| Title | Canonical identity independence |
 | Parent | Multi-IdP / IDP-01 |
 | Priority | P0 |
 | Owning repo | kiorly-account |
@@ -183,6 +189,7 @@ A row may list its **current** gate and the **target** gate to close.
 | Field | Value |
 |---|---|
 | Requirement ID | IDP-03 |
+| Title | Identity provider configuration model |
 | Parent | Multi-IdP |
 | Priority | P0 |
 | Owning repo | kiorly-account |
@@ -206,6 +213,7 @@ A row may list its **current** gate and the **target** gate to close.
 | Field | Value |
 |---|---|
 | Requirement ID | IDP-04 |
+| Title | Supported operating modes |
 | Parent | Multi-IdP |
 | Priority | P0 |
 | Owning repo | kiorly-account |
@@ -229,6 +237,7 @@ A row may list its **current** gate and the **target** gate to close.
 | Field | Value |
 |---|---|
 | Requirement ID | IDP-05 |
+| Title | Identity Provider Management Center |
 | Parent | Multi-IdP |
 | Priority | P1 |
 | Owning repo | kiorly-marketplace (Account #67 contracts) |
@@ -252,6 +261,7 @@ A row may list its **current** gate and the **target** gate to close.
 | Field | Value |
 |---|---|
 | Requirement ID | IDP-06 |
+| Title | Identity provider permissions and governance |
 | Parent | Multi-IdP |
 | Priority | P0 |
 | Owning repo | kiorly-account |
@@ -275,6 +285,7 @@ A row may list its **current** gate and the **target** gate to close.
 | Field | Value |
 |---|---|
 | Requirement ID | IDP-07 |
+| Title | Safe identity provider change lifecycle |
 | Parent | Multi-IdP / IDP-05 |
 | Priority | P0 |
 | Owning repo | kiorly-marketplace |
@@ -298,6 +309,7 @@ A row may list its **current** gate and the **target** gate to close.
 | Field | Value |
 |---|---|
 | Requirement ID | IDP-08 |
+| Title | Bidirectional migration engine |
 | Parent | Multi-IdP |
 | Priority | P0 |
 | Owning repo | kiorly-account |
@@ -321,21 +333,22 @@ A row may list its **current** gate and the **target** gate to close.
 | Field | Value |
 |---|---|
 | Requirement ID | IDP-09 |
+| Title | Session and token security during coexistence |
 | Parent | Multi-IdP |
 | Priority | P1 |
 | Owning repo | kiorly-account |
-| Domain | Sessions |
+| Domain | Sessions / tokens |
 | Owner | Passport |
-| Dependencies | IDP-01, @kiorly/backchannel |
-| Existing implementation | Local back-channel fixtures; Cognito lacks native OIDC back-channel (compensating path documented). |
-| Exact remaining defect | Cross-provider revoke fan-out not proven on kx-test. |
-| Required change | Unify revoke → session.revoked fan-out for both adapters. |
-| Acceptance criteria | Remote revoke propagates to test client within SLO; audited. |
+| Dependencies | IDP-01, IDP-04 COEXISTENCE |
+| Existing implementation | Prior RECONSTRUCTED "session revoke + back-channel" work → `HIST-IDP-09-session-revoke-backchannel` (local back-channel fixtures). |
+| Exact remaining defect | Canonical coexistence session/token security (confusion, binding, revoke fan-out) not delivered under this title. |
+| Required change | Session + token security controls for COEXISTENCE; preserve revoke/back-channel under HIST as input. |
+| Acceptance criteria | No token confusion across issuers; coexistence sessions revoke safely; audited. |
 | Expected evidence | LOCAL_E2E then DEPLOYED_TEST |
 | PR | — |
 | Commit SHA | — |
 | Test/CI/Deploy | — |
-| Status | OPEN |
+| Status | NOT_STARTED |
 | Genuine external blocker | none for eng; pool apply for Cognito UAT |
 | Programme gate | ACTIVATION_READY |
 
@@ -344,44 +357,46 @@ A row may list its **current** gate and the **target** gate to close.
 | Field | Value |
 |---|---|
 | Requirement ID | IDP-10 |
-| Parent | Multi-IdP / R-04 / CC-SUP-008 |
+| Title | Prevention of administrative lockout |
+| Parent | Multi-IdP |
 | Priority | P0 |
 | Owning repo | kiorly-account |
-| Domain | MFA |
-| Owner | Founder + Passport |
-| Dependencies | Privileged Cognito pool tofu; Keycloak TOTP if KEYCLOAK_ONLY/COEXISTENCE |
-| Existing implementation | Passport mint MFA gate DEPLOYED_TEST (#53 lineage); Cognito pool MFA OPTIONAL / no acr — BLOCKED_FOUNDER. Runbook: COGNITO_MFA_PILOT_RUNBOOK.md. |
-| Exact remaining defect | No holder SIGNED_IN_VERIFIED TOTP on kx-test; step-up refuses Cognito tokens without acr. |
-| Required change | Founder/AWS apply privileged pool; enrol holders; prove step-up. |
-| Acceptance criteria | Named holder MFA enrol + step-up observed → SIGNED_IN_VERIFIED. |
-| Expected evidence | SIGNED_IN_VERIFIED |
-| PR | infra/founder |
+| Domain | Admin recovery / lockout |
+| Owner | Passport + Founder |
+| Dependencies | IDP-07 lifecycle; IDP-L administrative recovery |
+| Existing implementation | Prior RECONSTRUCTED MFA/step-up parity → `HIST-IDP-10-mfa-stepup-parity` (still BLOCKED_FOUNDER for Cognito pool UAT; runbook COGNITO_MFA_PILOT_RUNBOOK.md). |
+| Exact remaining defect | Canonical admin-lockout prevention controls not scoped under this title. |
+| Required change | Design + implement lockout prevention / recovery for IdP changes; keep MFA parity evidence under HIST. |
+| Acceptance criteria | Operators cannot lock themselves out of IdP administration; recovery path documented + tested. |
+| Expected evidence | FIXTURE_TESTED → CI_VERIFIED; live UAT may be BLOCKED_FOUNDER |
+| PR | — |
 | Commit SHA | — |
-| Test/CI/Deploy | runbook |
-| Status | OPEN |
-| Genuine external blocker | AWS/tofu credentials + founder UAT |
-| Programme gate | EXTERNAL_APPROVAL_REQUIRED → LIVE_ACTIVATED |
+| Test/CI/Deploy | — |
+| Status | NOT_STARTED |
+| Genuine external blocker | live MFA UAT remains under HIST / SEC-05 |
+| Programme gate | ENGINEERING_COMPLETE |
 
 ### IDP-11
 
 | Field | Value |
 |---|---|
 | Requirement ID | IDP-11 |
+| Title | Controlled rollback |
 | Parent | Multi-IdP |
 | Priority | P1 |
 | Owning repo | kiorly-account |
-| Domain | Clients |
+| Domain | Migration rollback |
 | Owner | Passport |
-| Dependencies | IDP-03 |
-| Existing implementation | `config/idp.json` clients; K02 LOCAL_FIXTURE_MAPPED. |
-| Exact remaining defect | Client registry portability across Cognito app clients vs Keycloak clients not proven. |
-| Required change | Single registry → both adapters; env overrides tested. |
-| Acceptance criteria | Same client id set renders on both backends in COEXISTENCE without secret leakage. |
+| Dependencies | IDP-08, IDP-G |
+| Existing implementation | Prior RECONSTRUCTED client registry portability → `HIST-IDP-11-client-registry-portability` (config clients; K02 LOCAL_FIXTURE_MAPPED). |
+| Exact remaining defect | Controlled rollback of provider/migration changes not delivered under this title. |
+| Required change | Rollback procedures + tests keeping Cognito primary on incomplete migration. |
+| Acceptance criteria | Rollback restores safe Cognito-default operation; audited; no secret leakage. |
 | Expected evidence | FIXTURE_TESTED |
 | PR | — |
 | Commit SHA | — |
 | Test/CI/Deploy | — |
-| Status | PARTIAL |
+| Status | NOT_STARTED |
 | Genuine external blocker | none |
 | Programme gate | ENGINEERING_COMPLETE |
 
@@ -390,21 +405,22 @@ A row may list its **current** gate and the **target** gate to close.
 | Field | Value |
 |---|---|
 | Requirement ID | IDP-12 |
+| Title | Monitoring, reliability and provider comparison |
 | Parent | Multi-IdP / OPS |
 | Priority | P2 |
 | Owning repo | kiorly-account + marketplace |
-| Domain | Observability |
+| Domain | Observability / comparison |
 | Owner | Ops |
 | Dependencies | IDP-01 healthCheck |
-| Existing implementation | Adapter healthCheck contract only. |
-| Exact remaining defect | No ops dashboard/alerts for IdP backends (K20). |
-| Required change | Health endpoints + CC health hub cards; alerts NEEDS_HUMAN recipients. |
-| Acceptance criteria | Unhealthy provider visible without PHI; page AR/EN. |
+| Existing implementation | Prior RECONSTRUCTED IdP health → `HIST-IDP-12-idp-health-observability` (adapter healthCheck contract only). |
+| Exact remaining defect | Monitoring, reliability SLOs, and provider comparison UI/API not delivered. |
+| Required change | Health + reliability signals + comparison views without PHI. |
+| Acceptance criteria | Unhealthy provider visible; comparison metrics honest; AR/EN. |
 | Expected evidence | BUILT + DEPLOYED_TEST |
 | PR | — |
 | Commit SHA | — |
 | Test/CI/Deploy | — |
-| Status | OPEN |
+| Status | NOT_STARTED |
 | Genuine external blocker | alert recipients |
 | Programme gate | ACTIVATION_READY |
 
@@ -413,21 +429,22 @@ A row may list its **current** gate and the **target** gate to close.
 | Field | Value |
 |---|---|
 | Requirement ID | IDP-13 |
+| Title | Cloud placement and regional independence |
 | Parent | Multi-IdP |
 | Priority | P0 |
 | Owning repo | kiorly-account / infra |
-| Domain | Secrets |
+| Domain | Placement / residency |
 | Owner | Founder + Passport |
-| Dependencies | OpenTofu; Secrets Manager refs |
-| Existing implementation | Config-as-code pattern; no secrets in git (standing rule). |
-| Exact remaining defect | Dual-provider secret refs / tofu modules not applied for Keycloak HA or privileged Cognito pool. |
-| Required change | Tofu modules with refs only; founder-approved apply. |
-| Acceptance criteria | No secret material in repo; apply evidence recorded. |
-| Expected evidence | DEPLOYED_TEST after founder apply |
+| Dependencies | OpenTofu; data-residency gates |
+| Existing implementation | Prior RECONSTRUCTED secret refs + tofu → `HIST-IDP-13-secret-refs-tofu` (refs-only standing rule). |
+| Exact remaining defect | Cloud placement / regional independence for IdP backends not delivered under this title. |
+| Required change | Placement model independent of a single cloud/region assumption; secrets remain refs-only (HIST). |
+| Acceptance criteria | Documented placement independence; no secret material in repo. |
+| Expected evidence | DEPLOYED_TEST after founder apply where infra changes |
 | PR | — |
 | Commit SHA | — |
 | Test/CI/Deploy | tofu (founder) |
-| Status | OPEN |
+| Status | NOT_STARTED |
 | Genuine external blocker | founder tofu/AWS |
 | Programme gate | EXTERNAL_APPROVAL_REQUIRED |
 
@@ -436,22 +453,23 @@ A row may list its **current** gate and the **target** gate to close.
 | Field | Value |
 |---|---|
 | Requirement ID | IDP-14 |
+| Title | Completion of existing Keycloak work |
 | Parent | Multi-IdP |
 | Priority | P1 |
 | Owning repo | kiorly-account |
-| Domain | TEST rehearsal |
+| Domain | Keycloak packaging |
 | Owner | Passport |
-| Dependencies | IDP-01..04, IDP-13 |
-| Existing implementation | None hosted. |
-| Exact remaining defect | No kx-test dual-provider rehearsal; #64 cutover path must not be used. |
-| Required change | Non-prod Keycloak sidecar or ECS rehearsal under COEXISTENCE without retiring Cognito. |
-| Acceptance criteria | COEXISTENCE on TEST only; Cognito still authenticates pilot holders; documented rollback. |
-| Expected evidence | DEPLOYED_TEST + runbook |
-| PR | — |
+| Dependencies | IDP-01..04; account #64 harvest only |
+| Existing implementation | Prior RECONSTRUCTED kx-test dual-provider rehearsal → `HIST-IDP-14-kxtest-dual-provider-rehearsal`. Soft Keycloak packaging on #64 (OPEN/CONFLICTING — **not** cutover merge). |
+| Exact remaining defect | Existing Keycloak work incomplete; must not force cutover. |
+| Required change | Complete Keycloak packaging/ops readiness under Cognito-default programme; harvest #64 without merging as cutover. |
+| Acceptance criteria | Keycloak work complete for independent operation path; Cognito remains default; #64 not mandatory cutover. |
+| Expected evidence | CI_VERIFIED on packaging; DEPLOYED_TEST only when founder applies non-prod |
+| PR | #64 harvest only |
 | Commit SHA | — |
 | Test/CI/Deploy | — |
-| Status | OPEN |
-| Genuine external blocker | founder AWS capacity |
+| Status | NOT_STARTED |
+| Genuine external blocker | founder AWS capacity for hosted Keycloak |
 | Programme gate | EXTERNAL_APPROVAL_REQUIRED |
 
 ### IDP-15
@@ -459,44 +477,45 @@ A row may list its **current** gate and the **target** gate to close.
 | Field | Value |
 |---|---|
 | Requirement ID | IDP-15 |
-| Parent | Multi-IdP / K01–K20 |
+| Title | Multi-provider acceptance tests |
+| Parent | Multi-IdP / IDP-A..L |
 | Priority | P0 |
 | Owning repo | kiorly-account |
-| Domain | Evidence |
+| Domain | Acceptance tests |
 | Owner | Passport |
-| Dependencies | IDP-01..14, identity-k-suite.json |
-| Existing implementation | K01–K20 LOCAL_FIXTURE_MAPPED / NOT_APPLICABLE_LOCAL; awsTestStatus UNVERIFIED (#66 `0738b8e4`). |
-| Exact remaining defect | No live AWS TEST PASS evidence under Cognito or Keycloak modes. |
-| Required change | Run hosted suite per mode; never claim PASS from mapping alone. |
-| Acceptance criteria | Per-case awsTestStatus evidence; productionLocked remains until founder unlock. |
+| Dependencies | IDP-01..14, IDP-A..L, identity-k-suite.json |
+| Existing implementation | Prior RECONSTRUCTED K01–K20 evidence pack → `HIST-IDP-15-evidence-pack-k01-k20` (LOCAL_FIXTURE_MAPPED; awsTestStatus UNVERIFIED @ `0738b8e4`). |
+| Exact remaining defect | Multi-provider acceptance tests for canonical IDP-A..L not closed. |
+| Required change | Automated + hosted acceptance covering IDP-A..L; never claim PASS from mapping alone. |
+| Acceptance criteria | IDP-A..L evidence recorded with evidence labels; Cognito default preserved. |
 | Expected evidence | CI artifact + SIGNED_IN where applicable |
-| PR | #66 merged mapping only |
-| Commit SHA | 0738b8e4 |
-| Test/CI/Deploy | CI_VERIFIED + DEPLOYED_TEST tip; live K suite UNVERIFIED |
-| Status | OPEN |
+| PR | — |
+| Commit SHA | — |
+| Test/CI/Deploy | live multi-provider suite UNVERIFIED |
+| Status | NOT_STARTED |
 | Genuine external blocker | hosted IdP + founder for PASS claims |
 | Programme gate | EXTERNAL for LIVE_ACTIVATED |
 
 ---
 
-# 2. Multi-IdP acceptance scenarios (IDP-A..L) — RECONSTRUCTED
+# 2. Multi-IdP acceptance scenarios (IDP-A..L) — CANONICAL (FINAL-001)
 
-> Final Directive listed `IDP-A..L` without titles in-repo. These twelve scenarios are the reconstructed acceptance set for multi-provider Passport. Replace titles if the founder brief differs.
+> Titles are FINAL-001 exact (`CANONICAL_REQUIREMENTS.md`). Pre–FINAL-001 reconstructed scenario titles → §HIST (`HIST-IDP-A-…` … `HIST-IDP-L-…`). Cognito remains default; no forced Keycloak cutover; #64 not a cutover merge.
 
-| ID | Scenario | Pri | Status | Defect / required change | Gate |
+| ID | Title | Pri | Status | Defect / required change | Gate |
 |---|---|---|---|---|---|
-| IDP-A | Cognito-only happy path (default) | P0 | PARTIAL (prod Cognito path exists; multi-adapter not on main) | Prove via IDP-01 adapter on main + holder sign-in | ACTIVATION_READY |
-| IDP-B | Keycloak-only happy path (non-prod) | P0 | OPEN | Needs IDP-14 rehearsal; #64 not a cutover merge | EXTERNAL + eng |
-| IDP-C | Coexistence: both issuers trusted | P0 | OPEN | IDP-04 COEXISTENCE + IDP-07 allow-list | ENGINEERING_COMPLETE |
-| IDP-D | Reject invalid mode transition | P0 | IN_PROGRESS (branch tests) | Merge Wave 1 mode tests | ENGINEERING_COMPLETE |
-| IDP-E | No silent failover on auth failure | P0 | IN_PROGRESS (contract) | Runtime wiring must preserve | ENGINEERING_COMPLETE |
-| IDP-F | Canonical bind without email/phone auto-link | P0 | IN_PROGRESS (sketch) | Persist bindings (IDP-02) | ENGINEERING_COMPLETE |
-| IDP-G | Permission deny for product supers on IdP mutate | P0 | OPEN | Wire IDP-06 | ENGINEERING_COMPLETE |
-| IDP-H | Migration dry-run only by default | P0 | OPEN | IDP-08 | ENGINEERING_COMPLETE |
-| IDP-I | Migration apply requires founder + permission | P0 | OPEN | IDP-08 + EXTERNAL | EXTERNAL_APPROVAL_REQUIRED |
-| IDP-J | Rollback keeps Cognito primary | P0 | OPEN | IDP-08 rollback | ENGINEERING_COMPLETE |
-| IDP-K | MFA step-up works on privileged pool | P0 | OPEN | IDP-10 | EXTERNAL_APPROVAL_REQUIRED |
-| IDP-L | Evidence: K-suite under mode under test | P0 | OPEN | IDP-15 | EXTERNAL for PASS |
+| IDP-A | Cognito continuation | P0 | PARTIAL (prod Cognito path exists; multi-adapter may lag tip) | Prove Cognito-default continuation + holder sign-in | ACTIVATION_READY |
+| IDP-B | Keycloak independent operation | P0 | NOT_STARTED | Independent Keycloak operation without retiring Cognito; #64 not cutover | EXTERNAL + eng |
+| IDP-C | Controlled coexistence | P0 | NOT_STARTED | Both issuers trusted under governed COEXISTENCE | ENGINEERING_COMPLETE |
+| IDP-D | Cognito-to-Keycloak migration | P0 | NOT_STARTED | Bidirectional engine path Cognito→Keycloak (dry-run first) | ENGINEERING_COMPLETE |
+| IDP-E | Keycloak-to-Cognito migration | P0 | NOT_STARTED | Bidirectional engine path Keycloak→Cognito | ENGINEERING_COMPLETE |
+| IDP-F | Privileged workforce migration | P0 | NOT_STARTED | Privileged / break-glass workforce migration controls | ENGINEERING_COMPLETE |
+| IDP-G | Migration rollback | P0 | NOT_STARTED | Rollback keeps Cognito primary / safe restore | ENGINEERING_COMPLETE |
+| IDP-H | Provider failure and secure recovery | P0 | NOT_STARTED | Failure handling without silent failover / insecure recovery | ENGINEERING_COMPLETE |
+| IDP-I | Token confusion prevention | P0 | NOT_STARTED | Issuer/audience / token binding under coexistence | ENGINEERING_COMPLETE |
+| IDP-J | Unauthorized provider change denial | P0 | NOT_STARTED | Deny unauthorized mode/provider mutations | ENGINEERING_COMPLETE |
+| IDP-K | Concurrent activation protection | P0 | NOT_STARTED | Prevent concurrent conflicting activations | ENGINEERING_COMPLETE |
+| IDP-L | Administrative recovery | P0 | NOT_STARTED | Admin lockout recovery path | EXTERNAL for PASS |
 
 ---
 
@@ -508,6 +527,7 @@ A row may list its **current** gate and the **target** gate to close.
 | Field | Value |
 |---|---|
 | Requirement ID | SEC-01 |
+| Title | Full-dimensional ABAC |
 | Parent | Final Directive SEC |
 | Priority | P0 |
 | Owning repo | kiorly-marketplace |
@@ -531,16 +551,17 @@ A row may list its **current** gate and the **target** gate to close.
 | Field | Value |
 |---|---|
 | Requirement ID | SEC-02 |
+| Title | Authorization coverage across all domains |
 | Parent | SEC-01 / Final Directive |
 | Priority | P1 |
 | Owning repo | kiorly-marketplace |
-| Domain | Admin operation inventory / fitness |
+| Domain | Authorization coverage |
 | Owner | CC auth |
 | Dependencies | SEC-01 |
-| Existing implementation | CONTROL_CENTER_ADMIN_ROUTE_INVENTORY.json + classification lint on tip. Concurrent Wave 3 [#217](https://github.com/mshall/kiorly-marketplace/pull/217) **`d1726ad6`** (TS2367 sensitivePolicy fix; supersedes `b9cfcc9a`): admin operation inventory + fitness gates. |
-| Exact remaining defect | Not on `main`; PR-`CI_VERIFIED` 13/13 on `d1726ad6`; **not Deployed**. |
-| Required change | Land #217 after review; keep inventory/fitness drift tests green with SEC-01 dimensions. |
-| Acceptance criteria | Inventory lists every admin operation/dimension binding; undeclared use fails fitness. |
+| Existing implementation | Concurrent Wave 3 [#217](https://github.com/mshall/kiorly-marketplace/pull/217) **`d1726ad6`** advances coverage via admin inventory + fitness gates (historical title → `HIST-SEC-02-admin-operation-inventory`). Tip inventory lint remains. |
+| Exact remaining defect | Not on `main`; PR-`CI_VERIFIED` 13/13 on `d1726ad6`; **not Deployed**; full cross-domain coverage still open. |
+| Required change | Land #217 after review; extend coverage across all CC domains under SEC-01 dimensions. |
+| Acceptance criteria | Every admin domain operation authorized/declared; undeclared use fails fitness. |
 | Expected evidence | FIXTURE_TESTED → PR-`CI_VERIFIED` → tip |
 | PR | [#217](https://github.com/mshall/kiorly-marketplace/pull/217) **OPEN** |
 | Commit SHA | **`d1726ad6`** |
@@ -554,15 +575,16 @@ A row may list its **current** gate and the **target** gate to close.
 | Field | Value |
 |---|---|
 | Requirement ID | SEC-03 |
-| Parent | Final Directive SEC / ENT-01 |
+| Title | Customer Success authorization correction |
+| Parent | Final Directive SEC / OPS-01 |
 | Priority | P0 |
 | Owning repo | kiorly-marketplace |
-| Domain | Customer Success |
+| Domain | Customer Success authorization |
 | Owner | CC Business |
-| Dependencies | assignment-scoped-query; CS Center #197 |
-| Existing implementation | CS API BUILT (#197 `dc75658f`) flag OFF. [#211](https://github.com/mshall/kiorly-marketplace/pull/211) `20c78c92` replaces flat `allowedMarketsForRoles` with assignment-preserving markets for CS scopeOf/assignee checks. |
+| Dependencies | assignment-scoped-query; CS Center |
+| Existing implementation | [#211](https://github.com/mshall/kiorly-marketplace/pull/211) `20c78c92` assignment-preserving markets for CS (historical phrasing → `HIST-SEC-03-cs-assignment-scoped-markets`). CS API #197 flag OFF. |
 | Exact remaining defect | Main tip may still derive CS markets from flat-role helpers when structured seats exist until #211 merges. |
-| Required change | Merge #211 (PR CI green): assignment-preserving markets; parity with tickets. |
+| Required change | Merge #211 (PR CI green): CS authorization correction; parity with tickets. |
 | Acceptance criteria | Structured seat EG-only cannot see SA CS orgs; unit SEC-03 green on tip. |
 | Expected evidence | FIXTURE_TESTED → CI_VERIFIED → DEPLOYED_TEST |
 | PR | [#211](https://github.com/mshall/kiorly-marketplace/pull/211) **OPEN** (docs [#165](https://github.com/mshall/kiorly-workspace/pull/165)) |
@@ -577,6 +599,7 @@ A row may list its **current** gate and the **target** gate to close.
 | Field | Value |
 |---|---|
 | Requirement ID | SEC-04 |
+| Title | Generalized persistent role migration |
 | Parent | Final Directive SEC / R-17 migration depth |
 | Priority | P0 |
 | Owning repo | kiorly-marketplace |
@@ -600,6 +623,7 @@ A row may list its **current** gate and the **target** gate to close.
 | Field | Value |
 |---|---|
 | Requirement ID | SEC-05 |
+| Title | Privileged MFA, JIT and Break Glass |
 | Parent | Final Directive §23 / CC-SUP-008 |
 | Priority | P0 |
 | Owning repo | kiorly-marketplace |
@@ -623,72 +647,74 @@ A row may list its **current** gate and the **target** gate to close.
 | Field | Value |
 |---|---|
 | Requirement ID | SEC-06 |
-| Parent | CC-SUP-006 / R-01 |
+| Title | Cross-service emergency controls |
+| Parent | Final Directive SEC |
 | Priority | P0 |
-| Owning repo | kiorly-marketplace |
-| Domain | Legacy roles |
+| Owning repo | kiorly-marketplace + account |
+| Domain | Emergency controls |
 | Owner | Founder + CC |
-| Dependencies | ENT-06 live R-17 apply |
-| Existing implementation | JIT scrubbed of legacy broad (#184). Standing `NX-CC-LEGACY-BROAD-WORKSPACE` still ON by default. |
-| Exact remaining defect | ops_admin/finance/support/growth_admin still enter every workspace. |
-| Required change | Founder-approved R-17 apply + set `CONTROL_CENTER_LEGACY_BROAD_WORKSPACE=false` on kx-test; then delete exception. |
-| Acceptance criteria | D4/D4b with exception OFF on Deployed image. |
-| Expected evidence | SIGNED_IN_VERIFIED / env evidence |
+| Dependencies | Kill-switch HIST work; SEC-05 |
+| Existing implementation | Prior MATRIX_CROSSWALK legacy-broad retirement → `HIST-SEC-06-legacy-broad-retirement` (still EXTERNAL / `LEGACY_BROAD` unflipped). Tip kill switches remain under HIST-OPS-05. |
+| Exact remaining defect | Canonical cross-service emergency controls not delivered under this title. |
+| Required change | Cross-service emergency control plane; keep LEGACY_BROAD flip under HIST (founder). |
+| Acceptance criteria | Emergency controls span services safely; audited; no silent broad workspace grants. |
+| Expected evidence | FIXTURE_TESTED → CI_VERIFIED; env flips may be BLOCKED_FOUNDER |
 | PR | — |
 | Commit SHA | — |
 | Test/CI/Deploy | — |
-| Status | OPEN |
-| Genuine external blocker | founder env flip + migration apply |
-| Programme gate | EXTERNAL_APPROVAL_REQUIRED |
+| Status | NOT_STARTED |
+| Genuine external blocker | founder env flip remains under HIST-SEC-06 |
+| Programme gate | ENGINEERING_COMPLETE |
 
 ### SEC-07
 
 | Field | Value |
 |---|---|
 | Requirement ID | SEC-07 |
-| Parent | CC-SUP-008 / R-04 / IDP-10 |
+| Title | Healthcare data protection and audit |
+| Parent | Final Directive SEC |
 | Priority | P0 |
-| Owning repo | kiorly-account |
-| Domain | MFA / Break Glass |
-| Owner | Founder |
-| Dependencies | IDP-10 |
-| Existing implementation | Mint gate DEPLOYED_TEST; break-glass vs owner governance BUILT (#152). |
-| Exact remaining defect | No MFA-verified break-glass use on kx-test; legacy super_admin still in BREAK_GLASS set until R-17. |
-| Required change | Holder MFA UAT; retire legacy alias after migration. |
-| Acceptance criteria | SIGNED_IN_VERIFIED for platform_owner step-up. |
-| Expected evidence | SIGNED_IN_VERIFIED |
+| Owning repo | marketplace + account |
+| Domain | Healthcare data protection / audit |
+| Owner | CC + Founder |
+| Dependencies | Audit Center HIST; consent/PHI rules |
+| Existing implementation | Prior MATRIX_CROSSWALK Cognito MFA / Break Glass holder proof → `HIST-SEC-07-cognito-mfa-break-glass-holder` (still BLOCKED_FOUNDER for holder MFA UAT). |
+| Exact remaining defect | Canonical healthcare data protection + audit under this ID not scoped/delivered. |
+| Required change | Protection + audit controls for healthcare data in CC paths; keep MFA holder proof under HIST. |
+| Acceptance criteria | PHI boundaries enforced; audit evidence without logging PHI; AR/EN where UI. |
+| Expected evidence | FIXTURE_TESTED → CI_VERIFIED |
 | PR | — |
 | Commit SHA | — |
 | Test/CI/Deploy | — |
-| Status | OPEN |
-| Genuine external blocker | AWS MFA pool + founder UAT |
-| Programme gate | EXTERNAL_APPROVAL_REQUIRED |
+| Status | NOT_STARTED |
+| Genuine external blocker | Cognito MFA holder UAT remains under HIST-SEC-07 |
+| Programme gate | ENGINEERING_COMPLETE |
 
 ---
 
 # 4. Finance (FIN-01..03)
 
-| ID | Parent | Pri | Repo | Existing | Remaining defect | Required change | Status | Gate | External blocker |
+| ID | Title | Pri | Repo | Existing | Remaining defect | Required change | Status | Gate | External blocker |
 |---|---|---|---|---|---|---|---|---|---|
-| FIN-01 | Final Directive billing contracts | P0 | marketplace | Concurrent [#215](https://github.com/mshall/kiorly-marketplace/pull/215) `34dc53c7`: authoritative billing read contracts (estimated/recognized/unavailable/cash); org×catalogue price never labelled contracted MRR; Clinic SoT **UNAVAILABLE** out-of-process. **Prior MATRIX_CROSSWALK** "Finance scope isolation" (#142) remains **CLOSED on tip** | Not on `main`; vertical SoR gaps honest | Merge #215 (PR CI green); no fabricated zeros; Gate D untouched | **IN_PROGRESS** | ENGINEERING_COMPLETE | none for eng |
-| FIN-02 | Final Directive Executive Intelligence | P2 | marketplace | Concurrent [#218](https://github.com/mshall/kiorly-marketplace/pull/218) **`095a63e`** (Docs/API.md openapi export; supersedes `5ee1115e`); flag `CONTROL_CENTER_EXEC_INTELLIGENCE_ENABLED` default **OFF**. Prior #206 SaaS billing projections remain on tip flag OFF | Not on `main`; PR CI **IN_PROGRESS**; **not Deployed** | Land after CI green; keep flag OFF | **IN_PROGRESS** | ENGINEERING_COMPLETE | flag enable = founder |
-| FIN-03 | Gate D | P0 | marketplace Pay | Sandbox/mock only | Live PSP refunds/charges blocked | Founder + PSP sandbox evidence | **OPEN** | EXTERNAL_APPROVAL_REQUIRED | PSP + counsel |
+| FIN-01 | Authoritative cross-vertical billing contracts | P0 | marketplace | Concurrent [#215](https://github.com/mshall/kiorly-marketplace/pull/215) `34dc53c7`: authoritative billing read contracts (estimated/recognized/unavailable/cash); org×catalogue price never labelled contracted MRR; Clinic SoT **UNAVAILABLE** out-of-process. **Prior MATRIX_CROSSWALK** "Finance scope isolation" (#142) remains **CLOSED on tip** | Not on `main`; vertical SoR gaps honest | Merge #215 (PR CI green); no fabricated zeros; Gate D untouched | **IN_PROGRESS** | ENGINEERING_COMPLETE | none for eng |
+| FIN-02 | Executive Intelligence Center | P2 | marketplace | Concurrent [#218](https://github.com/mshall/kiorly-marketplace/pull/218) **`095a63e`** (Docs/API.md openapi export; supersedes `5ee1115e`); flag `CONTROL_CENTER_EXEC_INTELLIGENCE_ENABLED` default **OFF**. Prior #206 SaaS billing projections remain on tip flag OFF | Not on `main`; PR CI **IN_PROGRESS**; **not Deployed** | Land after CI green; keep flag OFF | **IN_PROGRESS** | ENGINEERING_COMPLETE | flag enable = founder |
+| FIN-03 | Financial management and commercial governance | P0 | marketplace Pay | Canonical meaning (FINAL-001). Prior Gate D / live money track → `HIST-FIN-03-live-money-gate-d` (still EXTERNAL) | Commercial governance depth vs Gate D residual | Deliver FIN-03 canonical scope; Gate D remains EXTERNAL under HIST | **NOT_STARTED** | ENGINEERING incomplete | Gate D / PSP under HIST |
 
 ---
 
 # 5. Operations (OPS-01..07)
 
-| ID | Parent | Pri | Evidence | Status | Gate |
+| ID | Title | Pri | Evidence | Status | Gate |
 |---|---|---|---|---|---|
-| OPS-01 | Final Directive CS UI / ENT-02 | P1 | Concurrent [#216](https://github.com/mshall/kiorly-marketplace/pull/216) `70d7f5e3`: authenticated Customer Success Center UI (portfolio/health/org/renewals/tasks/reports); flag OFF; includes SEC-03 markets helper. **Prior MATRIX_CROSSWALK** "Operations queues board" (#143) remains **CLOSED on tip** | **IN_PROGRESS** | ENGINEERING_COMPLETE |
-| OPS-02 | Final Directive §30 Product Adoption Analytics | P1 | Concurrent [#223](https://github.com/mshall/kiorly-marketplace/pull/223) **`c3d3594c`**: adoption analytics (operational metadata/event envelopes; no clinical copies / invented dates); flag `CONTROL_CENTER_PRODUCT_ADOPTION_ENABLED` default **OFF** (CS flag also **OFF**). **Prior MATRIX_CROSSWALK** approvals inbox (#156/#204) remains **CLOSED on tip** | **IN_PROGRESS** (CI pending; not Deployed) | ENGINEERING_COMPLETE |
-| OPS-03 | Final Directive §31 renewals/retention | P1 | Concurrent [#220](https://github.com/mshall/kiorly-marketplace/pull/220) **`393a5957`**: renewal/retention contracts + CS renewals API/UI; flag `CONTROL_CENTER_RENEWAL_RETENTION_ENABLED` default **OFF**. PR `ci` [`49187206569`](https://github.com/mshall/kiorly-marketplace/actions/runs/49187206569) **FAILURE** (ops EmptyState props). **Prior MATRIX_CROSSWALK** ticket ABAC/hard-block (#182/#192/#209) remains **CLOSED on tip** | **IN_PROGRESS** (CI **FAILURE**; not Deployed) | ENGINEERING_COMPLETE |
-| OPS-04 | R-09 / #139/#166/#201/#203/#207 | P0 | JIT PAM API+UI; dead P12 writers removed | **CLOSED** | ACTIVATION_READY |
-| OPS-05 | R-13 / #186/#208 | P0 | Emergency + shell kill | **CLOSED** | ACTIVATION_READY |
-| OPS-06 | #151/#154 | P1 | Admin search + audit center | **CLOSED** | ACTIVATION_READY |
-| OPS-07 | #180 | P1 | Health + compliance hubs | **CLOSED** | ACTIVATION_READY |
+| OPS-01 | Complete Customer Success Center | P1 | Concurrent [#216](https://github.com/mshall/kiorly-marketplace/pull/216) `70d7f5e3`: authenticated Customer Success Center UI (portfolio/health/org/renewals/tasks/reports); flag OFF; includes SEC-03 markets helper. **Prior MATRIX_CROSSWALK** "Operations queues board" (#143) remains **CLOSED on tip** | **IN_PROGRESS** | ENGINEERING_COMPLETE |
+| OPS-02 | Product Adoption Analytics | P1 | Concurrent [#223](https://github.com/mshall/kiorly-marketplace/pull/223) **`c3d3594c`**: adoption analytics (operational metadata/event envelopes; no clinical copies / invented dates); flag `CONTROL_CENTER_PRODUCT_ADOPTION_ENABLED` default **OFF** (CS flag also **OFF**). **Prior MATRIX_CROSSWALK** approvals inbox (#156/#204) remains **CLOSED on tip** | **IN_PROGRESS** (CI pending; not Deployed) | ENGINEERING_COMPLETE |
+| OPS-03 | Renewal and Retention Management | P1 | Concurrent [#220](https://github.com/mshall/kiorly-marketplace/pull/220) **`393a5957`**: renewal/retention contracts + CS renewals API/UI; flag `CONTROL_CENTER_RENEWAL_RETENTION_ENABLED` default **OFF**. PR `ci` [`49187206569`](https://github.com/mshall/kiorly-marketplace/actions/runs/49187206569) **FAILURE** (ops EmptyState props). **Prior MATRIX_CROSSWALK** ticket ABAC/hard-block (#182/#192/#209) remains **CLOSED on tip** | **IN_PROGRESS** (CI **FAILURE**; not Deployed) | ENGINEERING_COMPLETE |
+| OPS-04 | Organization, Facility and Branch Registry | P0 | Canonical meaning (FINAL-001). Prior JIT PAM lifecycle → `HIST-OPS-04-jit-pam-lifecycle` (**CLOSED** on tip #139/#166/#201/#203/#207) | **NOT_STARTED** | ENGINEERING incomplete |
+| OPS-05 | Patient Account Administration | P0 | Canonical meaning (FINAL-001). Prior kill switches → `HIST-OPS-05-kill-switches` (**CLOSED** on tip #186/#208) | **NOT_STARTED** | ENGINEERING incomplete |
+| OPS-06 | Enterprise Support and Unified Operations | P1 | Canonical meaning (FINAL-001). Prior admin search + audit → `HIST-OPS-06-admin-search-audit` (**CLOSED** on tip #151/#154) | **NOT_STARTED** | ENGINEERING incomplete |
+| OPS-07 | Marketplace and Business Administration | P1 | Canonical meaning (FINAL-001). Prior health + compliance hubs → `HIST-OPS-07-platform-health-compliance` (**CLOSED** on tip #180) | **NOT_STARTED** | ENGINEERING incomplete |
 
-Residual OPS hubs OPS-04..07 (+ MATRIX_CROSSWALK approvals inbox) remain CLOSED on tip. Final Directive **OPS-01** (CS UI) + **OPS-02** (adoption) + **OPS-03** (renewals) + SEC-01/03/04/05 + IDP-05 remain **IN_PROGRESS** until merge + tip Deploy.
+Residual MATRIX_CROSSWALK OPS hubs remain CLOSED on tip under **HIST-OPS-04..07**. Canonical OPS-04..07 are **NOT_STARTED**. Final Directive **OPS-01** + **OPS-02** + **OPS-03** + SEC-01/03/04/05 + IDP-05 remain **IN_PROGRESS** until merge + tip Deploy (tip evidence tables unchanged).
 
 ---
 
@@ -696,14 +722,14 @@ Residual OPS hubs OPS-04..07 (+ MATRIX_CROSSWALK approvals inbox) remain CLOSED 
 
 | ID | Title | Pri | Existing | Remaining | Status | Gate | External |
 |---|---|---|---|---|---|---|---|
-| ENT-01 | CS Center API | P1 | #197 BUILT flag OFF; on tip | Flag OFF; SEC-03 scope fix (#211) | **CLOSED** eng / SEC-03 **IN_PROGRESS** | ENGINEERING_COMPLETE | flag enable founder |
-| ENT-02 | CS ops UI (= OPS-01) + CMS publish depth | P1 | CS UI [#216](https://github.com/mshall/kiorly-marketplace/pull/216) `70d7f5e3` PR-`CI_VERIFIED`; CMS [#219](https://github.com/mshall/kiorly-marketplace/pull/219) **`11f1f1c4`** (flag `CONTROL_CENTER_CMS_PUBLISH_ENABLED` OFF; supersedes `1bfb7f61`) | CS UI + CMS not on `main`; CMS CI **IN_PROGRESS**; **not Deployed** | **IN_PROGRESS** | ENGINEERING_COMPLETE | none |
+| ENT-01 | Marketing and Growth Center | P1 | Canonical meaning (FINAL-001). Prior CS Center API → `HIST-ENT-01-customer-success-center-api` (#197 BUILT flag OFF) | Marketing/Growth Center not started under this ID | **NOT_STARTED** | ENGINEERING incomplete | — |
+| ENT-02 | Enterprise Content Management System | P1 | CMS [#219](https://github.com/mshall/kiorly-marketplace/pull/219) **`11f1f1c4`** (flag `CONTROL_CENTER_CMS_PUBLISH_ENABLED` OFF; supersedes `1bfb7f61`). Prior CS UI alias → OPS-01 / HIST | CMS not on `main`; CI **IN_PROGRESS**; **not Deployed** | **IN_PROGRESS** | ENGINEERING_COMPLETE | none |
 | ENT-03 | Unified Reporting Center | P2 | Concurrent [#222](https://github.com/mshall/kiorly-marketplace/pull/222) **`0e760feb`**: reporting catalogue + saved/scheduled views over existing SoRs (no warehouse); flag `CONTROL_CENTER_REPORTING_ENABLED` OFF. **Prior MATRIX_CROSSWALK** exec dashboard (#147+#206) remains **CLOSED on tip** | Not on `main`; CI **IN_PROGRESS**; **not Deployed** | **IN_PROGRESS** | ENGINEERING_COMPLETE | flag enable = founder |
-| ENT-04 | Secure Export depth | P2 | Same [#222](https://github.com/mshall/kiorly-marketplace/pull/222) **`0e760feb`**: secure export framework depth with auth revalidation. **Prior MATRIX_CROSSWALK** commercial simulate (#144) remains **CLOSED on tip** (SIMULATED by design) | Not on `main`; CI **IN_PROGRESS**; **not Deployed** | **IN_PROGRESS** | ENGINEERING_COMPLETE | flag enable = founder |
-| ENT-05 | CMS hub links | P2 | `/control-center/content` | No second CMS | **CLOSED** | ENGINEERING_COMPLETE | none |
-| ENT-06 | Trusted migration apply | P0 | Passport #59 MAPR; tip DEPLOYED; marketplace #190/#200 | Live founder-approved apply not executed | **OPEN** (live) | EXTERNAL_APPROVAL_REQUIRED | founder apply |
-| ENT-07 | Per-seat countries | P1 | Passport #56 EG seats DEPLOYED_TEST | SA/AE seats | **PARTIAL** | EG ACTIVATION_READY; SA/AE EXTERNAL | founder second market |
-| ENT-08 | Enterprise shells | P2 | Insurance CC OFF; R-20 | Depth modules incomplete | **OPEN** | ENGINEERING incomplete | counsel for insurance |
+| ENT-04 | Generalized Secure Export Framework | P2 | Same [#222](https://github.com/mshall/kiorly-marketplace/pull/222) **`0e760feb`**: secure export framework depth with auth revalidation. **Prior MATRIX_CROSSWALK** commercial simulate (#144) remains **CLOSED on tip** (SIMULATED by design) | Not on `main`; CI **IN_PROGRESS**; **not Deployed** | **IN_PROGRESS** | ENGINEERING_COMPLETE | flag enable = founder |
+| ENT-05 | Compliance Center | P2 | Canonical meaning (FINAL-001). Prior CMS hub links → `HIST-ENT-05-cms-content-hub-links` (**CLOSED**) | Compliance Center depth | **NOT_STARTED** | ENGINEERING incomplete | none |
+| ENT-06 | Platform Health and Incident Operations | P0 | Canonical meaning (FINAL-001). Prior trusted migration apply → `HIST-ENT-06-trusted-migration-approval` (live apply still EXTERNAL) | Platform health / incident ops under this ID | **NOT_STARTED** | ENGINEERING incomplete | founder for HIST live apply |
+| ENT-07 | Custom Roles and Access Reviews | P1 | Canonical meaning (FINAL-001). Prior per-seat EG countries → `HIST-ENT-07-per-seat-eg-countries` (EG DEPLOYED_TEST; SA/AE EXTERNAL) | Custom roles + access reviews | **NOT_STARTED** | ENGINEERING incomplete | founder second market under HIST |
+| ENT-08 | Configuration, Feature Flags and Approval Governance | P2 | Canonical meaning (FINAL-001). Prior enterprise shells → `HIST-ENT-08-enterprise-depth-shells` | Config / flags / approval governance depth | **NOT_STARTED** | ENGINEERING incomplete | counsel for insurance under HIST |
 
 ---
 
@@ -711,8 +737,8 @@ Residual OPS hubs OPS-04..07 (+ MATRIX_CROSSWALK approvals inbox) remain CLOSED 
 
 | ID | Title | Pri | Status | Notes | Gate |
 |---|---|---|---|---|---|
-| UX-01 | CC shell / workspaces / i18n | P0 | **CLOSED** | Dual hosts; AR/EN; tip DEPLOYED_TEST | ACTIVATION_READY |
-| UX-02 | IdP / migration operator UX | P1 | **IN_PROGRESS** | Tracks IDP-05/#213 + migration UX; multi-provider ops UI on branch | ENGINEERING_COMPLETE |
+| UX-01 | Complete authenticated administrative workflows | P0 | **NOT_STARTED** | Canonical meaning (FINAL-001). Prior CC shell / workspaces / AR+EN → `HIST-UX-01-cc-shell-workspaces` (**CLOSED** / tip DEPLOYED_TEST) | ENGINEERING incomplete |
+| UX-02 | Enterprise tables, forms and responsive design | P1 | **NOT_STARTED** | Canonical meaning (FINAL-001). Prior IdP / migration operator UX → `HIST-UX-02-idp-migration-operator-ux` (tracks IDP-05) | ENGINEERING incomplete |
 
 ---
 
@@ -802,4 +828,56 @@ Marketplace residual merges on tip **`d806f694`** (`CI_VERIFIED` `49158239329`, 
 
 ---
 
-*End of executable backlog. Update rows when PRs merge; never invent green CI.*
+# HIST. Pre–FINAL-001 alternate meanings (namespaced)
+
+Canonical ID titles live in [`CANONICAL_REQUIREMENTS.md`](./CANONICAL_REQUIREMENTS.md). The rows below preserve earlier backlog / MATRIX_CROSSWALK / RECONSTRUCTED meanings so tip evidence is not lost when IDs were remapped.
+
+| HIST ID | Former ID | Historical title | Notes (evidence unchanged) |
+|---|---|---|---|
+| HIST-IDP-02-canonical-identity-mapping | IDP-02 | Canonical identity mapping | Wave 1 binding sketch (#67) |
+| HIST-IDP-03-configuration-model | IDP-03 | Configuration model | Wave 1 config (#67) |
+| HIST-IDP-04-operating-modes | IDP-04 | Operating modes | Wave 1 modes (#67) |
+| HIST-IDP-06-permissions-constants | IDP-06 | Permissions constants (`identity.provider.*`) | Wave 1 keys (#67) |
+| HIST-IDP-07-governed-idp-lifecycle | IDP-07 | Governed IdP lifecycle (state machine; not boolean toggle) | #213 lifecycle scaffold |
+| HIST-IDP-09-session-revoke-backchannel | IDP-09 | Session revoke + back-channel across providers | Local back-channel fixtures |
+| HIST-IDP-10-mfa-stepup-parity | IDP-10 | MFA / step-up parity (Cognito + Keycloak) | Cognito pool UAT **BLOCKED_FOUNDER** |
+| HIST-IDP-11-client-registry-portability | IDP-11 | Client registry portability | K02 LOCAL_FIXTURE_MAPPED |
+| HIST-IDP-12-idp-health-observability | IDP-12 | IdP health / observability | healthCheck contract only |
+| HIST-IDP-13-secret-refs-tofu | IDP-13 | Secret refs + tofu wiring (no secrets in git) | Standing refs-only rule |
+| HIST-IDP-14-kxtest-dual-provider-rehearsal | IDP-14 | kx-test dual-provider rehearsal (non-prod) | #64 not cutover |
+| HIST-IDP-15-evidence-pack-k01-k20 | IDP-15 | Evidence pack: K01–K20 under chosen modes | Mapping ≠ PASS |
+| HIST-IDP-A-cognito-only-happy-path | IDP-A | Cognito-only happy path (default) | Reconstructed pre–FINAL-001 |
+| HIST-IDP-B-keycloak-only-happy-path | IDP-B | Keycloak-only happy path (non-prod) | Reconstructed pre–FINAL-001 |
+| HIST-IDP-C-coexistence-both-issuers | IDP-C | Coexistence: both issuers trusted | Reconstructed pre–FINAL-001 |
+| HIST-IDP-D-reject-invalid-mode-transition | IDP-D | Reject invalid mode transition | Reconstructed pre–FINAL-001 |
+| HIST-IDP-E-no-silent-failover | IDP-E | No silent failover on auth failure | Reconstructed pre–FINAL-001 |
+| HIST-IDP-F-canonical-bind-no-autolink | IDP-F | Canonical bind without email/phone auto-link | Reconstructed pre–FINAL-001 |
+| HIST-IDP-G-permission-deny-product-supers | IDP-G | Permission deny for product supers on IdP mutate | Reconstructed pre–FINAL-001 |
+| HIST-IDP-H-migration-dry-run-default | IDP-H | Migration dry-run only by default | Reconstructed pre–FINAL-001 |
+| HIST-IDP-I-migration-apply-founder | IDP-I | Migration apply requires founder + permission | Reconstructed pre–FINAL-001 |
+| HIST-IDP-J-rollback-cognito-primary | IDP-J | Rollback keeps Cognito primary | Reconstructed pre–FINAL-001 |
+| HIST-IDP-K-mfa-stepup-privileged-pool | IDP-K | MFA step-up works on privileged pool | Reconstructed pre–FINAL-001 |
+| HIST-IDP-L-evidence-k-suite | IDP-L | Evidence: K-suite under mode under test | Reconstructed pre–FINAL-001 |
+| HIST-SEC-02-admin-operation-inventory | SEC-02 | Admin operation inventory and fitness gates | #217 inventory/fitness |
+| HIST-SEC-03-cs-assignment-scoped-markets | SEC-03 | Customer Success assignment-scoped markets | #211 markets helper |
+| HIST-SEC-06-legacy-broad-retirement | SEC-06 | Legacy broad retirement (`NX-CC-LEGACY-BROAD`) | Still EXTERNAL / unflipped |
+| HIST-SEC-07-cognito-mfa-break-glass-holder | SEC-07 | Cognito MFA / Break Glass holder proof | **BLOCKED_FOUNDER** |
+| HIST-FIN-01-billing-read-contracts | FIN-01 | Cross-vertical billing read contracts | Shorter pre–FINAL-001 phrasing |
+| HIST-FIN-03-live-money-gate-d | FIN-03 | Live money / Gate D | Still EXTERNAL (PSP) |
+| HIST-OPS-01-cs-authenticated-ui | OPS-01 | Customer Success Center authenticated UI | #216 CS UI |
+| HIST-OPS-04-jit-pam-lifecycle | OPS-04 | JIT PAM lifecycle (API+UI) | **CLOSED** on tip |
+| HIST-OPS-05-kill-switches | OPS-05 | Kill switches (shell + finer) | **CLOSED** on tip |
+| HIST-OPS-06-admin-search-audit | OPS-06 | Admin search + audit center | **CLOSED** on tip |
+| HIST-OPS-07-platform-health-compliance | OPS-07 | Platform health + compliance hubs | **CLOSED** on tip |
+| HIST-ENT-01-customer-success-center-api | ENT-01 | Customer Success Center API | #197 BUILT flag OFF |
+| HIST-ENT-02-cms-publish-depth | ENT-02 | CMS publish depth (+ CS UI alias OPS-01) | #219 CMS |
+| HIST-ENT-05-cms-content-hub-links | ENT-05 | CMS / content hub links | **CLOSED** |
+| HIST-ENT-06-trusted-migration-approval | ENT-06 | Trusted migration approval apply path | Live apply EXTERNAL |
+| HIST-ENT-07-per-seat-eg-countries | ENT-07 | Per-seat EG countries (+ second market) | EG DEPLOYED_TEST |
+| HIST-ENT-08-enterprise-depth-shells | ENT-08 | Enterprise depth shells (insurance CC, etc.) | OPEN / PARTIAL |
+| HIST-UX-01-cc-shell-workspaces | UX-01 | Control Center shell / workspaces / AR+EN | **CLOSED** / tip Deployed lineage |
+| HIST-UX-02-idp-migration-operator-ux | UX-02 | IdP / migration operator UX | Tracks IDP-05 |
+
+---
+
+*End of executable backlog. Update rows when PRs merge; never invent green CI. FINAL-001 titles: do not redefine canonical IDs with conflicting titles.*
