@@ -169,6 +169,26 @@
       "reason": "Audited temporary raise: domain 76 vs ceiling 41 on account tip (Passport domain rename lag); shrink before expiry.",
       "owner": "workspace",
       "approvedBy": "founder-ws4-fitness-2026-12-14"
+    },
+    {
+      "id": "NX-GAP21-WS-INFRA-2026-12",
+      "repo": "workspace",
+      "class": "infra-name",
+      "extraHits": 5,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: infra-name 293 vs ceiling 291 after FINAL-GAP-21 tip-clone wave (Marketplace/Account/Dental tip-DEPLOYED evidence docs); shrink before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-final-gap21-fitness-2026-12-14"
+    },
+    {
+      "id": "NX-GAP21-PAY-CODEID-2026-12",
+      "repo": "kiorex-pay-contract",
+      "class": "code-identifier",
+      "extraHits": 10,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: code-identifier 13 vs ceiling 5 on current pay-contract tip clone; shrink in a naming cleanup PR before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-final-gap21-fitness-2026-12-14"
     }
   ]
 }

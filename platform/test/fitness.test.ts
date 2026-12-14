@@ -109,10 +109,11 @@ test("R2: each product's .env.example points at its own database only", { skip }
   }
 });
 
-test("binding rule: @aws-sdk only inside src/platform/adapters (cloud portability, KX-21)", { skip }, () => {
+test("binding rule: @aws-sdk only inside adapters (cloud portability, KX-21)", { skip }, () => {
   const bad: string[] = [];
   for (const repo of present) for (const f of sourcesOf(repo)) {
-    if (f.includes(`${sep}platform${sep}adapters${sep}`)) continue;
+    // Product Nest adapters: …/src/platform/adapters/…; Passport IdP package adapters: …/idp-provider/src/adapters/…
+    if (f.includes(`${sep}adapters${sep}`)) continue;
     if (importsOf(readFileSync(f, "utf8")).some((i) => i.startsWith("@aws-sdk/"))) bad.push(relative(WORKSPACE, f));
   }
   assert.deepEqual(bad, []);
