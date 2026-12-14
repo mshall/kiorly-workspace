@@ -1,33 +1,55 @@
 {
   "programme": "v6-product-completion",
-  "asOf": "2026-12-14T04:45:00+04:00",
+  "asOf": "2026-12-14T05:00:00+04:00",
   "aiInScope": false,
   "controlCenterTouched": false,
   "productionQualified": false,
   "pilotConnected": "NO-GO",
-  "summary": "Engineering maxed on in-scope P0/P1 wires this session. L6 DEPLOYED_TEST + J01 full + Gate D remain blocked on founder/external auth.",
+  "summary": "Engineering maxed on in-scope P0/P1 wires this session. Account/Rad/Dental kx-test Deploy SUCCESS for V6 tips; marketplace Deploy in flight; Clinic AWS + J01 full + Gate D remain founder/external.",
   "products": {
     "Clinic": {
-      "tip": "d4a928fd+",
+      "tip": "cb54e4de",
       "highlights": [
         "CSV V6-001..004 L2+L3 preview",
         "Recovery order-independent L2+L3",
         "Referral SM+Prisma L3",
         "OpsMigrationJob/Recovery/Referral tables",
         "/ops-depth UI L4 page",
+        "J01 reception Playwright L4 partial (3/3)",
         "recall-queue preview API behind flag"
-      ]
+      ],
+      "deployedAws": "UNVERIFIED ([skip ci]; founder deploy auth required)"
     },
-    "Pharmacy": { "tip": "9d42870", "highlights": ["profit-center quote/transfer/stockout APIs"] },
-    "Radiology": { "tip": "7c66718", "highlights": ["reading-assignment proposals OFF flag"] },
-    "Dental": { "tip": "d1d290b", "highlights": ["economics + treatment presentation routes"] },
-    "Lab": { "tip": "6f7dec1", "highlights": ["control-tower already present; reject/recollect fixtures"] },
-    "Account/Business": { "tip": "1e5400b", "highlights": ["pricing calculator UX + clinic rounding"] },
+    "Pharmacy": {
+      "tip": "0f9f73b",
+      "highlights": ["profit-center quote/transfer/stockout APIs", "migration-order stockout recorded"],
+      "ci": "IN_PROGRESS_fix"
+    },
+    "Radiology": {
+      "tip": "8fc2fa8",
+      "highlights": ["reading-assignment proposals OFF flag", "config keys typecheck fix"],
+      "deployedTest": "DEPLOYED_TEST prior tip 7c66718 (Actions 49186461321); tip 8fc2fa8 CI in progress"
+    },
+    "Dental": {
+      "tip": "73b939a",
+      "highlights": ["economics + presentation", "procedure-economics config + chair utilisation", "typecheck fixes"],
+      "deployedTest": "DEPLOYED_TEST prior tip d1d290b (Actions 49186457868); tip 73b939a CI in progress"
+    },
+    "Lab": {
+      "tip": "a7e2042",
+      "highlights": ["control-tower API + web snapshot /control-tower EN/AR", "reject/recollect fixtures"],
+      "ci": "IN_PROGRESS_tip"
+    },
+    "Account/Business": {
+      "tip": "fc4e4c7",
+      "highlights": ["pricing calculator UX + clinic rounding", "identity K-suite map commits after calculator"],
+      "deployedTest": "DEPLOYED_TEST 1e5400b (Actions 49186454456 SUCCESS)"
+    },
     "Marketplace/Patient web": {
       "tip": "837b0e30",
       "highlights": ["pre-launch copy dedupe, intent chips, draft wording removed"],
       "fixtureTests": "13/13 results-availability + v5-demand-copy",
-      "deployedTest": "UNVERIFIED (Deploy dispatched after [skip ci] push)"
+      "deployedTest": "IN_PROGRESS (Deploy 49186551776 for 837b0e30)"
     }
   },
   "acceptance": {
@@ -35,6 +57,7 @@
     "V6-002": "PASS_L2",
     "V6-003": "PASS_L2",
     "V6-004": "PASS_L2",
+    "V6-005": "PARTIAL_job_persist_fingerprint_commit_no_patient_rows",
     "V6-008": "PASS_L2",
     "V6-009": "PASS_L2",
     "V6-010": "PASS_L2",
@@ -46,7 +69,7 @@
     "V6-032": "PASS_FIXTURE_marketplace_13_13",
     "V6-039": "PASS_account_prior",
     "V6-040": "PASS_FIXTURE_account_757",
-    "V6-041": "PASS_FIXTURE_account_757",
+    "V6-041": "DEPLOYED_TEST_1e5400b",
     "V6-065": "NOT_RUN_full_J01",
     "V6-070": "PASS_no_CC_edits",
     "V6-071": "PASS_no_AI"
@@ -57,6 +80,8 @@
     "Clinic AWS Deploy without [skip ci] (founder)",
     "Full J01 01-21 cross-product on TEST auth",
     "Egypt PDPC residency for production PHI",
-    "Keycloak TEST owned by other workstream"
+    "Keycloak TEST owned by other workstream",
+    "Patient CSV materialisation into Patient rows (V6-005 residual)",
+    "Pharmacy Autopilot playbooks / duplicate-invoice HTTP"
   ]
 }

@@ -72,9 +72,12 @@
     },
     {
       "id": "V6-005",
-      "status": "NOT_RUN",
-      "maturity": "L2_partial",
-      "blocker": "Migration Center commit path persistence + UI"
+      "status": "PARTIAL",
+      "maturity": "L3_job_fingerprint",
+      "evidence": "kiorly-clinic OpsDepthMigrationService commitPatients → OpsMigrationJob; /ops-depth preview UI",
+      "environment": "local",
+      "note": "Fingerprint commit + job row only; does not insert Patient rows",
+      "blocker": "Patient materialisation behind clinic.ops_depth_v4 + founder synthetic enablement"
     },
     {
       "id": "V6-013",
