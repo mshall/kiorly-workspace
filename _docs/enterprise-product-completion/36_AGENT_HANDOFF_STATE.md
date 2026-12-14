@@ -47,9 +47,9 @@
 
 ## Immediate Wave 0/1 priorities
 
-1. Capability register + maturity matrix scaffolding
-2. Patient CSV materialisation (Clinic Migration Center)
-3. Synthetic TEST flag enable for `clinic.ops_depth_v4`
+1. Capability register + maturity matrix scaffolding — **08_PRODUCT_DEPTH_MATRIX.md** (Agent 4)
+2. Patient CSV materialisation (Clinic Migration Center) — **BUILT / FIXTURE_TESTED** (`feat/enterprise-migration-patients`; see **11_MIGRATION_CENTER_REPORT.md**)
+3. Synthetic TEST flag enable for `clinic.ops_depth_v4` — **kx-e2e-org.seed** + doc in report § Agent 10
 4. ~~J01 01–21 TEST harness execution plan + first runnable steps~~ → **BUILT** (`23_J01_CONNECTED_JOURNEY.md`, `24_ENTERPRISE_E2E_MATRIX.json`); **blocked** on `SMOKE_*` / KX E2E secret for PASS rows
 5. Financial order-independence / revenue recovery verification
 6. Vertical CI green → merge → kx-test deploy where pending
