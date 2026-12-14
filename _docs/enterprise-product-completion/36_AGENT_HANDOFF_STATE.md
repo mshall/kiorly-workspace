@@ -28,7 +28,7 @@
 | 4 | Clinic + Dental | LAUNCHED |
 | 5 | Pharmacy, inventory, procurement | LAUNCHED |
 | 6 | Laboratory + Radiology | ACTIVE — §28/§29 FIXTURE_TESTED slices on feat branches |
-| 7 | Nursing, workforce, home healthcare | LAUNCHED |
+| 7 | Nursing, workforce, home healthcare | DELIVERED (PR open) |
 | 8 | Patient experience, CRM, business websites | **DELIVERED (14 Dec)** — V6 web on `main` (`837b0e30`); search prefs [PR #235](https://github.com/mshall/kiorly-marketplace/pull/235); CRM [PR #190](https://github.com/mshall/kiorly-clinic/pull/190); business calc `1e5400b` **FIXTURE_TESTED**; reports `18_` / `19_` |
 | 9 | Interoperability, data governance, integrations | DELIVERED (MPI lineage + interop scaffolds; flags OFF) |
 | 10 | E2E, reliability, release verification | ACTIVE — J01 matrix + TEST plan (`23_`, `24_`, `27_`, `scripts/j01-aws-test-plan.sh`) |
@@ -53,6 +53,14 @@
 4. ~~J01 01–21 TEST harness execution plan + first runnable steps~~ → **BUILT** (`23_J01_CONNECTED_JOURNEY.md`, `24_ENTERPRISE_E2E_MATRIX.json`); **blocked** on `SMOKE_*` / KX E2E secret for PASS rows
 5. Financial order-independence / revenue recovery verification
 6. Vertical CI green → merge → kx-test deploy where pending
+
+## Agent 9 delivery (2026-12-14)
+
+- Clinic branches: `feat/enterprise-mpi`, `feat/enterprise-interoperability` (stacked PRs).
+- Reports: `17_INTEROPERABILITY_REPORT.md`, `28_DATA_GOVERNANCE_REPORT.md`.
+- Flags: `clinic.enterprise_mpi`, `clinic.enterprise_interop` (launch-locked OFF).
+- MPI: `PatientMergeLineage`, review queue API, controlled demographics-only unmerge.
+- Interop: HL7 ADT + DICOM MWL synthetic adapters; webhook JSON schemas v1.0.0 (not partner-certified).
 
 ## Hard rules (all agents)
 
