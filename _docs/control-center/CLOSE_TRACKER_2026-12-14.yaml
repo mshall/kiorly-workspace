@@ -61,10 +61,14 @@ items:
     owner_ws: WS1
     maps_to: "SEC-01 / AZ-L"
     status: IN_PROGRESS
-    evidence: BUILT
+    evidence: FIXTURE_TESTED
     evidence_refs:
       - "https://github.com/mshall/kiorly-marketplace/pull/254"
       - "merge ccca95f71fd22c800c21e36fd9f4b019f44a0999"
+      - "https://github.com/mshall/kiorly-account/pull/77"
+      - "https://github.com/mshall/kiorly-marketplace/pull/261"
+      - "account 202b1c1 / marketplace 9bfa131c FINAL-GAP-04 OPEN"
+    note: "FINAL-GAP-04: Passport workforce_role_assignments SoR + marketplace prefers structuredAssignments; projection not authz authority. Awaiting PR CI / merge; tip-DEPLOYED_TEST not claimed."
   - id: CLOSE-003
     title: "Full-dimensional ABAC"
     owner_ws: WS1
@@ -113,12 +117,14 @@ items:
     owner_ws: WS2
     maps_to: "IDP-02 / IDP-06"
     status: IN_PROGRESS
-    evidence: tip-DEPLOYED_TEST
+    evidence: FIXTURE_TESTED
     evidence_refs:
       - "https://github.com/mshall/kiorly-account/pull/72"
       - "merge 23aad33eb17b5fcaa4f0dde02e8f3b8922c96cc7"
       - "tip 2ad7f5ca (contains #72) ci 49279619200 Deploy 49280968270"
-    note: "PR #72: CLOSE-008 partial — runtime persistence wired; authoritative structured assignments still seat-derived."
+      - "https://github.com/mshall/kiorly-account/pull/77"
+      - "account 202b1c1 FINAL-GAP-04 OPEN — vitest workforce+seats 24/24"
+    note: "FINAL-GAP-04 (#77 OPEN): durable workforce_role_assignments SoR; JWT from ACTIVE rows; MAPR/seat writers; reconcile fail-closed. Residual seat-derived authz closed in code (FIXTURE_TESTED). Not tip-DEPLOYED_TEST until #77 merges + Deploy."
   - id: CLOSE-009
     title: "UNSPECIFIED_IN_REPO"
     owner_ws: WS2

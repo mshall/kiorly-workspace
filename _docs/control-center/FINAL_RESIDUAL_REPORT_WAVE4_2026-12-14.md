@@ -29,7 +29,7 @@ _Add further FINAL-GAP-NN rows in Wave 4 as residuals are discovered. Do not inv
 | Band | Status summary |
 |---|---|
 | CLOSE-001..007 (WS1) | **IN_PROGRESS** — MERGED on marketplace tip; tip Deploy blocked by FINAL-GAP-01 |
-| CLOSE-008..016 (WS2) | **IN_PROGRESS** — Account tip-`DEPLOYED_TEST` (`2ad7f5ca`); acceptance / IDP-B..L incomplete; CLOSE-009/010 titles remain `UNSPECIFIED_IN_REPO` |
+| CLOSE-008..016 (WS2) | **IN_PROGRESS** — Account tip-`DEPLOYED_TEST` (`2ad7f5ca`); CLOSE-008 residual (structured SoR) **FIXTURE_TESTED** on FINAL-GAP-04 account [#77](https://github.com/mshall/kiorly-account/pull/77) / marketplace [#261](https://github.com/mshall/kiorly-marketplace/pull/261) OPEN (not tip-merged); acceptance / IDP-B..L incomplete; CLOSE-009/010 titles remain `UNSPECIFIED_IN_REPO` |
 | CLOSE-017..022 (WS3) | **IN_PROGRESS** — MERGED; tip Deploy blocked by FINAL-GAP-01 |
 | CLOSE-023..027 (WS5) | **IN_PROGRESS** — MERGED; tip Deploy blocked by FINAL-GAP-01 |
 | CLOSE-028..036 (WS4) | **IN_PROGRESS** — #246 MERGED as tip `44b96657`; tip Deploy blocked by FINAL-GAP-01 |
