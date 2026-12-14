@@ -1,0 +1,55 @@
+# 37 — Mandate 14 Dec 2026 evidence index
+
+**Programme:** KIORLY | ENTERPRISE PRODUCT COMPLETION AND VERIFICATION  
+**Assessment baseline:** 14 December 2026  
+**Owner run:** Cloud agent batch 1 (discovery + P0.03/P0.04 financial regressions)  
+**SoT companions:** `03_ENTERPRISE_CAPABILITY_REGISTER.json`, `24_ENTERPRISE_E2E_MATRIX.json`, `38_MANDATE_14DEC_EVIDENCE_INDEX.json`
+
+## Rules
+
+- Extend existing enterprise matrices; do not invent a parallel programme folder.
+- Status vocabulary: `PASS | FAIL | SKIPPED | BLOCKED | NOT_RUN | N/A` plus maturity labels `BUILT | FIXTURE_TESTED | DEPLOYED_TEST | UNVERIFIED | …`.
+- Highest proven L-level recorded per row (L1–L7). Disabled ≠ GA. Sandbox ≠ live.
+- Exclusions (leave untouched): AI features, Control Center, production / Huawei cutovers, seventh vertical.
+
+## Discovery snapshot (batch 1)
+
+| Area | Finding |
+|---|---|
+| Historical PRs (clinic 188–207 wave, pharmacy 28, lab 22, radiology 25, dental 27, account 64) | All **MERGED** on GitHub; account #64 Keycloak packaging merged with cutover **OFF** |
+| Cores / J01 | Live only in `kiorly-clinic` (`financial-integrity.core.ts`, `recovery-queue.core.ts`, `csv-import.core.ts`, `scripts/j01-*`) |
+| AWS TEST hosts | `service-url-registry.yaml` — clinics/pharmacies/labs/radiology/dental/nurse + `test.kiorly.com` / `business.test.kiorly.com` |
+| Prior E2E matrix | `24_ENTERPRISE_E2E_MATRIX.json` — J01 mostly NOT_RUN/BLOCKED; J01.01 PASS on older tip |
+
+## Batch 1 outcomes
+
+| ID | Outcome | Highest L | Evidence |
+|---|---|---|---|
+| P0.03 equal-version money conflict | **PASS** (FIXTURE_TESTED) | L2 | Clinic fix: `EQUAL_VERSION_DIVERGENT_PAYLOAD`; tests R04-EQUAL-VERSION* |
+| P0.04 currency reject / separation | **PASS** (FIXTURE_TESTED) | L2 | `assertPostableCurrency`; R02b-* tests |
+| P0.01 J01.01–21 AWS TEST | **NOT_RUN** this batch | — | Needs kx-e2e secrets + `J01_ALLOW_SYNTHETIC_WRITES=1` |
+| P0.02 J02–J04 | **NOT_RUN** | — | Drivers mostly stubs |
+| Wave 1b obligationMinor persist | **NOT_RUN** | L2→L3 gap | See `09_FINANCIAL_INTEGRITY_REPORT.md` |
+
+## Exact commands (financial)
+
+```bash
+cd apps/api && node --import tsx --test \
+  src/enterprise/financial-integrity-r01-r04.node.test.ts \
+  src/enterprise/financial-integrity.node.test.ts \
+  src/ops-depth/recovery-queue.node.test.ts \
+  src/ops-depth/ops-depth-recovery-fold.node.test.ts
+```
+
+Result (batch 1): **30/30 pass**.
+
+## Next command for resume
+
+1. Open/merge Clinic PR for equal-version + currency guards (branch `cursor/enterprise-completion-14dec-c31f`).
+2. Run `bash scripts/j01-aws-test-plan.sh journey` against AWS TEST with authorised e2e secrets (no fabricated PASS).
+3. Additive Prisma `obligationMinor` / `obligationVoided` on `OpsRecoveryOpportunity` (Wave 1b).
+4. Replace SKIPPED J01 product drivers with executable assertions; enable `J01_STRICT=1` in release CI lane when green.
+
+## Rollback
+
+Clinic core change is pure fold semantics (quarantine conflicts instead of lexicographic money pick). Revert the PR commit to restore prior fold. No migrations in batch 1.
