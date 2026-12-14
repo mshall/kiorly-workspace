@@ -176,6 +176,7 @@ P0 (reconciled 8 Dec 2026 in Final Product Depth): **G-P0-01 / G-P0-02 / G-P0-03
 
 ## 12. Decisions and sessions log (newest first; details in the files named)
 
+- **14 Dec 2026 — V6 P1 patient web search (marketplace `837b0e30`, [skip ci]).** Closed-market search on `test.kiorly.com`: one availability strip + action-only prelaunch panel (no repeated body/subtitle), removed `صياغة مقترحة` / “Proposed wording” from notify marketing copy; specialty+area chips stay visible and echo in notify confirmation. **FIXTURE_TESTED** `results-availability.test.tsx` + `v5-demand-copy.test.ts` (**13/13**). **UNVERIFIED** on kx-test until Deploy. AI / Control Center **not** touched.
 - **14 Dec 2026 — OPS-01 Customer Success Center Ops UI (marketplace branch, no PR).** `cursor/cc-ops01-cs-ui-1a69` **`82bf2a45`** (+ SEC-03 `a895fc19` / #211). Business workspace routes `/control-center/customer-success` (+ org detail). Flag OFF. Vitest FIXTURE_TESTED. Handoff + matrix note only — not tip-merged.
 - **14 Dec 2026 — V6 Wave 1 started (Clinic P0 L2 FIXTURE_TESTED).** Folder `_docs/v6-product-completion/`. CSV + recovery order + referral state fixes in Clinic; **17/17** local. CC excluded. Not L6 / no production.
 
