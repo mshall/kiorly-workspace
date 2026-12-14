@@ -9,7 +9,7 @@
 
 - **Cognito remains the default** identity provider.
 - **No forced Keycloak cutover.**
-- Account [#64](https://github.com/mshall/kiorly-account/pull/64) stays **OPEN/CONFLICTING** — packaging harvest only; **do not merge as cutover**.
+- Account [#64](https://github.com/mshall/kiorly-account/pull/64) packaging **MERGED** tip `2ad7f5ca` tip-`DEPLOYED_TEST` — cutover **OFF**; Cognito remains default; **do not** treat as live Keycloak cutover.
 - Status fields use **evidence labels only** (see vocabulary below). Never claim `DEPLOYED_TEST` / `ENABLED` / `SIGNED_IN_VERIFIED` without tip evidence in the matrix.
 
 ## Evidence status vocabulary (allowed)
@@ -67,23 +67,23 @@ Statuses below are **definition-time programme status** for the canonical meanin
 | OPS-01 | Complete Customer Success Center | IN_PROGRESS |
 | OPS-02 | Product Adoption Analytics | IN_PROGRESS |
 | OPS-03 | Renewal and Retention Management | IN_PROGRESS |
-| OPS-04 | Organization, Facility and Branch Registry | NOT_STARTED |
-| OPS-05 | Patient Account Administration | NOT_STARTED |
-| OPS-06 | Enterprise Support and Unified Operations | NOT_STARTED |
-| OPS-07 | Marketplace and Business Administration | NOT_STARTED |
+| OPS-04 | Organization, Facility and Branch Registry | IN_PROGRESS |
+| OPS-05 | Patient Account Administration | IN_PROGRESS |
+| OPS-06 | Enterprise Support and Unified Operations | IN_PROGRESS |
+| OPS-07 | Marketplace and Business Administration | IN_PROGRESS |
 
 ## ENT (ENT-01..08)
 
 | ID | Title (exact) | Status |
 |---|---|---|
-| ENT-01 | Marketing and Growth Center | NOT_STARTED |
+| ENT-01 | Marketing and Growth Center | IN_PROGRESS |
 | ENT-02 | Enterprise Content Management System | IN_PROGRESS |
 | ENT-03 | Unified Reporting Center | IN_PROGRESS |
 | ENT-04 | Generalized Secure Export Framework | IN_PROGRESS |
-| ENT-05 | Compliance Center | NOT_STARTED |
-| ENT-06 | Platform Health and Incident Operations | NOT_STARTED |
-| ENT-07 | Custom Roles and Access Reviews | NOT_STARTED |
-| ENT-08 | Configuration, Feature Flags and Approval Governance | NOT_STARTED |
+| ENT-05 | Compliance Center | IN_PROGRESS |
+| ENT-06 | Platform Health and Incident Operations | IN_PROGRESS |
+| ENT-07 | Custom Roles and Access Reviews | IN_PROGRESS |
+| ENT-08 | Configuration, Feature Flags and Approval Governance | IN_PROGRESS |
 
 ## UX (UX-01..02)
 
@@ -134,12 +134,12 @@ Full acceptance text (what each IDP-A..L must prove): [`ACCEPTANCE_AZ_IDP_CANONI
 | AZ-O | Secure Export | PARTIAL | CLOSE-027 |
 | AZ-P | Customer Success Lifecycle | IN_PROGRESS | CLOSE-021 |
 | AZ-Q | CMS Publishing Lifecycle | IN_PROGRESS | CLOSE-024 |
-| AZ-R | Marketing Campaign Lifecycle | NOT_STARTED | CLOSE-032 |
-| AZ-S | Compliance Case Lifecycle | NOT_STARTED | CLOSE-033 |
+| AZ-R | Marketing Campaign Lifecycle | IN_PROGRESS | CLOSE-032 |
+| AZ-S | Compliance Case Lifecycle | IN_PROGRESS | CLOSE-033 |
 | AZ-T | Support SLA Lifecycle | PARTIAL | CLOSE-030 |
 | AZ-U | Scheduled Reporting | IN_PROGRESS | CLOSE-026 |
-| AZ-V | Platform Incident Recovery | NOT_STARTED | CLOSE-034 |
-| AZ-W | Custom Role Lifecycle | NOT_STARTED | CLOSE-035 |
+| AZ-V | Platform Incident Recovery | IN_PROGRESS | CLOSE-034 |
+| AZ-W | Custom Role Lifecycle | IN_PROGRESS | CLOSE-035 |
 | AZ-X | Subscription and Entitlement Lifecycle | PARTIAL | CLOSE-017 |
 | AZ-Y | Identity Provider Compatibility | NOT_STARTED | CLOSE-016 |
 | AZ-Z | Cross-Vertical Operational Independence | PARTIAL | CLOSE-037 |

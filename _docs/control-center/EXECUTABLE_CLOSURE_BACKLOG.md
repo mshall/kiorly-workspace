@@ -3,7 +3,7 @@
 **Status of this file:** executable residual backlog for the Control Center programme after the residual PR wave closed.  
 **Where this file and [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md) disagree on tip/CI/Deploy facts, the matrix wins after re-verify; where either disagrees with code, code wins.**  
 **Canonical ID → title meanings (FINAL-001):** [`CANONICAL_REQUIREMENTS.md`](./CANONICAL_REQUIREMENTS.md) (+ [`CANONICAL_REQUIREMENTS.yaml`](./CANONICAL_REQUIREMENTS.yaml)). Tip/CI evidence tables in this file remain owned by matrix refresh / PR [#167](https://github.com/mshall/kiorly-workspace/pull/167) — do **not** wipe them when remapping titles; historical alternate meanings live under `HIST-*` (see §HIST below).  
-**Verified:** 14 Dec 2026 ~09:44 Europe/Madrid (UTC+1) — matrix **refresh 126**: Marketplace tip **`ca526a30` tip-`DEPLOYED_TEST`** — tip CI [`49241204670`](https://github.com/mshall/kiorly-marketplace/actions/runs/49241204670) **SUCCESS** + Deploy [`49245085024`](https://github.com/mshall/kiorly-marketplace/actions/runs/49245085024) **SUCCESS** (#229 MERGED; **flag OFF**). Prior tip **`ec4d2766` tip-`DEPLOYED_TEST`**. Workspace #170 MERGED tip **`ffe031d3`**; evidence follow-up [#171](https://github.com/mshall/kiorly-workspace/pull/171) rebased onto `ffe031d3`. Clinic/Pharmacy/Lab/Account tip-`DEPLOYED_TEST`. Never #64; FINAL-016 held. **WS6** [`WS6_RELEASE_QUALIFICATION_2026-12-14.md`](./WS6_RELEASE_QUALIFICATION_2026-12-14.md). FINAL-001 [#168](https://github.com/mshall/kiorly-workspace/pull/168) **MERGED**.
+**Verified:** 14 Dec 2026 ~14:08 Europe/Madrid (CET) — matrix **refresh 127 (FINAL-GAP-21)**: Marketplace tip **`44b96657` BUILT** (#246 WS4 MERGED) — tip CI [`49280130621`](https://github.com/mshall/kiorly-marketplace/actions/runs/49280130621) **FAILURE** (`siteCfg`) → **FINAL-GAP-01 IN_PROGRESS**; Deploy skipped. Newest tip-`DEPLOYED_TEST` **`ca526a30`**. Account tip **`2ad7f5ca` tip-`DEPLOYED_TEST`** (#64 packaging; cutover OFF). Clinic **`df24cc24` tip-`DEPLOYED_TEST`**. FINAL-016 held. Wave 4 residual: [`FINAL_RESIDUAL_REPORT_WAVE4_2026-12-14.md`](./FINAL_RESIDUAL_REPORT_WAVE4_2026-12-14.md). **WS6** [`WS6_RELEASE_QUALIFICATION_2026-12-14-R2.md`](./WS6_RELEASE_QUALIFICATION_2026-12-14-R2.md). **Not** `PRODUCTION_QUALIFIED` / 9.9.
 **Companion:** [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md) (authoritative tip ledger + R/MP/SUP rows).
 **CLOSE-037 (14 Dec 2026 ~14:00 UTC+4):** A–Z and IDP-A..L now carry the exact founder Final Runtime Integration definitions from [`ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md`](./ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md) (§8, §2). The former "P–Z unspecified / reconstructed" placeholders are withdrawn. CLOSE-001..047 status: [`CLOSE_TRACKER_2026-12-14.yaml`](./CLOSE_TRACKER_2026-12-14.yaml). Integrity: `platform/test/acceptance-az-idp-integrity.test.ts`.
 
@@ -12,7 +12,7 @@
 **Residual Control Center marketplace PR wave CLOSED ≠ programme complete.**  
 Master Prompt / Final Directive / A–Z / Multi-IdP work remains open. Do **not** claim `PRODUCTION_QUALIFIED`, 9.9, or PASS without evidence.
 
-**Founder architecture (13 Dec 2026 — supersedes Keycloak-only cutover):** support **both** AWS Cognito and self-hosted Keycloak; **no forced cutover**; **Kiorly Passport** remains the branded governance layer; canonical identities stay independent of provider `sub`. Account [#64](https://github.com/mshall/kiorly-account/pull/64) stays **OPEN/CONFLICTING** — harvest packaging only; do **not** merge as mandatory cutover.
+**Founder architecture (13 Dec 2026 — supersedes Keycloak-only cutover):** support **both** AWS Cognito and self-hosted Keycloak; **no forced cutover**; **Kiorly Passport** remains the branded governance layer; canonical identities stay independent of provider `sub`. Account [#64](https://github.com/mshall/kiorly-account/pull/64) packaging **MERGED** tip `2ad7f5ca` tip-`DEPLOYED_TEST` — cutover **OFF**; do **not** treat as live Keycloak cutover.
 
 ## Evidence vocabulary
 
@@ -145,18 +145,18 @@ A row may list its **current** gate and the **target** gate to close.
 | OPS-01 | Complete Customer Success Center | CANONICAL | P1 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
 | OPS-02 | Product Adoption Analytics | CANONICAL | P1 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
 | OPS-03 | Renewal and Retention Management | CANONICAL | P1 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
-| OPS-04 | Organization, Facility and Branch Registry | CANONICAL | P0 | NOT_STARTED | ENGINEERING incomplete | marketplace |
-| OPS-05 | Patient Account Administration | CANONICAL | P0 | NOT_STARTED | ENGINEERING incomplete | marketplace |
-| OPS-06 | Enterprise Support and Unified Operations | CANONICAL | P1 | NOT_STARTED | ENGINEERING incomplete | marketplace |
-| OPS-07 | Marketplace and Business Administration | CANONICAL | P1 | NOT_STARTED | ENGINEERING incomplete | marketplace |
-| ENT-01 | Marketing and Growth Center | CANONICAL | P1 | NOT_STARTED | ENGINEERING incomplete | marketplace |
+| OPS-04 | Organization, Facility and Branch Registry | CANONICAL | P0 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
+| OPS-05 | Patient Account Administration | CANONICAL | P0 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
+| OPS-06 | Enterprise Support and Unified Operations | CANONICAL | P1 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
+| OPS-07 | Marketplace and Business Administration | CANONICAL | P1 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
+| ENT-01 | Marketing and Growth Center | CANONICAL | P1 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
 | ENT-02 | Enterprise Content Management System | CANONICAL | P1 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
 | ENT-03 | Unified Reporting Center | CANONICAL | P2 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
 | ENT-04 | Generalized Secure Export Framework | CANONICAL | P2 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
-| ENT-05 | Compliance Center | CANONICAL | P2 | NOT_STARTED | ENGINEERING incomplete | marketplace |
-| ENT-06 | Platform Health and Incident Operations | CANONICAL | P0 | NOT_STARTED | ENGINEERING incomplete | account + marketplace |
-| ENT-07 | Custom Roles and Access Reviews | CANONICAL | P1 | NOT_STARTED | ENGINEERING incomplete | account |
-| ENT-08 | Configuration, Feature Flags and Approval Governance | CANONICAL | P2 | NOT_STARTED | ENGINEERING incomplete | marketplace |
+| ENT-05 | Compliance Center | CANONICAL | P2 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
+| ENT-06 | Platform Health and Incident Operations | CANONICAL | P0 | IN_PROGRESS | ENGINEERING incomplete | account + marketplace |
+| ENT-07 | Custom Roles and Access Reviews | CANONICAL | P1 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
+| ENT-08 | Configuration, Feature Flags and Approval Governance | CANONICAL | P2 | IN_PROGRESS | ENGINEERING incomplete | marketplace |
 | UX-01 | Complete authenticated administrative workflows | CANONICAL | P0 | NOT_STARTED | ENGINEERING incomplete | marketplace |
 | UX-02 | Enterprise tables, forms and responsive design | CANONICAL | P1 | NOT_STARTED | ENGINEERING incomplete | account + marketplace |
 | AZ-A..AZ-Z | A–Z business acceptance (Final Runtime Integration directive; [`ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md`](./ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md)) | CANONICAL | P0 | IN_PROGRESS (0/26 complete) | see §8 | marketplace + account + verticals |
@@ -491,7 +491,7 @@ A row may list its **current** gate and the **target** gate to close.
 | Domain | Keycloak packaging |
 | Owner | Passport |
 | Dependencies | IDP-01..04; account #64 harvest only |
-| Existing implementation | Prior RECONSTRUCTED kx-test dual-provider rehearsal → `HIST-IDP-14-kxtest-dual-provider-rehearsal`. Soft Keycloak packaging on #64 (OPEN/CONFLICTING — **not** cutover merge). |
+| Existing implementation | Prior RECONSTRUCTED kx-test dual-provider rehearsal → `HIST-IDP-14-kxtest-dual-provider-rehearsal`. Soft Keycloak packaging on #64 **MERGED** tip `2ad7f5ca` tip-`DEPLOYED_TEST` (cutover **OFF** — **not** live cutover). |
 | Exact remaining defect | Existing Keycloak work incomplete; must not force cutover. |
 | Required change | Complete Keycloak packaging/ops readiness under Cognito-default programme; harvest #64 without merging as cutover. |
 | Acceptance criteria | Keycloak work complete for independent operation path; Cognito remains default; #64 not mandatory cutover. |
@@ -742,12 +742,12 @@ A row may list its **current** gate and the **target** gate to close.
 | OPS-01 | Complete Customer Success Center | P1 | Concurrent [#216](https://github.com/mshall/kiorly-marketplace/pull/216) `70d7f5e3`: authenticated Customer Success Center UI (portfolio/health/org/renewals/tasks/reports); flag OFF; includes SEC-03 markets helper. **Prior MATRIX_CROSSWALK** "Operations queues board" (#143) remains **CLOSED on tip** | **IN_PROGRESS** | ENGINEERING_COMPLETE |
 | OPS-02 | Product Adoption Analytics | P1 | Concurrent [#223](https://github.com/mshall/kiorly-marketplace/pull/223) **`c3d3594c`**: adoption analytics (operational metadata/event envelopes; no clinical copies / invented dates); flag `CONTROL_CENTER_PRODUCT_ADOPTION_ENABLED` default **OFF** (CS flag also **OFF**). **Prior MATRIX_CROSSWALK** approvals inbox (#156/#204) remains **CLOSED on tip** | **IN_PROGRESS** (CI pending; not Deployed) | ENGINEERING_COMPLETE |
 | OPS-03 | Renewal and Retention Management | P1 | Concurrent [#220](https://github.com/mshall/kiorly-marketplace/pull/220) **`393a5957`**: renewal/retention contracts + CS renewals API/UI; flag `CONTROL_CENTER_RENEWAL_RETENTION_ENABLED` default **OFF**. PR `ci` [`49187206569`](https://github.com/mshall/kiorly-marketplace/actions/runs/49187206569) **FAILURE** (ops EmptyState props). **Prior MATRIX_CROSSWALK** ticket ABAC/hard-block (#182/#192/#209) remains **CLOSED on tip** | **IN_PROGRESS** (CI **FAILURE**; not Deployed) | ENGINEERING_COMPLETE |
-| OPS-04 | Organization, Facility and Branch Registry | P0 | Canonical meaning (FINAL-001). Prior JIT PAM lifecycle → `HIST-OPS-04-jit-pam-lifecycle` (**CLOSED** on tip #139/#166/#201/#203/#207) | **NOT_STARTED** | ENGINEERING incomplete |
-| OPS-05 | Patient Account Administration | P0 | Canonical meaning (FINAL-001). Prior kill switches → `HIST-OPS-05-kill-switches` (**CLOSED** on tip #186/#208) | **NOT_STARTED** | ENGINEERING incomplete |
-| OPS-06 | Enterprise Support and Unified Operations | P1 | Canonical meaning (FINAL-001). Prior admin search + audit → `HIST-OPS-06-admin-search-audit` (**CLOSED** on tip #151/#154) | **NOT_STARTED** | ENGINEERING incomplete |
-| OPS-07 | Marketplace and Business Administration | P1 | Canonical meaning (FINAL-001). Prior health + compliance hubs → `HIST-OPS-07-platform-health-compliance` (**CLOSED** on tip #180) | **NOT_STARTED** | ENGINEERING incomplete |
+| OPS-04 | Organization, Facility and Branch Registry | P0 | Canonical meaning (FINAL-001). Prior JIT PAM lifecycle → `HIST-OPS-04-jit-pam-lifecycle` (**CLOSED** on tip #139/#166/#201/#203/#207). WS4 #246 enterprise-ops registry **BUILT** flag OFF | **IN_PROGRESS** | ENGINEERING incomplete (FINAL-GAP-01 blocks tip Deploy) |
+| OPS-05 | Patient Account Administration | P0 | Canonical meaning (FINAL-001). Prior kill switches → `HIST-OPS-05-kill-switches` (**CLOSED** on tip #186/#208). WS4 #246 patient-account domain **BUILT** flag OFF | **IN_PROGRESS** | ENGINEERING incomplete (FINAL-GAP-01) |
+| OPS-06 | Enterprise Support and Unified Operations | P1 | Canonical meaning (FINAL-001). Prior admin search + audit → `HIST-OPS-06-admin-search-audit` (**CLOSED** on tip #151/#154). WS4 #246 support depth **BUILT** | **IN_PROGRESS** | ENGINEERING incomplete (FINAL-GAP-01) |
+| OPS-07 | Marketplace and Business Administration | P1 | Canonical meaning (FINAL-001). Prior health + compliance hubs → `HIST-OPS-07-platform-health-compliance` (**CLOSED** on tip #180). WS4 #246 trust & safety **BUILT** flag OFF | **IN_PROGRESS** | ENGINEERING incomplete (FINAL-GAP-01) |
 
-Residual MATRIX_CROSSWALK OPS hubs remain CLOSED on tip under **HIST-OPS-04..07**. Canonical OPS-04..07 are **NOT_STARTED**. Final Directive **OPS-01** + **OPS-02** + **OPS-03** + SEC-01/03/04/05 + IDP-05 remain **IN_PROGRESS** until merge + tip Deploy (tip evidence tables unchanged).
+Residual MATRIX_CROSSWALK OPS hubs remain CLOSED on tip under **HIST-OPS-04..07**. Canonical OPS-04..07 are **IN_PROGRESS** (WS4 #246 MERGED; tip Deploy blocked by FINAL-GAP-01).
 
 ---
 
@@ -755,14 +755,14 @@ Residual MATRIX_CROSSWALK OPS hubs remain CLOSED on tip under **HIST-OPS-04..07*
 
 | ID | Title | Pri | Existing | Remaining | Status | Gate | External |
 |---|---|---|---|---|---|---|---|
-| ENT-01 | Marketing and Growth Center | P1 | Canonical meaning (FINAL-001). Prior CS Center API → `HIST-ENT-01-customer-success-center-api` (#197 BUILT flag OFF) | Marketing/Growth Center not started under this ID | **NOT_STARTED** | ENGINEERING incomplete | — |
+| ENT-01 | Marketing and Growth Center | P1 | Canonical meaning (FINAL-001). Prior CS Center API → `HIST-ENT-01-customer-success-center-api` (#197 BUILT flag OFF) | WS4 #246 Marketing/Growth domain **BUILT** flag OFF; campaign acceptance unproven | **IN_PROGRESS** | ENGINEERING incomplete | — |
 | ENT-02 | Enterprise Content Management System | P1 | CMS [#219](https://github.com/mshall/kiorly-marketplace/pull/219) **`11f1f1c4`** (flag `CONTROL_CENTER_CMS_PUBLISH_ENABLED` OFF; supersedes `1bfb7f61`). Prior CS UI alias → OPS-01 / HIST | CMS not on `main`; CI **IN_PROGRESS**; **not Deployed** | **IN_PROGRESS** | ENGINEERING_COMPLETE | none |
 | ENT-03 | Unified Reporting Center | P2 | Concurrent [#222](https://github.com/mshall/kiorly-marketplace/pull/222) **`0e760feb`**: reporting catalogue + saved/scheduled views over existing SoRs (no warehouse); flag `CONTROL_CENTER_REPORTING_ENABLED` OFF. **Prior MATRIX_CROSSWALK** exec dashboard (#147+#206) remains **CLOSED on tip** | Not on `main`; CI **IN_PROGRESS**; **not Deployed** | **IN_PROGRESS** | ENGINEERING_COMPLETE | flag enable = founder |
 | ENT-04 | Generalized Secure Export Framework | P2 | Same [#222](https://github.com/mshall/kiorly-marketplace/pull/222) **`0e760feb`**: secure export framework depth with auth revalidation. **Prior MATRIX_CROSSWALK** commercial simulate (#144) remains **CLOSED on tip** (SIMULATED by design) | Not on `main`; CI **IN_PROGRESS**; **not Deployed** | **IN_PROGRESS** | ENGINEERING_COMPLETE | flag enable = founder |
-| ENT-05 | Compliance Center | P2 | Canonical meaning (FINAL-001). Prior CMS hub links → `HIST-ENT-05-cms-content-hub-links` (**CLOSED**) | Compliance Center depth | **NOT_STARTED** | ENGINEERING incomplete | none |
-| ENT-06 | Platform Health and Incident Operations | P0 | Canonical meaning (FINAL-001). Prior trusted migration apply → `HIST-ENT-06-trusted-migration-approval` (live apply still EXTERNAL) | Platform health / incident ops under this ID | **NOT_STARTED** | ENGINEERING incomplete | founder for HIST live apply |
-| ENT-07 | Custom Roles and Access Reviews | P1 | Canonical meaning (FINAL-001). Prior per-seat EG countries → `HIST-ENT-07-per-seat-eg-countries` (EG DEPLOYED_TEST; SA/AE EXTERNAL) | Custom roles + access reviews | **NOT_STARTED** | ENGINEERING incomplete | founder second market under HIST |
-| ENT-08 | Configuration, Feature Flags and Approval Governance | P2 | Canonical meaning (FINAL-001). Prior enterprise shells → `HIST-ENT-08-enterprise-depth-shells` | Config / flags / approval governance depth | **NOT_STARTED** | ENGINEERING incomplete | counsel for insurance under HIST |
+| ENT-05 | Compliance Center | P2 | Canonical meaning (FINAL-001). Prior CMS hub links → `HIST-ENT-05-cms-content-hub-links` (**CLOSED**) | WS4 #246 Compliance Center **BUILT** flag OFF | **IN_PROGRESS** | ENGINEERING incomplete | none |
+| ENT-06 | Platform Health and Incident Operations | P0 | Canonical meaning (FINAL-001). Prior trusted migration apply → `HIST-ENT-06-trusted-migration-approval` (live apply still EXTERNAL) | WS4 #246 incidents domain **BUILT** flag OFF | **IN_PROGRESS** | ENGINEERING incomplete | founder for HIST live apply |
+| ENT-07 | Custom Roles and Access Reviews | P1 | Canonical meaning (FINAL-001). Prior per-seat EG countries → `HIST-ENT-07-per-seat-eg-countries` (EG DEPLOYED_TEST; SA/AE EXTERNAL) | WS4 #246 access-governance **BUILT** flag OFF | **IN_PROGRESS** | ENGINEERING incomplete | founder second market under HIST |
+| ENT-08 | Configuration, Feature Flags and Approval Governance | P2 | Canonical meaning (FINAL-001). Prior enterprise shells → `HIST-ENT-08-enterprise-depth-shells` | WS4 #246 governed-action / config hand-offs **BUILT** flag OFF | **IN_PROGRESS** | ENGINEERING incomplete | counsel for insurance under HIST |
 
 ---
 
@@ -800,12 +800,12 @@ Residual MATRIX_CROSSWALK OPS hubs remain CLOSED on tip under **HIST-OPS-04..07*
 | O | Secure Export | PARTIAL | Export modules + TTL export exist; no shared durable artifact storage | Authorized scoped rows and fields, shared durable storage, download authorization, expiration, revocation, offboarding denial, audit | CLOSE-027 (WS5) | ENGINEERING_COMPLETE |
 | P | Customer Success Lifecycle | IN_PROGRESS | CS Center API/UI BUILT flag OFF (#197, #216) | Onboarding, activation, actual standalone product adoption, customer health, account ownership, tasks, escalation, renewal, reporting | CLOSE-020/021/022 (WS3) | ENGINEERING_COMPLETE |
 | Q | CMS Publishing Lifecycle | IN_PROGRESS | CMS publish (#219) + public consumer JSON (#229) BUILT flag OFF | Draft, preview, approval, automatic scheduled publication, actual public website rendering, cache invalidation, version history, rollback | CLOSE-023/024 (WS5) | ENGINEERING_COMPLETE |
-| R | Marketing Campaign Lifecycle | NOT_STARTED | Growth Engine is a reuse candidate only | Campaign configuration, approval, scheduling, synthetic conversion attribution, budget visibility where supported, performance reporting, completion; no unapproved real campaigns | CLOSE-032 (WS4) | ENGINEERING_COMPLETE |
-| S | Compliance Case Lifecycle | NOT_STARTED | Licence badges only | Credential issue → compliance case → assignment → evidence → decision → restriction → reverification → restoration → audit | CLOSE-033 (WS4) | ENGINEERING_COMPLETE |
+| R | Marketing Campaign Lifecycle | IN_PROGRESS | WS4 #246 Growth/Marketing domain BUILT flag OFF; synthetic campaign acceptance unproven | Campaign configuration, approval, scheduling, synthetic conversion attribution, budget visibility where supported, performance reporting, completion; no unapproved real campaigns | CLOSE-032 (WS4) | ENGINEERING_COMPLETE |
+| S | Compliance Case Lifecycle | IN_PROGRESS | WS4 #246 Compliance Center BUILT flag OFF; full case lifecycle unproven | Credential issue → compliance case → assignment → evidence → decision → restriction → reverification → restoration → audit | CLOSE-033 (WS4) | ENGINEERING_COMPLETE |
 | T | Support SLA Lifecycle | PARTIAL | Marketplace #231 queue SLA from priority age MERGED | Ticket creation, assignment, priority, SLA calculation, escalation, resolution, reopening, reporting | CLOSE-030 (WS4) | ENGINEERING_COMPLETE |
 | U | Scheduled Reporting | IN_PROGRESS | Reporting center BUILT; no automatic scheduler | Saved report → automatic authorized schedule → scoped generation → durable storage → download → revocation → audit | CLOSE-025/026 (WS5) | ENGINEERING_COMPLETE |
-| V | Platform Incident Recovery | NOT_STARTED | Platform health hubs (`HIST-OPS-07`) only | Actual isolated operational failure → incident visibility → ownership → approved recovery → recovery result → audit + timeline | CLOSE-034 (WS4) | ENGINEERING_COMPLETE |
-| W | Custom Role Lifecycle | NOT_STARTED | — | Role creation, permissions, scoped assignment, approval, actual authorized action, actual unauthorized denial, revocation, access review | CLOSE-035 (WS4) | ENGINEERING_COMPLETE |
+| V | Platform Incident Recovery | IN_PROGRESS | WS4 #246 incidents domain BUILT flag OFF; isolated recovery drill unproven | Actual isolated operational failure → incident visibility → ownership → approved recovery → recovery result → audit + timeline | CLOSE-034 (WS4) | ENGINEERING_COMPLETE |
+| W | Custom Role Lifecycle | IN_PROGRESS | WS4 #246 access-governance BUILT flag OFF; end-to-end role lifecycle unproven | Role creation, permissions, scoped assignment, approval, actual authorized action, actual unauthorized denial, revocation, access review | CLOSE-035 (WS4) | ENGINEERING_COMPLETE |
 | X | Subscription and Entitlement Lifecycle | PARTIAL | Clinic subscriptions PARTIAL; vertical entitlement gating BUILT | Activation, entitlement provisioning, plan changes, renewal, approved cancellation, authoritative billing projection, historical preservation | CLOSE-017 (WS3) | ENGINEERING_COMPLETE |
 | Y | Identity Provider Compatibility | NOT_STARTED | IDP-A PARTIAL only; IDP-B..L NOT_STARTED | Provider-independent authentication contract proven with actual provider acceptance evidence from IDP-A through IDP-L | CLOSE-008..016 (WS2) | ENGINEERING_COMPLETE |
 | Z | Cross-Vertical Operational Independence | PARTIAL | Clinic / Pharmacy / Lab standalone tip-`DEPLOYED_TEST`; Dental / Radiology UNVERIFIED this refresh; no failure-isolation drill | Representative standalone + connected workflows across applicable verticals; failure or suspension in one product does not disable unrelated products | CLOSE-037 (WS6) + CLOSE-020 | ENGINEERING_COMPLETE |
@@ -856,7 +856,7 @@ Source: `kiorly-account` `config/identity-k-suite.json` @ tip `0738b8e4` (**CI_V
 8. **Pharmacy tip-`DEPLOYED_TEST`** — tip **`8a6c0270`** (#29; CI `49201748360` + Deploy `49203523133` SUCCESS)
 9. **Clinic tip-`DEPLOYED_TEST`** — tip **`aa64ccd4`** (#197 MERGED; Deploy `49204282852` SUCCESS). Account/Lab tip-`DEPLOYED_TEST`
 10. **IDP-15 / K01–K20 live** — hosted evidence — `OPEN` (partially EXTERNAL)
-11. **SEC-06 / SEC-07 / IDP-10 / FIN-03 / ENT-06 live apply** — genuine **EXTERNAL_APPROVAL_REQUIRED** (not eng excuses); #64 stays **OPEN/CONFLICTING** (not cutover); `LEGACY_BROAD` **not** flipped
+11. **SEC-06 / SEC-07 / IDP-10 / FIN-03 / ENT-06 live apply** — genuine **EXTERNAL_APPROVAL_REQUIRED** (not eng excuses); #64 packaging **MERGED** tip `2ad7f5ca` tip-`DEPLOYED_TEST` (cutover **OFF** — not live Keycloak); `LEGACY_BROAD` **not** flipped; **FINAL-GAP-01** marketplace tip CI `siteCfg` red
 
 ---
 

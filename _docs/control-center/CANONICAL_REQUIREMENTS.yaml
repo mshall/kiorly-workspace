@@ -13,7 +13,7 @@ updated: "2026-12-14"
 notes:
   - Cognito remains the default identity provider.
   - No forced Keycloak cutover.
-  - Account PR #64 stays OPEN/CONFLICTING — packaging harvest only; do not merge as cutover.
+  - Account PR #64 packaging MERGED tip 2ad7f5ca tip-DEPLOYED_TEST; cutover OFF; do not treat as live Keycloak cutover.
   - Tip/CI/Deploy facts live in CLOSURE_MATRIX.md / EXECUTABLE_CLOSURE_BACKLOG.md evidence tables (PR #167 owns tip advances); this file owns titles/meanings only.
   - CLOSE-037 — A–Z (AZ-A..AZ-Z) and IDP-A..L titles are copied verbatim from ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md (Founder Control Center Final Runtime Integration directive, 14 Dec 2026). P–Z are specified there; they are not placeholders.
   - Never reinterpret an acceptance scenario to match easier existing functionality. Pre-directive A–O names stay under HIST-AZ-* only.
@@ -161,25 +161,25 @@ requirements:
   - id: OPS-04
     title: Organization, Facility and Branch Registry
     family: OPS
-    status: NOT_STARTED
+    status: IN_PROGRESS
   - id: OPS-05
     title: Patient Account Administration
     family: OPS
-    status: NOT_STARTED
+    status: IN_PROGRESS
   - id: OPS-06
     title: Enterprise Support and Unified Operations
     family: OPS
-    status: NOT_STARTED
+    status: IN_PROGRESS
   - id: OPS-07
     title: Marketplace and Business Administration
     family: OPS
-    status: NOT_STARTED
+    status: IN_PROGRESS
 
   # ENT-01..08
   - id: ENT-01
     title: Marketing and Growth Center
     family: ENT
-    status: NOT_STARTED
+    status: IN_PROGRESS
   - id: ENT-02
     title: Enterprise Content Management System
     family: ENT
@@ -195,19 +195,19 @@ requirements:
   - id: ENT-05
     title: Compliance Center
     family: ENT
-    status: NOT_STARTED
+    status: IN_PROGRESS
   - id: ENT-06
     title: Platform Health and Incident Operations
     family: ENT
-    status: NOT_STARTED
+    status: IN_PROGRESS
   - id: ENT-07
     title: Custom Roles and Access Reviews
     family: ENT
-    status: NOT_STARTED
+    status: IN_PROGRESS
   - id: ENT-08
     title: Configuration, Feature Flags and Approval Governance
     family: ENT
-    status: NOT_STARTED
+    status: IN_PROGRESS
 
   # UX-01..02
   - id: UX-01
@@ -359,12 +359,12 @@ requirements:
   - id: AZ-R
     title: Marketing Campaign Lifecycle
     family: AZ
-    status: NOT_STARTED
+    status: IN_PROGRESS
     close: CLOSE-032
   - id: AZ-S
     title: Compliance Case Lifecycle
     family: AZ
-    status: NOT_STARTED
+    status: IN_PROGRESS
     close: CLOSE-033
   - id: AZ-T
     title: Support SLA Lifecycle
@@ -379,12 +379,12 @@ requirements:
   - id: AZ-V
     title: Platform Incident Recovery
     family: AZ
-    status: NOT_STARTED
+    status: IN_PROGRESS
     close: CLOSE-034
   - id: AZ-W
     title: Custom Role Lifecycle
     family: AZ
-    status: NOT_STARTED
+    status: IN_PROGRESS
     close: CLOSE-035
   - id: AZ-X
     title: Subscription and Entitlement Lifecycle

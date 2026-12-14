@@ -29,7 +29,7 @@
 | FA-07 | Approve enabling Control Center feature flags (CMS publish, reporting, CS, adoption) on pilot | Live behaviour change for real tenants | CLOSE-020..027 `DEPLOYED_TEST` with flag OFF | — | `ENABLED` labels | WAITING_ENGINEERING |
 | FA-08 | Approve any real (non-synthetic) marketing campaign activation | Spend + external communication | CLOSE-032 (AZ-R synthetic) | — | Live campaigns only | WAITING_ENGINEERING |
 | FA-09 | Second-market (non-EG) activation | Market launch decision | CLOSE-003 (AZ-I synthetic regional proof) | — | Live second market only (AZ-I does not wait) | WAITING_ENGINEERING |
-| FA-10 | Account [#64](https://github.com/mshall/kiorly-account/pull/64) Keycloak cutover decision | Production identity provider change | IDP-A..L green; CLOSE-011..016 | — | Any cutover (none planned; Cognito remains default) | HELD (do not merge) |
+| FA-10 | Account [#64](https://github.com/mshall/kiorly-account/pull/64) Keycloak **live cutover** decision | Production identity provider change | IDP-A..L green; CLOSE-011..016 | Packaging **MERGED** tip `2ad7f5ca` tip-`DEPLOYED_TEST` (ci [`49279619200`](https://github.com/mshall/kiorly-account/actions/runs/49279619200) / Deploy [`49280968270`](https://github.com/mshall/kiorly-account/actions/runs/49280968270)); cutover remains **OFF** (`defaultForNewInstalls=cognito`) | Any **live** cutover (none planned; Cognito remains default) | HELD (packaging shipped; do **not** enable live Keycloak cutover) |
 
 ## Explicitly **not** founder items (engineering — do not move here)
 

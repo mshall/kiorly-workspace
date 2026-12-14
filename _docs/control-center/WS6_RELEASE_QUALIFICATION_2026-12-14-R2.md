@@ -10,15 +10,17 @@
 
 ## Tips observed at this refresh
 
+> **FINAL-GAP-21 tip revalidation (14 Dec 2026 ~14:08 Europe/Madrid):** supersedes the earlier R2 tip table below for tip/CI/Deploy facts. A–Z / IDP / K status tables in this file are unchanged (still 0 complete).
+
 | Repo | `main` tip | CI | Deploy to kx-test | Label |
 |---|---|---|---|---|
-| `kiorly-workspace` | `c68b187b` ([#173](https://github.com/mshall/kiorly-workspace/pull/173) CLOSE-037 MERGED) | [`49259018344`](https://github.com/mshall/kiorly-workspace/actions/runs/49259018344) SUCCESS | n/a (docs) | **CI_VERIFIED** |
-| `kiorly-marketplace` | `66ed3225` (#244 R11/R12 web) | [`49256461065`](https://github.com/mshall/kiorly-marketplace/actions/runs/49256461065) **in progress** | [`49256471018`](https://github.com/mshall/kiorly-marketplace/actions/runs/49256471018) **skipped** (waits for CI) | **BUILT** (tip-`CI_VERIFIED` pending) |
+| `kiorly-workspace` | `c68b187b` ([#173](https://github.com/mshall/kiorly-workspace/pull/173) CLOSE-037 MERGED; later tip includes handoff merges) | [`49259018344`](https://github.com/mshall/kiorly-workspace/actions/runs/49259018344) SUCCESS | n/a (docs) | **CI_VERIFIED** |
+| `kiorly-marketplace` | `44b96657` ([#246](https://github.com/mshall/kiorly-marketplace/pull/246) WS4 CLOSE-028..036 MERGED; contains WS1/WS3/WS5 CLOSE merges) | [`49280130621`](https://github.com/mshall/kiorly-marketplace/actions/runs/49280130621) **FAILURE** (`Duplicate identifier 'siteCfg'`) | skipped | **BUILT** — **FINAL-GAP-01 IN_PROGRESS** (not tip-`DEPLOYED_TEST`) |
 | `kiorly-marketplace` (prior) | `ca526a30` (#229) | [`49241204670`](https://github.com/mshall/kiorly-marketplace/actions/runs/49241204670) SUCCESS | [`49245085024`](https://github.com/mshall/kiorly-marketplace/actions/runs/49245085024) SUCCESS | last tip-`DEPLOYED_TEST` |
-| `kiorly-account` | `568abab5` (#71 R13 site) | [`49256449117`](https://github.com/mshall/kiorly-account/actions/runs/49256449117) SUCCESS | [`49257969957`](https://github.com/mshall/kiorly-account/actions/runs/49257969957) SUCCESS | tip-`DEPLOYED_TEST` |
-| `kiorly-account` (prior) | `6b3df396` (#70 WS2) | [`49198598851`](https://github.com/mshall/kiorly-account/actions/runs/49198598851) SUCCESS | [`49199927880`](https://github.com/mshall/kiorly-account/actions/runs/49199927880) SUCCESS | last tip-`DEPLOYED_TEST` |
+| `kiorly-account` | `2ad7f5ca` ([#64](https://github.com/mshall/kiorly-account/pull/64) packaging MERGED; cutover OFF; contains [#72](https://github.com/mshall/kiorly-account/pull/72)) | [`49279619200`](https://github.com/mshall/kiorly-account/actions/runs/49279619200) SUCCESS | [`49280968270`](https://github.com/mshall/kiorly-account/actions/runs/49280968270) SUCCESS | tip-`DEPLOYED_TEST` |
+| `kiorly-clinic` | `df24cc24` | Deploy to AWS | [`49279950391`](https://github.com/mshall/kiorly-clinic/actions/runs/49279950391) SUCCESS | tip-`DEPLOYED_TEST` |
 
-No `close/ws1..ws5` PR exists yet in any Kiorly repo at this refresh (checked `gh pr list --search head:close/` across marketplace, account, clinic, pharmacy, lab, dental, radiology, workspace). Nothing from CLOSE-001..036 is merged; every row stays **IN_PROGRESS**.
+CLOSE-001..036 code has **MERGED** (WS1–WS5 `close/*` PRs) but every CLOSE row stays **IN_PROGRESS** — tip marketplace Deploy blocked by FINAL-GAP-01; acceptance evidence incomplete; CLOSE-009/010 / CLOSE-038..047 titles remain `UNSPECIFIED_IN_REPO`.
 
 ## Held / non-negotiable gates
 
@@ -27,7 +29,7 @@ No `close/ws1..ws5` PR exists yet in any Kiorly repo at this refresh (checked `g
 | Gate D / live Pay / PSP | **OPEN** / **BLOCKED_FOUNDER** | Live money only. Scenario **F** sandbox engineering is **not** blocked by this gate |
 | Live feature flags (CMS publish, reporting, adoption, CS) | **OFF** | No enablement in this refresh |
 | `CONTROL_CENTER_LEGACY_BROAD_WORKSPACE` live env flip | Exception **ON** on kx-test; founder sign-off pending | Scenario **D** must still be proven with legacy broad disabled in an isolated test env (engineering) |
-| Account [#64](https://github.com/mshall/kiorly-account/pull/64) Keycloak cutover | **OPEN / DIRTY** — held unmerged | Not a cutover merge |
+| Account [#64](https://github.com/mshall/kiorly-account/pull/64) Keycloak cutover | Packaging **MERGED** tip `2ad7f5ca` tip-`DEPLOYED_TEST`; cutover **OFF** | Not a live cutover; Cognito remains default |
 | Cognito privileged MFA holder UAT | **BLOCKED_FOUNDER** | [COGNITO_MFA_PILOT_RUNBOOK.md](./COGNITO_MFA_PILOT_RUNBOOK.md) |
 | Live R-17 role migration on real holders | **BLOCKED_FOUNDER** | Scenario **M** isolated synthetic migration is engineering (CLOSE-001) |
 
@@ -56,12 +58,12 @@ Evidence column lists what exists today; evidence gathered against pre-directive
 | O | Secure Export | **PARTIAL** | Export modules + TTL export exist; no shared durable artifact storage | CLOSE-027 (WS5) |
 | P | Customer Success Lifecycle | **IN_PROGRESS** | CS Center API/UI BUILT flag OFF (#197, #216) | CLOSE-020/021/022 (WS3) |
 | Q | CMS Publishing Lifecycle | **IN_PROGRESS** | CMS publish (#219) + public consumer JSON (#229) BUILT flag OFF | CLOSE-023/024 (WS5) |
-| R | Marketing Campaign Lifecycle | **NOT_STARTED** | Growth Engine is a reuse candidate only | CLOSE-032 (WS4) |
-| S | Compliance Case Lifecycle | **NOT_STARTED** | Licence badges only | CLOSE-033 (WS4) |
-| T | Support SLA Lifecycle | **PARTIAL** | Marketplace #231 queue SLA from priority age MERGED | CLOSE-030 (WS4) |
+| R | Marketing Campaign Lifecycle | **IN_PROGRESS** | WS4 #246 enterprise-ops Growth/Marketing domain **BUILT** flag OFF; synthetic campaign acceptance unproven | CLOSE-032 (WS4) |
+| S | Compliance Case Lifecycle | **IN_PROGRESS** | WS4 #246 Compliance Center tables/API **BUILT** flag OFF; full case lifecycle unproven | CLOSE-033 (WS4) |
+| T | Support SLA Lifecycle | **PARTIAL** | Marketplace #231 queue SLA from priority age MERGED; WS4 #246 support depth on tip | CLOSE-030 (WS4) |
 | U | Scheduled Reporting | **IN_PROGRESS** | Reporting center BUILT; no automatic scheduler | CLOSE-025/026 (WS5) |
-| V | Platform Incident Recovery | **NOT_STARTED** | Platform health hubs (`HIST-OPS-07`) only | CLOSE-034 (WS4) |
-| W | Custom Role Lifecycle | **NOT_STARTED** | — | CLOSE-035 (WS4) |
+| V | Platform Incident Recovery | **IN_PROGRESS** | WS4 #246 incidents domain **BUILT** flag OFF; isolated recovery drill unproven | CLOSE-034 (WS4) |
+| W | Custom Role Lifecycle | **IN_PROGRESS** | WS4 #246 access-governance **BUILT** flag OFF; end-to-end role lifecycle unproven | CLOSE-035 (WS4) |
 | X | Subscription and Entitlement Lifecycle | **PARTIAL** | Clinic subscriptions PARTIAL; vertical entitlement gating BUILT | CLOSE-017 (WS3) |
 | Y | Identity Provider Compatibility | **NOT_STARTED** | IDP-A PARTIAL only; IDP-B..L NOT_STARTED | CLOSE-008..016 (WS2) |
 | Z | Cross-Vertical Operational Independence | **PARTIAL** | Clinic / Pharmacy / Lab standalone tip-`DEPLOYED_TEST`; Dental / Radiology UNVERIFIED this refresh; no failure-isolation drill | CLOSE-037 (WS6) + CLOSE-020 |
@@ -130,8 +132,9 @@ Source `kiorly-account` `config/identity-k-suite.json`; Account [#66](https://gi
 
 ## Remaining programme gaps (engineering unless stated)
 
-1. Marketplace A–O harness (`control-center-ao.ts`) still uses pre-directive names / predicates and has no P–Z suites — rename + executable P–Z suites (CLOSE-037 follow-up, marketplace).
-2. Integrated journeys B, P, Q, U, X, Z have no end-to-end test anywhere.
-3. R, S, V, W are `NOT_STARTED` (WS4 CLOSE-032..035).
-4. IDP-B..L need an isolated Keycloak + Cognito test environment with synthetic accounts (WS2 CLOSE-011..016).
-5. Founder-only: Gate D live money, live `LEGACY_BROAD=false`, Cognito holder MFA UAT, live R-17 apply — tracked in [`FOUNDER_ACTION_REGISTER_2026-12-14.md`](./FOUNDER_ACTION_REGISTER_2026-12-14.md).
+1. **FINAL-GAP-01** — marketplace tip `44b96657` CI FAILURE (`Duplicate identifier 'siteCfg'`); Deploy skipped until green tip Deploy ([`FINAL_RESIDUAL_REPORT_WAVE4_2026-12-14.md`](./FINAL_RESIDUAL_REPORT_WAVE4_2026-12-14.md)).
+2. Marketplace A–O harness (`control-center-ao.ts`) still uses pre-directive names / predicates and has no P–Z suites — rename + executable P–Z suites (CLOSE-037 follow-up, marketplace).
+3. Integrated journeys B, P, Q, U, X, Z have no end-to-end test anywhere.
+4. R, S, V, W canonical lifecycles incomplete vs acceptance (WS4 CLOSE-032..035 MERGED as code **BUILT**; acceptance still open).
+5. IDP-B..L need isolated provider acceptance evidence (WS2 CLOSE-011..016 packaging ≠ PASS).
+6. Founder-only: Gate D live money, live `LEGACY_BROAD=false`, Cognito holder MFA UAT, live R-17 apply, live Keycloak cutover — tracked in [`FOUNDER_ACTION_REGISTER_2026-12-14.md`](./FOUNDER_ACTION_REGISTER_2026-12-14.md).
