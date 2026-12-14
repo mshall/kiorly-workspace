@@ -44,7 +44,7 @@
 | MPI | #194 MPI + interop | **MERGED** `70282272` (#193 recovered in same stack) |
 | MIG | #195 migration + R05–R07 | **MERGED** `983398a0` |
 | J01 | #200 `scripts/j01-aws-test-plan.sh` | **MERGED** `b37f6278` — **BUILT** orchestrator; **UNVERIFIED** AWS TEST journey ([J01](060be21e-2fb4-4918-b17f-07267c9a930c): needs `/kx/test/e2e` creds + `J01_ALLOW_SYNTHETIC_WRITES=1`; radiology/dental/nurse readiness gaps on TEST) |
-| UX | Marketplace + Business public UX R11–R15 | RUNNING |
+| UX | Marketplace + Business public UX R11–R15 | **error** [UX](61bd510c-da8c-4057-8a5c-fda074735842) (model limit); wave largely **CLOSED** per `18_PATIENT_EXPERIENCE_REPORT.md` / `19_PROVIDER_EXPERIENCE_REPORT.md` + marketplace **#235**; optional: TEST HTML spot-check + T24 Playwright |
 | VERT | Pharmacy/Radiology/Lab/Dental CI+deploy | **error** [VERT](5dcde73d-ae21-474b-b898-636c9db4a98f) (model limit); orchestrator merged **kiorly-dental#29** (e2e GA flags, CI green); pharmacy OpenAPI fix on main; radiology e2e — verify `main` |
 | ORGUI | #201 enterprise org UI + refund policy hook (`clinic.enterprise_org` OFF) | **MERGED** `c40163b2` (CI green `49257620402`; no Prisma/seed — flag OFF) |
 | ORCH | Merge order, deploy verify, evidence | ACTIVE |

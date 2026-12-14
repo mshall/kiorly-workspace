@@ -16,7 +16,7 @@
 | Competing CTAs on landing (closed market) | **CLOSED** | Single hero notice (`hero-launch-notice`); footer CTA follows `resolveLandingNotice`; `landing.spec.ts` |
 | Fake testimonials / AI / Control Center | **N/A (excluded)** | Not touched |
 
-**Deploy:** Patient marketplace fixes on `main` (`92424682` tip includes `837b0e30`). Search-prefs PR pending merge for TEST redeploy.
+**Deploy:** Patient marketplace fixes on `main` (`92424682` tip includes `837b0e30`). Search prefs shipped via marketplace PR **#235** (merged this wave); live TEST HTML spot-check still **UNVERIFIED**.
 
 ## Patient CRM (Clinic)
 
