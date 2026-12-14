@@ -25,7 +25,7 @@
 | Scope doc | `j01-reception-browser-scope.node.test.ts` | `kiorly-clinic/apps/api/src/marketplace/` | FIXTURE_TESTED |
 | V6 acceptance pointer | `ACCEPTANCE_V6_WAVE1.json` (`V6-013`, `V6-014`, `V6-065`) | `kiorex-v2/_docs/v6-product-completion/` | V6-065 **NOT_RUN** on TEST |
 | V5 ledger rows | `V5-J01-01` … `V5-J01-21` | `kiorex-v2/_docs/v5-pilot-2026-12-13/coverage-ledger.json` | Historical **UNVERIFIED** |
-| Runnable TEST runner | `scripts/j01-aws-test-plan.sh` | `kiorly-clinic` | See below |
+| Runnable TEST runner | `scripts/j01-aws-test-plan.sh` + `scripts/j01/*.sh` | `kiorly-clinic` | **BUILT** (orchestrator, PR below); AWS TEST run **UNVERIFIED** without synthetic creds |
 
 ## J01 step definitions (01–21)
 
@@ -78,6 +78,42 @@ Source: V5 coverage ledger + V4 matrix (`_docs/v4-product-integration-2026-12-13
 - Kiorly Home `https://app.test.kiorly.com/signin` → `200`
 - Kiorex platform `https://api.test.kiorex.com/api/v1/health/ready` → `200`
 - `GET /api/v1/ops-depth/status` without auth → `401` (route exists; auth required)
+
+## J01 orchestrator command matrix (14 Dec 2026, branch `feat/enterprise-j01-orchestration`)
+
+Rule: each step prints `PASS | FAIL | SKIPPED`. **SKIPPED = not executed, never PASS.** Verdict is `INCOMPLETE` while any step is SKIPPED (`J01_STRICT=1` makes SKIPPED exit non-zero). One `X-Correlation-Id` root per run; `X-Request-Id` = `<root>.<step>`; server echo is recorded per step (`echoed=yes|no`), not assumed. Reports: `$TMPDIR/<correlation>/steps.jsonl`.
+
+| Command | Scope | Needs |
+|---------|-------|-------|
+| `smoke` | `/health/ready` (+ `cicd-post-deploy-smoke.sh` if `SMOKE_*` + AWS CLI) — **not** the journey | none for ready probe |
+| `smoke-extended` | former limited `all`: smoke + `ops-depth/status` + list appointments | synthetic login |
+| `journey` | J01.01–J01.21 | synthetic login; `J01_ALLOW_SYNTHETIC_WRITES=1` for write steps |
+| `j01-full` (= `all`) | smoke + journey + nursing / enterprise-org / financial-recon, one correlation id | same |
+| `clinic` | J01.07–J01.17 only | same |
+| `dental` `pharmacy` `lab` `radiology` `nursing` | real readiness probe + SKIPPED connected-slice stub | none (probe) |
+| `enterprise-org` | authenticated `ops-depth/status` + SKIPPED org slice | synthetic login |
+| `financial-recon` | read-only `daily-close/preview` + SKIPPED close/export slice | synthetic login |
+| `playwright-local` | J01.09 spec on **localhost demo seed only** (labelled LOCAL) | local stack |
+
+Per-step executability:
+
+| Step | Status in orchestrator | Blocker |
+|------|------------------------|---------|
+| J01.01 | SKIPPED | Passport patient token + driver (none in Clinic repo) |
+| J01.02 | SKIPPED (surface probe recorded in detail) | content assertion not implemented |
+| J01.03–J01.06 | SKIPPED | kiorex-v2 `03-booking-golden.e2e.ts` + kx-test HMAC secrets + patient token |
+| J01.07 | Executable (write) | synthetic staff creds + `J01_ALLOW_SYNTHETIC_WRITES=1`; staff-API analogue (`bookingSource=KIOREX_MARKETPLACE`, no `externalReference`) |
+| J01.08 | Executable | J01.07 |
+| J01.09 | SKIPPED on TEST | web Playwright refuses non-localhost; local-only via `playwright-local` |
+| J01.10 | Executable (Clinic-side `CONFIRMED` only) | J01.07 |
+| J01.11–J01.12 | Executable (write) | front-desk role; `CASH_ON_VISIT`, no PSP |
+| J01.13 | Executable (write) → SKIPPED on 401/403 | billing role; CASH allocation only (Gate D) |
+| J01.14 | SKIPPED | no verified receipt endpoint wired |
+| J01.15 | Executable (write) | synthetic creds; consent POST + read-back |
+| J01.16–J01.17 | SKIPPED | no staff revoke endpoint wired / waitlist offer scenario not driven |
+| J01.18–J01.21 | SKIPPED (readiness probe recorded separately) | per-vertical drivers not built; radiology/dental hosts last returned 404 |
+
+Guards: refuses hosts other than `clinics.test.kiorly.com`/localhost (override `J01_ALLOW_CUSTOM_HOST=1` for another TEST host), refuses `*drahmedshall*` accounts. Evidence: scripts **BUILT**; authenticated steps exercised only against a local mock HTTP server (not AWS TEST); unauthenticated `j01-full` run on AWS TEST (14 Dec): ready PASS, Pharmacy/Lab ready PASS, Radiology/Dental/Nurse ready **FAIL (404/unreachable)**, all journey steps SKIPPED/INCOMPLETE. No journey PASS is claimed.
 
 ## Runnable TEST plan
 
