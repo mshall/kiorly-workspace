@@ -1,6 +1,6 @@
 # Kiorly Control Center
 
-**Status:** ENABLED by default (config; founder GO 12 Dec 2026). **Founder order: finish all merges + AWS deploy.** **Clinic tip `aa64ccd4` tip-`DEPLOYED_TEST`**. **Marketplace tip `ca526a30` tip-`DEPLOYED_TEST`** (matrix **refresh 126**; CI `49241204670` + Deploy `49245085024` SUCCESS; #229 MERGED; **flag OFF**). **WS6** A–Z/IDP/K: [WS6_RELEASE_QUALIFICATION_2026-12-14-R2.md](./WS6_RELEASE_QUALIFICATION_2026-12-14-R2.md) (CLOSE-037 canonical; supersedes the first 14 Dec note). Gate D OPEN; Account #64 held; FINAL-016 held. Prior `ec4d2766` tip-`DEPLOYED_TEST`. Pharmacy tip-`DEPLOYED_TEST`. No `PRODUCTION_QUALIFIED`. Authoritative tip ledger: [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md). Executable residuals: [EXECUTABLE_CLOSURE_BACKLOG.md](./EXECUTABLE_CLOSURE_BACKLOG.md).
+**Status:** ENABLED by default (config; founder GO 12 Dec 2026). **Founder order: finish all merges + AWS deploy.** **Clinic runtime tip `df24cc24` tip-`DEPLOYED_TEST`** (Deploy `49279950391`). **Marketplace tip `44b96657` BUILT** (WS4 #246 MERGED) — tip CI **FAILURE** (`siteCfg`; FINAL-GAP-01 **IN_PROGRESS**); newest tip-`DEPLOYED_TEST` remains **`ca526a30`** (CI `49241204670` + Deploy `49245085024`). **Account tip `2ad7f5ca` tip-`DEPLOYED_TEST`** (#64 packaging MERGED; **cutover OFF**). **WS6** A–Z/IDP/K: [WS6_RELEASE_QUALIFICATION_2026-12-14-R2.md](./WS6_RELEASE_QUALIFICATION_2026-12-14-R2.md) (CLOSE-037 canonical). Wave 4 residuals: [FINAL_RESIDUAL_REPORT_WAVE4_2026-12-14.md](./FINAL_RESIDUAL_REPORT_WAVE4_2026-12-14.md). Gate D OPEN; FINAL-016 held. No `PRODUCTION_QUALIFIED` / 9.9. Authoritative tip ledger: [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md). Executable residuals: [EXECUTABLE_CLOSURE_BACKLOG.md](./EXECUTABLE_CLOSURE_BACKLOG.md).
 **Programme start:** 13 Dec 2026 (founder Control Center assignment).  
 **Canonical admin UI today:** `kiorly-marketplace` `apps/ops` (`@kiorly/admin-web`) — one SPA on two host families (`admin.<env>.kiorex.com` marketplace edition, `admin.<env>.kiorly.com` Business edition).  
 **Do not** implement two permanently independent Super Admin platforms.  
@@ -29,6 +29,7 @@
 | [CLOSE_TRACKER_2026-12-14.yaml](./CLOSE_TRACKER_2026-12-14.yaml) | CLOSE-001..047 tracker (owner WS, status, evidence refs) |
 | [FOUNDER_ACTION_REGISTER_2026-12-14.md](./FOUNDER_ACTION_REGISTER_2026-12-14.md) | Founder-only decisions (never unfinished engineering) |
 | [FINAL_DELIVERY_REPORT_DRAFT_2026-12-14.md](./FINAL_DELIVERY_REPORT_DRAFT_2026-12-14.md) | Final delivery report skeleton, filled as evidence arrives |
+| [FINAL_RESIDUAL_REPORT_WAVE4_2026-12-14.md](./FINAL_RESIDUAL_REPORT_WAVE4_2026-12-14.md) | Wave 4 FINAL residual skeleton (FINAL-GAP-01+); evidence labels only |
 | [CANONICAL_REQUIREMENTS.md](./CANONICAL_REQUIREMENTS.md) | **FINAL-001** exact approved ID → title meanings (+ [`CANONICAL_REQUIREMENTS.yaml`](./CANONICAL_REQUIREMENTS.yaml)); Drive mirror N/A/UNVERIFIED |
 
 Related Depth Master briefs:

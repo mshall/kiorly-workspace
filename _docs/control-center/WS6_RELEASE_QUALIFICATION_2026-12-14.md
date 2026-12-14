@@ -26,7 +26,7 @@
 | Gate D / live Pay / PSP | **OPEN** / **BLOCKED_FOUNDER** | Standing founder 1C; Scenario F remains BLOCKED; no PSP sandbox flip in this tip |
 | Live feature flags (CC CMS publish, reporting, adoption, etc.) | **OFF** (not ENABLED) | #229 landed with **flag OFF**; no enablement in Deploy `49245085024` |
 | `CONTROL_CENTER_LEGACY_BROAD_WORKSPACE` | Default **true** (exception ON); **not** flipped to `false` | Code default in `legacyBroadWorkspaceEnabled`; no founder sign-off for env kill |
-| Account [#64](https://github.com/mshall/kiorly-account/pull/64) Keycloak cutover | **OPEN/CONFLICTING** — **held unmerged** | `gh pr view 64` → OPEN + CONFLICTING; packaging harvest only |
+| Account [#64](https://github.com/mshall/kiorly-account/pull/64) Keycloak cutover | Packaging **MERGED** tip `2ad7f5ca` tip-`DEPLOYED_TEST`; cutover **OFF** (FINAL-GAP-21) | Not a live cutover; Cognito remains default |
 | **FINAL-016** | **Held** (not executed) | Explicit hold after FINAL-015 (#238); no LEGACY_BROAD retirement / env flip |
 | Cognito privileged MFA UAT | **BLOCKED_FOUNDER** | [COGNITO_MFA_PILOT_RUNBOOK.md](./COGNITO_MFA_PILOT_RUNBOOK.md); no `SIGNED_IN_VERIFIED` |
 | Live R-17 role-migration apply | **BLOCKED_FOUNDER** | Dry-run/apply path BUILT earlier; live apply not signed |
@@ -86,7 +86,7 @@ Account tip under Multi-IdP: **`6b3df396`** (#70 WS2 Operational Identity) tip-`
 | IDP-11 | Controlled rollback | **OPEN** / **UNVERIFIED** | — | — |
 | IDP-12 | Monitoring / provider comparison | **OPEN** / **UNVERIFIED** | — | — |
 | IDP-13 | Cloud placement / regional independence | **BLOCKED_FOUNDER** | — | **EXTERNAL_APPROVAL_REQUIRED** |
-| IDP-14 | Completion of existing Keycloak work | **BLOCKED_FOUNDER** | #64 **OPEN/CONFLICTING** held | **Not** a cutover merge |
+| IDP-14 | Completion of existing Keycloak work | **PARTIAL** (packaging) | #64 packaging MERGED tip-`DEPLOYED_TEST`; cutover OFF | **Not** a live cutover |
 | IDP-15 | Multi-provider acceptance tests | **OPEN** / **UNVERIFIED** | K01–K20 mapping ≠ PASS | — |
 
 ### IDP-A..L acceptance scenarios
@@ -150,7 +150,7 @@ Source: `kiorly-account` `config/identity-k-suite.json` (account tip lineage **`
 | A–Z release-qualified? | **No** — 0/26 complete under canonical definitions (see R2) |
 | IDP release-qualified? | **No** — **PARTIAL** engineering on Deployed tips; IDP-A..L mostly **NOT_STARTED** / **UNVERIFIED**; #64 **held** |
 | K01–K20 release-qualified? | **No** — all hosted **UNVERIFIED** |
-| Gate D / live flags / FINAL-016 / #64 | **Held as required** — Gate D OPEN; flags OFF; FINAL-016 held; #64 unmerged |
+| Gate D / live flags / FINAL-016 / #64 | **Held as required** — Gate D OPEN; flags OFF; FINAL-016 held; #64 packaging shipped with cutover OFF |
 | `PRODUCTION_QUALIFIED` / `SIGNED_IN_VERIFIED`? | **Not claimed** |
 
 **WS6 action this pass:** documentation + tip evidence only. No flag enablement, no #64 merge, no FINAL-016 execution, no additional Deploy.
