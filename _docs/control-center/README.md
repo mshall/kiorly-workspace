@@ -1,6 +1,6 @@
 # Kiorly Control Center
 
-**Status:** ENABLED by default (config; founder GO 12 Dec 2026). **Founder order: finish all merges + AWS deploy.** **Clinic tip `aa64ccd4` tip-`DEPLOYED_TEST`**. **Marketplace tip `ca526a30` tip-`DEPLOYED_TEST`** (matrix **refresh 126**; CI `49241204670` + Deploy `49245085024` SUCCESS; #229 MERGED; **flag OFF**). Prior `ec4d2766` tip-`DEPLOYED_TEST`. Pharmacy tip-`DEPLOYED_TEST`. Never #64. Tip/CI follow-up [#171](https://github.com/mshall/kiorly-workspace/pull/171). Authoritative tip ledger: [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md). Executable residuals: [EXECUTABLE_CLOSURE_BACKLOG.md](./EXECUTABLE_CLOSURE_BACKLOG.md).
+**Status:** ENABLED by default (config; founder GO 12 Dec 2026). **Founder order: finish all merges + AWS deploy.** **Clinic tip `aa64ccd4` tip-`DEPLOYED_TEST`**. **Marketplace tip `ca526a30` tip-`DEPLOYED_TEST`** (matrix **refresh 126**; CI `49241204670` + Deploy `49245085024` SUCCESS; #229 MERGED; **flag OFF**). **WS6** A–Z/IDP/K: [WS6_RELEASE_QUALIFICATION_2026-12-14.md](./WS6_RELEASE_QUALIFICATION_2026-12-14.md). Gate D OPEN; Account #64 held; FINAL-016 held. Prior `ec4d2766` tip-`DEPLOYED_TEST`. Pharmacy tip-`DEPLOYED_TEST`. No `PRODUCTION_QUALIFIED`. Authoritative tip ledger: [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md). Executable residuals: [EXECUTABLE_CLOSURE_BACKLOG.md](./EXECUTABLE_CLOSURE_BACKLOG.md).
 **Programme start:** 13 Dec 2026 (founder Control Center assignment).  
 **Canonical admin UI today:** `kiorly-marketplace` `apps/ops` (`@kiorly/admin-web`) — one SPA on two host families (`admin.<env>.kiorex.com` marketplace edition, `admin.<env>.kiorly.com` Business edition).  
 **Do not** implement two permanently independent Super Admin platforms.  
@@ -23,6 +23,7 @@
 | [ACCEPTANCE_SCENARIOS_AO.md](./ACCEPTANCE_SCENARIOS_AO.md) | Founder A–O scenarios + harness evidence |
 | [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md) | **Authoritative** tip/CI/Deploy + Master Prompt P0 themes + R-01..R-20 + CC-SUP |
 | [EXECUTABLE_CLOSURE_BACKLOG.md](./EXECUTABLE_CLOSURE_BACKLOG.md) | **Final Directive** executable residual backlog (IDP/SEC/FIN/OPS/ENT/UX/A–Z/K01–K20) |
+| [WS6_RELEASE_QUALIFICATION_2026-12-14.md](./WS6_RELEASE_QUALIFICATION_2026-12-14.md) | **WS6** A–Z / IDP / K01–K20 qualification notes vs tip-`DEPLOYED_TEST` `ca526a30` (evidence labels only) |
 | [CANONICAL_REQUIREMENTS.md](./CANONICAL_REQUIREMENTS.md) | **FINAL-001** exact approved ID → title meanings (+ [`CANONICAL_REQUIREMENTS.yaml`](./CANONICAL_REQUIREMENTS.yaml)); Drive mirror N/A/UNVERIFIED |
 
 Related Depth Master briefs:
