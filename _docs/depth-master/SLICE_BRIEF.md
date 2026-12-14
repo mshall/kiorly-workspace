@@ -20,5 +20,3 @@ Read in full: "/Users/shall/Library/Mobile Documents/com~apple~CloudDocs/Documen
 - New test IDs T17-T24 (cross-sector selection, notification withdrawal, demo-to-lead delivery, status freshness + guest support, six guided tasks, daily close reconciliation, reversible migration, ROI arithmetic). Existing matrices keep working; add rows for the V3 IDs under your slice file.
 - Still no production release, real charge, real prescription, live messaging, legal acceptance or public activation. kx-test via existing Actions only. Merge on green; if the classifier denies a merge or an action, STOP and report, never try another route.
 - Final reports go via SendMessage to main, under 200 words, once.
-
-

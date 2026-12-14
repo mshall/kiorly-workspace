@@ -10,6 +10,10 @@ WORKSPACE (open both folders)
 2. /Users/shall/Documents/Peraonal/Work/kiorly-clinics-management  (the Clinic repo)
 Ignore: _wt, _legacy, _private, node_modules, test-results, and any sibling folders named kiorex-v2-fu-*, kiorex-v2-wid-*, kiorex-v2-w9*, kiorex-v2-prov-* (temporary working copies).
 
+DOCUMENTATION REFERENCE (13 Dec 2026): read the documents from Google Drive > Work > Kiorly > Documents (https://drive.google.com/drive/folders/1G7R65lQKA8REcY6CvU7I4_vhHLGPtseD; entry points are the 00_* files, every _docs folder is one file under Folder bundles). Git stays the truth for code-synced facts.
+
+CURRENT TASK (13 Dec 2026): after the reading steps, your assignment is the super admin separation. Read kiorex-v2/_docs/depth-master/decisions/D-super-admin-separation.md and the 12 Dec and 13 Dec entries at the top of section 12 of LLM_HANDOFF.md first. Start with work package A (read-only inventory) and stop for founder approval before any authorization code.
+
 READ IN THIS ORDER
 1. kiorex-v2/AGENTS.md, CLAUDE.md, README.md, INTEGRATION.md (rules and structure)
 2. kiorex-v2/_docs/LLM_HANDOFF.md (the canonical agent handoff: repos, SHAs, commands, state, rules, gaps, next steps)
