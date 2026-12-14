@@ -26,18 +26,21 @@
       "currentMaturity": "L3",
       "targetMaturity": "L6",
       "owner": "agent-4",
-      "merged": false,
+      "merged": true,
+      "mergePr": 195,
+      "mergeCommit": "983398a0",
       "deploymentStatus": "pending",
       "environment": "aws-test",
       "evidence": [
-        "FIXTURE_TESTED 7 tests; OpsMigrationPatient idempotent commit"
+        "PR #195 merged 2026-12-14; 11_MIGRATION_CENTER_REPORT.md",
+        "FIXTURE_TESTED R05–R07 csv-import + OpsMigrationPatient idempotent commit"
       ],
       "remainingGaps": [
         "opening-balance ledger posting",
         "waitlist HTTP/UI",
         "DEPLOYED_TEST"
       ],
-      "nextAction": "Merge #195 after Actions green then AWS TEST verify",
+      "nextAction": "AWS TEST migration dry-run on synthetic tenant; [MIG](14657543-2404-444b-8390-2cb9672f3282) abort — no agent rerun",
       "pullRequests": [
         "https://github.com/mshall/kiorly-clinic/pull/195"
       ]
