@@ -40,7 +40,7 @@
 |---|---|---|
 | FIN | R01–R04 financial integrity PR | **MERGED** #198 |
 | CRM | #190 patient CRM | **MERGED** `49d91b56` ([CRM](6b0d55e0-f726-45f7-8a38-794e38e3918c) rebase/fix; manual squash — no `allow_auto_merge`) |
-| NURSE | #192 nursing | **MERGED** `725bbc6a` |
+| NURSE | #192 nursing (+ #196 POSTED hotfix) | **MERGED** `725bbc6a` — [NURSE](945a771a-b8b1-464f-b512-3a287a2c4399) session **error** (model limit); no reopen |
 | MPI | #194 MPI + interop | **MERGED** `70282272` (#193 recovered in same stack) |
 | MIG | #195 migration + R05–R07 | **MERGED** `983398a0` |
 | J01 | #200 `scripts/j01-aws-test-plan.sh` | **MERGED** `b37f6278` — **BUILT** orchestrator; **UNVERIFIED** AWS TEST journey ([J01](060be21e-2fb4-4918-b17f-07267c9a930c): needs `/kx/test/e2e` creds + `J01_ALLOW_SYNTHETIC_WRITES=1`; radiology/dental/nurse readiness gaps on TEST) |

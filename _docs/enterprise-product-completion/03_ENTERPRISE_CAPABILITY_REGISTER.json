@@ -161,17 +161,21 @@
       "currentMaturity": "FIXTURE_TESTED",
       "targetMaturity": "L6",
       "owner": "agent-7",
-      "merged": false,
+      "merged": true,
+      "mergePr": 192,
+      "mergeCommit": "725bbc6a",
       "deploymentStatus": "pending",
       "environment": "aws-test",
       "evidence": [
-        "kiorly-clinic apps/api/src/enterprise/enterprise-nursing-mandatory-scenario.integration.test.ts"
+        "kiorly-clinic PR #192 merged 2026-12-14",
+        "kiorly-clinic PR #196 RevenueStatus.POSTED hotfix in §30.1 scenario",
+        "apps/api/src/enterprise/enterprise-nursing-mandatory-scenario.integration.test.ts"
       ],
       "remainingGaps": [
         "DEPLOYED_TEST",
         "replacement flag enablement review"
       ],
-      "nextAction": "Merge feat/enterprise-nursing; Agent 10 AWS TEST"
+      "nextAction": "J01 nursing slice on AWS TEST ([NURSE](945a771a-b8b1-464f-b512-3a287a2c4399) aborted on model limit — no rerun; ship already on main)"
     },
     {
       "capabilityId": "ENT-WF-LEAVE-HOOK",
