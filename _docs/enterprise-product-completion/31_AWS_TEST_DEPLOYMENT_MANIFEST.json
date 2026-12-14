@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T02:20:00Z",
+  "updatedAt": "2026-12-14T02:27:26Z",
   "region": "eu-central-1",
   "environment": "aws-test",
   "productionDeployAuthorized": false,
@@ -28,13 +28,31 @@
       "product": "kiorly-radiology",
       "sha": "48f8877",
       "status": "PENDING_VERIFY",
-      "notes": "reading_assignment ON + GA conformance allowlist — confirm kx-test deploy"
+      "notes": "reading_assignment ON + GA conformance allowlist \u2014 confirm kx-test deploy"
     },
     {
       "product": "kiorly-dental",
       "sha": "c9a4824",
       "status": "PENDING_VERIFY",
-      "notes": "V6 FI/economics/presentation ON — confirm kx-test deploy"
+      "notes": "V6 FI/economics/presentation ON \u2014 confirm kx-test deploy"
+    },
+    {
+      "product": "kiorly-clinic",
+      "sha": "a4afe5959d43c56c017e6c5457bb6a5bd8b3e45f",
+      "status": "PENDING_CI_DEPLOY",
+      "notes": "PR #188 finance merged; tip may have advanced further"
+    },
+    {
+      "product": "kiorly-lab",
+      "sha": "f3ca36b7454cdccfcc734914c3aab3e966095f4e",
+      "status": "PENDING_CI_DEPLOY",
+      "notes": "PR #22 \u00a728 merged; tip CI queued"
+    },
+    {
+      "product": "kiorly-radiology",
+      "sha": "df841bf1e2e2431f8409c7785071b1cd16451f7e",
+      "status": "PENDING_CI_DEPLOY",
+      "notes": "PR #24 \u00a729 merged; tip CI queued"
     }
   ]
 }

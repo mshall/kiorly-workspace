@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T02:24:25Z",
+  "updatedAt": "2026-12-14T02:27:26Z",
   "policy": "Auto-merge eligible PRs after required checks; never bypass protection; no self-approve when independent review required",
   "baselineTips": {
     "kiorly-clinic": "c36a16b4745e8b6a642a9c5335ca5c940a7f279e",
@@ -24,6 +24,33 @@
       "mergedAt": "2026-12-14T02:23:51Z",
       "url": "https://github.com/mshall/kiorly-clinic/pull/189",
       "note": "[skip ci] harness only"
+    },
+    {
+      "repo": "mshall/kiorly-clinic",
+      "pr": 188,
+      "title": "feat(enterprise): Wave 1 financial integrity and compensation",
+      "mergedAt": "2026-12-14T02:24:44Z",
+      "mergeCommit": "a4afe5959d43c56c017e6c5457bb6a5bd8b3e45f",
+      "url": "https://github.com/mshall/kiorly-clinic/pull/188",
+      "agent": 2
+    },
+    {
+      "repo": "mshall/kiorly-lab",
+      "pr": 22,
+      "title": "Enterprise \u00a728: reject to corrected report fixture",
+      "mergedAt": "2026-12-14T02:24:49Z",
+      "mergeCommit": "f3ca36b7454cdccfcc734914c3aab3e966095f4e",
+      "url": "https://github.com/mshall/kiorly-lab/pull/22",
+      "agent": 6
+    },
+    {
+      "repo": "mshall/kiorly-radiology",
+      "pr": 24,
+      "title": "Enterprise \u00a729: room conflict, amend seal, share revoke",
+      "mergedAt": "2026-12-14T02:24:53Z",
+      "mergeCommit": "df841bf1e2e2431f8409c7785071b1cd16451f7e",
+      "url": "https://github.com/mshall/kiorly-radiology/pull/24",
+      "agent": 6
     }
   ],
   "open": [
