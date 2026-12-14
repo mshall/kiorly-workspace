@@ -18,12 +18,12 @@
 | Auto-deploy eligible releases to AWS TEST | YES |
 | Concurrent isolated agents / worktrees | YES |
 
-## Orchestrator snapshot (2026-12-14T09:45Z)
+## Orchestrator snapshot (2026-12-14T09:46Z)
 
 | Repo | Main tip | Notes |
 |---|---|---|
-| kiorly-clinic | `70282272` (#194 MPI + #195 migration atop #200 J01) | AWS Deploy **pending** run 49257214165 |
-| Open PRs (programme) | #178 reschedule guard only | #194 **MERGED** `70282272`; #195 **MERGED** `983398a0`; #200 **MERGED** `b37f6278` |
+| kiorly-clinic | `24889182` (FF01 conflict-marker cleanup after `#194`) | AWS Deploy **in progress** run `49257453035` (`70282272` deploy cancelled by queue) |
+| Open PRs (programme) | **#201** enterprise org provider UI (ORGUI); #178 reschedule guard | #194 **MERGED** `70282272`; #195 **MERGED** `983398a0`; #200 **MERGED** `b37f6278`; **#201** rebased onto main → `46f932fd` on `feat/enterprise-org-provider-ui` |
 | Closed ≠ merged | #193 interop | Verified: same commit as #194; shipped via #194 (no orphan) |
 | Conflicting | #178 reschedule guard | Separate; not Wave 1 critical |
 
@@ -46,6 +46,7 @@
 | J01 | #200 `scripts/j01-aws-test-plan.sh` | **MERGED** `b37f6278` — **BUILT** orchestrator; **UNVERIFIED** AWS TEST journey ([J01](060be21e-2fb4-4918-b17f-07267c9a930c): needs `/kx/test/e2e` creds + `J01_ALLOW_SYNTHETIC_WRITES=1`; radiology/dental/nurse readiness gaps on TEST) |
 | UX | Marketplace + Business public UX R11–R15 | RUNNING |
 | VERT | Pharmacy/Radiology/Lab/Dental CI+deploy | RUNNING |
+| ORGUI | #201 enterprise org UI + refund policy hook (`clinic.enterprise_org` OFF) | **OPEN** #201 — rebased **MERGEABLE**; CI queued run `49257620402` |
 | ORCH | Merge order, deploy verify, evidence | ACTIVE |
 
 ## Immediate priority order

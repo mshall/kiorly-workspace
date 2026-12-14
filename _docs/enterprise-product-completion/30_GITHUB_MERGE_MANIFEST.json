@@ -128,10 +128,11 @@
       "title": "MPI + interop (#193 recovered)",
       "mergeCommit": "70282272",
       "ci": "PR run failed but targeted main tests pass locally \u2014 watch post-merge Actions",
+      "followUp": "24889182 resolved unresolved conflict markers (ff01-registry.node.test.ts, Docs/FEATURE_FLAGS.md) that #194 merged with; api tsc clean + 38 targeted tests green locally; Actions pending",
       "agent": 9
     }
   ],
-  "open": [
+  "open": [],
   "agent1Actions": {
     "attemptedMerge": [
       "kiorly-pharmacy#27",
