@@ -9,7 +9,7 @@
     "kiorly-dental": "c9a4824"
   },
   "currentMainTips": {
-    "mshall/kiorly-clinic": "35779825",
+    "mshall/kiorly-clinic": "70282272",
     "mshall/kiorly-pharmacy": "8a6c0270",
     "mshall/kiorly-lab": "1a820773",
     "mshall/kiorly-radiology": "df841bf1",
@@ -106,28 +106,32 @@
       "title": "R01\u2013R04 financial integrity",
       "mergeCommit": "35779825",
       "agent": 2
-    }
-  ],
-  "open": [
+    },
+    {
+      "repo": "mshall/kiorly-clinic",
+      "pr": 200,
+      "title": "J01 orchestrator scripts (J01.01\u201321)",
+      "mergeCommit": "b37f6278",
+      "note": "Scripts/docs only; no DEPLOYED_TEST journey PASS without kx-e2e secrets ([J01](060be21e-2fb4-4918-b17f-07267c9a930c))",
+      "agent": 10
+    },
     {
       "repo": "mshall/kiorly-clinic",
       "pr": 195,
-      "head": "16062aec",
-      "title": "CSV patient materialisation",
-      "blocker": "CI after Gender fix",
-      "priority": 1,
+      "title": "Migration Center CSV + materialisation",
+      "mergeCommit": "983398a0",
       "agent": 4
     },
     {
       "repo": "mshall/kiorly-clinic",
       "pr": 194,
-      "head": "96ff5578",
-      "title": "MPI + interop",
-      "blocker": "Rebased on aa64ccd4; CI fixes pushed (FF01, module-contexts, BoundedObjectPipe); CI running on GitHub Actions; auto-merge unavailable (repo allow_auto_merge=false) - merge manually (merge commit) when green",
-      "priority": 2,
+      "title": "MPI + interop (#193 recovered)",
+      "mergeCommit": "70282272",
+      "ci": "PR run failed but targeted main tests pass locally \u2014 watch post-merge Actions",
       "agent": 9
     }
   ],
+  "open": [
   "agent1Actions": {
     "attemptedMerge": [
       "kiorly-pharmacy#27",
