@@ -2,19 +2,19 @@
 
 **Programme:** Kiorly Control Center Final Enterprise (Workstream F — qualification evidence).  
 **Authority:** [`ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md`](./ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md) (A–Z, IDP-A..L); Account `config/identity-k-suite.json` (K01–K20); Marketplace [#273](https://github.com/mshall/kiorly-marketplace/pull/273) / [#274](https://github.com/mshall/kiorly-marketplace/pull/274) / [#275](https://github.com/mshall/kiorly-marketplace/pull/275) (CMS-AT / COM-AT / PROV-AT).  
-**Verified:** 15 Dec 2026 ~00:55 Asia/Qatar (UTC+3) via `gh pr view` / `gh run list` / tip SHAs.  
+**Verified:** 15 Dec 2026 ~01:03 Asia/Qatar (UTC+3) via `gh pr view` / `gh run list` / tip SHAs.  
 **Rule:** evidence labels only — `BUILT`, `FIXTURE_TESTED`, `INTEGRATION_TESTED`, `LOCAL_E2E_TESTED`, `DEPLOYED`, `ENABLED`, `UNVERIFIED`, `BLOCKED_FOUNDER`. **Never invent PASS** for hosted / CDN / live. Mapping ≠ PASS. Tip Deploy ≠ `SIGNED_IN_VERIFIED` / `PRODUCTION_QUALIFIED` / programme 9.9.
 
 ## Tip ledger (this refresh)
 
 | Repo | Tip SHA (short) | Tip evidence | Notes |
 |---|---|---|---|
-| `kiorly-marketplace` | `7067e188` | tip-`DEPLOYED_TEST` — ci [`49388662741`](https://github.com/mshall/kiorly-marketplace/actions/runs/49388662741) SUCCESS; Deploy [`49396547816`](https://github.com/mshall/kiorly-marketplace/actions/runs/49396547816) SUCCESS | Includes [#273](https://github.com/mshall/kiorly-marketplace/pull/273) `b344291d` (CMS) + [#272](https://github.com/mshall/kiorly-marketplace/pull/272) R9-08 Dental SaaS SoR. Flags OFF. |
+| `kiorly-marketplace` | `4e83ba33` | tip **MERGED** [#274](https://github.com/mshall/kiorly-marketplace/pull/274) COM; tip CI [`49404105929`](https://github.com/mshall/kiorly-marketplace/actions/runs/49404105929) **queued** at verify — **not** tip-`DEPLOYED_TEST` yet | Prior tip-`DEPLOYED_TEST` **`7067e188`** (#272+#273; CI `49388662741` / Deploy `49396547816`). Flags OFF. |
 | `kiorly-account` | `e03235c8` | tip-`DEPLOYED_TEST` — ci [`49382237742`](https://github.com/mshall/kiorly-account/actions/runs/49382237742) SUCCESS; Deploy [`49384393426`](https://github.com/mshall/kiorly-account/actions/runs/49384393426) SUCCESS | [#82](https://github.com/mshall/kiorly-account/pull/82) R9-02/03/04 on tip; [#83](https://github.com/mshall/kiorly-account/pull/83) `07553554` FINAL-R9-01 coexistence revocation in tip lineage. Cognito default; cutover OFF. |
 | `kiorly-dental` | `29c0cbea` | tip-`DEPLOYED_TEST` (prior refresh) | FINAL-GAP-12 SoR; Egypt PlanPrice publish = founder. |
 | `kiorly-workspace` | this PR | docs only | Evidence register + founder register + handoff §§2/7/11/12. |
 
-**Open (not tip-merged):** Marketplace [#274](https://github.com/mshall/kiorly-marketplace/pull/274) COM (`f3dcdc5e`…); [#275](https://github.com/mshall/kiorly-marketplace/pull/275) PROV (`76055ca8`…). Treat COM-AT / PROV-AT as **PR-branch** evidence until merge + tip Deploy.
+**COM MERGED:** Marketplace [#274](https://github.com/mshall/kiorly-marketplace/pull/274) `4e83ba33` (2026-12-14T22:03:16Z). **Still open:** [#275](https://github.com/mshall/kiorly-marketplace/pull/275) PROV — PR-branch FIXTURE until merge + tip Deploy.
 
 ## Counts (honest)
 
@@ -24,7 +24,7 @@
 | IDP-A..L | 12 | mix `BUILT` / `FIXTURE_TESTED` / `INTEGRATION_TESTED` / `UNVERIFIED` | **0 / 12** |
 | K01–K20 | 20 | local map `FIXTURE_TESTED` or N/A; AWS TEST **`UNVERIFIED`** | **0 / 20** |
 | CMS-AT | 12 | several `FIXTURE_TESTED` / `INTEGRATION_TESTED` on tip; AT06–08 **`UNVERIFIED`** | **0 hosted CDN PASS** |
-| COM-AT | 18 | `BUILT` / `FIXTURE_TESTED` on **open** #274 | **0 tip-DEPLOYED** |
+| COM-AT | 18 | `BUILT` / `FIXTURE_TESTED` on tip **`4e83ba33`** (#274 **MERGED**) | tip Deploy **pending** (not tip-`DEPLOYED` yet) |
 | PROV-AT | 16 | `BUILT` / `FIXTURE_TESTED` / `INTEGRATION_TESTED` on **open** #275 | **0 tip-DEPLOYED** |
 | **Total** | **104** | — | **Do not claim programme complete** |
 
@@ -141,29 +141,29 @@ Source: `kiorly-account` `config/identity-k-suite.json` @ tip `e03235c8`. **`aws
 
 ## 5. COM-AT (18) — Business Commercial Management
 
-**PR:** [#274](https://github.com/mshall/kiorly-marketplace/pull/274) **OPEN** (`cursor/final-com-management-1a69`). Not tip-merged → **not** tip-`DEPLOYED` / not `ENABLED` as programme PASS.  
+**PR:** [#274](https://github.com/mshall/kiorly-marketplace/pull/274) **MERGED** `4e83ba33` (2026-12-14T22:03:16Z). Tip CI queued at verify — **not** tip-`DEPLOYED_TEST` yet; not `ENABLED` as programme PASS.  
 **Mapping:** COM-AT01..15 = panel catalogue COM-01..15; COM-AT16 draft propose; COM-AT17 marketplace deny; COM-AT18 Dental `NO_ACTIVE_PRICE`.
 
 | ID | Title | Status | Artefact / PR refs | Residual |
 |---|---|---|---|---|
-| COM-AT01 | Overview panel (COM-01) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 `COM_PANELS` + unit catalogue | Tip merge + Deploy; deep E2E `UNVERIFIED` |
-| COM-AT02 | Products / Packages (COM-02) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 binds site-plans | same |
-| COM-AT03 | Entitlements (COM-03) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 | same |
-| COM-AT04 | Pricing (COM-04) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 proposals/preview | same |
-| COM-AT05 | Billing Cycles (COM-05) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 | same |
-| COM-AT06 | Discounts / Promotions (COM-06) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 offers | same |
-| COM-AT07 | Trials (COM-07) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 commercial-simulate | same |
-| COM-AT08 | Subscriptions (COM-08) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 | same |
-| COM-AT09 | Enterprise Contracts (COM-09) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 | same |
-| COM-AT10 | Simulator (COM-10) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 | same |
-| COM-AT11 | Scheduled Changes (COM-11) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 | same |
-| COM-AT12 | Approvals (COM-12) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 StepUp approve path reused | same |
-| COM-AT13 | Analytics (COM-13) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 | same |
-| COM-AT14 | Change History (COM-14) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 | same |
-| COM-AT15 | Dental PlanPrice panel (COM-15) | `FIXTURE_TESTED` (`NO_ACTIVE_PRICE`) | #274 unit COM-AT15; ops vitest | Amounts = `BLOCKED_FOUNDER` (FA-11) |
-| COM-AT16 | Draft propose (maker path) | `FIXTURE_TESTED` | #274 unit + ops “create draft posts propose” | Tip merge |
-| COM-AT17 | Marketplace-only mutation deny | `FIXTURE_TESTED` | #274 `FORBIDDEN_WORKSPACE` | Tip merge |
-| COM-AT18 | Dental Egypt amounts unpublished (no invented EGP) | `FIXTURE_TESTED` surface + `BLOCKED_FOUNDER` publish | #274 + [#272](https://github.com/mshall/kiorly-marketplace/pull/272) + Dental `29c0cbea` | Founder/commercial PlanPrice publish |
+| COM-AT01 | Overview panel (COM-01) | `BUILT` / catalogue `FIXTURE_TESTED` (tip `4e83ba33`) | #274 **MERGED** `COM_PANELS` + unit catalogue | Tip Deploy; deep E2E `UNVERIFIED` |
+| COM-AT02 | Products / Packages (COM-02) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 MERGED binds site-plans | Tip Deploy |
+| COM-AT03 | Entitlements (COM-03) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 MERGED | Tip Deploy |
+| COM-AT04 | Pricing (COM-04) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 MERGED proposals/preview | Tip Deploy |
+| COM-AT05 | Billing Cycles (COM-05) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 MERGED | Tip Deploy |
+| COM-AT06 | Discounts / Promotions (COM-06) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 MERGED offers | Tip Deploy |
+| COM-AT07 | Trials (COM-07) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 MERGED commercial-simulate | Tip Deploy |
+| COM-AT08 | Subscriptions (COM-08) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 MERGED | Tip Deploy |
+| COM-AT09 | Enterprise Contracts (COM-09) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 MERGED | Tip Deploy |
+| COM-AT10 | Simulator (COM-10) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 MERGED | Tip Deploy |
+| COM-AT11 | Scheduled Changes (COM-11) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 MERGED | Tip Deploy |
+| COM-AT12 | Approvals (COM-12) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 MERGED StepUp approve path reused | Tip Deploy |
+| COM-AT13 | Analytics (COM-13) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 MERGED | Tip Deploy |
+| COM-AT14 | Change History (COM-14) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 MERGED | Tip Deploy |
+| COM-AT15 | Dental PlanPrice panel (COM-15) | `FIXTURE_TESTED` (`NO_ACTIVE_PRICE`) | #274 MERGED unit COM-AT15; ops vitest | Amounts = `BLOCKED_FOUNDER` (FA-11) |
+| COM-AT16 | Draft propose (maker path) | `FIXTURE_TESTED` | #274 MERGED unit + ops propose | Tip Deploy |
+| COM-AT17 | Marketplace-only mutation deny | `FIXTURE_TESTED` | #274 MERGED `FORBIDDEN_WORKSPACE` | Tip Deploy |
+| COM-AT18 | Dental Egypt amounts unpublished (no invented EGP) | `FIXTURE_TESTED` surface + `BLOCKED_FOUNDER` publish | #274 MERGED + [#272](https://github.com/mshall/kiorly-marketplace/pull/272) + Dental `29c0cbea` | Founder/commercial PlanPrice publish |
 
 ---
 
@@ -197,4 +197,4 @@ Source: `kiorly-account` `config/identity-k-suite.json` @ tip `e03235c8`. **`aws
 - No A–Z / IDP / K / CMS-AT06–08 / COM / PROV **hosted PASS**.
 - No `PRODUCTION_QUALIFIED`, `SIGNED_IN_VERIFIED`, Gate D closed, or programme score **9.9**.
 - No live Keycloak cutover, `LEGACY_BROAD=false`, live Pay/messaging, or invented Egypt PlanPrice amounts.
-- COM #274 and PROV #275 remain **OPEN** at verification time — PR-branch fixtures only until tip Deploy.
+- COM #274 is **MERGED** (`4e83ba33`) — tip Deploy still pending at this refresh; PROV #275 remains **OPEN** (PR-branch fixtures).
