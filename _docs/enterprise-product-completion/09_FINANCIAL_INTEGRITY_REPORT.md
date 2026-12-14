@@ -1,44 +1,43 @@
-# 09 — Financial integrity report (Agent 2)
+# 09 — Financial integrity report
 
-**Programme:** Kiorly Enterprise Product Completion  
-**Wave:** 1 (integrity)  
+**Programme:** Kiorly Enterprise Final Completion  
+**Wave:** 1 (integrity) — reassessment R01–R04  
 **Date:** 2026-12-14  
-**Repo:** `kiorly-clinic` branch `feat/enterprise-financial-ledger`
+**Repo:** `kiorly-clinic` PR [#198](https://github.com/mshall/kiorly-clinic/pull/198) `fix/enterprise-financial-integrity-r01-r04`
 
 ## Scope
 
-Order-independent patient money semantics: collections, refunds, invoice settlement, alignment with `postRevenue` read paths and Pay collections outstanding rules.
+Order-independent patient money semantics: collections, refunds, invoice obligation, currency separation, conflict reconciliation.
 
 ## Maturity (honest)
 
 | Capability | L-level | Evidence |
 |---|---|---|
-| Single money write path (`postRevenue`) | **L4** (enforced) | `revenue-single-path.node.test.ts`; no alternate `RevenueEntry` writers in CI |
-| Daily-close ledger figures | **L3** | `daily-close.core.ts` + adapter tests |
-| Invoice outstanding (lines − payments) | **L3** | `pay-collections.ts` `outstandingMinor`; integration tests |
-| Enterprise integrity façade (pure) | **L2** **FIXTURE_TESTED** | `enterprise/financial-integrity.core.ts` + `financial-integrity.node.test.ts` |
-| End-to-end invoice 500 / 300 / 200 on AWS TEST | **UNVERIFIED** | No DEPLOYED_TEST run this wave |
+| Single money write path (`postRevenue`) | **L4** (enforced) | `revenue-single-path.node.test.ts` |
+| Invoice outstanding (lines − payments) | **L3** | `pay-collections.ts` `outstandingMinor` |
+| Order-independent recovery fold (R01) | **L2** **FIXTURE_TESTED** | `recoveryNetAndDue` + R01-* tests |
+| Currency-aware aggregation (R02) | **L2** **FIXTURE_TESTED** | `monthlyImpactByCurrency`; mixed → no scalar |
+| Obligation-only receivable (R03) | **L2** **FIXTURE_TESTED** | `obligationMinor` / void; potential≠due |
+| Conflict reconciliation state (R04) | **L2** **FIXTURE_TESTED** | `summarizeRecovery` statuses |
+| AWS TEST deployed verification | **UNVERIFIED** until #198 merges + Deploy | |
 
-## Fixtures proved (synthetic)
+## Regressions proved (synthetic)
 
 | ID | Scenario | Result |
 |---|---|---|
-| ENT-FIN-001 | Collected 300 + refund 100 | Net **200** EGP minor units; order of snapshot delivery irrelevant |
-| ENT-FIN-002 | Invoice **500**, payments **300 + 200** | Outstanding **0**; chunk order irrelevant |
-| ENT-FIN-003 | Invoice **500**, payment **300** | Outstanding **200** until second payment |
+| R01-ORDER-B | v2 then delayed v1 (500 invoice, 300→500 collected) | Collected 500, outstanding **0** (was 200) |
+| R02 | EGP 300 + AED 200 | Separate totals; scalar helper throws |
+| R03 | Potential/booking without obligation | Due **0** |
+| R04 | Same eventId conflicting payloads | `CONFLICT_DETECTED`, confirmed excludes tx |
 
-Local command:
+Local:
 
 ```bash
-cd apps/api && node --import tsx --test src/enterprise/financial-integrity.node.test.ts
+cd apps/api && node --import tsx --test \
+  src/enterprise/financial-integrity-r01-r04.node.test.ts \
+  src/ops-depth/recovery-queue.node.test.ts
 ```
-
-## Gaps (next)
-
-1. Wire enterprise integrity helpers into finance ops UI (read-only badges), not new write paths.
-2. Property-based permutations for split-payment groups in `revenue-ledger.adapter` (J01 money).
-3. DEPLOYED_TEST receipt on synthetic tenant with `clinic.ops_depth_v4` ON (Agent 10 / E2E).
 
 ## Data safety
 
-No seed, migration, or production deploy in this delivery. Dr Ahmed Shall live org untouched.
+No seed wipe, no production deploy. Additive pure-core + recovery dashboard read fields only.
