@@ -25,8 +25,8 @@
 
 | ID | Outcome | Highest L | Evidence |
 |---|---|---|---|
-| P0.03 equal-version money conflict | **PASS** (FIXTURE_TESTED) | L2 | Clinic fix: `EQUAL_VERSION_DIVERGENT_PAYLOAD`; tests R04-EQUAL-VERSION* |
-| P0.04 currency reject / separation | **PASS** (FIXTURE_TESTED) | L2 | `assertPostableCurrency`; R02b-* tests |
+| P0.03 equal-version money conflict | **PASS** (FIXTURE_TESTED) | L2 | Clinic [#208](https://github.com/mshall/kiorly-clinic/pull/208) `d4d0e0e2`; `EQUAL_VERSION_DIVERGENT_PAYLOAD` |
+| P0.04 currency reject / separation | **PASS** (FIXTURE_TESTED) | L2 | Clinic #208 `d4d0e0e2`; `assertPostableCurrency`; R02b-* |
 | P0.01 J01.01–21 AWS TEST | **NOT_RUN** this batch | — | Needs kx-e2e secrets + `J01_ALLOW_SYNTHETIC_WRITES=1` |
 | P0.02 J02–J04 | **NOT_RUN** | — | Drivers mostly stubs |
 | Wave 1b obligationMinor persist | **NOT_RUN** | L2→L3 gap | See `09_FINANCIAL_INTEGRITY_REPORT.md` |

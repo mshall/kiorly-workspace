@@ -1,8 +1,14 @@
 {
   "programme": "kiorly-enterprise-product-completion-verification",
   "assessmentBaseline": "2026-12-14",
-  "asOf": "2026-12-14T13:30:00+01:00",
-  "exclusions": ["ai-features", "control-center", "production-deploy", "huawei-eg-prod", "seventh-vertical"],
+  "asOf": "2026-12-14T14:46:00+01:00",
+  "exclusions": [
+    "ai-features",
+    "control-center",
+    "production-deploy",
+    "huawei-eg-prod",
+    "seventh-vertical"
+  ],
   "extends": [
     "03_ENTERPRISE_CAPABILITY_REGISTER.json",
     "24_ENTERPRISE_E2E_MATRIX.json",
@@ -35,13 +41,13 @@
       "flag": null,
       "entitlement": null,
       "baseline": "lexicographic id tie-break on equal eventVersion",
-      "missingWork": "L3–L6: persist conflict status to OpsRecoveryOpportunity UI/API/reports; AWS TEST verification",
+      "missingWork": "L3\u2013L6: persist conflict status to OpsRecoveryOpportunity UI/API/reports; AWS TEST verification",
       "testId": "R04-EQUAL-VERSION",
       "exactCommand": "cd apps/api && node --import tsx --test src/enterprise/financial-integrity-r01-r04.node.test.ts",
       "expected": "PENDING_RECONCILIATION; EQUAL_VERSION_DIVERGENT_PAYLOAD; T excluded from confirmed; reverse delivery order identical",
       "actual": "30/30 suite pass including R04-EQUAL-VERSION*",
-      "sha": null,
-      "pr": null,
+      "sha": "d4d0e0e209bbaaee1d45984fbda8d4492f341083",
+      "pr": "https://github.com/mshall/kiorly-clinic/pull/208",
       "deployedArtifact": null,
       "environment": "local-fixture",
       "timestamp": "2026-12-14T13:30:00+01:00",
@@ -71,8 +77,8 @@
       "exactCommand": "cd apps/api && node --import tsx --test src/enterprise/financial-integrity-r01-r04.node.test.ts",
       "expected": "CURRENCY_REQUIRED / CURRENCY_UNSUPPORTED; EGP+AED separate scalars null when mixed",
       "actual": "R02b-EMPTY/UNSUPPORTED/MIXED pass",
-      "sha": null,
-      "pr": null,
+      "sha": "d4d0e0e209bbaaee1d45984fbda8d4492f341083",
+      "pr": "https://github.com/mshall/kiorly-clinic/pull/208",
       "deployedArtifact": null,
       "environment": "local-fixture",
       "timestamp": "2026-12-14T13:30:00+01:00",
@@ -83,7 +89,7 @@
     },
     {
       "id": "P0.01",
-      "title": "J01.01–21 connected journey on AWS TEST",
+      "title": "J01.01\u201321 connected journey on AWS TEST",
       "outcome": "NOT_RUN",
       "product": "multi",
       "role": "qa",
@@ -145,7 +151,7 @@
     }
   ],
   "nextResume": {
-    "command": "Merge clinic equal-version PR then bash scripts/j01-aws-test-plan.sh journey with AWS TEST e2e secrets",
+    "command": "bash scripts/j01-aws-test-plan.sh journey (AWS TEST e2e secrets)",
     "branchClinic": "cursor/enterprise-completion-14dec-c31f",
     "branchWorkspace": "cursor/enterprise-evidence-14dec-c31f",
     "dependency": "kx-e2e credentials + J01_ALLOW_SYNTHETIC_WRITES=1"
