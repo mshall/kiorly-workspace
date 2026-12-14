@@ -119,7 +119,7 @@
       "pr": 190,
       "head": "05326547",
       "title": "patient CRM",
-      "blocker": "CI running on rebased head (aa64ccd4+ ce63827c base); PL-04 policy, module-contexts, FF01 flag key, AppModule wiring fixed; auto-merge requested",
+      "blocker": "CI running on rebased head (aa64ccd4+ ce63827c base); PL-04 policy, module-contexts, FF01 flag key, AppModule wiring fixed; auto-merge NOT available: repo allow_auto_merge=false; merge manually after CI green",
       "priority": 4,
       "agent": 8
     }
