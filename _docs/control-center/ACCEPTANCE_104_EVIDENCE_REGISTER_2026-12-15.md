@@ -2,19 +2,20 @@
 
 **Programme:** Kiorly Control Center Final Enterprise (Workstream F — qualification evidence).  
 **Authority:** [`ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md`](./ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md) (A–Z, IDP-A..L); Account `config/identity-k-suite.json` (K01–K20); Marketplace [#273](https://github.com/mshall/kiorly-marketplace/pull/273) / [#274](https://github.com/mshall/kiorly-marketplace/pull/274) / [#275](https://github.com/mshall/kiorly-marketplace/pull/275) (CMS-AT / COM-AT / PROV-AT).  
-**Verified:** 15 Dec 2026 ~00:55 Asia/Qatar (UTC+3) via `gh pr view` / `gh run list` / tip SHAs.  
-**Rule:** evidence labels only — `BUILT`, `FIXTURE_TESTED`, `INTEGRATION_TESTED`, `LOCAL_E2E_TESTED`, `DEPLOYED`, `ENABLED`, `UNVERIFIED`, `BLOCKED_FOUNDER`. **Never invent PASS** for hosted / CDN / live. Mapping ≠ PASS. Tip Deploy ≠ `SIGNED_IN_VERIFIED` / `PRODUCTION_QUALIFIED` / programme 9.9.
+**Verified:** 15 Dec 2026 ~01:10 Asia/Qatar (UTC+3) via `gh pr view` / `gh run list` / tip SHAs.  
+**Rule:** evidence labels only — `BUILT`, `FIXTURE_TESTED`, `INTEGRATION_TESTED`, `LOCAL_E2E_TESTED`, `DEPLOYED`, `ENABLED`, `UNVERIFIED`, `BLOCKED_FOUNDER`. **Never invent PASS** for hosted / CDN / live. Mapping ≠ PASS. Tip Deploy ≠ `SIGNED_IN_VERIFIED` / `PRODUCTION_QUALIFIED` / programme 9.9. Use tip-`DEPLOYED_TEST` **only** when Deploy to kx-test is **SUCCESS** for that tip SHA.
 
 ## Tip ledger (this refresh)
 
 | Repo | Tip SHA (short) | Tip evidence | Notes |
 |---|---|---|---|
-| `kiorly-marketplace` | `7067e188` | tip-`DEPLOYED_TEST` — ci [`49388662741`](https://github.com/mshall/kiorly-marketplace/actions/runs/49388662741) SUCCESS; Deploy [`49396547816`](https://github.com/mshall/kiorly-marketplace/actions/runs/49396547816) SUCCESS | Includes [#273](https://github.com/mshall/kiorly-marketplace/pull/273) `b344291d` (CMS) + [#272](https://github.com/mshall/kiorly-marketplace/pull/272) R9-08 Dental SaaS SoR. Flags OFF. |
+| `kiorly-marketplace` | `7ac6f71a` | tip-`PENDING_DEPLOY` — tip CI [`49404668156`](https://github.com/mshall/kiorly-marketplace/actions/runs/49404668156) **IN_PROGRESS**; tip Deploy SKIPPED [`49404720407`](https://github.com/mshall/kiorly-marketplace/actions/runs/49404720407) (and sibling skipped runs). **Not** tip-`DEPLOYED_TEST`. | Tip = [#276](https://github.com/mshall/kiorly-marketplace/pull/276); lineage includes [#275](https://github.com/mshall/kiorly-marketplace/pull/275) `53ec845f` + [#274](https://github.com/mshall/kiorly-marketplace/pull/274) `4e83ba33` + prior [#273](https://github.com/mshall/kiorly-marketplace/pull/273)/[#272](https://github.com/mshall/kiorly-marketplace/pull/272). COM nav **wired** (#276). PROV nav audit still `awaits_pr` — OPEN [#277](https://github.com/mshall/kiorly-marketplace/pull/277). Flags OFF. |
+| `kiorly-marketplace` (prior tip-`DEPLOYED_TEST`) | `7067e188` | tip-`DEPLOYED_TEST` — ci [`49388662741`](https://github.com/mshall/kiorly-marketplace/actions/runs/49388662741) SUCCESS; Deploy [`49396547816`](https://github.com/mshall/kiorly-marketplace/actions/runs/49396547816) SUCCESS | Last Deploy SUCCESS tip before #274/#275/#276. |
 | `kiorly-account` | `e03235c8` | tip-`DEPLOYED_TEST` — ci [`49382237742`](https://github.com/mshall/kiorly-account/actions/runs/49382237742) SUCCESS; Deploy [`49384393426`](https://github.com/mshall/kiorly-account/actions/runs/49384393426) SUCCESS | [#82](https://github.com/mshall/kiorly-account/pull/82) R9-02/03/04 on tip; [#83](https://github.com/mshall/kiorly-account/pull/83) `07553554` FINAL-R9-01 coexistence revocation in tip lineage. Cognito default; cutover OFF. |
 | `kiorly-dental` | `29c0cbea` | tip-`DEPLOYED_TEST` (prior refresh) | FINAL-GAP-12 SoR; Egypt PlanPrice publish = founder. |
-| `kiorly-workspace` | this PR | docs only | Evidence register + founder register + handoff §§2/7/11/12. |
+| `kiorly-workspace` | this PR | docs only | Tip refresh after #274/#275/#276 MERGED; handoff §§2/7/11/12. Do not duplicate #184 wholesale. |
 
-**Open (not tip-merged):** Marketplace [#274](https://github.com/mshall/kiorly-marketplace/pull/274) COM (`f3dcdc5e`…); [#275](https://github.com/mshall/kiorly-marketplace/pull/275) PROV (`76055ca8`…). Treat COM-AT / PROV-AT as **PR-branch** evidence until merge + tip Deploy.
+**MERGED on tip lineage:** [#274](https://github.com/mshall/kiorly-marketplace/pull/274) COM, [#275](https://github.com/mshall/kiorly-marketplace/pull/275) PROV, [#276](https://github.com/mshall/kiorly-marketplace/pull/276) Ops nav/UX. **OPEN:** [#277](https://github.com/mshall/kiorly-marketplace/pull/277) PROV nav audit wire (`awaits_pr`→wired). COM-AT / PROV-AT remain **FIXTURE** until tip Deploy SUCCESS (never invent hosted PASS).
 
 ## Counts (honest)
 
@@ -23,9 +24,9 @@
 | A–Z | 26 | mix `BUILT` / `FIXTURE_TESTED` / `LOCAL_E2E_TESTED` / `UNVERIFIED` | **0 / 26** |
 | IDP-A..L | 12 | mix `BUILT` / `FIXTURE_TESTED` / `INTEGRATION_TESTED` / `UNVERIFIED` | **0 / 12** |
 | K01–K20 | 20 | local map `FIXTURE_TESTED` or N/A; AWS TEST **`UNVERIFIED`** | **0 / 20** |
-| CMS-AT | 12 | several `FIXTURE_TESTED` / `INTEGRATION_TESTED` on tip; AT06–08 **`UNVERIFIED`** | **0 hosted CDN PASS** |
-| COM-AT | 18 | `BUILT` / `FIXTURE_TESTED` on **open** #274 | **0 tip-DEPLOYED** |
-| PROV-AT | 16 | `BUILT` / `FIXTURE_TESTED` / `INTEGRATION_TESTED` on **open** #275 | **0 tip-DEPLOYED** |
+| CMS-AT | 12 | mostly `FIXTURE_TESTED` / `INTEGRATION_TESTED` on tip; AT06–08 **`UNVERIFIED`** | **0 hosted CDN PASS** |
+| COM-AT | 18 | `BUILT` / `FIXTURE_TESTED` on tip lineage (#274 **MERGED**); tip-`PENDING_DEPLOY` | **0 tip-DEPLOYED** |
+| PROV-AT | 16 | `BUILT` / `FIXTURE_TESTED` / `INTEGRATION_TESTED` on tip lineage (#275 **MERGED**); tip-`PENDING_DEPLOY` | **0 tip-DEPLOYED** |
 | **Total** | **104** | — | **Do not claim programme complete** |
 
 Genuine founder residuals: [`FOUNDER_ACTION_REGISTER_2026-12-14.md`](./FOUNDER_ACTION_REGISTER_2026-12-14.md) (updated this refresh).
@@ -141,12 +142,12 @@ Source: `kiorly-account` `config/identity-k-suite.json` @ tip `e03235c8`. **`aws
 
 ## 5. COM-AT (18) — Business Commercial Management
 
-**PR:** [#274](https://github.com/mshall/kiorly-marketplace/pull/274) **OPEN** (`cursor/final-com-management-1a69`). Not tip-merged → **not** tip-`DEPLOYED` / not `ENABLED` as programme PASS.  
+**PR:** [#274](https://github.com/mshall/kiorly-marketplace/pull/274) **MERGED** (`4e83ba33`) on tip lineage **`7ac6f71a`**. COM nav **wired** via [#276](https://github.com/mshall/kiorly-marketplace/pull/276). Tip evidence = tip-`PENDING_DEPLOY` (CI `49404668156` IN_PROGRESS; Deploy SKIPPED) → COM-AT rows stay **`FIXTURE_TESTED`** until tip Deploy SUCCESS; **not** tip-`DEPLOYED` / not `ENABLED` as programme PASS.  
 **Mapping:** COM-AT01..15 = panel catalogue COM-01..15; COM-AT16 draft propose; COM-AT17 marketplace deny; COM-AT18 Dental `NO_ACTIVE_PRICE`.
 
 | ID | Title | Status | Artefact / PR refs | Residual |
 |---|---|---|---|---|
-| COM-AT01 | Overview panel (COM-01) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 `COM_PANELS` + unit catalogue | Tip merge + Deploy; deep E2E `UNVERIFIED` |
+| COM-AT01 | Overview panel (COM-01) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 `COM_PANELS` + unit catalogue; tip `7ac6f71a` | tip Deploy SUCCESS; deep E2E `UNVERIFIED` |
 | COM-AT02 | Products / Packages (COM-02) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 binds site-plans | same |
 | COM-AT03 | Entitlements (COM-03) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 | same |
 | COM-AT04 | Pricing (COM-04) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 proposals/preview | same |
@@ -161,34 +162,34 @@ Source: `kiorly-account` `config/identity-k-suite.json` @ tip `e03235c8`. **`aws
 | COM-AT13 | Analytics (COM-13) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 | same |
 | COM-AT14 | Change History (COM-14) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 | same |
 | COM-AT15 | Dental PlanPrice panel (COM-15) | `FIXTURE_TESTED` (`NO_ACTIVE_PRICE`) | #274 unit COM-AT15; ops vitest | Amounts = `BLOCKED_FOUNDER` (FA-11) |
-| COM-AT16 | Draft propose (maker path) | `FIXTURE_TESTED` | #274 unit + ops “create draft posts propose” | Tip merge |
-| COM-AT17 | Marketplace-only mutation deny | `FIXTURE_TESTED` | #274 `FORBIDDEN_WORKSPACE` | Tip merge |
+| COM-AT16 | Draft propose (maker path) | `FIXTURE_TESTED` | #274 unit + ops “create draft posts propose” | tip Deploy SUCCESS |
+| COM-AT17 | Marketplace-only mutation deny | `FIXTURE_TESTED` | #274 `FORBIDDEN_WORKSPACE` | tip Deploy SUCCESS |
 | COM-AT18 | Dental Egypt amounts unpublished (no invented EGP) | `FIXTURE_TESTED` surface + `BLOCKED_FOUNDER` publish | #274 + [#272](https://github.com/mshall/kiorly-marketplace/pull/272) + Dental `29c0cbea` | Founder/commercial PlanPrice publish |
 
 ---
 
 ## 6. PROV-AT (16) — Provider 360° Management
 
-**PR:** [#275](https://github.com/mshall/kiorly-marketplace/pull/275) **OPEN** (`cursor/final-prov-360-1a69`). Flag `CONTROL_CENTER_PROVIDER_360_ENABLED` default **OFF**. Not tip-`DEPLOYED`.
+**PR:** [#275](https://github.com/mshall/kiorly-marketplace/pull/275) **MERGED** (`53ec845f`) on tip lineage **`7ac6f71a`**. Flag `CONTROL_CENTER_PROVIDER_360_ENABLED` default **OFF**. Tip evidence = tip-`PENDING_DEPLOY` → PROV-AT rows stay **`FIXTURE_TESTED` / `INTEGRATION_TESTED`** until tip Deploy SUCCESS; **not** tip-`DEPLOYED`. Nav audit still `awaits_pr` until OPEN [#277](https://github.com/mshall/kiorly-marketplace/pull/277) (hotfix wire).
 
 | ID | Title | Status | Artefact / PR refs | Residual |
 |---|---|---|---|---|
 | PROV-AT01 | Flag OFF by default (env key named) | `FIXTURE_TESTED` | unit AT01; int AT11; #275 | Founder/ops enable after sign-off |
-| PROV-AT02 | Capabilities split CRM/commercial/compliance/bulk; marketplace empty | `FIXTURE_TESTED` | unit AT02; #275 | Tip merge |
+| PROV-AT02 | Capabilities split CRM/commercial/compliance/bulk; marketplace empty | `FIXTURE_TESTED` | unit AT02; #275 | tip Deploy SUCCESS; #277 nav wire |
 | PROV-AT03 | `ACTIVITY_UNKNOWN` when login + usage sources unavailable | `FIXTURE_TESTED` | unit AT03; #275 | Login SoR wiring (FA-18) |
 | PROV-AT04 | Separates `lastLogin` vs `lastMeaningfulUsage`; never invents login | `FIXTURE_TESTED` | unit AT04; #275 | Login SoR (FA-18) |
-| PROV-AT05 | Six independent status dimensions | `FIXTURE_TESTED` | unit AT05; #275 | Tip merge |
-| PROV-AT06 | Health score = OB-36 only (null when unevaluated) | `FIXTURE_TESTED` | unit AT06; #275 | Tip merge |
-| PROV-AT07 | Server-side filter + pagination | `FIXTURE_TESTED` | unit AT07; #275 | Tip merge |
-| PROV-AT08 | Permission-gated 360 tabs | `FIXTURE_TESTED` | unit AT08; #275 | Tip merge |
-| PROV-AT09 | Bulk forbids financial verbs; governed allow-list only | `FIXTURE_TESTED` | unit AT09; int AT16; #275 | Tip merge |
-| PROV-AT10 | Stale meaningful usage → STALE/INACTIVE | `FIXTURE_TESTED` | unit AT10; #275 | Tip merge |
-| PROV-AT11 | HTTP OFF → `403 FEATURE_DISABLED` | `INTEGRATION_TESTED` | int AT11; #275 | Tip merge |
-| PROV-AT12 | Business seats list; EG-only never sees SA org | `INTEGRATION_TESTED` | int AT12; #275 | Tip merge |
-| PROV-AT13 | Out-of-scope profile → `404` + audited deny | `INTEGRATION_TESTED` | int AT13; #275 | Tip merge |
+| PROV-AT05 | Six independent status dimensions | `FIXTURE_TESTED` | unit AT05; #275 | tip Deploy SUCCESS |
+| PROV-AT06 | Health score = OB-36 only (null when unevaluated) | `FIXTURE_TESTED` | unit AT06; #275 | tip Deploy SUCCESS |
+| PROV-AT07 | Server-side filter + pagination | `FIXTURE_TESTED` | unit AT07; #275 | tip Deploy SUCCESS |
+| PROV-AT08 | Permission-gated 360 tabs | `FIXTURE_TESTED` | unit AT08; #275 | tip Deploy SUCCESS |
+| PROV-AT09 | Bulk forbids financial verbs; governed allow-list only | `FIXTURE_TESTED` | unit AT09; int AT16; #275 | tip Deploy SUCCESS |
+| PROV-AT10 | Stale meaningful usage → STALE/INACTIVE | `FIXTURE_TESTED` | unit AT10; #275 | tip Deploy SUCCESS |
+| PROV-AT11 | HTTP OFF → `403 FEATURE_DISABLED` | `INTEGRATION_TESTED` | int AT11; #275 | tip Deploy SUCCESS |
+| PROV-AT12 | Business seats list; EG-only never sees SA org | `INTEGRATION_TESTED` | int AT12; #275 | tip Deploy SUCCESS |
+| PROV-AT13 | Out-of-scope profile → `404` + audited deny | `INTEGRATION_TESTED` | int AT13; #275 | tip Deploy SUCCESS |
 | PROV-AT14 | `ACTIVITY_UNKNOWN` for lastLogin when source unavailable | `INTEGRATION_TESTED` | int AT14; #275 | Login SoR (FA-18) |
-| PROV-AT15 | Marketplace seats denied; activity filter server-side | `INTEGRATION_TESTED` | int AT15; #275 | Tip merge |
-| PROV-AT16 | Governed bulk forbids financial; `ASSIGN_OWNER` in scope | `INTEGRATION_TESTED` | int AT16; #275 | Tip merge |
+| PROV-AT15 | Marketplace seats denied; activity filter server-side | `INTEGRATION_TESTED` | int AT15; #275 | tip Deploy SUCCESS |
+| PROV-AT16 | Governed bulk forbids financial; `ASSIGN_OWNER` in scope | `INTEGRATION_TESTED` | int AT16; #275 | tip Deploy SUCCESS |
 
 ---
 
@@ -197,4 +198,5 @@ Source: `kiorly-account` `config/identity-k-suite.json` @ tip `e03235c8`. **`aws
 - No A–Z / IDP / K / CMS-AT06–08 / COM / PROV **hosted PASS**.
 - No `PRODUCTION_QUALIFIED`, `SIGNED_IN_VERIFIED`, Gate D closed, or programme score **9.9**.
 - No live Keycloak cutover, `LEGACY_BROAD=false`, live Pay/messaging, or invented Egypt PlanPrice amounts.
-- COM #274 and PROV #275 remain **OPEN** at verification time — PR-branch fixtures only until tip Deploy.
+- Tip **`7ac6f71a`** is tip-`PENDING_DEPLOY` only (Deploy SKIPPED / CI IN_PROGRESS) — **not** tip-`DEPLOYED_TEST` until Deploy SUCCESS for that SHA.
+- OPEN [#277](https://github.com/mshall/kiorly-marketplace/pull/277) PROV nav audit wire — do not claim PROV nav **wired** until MERGED.
