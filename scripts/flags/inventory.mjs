@@ -6,6 +6,11 @@ const here = path.dirname(new URL(import.meta.url).pathname);
 const ws = path.resolve(here, '../..');
 const root = process.env.REPOS_ROOT ?? path.resolve(ws, '..');
 const cat = JSON.parse(fs.readFileSync(process.env.CATALOGUE ?? path.join(root, 'kiorex-contracts/flags/catalogue.json'), 'utf8'));
+// Flag-key rename (founder rule 12 Dec 2026, name map N10): every kiorex.<name> key is stored and served as kiorly.<name>; the contracts catalogue still lists the
+// legacy names until its versioned release, so the inventory maps them here (platform/naming/flag-key-renames.json) and keeps the old name as `legacyKey`.
+const RENAMES = JSON.parse(fs.readFileSync(path.join(ws, 'platform/naming/flag-key-renames.json'), 'utf8')).renames;
+const renamed = (k) => RENAMES[k] ?? k;
+for (const f of cat.flags) { if (RENAMES[f.key]) f.legacyKey = f.key; f.key = renamed(f.key); if (Array.isArray(f.dependsOn)) f.dependsOn = f.dependsOn.map(renamed); else if (typeof f.dependsOn === 'string') f.dependsOn = f.dependsOn.split(',').map((x) => renamed(x.trim())).join(','); }
 
 const OWNER = { 'kiorly-clinic': 'Clinic team', 'kiorly-nurse': 'Clinic team (Nurse edition)', kiorex: 'Platform / marketplace team', 'kiorex-account': 'Account team', 'kiorly-pharmacy': 'Pharmacy team', 'kiorly-lab': 'Lab team', 'kiorly-dental': 'Dental team', 'kiorly-radiology': 'Radiology team', all: 'Platform team' };
 // Console that owns a flag (founder request 12 Dec 2026, mirrors flagOwner() in kiorex-platform apps/api/src/auth/internal-roles.ts): Kiorly provider products belong to Kiorly for Business, everything else to the Kiorex marketplace.
