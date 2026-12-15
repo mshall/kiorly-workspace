@@ -44,6 +44,7 @@
       "clinic.kiorly_pay_deposits [on]",
       "clinic.kiorly_pay_gateway [locked]",
       "clinic.lab_order_handoff [on]",
+      "clinic.migration_hub_v1 [locked]",
       "clinic.no_show_risk [locked]",
       "clinic.onboarding_engine [locked]",
       "clinic.onboarding_provider_policy [locked]",

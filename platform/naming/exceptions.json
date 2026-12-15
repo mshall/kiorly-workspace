@@ -189,6 +189,16 @@
       "reason": "Audited temporary raise: code-identifier 13 vs ceiling 5 on current pay-contract tip clone; shrink in a naming cleanup PR before expiry.",
       "owner": "workspace",
       "approvedBy": "founder-final-gap21-fitness-2026-12-14"
+    },
+    {
+      "id": "NX-R10-ACCOUNT-BUNDLE-2026-12",
+      "repo": "kiorex-account",
+      "class": "bundle-id",
+      "extraHits": 1,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: R10-21 recovery probes allowlist the patient native app scheme (1 hit vs ceiling 0); remove when account tip builds that scheme without a bundle-id literal.",
+      "owner": "workspace",
+      "approvedBy": "coordinator-r10-fitness-2026-12-15"
     }
   ]
 }
