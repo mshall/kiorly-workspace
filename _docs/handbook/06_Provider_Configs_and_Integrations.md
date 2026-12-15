@@ -50,7 +50,7 @@ Integrations Control Center in the Ops console lists 25 integrations with their 
 
 ## Single communication layer (ADR-101, 2 Dec 2026)
 
-Founder decision: the Kiorex platform **MessagingHub is the only sender** of SMS, WhatsApp, e-mail and push for every product. Clinic, Pharmacy, Lab, Radiology and Dental send a signed request (or a `CommunicationRequested` event) with a purpose, a template key and typed variables; the hub chooses channel and provider, renders, enforces consent and opt-out, and reports status back. Each provider account is configured once, in the hub. Contract: `@kiorex/contracts` 1.28.0 (`openapi/kiorex-communications.v1.openapi.json`); client: `@kiorex/engines` 0.9.0 `commsClient`. Status: contract and client BUILT and tested; hub ingress and product adoption not built yet; every flag launch-locked (OFF). Detail and per-repo briefs: `../adr/ADR-101-single-communication-layer.md`.
+Founder decision: the Kiorly platform **MessagingHub is the only sender** of SMS, WhatsApp, e-mail and push for every product. Clinic, Pharmacy, Lab, Radiology and Dental send a signed request (or a `CommunicationRequested` event) with a purpose, a template key and typed variables; the hub chooses channel and provider, renders, enforces consent and opt-out, and reports status back. Each provider account is configured once, in the hub. Contract: `@kiorex/contracts` 1.28.0 (`openapi/kiorex-communications.v1.openapi.json`); client: `@kiorex/engines` 0.9.0 `commsClient`. Status: contract and client BUILT and tested; hub ingress and product adoption not built yet; every flag launch-locked (OFF). Detail and per-repo briefs: `../adr/ADR-101-single-communication-layer.md`.
 
 ### Components
 
@@ -66,7 +66,7 @@ flowchart LR
   CO & PO & LO & RO --> CL["commsClient<br/>sign, retry with jitter, breaker"]
   CL -->|"signed REST<br/>POST /comms/v1/requests"| IN
   CO -.->|"CommunicationRequested<br/>(outbox event, no contact data)"| IN
-  subgraph KX["Kiorex platform"]
+  subgraph KX["Kiorly platform"]
     IN["Comms ingress<br/>product-key HMAC, idempotency"] --> RT["Routing policy<br/>purpose, consent, quiet hours,<br/>availability, cost, rate limits"]
     RT --> TPL["Template registry<br/>EN/AR, WhatsApp approval,<br/>sender profiles"]
     RT --> HUB["MessagingHub<br/>real-mode gate, suppression,<br/>per-provider failover"]
@@ -214,7 +214,7 @@ sequenceDiagram
   participant SS as Secret store
   participant OP as Ops console (super admin A)
   participant OP2 as Second super admin B
-  participant K as Kiorex API (staging)
+  participant K as Kiorly API (staging)
   F->>V: Open account, verify business, request sandbox keys
   F->>SS: Put secret VALUES under the env references (never chat, git or Drive)
   OP->>K: Connection check (references present, webhook URL, signature self-test)
@@ -232,7 +232,7 @@ sequenceDiagram
 
 **Rollback (fastest first, any family):** withdraw the approval (`INTEGRATION_MODES` back to mock by a second super admin: stops on the next call, no deploy); set `<KIND>_MODE=mock` or `PAYMENT_MODE=mock` and redeploy; remove the webhook URL at the vendor; rotate the secret. Money already moved is never reversed by a rollback: refunds go through the refund path.
 
-**Monitoring after go-live (every family):** Integrations Control Center and `/admin/provider-adapters` (mode, fidelity, breaker, last error per adapter and environment); dead letters (`/admin/messaging` dead letters, Kiorex outbox and rx-relay dead letters); delivery and payment rates per provider; reconciliation runs (`POST /admin/reconciliation/psp/run`, daily at 01:00 UTC) with zero `LEDGER_UNBALANCED` and `CAPTURE_WITHOUT_LEDGER`; alert routes are in handbook 08 and are UNVERIFIED until an alert is fired on a real environment.
+**Monitoring after go-live (every family):** Integrations Control Center and `/admin/provider-adapters` (mode, fidelity, breaker, last error per adapter and environment); dead letters (`/admin/messaging` dead letters, Kiorly outbox and rx-relay dead letters); delivery and payment rates per provider; reconciliation runs (`POST /admin/reconciliation/psp/run`, daily at 01:00 UTC) with zero `LEDGER_UNBALANCED` and `CAPTURE_WITHOUT_LEDGER`; alert routes are in handbook 08 and are UNVERIFIED until an alert is fired on a real environment.
 
 ### Family status at a glance
 
@@ -244,7 +244,7 @@ sequenceDiagram
 | E-mail | Amazon SES v2 (SigV4), SMTP relay | BUILT, FIXTURE_TESTED | UNVERIFIED | `EMAIL_MODE`, `EMAIL_PROVIDER=ses or smtp` | `EMAIL`, `SMTP` |
 | Push | FCM HTTP v1, APNs (.p8 token), Expo | BUILT, FIXTURE_TESTED | UNVERIFIED | `PUSH_MODE`, `PROVIDERS_PUSH_ENABLED` | `PUSH_FCM`, `PUSH_APNS`, `PUSH_EXPO` |
 | Stripe | Test-mode PSP for rehearsals | BUILT, FIXTURE_TESTED | UNVERIFIED (test mode only by design) | `PAYMENT_ENABLED_PSPS=stripe` | `STRIPE` |
-| Kiorex Pay gateway | Reference implementation of the neutral gateway contract | BUILT, FIXTURE_TESTED | UNVERIFIED (no counterparty exists yet) | `PAYMENT_ENABLED_PSPS=kiorex_pay` | `KIOREX_PAY` |
+| Kiorly Pay gateway | Reference implementation of the neutral gateway contract | BUILT, FIXTURE_TESTED | UNVERIFIED (no counterparty exists yet) | `PAYMENT_ENABLED_PSPS=kiorex_pay` | `KIOREX_PAY` |
 | Paymob | Cards, wallet rail (Vodafone Cash and others), HMAC-SHA512 callbacks | BUILT, FIXTURE_TESTED | UNVERIFIED | `PAYMENT_MODE`, `PAYMENT_ENABLED_PSPS=paymob` | `PAYMOB` |
 | Fawry | Reference payment, SHA-256 message signature | BUILT, FIXTURE_TESTED | UNVERIFIED | `PAYMENT_ENABLED_PSPS=fawry` | `FAWRY` |
 | InstaPay, card gateway, bank IPN | Neutral signed contracts, matching queue | BUILT, FIXTURE_TESTED | UNVERIFIED | `PAYMENT_ENABLED_PSPS=instapay,card,bank_ipn` | `INSTAPAY`, `CARD_GATEWAY`, `BANK_IPN` |
@@ -252,9 +252,9 @@ sequenceDiagram
 
 ### SMS
 
-- **Built:** one interface, `aggregator` (Egyptian bulk-SMS aggregator whose wire format is described by data), `twilio`, `gateway`; delivery reports (DLR) through `POST /api/v1/messaging/webhooks/sms` (per-provider path for a secondary provider); Arabic in UCS-2; consent, quiet hours, test allow-list; OTP through `sms_otp` (Kiorex-generated code, peppered hash, 5 minutes, 5 attempts) or `twilio_verify`.
+- **Built:** one interface, `aggregator` (Egyptian bulk-SMS aggregator whose wire format is described by data), `twilio`, `gateway`; delivery reports (DLR) through `POST /api/v1/messaging/webhooks/sms` (per-provider path for a secondary provider); Arabic in UCS-2; consent, quiet hours, test allow-list; OTP through `sms_otp` (Kiorly-generated code, peppered hash, 5 minutes, 5 attempts) or `twilio_verify`.
 - **Config keys:** `SMS_MODE=real`, `SMS_PROVIDER`, `SMS_API_URL`, `SMS_API_KEY` (secret reference), `SMS_SENDER_ID`, `SMS_WEBHOOK_SECRET`, `MESSAGING_TEST_ALLOWLIST`; hub chain per purpose in the `MESSAGING_CHANNELS` configuration (maker-checker); OTP: `channels.identity_otp` (`otpPepper` reference) and `PROVIDERS_IDENTITY_OTP_ENABLED`.
-- **You supply:** an aggregator contract (Vodafone, Orange, Etisalat or WE reseller) or a Twilio account with Egypt enabled; a **registered alphanumeric sender name** for each brand (Kiorex, Kiorly) approved by the operators; the DLR callback registered at the aggregator; the OTP template wording (legal wording is yours); an IP allow-list entry if the aggregator requires one.
+- **You supply:** an aggregator contract (Vodafone, Orange, Etisalat or WE reseller) or a Twilio account with Egypt enabled; a **registered alphanumeric sender name** for each brand (Kiorly, Kiorly) approved by the operators; the DLR callback registered at the aggregator; the OTP template wording (legal wording is yours); an IP allow-list entry if the aggregator requires one.
 - **Sandbox then real:** (1) connection check (Twilio reads the account; an aggregator has no standard ping and the check says so); (2) test send to your own number only (allow-list), expect SENT then DELIVERED; (3) Arabic text renders; (4) an unsigned DLR is refused 401; (5) an OTP to a number outside the allow-list is refused in sandbox; (6) breaker: point `SMS_API_URL` at a closed port on staging and confirm the send fails closed and falls to the next channel in the purpose chain, never to a mock.
 - **Cost drivers:** per-segment price per operator, Arabic messages use more segments, sender-name registration fees, OTP volume. Use the aggregator's price list; no number is assumed here.
 
@@ -282,20 +282,20 @@ sequenceDiagram
 - **Sandbox then real:** staging app on a real phone, an internal account allow-listed by `sub`, connection check (`validate_only` for FCM), a push arrives, an expired token is removed, a payload with a free-text field is refused.
 - **Cost drivers:** FCM and APNs carry no per-message charge from the platform owners at the time of writing; verify on their pages. Apple Developer membership is a yearly fee.
 
-### Payments: Stripe (test mode) and the Kiorex Pay gateway
+### Payments: Stripe (test mode) and the Kiorly Pay gateway
 
 - **Stripe:** `PAYMENT_ENABLED_PSPS=stripe`, `PAYMENT_ENVIRONMENT=sandbox`, `STRIPE_SECRET_KEY` (`sk_test_` or `rk_test_` only), `STRIPE_WEBHOOK_SECRET`; webhook `/api/v1/pay/webhooks/stripe`. A rehearsal PSP: a live key is refused. It is not an Egyptian funds route; using it for a non-EGP market is a founder decision with counsel.
 - **Kiorex Pay gateway:** the reference implementation of the neutral gateway contract (`KIOREXPAY_API_URL`, `KIOREXPAY_API_KEY`, `KIOREXPAY_WEBHOOK_SECRET` 16+ characters, webhook `/api/v1/pay/webhooks/kiorex_pay` signed with `X-Webhook-Timestamp` and `X-Webhook-Signature`). Kiorex Pay and Kiorly Pay are **orchestration, not a stored-money wallet**; there is no counterparty to call yet.
-- **You supply:** a Stripe account (test mode is enough for rehearsals); for Kiorex Pay: the licensed partner whose API it fronts, the funds-flow design and **counsel approval (FD-04, COM-3 gate stays)**.
+- **You supply:** a Stripe account (test mode is enough for rehearsals); for Kiorly Pay: the licensed partner whose API it fronts, the funds-flow design and **counsel approval (FD-04, COM-3 gate stays)**.
 
 ### Payments: Paymob, Fawry and the Egyptian rails
 
 - **Built:** Paymob (cards, wallet rail via `PAYMOB_WALLET_INTEGRATION_IDS`, HMAC-SHA512 callback), Fawry (reference payment, SHA-256 `messageSignature`), InstaPay and card gateway (neutral signed contracts, 300 s replay window), bank IPN with an exact-match-else-queue matcher; per-PSP breaker; idempotent checkout, capture, void and refund; status polling fallback (`POST /admin/payments/poll`); settlement import (`/admin/payments/settlement/import`, idempotent on the file hash; chargeback lines open disputes); daily reconciliation with ledger invariant checks; double-entry ledger (`LedgerTx`, `LedgerEntry`); counsel gate on payout and settlement routes in real mode.
 - **Config keys:** `PAYMENT_MODE=real`, `PAYMENT_PROVIDER=vendor`, `PAYMENT_ENABLED_PSPS` (order is preference), `PAYMENT_ENVIRONMENT=sandbox|live` (live explicit in production), `PAYMOB_SECRET_KEY`, `PAYMOB_PUBLIC_KEY`, `PAYMOB_HMAC_SECRET`, `PAYMOB_INTEGRATION_IDS`, `PAYMOB_AUTH_INTEGRATION_IDS`, `PAYMOB_WALLET_INTEGRATION_IDS`, `FAWRY_MERCHANT_CODE`, `FAWRY_SECURE_KEY`, `INSTAPAY_API_KEY`, `INSTAPAY_WEBHOOK_SECRET`, `INSTAPAY_API_URL`, `CARDGW_API_KEY`, `CARDGW_WEBHOOK_SECRET`, `CARDGW_API_URL`, `BANK_IPN_WEBHOOK_SECRET`, `PAYMENT_FINGERPRINT_PEPPER`, `PAY_LINK_SECRET`, `PAY_ROUTING_POLICY`, `PAYMENT_RECORD_FIXTURES_DIR` (staging only).
-- **Webhook URLs to register:** Paymob `https://<api>/api/v1/pay/webhooks/paymob` (transaction processed callback on each integration), Fawry `/api/v1/pay/webhooks/fawry`, InstaPay `/api/v1/pay/webhooks/instapay`, card gateway `/api/v1/pay/webhooks/card`, bank IPN `/api/v1/pay/webhooks/bank_ipn`. The return page reads the status from Kiorex, never from redirect parameters.
+- **Webhook URLs to register:** Paymob `https://<api>/api/v1/pay/webhooks/paymob` (transaction processed callback on each integration), Fawry `/api/v1/pay/webhooks/fawry`, InstaPay `/api/v1/pay/webhooks/instapay`, card gateway `/api/v1/pay/webhooks/card`, bank IPN `/api/v1/pay/webhooks/bank_ipn`. The return page reads the status from Kiorly, never from redirect parameters.
 - **You supply:** Paymob merchant account, integration ids per rail, HMAC secret; Fawry merchant code and secure key; the settlement bank account (bank-only provider payouts; cash settles through the settlement flow); allow-listed callback IPs if the PSP requires them; written fees, refund windows, authorisation expiry and dispute process (`LG-INT-PAY-3..7`); **counsel's funds-flow approval per market** (without it, real-mode payout and settlement routes stay blocked: `COUNSEL_GATE`).
 - **Sandbox then real (no real money until the last step):** (1) connection check and signature self-test (a forged payload must fail); (2) book a deposit visit and pay with the vendor's sandbox instrument: one `CAPTURE` ledger transaction, booking deposit PAID, one Clinic deposit; (3) replay the vendor callback: `DUPLICATE`, nothing changes; (4) partial refund twice, then a refund above the remainder is refused; (5) a callback with a different amount or currency is refused and audited; (6) a callback that never arrives: the poll resolves it from the vendor, never by assumption; (7) import the sandbox settlement file twice (same file id), run reconciliation: zero ledger discrepancies, unknown lines reported; (8) payout run in sandbox records the payout at the Clinic once; (9) only after counsel and the second approver: `PAYMENT_ENVIRONMENT=live` with a small internal transaction refunded the same day.
-- **Cost drivers:** PSP transaction fees per rail (card, wallet, Fawry reference, InstaPay), refund and chargeback fees, settlement timing; all from the PSP contract. Kiorex never sets or shows a fee that is not configured (unset means no charge).
+- **Cost drivers:** PSP transaction fees per rail (card, wallet, Fawry reference, InstaPay), refund and chargeback fees, settlement timing; all from the PSP contract. Kiorly never sets or shows a fee that is not configured (unset means no charge).
 
 ### Bank statement feeds
 
@@ -309,7 +309,7 @@ sequenceDiagram
 
 | # | Step | Who | Evidence to keep |
 |---|---|---|---|
-| 1 | Choose the SMS aggregator and register the Kiorex and Kiorly sender names | Founder | contract, sender-name approval letter |
+| 1 | Choose the SMS aggregator and register the Kiorly and Kiorly sender names | Founder | contract, sender-name approval letter |
 | 2 | Meta Business verification, numbers, system-user token, webhook subscription | Founder | Business Manager screenshots, token stored in the secret store |
 | 3 | Write and submit every WhatsApp template (AR and EN); legal wording reviewed | Founder, counsel | template approval list |
 | 4 | Sending domains: SPF, DKIM, DMARC; SES production access (or Huawei mail decision) | Founder | DNS records, AWS case |
@@ -335,7 +335,7 @@ Proven on the private stack with `sandbox-fake` and `log` messaging (see `xp-run
 
 > **Warning** For counsel review, not legal advice. This section states what the software does and what we propose to ask providers for. It draws no legal conclusion. Every statement about law (Egypt's Personal Data Protection Law No. 151 of 2020 and its executive regulations, cross-border transfer, licensing) is a question for counsel. No provider account exists yet and no real provider has been called, so provider facts below are taken from the providers' public positioning and must be confirmed against the signed terms.
 
-**Why now.** Under ADR-101 the Kiorex platform sends every SMS, WhatsApp message, e-mail and push notification on behalf of every Kiorly product, including clinics, pharmacies, labs and radiology centres that are not on the Kiorex marketplace. Kiorex therefore handles their patients' and staff's contact data for delivery. Payments already run through Kiorex for marketplace bookings. Counsel needs to confirm the roles (controller, processor, sub-processor) and the contract chain before any real provider is switched on.
+**Why now.** Under ADR-101 the Kiorly platform sends every SMS, WhatsApp message, e-mail and push notification on behalf of every Kiorly product, including clinics, pharmacies, labs and radiology centres that are not on the Kiorly marketplace. Kiorly therefore handles their patients' and staff's contact data for delivery. Payments already run through Kiorly for marketplace bookings. Counsel needs to confirm the roles (controller, processor, sub-processor) and the contract chain before any real provider is switched on.
 
 ### What the hub sends and stores, per provider family
 
@@ -345,10 +345,10 @@ Proven on the private stack with `sandbox-fake` and `log` messaging (see `xp-run
 | SMS (local aggregator; Twilio as second provider) | Phone number; rendered text as above; sender ID | Same as WhatsApp | Aggregator: Egypt (to confirm per vendor); Twilio: United States and other regions |
 | E-mail (Amazon SES; SMTP relay as fallback) | E-mail address; subject and body from the template; for marketing only, an unsubscribe link carrying a keyed hash, not the address | Same; hard bounces and complaints add the address hash to the suppression list | AWS region of the account (kx-test is Frankfurt); the planned Egypt production cloud (Huawei) has no equivalent service, so e-mail is likely to stay cross-border |
 | Push (Firebase Cloud Messaging, Apple Push Notification service, Expo) | Device token; title and body from the template; opaque ids for the deep link | Device tokens stay in each product; the hub keeps them only inside the request and purges them after 7 days; dead tokens are reported back by opaque device id | Google, Apple, Expo: global, mostly United States |
-| Stripe (test mode only today) | Opaque Kiorex payment id and amount; the payer enters card and billing details on Stripe's hosted page, so card data never reaches Kiorex | Payment id, amount, status, provider reference; no card number | United States and EU (Stripe's entities to confirm) |
+| Stripe (test mode only today) | Opaque Kiorly payment id and amount; the payer enters card and billing details on Stripe's hosted page, so card data never reaches Kiorly | Payment id, amount, status, provider reference; no card number | United States and EU (Stripe's entities to confirm) |
 | Paymob | Opaque payment id and amount; billing fields are fixed placeholders (no patient name, e-mail or phone is sent); card entered on Paymob's hosted page | As Stripe | Egypt (to confirm) |
 | Fawry | Opaque payment id (merchant reference), amount, optional opaque customer profile id; card tokenised in Fawry's hosted fields | As Stripe | Egypt (to confirm) |
-| Kiorex Pay licensed partners (not yet chosen) | Payment instructions with opaque ids and amounts; for provider payouts, the provider business's bank account details | Ledger entries (amounts, ids); provider bank details per the payout set-up | Depends on the partner |
+| Kiorly Pay licensed partners (not yet chosen) | Payment instructions with opaque ids and amounts; for provider payouts, the provider business's bank account details | Ledger entries (amounts, ids); provider bank details per the payout set-up | Depends on the partner |
 
 Retention summary (built as described, to be confirmed by counsel as adequate): contact points and template variables are purged 7 days after a communication is final (OTP variables at provider acceptance) in the hub and in every product's outbox (Clinic 1461c1a4 on main and d3e3cb29 on kiorex, Pharmacy f7dede3, Lab daac001, Radiology and Dental 3985cd4); keyed address hashes for opt-out are kept until the opt-out is lifted; status, audit and usage rows (ids, codes, counts, no content) are kept 13 months. Logs and events never contain a phone number, e-mail address, token or message text.
 
@@ -356,15 +356,15 @@ Retention summary (built as described, to be confirmed by counsel as adequate): 
 
 ```mermaid
 flowchart LR
-  T["Kiorly tenant (clinic, pharmacy, lab, radiology, dental)<br/>controller of its patients' data (to confirm)"] -->|"contact data + template variables<br/>signed request"| K["Kiorex platform hub<br/>processor for delivery (to confirm)"]
+  T["Kiorly tenant (clinic, pharmacy, lab, radiology, dental)<br/>controller of its patients' data (to confirm)"] -->|"contact data + template variables<br/>signed request"| K["Kiorly platform hub<br/>processor for delivery (to confirm)"]
   K --> M["Meta (WhatsApp)"]
   K --> S["SMS aggregator / Twilio"]
   K --> E["Amazon SES"]
   K --> P["FCM / APNs / Expo"]
-  K --> H[("Kiorex hosting<br/>AWS Frankfurt today; Huawei Egypt planned")]
+  K --> H[("Kiorly hosting<br/>AWS Frankfurt today; Huawei Egypt planned")]
   PT["Patient paying online"] -->|"card on hosted page"| PSP["Stripe / Paymob / Fawry"]
   K -->|"opaque payment id, amount"| PSP
-  K -->|"payout instructions"| LP["Kiorex Pay licensed partner"]
+  K -->|"payout instructions"| LP["Kiorly Pay licensed partner"]
 ```
 
 ### Clauses to request in each provider DPA (and in the Kiorly tenant terms)
@@ -377,18 +377,18 @@ flowchart LR
 - **Transfer safeguards:** where data leaves Egypt, the mechanism the law accepts (licence or permit from the data protection centre, contractual safeguards, or another basis counsel identifies), and the provider's cooperation with it.
 - **Confidentiality and security:** staff confidentiality, encryption in transit and at rest, access control.
 - **Assistance:** help with data subject requests and with any impact assessment.
-- For the **Kiorly tenant terms:** Kiorex's role in delivery, the list of Kiorex sub-processors above, the retention above, and the tenant's duty to hold a lawful basis and consent for each message purpose.
+- For the **Kiorly tenant terms:** Kiorly's role in delivery, the list of Kiorly sub-processors above, the retention above, and the tenant's duty to hold a lawful basis and consent for each message purpose.
 
 ### Questions for counsel
 
-1. Under Law 151/2020, is each Kiorly tenant the controller of its patients' contact data and Kiorex its processor for message delivery, or is Kiorex a controller for any part (for example the cross-tenant opt-out list, or marketplace patients)?
-2. Do clinics, pharmacies, labs and radiology centres need their own licence or registration with the Personal Data Protection Centre, and does Kiorex need one as a processor, as a controller, or both? Do contact details sent with a health-related purpose (an appointment reminder, a "result ready" notice) count as sensitive personal data, given that no clinical content is sent?
+1. Under Law 151/2020, is each Kiorly tenant the controller of its patients' contact data and Kiorly its processor for message delivery, or is Kiorly a controller for any part (for example the cross-tenant opt-out list, or marketplace patients)?
+2. Do clinics, pharmacies, labs and radiology centres need their own licence or registration with the Personal Data Protection Centre, and does Kiorly need one as a processor, as a controller, or both? Do contact details sent with a health-related purpose (an appointment reminder, a "result ready" notice) count as sensitive personal data, given that no clinical content is sent?
 3. Which transfers in the table leave Egypt (Meta, Twilio, SES, FCM, APNs, Expo, Stripe, AWS Frankfurt hosting), and what does each need: a licence or permit, specific contractual clauses, consent, or something else? Does moving production hosting to Huawei Egypt change the answer when the message providers are still abroad?
 4. Is the retention above adequate and defensible (7-day purge of contact data, keyed hashes kept for opt-out until lifted, 13 months for status and audit rows with no content)?
-5. What breach-notification time and content must Kiorex commit to towards tenants, and tenants towards the regulator and patients?
+5. What breach-notification time and content must Kiorly commit to towards tenants, and tenants towards the regulator and patients?
 6. Is the consent model sound: the tenant asserts the basis per message; transactional messages (reminders, confirmations, receipts) are sent without marketing opt-in and honour opt-outs; marketing, recalls and family updates need opt-in; a STOP reply in the hub is shared with every product that messaged the patient for that organisation?
-7. May Kiorex share a patient's opt-out across Kiorly products of the same organisation, and across organisations (it does not do the latter today)?
-8. For payments: is Kiorex, as orchestration that never holds card data or funds, outside any payment licensing requirement in Egypt, and what must the licensed Kiorex Pay partner's agreement contain? (This repeats the open funds-flow question on the counsel list.)
+7. May Kiorly share a patient's opt-out across Kiorly products of the same organisation, and across organisations (it does not do the latter today)?
+8. For payments: is Kiorly, as orchestration that never holds card data or funds, outside any payment licensing requirement in Egypt, and what must the licensed Kiorly Pay partner's agreement contain? (This repeats the open funds-flow question on the counsel list.)
 9. Is a data processing agreement with each provider enough, or do Meta's, Google's, Apple's and Amazon's standard terms (which are not negotiable) need an additional assessment?
 10. What must the patient-facing privacy notice and the Kiorly tenant terms say about these providers and transfers?
 

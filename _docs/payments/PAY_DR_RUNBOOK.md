@@ -10,7 +10,7 @@ Owner: WS4. Written 3 Dec 2026. It builds on the platform DR material (`infra/to
 | RTO, checkout | 4 hours | Restore plus verification |
 | RTO, back office (reconciliation, payouts) | 24 hours | Payouts pause until integrity is verified |
 
-What makes payment DR different: **the provider is a second source of truth.** After any restore, Kiorex may be missing events that happened at the provider (payments, refunds, disputes). These must be rebuilt from the provider before anyone acts on balances.
+What makes payment DR different: **the provider is a second source of truth.** After any restore, Kiorly may be missing events that happened at the provider (payments, refunds, disputes). These must be rebuilt from the provider before anyone acts on balances.
 
 ## Residency
 
@@ -26,7 +26,7 @@ Backups, archives and DR copies of payment data and payment secrets stay in the 
 4. **Rebuild the gap from T to now** from the providers:
    - for each provider, list transactions, refunds and disputes since T (provider API or dashboard export);
    - replay the missing webhooks from the provider (where supported), or run the status sweep for every intent created or updated since T;
-   - every intent the provider knows but Kiorex lost: create it from provider evidence through the recovery tool (maker-checker), never by hand in SQL.
+   - every intent the provider knows but Kiorly lost: create it from provider evidence through the recovery tool (maker-checker), never by hand in SQL.
 5. **Reconcile** the affected days (settlement files) and confirm zero unexplained differences.
 6. **Reopen** checkout, then webhooks processing, then refunds; payouts last, after finance signs off.
 7. **Report:** restore point, events rebuilt, differences found and how they were resolved.
@@ -46,7 +46,7 @@ Backups, archives and DR copies of payment data and payment secrets stay in the 
 
 ## Scenario 4: provider loses data or disputes a balance
 
-Kiorex's append-only ledger, the webhook inbox (raw bodies) and the settlement files are the evidence. Export them for the affected period with an audited export and send them to the provider.
+Kiorly's append-only ledger, the webhook inbox (raw bodies) and the settlement files are the evidence. Export them for the affected period with an audited export and send them to the provider.
 
 ## Drills
 

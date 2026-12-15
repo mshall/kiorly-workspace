@@ -38,7 +38,7 @@ flowchart LR
     FEE[PSP_FEES] --> H
   end
   subgraph STANDALONE["STANDALONE:merchant:*"]
-    SR[merchant's own record, never paid out by Kiorex, no commission]
+    SR[merchant's own record, never paid out by Kiorly, no commission]
   end
   subgraph SAAS["SAAS:tenant:*"]
     SUB[Kiorly subscription revenue]

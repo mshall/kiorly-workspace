@@ -32,8 +32,8 @@
 | --- | --- |
 | Public capture, 60 views (`capture.mjs`) | all HTTP 200; automated axe WCAG 2.x A/AA: no violations |
 | Public acceptance (`acceptance.mjs`, 10 Dec, loaded machine) | no sideways scroll 320-2560; no external hosts; heading visible with WebGL blocked and with reduced motion; test sites noindex; heap flat over 20 reloads |
-| Throttled mobile lab proxy (4x CPU, slow 4G), median of 3 | Kiorex LCP 3932 ms, CLS 0.014, blocking 213 ms. Kiorly LCP 1132 ms, CLS 0.037, blocking 196 ms. Not field data |
-| Without JavaScript | Kiorex shows nothing; Kiorly shows 8 words |
+| Throttled mobile lab proxy (4x CPU, slow 4G), median of 3 | Kiorly LCP 3932 ms, CLS 0.014, blocking 213 ms. Kiorly LCP 1132 ms, CLS 0.037, blocking 196 ms. Not field data |
+| Without JavaScript | Kiorly shows nothing; Kiorly shows 8 words |
 | Dental browser suite | 18 passed, 1 opt-in skipped |
 | Dependency licences | permissive only for the four lockfiles checked; Clinic not checked |
 | Not done | Safari, Firefox, real phones, screen reader, Lighthouse, signed-in captures, cross-product harness re-run, field metrics |

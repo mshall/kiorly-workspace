@@ -1,19 +1,19 @@
-# SEO playbook: Kiorex and Kiorly public sites
+# SEO playbook: Kiorly and Kiorly public sites
 
 Status: 1 Dec 2026. Audit and hardening pass. Written for the founder and for any agent that touches a public page. Nothing here was deployed except the TEST site buckets named in section 6. Every claim below says whether it was **verified** (a command or a live request, with the result), **built** (code and tests, not seen live) or **open**.
 
 ## 1. Rule of the house
 
-Only two surfaces may ever be indexed: the **Kiorly marketing site** (`kiorly.com`) and the **Kiorex public marketplace pages** (`kiorex.com/{ar,en}/{cc}/...`). Everything else (patient SPA shell, ops consoles, Passport, Kiorly Home, Clinic, Pharmacy, Lab, Radiology, staff app, every API, every test or staging host) is `noindex` in three layers: HTTP header, `<meta name="robots">`, and `robots.txt` with `Disallow: /`. No sitemap lists them. Regulated wording is untouched: no page claims eRx is integrated or legally valid, no medical claims, no prices, ratings or reviews unless real data exists (the marketplace emits `aggregateRating` only from visible, verified reviews above a configured minimum; the Kiorly site emits none).
+Only two surfaces may ever be indexed: the **Kiorly marketing site** (`kiorly.com`) and the **Kiorly public marketplace pages** (`kiorex.com/{ar,en}/{cc}/...`). Everything else (patient SPA shell, ops consoles, Passport, Kiorly Home, Clinic, Pharmacy, Lab, Radiology, staff app, every API, every test or staging host) is `noindex` in three layers: HTTP header, `<meta name="robots">`, and `robots.txt` with `Disallow: /`. No sitemap lists them. Regulated wording is untouched: no page claims eRx is integrated or legally valid, no medical claims, no prices, ratings or reviews unless real data exists (the marketplace emits `aggregateRating` only from visible, verified reviews above a configured minimum; the Kiorly site emits none).
 
 ## 2. Inventory
 
 | Surface | Host (test / production) | Source | Indexable in production | Test state (verified live 1 Dec 2026) |
 |---|---|---|---|---|
 | Kiorly marketing site (AR/EN, one rich page per language, join form, live plans) | `test.kiorly.com` / `kiorly.com` | `kiorex-account/apps/kiorly-site` (static, S3 + CloudFront, registry id `kiorly.marketing`) | **Yes** (`/ar/`, `/en/`) | `robots.txt` Disallow, `X-Robots-Tag: noindex, nofollow`, `<meta robots noindex,nofollow>`, no sitemap |
-| Marketplace public pages (home, specialty hubs, city/district, doctor, nurse, clinic, pharmacy, lab, same-day, telemedicine, locations) | not deployed on test / `kiorex.com/{ar,en}/{cc}/...` | `kiorex-platform/apps/web/src/public` rendered by the Kiorex API image (SSR role, `apps/api/src/public-site`); design in `kiorex-platform/Docs/SEO.md` | **Yes**, per page (thin-page guard, lifecycle rules) | SSR not deployed on kx-test (built, tested, measured in the earlier package, see 5.2) |
-| Kiorex patient web SPA (search, booking, account) | `test.kiorex.com` / `kiorex.com` for signed-in routes | `kiorex-platform/apps/web` | No (shell is noindex; public pages are the SSR ones above) | `X-Robots-Tag` yes; `robots.txt` was **403 XML** (S3 AccessDenied), now 200 Disallow (fixed and synced) |
-| Kiorex ops console, Kiorly admin edition | `admin.test.kiorex.com`, `admin.test.kiorly.com` | `kiorex-platform/apps/ops` | No | header yes; `robots.txt` now 200 Disallow (synced); meta added in source (live after the next deploy) |
+| Marketplace public pages (home, specialty hubs, city/district, doctor, nurse, clinic, pharmacy, lab, same-day, telemedicine, locations) | not deployed on test / `kiorex.com/{ar,en}/{cc}/...` | `kiorex-platform/apps/web/src/public` rendered by the Kiorly API image (SSR role, `apps/api/src/public-site`); design in `kiorex-platform/Docs/SEO.md` | **Yes**, per page (thin-page guard, lifecycle rules) | SSR not deployed on kx-test (built, tested, measured in the earlier package, see 5.2) |
+| Kiorly patient web SPA (search, booking, account) | `test.kiorex.com` / `kiorex.com` for signed-in routes | `kiorex-platform/apps/web` | No (shell is noindex; public pages are the SSR ones above) | `X-Robots-Tag` yes; `robots.txt` was **403 XML** (S3 AccessDenied), now 200 Disallow (fixed and synced) |
+| Kiorly ops console, Kiorly admin edition | `admin.test.kiorex.com`, `admin.test.kiorly.com` | `kiorex-platform/apps/ops` | No | header yes; `robots.txt` now 200 Disallow (synced); meta added in source (live after the next deploy) |
 | Passport (sign-in, account) | `passport.test.kiorex.com` | `kiorex-account/apps/dev-idp` (server rendered) | No | header yes; `robots.txt` was 404, route added in source (live after the next deploy) |
 | Kiorly Home | `app.test.kiorly.com` | `kiorex-account/apps/kiorly-home` | No | `robots.txt` now 200 Disallow (synced) |
 | Pharmacy web, Lab web | `pharmacies.test.kiorly.com`, `labs.test.kiorly.com` | `kiorly-pharmacy/apps/web`, `kiorly-lab/apps/web` | No | `robots.txt` now 200 Disallow (synced) |
@@ -88,7 +88,7 @@ Order matters; items marked **[H]** are founder-only.
 8. Rich Results Test and Schema Markup Validator on one URL per template (home, hub, doctor, clinic, Kiorly `/ar/`). Record the result here.
 9. **[H]** Analytics: none is installed. When chosen, load it only after consent (the marketplace already has a consent island; the Kiorly site has no consent banner, so add one before any analytics script), no health data or patient identifiers in events, and keep the CSP `connect-src` and `script-src` allow-lists exact. Search Console and CrUX need no script.
 10. Field data: after about 28 days of traffic read CrUX / Search Console Core Web Vitals (targets p75 mobile Egypt: LCP 2.5 s, INP 200 ms, CLS 0.1). Lab scores above are not a substitute.
-11. Link hygiene: no `utm` or session parameters in internal links; the app store pages, the Kiorex footer and the Kiorly site link to each other with plain URLs (Organization `sameAs` is left out until real profile URLs exist).
+11. Link hygiene: no `utm` or session parameters in internal links; the app store pages, the Kiorly footer and the Kiorly site link to each other with plain URLs (Organization `sameAs` is left out until real profile URLs exist).
 12. Monitoring: Search Console coverage (indexed vs excluded), 404 and soft-404 report, Core Web Vitals report, the SEO automation checks in the growth module (thin content, parity, canonical, hreflang, orphan).
 
 ## 8. Honest limits and open items
@@ -99,7 +99,7 @@ Order matters; items marked **[H]** are founder-only.
 - The Kiorly site has one page per language. Separate product pages (Clinic, Pharmacy, Lab, Nurse) would give more search entry points; they are the content calendar below, written by hand, not generated.
 - The Clinic web, ops, Pharmacy, Lab, Radiology and staff-app meta tags and Passport's header are in pushed source but not yet live on test; only `robots.txt` was uploaded. The live Clinic production stack was not changed.
 - `edge.noindex` and per-host `indexable` are validated, never planned or applied; Huawei module is UNVERIFIED AT RUNTIME like the rest of that stack.
-- Passport and the other API-served pages rely on the header as well as the new meta; the CDN edge for API hosts still uses the single `edge.noindex` value (in production it is `false`), so the **application-level** header in Passport is what protects it. The Kiorex API's other HTML responses (none known) are not covered by this change.
+- Passport and the other API-served pages rely on the header as well as the new meta; the CDN edge for API hosts still uses the single `edge.noindex` value (in production it is `false`), so the **application-level** header in Passport is what protects it. The Kiorly API's other HTML responses (none known) are not covered by this change.
 - Search Console, Bing, redirects and DNS were not touched.
 
 ## 9. Content calendar for hand-written pages (proposal)
@@ -109,12 +109,12 @@ All copy is hand-written, Arabic first, then English, reviewed by the CMO; anyth
 2. Kiorly Pharmacy.
 3. Kiorly Lab.
 4. Kiorly Nurse and home visits.
-5. "Connecting to Kiorex": what changes for a clinic, what stays private, commission visibility (wording from counsel).
+5. "Connecting to Kiorly": what changes for a clinic, what stays private, commission visibility (wording from counsel).
 6. Security and privacy page (what is encrypted, roles, audit, consent), linking to the privacy policy.
 7. Plans and pricing, only when real prices are set (then add `Offer` markup from the same source the page reads).
 8. Moving from other software (migration checklist, no promised timing).
 9. Radiology and Dental product pages when each leaves "coming soon".
-10. Kiorex: how booking and fees work for patients (neutral, no clinical claims), how doctors join, how reviews are verified.
+10. Kiorly: how booking and fees work for patients (neutral, no clinical claims), how doctors join, how reviews are verified.
 11. Egypt market pages: one honest page per specialty hub only once at least three live providers exist (the thin-page guard enforces this).
 12. Glossary and guides (clinic operations, not medical advice), at most one a month.
 

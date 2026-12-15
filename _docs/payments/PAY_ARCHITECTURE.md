@@ -6,17 +6,17 @@ Sources for every statement here: [`EVIDENCE_MATRIX.md`](EVIDENCE_MATRIX.md) (WS
 
 ## 1. Current state (item 2)
 
-On 3 December 2026 the audit found four separate payment stacks (G1), three copies of the Paymob wire code (G2) and version drift of `@kiorex/pay-contract` (G7). By the end of 3 December, WS1 and WS2 had done the following:
+On 3 December 2026 the audit found four separate payment stacks (G1), three copies of the Paymob wire code (G2) and version drift of `@kiorly/pay-contract` (G7). By the end of 3 December, WS1 and WS2 had done the following:
 
 | Area | Now | Label |
 |---|---|---|
-| Shared contract | `@kiorex/pay-contract` 1.2.0. It holds 26 capability ports, the provider manifest schema, the canonical state machines, failure classes, ISO 4217 money, SDK utilities, the vendor wire formats (Paymob, Fawry, Stripe), the contract test kit, the webhook simulator, the synthetic provider `kxref` and the product client | VERIFIED_IMPLEMENTED (package); vendors FIXTURE_TESTED |
+| Shared contract | `@kiorly/pay-contract` 1.2.0. It holds 26 capability ports, the provider manifest schema, the canonical state machines, failure classes, ISO 4217 money, SDK utilities, the vendor wire formats (Paymob, Fawry, Stripe), the contract test kit, the webhook simulator, the synthetic provider `kxref` and the product client | VERIFIED_IMPLEMENTED (package); vendors FIXTURE_TESTED |
 | Orchestration core | `kiorex-platform/apps/api/src/pay` and `pay/orchestration`. It covers canonical attempts, the control plane, routing, failover rules, the webhook inbox, the append-only ledger, payouts and disputes, saved methods, the product API and product callbacks, all behind flags that default to off | FIXTURE_TESTED / SIMULATED |
 | Platform vendor wire code | Re-exports pay-contract `/psp-vendors` (one home, G2 closed on the platform side) | VERIFIED_IMPLEMENTED |
 | Clinic (and Nurse) | Since 4 Dec (WS5): a client of the product API through pay-contract 1.3.0 `./client` behind flag `clinic.kiorly_pay_gateway` (off). Own Paymob and Fawry wire code removed; the mock-only `paymob.gateway.ts` remains for mock mode. SaaS checkout, refunds (maker-checker), renewals by saved method and clinic pay links; confirmation only by signed callbacks | FIXTURE_TESTED; joint run on the real platform API SIMULATED |
 | Pharmacy, Lab | Since 4 Dec (WS5): thin product API clients (flags `pharmacy.kiorly_pay`, Lab's own, off). Vendor code and re-exports removed. Renewals charge a saved method (MIT) through the product API | FIXTURE_TESTED; joint runs SIMULATED |
-| Radiology, Dental | Since 4 Dec (WS5): online deposits, payments, instalments and refunds through the product API (flags `radiology.kiorly_pay`, `dental.kiorly_pay`, off); local ledgers stay as business records, written only from signed callbacks. Kiorex marketplace imaging payment waits for FD-R05 | SIMULATED (joint run on the real platform API) |
-| Tax authority documents | Excluded by founder decision ADR-011 (reaffirmed 3 Dec 2026). Kiorex issues bilingual receipts, commission invoices with configurable VAT, and accountant exports | UNSUPPORTED (G6, G20); G22 VERIFIED_IMPLEMENTED (private DB) |
+| Radiology, Dental | Since 4 Dec (WS5): online deposits, payments, instalments and refunds through the product API (flags `radiology.kiorly_pay`, `dental.kiorly_pay`, off); local ledgers stay as business records, written only from signed callbacks. Kiorly marketplace imaging payment waits for FD-R05 | SIMULATED (joint run on the real platform API) |
+| Tax authority documents | Excluded by founder decision ADR-011 (reaffirmed 3 Dec 2026). Kiorly issues bilingual receipts, commission invoices with configurable VAT, and accountant exports | UNSUPPORTED (G6, G20); G22 VERIFIED_IMPLEMENTED (private DB) |
 
 ```mermaid
 flowchart LR
@@ -25,7 +25,7 @@ flowchart LR
     P[Pharmacy PaymentProvider] --> PC2[pay-contract 0.2.0 vendors]
     L[Lab PaymentProvider] --> PC2
     R[Radiology, Dental] --> LL[local ledgers only]
-    K[Kiorex marketplace] --> CORE[Kiorly Pay core, platform]
+    K[Kiorly marketplace] --> CORE[Kiorly Pay core, platform]
     CORE --> PC12[pay-contract 1.2.0 psp-vendors]
   end
 ```
@@ -37,7 +37,7 @@ The target follows mandate section 6: one orchestration boundary, with products 
 ```mermaid
 flowchart TB
   subgraph Products
-    KX[Kiorex web, app, marketplace]
+    KX[Kiorly web, app, marketplace]
     CL[Kiorly Clinic, Nurse]
     PH[Kiorly Pharmacy]
     LB[Kiorly Lab]
@@ -136,7 +136,7 @@ Product ledgers and the Kiorly Pay ledger: a product records its own business ev
 flowchart LR
   E30[E30 Kiorly Pay core] --> E31[E31 Ledger]
   E30 --> E32[E32 Reconciliation]
-  E30 --> CTR["@kiorex/pay-contract 1.2.0"]
+  E30 --> CTR["@kiorly/pay-contract 1.2.0"]
   E30 --> ENG["@kiorex/engines: outbox, inbox, audit, flags, secretStore"]
   E30 --> CONTRACTS["@kiorex/contracts: payment events, OpenAPI kiorly-pay.v1"]
   E30 --> GC[Growth-config engine: maker-checker for PAY_CONTROL_PLANE]
@@ -155,16 +155,16 @@ The engine registry is `platform/traceability/engine-registry.json`. Payment eng
 
 ## 7. Operating models (item 11)
 
-| | A. Kiorly standalone | B. Kiorex marketplace | C. Kiorly SaaS billing |
+| | A. Kiorly standalone | B. Kiorly marketplace | C. Kiorly SaaS billing |
 |---|---|---|---|
-| Who sells | The provider organisation (clinic, pharmacy, lab) to its patient | The provider, booked through Kiorex | Kiorly to the provider organisation |
-| Merchant of record | The provider, on its own provider account or an approved sub-merchant | The provider; Kiorex earns a commission | Kiorly's legal entity |
-| Ledger book | `STANDALONE:<merchant>:*`, the merchant's own record, never paid out by Kiorex, no commission | The existing marketplace accounts (held deposits, payable, commission) | `SAAS:<tenant>:*` |
+| Who sells | The provider organisation (clinic, pharmacy, lab) to its patient | The provider, booked through Kiorly | Kiorly to the provider organisation |
+| Merchant of record | The provider, on its own provider account or an approved sub-merchant | The provider; Kiorly earns a commission | Kiorly's legal entity |
+| Ledger book | `STANDALONE:<merchant>:*`, the merchant's own record, never paid out by Kiorly, no commission | The existing marketplace accounts (held deposits, payable, commission) | `SAAS:<tenant>:*` |
 | Settlement | Provider settles the merchant directly | Direct merchant settlement and a separate commission (netted from payouts or invoiced). Split settlement only after counsel (G23) | Provider settles Kiorly |
 | Commission | None | Configurable rules (commissions engine) | n/a |
 | Status | Modelled in the ledger and control plane (FIXTURE_TESTED); products still use their own gateways | BUILT with mock PSPs; payouts SIMULATED | E33 BUILT; real recurring charge SIMULATED (G4) |
 
-No Kiorex entity holds third-party funds without counsel approval and a licensed partner (mandate section 18, LG-INT-PAY-19).
+No Kiorly entity holds third-party funds without counsel approval and a licensed partner (mandate section 18, LG-INT-PAY-19).
 
 ## 8. Configuration inheritance (item 15)
 

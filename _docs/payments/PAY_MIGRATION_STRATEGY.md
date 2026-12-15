@@ -24,13 +24,13 @@ Mandate section 42 item 31 and section 41. Part of the set indexed in [`README.m
 5. **Pending and unknown items finish where they started.** An open intent, refund, dispute or payout on the old path is completed on the old path, or adopted read-only by the core for inquiry. It is never re-sent.
 6. **Feature flags per product and market**, all defaulting to off. Turn on with a canary organisation first. Rollback is the flag, and no data is rewritten.
 7. **Legacy code is removed only after verification:** the flag has been on for the agreed period, reconciliation is clean, and no open items remain on the old path. Legacy data is kept until retention, reconciliation and audit no longer need it.
-8. **Version alignment:** every consumer pins `@kiorex/pay-contract` ^1 and runs the compatibility check (`kiorly-pay-compat`). The breaking `paymentId` change in 1.0.0 (an unsigned Paymob field is no longer trusted) must be absorbed before upgrade (WS1 hand-over).
+8. **Version alignment:** every consumer pins `@kiorly/pay-contract` ^1 and runs the compatibility check (`kiorly-pay-compat`). The breaking `paymentId` change in 1.0.0 (an unsigned Paymob field is no longer trusted) must be absorbed before upgrade (WS1 hand-over).
 
 ## 3. Order
 
 ```mermaid
 flowchart LR
-  S0[Core ready behind flags<br/>WS2, done 3 Dec] --> S1[Kiorex deposits via unified routing<br/>G10 flag, canary]
+  S0[Core ready behind flags<br/>WS2, done 3 Dec] --> S1[Kiorly deposits via unified routing<br/>G10 flag, canary]
   S1 --> S2[Clinic onto the product API<br/>canary clinic, both branches]
   S2 --> S3[Pharmacy and Lab onto the product API]
   S3 --> S4[Subscriptions charge via saved methods<br/>after a verified provider token API]

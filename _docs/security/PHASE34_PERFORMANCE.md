@@ -19,7 +19,7 @@ Data set (SQL `generate_series`, one transaction): 500,000 `GrowthTouchpoint` (6
 | WhatsApp assistant turn, mock model, inbound message to rendered reply | p50 / p95 / max | 46 / 101 / 166 ms | p95 400 ms | pass |
 | Ops growth reads with the full data set (overview, channels, breakdown, cohorts) | p95 | 3 to 12 ms (masked, from rollup tables) | 1.5 s | pass |
 
-Lighthouse 13.6 on the public SSR pages (production-mode Kiorex instance on a private port, 5 templates x ar/en x mobile/desktop, simulated slow 4G, 1 run each): **all 20 combinations 99 or 100 in performance, 100 in accessibility, best practices and SEO; LCP 651 to 692 ms mobile and 174 to 182 ms desktop; CLS at most 0.026; TBT at most 146 ms**. All budgets of `lighthouserc.json` met (`node apps/web/scripts/lighthouse-audit.mjs --base <url>`). Same caveat as the closure round: lab data, not field data.
+Lighthouse 13.6 on the public SSR pages (production-mode Kiorly instance on a private port, 5 templates x ar/en x mobile/desktop, simulated slow 4G, 1 run each): **all 20 combinations 99 or 100 in performance, 100 in accessibility, best practices and SEO; LCP 651 to 692 ms mobile and 174 to 182 ms desktop; CLS at most 0.026; TBT at most 146 ms**. All budgets of `lighthouserc.json` met (`node apps/web/scripts/lighthouse-audit.mjs --base <url>`). Same caveat as the closure round: lab data, not field data.
 
 ## Honest gaps
 

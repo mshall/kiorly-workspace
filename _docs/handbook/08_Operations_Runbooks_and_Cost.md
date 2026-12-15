@@ -55,4 +55,4 @@ Measured locally (Gate F): API at 100 virtual users P95 84 ms, 0% failed; at 1,0
 
 ## Ops console
 
-The Ops console (Kiorex and Kiorly editions) holds the Integrations Control Center, commission policy, MFA policy, market launch and plan prices with a second approver. Two-person approval applies to every sensitive change.
+The Ops console (Kiorly and Kiorly editions) holds the Integrations Control Center, commission policy, MFA policy, market launch and plan prices with a second approver. Two-person approval applies to every sensitive change.

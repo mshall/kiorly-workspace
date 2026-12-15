@@ -1,6 +1,6 @@
 # Egypt tax documents: what official sources say about healthcare (WS3 research note, 3 Dec 2026)
 
-Status: reference research. **Not legal or tax advice, and not a build plan.** On 3 Dec 2026 the founder reaffirmed ADR-011 / FD-02: starting with Egypt, every healthcare provider is responsible for its own tax, and no product integrates with the Egyptian tax authority (or ZATCA, UAE FTA). This note records only what official sources say; the provider questions in section 5 are for each provider and its own adviser. Question 8 (Kiorex's own B2B invoices) is the one that concerns Kiorex.
+Status: reference research. **Not legal or tax advice, and not a build plan.** On 3 Dec 2026 the founder reaffirmed ADR-011 / FD-02: starting with Egypt, every healthcare provider is responsible for its own tax, and no product integrates with the Egyptian tax authority (or ZATCA, UAE FTA). This note records only what official sources say; the provider questions in section 5 are for each provider and its own adviser. Question 8 (Kiorly's own B2B invoices) is the one that concerns Kiorly.
 
 Method: only official sources (eta.gov.eg, sdk.invoicing.eta.gov.eg, sdk.preprod.invoicing.eta.gov.eg, the ETA's official translation of VAT Law 67/2016). Each point has a label: **OFFICIAL-CONFIRMED** (read on an official page), **OFFICIAL-UNCLEAR** (the official source is ambiguous or could not be read in full), **NOT-FOUND** (no official source found). Search-engine snippets and consultancy pages were not relied on. Pages were read on 3 Dec 2026 and the publication dates shown are the ones printed on the pages.
 
@@ -36,12 +36,12 @@ The ETA page of 17 Dec 2023 states that not issuing electronic invoices and rece
 
 **Merchant types in the ecosystem, mapped to the evidence.** This is not a conclusion.
 
-| Kiorex / Kiorly party | What sells to whom | What the official sources show | Adviser to confirm |
+| Kiorly / Kiorly party | What sells to whom | What the official sources show | Adviser to confirm |
 |---|---|---|---|
 | Clinic or doctor (Kiorly Clinic, Nurse) | Services to patients (B2C), and to insurers or companies (B2B) | The e-receipt system covers clinics dealing with patients (7 Dec 2022). Medical services are VAT-exempt (item 39) | Is this clinic named in a list? Insurer share by e-invoice? |
 | Pharmacy (Kiorly Pharmacy) | Drugs and goods to patients (B2C) | Drugs are VAT-exempt (item 55). No pharmacy-specific e-receipt statement found | Yes |
 | Laboratory, radiology, dental | Services to patients (B2C) and to referrers or insurers | Nothing sector-specific found. Likely the same healthcare-services exemption (item 39) | Yes |
-| Kiorex (platform) | Commission and fee invoices to provider organisations (B2B). Payment receipts to patients for deposits | Not addressed by any healthcare page. A platform fee is not a medical service | Yes: Kiorex's own e-invoice duty as a B2B seller, and any role as intermediary |
+| Kiorly (platform) | Commission and fee invoices to provider organisations (B2B). Payment receipts to patients for deposits | Not addressed by any healthcare page. A platform fee is not a medical service | Yes: Kiorly's own e-invoice duty as a B2B seller, and any role as intermediary |
 
 ## 4. Technical facts, for reference only (ADR-011: nothing is built)
 
@@ -64,8 +64,8 @@ The ETA page of 17 Dec 2023 states that not issuing electronic invoices and rece
 4. Do pharmacies (item 55), labs, radiology and dental follow the same treatment as clinics?
 5. Is the EGP 150,000 identity threshold current, and how does it fit with patient confidentiality duties?
 6. Is e-receipt signature validation active, and which certificate or e-seal must a clinic's POS or ERP use?
-7. If a platform such as Kiorex issued documents on a provider's behalf (the API has an "on behalf of" intermediary option), would it need its own registration, and who would carry liability? Relevant only if the founder revisits ADR-011.
-8. Kiorex's own duty: must Kiorex's commission and fee invoices to clinics (B2B) be e-invoices once Kiorex is registered? From which date?
+7. If a platform such as Kiorly issued documents on a provider's behalf (the API has an "on behalf of" intermediary option), would it need its own registration, and who would carry liability? Relevant only if the founder revisits ADR-011.
+8. Kiorly's own duty: must Kiorly's commission and fee invoices to clinics (B2B) be e-invoices once Kiorly is registered? From which date?
 9. What penalties apply, and which postponement routes exist, if a listed clinic is not ready?
 
 ## 6. Not read (could not fetch)

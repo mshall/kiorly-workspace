@@ -39,7 +39,7 @@ Only what was built and tested is reported. Nothing has been merged, pushed or d
 | Clinic full API integration | 735 tests: 721 pass, 1 fail, 12 cancelled, 1 skipped. The failure and cancellations are not caused by this change: the demo seed foreign-key failure is fixed on `main` but not on `kiorex`, and the pool size issue passes with pool 10. |
 | Clinic web unit | 249 / 249. Typecheck clean. |
 | Pharmacy | API unit 344 / 344, e2e 315 / 315, web 108 / 108 |
-| Lab | API unit 417 / 417, e2e 376 / 377 (the failing `integration-contract-1180` also fails on base; the worktree has no Kiorex URL), web 138 / 138 |
+| Lab | API unit 417 / 417, e2e 376 / 377 (the failing `integration-contract-1180` also fails on base; the worktree has no Kiorly URL), web 138 / 138 |
 | Radiology | 157 / 157 |
 | Platform | Passport unit 15 / 15, passport integration 22 / 22, web 454 / 454, mobile 351 / 351 (1 skipped), API unit 2,129 pass with 1 fail (`url-policy`, not re-run on clean main) |
 
@@ -52,7 +52,7 @@ Only what was built and tested is reported. Nothing has been merged, pushed or d
 
 Key: **P** = Production-ready and verified · **X** = Implemented but requires external configuration · **V** = Implemented but requires additional verification · **B** = Blocked · **–** = Not built yet · **n/a** = Not applicable. Nothing is marked P while it is unmerged, undeployed and not browser-tested.
 
-| Capability | Clinic | Pharmacy | Lab | Radiology | Kiorex |
+| Capability | Clinic | Pharmacy | Lab | Radiology | Kiorly |
 |---|---|---|---|---|---|
 | Shared engine adopted | V | V | V | V | V |
 | Safe intake on a shared phone | V | V | V | V | n/a |
@@ -130,9 +130,9 @@ There are no new paid dependencies. Self-hosted OCR and speech will need CPU, or
 | Contracts | 505 / 505 |
 
 #### Capability matrix, updated
-Key as before. Nothing is "Production-ready and verified": nothing is deployed, the real Kiorex passport client was never run against a live Kiorex, the new screens have had browser checks only on private stacks, and Arabic copy and consent text need human review.
+Key as before. Nothing is "Production-ready and verified": nothing is deployed, the real Kiorly passport client was never run against a live Kiorly, the new screens have had browser checks only on private stacks, and Arabic copy and consent text need human review.
 
-| Capability | Clinic | Pharmacy | Lab | Radiology | Kiorex |
+| Capability | Clinic | Pharmacy | Lab | Radiology | Kiorly |
 |---|---|---|---|---|---|
 | Shared engine, safe intake, match API | V | V | V | V | n/a |
 | Match panel in forms | V | V | V | V (new tab) | n/a |
@@ -171,7 +171,7 @@ Status labels follow the master prompt: **Verified** (built and tested), **Incom
 
 ### 1. Constraint that shapes the design
 
-KX-01/KX-08 bind every product to its own database, and products never import each other's source; they talk over signed REST plus outbox events through `@kiorex/contracts`. A single shared identity *service* with one patient table would break that rule and Mode A (each Kiorly vertical must work without Kiorex). So the engine is built the same way as `@kiorex/erx-core`:
+KX-01/KX-08 bind every product to its own database, and products never import each other's source; they talk over signed REST plus outbox events through `@kiorex/contracts`. A single shared identity *service* with one patient table would break that rule and Mode A (each Kiorly vertical must work without Kiorly). So the engine is built the same way as `@kiorly/erx-core`:
 
 - **`@kiorex/patient-identity`** (new repo `kiorex-patient-identity/`): pure TypeScript, no I/O, vendored as a tarball. Holds the rules every product must apply identically: normalisation, country adapters, matching, completeness, tokens, extraction, migration planning, minimal-PII events.
 - **Each product keeps its own registry** (Clinic `Patient`, Pharmacy/Lab `PatientRef`, Radiology `patients`, Kiorex `PatientProfile`) and calls the engine. The Master Patient Index is per tenant (organisation); cross-organisation linking only happens through a patient-approved Kiorex Passport token, never by matching.
@@ -185,13 +185,13 @@ KX-01/KX-08 bind every product to its own database, and products never import ea
 | Provisional (quick-book) patient | Clinic `patients/provisional-patient.service.ts`, `profileComplete=false` | Verified | Blocks check-in until finished; no emergency variant |
 | Phone duplicate review + safe merge | Clinic `patients/patient-360.service.ts`, `duplicate-patients-page.tsx`, `patient-merge-wizard.tsx`, `double-linked-patients.ts` | Incomplete | Clusters by phone only; no name/DOB/NID scoring, no explanation, no unmerge |
 | Phone conflict lock on create | Clinic `patient-create-phone-lock.node.test.ts` | Verified | Concurrency guard exists |
-| Family links | Clinic `PatientFamilyLink`; Kiorex `Dependant` (guardianSub, expiresAt) | Incomplete | No delegated scopes, no caregiver/collector roles, no permission expiry in Clinic |
+| Family links | Clinic `PatientFamilyLink`; Kiorly `Dependant` (guardianSub, expiresAt) | Incomplete | No delegated scopes, no caregiver/collector roles, no permission expiry in Clinic |
 | Bulk import CSV with dry run | Clinic `onboarding/imports/*` (market NID regex, in-file duplicates) | Incomplete | No column-mapping suggestion, no possible-match review, no rollback |
 | Consents | Clinic `PatientDataProtectionConsent`, `PatientConsent`, `MessagingConsent`, `PatientRecordShareConsent`; Lab `PatientConsent`; Pharmacy booleans | Verified (Clinic) | Different shapes per product |
-| National ID handling | Clinic stores **plaintext** `nationalId`; Pharmacy/Lab store hash + last4; Kiorex `nationalIdEnc` + hash | Refactor | Clinic needs blind index + masking |
+| National ID handling | Clinic stores **plaintext** `nationalId`; Pharmacy/Lab store hash + last4; Kiorly `nationalIdEnc` + hash | Refactor | Clinic needs blind index + masking |
 | Egyptian NID validation | Clinic import uses a regex per market | Incomplete | No century/date/governorate/sex decoding anywhere |
 | Arabic name normalisation, transliteration | none | Missing | |
-| Kiorex booking intake | Clinic `marketplace/marketplace-patient-intake.service.ts` | **Refactor (safety)** | Reuses ANY patient with the same phone (line ~71). A child booked from a parent's phone lands on the parent's chart. |
+| Kiorly booking intake | Clinic `marketplace/marketplace-patient-intake.service.ts` | **Refactor (safety)** | Reuses ANY patient with the same phone (line ~71). A child booked from a parent's phone lands on the parent's chart. |
 | Pharmacy / Lab patient registry | `PatientRef` with merge (`mergedIntoId`) | Incomplete | Search by phone/name substring; no matcher |
 | Radiology patient | `kiorly-radiology` `patients(patient_key, dob, phone_hash)` | Incomplete | Key-based; no matcher |
 | Kiorex patient profile, dependants | `kiorex-platform` `PatientProfile`, `Dependant` | Incomplete | No Digital Health Passport token |

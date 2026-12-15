@@ -1,4 +1,4 @@
-# Kiorex patient web: phone LCP and imaging, dental and nurse booking (3 Dec 2026)
+# Kiorly patient web: phone LCP and imaging, dental and nurse booking (3 Dec 2026)
 
 This closes the two open items from `../kiorex-web-ux-2026-12-03/README.md`. kiorex-platform commits:
 

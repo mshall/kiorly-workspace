@@ -11,7 +11,7 @@ archive with encrypted object storage; not deployed anywhere; switched off for e
 | The centre already has a PACS that speaks DICOMweb | Their PACS, through the same connection screen | The centre or its vendor |
 | No machine connection yet | **Manual upload** of DICOM files from the exam screen, stored in whichever archive is connected | nobody extra |
 
-Images never go to Kiorex. Doctors and patients on Kiorex see the released report; the images stay with the centre.
+Images never go to Kiorly. Doctors and patients on Kiorly see the released report; the images stay with the centre.
 
 ## Before the first real centre (founder decisions and approvals)
 
@@ -70,7 +70,7 @@ Images never go to Kiorex. Doctors and patients on Kiorex see the released repor
 **Proven** (locally, synthetic images only):
 - A real Orthanc archive storing every object encrypted in an S3-compatible bucket. The bucket holds ciphertext, and a read returns the exact original bytes.
 - A real DICOM C-STORE from a second Orthanc acting as the machine.
-- Automatic pick-up, report, release, and the patient and Kiorex read-through.
+- Automatic pick-up, report, release, and the patient and Kiorly read-through.
 - Each viewing session audited once; an expired link refused.
 - The failure paths: archive down, duplicates, wrong patient, and another centre trying to use this centre's archive.
 

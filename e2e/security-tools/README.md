@@ -5,7 +5,7 @@ are meant for the **isolated sec stack** (`scripts/sec-stack.sh up --prod`, port
 
 | Script | What it does |
 |---|---|
-| `matrix-kiorex.ts` | role x endpoint matrix from the Kiorex OpenAPI document: anonymous / patient / ops status per operation (flags unexpected 2xx and 5xx) |
+| `matrix-kiorex.ts` | role x endpoint matrix from the Kiorly OpenAPI document: anonymous / patient / ops status per operation (flags unexpected 2xx and 5xx) |
 | `matrix-clinic.ts <out.txt>` | same for Kiorly Clinic with five staff roles plus a second tenant, and a cross-tenant GET-by-id sweep |
 | `idor-kiorex.ts`, `idor-write.ts` | harvest ids owned by patient A, replay them as patient B / anonymous on every GET and every single-id write |
 | `jwt.ts`, `oidc.ts`, `hmac.ts` | token forgery matrix, Passport authorization-endpoint abuse (PKCE, redirect_uri, code and refresh reuse), marketplace HMAC replay / skew |

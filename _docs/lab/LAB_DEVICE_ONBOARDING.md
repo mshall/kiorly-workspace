@@ -59,7 +59,7 @@ Analyzers that ask for their work list get each sample's tests by barcode from t
 - **Protocol software and simulators** for ASTM, HL7 (results, host query and order push), result files (CSV and XML), and POCT1-A. POCT1-A is optional and simulator-tested only.
 - **Lab admin screens** for registration and mapping.
 - **The hold-for-a-person queue.**
-- **The end-to-end path**, tested on a private synthetic stack: order, analyzer, result, validation, release, then to the Clinic and Kiorex.
+- **The end-to-end path**, tested on a private synthetic stack: order, analyzer, result, validation, release, then to the Clinic and Kiorly.
 
 ## What is not ready
 - **No vendor's specification has been received.**

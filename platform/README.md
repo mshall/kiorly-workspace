@@ -1,6 +1,6 @@
 # platform: workspace architecture governance (ADR-074, ADR-096)
 
-Read-only tooling that checks the whole Kiorex and Kiorly workspace against the three-layer architecture. It imports no product runtime code, needs no database and has no npm dependencies. It needs Node 24 or later, for TypeScript type stripping.
+Read-only tooling that checks the whole Kiorly and Kiorly workspace against the three-layer architecture. It imports no product runtime code, needs no database and has no npm dependencies. It needs Node 24 or later, for TypeScript type stripping.
 
 | Path | What |
 |---|---|

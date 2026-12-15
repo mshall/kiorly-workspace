@@ -8,7 +8,7 @@ Convention in this file: **[AS-BUILT]** verified in code or docs, **[PROPOSED]**
 
 | Source | Rule | How the design respects it |
 |---|---|---|
-| ADR-001/002 | Every Kiorly product works without Kiorex | Provider links, QR, widget configuration, link counters and the clinic-side attribution fields live in Kiorly Clinic and work for a STANDALONE org; Kiorex-side evidence is additive |
+| ADR-001/002 | Every Kiorly product works without Kiorly | Provider links, QR, widget configuration, link counters and the clinic-side attribution fields live in Kiorly Clinic and work for a STANDALONE org; Kiorly-side evidence is additive |
 | ADR-004/005, KX-22 §11 | Clinic is the only system of record for appointments; products never share a DB or import each other's source; talk by HMAC REST plus outbox via versioned contracts | New cross-product data is an additive field in existing payloads (contracts 1.10.0), never a shared table |
 | ADR-007 | Flat fee per attended new patient (EGP 40 placeholder) | Attribution decides *whether* the fee applies; amount logic is untouched |
 | ADR-011 | No tax-authority integration | Not touched; reward/credit accounting notes flag counsel, not ETA |
@@ -17,7 +17,7 @@ Convention in this file: **[AS-BUILT]** verified in code or docs, **[PROPOSED]**
 | ADR-026/028 | `_legacy` read-only; OpenTofu only; no `@aws-sdk/*` outside adapters | No legacy copy; any CDN/SSR infra goes through `modules/aws/*` with `tofu validate` only, no apply |
 | ADR-034/035 | One notification layer package, product-owned delivery; provider adapters with `MODE=mock|real` | All growth messages go through the layer; all integrations are mock-first adapters |
 | ADR-038 | `config/domains.json` is the single host table | Growth hosts are added there |
-| ADR-040 | Connect to Kiorex wizard, Kiorex tab front door, partner leads and funnel | Growth workspace extends the Kiorex tab; supply-side funnel is reused as-is |
+| ADR-040 | Connect to Kiorly wizard, Kiorly tab front door, partner leads and funnel | Growth workspace extends the Kiorly tab; supply-side funnel is reused as-is |
 | FD-04 | Providers and messaging are mocked until the pre-launch pass | Every growth integration defaults to `MODE=mock` |
 | CLAUDE.md | No PHI in logs or analytics; AR+EN with RTL; stop for prices, legal wording, consent wording | See §19 and the NEEDS_HUMAN list in the work-packages file |
 
@@ -25,12 +25,12 @@ Convention in this file: **[AS-BUILT]** verified in code or docs, **[PROPOSED]**
 
 | # | Decision | Proposed ADR |
 |---|---|---|
-| D1 | **No new microservice, no Redis, no Kafka.** Growth is a module family inside the two modular monoliths (Kiorex API `apps/api/src/growth`, Kiorly Clinic API `apps/api/src/growth` which already exists for supply-side referral). Queues are the existing Postgres outbox. Rate limiting stays on the shared Postgres limiter. | ADR-041 |
-| D2 | **Split of ownership.** Kiorly Clinic owns provider-owned assets and the money outcome (referral links, QR, widget configuration, `Appointment` attribution fields, `CommissionDecision`, commission charge and disputes). Kiorex owns demand-side evidence (touchpoints, visitor identity under consent, attribution decision, SEO pages, campaigns, patient referral, rewards, lifecycle messaging, analytics). They exchange one signed attribution block on the existing booking call. | ADR-041/042 |
-| D3 | **Attribution is a deterministic pure function** of (booking, touchpoint evidence, versioned policy) producing an immutable `AttributionDecision` with reason codes and an input hash. Provider-led versus Kiorex-acquired is decided *only* by that function plus the existing 24-month new-patient rule at the clinic. Default precedence `PROVIDER_FIRST`. | ADR-042 |
+| D1 | **No new microservice, no Redis, no Kafka.** Growth is a module family inside the two modular monoliths (Kiorly API `apps/api/src/growth`, Kiorly Clinic API `apps/api/src/growth` which already exists for supply-side referral). Queues are the existing Postgres outbox. Rate limiting stays on the shared Postgres limiter. | ADR-041 |
+| D2 | **Split of ownership.** Kiorly Clinic owns provider-owned assets and the money outcome (referral links, QR, widget configuration, `Appointment` attribution fields, `CommissionDecision`, commission charge and disputes). Kiorly owns demand-side evidence (touchpoints, visitor identity under consent, attribution decision, SEO pages, campaigns, patient referral, rewards, lifecycle messaging, analytics). They exchange one signed attribution block on the existing booking call. | ADR-041/042 |
+| D3 | **Attribution is a deterministic pure function** of (booking, touchpoint evidence, versioned policy) producing an immutable `AttributionDecision` with reason codes and an input hash. Provider-led versus Kiorly-acquired is decided *only* by that function plus the existing 24-month new-patient rule at the clinic. Default precedence `PROVIDER_FIRST`. | ADR-042 |
 | D4 | **Commission stays clinic-side and additive.** `isCommissionChargeableBooking` gains one more input (`acquisitionOrigin`); `BookingSource` enum values are not added or renamed. A `CommissionDecision` row (append-only) records why a fee was or was not applied. | ADR-042 |
 | D5 | **Canonical patient URL**: `https://kiorex.com/{locale}/{cc}/{type}/{slug}` with `locale in {ar,en}`, `cc` lowercase ISO market (`eg`), ASCII slugs, 301 from legacy `/doctors/:id`. Provider links stay on `https://kiorly.link/<slug>` plus `/q/<code>` for QR. | ADR-043 |
-| D6 | **SEO rendering: hybrid SSR for public routes only**, implemented as a role of the existing Kiorex API image (Vite SSR bundle + React 19 streaming), cached by CloudFront with stale-while-revalidate; the logged-in SPA stays a SPA. No Next.js migration. | ADR-043 |
+| D6 | **SEO rendering: hybrid SSR for public routes only**, implemented as a role of the existing Kiorly API image (Vite SSR bundle + React 19 streaming), cached by CloudFront with stale-while-revalidate; the logged-in SPA stays a SPA. No Next.js migration. | ADR-043 |
 | D7 | **Widgets run on a dedicated origin** (proposed `book.kiorex.com`, NEEDS_HUMAN) whose CSP `frame-ancestors` is generated per request from an exact-origin allowlist; every other host keeps `frame-ancestors 'none'`. | ADR-044 |
 | D8 | **Analytics privacy**: server-side operational events are always allowed; a pseudonymous `visitorKey` is created only after analytics consent (or carried inside a signed booking token for the commission evidence, which is contractual necessity); specialty and provider never join the visitor stream; reports use k-anonymity (k >= 10). The existing anonymous `/analytics/events` endpoint is unchanged. | ADR-045 |
 | D9 | **Rewards are closed-loop, non-transferable, non-cashable discount credit** held in a new append-only reward ledger (a fourth ledger, never commingled with Pay, deposit or SaaS credit ledgers). No stored-value wallet; counsel must clear it before Phase 2 ships. | ADR-046 |
@@ -56,7 +56,7 @@ Convention in this file: **[AS-BUILT]** verified in code or docs, **[PROPOSED]**
 
 [AS-BUILT] `config/domains.json` has no `kiorex.com` patient host and no `kiorly.link`; KX-19 §03 lists both. [PROPOSED] add to `domains.json` (all environments): `patient` (`https://kiorex.com`; staging placeholder `https://www.staging.kiorex.com`, NEEDS_HUMAN), `link` (`https://kiorly.link`), `widget` (`https://book.kiorex.com`, NEEDS_HUMAN host name), and `api.kiorex` (`https://api.kiorex.com`, already in KX-19). Cookie policy unchanged: host-only cookies, never `Domain=.kiorex.com`.
 
-### 4.1 Patient SEO URLs (Kiorex)
+### 4.1 Patient SEO URLs (Kiorly)
 
 `https://kiorex.com/{locale}/{cc}/{path}`; locale `ar|en`; cc lowercase.
 
@@ -75,7 +75,7 @@ Convention in this file: **[AS-BUILT]** verified in code or docs, **[PROPOSED]**
 
 Rules:
 1. Slugs are lowercase ASCII `[a-z0-9-]`, 3 to 60 chars, one namespace per market per entity type, **identical in AR and EN**; Arabic names appear in `<title>`, `<h1>`, content and structured data. Rationale: transliteration is stable, URLs stay shareable in WhatsApp, and one slug avoids a second history table.
-2. Source of truth: Kiorly `bookingSlug` is reused as the *default proposal* for the Kiorex slug (reserved words and pattern in `booking-slug.ts` stay), but Kiorex owns `growth_slug` plus `growth_slug_history` so a provider renaming their Kiorly link does not change the SEO URL silently. Old slugs 301 to the current one; history is never deleted while the entity exists.
+2. Source of truth: Kiorly `bookingSlug` is reused as the *default proposal* for the Kiorly slug (reserved words and pattern in `booking-slug.ts` stay), but Kiorly owns `growth_slug` plus `growth_slug_history` so a provider renaming their Kiorly link does not change the SEO URL silently. Old slugs 301 to the current one; history is never deleted while the entity exists.
 3. Canonical is always the clean URL, absolute, without query parameters. The only allowed query keys that change content: `page`, `sort`, `lang`-free; everything else (`utm_*`, `gclid`, `fbclid`, `s`, `ref`) is stripped from the canonical and from the CDN cache key and is consumed by the first-party touch endpoint.
 4. `hreflang`: each page lists `ar`, `en` (and `ar-EG`/`en-EG` only if a second market makes regional variants necessary), self-referencing, reciprocal, fully qualified, plus `x-default`. Mirrored in the sitemap with `xhtml:link` (Google's localized-versions guidance, accessed 24 Nov 2026).
 5. Root `/` : while one market is live, 301 to `/ar/eg/`. When more than one market is live, `/` becomes a 200 market/locale selector and the `x-default` target. This matches the rule that selectors are hidden until more than one market is live.
@@ -110,7 +110,7 @@ Options considered:
 | A. Migrate patient web to Next.js | Rejected. Breaks the binding stack (Vite 8, TanStack Query, shadcn), large rewrite, second framework to secure |
 | B. Pure client SPA plus a prerender service (Prerender.io style) | Rejected. Third-party data flow of provider content, cost, cloaking-adjacent risk, no control of status codes |
 | C. Build-time static generation | Rejected for directory pages (slots and status change continuously); acceptable only for static content pages |
-| D. **Vite SSR bundle served by the Kiorex API image in `ROLE=site`, cached at CloudFront** | **Chosen.** Reuses React components, i18n and TanStack Query hydration; no new framework; same image can scale separately by running a second container service later |
+| D. **Vite SSR bundle served by the Kiorly API image in `ROLE=site`, cached at CloudFront** | **Chosen.** Reuses React components, i18n and TanStack Query hydration; no new framework; same image can scale separately by running a second container service later |
 
 Design:
 1. `apps/web` gets a second entry (`entry-server.tsx`) and `vite build --ssr`; public routes are defined once in a shared route table consumed by both entries.
@@ -175,9 +175,9 @@ Input: `booking {id, orgId, clinicId, doctorId, createdAt, channel, sub?, visito
 
 1. If `channel = CLINIC_LINK` or a valid `ltToken` for the same org is present: `PROVIDER_LED`, reason `EXPLICIT_PROVIDER_CHANNEL`. (Today's `CLINIC_LINK` rule is this special case.)
 2. Else, filter provider-owned touches for the same `orgId` inside `providerTouchWindowDays` and with dwell >= `minDwellMsForProviderTouch`: if any exist and `precedence = PROVIDER_FIRST`: `PROVIDER_LED`, reason `PRIOR_PROVIDER_TOUCH`, evidence = the latest such touch. If `precedence = LAST_NON_DIRECT`: provider-led only when the latest non-direct touch is provider-owned.
-3. Else, if a patient-referral touch exists in window: `MARKETPLACE`, reason `PATIENT_REFERRAL` (Kiorex-acquired; reward qualification continues separately).
+3. Else, if a patient-referral touch exists in window: `MARKETPLACE`, reason `PATIENT_REFERRAL` (Kiorly-acquired; reward qualification continues separately).
 4. Else, if any marketplace touch exists (search, SEO, campaign, direct app): `MARKETPLACE`, reason `MARKETPLACE_TOUCH`.
-5. Else `UNATTRIBUTED`, treated as `MARKETPLACE` for chargeability because the booking came through Kiorex with no provider evidence, reason `NO_PROVIDER_EVIDENCE`.
+5. Else `UNATTRIBUTED`, treated as `MARKETPLACE` for chargeability because the booking came through Kiorly with no provider evidence, reason `NO_PROVIDER_EVIDENCE`.
 
 Ties: within a class pick the touch with the greatest `occurredAt`, then smallest id (stable). The function is pure; the decision stores `policyVersionId`, `inputsHash = sha256(canonical JSON of booking subset and ordered touch ids with timestamps)` and `reasonCode`. Replaying the function on stored inputs must reproduce the stored result (CI property test, SLI "decision determinism 100%").
 
@@ -194,7 +194,7 @@ So provider-led protection is an *extra* way to be non-chargeable, never a way t
 
 ### 6.5 Honest limits
 
-Cross-session provider credit depends on the consent-gated visitor key and on a patient using the same browser or logged-in account. Without consent only same-session links count. This is a deliberate privacy trade, so the *explicit channel* rule (provider link opens the widget, books in that flow) carries most volume. The product should therefore steer providers to share links that book directly rather than "find us on Kiorex" mentions.
+Cross-session provider credit depends on the consent-gated visitor key and on a patient using the same browser or logged-in account. Without consent only same-session links count. This is a deliberate privacy trade, so the *explicit channel* rule (provider link opens the widget, books in that flow) carries most volume. The product should therefore steer providers to share links that book directly rather than "find us on Kiorly" mentions.
 
 ### 6.6 Immutability and audit
 
@@ -206,16 +206,16 @@ Cross-session provider credit depends on the consent-gated visitor key and on a 
 
 [AS-BUILT] Charge lifecycle: booking stamped (source, new-patient) then check-in creates `KiorexCommissionCharge` PENDING with `rateId` and amount from `KiorexCommissionRate` (market, profession, location, specialty narrowing, `validFrom/validTo`), `disputeDeadline` (30 days default via market pack), CONFIRMED on completion or after 24 h (`AUTO_CONFIRM_MS`), billed monthly at max(subscription S, commission C). [PROPOSED] additions only:
 
-1. Kiorex sends the attribution block on `POST /marketplace/v1/bookings` as an additive optional field `acquisition: { origin, decisionId, policyVersion, reason, evidenceHash, touch: { kind, ref, at } }` (contracts 1.10.0). Clinic validates the HMAC (existing), stores columns `Appointment.acquisitionOrigin`, `acquisitionDecisionRef`, `acquisitionPolicyVersion`, and keeps `attributionJson` for display. If absent (older Kiorex), origin = `UNATTRIBUTED` and today's rules apply unchanged (backwards compatible).
+1. Kiorly sends the attribution block on `POST /marketplace/v1/bookings` as an additive optional field `acquisition: { origin, decisionId, policyVersion, reason, evidenceHash, touch: { kind, ref, at } }` (contracts 1.10.0). Clinic validates the HMAC (existing), stores columns `Appointment.acquisitionOrigin`, `acquisitionDecisionRef`, `acquisitionPolicyVersion`, and keeps `attributionJson` for display. If absent (older Kiorly), origin = `UNATTRIBUTED` and today's rules apply unchanged (backwards compatible).
 2. At check-in, `KiorexCommissionChargeService` calls the extended chargeability function; the `CommissionDecision` row (append-only, 1:1 per appointment, per policy version) stores `{origin, isNewPatient, bookingSource, rateId, amount, decision: CHARGE|NO_CHARGE, reasonCodes[], inputsHash}`. When no charge, no `KiorexCommissionCharge` is created (as today) but the decision row exists, so "why was I not charged" and "why was I charged" are both answerable.
-3. New dispute reason `PROVIDER_LED_EVIDENCE` (enum addition). Auto-approval rule in `commission-dispute-auto.ts`: if the provider opens a dispute on a charge and Kiorex evidence (fetched via the signed partner API) shows a provider touch for that org in window that the original decision missed (e.g. consent was granted later), approve and write `CommissionAdjusted`.
+3. New dispute reason `PROVIDER_LED_EVIDENCE` (enum addition). Auto-approval rule in `commission-dispute-auto.ts`: if the provider opens a dispute on a charge and Kiorly evidence (fetched via the signed partner API) shows a provider touch for that org in window that the original decision missed (e.g. consent was granted later), approve and write `CommissionAdjusted`.
 4. Late evidence: a provider can add an *offline* source (`OFFLINE`, e.g. a printed card the patient brought) only before check-in and only with a staff user id; offline evidence is lower weight: it makes the decision `PROVIDER_LED` only when `allowOfflineEvidence` is ON in policy and is sampled in audit.
 5. Reversal path unchanged (`COMMISSION_CHARGE_REVERSED`).
-6. Reporting to providers: the Kiorex tab dashboard shows "booked through your links: N (no fee), through Kiorex: M (fee applies to new patients)" from decisions.
+6. Reporting to providers: the Kiorly tab dashboard shows "booked through your links: N (no fee), through Kiorly: M (fee applies to new patients)" from decisions.
 
 ## 7. Logical entities mapped to existing tables or new tables
 
-Schema names are proposals; Prisma models follow the existing naming (PascalCase model, `@@map` snake case is not used today, so models stay PascalCase). "KP" Kiorex DB, "CM" Clinic DB.
+Schema names are proposals; Prisma models follow the existing naming (PascalCase model, `@@map` snake case is not used today, so models stay PascalCase). "KP" Kiorly DB, "CM" Clinic DB.
 
 | Logical entity | Class | Home | Table or change | Phase |
 |---|---|---|---|---|
@@ -232,7 +232,7 @@ Schema names are proposals; Prisma models follow the existing naming (PascalCase
 | RewardProgram | NEW | KP | `RewardProgram` | 2 |
 | RewardRule | NEW | KP | `RewardRule` (versioned via config) | 2 |
 | RewardLedgerEntry | NEW | KP | `RewardLedgerEntry` (append-only, idempotency key, never mutated) | 2 |
-| PromotionalCredit | NEW | KP | `RewardCreditLot` (balance view per lot, expiry); applies to Kiorex Pay deposits/fees only | 2 |
+| PromotionalCredit | NEW | KP | `RewardCreditLot` (balance view per lot, expiry); applies to Kiorly Pay deposits/fees only | 2 |
 | BookingAttribution | EXTEND | KP + CM | KP `BookingIntent.acquisitionOrigin`, `attributionDecisionId`; CM `Appointment.acquisitionOrigin`, `acquisitionDecisionRef`, `acquisitionPolicyVersion` (existing `attributionJson` kept) | 1 |
 | CommissionPolicy | EXTEND | CM + KP | rate rows `KiorexCommissionRate` (existing, effective-dated) + attribution rules in `GrowthConfigVersion kind=ATTRIBUTION_POLICY` | 1 |
 | CommissionDecision | NEW | CM | `KiorexCommissionDecision` (append-only, 1:1 appointment per policy version) | 1 |
@@ -253,7 +253,7 @@ Schema names are proposals; Prisma models follow the existing naming (PascalCase
 
 ## 8. Event catalogue
 
-Naming: [AS-BUILT] contracts mix SCREAMING_SNAKE (Kiorly appointment events), PascalCase (Rev 2.3: `ReferralIssued`, `OrderReady`, `LabResultReleased`) and dotted (`flag.changed`, Passport). **Decision: growth events are PascalCase** (matching the founder's list and Rev 2.3), carried in the existing envelope (`envelope.schema.json`), with outbox `type` equal to the PascalCase name. Cross-product events are additive in `@kiorex/contracts` 1.10.0; Kiorex-internal events use the same names on the internal outbox (`OutboxEvent`) and are not published to partners.
+Naming: [AS-BUILT] contracts mix SCREAMING_SNAKE (Kiorly appointment events), PascalCase (Rev 2.3: `ReferralIssued`, `OrderReady`, `LabResultReleased`) and dotted (`flag.changed`, Passport). **Decision: growth events are PascalCase** (matching the founder's list and Rev 2.3), carried in the existing envelope (`envelope.schema.json`), with outbox `type` equal to the PascalCase name. Cross-product events are additive in `@kiorex/contracts` 1.10.0; Kiorly-internal events use the same names on the internal outbox (`OutboxEvent`) and are not published to partners.
 
 Mapping of the founder's names to the existing facts:
 
@@ -268,7 +268,7 @@ Mapping of the founder's names to the existing facts:
 | BookingConfirmed | MAP | existing `APPOINTMENT_CONFIRMED` | no duplicate event |
 | BookingCompleted | MAP | existing `COMPLETED` | |
 | BookingCancelled | MAP | existing `CANCELLED_BY_PATIENT`/`CANCELLED_BY_CLINIC` | |
-| BookingRefunded | MAP | Kiorex Pay refund (`Refund` model) | internal |
+| BookingRefunded | MAP | Kiorly Pay refund (`Refund` model) | internal |
 | ReferralQualified | NEW | KP | patient referral, Phase 2 |
 | RewardIssued / RewardRedeemed / RewardReversed | NEW | KP | Phase 2, ledger entries |
 | CampaignActivated / CampaignPaused / CampaignBudgetThresholdReached | NEW | KP | Phase 2 |
@@ -298,7 +298,7 @@ Marketing licence: Egypt commentary says direct electronic marketing may require
 
 [PROPOSED, Phase 2, counsel-gated] Reward credit properties: closed loop (usable only against Kiorex bookings: deposits or the patient share of a Kiorex-collected fee), non-transferable, non-cashable, no top-up by the patient, no interest, expiry (default 12 months, mirrors the SaaS credit expiry in BR12), capped per person per year, discount-only. This is designed to stay outside "stored value" definitions, but whether any Egyptian central-bank or fintech licensing applies is **unknown to me and must be assessed before build** (NEEDS_HUMAN). If counsel says a wallet is regulated, the fallback is a plain coupon code applied at checkout (no balance object) with the same ledger as audit.
 
-Ledger: `RewardLedgerEntry(id, lotId, type ISSUE|REDEEM|REVERSE|EXPIRE, amountMinor, currency, idempotencyKey unique, ruleVersionId, subRef, bookingId?, relationshipId?, createdAt, createdBy)`, append-only, balance = sum, never edited. A fourth ledger by design: separate from Kiorex Pay (`LedgerTx`), held deposits, and SaaS `CreditLedgerEntry` in the clinic (CLAUDE.md "Three ledgers never commingled"). Accounting treatment of issued credits (marketing expense vs liability) is NEEDS_HUMAN with finance.
+Ledger: `RewardLedgerEntry(id, lotId, type ISSUE|REDEEM|REVERSE|EXPIRE, amountMinor, currency, idempotencyKey unique, ruleVersionId, subRef, bookingId?, relationshipId?, createdAt, createdBy)`, append-only, balance = sum, never edited. A fourth ledger by design: separate from Kiorly Pay (`LedgerTx`), held deposits, and SaaS `CreditLedgerEntry` in the clinic (CLAUDE.md "Three ledgers never commingled"). Accounting treatment of issued credits (marketing expense vs liability) is NEEDS_HUMAN with finance.
 
 Referral qualification (anti-fraud by construction): reward issues only after the referee's first **attended** visit, outside the refund/dispute window, referee phone verified through Passport OTP, referee not an existing patient of that provider network within the lookback, referrer and referee not sharing phone, payment fingerprint or Passport device sessions (reusing the shape of `referral-fraud.ts`), velocity caps per referrer per 30 days, and a review queue for scored cases. The referrer never sees who the referee is, which provider, or any health detail; only "a friend you invited completed their first visit".
 
@@ -310,7 +310,7 @@ Security: exact-origin allowlist per org (https only, no wildcards, <= 10 origin
 
 No double booking: the widget calls the same `BookingService` endpoints as the app: hold (5 minutes), idempotent confirm with `Idempotency-Key`, clinic confirms against the canonical slot engine (ADR-005). A widget cannot create an appointment itself. Per-phone and per-IP-hash hold limits (default 3 active holds) prevent slot hoarding.
 
-Attribution: the widget always carries `lt`, so widget bookings are `PROVIDER_LED` by rule 1 and commission-free, which is the same promise as the clinic link. Allowlist changes by providers are audit-logged and pushed to Kiorex via a field on the existing profile projection (`PROVIDER_PROFILE_UPDATED`, additive `widgetOrigins`).
+Attribution: the widget always carries `lt`, so widget bookings are `PROVIDER_LED` by rule 1 and commission-free, which is the same promise as the clinic link. Allowlist changes by providers are audit-logged and pushed to Kiorly via a field on the existing profile projection (`PROVIDER_PROFILE_UPDATED`, additive `widgetOrigins`).
 
 Decision needed: amend the `frameAncestors` statement of ADR-038 ("Nothing embeds another product") with an explicit exception for the widget origin only (ADR-044).
 
@@ -322,7 +322,7 @@ Design: keep the deterministic machine as the always-available path; add an **or
 
 ## 13. Deep links and mobile
 
-- Patient app (Kiorex Expo): add `associatedDomains: applinks:kiorex.com` (iOS) and `intentFilters` with `autoVerify` for `https://kiorex.com/{ar,en}/*/doctor/*`, `/clinic/*` (Android). AASA and `assetlinks.json` served by the SSR role at `/.well-known/` (no redirect, `application/json`). Apple Team ID and Play signing SHA-256 are NEEDS_HUMAN (KX-19 §04: store accounts not created).
+- Patient app (Kiorly Expo): add `associatedDomains: applinks:kiorex.com` (iOS) and `intentFilters` with `autoVerify` for `https://kiorex.com/{ar,en}/*/doctor/*`, `/clinic/*` (Android). AASA and `assetlinks.json` served by the SSR role at `/.well-known/` (no redirect, `application/json`). Apple Team ID and Play signing SHA-256 are NEEDS_HUMAN (KX-19 §04: store accounts not created).
 - Staff app (Kiorly): [AS-BUILT] template AASA and `assetlinks.json` for `www.kiorly.com` paths `/signin/*`, `/open/*`; extend `paths` with `/growth/*` only if a share-back link is needed; otherwise unchanged.
 - **Deferred deep links**: Android via Play Install Referrer (data available 90 days, read once on first run; Android developer docs accessed 24 Nov 2026); landing page appends `referrer=kxref%3D<lt>` to the Play URL. iOS has no equivalent; use first-launch "claim code" (short code shown on the landing page after the click, typed/pasted once) and Universal Links after install. Paid-campaign iOS attribution via AdAttributionKit is Phase 3 and aggregate only.
 - **Market-aware bootstrap routing**: app start calls `GET /api/v1/bootstrap` returning `{markets[], defaultMarket, liveMarkets[], locales, minAppVersion}` from the existing `MarketService`; with one live market it returns `EG` and the app never shows a selector; with several, device region, last choice and link `cc` decide. Link `cc` always wins for deep links.
@@ -348,7 +348,7 @@ Port: `GrowthIntegrationPort { kind; mode: 'mock'|'real'; health(); pushConversi
 
 - Every growth table has `market` (ISO alpha-2); every config resolves `(kind, scope MARKET cc)` with fallback to GLOBAL; code contains no `if (market == 'EG')`.
 - Locale content: AR and EN from i18next catalogues for chrome, from provider-entered AR/EN fields for content; missing translation falls back to the other locale with `x-default` unaffected; never machine-translate provider content without labelling.
-- A new market is configuration plus data: `market.<cc>.live` flag, `GrowthConfigVersion(MARKET, cc)` with locales, canonical host/segment, quiet hours, windows, thresholds, consent regime id, geography lists (needs the market-pack district list, NH-040/FD-14 open), WhatsApp phone-number ids, integrations on/off, marketing-licence flag. Data cell routing follows `Market.hostCell`/data-cells.json; Kiorex today runs one cell (`frankfurt`), so cross-cell routing of growth data is out of scope until a second cell exists.
+- A new market is configuration plus data: `market.<cc>.live` flag, `GrowthConfigVersion(MARKET, cc)` with locales, canonical host/segment, quiet hours, windows, thresholds, consent regime id, geography lists (needs the market-pack district list, NH-040/FD-14 open), WhatsApp phone-number ids, integrations on/off, marketing-licence flag. Data cell routing follows `Market.hostCell`/data-cells.json; Kiorly today runs one cell (`frankfurt`), so cross-cell routing of growth data is out of scope until a second cell exists.
 - Currency and phone region come from the market (`+20`, EGP for `eg`); reward amounts and fees are in minor units with currency.
 
 ## 16. Super Admin: versioned growth configuration
@@ -370,20 +370,20 @@ New flags (all `defaultEnabled` per ADR-023 conventions, launch-locked where not
 | Metric | Definition | Source |
 |---|---|---|
 | Gross booking value (GBV) | sum of visit fees `feeMinor` of CONFIRMED bookings | `BookingIntent` (informational; **not revenue**) |
-| Kiorex revenue | sum of commission charges in CONFIRMED or BILLED (EGP 40 flat today), plus sponsored fees later, **net of reversals and waivers**, excluding provider SaaS revenue (separate line in KX-13) | `KiorexCommissionCharge` |
+| Kiorly revenue | sum of commission charges in CONFIRMED or BILLED (EGP 40 flat today), plus sponsored fees later, **net of reversals and waivers**, excluding provider SaaS revenue (separate line in KX-13) | `KiorexCommissionCharge` |
 | Attended new patient (ANP) | appointment attended with `isNewPatientAtBooking = true` | clinic stamp |
 | Provider-led share | `PROVIDER_LED / (PROVIDER_LED + MARKETPLACE + UNATTRIBUTED)` bookings | decisions |
-| Incremental Kiorex bookings | `MARKETPLACE` origin bookings (what Kiorex monetises) | decisions |
+| Incremental Kiorly bookings | `MARKETPLACE` origin bookings (what Kiorly monetises) | decisions |
 | CAC (patient) | `acquisition spend in period / new patients first-attended in period attributed to paid or owned campaigns` | spend from integrations/manual entries (Phase 2) |
 | Blended patient CAC | `total patient-acquisition spend / all ANP` | |
 | Provider CAC | KX-13 blended (EGP 12,500 assumption) kept separate | |
-| LTV (patient, Kiorex) | `sum of Kiorex revenue per patient cohort over 12 months, undiscounted`; because the fee is per *new patient* once, Kiorex patient LTV is dominated by the first-visit fee and by deposits/pay margin; repeat visits at the same clinic earn Kiorex nothing under ADR-007 | cohort |
-| ROAS | `Kiorex revenue attributed to a campaign / spend of the campaign` (not GBV) | |
-| MER | `total Kiorex revenue / total marketing spend` in period | |
+| LTV (patient, Kiorly) | `sum of Kiorly revenue per patient cohort over 12 months, undiscounted`; because the fee is per *new patient* once, Kiorly patient LTV is dominated by the first-visit fee and by deposits/pay margin; repeat visits at the same clinic earn Kiorly nothing under ADR-007 | cohort |
+| ROAS | `Kiorly revenue attributed to a campaign / spend of the campaign` (not GBV) | |
+| MER | `total Kiorly revenue / total marketing spend` in period | |
 | Funnel conversion | stage counts per source, with the stage definitions in §8 | |
 | Cohort retention | share of a registration-month cohort booking again within 30/90/180 days | |
 
-Observation that changes the plan: under ADR-007 Kiorex earns EGP 40 only on attended *new* patients. Repeat bookings are not monetised, so the ROI of patient marketing must be read against *first-visit fees*, not GBV, and patient referral and retention spend only pays back through supply-side effects (liquidity, provider retention, sponsored listings, Pay margin). That belongs in KX-13 (WP doc §Financial model).
+Observation that changes the plan: under ADR-007 Kiorly earns EGP 40 only on attended *new* patients. Repeat bookings are not monetised, so the ROI of patient marketing must be read against *first-visit fees*, not GBV, and patient referral and retention spend only pays back through supply-side effects (liquidity, provider retention, sponsored listings, Pay margin). That belongs in KX-13 (WP doc §Financial model).
 
 ## 18. Privacy impact assessment (summary; DPO must complete the formal PIA, NEEDS_HUMAN)
 
@@ -401,15 +401,15 @@ Observation that changes the plan: under ADR-007 Kiorex earns EGP 40 only on att
 | WhatsApp conversation context (existing `ChannelConversation.context`) | booking | contract | **existing policy unknown: NOT VERIFIED** | phone | **yes**: specialty choice implies a health interest | add expiry job (`expiresAt` exists) and purge context after the booking completes |
 | Experiment assignment | A/B | consent when visitor-keyed | 6 months | pseudonymous | no | hash of key, not stored unless converted |
 
-Key risks and mitigations: (1) *Inference of health from marketing data*: segments are limited to non-clinical attributes; specialty never in the visitor stream; ad payloads anonymised; no remarketing. (2) *Cookies/consent in Egypt*: PDPL commentary requires consent for direct marketing; for analytics cookies the position is not settled in my sources; default is consent-gated. (3) *Children and dependants*: no marketing to dependants; `Dependant` records are excluded from growth tables. (4) *Cross-border*: Kiorex data stays in the Frankfurt cell today (documented residency decision `Docs/DATA_RESIDENCY_DECISION.md`, existing; PDPL transfer rules, counsel); no growth data to non-AWS processors except aggregate integrations. (5) *Referral graph*: a referral edge discloses a relationship between two people; stored minimal, never shown to the other side. (6) *Subject rights*: access, correction and erasure covered by the `subject.deleted` consumer (deletes touchpoints, events, preferences; decisions are anonymised to `origin + reason` only if needed for the provider's financial record, counsel to confirm).
+Key risks and mitigations: (1) *Inference of health from marketing data*: segments are limited to non-clinical attributes; specialty never in the visitor stream; ad payloads anonymised; no remarketing. (2) *Cookies/consent in Egypt*: PDPL commentary requires consent for direct marketing; for analytics cookies the position is not settled in my sources; default is consent-gated. (3) *Children and dependants*: no marketing to dependants; `Dependant` records are excluded from growth tables. (4) *Cross-border*: Kiorly data stays in the Frankfurt cell today (documented residency decision `Docs/DATA_RESIDENCY_DECISION.md`, existing; PDPL transfer rules, counsel); no growth data to non-AWS processors except aggregate integrations. (5) *Referral graph*: a referral edge discloses a relationship between two people; stored minimal, never shown to the other side. (6) *Subject rights*: access, correction and erasure covered by the `subject.deleted` consumer (deletes touchpoints, events, preferences; decisions are anonymised to `origin + reason` only if needed for the provider's financial record, counsel to confirm).
 
 ## 19. Threat model summary
 
 | Threat | Asset | Mitigation |
 |---|---|---|
 | Forged provider token to dodge the fee | commission | HMAC token bound to org, link code, ts, expiry; verified server-side; evidence hash; random audit sampling |
-| Provider gaming: tag marketplace patients as provider-led | commission | touch must precede booking intent; dwell minimum; distinct visitor; anomaly rule (provider-led share jumps, clicks without page renders, repeated same-IP-hash); `FraudSignal`; clinic cannot create `acquisitionOrigin`, only Kiorex does |
-| Kiorex bias towards charging | trust | rules are public (provider help page), deterministic, replayable; decision evidence visible to the provider; auto-approve evidence-backed disputes |
+| Provider gaming: tag marketplace patients as provider-led | commission | touch must precede booking intent; dwell minimum; distinct visitor; anomaly rule (provider-led share jumps, clicks without page renders, repeated same-IP-hash); `FraudSignal`; clinic cannot create `acquisitionOrigin`, only Kiorly does |
+| Kiorly bias towards charging | trust | rules are public (provider help page), deterministic, replayable; decision evidence visible to the provider; auto-approve evidence-backed disputes |
 | Open redirect via `kiorly.link` or `/open` | phishing | resolve by id; allowlist hosts from `domains.json`; no URL parameters |
 | Widget clickjacking / hostile embed | patients | exact origin CSP per org; `postMessage` origin checks; short-lived tokens; popups for sign-in and pay |
 | SDK supply chain | all widget hosts | immutable versioned URLs, SRI, no third-party scripts inside the widget |
@@ -542,7 +542,7 @@ Numbering: this is the decision once reserved as ADR-048 (the assistant tool arc
 
 **Status: Proposed, unsigned (draft of 25 Nov 2026, wave 9 lane A4).** Package GRW-P3-B (built locally, W7 lane A2). Founder signature needed: nothing here binds anything until it is signed. Counsel or finance needed: None beyond ADR-042; the money decision itself is unchanged.
 
-**Context.** Marketing wants to see credit shared across touches (linear, time decay, position based, data driven). The commission decision of ADR-042 must stay a single deterministic, reproducible, provider-verifiable function; a model that re-distributes credit must never decide whether Kiorex charges a fee.
+**Context.** Marketing wants to see credit shared across touches (linear, time decay, position based, data driven). The commission decision of ADR-042 must stay a single deterministic, reproducible, provider-verifiable function; a model that re-distributes credit must never decide whether Kiorly charges a fee.
 
 **Decision.**
 1. **Two separate things.** The *decision* (`decide.ts`, ADR-042) produces `PROVIDER_LED`, `MARKETPLACE` or `UNATTRIBUTED` and drives commission. The *reporting models* (`attribution-models/`) only produce shares of credit for analysis and write their own tables (`GrowthAttributionModelResult`, `GrowthPathSnapshot`). They never read or write a decision, a charge or a policy; a test asserts the decision rows are byte-identical after a run.
@@ -580,7 +580,7 @@ Numbering: this is the decision once reserved as ADR-048 (the assistant tool arc
 **Decision.**
 1. **A product discriminator, one decision function.** Growth records carry `product` (`CLINIC`, `PHARMACY`, `LAB`, `NURSE`). A downstream order or booking is decided on its own evidence by the same `decide()` as a clinic booking, with optional per-product windows (`ATTRIBUTION_POLICY.products.<P>.windows`); evidence is limited to links of the same product and organisation; a code first seen under one organisation cannot be claimed by another (`CONFLICT`).
 2. **The commission link of products is inert (AD-13).** A product decision is reporting only: it never creates a charge, a reward or a referral qualification, and no fee is added by any downstream fact. Partner counters (`orders` once at placement, `completed` once at dispense or report release) are the only partner-side effect.
-3. **Continuity entry points are measurement and a gentle prompt, behind a consent.** A shared prescription, a lab order or an attended visit can show a card; only the type and ids are read, never clinical text. A card is shown only when consent `CROSS_PRODUCT_CONTINUITY` is on (off by default, saved only when the patient turns it on) and the flag `growth.cross_product` has its gate recorded by a human. A continued order is decided as `CROSS_PRODUCT` in Kiorex with the parent decision linked, and travels to the partner as `MARKETPLACE`; the partner stores nothing about continuity.
+3. **Continuity entry points are measurement and a gentle prompt, behind a consent.** A shared prescription, a lab order or an attended visit can show a card; only the type and ids are read, never clinical text. A card is shown only when consent `CROSS_PRODUCT_CONTINUITY` is on (off by default, saved only when the patient turns it on) and the flag `growth.cross_product` has its gate recorded by a human. A continued order is decided as `CROSS_PRODUCT` in Kiorly with the parent decision linked, and travels to the partner as `MARKETPLACE`; the partner stores nothing about continuity.
 4. **A separate append-only ledger of links** (`CrossProductContinuity`) and the patient's own prompt state (`CrossProductEntryPoint`) with erasure and purge; the funnel shows counts only, cells under 10 masked.
 
 **Consequences.** Reporting can show whether continuity helps without touching money, and a downstream order can never be mistaken for a fee event. The parent visit is inferred (same person, same clinic, attended, within 7 days) because the Clinic events carry no appointment id; the Nurse partner call has no acquisition block; `CROSS_PRODUCT` is deliberately not added to the partner origin enum. A future exemption for provider-led first bookings is possible because `parentOrigin` is kept, and it is a finance and counsel decision. **Implementation:** built locally (product decision unit 5 and integration 14, cross-product integration 18, e2e 53 and 39 on real stacks); the contracts needs are listed in the launch guide; nothing is deployed and the continuity flag is locked.
@@ -591,12 +591,12 @@ Numbering: this is the decision once reserved as ADR-048 (the assistant tool arc
 
 **Status: Proposed, unsigned (draft of 25 Nov 2026, wave 9 lane A4).** Package GRW-P4-C (built locally, W8 lane A4). Founder signature needed: nothing here binds anything until it is signed. Counsel or finance needed: Counsel and CFO (contract template, employee data terms, benefit tax treatment, invoicing); CEO (enterprise pipeline ownership).
 
-**Context.** Companies may want to cover part of their employees' deposits and Kiorex wants an enterprise pipeline. ADR-048 separated patient credit (Kiorex) from provider credit (Kiorly) and forbade a general wallet. A corporate benefit must not become a third wallet, must not mix employer money with patient or provider balances, and must not reveal which employee used care.
+**Context.** Companies may want to cover part of their employees' deposits and Kiorly wants an enterprise pipeline. ADR-048 separated patient credit (Kiorly) from provider credit (Kiorly) and forbade a general wallet. A corporate benefit must not become a third wallet, must not mix employer money with patient or provider balances, and must not reveal which employee used care.
 
 **Decision.**
-1. **A separate ledger, never a wallet.** The sponsor-funded benefit is its own append-only ledger (`CorporateBenefitEntry`: RESERVE, REDEEM, RELEASE, REVERSE). It never writes patient credit (`RewardLot`, ADR-048) and never touches the Clinic provider credit. There is no balance column, no top-up, transfer, gift or cash-out route. The benefit is a per-visit use of an allowance against a share of the deposit that Kiorex collects, and the card always keeps one minor unit. The work-package text that proposed reusing the patient ledger with `kind=CORPORATE` was deliberately not followed; that enum value stays unused.
+1. **A separate ledger, never a wallet.** The sponsor-funded benefit is its own append-only ledger (`CorporateBenefitEntry`: RESERVE, REDEEM, RELEASE, REVERSE). It never writes patient credit (`RewardLot`, ADR-048) and never touches the Clinic provider credit. There is no balance column, no top-up, transfer, gift or cash-out route. The benefit is a per-visit use of an allowance against a share of the deposit that Kiorly collects, and the card always keeps one minor unit. The work-package text that proposed reusing the patient ledger with `kind=CORPORATE` was deliberately not followed; that enum value stays unused.
 2. **The database enforces the money rules.** A trigger serialised on the account refuses a second reservation per booking, any use above the sponsor ceiling or the member cap, and releasing, redeeming or reversing more than exists; the table is append-only with a unique idempotency key.
-3. **Terms are never defaulted.** Ceiling, cap, per-visit maximum, cover share and contract reference are null until ops enters them after a signed contract; an account cannot be ACTIVE without them, without an end date or when the activator was the last editor (two-person rule); terms are frozen while active. The default funding mode is `SPONSOR_CREDIT` (the company funds its own ceiling); `PLATFORM_PROMO` (Kiorex marketing pays) exists as a value and needs a CFO and counsel decision first.
+3. **Terms are never defaulted.** Ceiling, cap, per-visit maximum, cover share and contract reference are null until ops enters them after a signed contract; an account cannot be ACTIVE without them, without an end date or when the activator was the last editor (two-person rule); terms are frozen while active. The default funding mode is `SPONSOR_CREDIT` (the company funds its own ceiling); `PLATFORM_PROMO` (Kiorly marketing pays) exists as a value and needs a CFO and counsel decision first.
 4. **Privacy by construction.** A member is a keyed hash, never the Passport sub; no endpoint lists members, bookings, providers or specialties; the employer report masks every cell under 10 with secondary suppression; HR lists are stored as hashes for a 30-day matching window then deleted; free text that looks like personal data is refused.
 5. **Leads are not benefits.** Enterprise leads (including a company referred by a provider) are tracked with an append-only history, work with the flag OFF, and create no reward, credit or fee share.
 

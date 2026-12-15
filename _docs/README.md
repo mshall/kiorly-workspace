@@ -1,4 +1,4 @@
-# Kiorex and Kiorly documentation
+# Kiorly and Kiorly documentation
 
 Status as of 1 Dec 2026. **Start with the handbook**: twelve numbered documents, each with diagrams. Five current PDFs are built from it. Everything else is a deeper reference that the handbook points to. Removed or merged files are listed in [DOC_MAP.md](DOC_MAP.md); git history keeps them.
 

@@ -24,7 +24,7 @@ Rating: likelihood (L) and impact (I) from 1 to 3; risk = L x I. "Owner" is the 
 | # | Threat | Flow | L | I | Risk | Mitigation | Status | Owner |
 |---|---|---|---|---|---|---|---|---|
 | T-S1 | Forged webhook marks an unpaid booking as paid | F2 | 2 | 3 | 6 | Signature per provider, timestamp tolerance, dedupe; amount and currency compared with the intent; spikes alerted (`KiorlyPayInvalidWebhookSpike`) | BUILT (signature, dedupe); amount check to confirm in WS2 inbox | WS2 |
-| T-S2 | Fake hosted page: attacker changes the checkout URL (XSS or a compromised web bundle) to a phishing page | F1 | 2 | 3 | 6 | Checkout URL comes from the API, never from the client; redirect host allow-list per provider; CSP and SRI on the Kiorex web app; script inventory on the redirecting page (PCI pack, section 4) | PARTIAL: allow-list and CSP review needed | WS2, WS5 |
+| T-S2 | Fake hosted page: attacker changes the checkout URL (XSS or a compromised web bundle) to a phishing page | F1 | 2 | 3 | 6 | Checkout URL comes from the API, never from the client; redirect host allow-list per provider; CSP and SRI on the Kiorly web app; script inventory on the redirecting page (PCI pack, section 4) | PARTIAL: allow-list and CSP review needed | WS2, WS5 |
 | T-S3 | A product impersonates another product or organisation to create or refund payments | F10 | 2 | 3 | 6 | Signed service requests with a per-product key; org scoping in Kiorly Pay; tenant sweep tests | PARTIAL (unified product API in progress) | WS2, WS5 |
 | T-S4 | Stolen staff session approves a refund or payout | F4, F6, F8 | 2 | 3 | 6 | SSO plus MFA; maker-checker; step-up for money actions; anomaly alerts | PARTIAL | WS2, WS6 |
 | T-S5 | Workload credential theft lets an attacker read payment secrets | F9 | 1 | 3 | 3 | Workload identity only (no static keys); read-only policy scoped to payment secrets; KMS decrypt only via the secret service; CloudTrail or CTS audit | IaC written, not applied | WS4, founder |
@@ -44,7 +44,7 @@ Rating: likelihood (L) and impact (I) from 1 to 3; risk = L x I. "Owner" is the 
 | # | Threat | Flow | L | I | Risk | Mitigation | Status | Owner |
 |---|---|---|---|---|---|---|---|---|
 | T-R1 | Staff member denies approving a refund or payout | F4, F6 | 2 | 2 | 4 | Maker and checker ids in the audit chain; exports audited (`CommissionExportAudit`) | BUILT (commissions); WS2 for the control plane | WS2 |
-| T-R2 | Provider and Kiorex disagree on whether a webhook arrived | F2 | 2 | 2 | 4 | Durable inbox keeps the raw body and its receipt time; failures are never deleted (Phase 0 finding 1) | NOT_IMPLEMENTED (WS2 P0) | WS2 |
+| T-R2 | Provider and Kiorly disagree on whether a webhook arrived | F2 | 2 | 2 | 4 | Durable inbox keeps the raw body and its receipt time; failures are never deleted (Phase 0 finding 1) | NOT_IMPLEMENTED (WS2 P0) | WS2 |
 | T-R3 | No record of who changed a secret | F9 | 1 | 2 | 2 | Cloud audit trail (CloudTrail, Huawei CTS) on secret writes; version ids surfaced by `describe()` | Cloud default; enable CTS on Huawei (founder) | founder |
 
 ## Information disclosure
@@ -52,7 +52,7 @@ Rating: likelihood (L) and impact (I) from 1 to 3; risk = L x I. "Owner" is the 
 | # | Threat | Flow | L | I | Risk | Mitigation | Status | Owner |
 |---|---|---|---|---|---|---|---|---|
 | T-I1 | Secret value in logs, errors, metrics or status pages | F9, all | 2 | 3 | 6 | `SecretHandle` redacts in String, JSON and inspect; errors carry the reference only; `redactText` on vendor errors; `describe()` returns state only; metric labels exclude values (test) | FIXTURE_TESTED (engine); adoption WS2 | WS2, WS4 |
-| T-I2 | PAN or CVV reaches Kiorex (embedded fields, a support form, a pasted screenshot, MOTO by phone) | F1, ops | 1 | 3 | 3 | Hosted checkout only; no PAN fields in the schema; staff policy: never take card numbers by phone or chat; DLP check on support tooling | BUILT (no fields); policy NEEDS_HUMAN | founder |
+| T-I2 | PAN or CVV reaches Kiorly (embedded fields, a support form, a pasted screenshot, MOTO by phone) | F1, ops | 1 | 3 | 3 | Hosted checkout only; no PAN fields in the schema; staff policy: never take card numbers by phone or chat; DLP check on support tooling | BUILT (no fields); policy NEEDS_HUMAN | founder |
 | T-I3 | Medical data sent to a provider in a description or metadata field | F1, F4 | 2 | 3 | 6 | Provider request builders send an opaque id and amount only; a contract test asserts allowed fields per provider | DONE (`3cb53efe`): port and wire allow-lists in `pay/provider-bound.ts`; every adapter is wrapped; the CI test `provider-bound.unit.spec.ts` covers every adapter with clinical text planted in every input, plus a coverage check; the product API integration test is in `pay-threat6-merchant-choice` | WS2 |
 | T-I4 | Cross-tenant read of payments, payouts or statements | F4, F6, F10 | 2 | 3 | 6 | Org-scoped queries; tenant sweep; merchant-specific credentials (scenario E) | LOCAL_TESTED | WS2 |
 | T-I5 | Sensitive payment data leaves the residency boundary (DR copy, analytics, logs) | all | 2 | 3 | 6 | Backups and logs stay in-region; no cross-region replication of payment secrets or data without approval | Policy written (DR runbook); infra enforcement at apply | founder |

@@ -13,7 +13,7 @@
 
 ## Single communication layer (ADR-101)
 
-Accepted by the founder on 2 Dec 2026. The Kiorex MessagingHub is the only sender for every product: products call it through the signed communications API or events, and keep a small outbox of their own. Contracts 1.28.0 added the communications OpenAPI (19 purposes, five Communication events, six launch-locked flags); the Clinic now uses the contracts 1.33.0 template catalogue (one key per purpose). Every flag is launch-locked OFF and nothing is connected to a real provider.
+Accepted by the founder on 2 Dec 2026. The Kiorly MessagingHub is the only sender for every product: products call it through the signed communications API or events, and keep a small outbox of their own. Contracts 1.28.0 added the communications OpenAPI (19 purposes, five Communication events, six launch-locked flags); the Clinic now uses the contracts 1.33.0 template catalogue (one key per purpose). Every flag is launch-locked OFF and nothing is connected to a real provider.
 
 ```mermaid
 flowchart LR
@@ -23,7 +23,7 @@ flowchart LR
     L["Lab"]
     R["Radiology and Dental"]
   end
-  P -->|"signed request: purpose, template key, consent"| HUB["Kiorex MessagingHub<br/>one sender, flags OFF"]
+  P -->|"signed request: purpose, template key, consent"| HUB["Kiorly MessagingHub<br/>one sender, flags OFF"]
   HUB --> WA["WhatsApp"]
   HUB --> SMS["SMS fallback"]
   HUB --> EM["E-mail"]
@@ -44,7 +44,7 @@ pie showData
   "Skipped (F4b, documented)" : 1
 ```
 
-Lab report correction (G-P0-01) is proven on both paths: relayed through Kiorex (xp-04) and direct from the Lab to the Clinic (xp-04b). Open founder decision G-XP-05: should direct Clinic lab orders also receive structured result values?
+Lab report correction (G-P0-01) is proven on both paths: relayed through Kiorly (xp-04) and direct from the Lab to the Clinic (xp-04b). Open founder decision G-XP-05: should direct Clinic lab orders also receive structured result values?
 
 ## Gate D: financial integrity evidence
 
@@ -52,7 +52,7 @@ Gate D asks for financial invariants that are tested, not asserted. **Marking th
 
 | Ledger | Evidence | What it proves |
 |---|---|---|
-| Kiorex Pay (E30, E31, E32) | kiorex-platform 8619b3c2 financial-invariants suite | Three seeded runs of 30 mixed operations, invariants after every step: balanced postings, replayed webhooks post once, refund bounds, payout runs once |
+| Kiorly Pay (E30, E31, E32) | kiorex-platform 8619b3c2 financial-invariants suite | Three seeded runs of 30 mixed operations, invariants after every step: balanced postings, replayed webhooks post once, refund bounds, payout runs once |
 | Kiorly Clinic (E25, E29, E35) | workspace xp-98 Gate D Clinic suite (16be57f) | A split desk payment sent twice in parallel posts once; same key with another body refused; ledger invariants CL1 to CL9 |
 | Kiorly Pharmacy (E25, E26, E30, E31) | kiorly-pharmacy 067ae44 | Three seeded runs x 30 operations: exact money, payments cover, refund and reversal symmetry, stock conservation, idempotent replay |
 | Kiorly Lab (E25, E29) | kiorly-lab 3e66f2a | Every organisation nets to zero, parallel voids post one reversal, identical payments post once |
@@ -76,23 +76,23 @@ xychart-beta
 
 | Gap | Priority | Title | Status (3 Dec 2026) |
 |---|---|---|---|
-| G‑P0‑01 | P0 | Lab report corrections do not reach the ordering Clinic by event | Proven end to end on both paths (relay via Kiorex, xp-04; direct Lab to Clinic, xp-04b), 3 Dec |
+| G‑P0‑01 | P0 | Lab report corrections do not reach the ordering Clinic by event | Proven end to end on both paths (relay via Kiorly, xp-04; direct Lab to Clinic, xp-04b), 3 Dec |
 | G‑P0‑02 | P0 | Consent revocation is not published (PatientConsentRevoked has no emission site) | Clinic closure pass 2 Dec: consent events on the transactional outbox, immediate revocation |
-| G‑P0‑03 | P0 | WAITLIST_OFFER (wire-live) has no Kiorex handler for Clinic-originated offers | Closed on the Kiorex side 2 Dec; handler flag OFF |
+| G‑P0‑03 | P0 | WAITLIST_OFFER (wire-live) has no Kiorly handler for Clinic-originated offers | Closed on the Kiorly side 2 Dec; handler flag OFF |
 | G‑P0‑04 | P0 | Phase 0 gates D, F and G unmet: financial invariants suite, operations (restore, rollback, capacity), regulatory | Open: gates D, F and G need founder, SRE and counsel |
 | G‑P1‑01 | P1 | Contract pins lag the contracts index (Platform, Pharmacy, Lab pin 1.21.0; index 1.25.0) | Open; see gap-list.json |
 | G‑P1‑02 | P1 | 17 registered events have no emission site (contract-only or constants-only) | Open; see gap-list.json |
 | G‑P1‑03 | P1 | Registry producer metadata incomplete (Pharmacy and Lab also emit ReferralLink*; Radiology 13 and Dental 11 domain events unregistered) | Open; see gap-list.json |
 | G‑P1‑04 | P1 | Duplicated outbox, audit and flag-gate implementations remain (G-02, G-03) | Open; see gap-list.json |
-| G‑P1‑05 | P1 | Idempotent inbox and DLQ replay are not uniform (Clinic own inbox; DLQ only Lab, Radiology and Kiorex rx-relay; no controlled replay elsewhere) | Open; see gap-list.json |
+| G‑P1‑05 | P1 | Idempotent inbox and DLQ replay are not uniform (Clinic own inbox; DLQ only Lab, Radiology and Kiorly rx-relay; no controlled replay elsewhere) | Open; see gap-list.json |
 | G‑P1‑06 | P1 | Failure-path coverage: scenarios with no test title found and none executed in this audit | Open; see gap-list.json |
-| G‑P1‑07 | P1 | Kiorex route acknowledges 14 Clinic identity events without behaviour; matching not adopted by Pharmacy, Lab and Radiology as emitters | Open; see gap-list.json |
+| G‑P1‑07 | P1 | Kiorly route acknowledges 14 Clinic identity events without behaviour; matching not adopted by Pharmacy, Lab and Radiology as emitters | Open; see gap-list.json |
 | G‑P1‑08 | P1 | Radiology and Dental are not deployed and PACS is fixture-only | Open; see gap-list.json |
 | G‑P2‑01 | P2 | No named engineering owner per engine | Open; see gap-list.json |
 | G‑P2‑02 | P2 | Path-signature adoption is a heuristic | Open; see gap-list.json |
 | G‑P2‑03 | P2 | Local checkouts lag origin/main (platform by 33 commits, Clinic main by 15) | Open; see gap-list.json |
-| G‑XP‑01 | P1 | Kiorex imaging port is mock-only: no HTTP hop Kiorex -> Radiology, and /me/imaging/reports reads the mock adapter | Open: no HTTP hop Kiorex to Radiology yet |
-| G‑XP‑02 | P1 | Lab correction: the Kiorex wallet keeps the version-1 LAB_STRUCTURED record VERIFIED after a corrected version 2 is released | Closed on the Kiorex side 2 Dec (wallet supersedes the older version) |
+| G‑XP‑01 | P1 | Kiorly imaging port is mock-only: no HTTP hop Kiorly -> Radiology, and /me/imaging/reports reads the mock adapter | Open: no HTTP hop Kiorly to Radiology yet |
+| G‑XP‑02 | P1 | Lab correction: the Kiorly wallet keeps the version-1 LAB_STRUCTURED record VERIFIED after a corrected version 2 is released | Closed on the Kiorly side 2 Dec (wallet supersedes the older version) |
 | G‑XP‑03 | P2 | Clinic identity and registration events leave the Clinic only with PATIENT_IDENTITY_EVENTS_OUTBOX=on (default off) | Open; see gap-list.json |
 | G‑XP‑04 | P2 | RECEPTIONIST cannot manage QR self-registration without a nav-tab grant (not in PATIENT_MUTATE_ROLES) | Open; see gap-list.json |
 | G‑XP‑05 | P2 | Founder decision: should a DIRECT Clinic lab order (Lab -> Clinic, LAB_CLINIC_EVENTS=on, consent KIORLY_CLINIC_IMPORT) also receive structured result values? | Open founder decision |

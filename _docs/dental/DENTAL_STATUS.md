@@ -19,12 +19,12 @@ Dental is GA (founder decision 4 Dec 2026, kiorly-dental 1079229): base capabili
 
 Full evidence table, defects and open items are in `_docs/radiology/RAD_STATUS.md`, section 1 (one repository, one pass). Dental-specific results:
 
-- **E16 fixed:** controlled medicines are never drafted, issued or handed to eRx (shared `@kiorex/erx-core` rule injected as a port, plus `DentalConfig.controlledIngredients`, default empty and NEEDS_HUMAN; 422 `CONTROLLED_NOT_PERMITTED`). Red-then-green: 6 domain tests, 1 API test, 1 private-stack check.
-- **Events:** the 11 Dental events are registered in `@kiorex/contracts` 1.26.0 under their existing names (privacy class and scope in `events/classification.json`); every emission site is validated against the contract in the test suite. No Kiorex receiver accepts Dental events, so they stay local (they were left PENDING for connected practices before).
-- **Inbox:** uniform inbound inbox on the shared engine (dedupe, retry, dead letter, audited replay); `PatientConsentRevoked` revokes the Kiorex patient-app link (marketing and analytics purposes change nothing). Off unless `dental.marketplace` is on and the platform service identity delivers.
+- **E16 fixed:** controlled medicines are never drafted, issued or handed to eRx (shared `@kiorly/erx-core` rule injected as a port, plus `DentalConfig.controlledIngredients`, default empty and NEEDS_HUMAN; 422 `CONTROLLED_NOT_PERMITTED`). Red-then-green: 6 domain tests, 1 API test, 1 private-stack check.
+- **Events:** the 11 Dental events are registered in `@kiorex/contracts` 1.26.0 under their existing names (privacy class and scope in `events/classification.json`); every emission site is validated against the contract in the test suite. No Kiorly receiver accepts Dental events, so they stay local (they were left PENDING for connected practices before).
+- **Inbox:** uniform inbound inbox on the shared engine (dedupe, retry, dead letter, audited replay); `PatientConsentRevoked` revokes the Kiorly patient-app link (marketing and analytics purposes change nothing). Off unless `dental.marketplace` is on and the platform service identity delivers.
 - **Private-stack E2E:** visit, odontogram, two-phase plan with consent, treatment, invoice, idempotent payment replay, controlled Rx refused, cross-tenant 404 (all pass). dental-api suite 119 pass, 1 skipped.
-- **ADR-101 stage 2 (flag OFF):** reminders and recalls through the Kiorex MessagingHub (`dental.comms_via_hub`, launch-locked; `commsHubMode` shadow or primary; queued in the reminder's own transaction; `dental.messaging` still gates messaging; unlinked patients SKIPPED `HUB_UNREACHABLE`; signed status callback). 5 tests.
-- **Not closed:** prosthetic work orders are deliberately not Kiorly Lab orders (biopsies use `PathologyOrderPort`, no Lab adapter yet); no Dental webhook source in Kiorex; no device or simulator run.
+- **ADR-101 stage 2 (flag OFF):** reminders and recalls through the Kiorly MessagingHub (`dental.comms_via_hub`, launch-locked; `commsHubMode` shadow or primary; queued in the reminder's own transaction; `dental.messaging` still gates messaging; unlinked patients SKIPPED `HUB_UNREACHABLE`; signed status callback). 5 tests.
+- **Not closed:** prosthetic work orders are deliberately not Kiorly Lab orders (biopsies use `PathologyOrderPort`, no Lab adapter yet); no Dental webhook source in Kiorly; no device or simulator run.
 
 ---
 
@@ -44,7 +44,7 @@ Scope: close every gap in `radiology/RAD_STATUS.md` and the "bigger dental piece
 | kiorex-platform | main | `2495007` | patient dental care module, mobile screen, flag catalogue, migration `20270420090000_dental_link` |
 | kiorex-v2 (workspace) | main | `bec3c21`, `8338470` | docs and registry snapshot |
 
-Clinic (`clinics-management`) was **not** changed: no Clinic code was needed (the staff app now talks to the Dental API, and the Dental API stands alone). Clinic and Kiorex still carry the six Phase 0 dental flag definitions locally; the Kiorex copy was updated, the Clinic copy was not (follow-up: vendor contracts 1.25.0 there; it changes nothing at runtime because the flags default off).
+Clinic (`clinics-management`) was **not** changed: no Clinic code was needed (the staff app now talks to the Dental API, and the Dental API stands alone). Clinic and Kiorly still carry the six Phase 0 dental flag definitions locally; the Kiorly copy was updated, the Clinic copy was not (follow-up: vendor contracts 1.25.0 there; it changes nothing at runtime because the flags default off).
 
 ### The gap list, one row each
 
@@ -52,7 +52,7 @@ Clinic (`clinics-management`) was **not** changed: no Clinic code was needed (th
 |---|---|---|---|---|
 | 1 | Re-point staff-app dental to the Dental API; add perio and plan screens | **Done** | staff app jest 581 pass (68 suites), 33 of them new dental-work tests; `tsc` clean | Not run in Expo web or a simulator. Phone gum entry is probing depth only; full six-site grid with bleeding and plaque is on the web. |
 | 2 | Dental web workspace with axe tests in EN/AR | **Done** | Playwright + axe: 22 screens x EN/AR x light/dark x desktop/phone, zero violations; odontogram, keyboard, plan, billing, sign-in flows | Chromium only. Fonts are system fonts (no web font is loaded under the strict CSP). |
-| 4 | Patient app: dental listing, plan view, booking | **Done for plan, visits, recalls and "ask for a visit"**; listing was already in Kiorex search (`dental.marketplace`) | platform API integration 6 pass; mobile jest 375 pass (13 new) | The app does not book a slot itself or accept a plan; the clinic books after the request. Real adapter tested only against a stub. Flag OFF. |
+| 4 | Patient app: dental listing, plan view, booking | **Done for plan, visits, recalls and "ask for a visit"**; listing was already in Kiorly search (`dental.marketplace`) | platform API integration 6 pass; mobile jest 375 pass (13 new) | The app does not book a slot itself or accept a plan; the clinic books after the request. Real adapter tested only against a stub. Flag OFF. |
 | 6 | Production auth (Passport OIDC) | **Blocked, unchanged** | | Needs the Passport client. Dev sign-in is never mounted in production. |
 | 7 | NestJS and Prisma | **Not done, by decision** | | Same position as the gap list: large, no user-visible gain. |
 | 8 | Real equipment, PACS, sensors, clinical review | **External** | | See "Founder and counsel actions". |
@@ -75,7 +75,7 @@ Removed "experimental" labelling: the manifest status moved from BUILD to **BETA
 | kiorex-contracts | 511 pass (`vitest`), build clean |
 | Staff app (`jest`) | 581 pass, 2 skipped, 68 suites; `tsc` clean |
 | Patient mobile app (`jest`) | 375 pass, 43 suites; `tsc` clean |
-| Kiorex platform API | dental care integration 6 pass; flag-off contract 46 pass; unit suites pass except two (see below) |
+| Kiorly platform API | dental care integration 6 pass; flag-off contract 46 pass; unit suites pass except two (see below) |
 | Workspace governance (`platform`, `npm test`) | 46 pass (manifest drift, flag drift, fitness; snapshot updated after review) |
 
 Known failures that are not from this work: `url-policy.unit.spec` fails in the untouched main checkout too (already in the Phase 0 report); `public-site.int.spec` fails in the untouched main checkout; `patient-identity-events.unit.spec` failed only in my worktree, where `node_modules` was linked from a checkout that has contracts 1.18.0 installed (not investigated further); `growth-cohorts` failed once in a long multi-suite run and passed alone and in the main checkout (flaky).
@@ -142,9 +142,9 @@ Nothing is deployed. Nothing claims clinical, device or regulatory validation. C
 | kiorly-radiology | main | `7010894` | KDE domain core (`packages/dental-domain`), KVF 1.2.0, workspace dependency fix |
 | kiorly-radiology | main | `d2143f1` | `apps/dental-api` Postgres slice and README |
 | kiorex-contracts | main | `564d0b8` | 1.20.0: six `dental.*` flags, gates GDN1 and GDN2. The `v1.20.0` tag is local only, as with 1.19.0. |
-| clinics-management | kiorex | `6feae872` | KDE bridge (`apps/api/src/dental/kde-bridge.ts`) and `dental.*` flag keys, all off |
+| clinics-management | kiorly | `6feae872` | KDE bridge (`apps/api/src/dental/kde-bridge.ts`) and `dental.*` flag keys, all off |
 | clinics-management | main | `4952e0fa` | The same change (`[skip ci]`, 7 files, no infra) |
-| kiorex-platform | main | `a9cdf67` | Kiorex Dental category behind `dental.marketplace`, as a view over existing dentistry listings |
+| kiorex-platform | main | `a9cdf67` | Kiorly Dental category behind `dental.marketplace`, as a view over existing dentistry listings |
 | kiorex-account | main | `bc24575` | test.kiorly.com source: Kiorly Dental product card (EN and AR, "Coming soon (pilot)", no price) |
 | kiorly (staff app) | main | `0a05f50` | Dental module behind `dental.staff_app` |
 | kiorex-v2 | main | this docs commit | ADR-095 and `_docs/dental/*`. The workspace registry entry was added by the architecture session in `cb78944`. |
@@ -178,12 +178,12 @@ Nothing is deployed. Nothing claims clinical, device or regulatory validation. C
 | 10 | Dental imaging reuses Radiology, PACS and edge gateway | `imaging.ts` (DICOM mapping, justification, pregnancy decision, device and licence check), `ImagingPort` | Imaging test; API e2e with a fake port, including port down | SIMULATED, FLAGGED (`dental.imaging`) |
 | 11 | Dental lab work orders, not pathology specimens | `lab-work-orders.ts` on the KVF external-work-order lifecycle; disinfection before sending; remake loop; overdue | Work-order test; API e2e | TESTED, FLAGGED (`dental.lab_work_orders`) |
 | 12 | eRx, Lab and Clinic referral through existing contracts | `PrescriptionPort`, `PathologyOrderPort` (biopsies only), `ReferralPort`, all mapped to the existing contracts | Ports table test | PLANNED (ports defined, adapters not wired) |
-| 13 | Kiorly Pay reuse | `PayPort` (`@kiorex/pay-contract`); payment machine per item | Payment machine tests | SIMULATED (no charge call wired) |
+| 13 | Kiorly Pay reuse | `PayPort` (`@kiorly/pay-contract`); payment machine per item | Payment machine tests | SIMULATED (no charge call wired) |
 | 14 | Inventory | `InventoryPort` (EXTEND); implant and anaesthesia lot capture | Lot recall test | PLANNED (port only) |
 | 15 | Chairs and equipment | `resources.ts` (turnover, status, service due, radiation licence recorded); DB exclusion constraint | Chair tests; API concurrency e2e | TESTED |
 | 16 | Sterilization records | `sterilization.ts` (policy-driven release, no default policy, pack traceability, BI recall); API blocks recalled packs | Sterilization tests; API e2e | TESTED (safety control, never a flag) |
 | 17 | Staff app module | `kiorly` Dental module (chairs, odontogram viewer, pack check with no override) | 26 tests | FLAGGED (`dental.staff_app`). Its backend `/dental/*` endpoints in Clinic and the bootstrap `flags`/`entitlements` fields: PLANNED |
-| 18 | Kiorex dental category, no duplicate dentist listings | `marketplace.ts` (`planDentalListings`); Kiorex category is a view over existing DENTISTRY listings | Domain de-duplication test; platform integration test (a dentist appears exactly once) | TESTED, FLAGGED (`dental.marketplace`) |
+| 18 | Kiorly dental category, no duplicate dentist listings | `marketplace.ts` (`planDentalListings`); Kiorly category is a view over existing DENTISTRY listings | Domain de-duplication test; platform integration test (a dentist appears exactly once) | TESTED, FLAGGED (`dental.marketplace`) |
 | 19 | test.kiorly.com and test.kiorex.com updated | Kiorly site card committed; Kiorex shows nothing while the flag is off | Local preview of the Kiorly site in EN and AR | BLOCKED. Both repos deploy only by manual `workflow_dispatch` ("Deploy (OpenTofu - staging)") with AWS credentials. The founder runs it. Live hosts were not verified. |
 | 20 | Super-admin configuration | `config.ts` (layered global, market, org; validation; restrictive defaults; no prices); API config history and rollback | Config tests; API e2e | TESTED. The values themselves are NEEDS_HUMAN (see below). |
 | 21 | Egypt localization | `localization.ts` (Arabic names for all 52 teeth, surfaces, conditions and specialties; Arabic-Indic digits; EGP; FDI default) | Localization test; staff app AR tests; site AR preview | TESTED |
@@ -211,7 +211,7 @@ Nothing is deployed. Nothing claims clinical, device or regulatory validation. C
 
 ### Follow-ups (not done here)
 
-1. Vendor contracts 1.20.0 into Clinic and Kiorex Platform and drop their local `dental.*` definitions.
+1. Vendor contracts 1.20.0 into Clinic and Kiorly Platform and drop their local `dental.*` definitions.
 2. Clinic endpoints for the staff app (`/dental/chairs/today`, `/dental/patients/:id/odontogram`, `/dental/sterilization/packs/:id/check`), bootstrap `flags`/`entitlements`, and a Clinic web charting UI.
 3. Real adapters: Radiology `ImagingPort`, Kiorly Pay charge, Clinic appointments and AppointmentSeries, eRx, pathology order, inventory; an outbox dispatcher; imaging calls moved to a worker.
 4. API endpoints for the specialty records.
@@ -251,10 +251,10 @@ Process note: the findings below were collected before any code was written. Thi
 | Appointments, patients, invoices, Pay | Clinic (ADR-005), Kiorly Pay | System of record | Reused through ports; KDE owns no appointment. |
 | eRx, lab orders, referrals | Clinic eRx (`PrescriptionIssued`), electronic lab orders (`LabOrderIssued`, contracts 1.17.0), referrals | Existing contracts | Reused through ports. Dental lab work is a different thing (see section 3). |
 | Inventory, equipment | Lab and Pharmacy inventory engines (lots, FEFO), Lab analyzer and quality pattern | Product-specific | No dental materials or implant-lot traceability; port defined (EXISTS_EXTEND). |
-| Kiorex marketplace | Dentists listed as Clinic doctors with specialty DENTISTRY | Search by specialty | No dental category. Risk: a naive category would list a dentist twice. |
+| Kiorly marketplace | Dentists listed as Clinic doctors with specialty DENTISTRY | Search by specialty | No dental category. Risk: a naive category would list a dentist twice. |
 | Flags catalogue | `kiorex-contracts/flags/catalogue.json` (104 keys) | Control plane | No `dental.*` keys and no Radiology keys. |
 | KVF | `kiorly-radiology/packages/vertical-framework` 1.1.0 | Manifest, validation, registry, four-mode resolver, scaffold, conformance | No charting, multi-session plan or external work-order primitives. Scaffold bug found: see the metrics file. |
-| Websites | test.kiorly.com (static Kiorly site), test.kiorex.com (Kiorex patient web) | Products: Clinic, Pharmacy, Lab, Nurse, staff app, hospitals | Neither mentions dental. |
+| Websites | test.kiorly.com (static Kiorly site), test.kiorex.com (Kiorly patient web) | Products: Clinic, Pharmacy, Lab, Nurse, staff app, hospitals | Neither mentions dental. |
 | Staff app | `kiorly` (Expo), modules Clinic, Nurse, Pharmacy, Lab | Module pattern | No Dental module. |
 
 ### 2. Missing entirely (built in this run)
@@ -266,7 +266,7 @@ Process note: the findings below were collected before any code was written. Thi
 - Dental lab work orders (prosthetic work, not pathology specimens).
 - Sterilization cycles, instrument packs, patient traceability and biological-indicator recall.
 - Chairs and equipment with turnover and radiation-licence recording.
-- Kiorex dental listing de-duplication, Egypt localization and layered super-admin configuration.
+- Kiorly dental listing de-duplication, Egypt localization and layered super-admin configuration.
 
 ### 3. Design decisions forced by the gaps
 

@@ -161,7 +161,7 @@ The live Clinic at `https://d92iz83i79c05.cloudfront.net/` holds a real organisa
 1. Founder signs ADR-059 (or amends it) and answers the open items (section 11).
 2. Registry stays canonical; repositories add the generator and read-only validation in CI. No infra yet.
 3. Create the two Route 53 child zones for `test` (OpenTofu `live/test`, plan only); founder adds two NS record sets at the registrars. No production record changes.
-4. Request ACM certificates for `test.kiorly.com` + `*.test.kiorly.com` and the same for kiorex (DNS validation CNAMEs live in the child zones, so no further registrar edits).
+4. Request ACM certificates for `test.kiorly.com` + `*.test.kiorly.com` and the same for kiorly (DNS validation CNAMEs live in the child zones, so no further registrar edits).
 5. Add `clinics.test.kiorly.com` as an alternate domain name to the existing Clinic distribution. The cloudfront.net URL keeps working at every moment.
 6. Stand up the other kx-test products from the AWS plan using the registry names; Passport at `passport.test.kiorex.com`.
 7. Real organisation moves its bookmark to `clinics.test.kiorly.com`; nothing breaks if it does not.
@@ -475,7 +475,7 @@ Secrets by reference only, `/{product}/{env}/{purpose}` in Secrets Manager; the 
 ### 11. Mobile universal links and deep links
 
 - **Kiorly staff app** (`com.kiorly.app`, scheme `kiorly://auth/callback`): association host today `www.kiorly.com`, path `/open/*`. Standard: `app.<env>.kiorly.com` (Kiorly Home). Associated domains are compile-time, so the host must be fixed before the first store build; `www.kiorly.com/signin` 301-redirects to `app.kiorly.com/signin` during the transition. Staff app association files: `config/app-links/apple-app-site-association.json` and `assetlinks`; Apple Team ID and Android SHA-256 stay NEEDS_HUMAN.
-- **Kiorex patient app** (`com.kiorex.app`, scheme `kiorex://`): host is the marketplace host of the environment (`kiorex.com` in production), with `/{locale}/{cc}/doctor/*` and the other documented paths.
+- **Kiorly patient app** (`com.kiorex.app`, scheme `kiorex://`): host is the marketplace host of the environment (`kiorex.com` in production), with `/{locale}/{cc}/doctor/*` and the other documented paths.
 - **Non-production builds:** separate bundle ids (`.test`) and schemes (`kiorly-test`, `kiorex-test`) so builds install side by side and a test build can never claim the production association. Custom schemes are not unique and can be claimed by any app; Passport relies on PKCE, and universal or app links are preferred in production.
 - AASA and `assetlinks.json` are served from the host of each environment with `Content-Type: application/json`, no redirect, and cached short during rollout.
 
@@ -487,7 +487,7 @@ _Former file: `_docs/environments/INTERNATIONAL_DOMAIN_ROUTING.md`_
 
 ADR-059 (Proposed). A new country is launched by configuration, not by a new codebase, host or deployment. Market configuration itself is ADR-055 (`MARKET_PROFILE`, Proposed) and the per-market packs of ADR-014. This document only fixes how countries appear in URLs. Hostnames: `../registry/service-url-registry.yaml` (no country-specific host exists or is needed).
 
-### 1. Kiorex (patients): country in the path of the marketplace host
+### 1. Kiorly (patients): country in the path of the marketplace host
 
 | Item | Rule |
 |---|---|

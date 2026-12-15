@@ -2,7 +2,7 @@
 
 ## What was found
 
-`@kiorex/patient-identity` `src/countries.ts`: Egypt (`EG`) is `status: "complete"` (National ID structure, real calendar date, governorate code, passport shape; `checkDigitVerified` is always false because no official check-digit algorithm is published; format validation is not government verification). Saudi Arabia and the UAE are `status: "scaffold"`: a length check on the document number and a generic mobile shape, nothing else. `registerCountryAdapter` can replace any adapter at runtime, including setting `status: "complete"`, with no review.
+`@kiorly/patient-identity` `src/countries.ts`: Egypt (`EG`) is `status: "complete"` (National ID structure, real calendar date, governorate code, passport shape; `checkDigitVerified` is always false because no official check-digit algorithm is published; format validation is not government verification). Saudi Arabia and the UAE are `status: "scaffold"`: a length check on the document number and a generic mobile shape, nothing else. `registerCountryAdapter` can replace any adapter at runtime, including setting `status: "complete"`, with no review.
 
 ## What was built (kiorly-patient-identity PR #2, 0.4.0, additive)
 

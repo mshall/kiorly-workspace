@@ -15,7 +15,7 @@ Mandate section 42, items 1 (executive assessment) and 36 (final status report),
 
 | Question | Answer |
 |---|---|
-| Is there one payment execution architecture? | Yes. Kiorly Pay in kiorex-platform is the only place that talks to providers. Vendor wire code lives only in `@kiorex/pay-contract` `/psp-vendors`. All five products (Clinic with Nurse, Pharmacy, Lab, Radiology, Dental) are product API clients behind flags that default to off. |
+| Is there one payment execution architecture? | Yes. Kiorly Pay in kiorex-platform is the only place that talks to providers. Vendor wire code lives only in `@kiorly/pay-contract` `/psp-vendors`. All five products (Clinic with Nurse, Pharmacy, Lab, Radiology, Dental) are product API clients behind flags that default to off. |
 | Can a provider be added, switched, drained or disabled without touching products? | Yes, proven SIMULATED (scenarios A, B, C, I; cross-product xp-27). A new provider still needs an adapter and a core deploy, never a product change. |
 | Is the money safe? | Within what can be tested without a provider: the ledger is append-only and balanced per currency, unknown outcomes never fail over, refunds are capped under concurrency, and events are delivered once (scenarios F and H, xp-26, xp-28; G16 on a private database). |
 | Can it take a real payment today? | **No.** No provider account exists. Production activation fails closed and Gate D stays open. |
@@ -58,7 +58,7 @@ WS7 checked each fix against the code at kiorex-platform `origin/main` `457b0a93
 | Threat 6: no medical data to a provider | `3cb53efe` | `pay/provider-bound.ts`. Each operation has an allow-list of opaque references, amounts, currencies and enumerated codes; any other field or value is refused (PROVIDER_FIELD_NOT_ALLOWED) before adapter code runs. Both adapter factories wrap every adapter (`psp.ts`, `orchestration/adapter-registry.ts`). Each vendor also has a wire allow-list with fixed texts. In CI, every adapter is driven with clinical text planted in its inputs, and an adapter without wire fixtures fails the test | Read the code. `provider-bound.unit.spec.ts` passed in the unit run. `test/pay-threat6-merchant-choice.int.spec.ts` passed 4/4 on a private Postgres | Security +0.5 |
 | Merchant choice instead of a bare 422 | `3cb53efe` (workspace `fd9d968`) | `merchantSelection` rules: default merchant, preferred operating model, or require a choice. Each merchant has `isDefault` and a bilingual `displayName`. When a choice is needed, the answer lists the organisation's own active merchants with their methods. Another organisation's merchant is never listed | Read the code. `merchant-selection.unit.spec.ts` passed in the unit run. The integration test above passed 4/4 | Multi-tenant +0.5 |
 | Control Center on a real API and database | `0159fdec` (workspace `9043155`) | `apps/ops/e2e/pay-control-real.spec.ts` runs against the real kiorex-platform API built from the checkout, on its own migrated Postgres. Orchestration runs in SIMULATED mode with WS2 fixtures. A local issuer signs real RS256 tokens in place of Passport | Read the code. The 48/48 Playwright with axe result is reported by the coordinator and WS6; **WS7 did not rerun it** | Operational +1 |
-| Threat 5: checkout script integrity | `4c779a90` | `apps/web/scripts/csp.mjs` writes a strict CSP into every document at build time. Scripts may come only from the same origin or match the sha256 of an inline script. There is no `unsafe-inline` or `unsafe-eval`, and inline handlers are refused. A build check and a browser test enforce it | Read the code. `src/test/csp.test.ts` passed 4/4. It covers **the Kiorex patient web app only**. Still open: the redirect host allow-list and `e2e/csp` in CI | Security +0.5 (partial) |
+| Threat 5: checkout script integrity | `4c779a90` | `apps/web/scripts/csp.mjs` writes a strict CSP into every document at build time. Scripts may come only from the same origin or match the sha256 of an inline script. There is no `unsafe-inline` or `unsafe-eval`, and inline handlers are refused. A build check and a browser test enforce it | Read the code. `src/test/csp.test.ts` passed 4/4. It covers **the Kiorly patient web app only**. Still open: the redirect host allow-list and `e2e/csp` in CI | Security +0.5 (partial) |
 
 WS7 did not check the kx-test redeploy. Nothing in this rescore is SANDBOX_VERIFIED.
 
@@ -68,7 +68,7 @@ WS7 checked each claim against the code on each repository's origin branch and a
 
 | Item | Commits | What WS7 ran or checked | Score change |
 |---|---|---|---|
-| Threat 5 in every product: strict CSP with hashed scripts, and checkout redirects only to `PAY_REDIRECT_HOSTS` or the configured pay hosts (https only, strict in production) | Clinic `c0d86beb` (main) and `440eadb3` (kiorex); Pharmacy `6419551`; Lab `6418f26`; Radiology and Dental `c4a8e24`; Kiorex `4c779a90`, `9cbcaab0` | All on their origin branches. WS7 ran the allow-list tests from origin: Clinic 3/3, Pharmacy 3/3, Lab 3/3, Clinic safe-checkout 2/2, platform `pay-redirect-allowlist.unit.spec.ts` 3/3. The `e2e/csp` step is in GitHub CI for Pharmacy, Lab and Kiorex (no green run of it yet, the commits were `[skip ci]`), and in the `checkout-integrity` workflow for Radiology and Dental (Dental green, Radiology green on `666554c6`). For the Clinic it runs in the local CI gate (`scripts/ci-test-local.sh`), not in GitHub Actions | Security +0.5 (threat 5 complete) |
+| Threat 5 in every product: strict CSP with hashed scripts, and checkout redirects only to `PAY_REDIRECT_HOSTS` or the configured pay hosts (https only, strict in production) | Clinic `c0d86beb` (main) and `440eadb3` (kiorly); Pharmacy `6419551`; Lab `6418f26`; Radiology and Dental `c4a8e24`; Kiorly `4c779a90`, `9cbcaab0` | All on their origin branches. WS7 ran the allow-list tests from origin: Clinic 3/3, Pharmacy 3/3, Lab 3/3, Clinic safe-checkout 2/2, platform `pay-redirect-allowlist.unit.spec.ts` 3/3. The `e2e/csp` step is in GitHub CI for Pharmacy, Lab and Kiorly (no green run of it yet, the commits were `[skip ci]`), and in the `checkout-integrity` workflow for Radiology and Dental (Dental green, Radiology green on `666554c6`). For the Clinic it runs in the local CI gate (`scripts/ci-test-local.sh`), not in GitHub Actions | Security +0.5 (threat 5 complete) |
 | Weekly secret and code scans | workspace `40e5cb15`; `security-scan.yml` in 8 repos | `security-scan.yml` is on origin in the workspace, kiorex-platform, pay-contract, Clinic, Pharmacy, Lab, Radiology and Dental (Mondays 03:23 UTC). Not in kiorex-account, kiorly (staff app), kiorex-contracts or kiorex-erx-core. The first run was red in 7 of 8 repos, and on 4 Dec the real findings were still unfixed in origin (see the security row) | none: the 0.5 stays open until the scans pass |
 | Payment alerts live on kx-test | kiorex-platform `6265ad6f`; workspace `dccc89a4` | The route and the record are on origin. 8 alarms OK, publisher `http=200`, SNS topic with 0 subscribers (WS4 record; not checked by WS7) | Operational +0.5 |
 | DR drill | workspace `bcb174f`, `dccc89a4`; `PAY_DR_DRILL_2026-12-04.md` | Record read: RTO 37 s, ledger balanced, cleanup proven, DLM snapshot proof. RPO about 24 h on kx-test | Scalability +1 |
@@ -129,7 +129,7 @@ Each of these is proven SIMULATED or FIXTURE_TESTED. That proof does not cover h
 
 | Prerequisite | State |
 |---|---|
-| Contract kit runs in SANDBOX mode when references resolve (`@kiorex/pay-contract/testkit`) | Built |
+| Contract kit runs in SANDBOX mode when references resolve (`@kiorly/pay-contract/testkit`) | Built |
 | Secret containers and reference catalogue (`PSP_SECRETS`, `infra/tofu/modules/payment_secrets`) | Built and validated; not applied |
 | Webhook routes `POST /api/v1/pay/webhooks/{psp}` and the inbox | Built |
 | Control-plane provider account with environment SANDBOX and lifecycle | Built |
@@ -201,7 +201,7 @@ Dependency ids (Dxx) are in [`PAY_EXTERNAL_DEPENDENCIES.md`](PAY_EXTERNAL_DEPEND
 | D22 merchant model per country | PCI scope, counsel |
 | D24, D25 Huawei Egypt region, endpoint and IAM facts; apply `payment_secrets` | Non-local secrets |
 | D26 RPO and RTO approval, named alert owners | Operations sign-off |
-| D29 Kiorex legal names and tax registration; D28 commission defaults and VAT | Commission invoices, collection |
+| D29 Kiorly legal names and tax registration; D28 commission defaults and VAT | Commission invoices, collection |
 | D31 FD-R05 marketplace imaging payment | Radiology model B |
 | D32 `kiorly_finance` Control Center access | Kiorly finance staff |
 | D07 two-person real-mode approval; D27 ASV contract if required | Live mode; PCI |
@@ -213,7 +213,7 @@ D10 dispute notice formats (G8), D11 settlement layouts, D13 payout and IPN file
 
 ### 5.3 Counsel
 
-D17 funds flow, aggregation, sub-merchants, payouts and stored value: Gate D and G23 split settlement. D22 jointly with the acquirer or QSA. D30 (optional adviser): Kiorex's own B2B invoices. ADR-011 stands, so G6 and G20 are UNSUPPORTED and are not gaps.
+D17 funds flow, aggregation, sub-merchants, payouts and stored value: Gate D and G23 split settlement. D22 jointly with the acquirer or QSA. D30 (optional adviser): Kiorly's own B2B invoices. ADR-011 stands, so G6 and G20 are UNSUPPORTED and are not gaps.
 
 ### 5.4 Engineering (no external dependency)
 
@@ -233,7 +233,7 @@ D17 funds flow, aggregation, sub-merchants, payouts and stored value: Gate D and
 | "Choose then confirm" method binding for orchestrated deposits and orders; expiry for unpaid pharmacy and lab orders | WS2, web | WS5 web log |
 | Clinic and Nurse payment status in the Kiorly staff app (staff Pay routes not checked) | mobile, Clinic | WS5 mobile log |
 | Retire legacy paths after the verification window (migration S6) | WS2, WS5 | [`PAY_MIGRATION_STRATEGY.md`](PAY_MIGRATION_STRATEGY.md) |
-| Copy- and search-able Arabic text in PDFs (ToUnicode map in both `bilingual-pdf.ts` copies; Clinic on both branches); issuer on Kiorex receipts (`PaymentIntent` has no market) | WS3 area | WS3 log |
+| Copy- and search-able Arabic text in PDFs (ToUnicode map in both `bilingual-pdf.ts` copies; Clinic on both branches); issuer on Kiorly receipts (`PaymentIntent` has no market) | WS3 area | WS3 log |
 | Second provider's wire format into pay-contract `/psp-vendors` (Kashier lives in the platform adapter) | WS1 | WS1 log |
 
 ## 6. What this report does not claim

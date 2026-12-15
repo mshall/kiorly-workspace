@@ -46,7 +46,7 @@ Config key names are the `channels.<channel>` keys of the per-environment docume
 
 | | |
 |---|---|
-| Built (earlier, in `src/pay`, not touched) | Paymob (cards and wallet rail), Fawry, card gateway, InstaPay gateway, Stripe (test mode), Kiorex Pay: adapters, webhook signature checks per vendor, per-PSP circuit breaker, idempotency keys on checkout, capture, void and refund, mode guard, ledger, reconciliation; sandbox fake. 18 existing unit suites above. |
+| Built (earlier, in `src/pay`, not touched) | Paymob (cards and wallet rail), Fawry, card gateway, InstaPay gateway, Stripe (test mode), Kiorly Pay: adapters, webhook signature checks per vendor, per-PSP circuit breaker, idempotency keys on checkout, capture, void and refund, mode guard, ledger, reconciliation; sandbox fake. 18 existing unit suites above. |
 | Added now | The payments channel appears on the new ops page as a bridged entry (mode and provider from the document). Payments keep their own breaker, ledger and idempotency; they do **not** run through the new runtime. |
 | Config | `channels.payments` (`paymob`: `secretKey`, `publicKey`, `hmacSecret`, `integrationIds`; `fawry`: `merchantCode`, `secureKey`; `stripe`; `kiorex_pay`). |
 | Still needed from outside | Paymob merchant account, integration ids, HMAC secret, callback URL registered; Fawry merchant code and secure key; funds-flow counsel gate (FD-04); a sandbox payment end to end. Never verified against a real PSP. |
@@ -80,10 +80,10 @@ Config key names are the `channels.<channel>` keys of the per-environment docume
 
 | | |
 |---|---|
-| Built: NID | `parseEgyptianNid` (14 digits, century, real birth date, governorate code, gender; the check digit algorithm is not public so it is **not** verified), `nid_partner` (Kiorex's neutral partner contract: signed POST `/v1/verifications`, signed webhook with timestamp), `fixture`. Malformed numbers never leave Kiorex; the number is never written to audit. |
-| Built: OTP | `twilio_verify` (Verify v2 send and check, 404 = expired, 60202 = max attempts), `sms_otp` (Kiorex-generated: CSPRNG 6 digits, peppered hash bound to the phone, 5 minutes, 5 attempts then locked, single use, delivery through the existing SMS channel supplied with `provideCollaborators({sendSms})`), `fixture`. 8 tests. |
+| Built: NID | `parseEgyptianNid` (14 digits, century, real birth date, governorate code, gender; the check digit algorithm is not public so it is **not** verified), `nid_partner` (Kiorly's neutral partner contract: signed POST `/v1/verifications`, signed webhook with timestamp), `fixture`. Malformed numbers never leave Kiorly; the number is never written to audit. |
+| Built: OTP | `twilio_verify` (Verify v2 send and check, 404 = expired, 60202 = max attempts), `sms_otp` (Kiorly-generated: CSPRNG 6 digits, peppered hash bound to the phone, 5 minutes, 5 attempts then locked, single use, delivery through the existing SMS channel supplied with `provideCollaborators({sendSms})`), `fixture`. 8 tests. |
 | Config | `channels.identity_nid`: `nid_partner` (`baseUrl`, `apiKey` ref, `signingSecret` ref). `channels.identity_otp`: `twilio_verify` (`credentials` ref `<sid>:<token>`, `serviceSid`), `sms_otp` (`otpPepper` ref, 32+ chars). Flags `PROVIDERS_IDENTITY_NID_ENABLED`, `PROVIDERS_IDENTITY_OTP_ENABLED`. |
-| Why the NID adapter is contract-defined | There is no public Egyptian national-ID lookup API. The adapter implements Kiorex's own neutral contract; the real partner's request mapping is added when a contract and a sandbox exist. |
+| Why the NID adapter is contract-defined | There is no public Egyptian national-ID lookup API. The adapter implements Kiorly's own neutral contract; the real partner's request mapping is added when a contract and a sandbox exist. |
 | Still needed | NID partner contract, sandbox, IP allow-list, webhook URL, counsel sign-off on lawful basis; Twilio Verify service with Egypt enabled, or the SMS channel live for `sms_otp`. `sms_otp` ledger rows are keyed under a fixed scope with an unguessable reference (the adapter does not see the tenant); the phone binding prevents cross-use. |
 
 ### KYC and provider licence verification (E09)

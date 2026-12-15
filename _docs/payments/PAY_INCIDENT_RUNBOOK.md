@@ -23,7 +23,7 @@ Alert: `KiorlyPayProviderFailureSpike` (SEV2).
 
 ## Decline spike
 Alert: `KiorlyPayDeclineSpike` (SEV3).
-1. Compare by method and BIN country on the provider dashboard (not in Kiorex logs).
+1. Compare by method and BIN country on the provider dashboard (not in Kiorly logs).
 2. A sudden rise on one merchant suggests card testing: enable the fraud scorer's blocking for that merchant only with checker approval, and tell the provider.
 3. A rise on one issuer or brand: the provider escalates to the acquirer.
 

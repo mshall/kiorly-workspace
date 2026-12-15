@@ -7,7 +7,7 @@ Source access date for every URL below: 28 Nov 2026 unless stated. No medicine, 
 
 1. **Pharmacy.** The Egyptian Drug Authority (EDA) runs a public registered-products search (EDDB). It is a web form behind a verification code (CAPTCHA). EDA publishes no bulk file, no API and no open-data licence that we could find, and we found no website terms of use or copyright grant covering reuse (the site footer only says "Copy Rights @ EDA 2021"). The documented detail fields include a "Price status" but no ATC code and no GTIN. So the data is publicly viewable but NOT licensed for bulk copy or redistribution. Scraping would mean defeating a CAPTCHA, which we must not do.
 2. **Labs.** LOINC is the right global backbone: free for commercial use and redistribution in perpetuity, with a required notice and a few conditions, and it ships an Arabic (Jordan) translation. The WHO Model List of Essential In Vitro Diagnostics is a list of test categories (about 200), published under a non-commercial licence, so we can link to it and use it as a tagging overlay only after asking WHO. SNOMED CT is NOT free for Egypt (not a member country); skip it. We found no public Egyptian MoH, EDA or procurement lab-test catalogue with codes.
-3. **Recommended option (both products):** one global, read-only, versioned **reference catalogue** that the Kiorex super admin (ops console, maker-checker) loads from **officially obtained files uploaded by a super admin** (EDA written permission or a licence request letter for pharmacy; LOINC download for labs), never from scraping. Each pharmacy or lab sees it read-only and **adopts** items into its own catalogue, where its own price and stock live. Existing Drug and lab test rows are matched, not replaced.
+3. **Recommended option (both products):** one global, read-only, versioned **reference catalogue** that the Kiorly super admin (ops console, maker-checker) loads from **officially obtained files uploaded by a super admin** (EDA written permission or a licence request letter for pharmacy; LOINC download for labs), never from scraping. Each pharmacy or lab sees it read-only and **adopts** items into its own catalogue, where its own price and stock live. Existing Drug and lab test rows are matched, not replaced.
 4. **Biggest decision for the founder:** how to get an EDA data file legitimately (letter to EDA, see section 11) and whether to launch pharmacy with an EMPTY reference table plus the existing synthetic demo master until EDA answers. The lab side can ship sooner because LOINC is lawful today.
 
 ## 2. What exists today in the code (read-only review)
@@ -19,7 +19,7 @@ Source access date for every URL below: 28 Nov 2026 unless stated. No medicine, 
 | Price and stock | `PriceBookEntry`, `StockLot` already reference `Drug` and are per org | `price` sits on the test row itself (per tenant); `PriceList` and `PriceListItem` exist |
 | Super admin | There is no super admin UI inside the product repos. Platform-to-product machine calls use signed HMAC routes (e.g. `marketplace/v1/plans`, `PlatformAdminHmacGuard`). The "Kiorly admin edition" and maker-checker config live in `kiorex-platform` (ops console). | Same |
 
-Consequences: (a) Pharmacy already has the right read pattern (global rows visible to all tenants); what is missing is read-only enforcement, versioning, provenance and an import pipeline. (b) The Lab needs a new global layer and a LOINC field. (c) The "super admin table" belongs in the Kiorex ops console (the existing Kiorly admin edition), not in the product web apps, following the plan-price precedent.
+Consequences: (a) Pharmacy already has the right read pattern (global rows visible to all tenants); what is missing is read-only enforcement, versioning, provenance and an import pipeline. (b) The Lab needs a new global layer and a LOINC field. (c) The "super admin table" belongs in the Kiorly ops console (the existing Kiorly admin edition), not in the product web apps, following the plan-price precedent.
 
 ## 3. Pharmacy sources: Egyptian Drug Authority
 
@@ -95,7 +95,7 @@ We could not verify how named competitor products in Egypt import lists.
 
 ### 6.2 Where it lives
 
-The master tables and the maker-checker import workflow live in **`kiorex-platform`** (ops console, the "Kiorly admin edition", `super_admin` role), because that is where the shared super admin, audit and maker-checker already are. Products (Pharmacy, Lab, and later Clinic lab orders) need a local copy because they run STANDALONE. So the platform publishes **signed versioned snapshots** that each product pulls (or receives on a signed route, like `marketplace/v1/plans`) into its own read-only `Reference*` tables. A STANDALONE product (no Kiorex link) receives the same snapshot from a super admin bundle upload (signed file) so it still works offline. Open question for founder: keep the master in the platform (recommended) or inside each product (simpler for Kiorly Admin but duplicates workflow); see section 12.
+The master tables and the maker-checker import workflow live in **`kiorex-platform`** (ops console, the "Kiorly admin edition", `super_admin` role), because that is where the shared super admin, audit and maker-checker already are. Products (Pharmacy, Lab, and later Clinic lab orders) need a local copy because they run STANDALONE. So the platform publishes **signed versioned snapshots** that each product pulls (or receives on a signed route, like `marketplace/v1/plans`) into its own read-only `Reference*` tables. A STANDALONE product (no Kiorly link) receives the same snapshot from a super admin bundle upload (signed file) so it still works offline. Open question for founder: keep the master in the platform (recommended) or inside each product (simpler for Kiorly Admin but duplicates workflow); see section 12.
 
 ### 6.3 Data model (proposal, names are suggestions)
 
@@ -132,7 +132,7 @@ Product side (Pharmacy, Lab): a read-only mirror table of the active snapshot pl
 
 No scheduled fetch for EDA (no licensed endpoint, CAPTCHA). If EDA later grants an API or file feed under agreement, implement it as a fetch that produces a DRAFT import and still needs maker-checker. LOINC FHIR terminology service (https://fhir.loinc.org) exists but terms for automated bulk calls were not verified; do not automate.
 
-### 6.7 Super admin table (Kiorex ops console, Kiorly admin edition)
+### 6.7 Super admin table (Kiorly ops console, Kiorly admin edition)
 
 - Tabs per catalogue: Items, Imports, Mapping, Quality.
 - Items table: server-side pagination (cursor), debounced search across EN and AR names, registration number, GTIN, LOINC, active ingredient; filters: product type, dosage form, status (active/withdrawn), Rx/OTC, controlled, manufacturer/applicant, source, as-of date range, "has Arabic name", "has GTIN", "adopted by N tenants". Columns: code (reg no or LOINC), EN name, AR name, strength or component, form or specimen, status, **source badge** (EDA, LOINC, WHO EDL, Kiorly-curated), licence chip, version, as-of date, last updated, adoption count.
@@ -279,13 +279,13 @@ To Regenstrief: not required for the free licence; note the notice and keep the 
 ## 12. Open founder decisions
 
 1. Send the EDA letter (and WHO, UHIA, WHOCC letters)? Who signs and from which entity?
-2. Master location: Kiorex platform ops console (recommended) or inside each product?
+2. Master location: Kiorly platform ops console (recommended) or inside each product?
 3. Until EDA answers, launch Pharmacy with: (a) empty national list plus deep link to EDDB, (b) own-supplier-file import only, or (c) hold the feature? (Recommended: a plus b.)
 4. Show an official price hint? Recommended: not in v1; only with explicit EDA permission and an as-of date.
 5. Lab scope for v1: LOINC lab classes only, or also microbiology and molecular? Which Arabic: use the Jordan variant as a draft layer or only the lab's own Arabic?
 6. Adoption model: copy-on-adopt (recommended) versus live link where the tenant row follows reference changes automatically (rejected: surprises a pharmacy).
 7. Who may adopt within a tenant (owner and pharmacist only)?
-8. Should Kiorex (patient side) also use the reference list for search (e.g. generic name search)? Separate licence question.
+8. Should Kiorly (patient side) also use the reference list for search (e.g. generic name search)? Separate licence question.
 9. Counsel: confirm database-right position in Egypt, the wording of the source disclaimer, and whether showing registration status can be read as a clearance to dispense.
 10. Retention: keep withdrawn items forever (recommended for audit) or archive after N years.
 

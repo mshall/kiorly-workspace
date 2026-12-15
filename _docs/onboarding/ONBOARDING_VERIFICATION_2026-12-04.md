@@ -195,10 +195,10 @@ Key:
 
 Nurse runs inside the Clinic (edition NURSE).
 
-| Capability | Kiorex | Clinic | Dental | Lab | Pharmacy | Radiology | Nurse |
+| Capability | Kiorly | Clinic | Dental | Lab | Pharmacy | Radiology | Nurse |
 |---|---|---|---|---|---|---|---|
 | E09 `providerPolicy` advice | Y (intake + ops) | Y (ON-04, unflagged) | Y (connect GET) | Y | Y | Y | Y (Clinic edition) |
-| Mode B Connect to Kiorex | Y (receiver) | Y (KiorexConnectService) | Y (`1b2a606`; D-0 fixed `99d2bae`) | Y | Y | Y (`4570fcb`) | Y |
+| Mode B Connect to Kiorly | Y (receiver) | Y (KiorexConnectService) | Y (`1b2a606`; D-0 fixed `99d2bae`) | Y | Y | Y (`4570fcb`) | Y |
 | Connect UI in product web | - | Y | N | Y (strip) | Y (strip) | N | Y |
 | Two-person marketplace approval | Y | - | - | - | - | - | - |
 | Durable application record | N (PartnerConnection only) | P (ON-04 progress) | N | N | N | N | P |
@@ -221,14 +221,14 @@ Nurse runs inside the Clinic (edition NURSE).
 | D-0 | Dental Kiorex-Connect write deadlock | **FIXED** | `99d2bae`, then `b213556` (fails closed without `INTEGRATION_KEK`, intake key encrypted); kx-test smoke 19/19 |
 | D-1 | licence-advice answered 200 with `KX_WIRE_KYC_LICENCE` OFF | **FIXED** | `c550a6ca`; `wire-kyc-licence.int` passes here; service line 336 throws 403 `WIRING_OFF` |
 | D-2 | kiorex-platform PR #2 merged without checks; platform CI never green | **OPEN** (founder) | OB-20 documented (`Docs/CI_MERGE_GATE.md`); branch protection is a repository setting the founder must apply — not code-closable |
-| D-3 | Partner-supplied `verificationMode` trusted by risk advice | **FIXED** | `provider-policy-advice.ts` takes a separate Kiorex `verification` input; `provider-policy-trust.unit.spec.ts` passes |
+| D-3 | Partner-supplied `verificationMode` trusted by risk advice | **FIXED** | `provider-policy-advice.ts` takes a separate Kiorly `verification` input; `provider-policy-trust.unit.spec.ts` passes |
 
 **New in this pass.**
 
 | ID | Severity | Defect (as found 4 Dec) | Status 5 Dec | Closure |
 |---|---|---|---|---|
 | N-1 | MEDIUM | Fixture document intelligence runs ungated; invented ACCEPT / fields | **CLOSED** | OB-07 fixture fence + OB-22 Clinic flag OFF — see `RISK_CLOSURE_2026-12-05.md` |
-| N-2 | MEDIUM | Partner can forge document-intelligence via readiness | **CLOSED** | OB-13 Kiorex-only verification record (`a9719ccf`) |
+| N-2 | MEDIUM | Partner can forge document-intelligence via readiness | **CLOSED** | OB-13 Kiorly-only verification record (`a9719ccf`) |
 | N-3 | MEDIUM | Guided WhatsApp to partner-supplied number, no opt-in | **CLOSED** (code); Meta live templates residual | OB-12 `kiorex.onboarding_whatsapp` + opt-in + APPROVED template |
 | N-4 | MEDIUM | Clinic ON-04 strip + document-intelligence unflagged | **CLOSED** | OB-22 `clinic.onboarding_provider_policy` launch-locked OFF |
 | N-5 | MEDIUM | Wrong / incomplete regulator mapping | **CODE CLOSED**; counsel residual | OB-03 engines 0.14.0 layers; every row `NEEDS_COUNSEL_REVIEW` |
@@ -274,7 +274,7 @@ Disposition as of 5 Dec 2026 (detail in `RISK_CLOSURE_2026-12-05.md`):
   - pay-sdk owns `platform/engines/provider-onboarding.ts` and the new `provider-ocr` / `provider-risk-signals` engines: OB-01, OB-03, OB-06, OB-07, OB-08, then the pack loader from OB-02.
   - close-platform owns kiorex-contracts: the OB-02 schema and EG pack, OB-04 and OB-05.
   - Publish engines 0.14.x and the contracts bump.
-- **Wave 2: Kiorex.**
+- **Wave 2: Kiorly.**
   - close-platform owns kiorex-platform (OB-09 to OB-16, OB-18 to OB-21, OB-40) and kiorex-account (OB-17).
   - pay-sdk adds the commerce-kernel readiness query (OB-16).
 - **Wave 3: products in parallel, one owner per repo.** OB-22 is independent and should start now.
@@ -291,7 +291,7 @@ Disposition as of 5 Dec 2026 (detail in `RISK_CLOSURE_2026-12-05.md`):
 **The 15 MUST gaps to do first, in order:**
 1. OB-22: flag the Clinic ON-04 change.
 2. OB-12: WhatsApp consent.
-3. OB-13: Kiorex-only verification record.
+3. OB-13: Kiorly-only verification record.
 4. OB-07: real document port and fixture fencing.
 5. OB-01: engine gate fixes.
 6. OB-20: CI as a merge gate.

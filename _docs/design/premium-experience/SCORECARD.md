@@ -2,7 +2,7 @@
 
 **Release state: NOT_READY for all three surfaces. No numeric score is given:** the public redesign and the design-system work were still in progress, signed-in screens were not observed on test, and nobody independent has reviewed anything. A number now would be invented.
 
-| Dimension (weight) | Kiorex public | Kiorly public | Signed-in products |
+| Dimension (weight) | Kiorly public | Kiorly public | Signed-in products |
 | --- | --- | --- | --- |
 | Brand and art direction (12) | unscored | unscored | unscored |
 | Hero and comprehension (12) | open: L001, L004 | open: L007, L009 | n/a |

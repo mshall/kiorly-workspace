@@ -9,7 +9,7 @@ Evidence labels only. Fixtures are never production approval. Flags stay OFF unl
 | Mode | Meaning | Composition smoke |
 |---|---|---|
 | A | Standalone Kiorly product (no marketplace) | `onboarding-e2e-smoke.unit.spec.ts` Mode A CLINIC |
-| B | Kiorex Connect / marketplace partner | Mode B/C loop over `CONN_KINDS` |
+| B | Kiorly Connect / marketplace partner | Mode B/C loop over `CONN_KINDS` |
 | C | Assisted / ops-driven partner path | Same policy gates as B; ops Playwright `provider-ops-real` |
 | D | Enterprise multi-vertical / roster | Mode D unit + `provider-ops-real` enterprise roster |
 
@@ -31,7 +31,7 @@ Evidence labels only. Fixtures are never production approval. Flags stay OFF unl
 | EX-12 | Unknown market pack | Fail closed | COVERED engine (N-8) |
 | EX-13 | Empty task list / REJECTED status | Gates closed (no vacuous every) | COVERED engine (N-6) |
 | EX-14 | FIXTURE verificationMode in “production” claim | Straight-through false; productionVerificationRequired | COVERED unit smoke |
-| EX-15 | Partner forges readiness.documentIntelligence | Kiorex-held verification wins (OB-13) | COVERED platform int |
+| EX-15 | Partner forges readiness.documentIntelligence | Kiorly-held verification wins (OB-13) | COVERED platform int |
 | EX-16 | WhatsApp without opt-in | No send (OB-12) | COVERED platform |
 | EX-17 | Oversized applicant upload | Refuse before Base64 regex | COVERED platform CI tip |
 | EX-18 | Go-live without verified mandatory tasks | Activation gates refuse (OB-11) | COVERED platform int |

@@ -11,7 +11,7 @@ One writer per path. Own worktree under `_wt/`, small PRs, merge on green CI, Cl
 
 Shared rules
 - A new effect or option in a template module is requested from the web lead; consumers do not copy module source.
-- In-code renaming (Kiorex to kx) belongs to the revenue-assurance session. Web sessions change public copy only.
+- In-code renaming (Kiorly to kx) belongs to the revenue-assurance session. Web sessions change public copy only.
 - Mobile code and identifiers belong to the mobile sessions.
 - Demo data is synthetic and labelled. No store links, prices or availability claims without a live source. Non-production stays noindex.
 - Run web-patient and web-business first (separate repositories, no shared files); start web-qualify when their first PRs are on test.

@@ -1,4 +1,4 @@
-# How agents work on Kiorex and Kiorly (working method, 4 Dec 2026)
+# How agents work on Kiorly and Kiorly (working method, 4 Dec 2026)
 
 Read `_docs/LLM_HANDOFF.md` first. This page is the method one session used end to end on 4 Dec 2026 (Radiology and Dental redesign, Passport staff sign-in, nurse and physiotherapy visit plans). Follow it so parallel sessions do not collide and every claim has evidence.
 
@@ -11,7 +11,7 @@ Read `_docs/LLM_HANDOFF.md` first. This page is the method one session used end 
 
 ## 2. Dependencies and generated code in a worktree
 - **Clinic** (`clinics-management`): Prisma generates into `node_modules/.prisma` (the default output). Never run `prisma generate` through a symlink to another checkout's `node_modules`; it changes the client for every session. Run `npm ci --ignore-scripts` in the worktree, then `npm run build -w packages/field-visit`, then `DATABASE_URL=postgres://x:x@127.0.0.1:1/x npx prisma generate` in `apps/api`.
-- **kiorex-platform**: Prisma output is in-tree (`apps/api/src/prisma/generated`), but the main checkout's `node_modules` can be too old for `origin/main` (missing `@kiorex/pay-contract/psp-vendors`). Run `npm ci` in the worktree.
+- **kiorex-platform**: Prisma output is in-tree (`apps/api/src/prisma/generated`), but the main checkout's `node_modules` can be too old for `origin/main` (missing `@kiorly/pay-contract/psp-vendors`). Run `npm ci` in the worktree.
 - **kiorly-radiology**: from a worktree the browser tests cannot find axe-core by their relative paths; set `AXE_CORE_PATH=<kiorex-platform>/node_modules/axe-core/axe.min.js`. Use `KX_REQUIRE_BROWSER=1 KX_REQUIRE_ORTHANC=1` so missing tooling is a failure, not a silent skip (18 real failures were hidden by skips once).
 - **kiorex-contracts**: `test/*.ts-E` files are tracked (old sed backups). Never delete them with a glob; `sed -i ''` on macOS creates no backup, so none are needed.
 
@@ -28,7 +28,7 @@ Read `_docs/LLM_HANDOFF.md` first. This page is the method one session used end 
 - Contract changes are additive minor versions: bump `package.json` and `CONTRACTS_VERSION`, extend the version regexes in the tests, write the CHANGELOG entry, run `npm run generate` and `npx vitest run`.
 - Migrations are additive (new nullable columns and tables, new indexes). Pick the next number or timestamp from `origin`, not from your folder.
 - Booking anything: use the slot engine and the existing booking path (home visits keep their safeguards, for example a first home visit needs a verified phone or a deposit). Never write a second booking, payment, patient or notification path.
-- Cross-product: the product owning the data enforces the rule (Kiorly checks `clinic.session_plans`); Kiorex maps the product's errors (`FEATURE_DISABLED`, `PLAN_*`) and stores only what it needs.
+- Cross-product: the product owning the data enforces the rule (Kiorly checks `clinic.session_plans`); Kiorly maps the product's errors (`FEATURE_DISABLED`, `PLAN_*`) and stores only what it needs.
 
 ## 5. UI work
 - Shared staff design system for Radiology and Dental: `kiorly-ui.css` (identical in both apps, enforced by a test). **Light theme by default for the whole platform; dark only when the person chooses it** (saved, never `prefers-color-scheme`); dark is medium grey (`#2A2A2A`, `#404040`, `#525252`, `#6B6B6B`, accent `#818cf8`), never dark blue or near-black.

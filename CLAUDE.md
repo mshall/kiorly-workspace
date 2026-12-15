@@ -29,23 +29,23 @@ reference documents (KX-00…KX-22, Drive folder "Kiorex v2"), extracted to `_do
 > Earlier names Kiorly Work, Kiorly Team and `kiorly-app` are retired. Display name **Kiorly**; store title **Kiorly: Clinic, Pharmacy & Lab**; "by Kiorex" only on the splash and About, never in the icon label or the store name; icon = Kiorex mark with the Kiorly accent (not a product colour); modules inside: Clinic, Nurse, Pharmacy, Lab. Web products keep their `Kiorly Clinic by Kiorex` lockups. Identifiers: bundle id `com.kiorly.app`, scheme `kiorly`, header `X-Kiorly-Client: kiorly/<version>` (legacy `kiorly-team/*` and `kiorly-work/*` still accepted), Arabic **كيورلي**. The repo folder is still `kiorly-team` until the lead renames it to `kiorly`. Apple/Google registration and the Passport client are NEEDS_HUMAN.
 
 > ## 🌍 Country/market selectors are HIDDEN while one market is live (founder, 23 Nov 2026)
-> Egypt is the only launch market. Every country/market selector (Kiorex patient web header, ops flag market filter, Passport org-create country, Kiorly Clinic sign-up, rep console and platform tenant-create) renders nothing unless MORE THAN ONE market is live (`market.<cc>.live`; Passport uses `VITE_MARKETS`, default `EG`). One market fixes the value to EG, phone `+20`, EGP. The API stays multi-market. Rule helpers: `marketVisibility.ts` (platform web/ops), `market-selector-policy.ts` (Clinic), `util.ts` (Passport).
+> Egypt is the only launch market. Every country/market selector (Kiorly patient web header, ops flag market filter, Passport org-create country, Kiorly Clinic sign-up, rep console and platform tenant-create) renders nothing unless MORE THAN ONE market is live (`market.<cc>.live`; Passport uses `VITE_MARKETS`, default `EG`). One market fixes the value to EG, phone `+20`, EGP. The API stays multi-market. Rule helpers: `marketVisibility.ts` (platform web/ops), `market-selector-policy.ts` (Clinic), `util.ts` (Passport).
 
 ## What we are building
 One ecosystem, two brands, four products (KX-00, ADR-001/002):
-- **Kiorex** (patients, company) — patient marketplace: discovery, booking against Kiorly's live slots,
-  Kiorex Pay deposits, verified reviews, family accounts, consent, record vault; ops console + super admin
+- **Kiorly** (patients, company) — patient marketplace: discovery, booking against Kiorly's live slots,
+  Kiorly Pay deposits, verified reviews, family accounts, consent, record vault; ops console + super admin
   with the **feature-flag control plane**. Domain kiorex.com.
-- **Kiorex Passport** — shared OIDC identity (founder naming, 19 Nov 2026: the product is called Kiorex Passport everywhere; the repo/product key keep the technical name `kiorex-account`), patients first, phone OTP, passkeys. account.kiorex.com.
-- **Kiorly Clinic / Lab / Pharmacy by Kiorex** (provider SaaS; lockup text is always "Kiorly <Product> by Kiorex", each works without Kiorex): Kiorly Clinic (built), Kiorly Pharmacy (M9),
+- **Kiorly Passport** — shared OIDC identity (founder naming, 19 Nov 2026: the product is called Kiorly Passport everywhere; the repo/product key keep the technical name `kiorex-account`), patients first, phone OTP, passkeys. account.kiorex.com.
+- **Kiorly Clinic / Lab / Pharmacy by Kiorly** (provider SaaS; lockup text is always "Kiorly <Product> by Kiorly", each works without Kiorly): Kiorly Clinic (built), Kiorly Pharmacy (M9),
   Kiorly Lab (M15). kiorly.com / app.kiorly.com / kiorly.link.
 
 ## Repositories (KX-22 / KX-08) — this folder is the parent
 | Dir | GitHub | Branch | Role |
 |---|---|---|---|
-| clinics-management | mshall/clinics-management | **kiorex** (never main) | Kiorly Clinic; owns appointments; HMAC marketplace API + outbox; publishes @kiorly/commerce-kernel |
+| clinics-management | mshall/clinics-management | **kiorly** (never main) | Kiorly Clinic; owns appointments; HMAC marketplace API + outbox; publishes @kiorly/commerce-kernel |
 | kiorex-contracts | mshall/kiorex-contracts | main | OpenAPI + event JSON Schemas + TS SDK + contract tests (@kiorex/contracts) |
-| kiorex-platform | mshall/kiorex-platform | main | Kiorex API (NestJS modular monolith), patient web, Expo app, ops console/super admin, flag control plane, Kiorex Pay, AI gateway |
+| kiorex-platform | mshall/kiorex-platform | main | Kiorly API (NestJS modular monolith), patient web, Expo app, ops console/super admin, flag control plane, Kiorly Pay, AI gateway |
 | kiorex-account | mshall/kiorex-account | main | IdP config-as-code (managed IdP in AWS), dev OIDC provider for local, OTP sender, back-channel logout |
 | kiorly-pharmacy | mshall/kiorly-pharmacy | main | Scaffold only until M9 (KX-06) |
 | kiorly-lab | mshall/kiorly-lab | main | Scaffold only until M15 (KX-07) |
@@ -57,9 +57,9 @@ One ecosystem, two brands, four products (KX-00, ADR-001/002):
 ## Binding rules (KX-01, KX-22 §11)
 - Stack (upgraded 20 Nov 2026, see each repo's `Docs/UPGRADE_NOTES.md`): Node.js 26 LTS (Lambda stays `nodejs24.x` until Node 26 is GA there), NestJS 12 (Express 5) + Prisma 7 (`@prisma/adapter-pg`, pool size explicit, see report) + PostgreSQL 16, React 19 + Vite 8 + TanStack Query + shadcn/ui + Tailwind 4 + i18next 27 (AR/EN, RTL), TypeScript 6, Expo for mobile. Same as Kiorly.
 - Products never share a DB or import each other's source; they talk over HMAC REST + outbox webhooks (KX-09), via versioned contracts.
-- Kiorly Clinic is the ONLY system of record for appointments (ADR-005). Kiorex books via holds + Idempotency-Key.
+- Kiorly Clinic is the ONLY system of record for appointments (ADR-005). Kiorly books via holds + Idempotency-Key.
 - Money paths: idempotency key, outbox event, ledger entry, reconciliation test. Three ledgers never commingled.
-- Every capability ships ON, switchable OFF from Kiorex super admin at global/market/org scope (ADR-023); launch-locked flags effective only with gate evidence (ADR-024); **safety controls are never flags** (ADR-025). OFF ⇒ 403 FEATURE_DISABLED {key,scope}, never hides data.
+- Every capability ships ON, switchable OFF from Kiorly super admin at global/market/org scope (ADR-023); launch-locked flags effective only with gate evidence (ADR-024); **safety controls are never flags** (ADR-025). OFF ⇒ 403 FEATURE_DISABLED {key,scope}, never hides data.
 - IaC = **OpenTofu** only (ADR-028), `infra/tofu/` layout from KX-21 §01; no CDK/CloudFormation for new infra; no `@aws-sdk/*` outside `src/platform/adapters/*`.
 - No PHI in logs/analytics; Arabic + English strings; RTL verified; no secrets/.env/build output in git.
 - Conventional Commits with requirement IDs (e.g. `feat(booking): KXM-BK-03 idempotent confirm`).
@@ -67,7 +67,7 @@ One ecosystem, two brands, four products (KX-00, ADR-001/002):
 - **Do not deploy to AWS** until the founder says so. `tofu validate`/`fmt` locally only.
 - **Never push clinics-management `kiorex`** without founder approval: `.github/workflows/deploy-aws-kiorex.yml` deployed on push to that branch (being changed to manual-only).
 
-## Brand (Kiorly) — unified identity V1.0, founder-approved 11 Dec 2026 (supersedes the Kiorex waveform, the chevron marks and #362FA2)
+## Brand (Kiorly) — unified identity V1.0, founder-approved 11 Dec 2026 (supersedes the Kiorly waveform, the chevron marks and #362FA2)
 One master brand **Kiorly** / **Kiorly for Business**. The logo is the founder's three SVGs in `_brand/kiorly-brand/source/` (immutable, sha256-locked by tests); never redraw. Per product only the accent bars and the "ly" wordmark take the product accent from `_brand/kiorly-brand/registry.json`; coral, indigo bars and "kior" never change. Colours: Indigo #3730A3 (dark #6366F1), Ocean #0369A1 (#38BDF8), Coral #E8735E, navy dark theme (#101322 / #191D30). Use `<KiorlyLogo product theme variant />` and the `--kiorly-*` tokens; vendor with `_brand/scripts/vendor-kiorly.cjs`. Rebuild: `node _brand/kiorly-brand/scripts/generate.cjs && node _brand/scripts/build-tokens.cjs`. See `_brand/README.md`.
 
 ## Local dev environment (this Mac)
@@ -76,9 +76,9 @@ One master brand **Kiorly** / **Kiorly for Business**. The logo is the founder's
   DBs: kiorly, kiorly_test, kiorex_platform, kiorex_platform_test, kiorex_account.
   Start: `PATH=/Users/postgres/bin:$PATH pg_ctl -D .pgdata -l .pgdata/server.log -o "-p 5433" start`
 - OpenTofu 1.13.9 at `~/.local/bin/tofu`. npm workspaces (no pnpm).
-- Ports: Kiorly API 3010 · Kiorly web 5174 (3000/5173 = founder's other checkout, never touch) · Kiorex API 4000 · Kiorex web 5180 · Kiorex Passport (dev OIDC) 4400 · Expo 8081.
+- Ports: Kiorly API 3010 · Kiorly web 5174 (3000/5173 = founder's other checkout, never touch) · Kiorly API 4000 · Kiorly web 5180 · Kiorly Passport (dev OIDC) 4400 · Expo 8081.
 - AWS profile `aws-kiorex-profile` (account 599243104052, eu-central-1, user cursor-admin). Org SCPs deny many reads
   (CloudFormation, App Runner, RDS, S3 list) — plans against the live account will need the SCPs relaxed by the org admin.
 
 ## Reading order for a build agent
-KX-22 → KX-01 → KX-08 → KX-09 → KX-21 → KX-10 → product PRD (KX-03 Kiorex · KX-04 Account · KX-05 Clinic · KX-06 Pharmacy · KX-07 Lab) → KX-16 → KX-17/18.
+KX-22 → KX-01 → KX-08 → KX-09 → KX-21 → KX-10 → product PRD (KX-03 Kiorly · KX-04 Account · KX-05 Clinic · KX-06 Pharmacy · KX-07 Lab) → KX-16 → KX-17/18.

@@ -1,4 +1,4 @@
-# Shared marketing motion kit (Kiorex and Kiorly)
+# Shared marketing motion kit (Kiorly and Kiorly)
 
 Framework-free TypeScript scenes for the public landing pages. Source of truth is this folder; products hold copies.
 
@@ -24,5 +24,5 @@ Consumers today: `kiorex-platform/apps/web` (React), `kiorex-account/apps/kiorly
 - Ecosystem node or vertical: it is the product's own markup and config (`[data-kxm-node]`, `careConfig.ts`); the scene takes any number.
 
 ## Provenance
-All code here was written for Kiorex. It re-creates the *kind* of effect seen in the purchased reference templates; it contains none of their source or assets,
+All code here was written for Kiorly. It re-creates the *kind* of effect seen in the purchased reference templates; it contains none of their source or assets,
 because their archive carries no licence text and these repositories are public.

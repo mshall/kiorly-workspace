@@ -11,11 +11,11 @@ The patient-side reads of `openapi/kiorly-verticals.v1.openapi.json` (fragment 0
 | `GET /providers?product=` | S01 | `<vertical>.online_booking` | wc-dental, wc-radiology, wc-clinic-nurse-physio |
 | `GET /services`, `GET /slots?serviceRef&from&to` | S01 | `<vertical>.online_booking` | same |
 | `GET /patients/{patientRef}/forms-due` | S03, T02 | `<vertical>.digital_forms` (Physio: `clinic.physio_digital_forms`) | same |
-| `GET /patients/{patientRef}/plans` | S16 | `kiorex.patient_plan_acceptance` at Kiorex; the product's own plan rules | wc-dental, wc-clinic-nurse-physio |
+| `GET /patients/{patientRef}/plans` | S16 | `kiorex.patient_plan_acceptance` at Kiorly; the product's own plan rules | wc-dental, wc-clinic-nurse-physio |
 | `GET /patients/{patientRef}/programmes`, `POST /programmes/{programmeRef}/adherence` | T03 | `clinic.physio_hep_app` | wc-clinic-nurse-physio |
-| `GET /patients/{patientRef}/family-view?grantRef=` | N04 | `nurse.family_portal`; the product checks the Kiorex family grant (owner, member, VIEW, unexpired) and answers only the FamilyView fields | wc-clinic-nurse-physio |
+| `GET /patients/{patientRef}/family-view?grantRef=` | N04 | `nurse.family_portal`; the product checks the Kiorly family grant (owner, member, VIEW, unexpired) and answers only the FamilyView fields | wc-clinic-nurse-physio |
 
-`X-Kiorly-Org-Ref` names the organisation (required on the new organisation routes, optional on the 1.56.0 routes). Kiorex (wc-patient) calls all of them through `apps/api/src/verticals` and keeps its mock products (`VERTICALS_MODE=mock`) as the default until the products serve them.
+`X-Kiorly-Org-Ref` names the organisation (required on the new organisation routes, optional on the 1.56.0 routes). Kiorly (wc-patient) calls all of them through `apps/api/src/verticals` and keeps its mock products (`VERTICALS_MODE=mock`) as the default until the products serve them.
 
 ## 1.56.0 (wave 0)
 

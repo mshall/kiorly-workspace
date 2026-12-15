@@ -1,4 +1,4 @@
-# Kiorex and Kiorly presentations (`_docs/decks`)
+# Kiorly and Kiorly presentations (`_docs/decks`)
 
 Four 16:9 `.pptx` decks built from the handbook with native charts and tables and Mermaid diagrams rendered to PNG in brand colours: Executive overview, Architecture and engines, Product tour, Launch readiness and Phase 0.
 

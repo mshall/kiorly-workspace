@@ -8,7 +8,7 @@
 
 | # | Finding | Where | Handling here |
 |---|---|---|---|
-| C1 | The founder summary of ADR-018 is close but not exact: ADR-018 says "Kiorex app + Kiorly app (edition-aware for Kiorly Nurse); field apps only on demand". The words "no separate Nurse app" are in `_docs/CHANGES_2.2_to_2.3.md` item 294 and KX-19 §04. | `_docs/rev23/KX-01` ADR018; KX-19 §04 | ADR-033 **amends the consequence** of ADR-018 (Kiorly app hosts Clinic, Pharmacy and Lab modules). Note `_docs/KX-01_Decision_Log_ADRs.md` (workspace root of `_docs`) is the stale Rev 2.2 copy (28 ADRs); `_docs/rev23/KX-01` is current (32 ADRs). |
+| C1 | The founder summary of ADR-018 is close but not exact: ADR-018 says "Kiorly app + Kiorly app (edition-aware for Kiorly Nurse); field apps only on demand". The words "no separate Nurse app" are in `_docs/CHANGES_2.2_to_2.3.md` item 294 and KX-19 §04. | `_docs/rev23/KX-01` ADR018; KX-19 §04 | ADR-033 **amends the consequence** of ADR-018 (Kiorly app hosts Clinic, Pharmacy and Lab modules). Note `_docs/KX-01_Decision_Log_ADRs.md` (workspace root of `_docs`) is the stale Rev 2.2 copy (28 ADRs); `_docs/rev23/KX-01` is current (32 ADRs). |
 | C2 | KX-19 says "PWA remains primary at launch" for the Kiorly app and lists the Kiorly app audience as "doctors, physiotherapists, nurses & clinic staff" (no pharmacy or lab staff). | KX-19 §04 | Needs a founder ruling (Q1). This design assumes the native app ships beside the PWA, not instead. |
 | C3 | `CLAUDE.md`, `INTEGRATION.md` and all `kiorly/Docs/*` and `*/Docs/MOBILE.md` describe "Kiorly, for Pro/Enterprise plans". | workspace root | Stale after this design. Not edited by this task (design only); update list in section 14. |
 | C4 | Clinic rejects plan-gated calls with **402 `PLAN_UPGRADE_REQUIRED`** (`apps/api/src/entitlements/plan-upgrade-required.exception.ts`) and flags with 403 `FEATURE_DISABLED {key,scope}`; the brief asks for **403 `ENTITLEMENT_REQUIRED`**. | clinics-management | New code applies only to the mobile surface; web keeps 402. Both documented in section 5.6. |
@@ -17,7 +17,7 @@
 | C7 | Lab `home_collection` is a **PRO** web capability (`kiorly-lab/.../kernel-adapter/local-kernel.ts:9-11`), and `GET /home-collections*` sit behind it. The brief puts "home-collection list read" in Lab **core** (entry tier). | kiorly-lab | A Lite lab has no home collections, so the list is empty; the mobile read route must not 402. Small backend change. |
 | C8 | Rev 2.3 principle **P5** (KX-12 §home visits, KX-23 §05): home-visit booking, execution and safety are in **every** tier; only route view and dispatch are tiered. The brief puts "home visits" in Clinic **Pro**. | KX-12, KX-23, `plans-matrix.ts` ("home_route_view PRO, home_dispatch CLINIC") | Safety actions are in `mobile.safety` regardless. Whether depart/arrive/finish are core is Q7; this design recommends core. |
 | C9 | Clinic OpenAPI (`apps/api/openapi/openapi.json`) contains **no `/mobile/*` routes**; Pharmacy and Lab `Docs/openapi.json` do (16 and 15 matches). | clinics-management | Generated API client needs Clinic to export mobile routes (S). |
-| C10 | `mobile_staff_app` was never registered in `kiorex-contracts/flags/catalogue.json` (a TODO in each repo's MOBILE.md), so the Kiorex-side kill switch for it **has never worked**; only plan gating is live. | all three repos | New flag keys go through a contracts release (section 5.3). |
+| C10 | `mobile_staff_app` was never registered in `kiorex-contracts/flags/catalogue.json` (a TODO in each repo's MOBILE.md), so the Kiorly-side kill switch for it **has never worked**; only plan gating is live. | all three repos | New flag keys go through a contracts release (section 5.3). |
 | C11 | Web audit (`audit.service.ts` `shouldAuditGet`) logs `GET /patients/:id` but **not** `/patients/:id/summary` and not `/mobile/schedule|search`. Mobile patient reads are therefore currently unaudited. | clinics-management | New audit events required (section 9.4). |
 | C12 | Existing app derived `NURSE_AGENCY` as "ENTERPRISE"; Lab has no Enterprise edition (`LITE/PRO/CHAIN`). | kiorly, kiorly-lab | Mapping proposed in section 5.2, flagged Q10. |
 
@@ -44,13 +44,13 @@ flowchart LR
     Shell --> Reg --> MC & MP & ML
     MC & MP & ML --> OQ
   end
-  Passport["Kiorex Passport (OIDC)\nPKCE public client 'kiorly'\nmemberships GET /api/orgs"]
+  Passport["Kiorly Passport (OIDC)\nPKCE public client 'kiorly'\nmemberships GET /api/orgs"]
   subgraph APIs["Product APIs (system of record each)"]
     CA["Clinic API :3010\n/api/v1/mobile/*"]
     PA["Pharmacy API :3100\n/api/v1/mobile/*"]
     LA["Lab API :3200\n/api/v1/mobile/*"]
   end
-  CP["Kiorex control plane\nflag snapshot (30 s poll + flag.changed push)"]
+  CP["Kiorly control plane\nflag snapshot (30 s poll + flag.changed push)"]
   Push["Expo push / APNs / FCM\n(generic text + opaque deep link)"]
   Shell -- "PKCE login, refresh" --> Passport
   Shell -- "GET /mobile/me/orgs, /mobile/me/entitlements?org=" --> CA & PA & LA
@@ -149,7 +149,7 @@ Per org per product, evaluated by that product's API:
 | Lab | `CHAIN` | yes | yes | yes | no (override) | Lab has no Enterprise; propose `mobile.enterprise` by override for chains (Q10) |
 
 * **Where it lives today** **[verified]**: Clinic = `PLAN_MATRIX` in `entitlements/plans-matrix.ts` seeded to `PlanEntitlement`, plus `TenantEntitlementOverride` (per org, with expiry); Pharmacy = hard-coded `EDITION`→capabilities map in `kernel-adapter/local/local-kernel.ts`; Lab = `EDITION_CAPABILITIES` in `kernel-adapter/local-kernel.ts`. **There is no per-market entitlement config and Pharmacy/Lab have no per-org override [gap].**
-* **Per-market + per-org config** (recommended): extend the Kiorex control-plane snapshot (`/control/v1/flags/snapshot`) with an `entitlementPolicy` section `{ product, market, planKey -> [mobile.*] }` plus org overrides, edited in the ops super admin and applied by each product on top of its local plan (class "Commercial", same ADR-023 channel, same ETag/poll/push). Alternative: keep config local in each product and add override tables. **Decision needed (Q11); effort L (control plane + three consumers).**
+* **Per-market + per-org config** (recommended): extend the Kiorly control-plane snapshot (`/control/v1/flags/snapshot`) with an `entitlementPolicy` section `{ product, market, planKey -> [mobile.*] }` plus org overrides, edited in the ops super admin and applied by each product on top of its local plan (class "Commercial", same ADR-023 channel, same ETag/poll/push). Alternative: keep config local in each product and add override tables. **Decision needed (Q11); effort L (control plane + three consumers).**
 * `mobile.*` unlocks the **mobile surface only**. A capability also lists the existing product entitlement it needs (`requires`), and the product's own guards still run: e.g. AI scribe needs `mobile.clinic.pro` **and** web `ai_scribe` (PRO+) **and** flag `clinic.ai_scribe`. A Lite clinic given `mobile.clinic.pro` by override still gets no scribe. This keeps one source of truth per feature and avoids the app becoming a back door around plans.
 * Replaces the single `mobile_staff_app` key everywhere (migration, section 14). Data migration: every org gets `core` + `safety`; orgs that had `mobile_staff_app = true` get `pro`.
 
@@ -251,7 +251,7 @@ Mobile-only rule: for requests carrying `X-Kiorly-Client`, a missing entitlement
 ### 5.7 Conversion analytics (no PHI)
 * **Server-side**: every entitlement evaluation that denies writes an `EntitlementCheck` row (`orgId`, `productKey`, `userRole` only, `capability`, `result`, `surface=mobile`, `appVersion`, day bucket); aggregated per org/capability/day. Allowed checks are sampled/counted, not logged per call.
 * **Client**: `locked_feature_viewed` (locked list shown), `locked_feature_tapped {capability}`, `plan_info_opened`. Sent to `POST /mobile/telemetry` (batched). No names, patient ids, free text, or device advertising ids; app analytics SDK is first-party only (the shared `@kiorly/analytics`).
-* Consumed by: ops console "which locked mobile capabilities do Lite orgs tap" report (sales), owner-visible nothing. Whether this feeds Kiorex CRM is Q12.
+* Consumed by: ops console "which locked mobile capabilities do Lite orgs tap" report (sales), owner-visible nothing. Whether this feeds Kiorly CRM is Q12.
 
 ## 6. Safety is never paywalled: enforcement
 

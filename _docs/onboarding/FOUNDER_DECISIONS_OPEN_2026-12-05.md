@@ -24,7 +24,7 @@ All of these are **LAUNCH_LOCKED** or gated. Recording a gate is an explicit pro
 | `kiorex.enterprise_onboarding` (OB-21 Mode D) | Yes | Counsel on evidence-reuse policy (`reuse-1`, marked NEEDS_COUNSEL_REVIEW) |
 | `kiorex.onboarding_kpis` (OB-19) | Yes | **Audience decided 8 Dec:** ops + founder + product. Flag stays OFF until env gate. Alarms default off until explicit yes |
 | `kiorex.provider_success` / `_nudges` (OB-36) | Yes / nudges locked | **GPS1:** AR/EN reminder wording, hub templates (MARKETING, two-person), consent copy, caps (1/7d signal, 3/30d org, 10% holdout); hub live |
-| `kiorex.onboarding_whatsapp` (OB-12) | Code closed | Meta-approved templates + opt-in wording; sends only to Kiorex-recorded opt-in |
+| `kiorex.onboarding_whatsapp` (OB-12) | Code closed | Meta-approved templates + opt-in wording; sends only to Kiorly-recorded opt-in |
 | `kiorex.onboarding_document_intelligence` | Fixture only | Real OCR vendor (OB-39) **or** explicit “show FIXTURE in test env only” |
 | Clinic/Lab/Pharmacy `*.credential_events` / onboarding flags | Product side built | Per-org gates when you want marketplace credential sync live |
 | Clinic CM01–CM41 | Proposed only | Approve/reject each row in `_docs/verticals/clinic-modifications.json` (do not batch-enable) |

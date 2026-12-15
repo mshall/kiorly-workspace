@@ -116,8 +116,8 @@ Sources: `KX-08_Target_Architecture_and_Repositories.md`, Part C of this documen
 ```mermaid
 flowchart TB
   subgraph Patients["Patients"]
-    PA["Kiorex patient app<br/>(kiorex-platform/apps/mobile, com.kiorex.app)"]
-    PW["Kiorex web and ops console"]
+    PA["Kiorly patient app<br/>(kiorex-platform/apps/mobile, com.kiorex.app)"]
+    PW["Kiorly web and ops console"]
   end
   subgraph Staff["Provider staff"]
     SA["Kiorly staff app<br/>(kiorly, com.kiorly.app)"]
@@ -126,8 +126,8 @@ flowchart TB
     LW["Lab web"]
     RW["Radiology and Dental web"]
   end
-  PASS["Kiorex Passport<br/>(kiorex-account) OIDC, MFA policy, SCIM"]
-  subgraph Kiorex["Kiorex platform (kiorex-platform)"]
+  PASS["Kiorly Passport<br/>(kiorex-account) OIDC, MFA policy, SCIM"]
+  subgraph Kiorly["Kiorly platform (kiorex-platform)"]
     MK["Marketplace, vault, wallet,<br/>diagnostics, Pay, relay, ops"]
   end
   subgraph Kiorly["Kiorly products (each works alone, own database)"]
@@ -138,9 +138,9 @@ flowchart TB
   end
   subgraph Shared["Shared pure packages (vendored tarballs, no network)"]
     CT["@kiorex/contracts<br/>events, flags, OpenAPI"]
-    EC["@kiorex/erx-core"]
-    PI["@kiorex/patient-identity"]
-    PC["@kiorex/pay-contract"]
+    EC["@kiorly/erx-core"]
+    PI["@kiorly/patient-identity"]
+    PC["@kiorly/pay-contract"]
   end
   PA --> MK
   PW --> MK
@@ -160,13 +160,13 @@ flowchart TB
   PH <--> MK
   LB <--> MK
   RD <--> MK
-  Shared -. "vendored" .-> Kiorex
+  Shared -. "vendored" .-> Kiorly
   Shared -. "vendored" .-> Kiorly
 ```
 
 | Part | Status |
 |---|---|
-| Clinic, Pharmacy, Lab, Radiology, Dental, Kiorex platform, Passport, staff app, patient app | **BUILT** and pushed; only the Clinic (one designated real organisation) is live on kx-test |
+| Clinic, Pharmacy, Lab, Radiology, Dental, Kiorly platform, Passport, staff app, patient app | **BUILT** and pushed; only the Clinic (one designated real organisation) is live on kx-test |
 | Cross-product events over the outbox | **BUILT**, e2e 8/8 (session report) on a local stack |
 | Passport as production IdP | **UNVERIFIED**: production IdP choice (Cognito default) is a founder decision |
 | Dental | **BUILT** engine, flags OFF, hosted in `kiorly-radiology` (ADR-095) |
@@ -183,7 +183,7 @@ sequenceDiagram
   participant D as Doctor (Clinic)
   participant C as Clinic API
   participant K as KMS key (AWS or Huawei)
-  participant X as Kiorex platform (vault, relay)
+  participant X as Kiorly platform (vault, relay)
   participant P as Patient app
   participant R as Pharmacy
   D->>C: sign off visit
@@ -240,9 +240,9 @@ Sources: `lab/LAB_STATUS.md`, `lab/LAB_ENGINE.md`, ADR-064, ADR-065, ADR-093, AD
 flowchart TB
   subgraph Origin["Order origins"]
     O1["Clinic electronic lab order<br/>(ADR-094, PDF with QR)"]
-    O2["Telemedicine, patient upload,<br/>external doctor (Kiorex)"]
+    O2["Telemedicine, patient upload,<br/>external doctor (Kiorly)"]
   end
-  O1 -- "LabOrderIssued" --> KX["Kiorex diagnostics<br/>wallet, lab comparison,<br/>fees by origin (flags launch-locked)"]
+  O1 -- "LabOrderIssued" --> KX["Kiorly diagnostics<br/>wallet, lab comparison,<br/>fees by origin (flags launch-locked)"]
   O2 --> KX
   KX -- "patient chooses a lab" --> LAB["Lab electronic-order intake<br/>(Lab Network, participation switches)"]
   LAB --> WL["Worklist API (ADR-093)"]
@@ -262,7 +262,7 @@ flowchart TB
 | Analyzer drivers and gateway | **SIMULATED** and **FIXTURE_TESTED**; no real analyzer was connected |
 | Report verification | **BUILT**; HMAC attestation is not a legal signature |
 | FHIR export, central procurement, consolidated accounting | **BUILT**, flags OFF, no certification claimed |
-| Kiorex diagnostics wallet and payments | **SIMULATED** payments; flags launch-locked |
+| Kiorly diagnostics wallet and payments | **SIMULATED** payments; flags launch-locked |
 | Pilot-clinic prescriber gate (OFF, then WARN, then ENFORCE) | **NOT APPLIED**; a platform admin performs each step (`lab/LAB_STATUS.md`) |
 | Real analyzers, LOINC data licence review, legal-signature provider, pathologist, regulator | **UNVERIFIED** |
 
@@ -279,7 +279,7 @@ flowchart LR
     RF["Radiology referral<br/>immutable, versioned, hashed snapshot<br/>opaque reference (never in an event)"]
   end
   G --> RF
-  RF -- "RadiologyReferralIssued / Cancelled / Superseded<br/>(outbox)" --> KX["Kiorex<br/>/me/imaging/referrals"]
+  RF -- "RadiologyReferralIssued / Cancelled / Superseded<br/>(outbox)" --> KX["Kiorly<br/>/me/imaging/referrals"]
   KX --> PAT["Patient app: centres, booking"]
   PAT -- "booking" --> RM
   subgraph RM["kiorly-radiology API"]
@@ -326,7 +326,7 @@ flowchart TB
   SIM --> AD["Adapters"]
   LIVE --> AD
   subgraph AD["Adapters (contract-tested against local mocks)"]
-    PAY["Payments: Paymob, Fawry, Stripe test mode,<br/>Kiorex Pay"]
+    PAY["Payments: Paymob, Fawry, Stripe test mode,<br/>Kiorly Pay"]
     WA["WhatsApp Business Cloud:<br/>messages and assistant (bot)"]
     EM["Email: SES, SMTP relay"]
     SMS["SMS: aggregator, Twilio-style"]
@@ -359,7 +359,7 @@ flowchart TB
     I6["OCR and speech drafts<br/>(a human confirms)"]
   end
   Intake --> ENG
-  subgraph ENG["@kiorex/patient-identity (pure, no network, no PII in errors)"]
+  subgraph ENG["@kiorly/patient-identity (pure, no network, no PII in errors)"]
     N["Arabic and Latin name keys,<br/>EG national ID, phone"]
     M["Explainable matcher<br/>VERIFIED_EXISTING needs a strong identifier"]
     B["Blind index, masking"]
@@ -372,7 +372,7 @@ flowchart TB
   OUT -- "nothing" --> NM["NO_MATCH: create"]
   V --> PRD["Clinic, Pharmacy, Lab, Radiology (adopters)"]
   PM --> PRD
-  PRD -- "minimal-PII events" --> KX["Kiorex platform (Passport records)"]
+  PRD -- "minimal-PII events" --> KX["Kiorly platform (Passport records)"]
 ```
 
 | Piece | Status |
@@ -449,9 +449,9 @@ flowchart TB
     RA["kiorly-radiology API"]
     DA["kiorly-dental API"]
   end
-  subgraph PAT["Patients: Kiorex"]
-    KX["Kiorex API"]
-    PA["Kiorex patient app"]
+  subgraph PAT["Patients: Kiorly"]
+    KX["Kiorly API"]
+    PA["Kiorly patient app"]
   end
   CLN["Kiorly Clinic (referrals, system of record)"]
   RW --> RA
@@ -465,13 +465,13 @@ flowchart TB
   DA -- "imaging request (simulated port)" --> RA
 ```
 
-#### 8.2 Patient results: read-through, nothing stored on Kiorex
+#### 8.2 Patient results: read-through, nothing stored on Kiorly
 
 ```mermaid
 sequenceDiagram
   autonumber
   participant P as Patient app
-  participant K as Kiorex API
+  participant K as Kiorly API
   participant R as Radiology API
   P->>K: list my reports
   K->>R: per-centre patient token, list
@@ -488,12 +488,12 @@ sequenceDiagram
 
 | Product | Item | Owner |
 |---|---|---|
-| Both | Kiorex Passport client for production sign-in (staff and patients); until then a dev sign-in exists outside production only | Founder, Passport owner |
+| Both | Kiorly Passport client for production sign-in (staff and patients); until then a dev sign-in exists outside production only | Founder, Passport owner |
 | Both | Gate evidence in the control plane (Radiology marketplace gate, Dental GDN1 clinical safety review, GDN2 marketplace) | Founder, dental lead, counsel |
 | Both | Real messaging provider and templates | Founder |
 | Both | Penetration test, clinical safety case, native-speaker review of Arabic clinical wording | Founder, clinicians |
 | Radiology | Vendor PACS, real modality and Edge DICOM listener, viewer classification for diagnostic use, legal e-signature, Google OAuth client, Arabic PDF font, payments and insurance | Vendor, regulator, counsel (`../radiology/RAD_STATUS.md` E-1 to E-14) |
-| Radiology | Real adapter behind the Kiorex patient results proxy (the proxy ships with a mock port), routing of `RadiologyReportReleased` | Platform team, Passport owner (E-8) |
+| Radiology | Real adapter behind the Kiorly patient results proxy (the proxy ships with a mock port), routing of `RadiologyReportReleased` | Platform team, Passport owner (E-8) |
 | Dental | Consent form wording approved by counsel per clinic, guardian-consent age, record retention, sharing with the patient app | Counsel |
 | Dental | Perio thresholds, maximum image age, each clinic's sterilization policy | Dental lead, infection-control officer |
 | Dental | Clinic eRx hand-off adapter, real imaging adapter to Radiology, hosting and deploy | Clinic team, radiology team, deploy session |
@@ -534,14 +534,14 @@ Companion documents:
 - [ADR-096](../adr/ADR-096-live-product-kvf-manifests-and-workspace-fitness.md)
 
 #### 1. Strategy in one paragraph
-Build the healthcare platform once, reuse shared capabilities across every vertical, integrate each vertical through versioned contracts, and sell each vertical on its own. Kiorly runs without Kiorex. Kiorex is an optional marketplace, acquisition and orchestration channel. The three layers are **logical**. Phase 0 keeps one deployable per product (a modular monolith) plus the Kiorex platform, and no layer adds a network hop.
+Build the healthcare platform once, reuse shared capabilities across every vertical, integrate each vertical through versioned contracts, and sell each vertical on its own. Kiorly runs without Kiorly. Kiorly is an optional marketplace, acquisition and orchestration channel. The three layers are **logical**. Phase 0 keeps one deployable per product (a modular monolith) plus the Kiorly platform, and no layer adds a network hop.
 
 #### 2. The three layers
 
 ```mermaid
 flowchart TB
   subgraph CH[Presentation and integration channels]
-    W1[Kiorly web apps] --- W2[Kiorly staff app] --- W3[Kiorex web and mobile] --- W4[Ops console and super admin] --- W5[Partner and HMAC APIs]
+    W1[Kiorly web apps] --- W2[Kiorly staff app] --- W3[Kiorly web and mobile] --- W4[Ops console and super admin] --- W5[Partner and HMAC APIs]
   end
   subgraph L1[Layer 1: vertical domain engines, one per vertical]
     C[Clinics Engine<br/>clinics-management] --- P[Pharmacy Engine<br/>kiorly-pharmacy] --- L[Laboratory Engine<br/>kiorly-lab] --- R[Radiology Engine<br/>kiorly-radiology] --- D[Dental Engine<br/>kiorly-radiology/packages/dental-domain]
@@ -550,7 +550,7 @@ flowchart TB
     K1[manifest + validator] --- K2[registry] --- K3[operating-mode resolver] --- K4[conformance suite] --- K5[scaffold CLI] --- K6[kiorex-contracts: OpenAPI, events, flag catalogue]
   end
   subgraph L3[Layer 3: shared platform engines]
-    S1[Identity: Kiorex Passport] --- S2[Pay: Kiorex Pay] --- S3[Flags and entitlements: control plane + kernel] --- S4[Notifications] --- S5[Marketplace integration] --- S6[Patient identity: kiorex-patient-identity] --- S7[eRx core: kiorex-erx-core] --- S8[Audit, documents, analytics, AI gateway]
+    S1[Identity: Kiorly Passport] --- S2[Pay: Kiorly Pay] --- S3[Flags and entitlements: control plane + kernel] --- S4[Notifications] --- S5[Marketplace integration] --- S6[Patient identity: kiorex-patient-identity] --- S7[eRx core: kiorex-erx-core] --- S8[Audit, documents, analytics, AI gateway]
   end
   CH --> L1
   L1 -->|typed ports, versioned contracts| L2
@@ -574,14 +574,14 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-  Pt[Patient] --> KX[Kiorex<br/>marketplace, Pay, vault]
+  Pt[Patient] --> KX[Kiorly<br/>marketplace, Pay, vault]
   Prov[Provider staff] --> KY[Kiorly products<br/>Clinic, Pharmacy, Lab, Radiology, Dental]
-  Ops[Kiorex ops and super admin] --> KX
+  Ops[Kiorly ops and super admin] --> KX
   KX <-->|HMAC REST + signed webhooks, outbox| KY
   KX --> PSP[PSPs: Paymob, Fawry, InstaPay<br/>mock until go-live]
   KX --> MSG[WhatsApp, SMS, email<br/>mock until go-live]
   KY --> Dev[Analyzers, modalities<br/>via Lab gateway and edge gateway]
-  KX --> IdP[Kiorex Passport OIDC]
+  KX --> IdP[Kiorly Passport OIDC]
   KY --> IdP
 ```
 
@@ -613,13 +613,13 @@ flowchart LR
 | No relative import escapes a product repo | `fitness.test.ts` | DONE, mutation-checked |
 | No product names another product's database | `fitness.test.ts` | DONE, mutation-checked |
 | `@aws-sdk` only in `src/platform/adapters` | `fitness.test.ts` | DONE, mutation-checked |
-| No import cycles | radiology `architecture.test.ts` (KVF packages: zero); `fitness.test.ts` ratchet per product | DONE as a ratchet (mutation-checked). Baseline files in cycles: Clinic 4, Kiorex platform 69 (one tangled cluster), Passport 2, Lab 0, Pharmacy 0. A count may go down, never up |
+| No import cycles | radiology `architecture.test.ts` (KVF packages: zero); `fitness.test.ts` ratchet per product | DONE as a ratchet (mutation-checked). Baseline files in cycles: Clinic 4, Kiorly platform 69 (one tangled cluster), Passport 2, Lab 0, Pharmacy 0. A count may go down, never up |
 | Breaking API or event changes | `platform/test/contracts-compat.test.ts` compares HEAD with the previous release tag (removed path, method, operationId, schema, property, enum value or event; type change; newly required). Plus per-release `kiorex-contracts` tests; majors pinned at 1 | DONE. 1.18.0 to 1.20.0 is additive |
 
 #### 6. Organisation hierarchy and operating modes
 There are two independent dimensions, resolved by one function, `resolveOperatingMode`:
 - **Structure:** independent organisation or integrated department.
-- **Kiorex:** connected or disconnected.
+- **Kiorly:** connected or disconnected.
 
 ```mermaid
 flowchart TB
@@ -629,11 +629,11 @@ flowchart TB
   Br -. switch .-> MS
   Dep -. switch .-> MS
   Svc -. switch .-> MS
-  MS -->|all on + Kiorex connected + reachable + vertical flag| Mkt[Marketplace active]
+  MS -->|all on + Kiorly connected + reachable + vertical flag| Mkt[Marketplace active]
 ```
 
 - **Most restrictive switch wins.** Switching off stops new marketplace intake only. It keeps existing appointments, unsettled money, audit records and clinical obligations, and patients are notified (the `IN_FLIGHT` policy). DONE in the resolver and conformance.
-- **Kiorex outage pauses new marketplace intake only.** It never removes an internal capability. Every Phase 0 manifest is checked for this (67 checks per vertical).
+- **Kiorly outage pauses new marketplace intake only.** It never removes an internal capability. Every Phase 0 manifest is checked for this (67 checks per vertical).
 - **The section 8 hospital example is a test:** clinic connected, pharmacy disconnected, lab connected, radiology connected. Under one organisation each resolves independently, with the patient registry and billing shared through the host (`platform/test/registry.test.ts`). DONE at the resolver level.
 - **Department is an attribute, not a tenant.** A department model exists in no product yet (R-P0-2). PLANNED.
 
@@ -641,26 +641,26 @@ flowchart TB
 
 | Entity | Owner | Others hold |
 |---|---|---|
-| Appointment (authoritative slot) | Clinic (ADR-005) | Kiorex holds plus a reference |
+| Appointment (authoritative slot) | Clinic (ADR-005) | Kiorly holds plus a reference |
 | Clinical encounter | Clinic | Hashes and ids in events |
 | Prescription | Clinic issues; eRx core verifies | Pharmacy: dispensing record |
 | Lab order, specimen, result | Lab | Clinic: order reference plus released result share |
 | Imaging exam and report | Radiology | Clinic: referral reference |
 | Dental chart and treatment plan | Dental | Not published yet |
-| Payment, ledger, settlement | Kiorex Pay; PSP vendor formats in `@kiorex/pay-contract/psp-vendors` (0.2.0) | Products: payment references. Lab and Pharmacy consume the shared vendor formats (G-01 step 1 done); Clinic and Kiorex still have their own |
-| Person identity | Kiorex Passport and `kiorex-patient-identity` | Product registries keep their own records, matched by opaque key |
+| Payment, ledger, settlement | Kiorly Pay; PSP vendor formats in `@kiorly/pay-contract/psp-vendors` (0.2.0) | Products: payment references. Lab and Pharmacy consume the shared vendor formats (G-01 step 1 done); Clinic and Kiorly still have their own |
+| Person identity | Kiorly Passport and `kiorex-patient-identity` | Product registries keep their own records, matched by opaque key |
 
 - Events carry ids, hashes and closed codes, never PHI. Checked for Radiology events (fitness) and for contracts (contract tests).
 - Cross-organisation sharing goes through consent records and signed share links (Clinic record share, Lab result share). It is audited.
 
 #### 8. Tenant isolation and security
-- **Database isolation:** every product has its own database. PostgreSQL row-level security is used only by the Radiology and Dental API slices (`apps/api/migrations/001_init.sql`, `apps/dental-api/migrations/001_init.sql`). Clinic, Pharmacy, Lab and Kiorex filter by tenant in application code: a grep on 30 Nov found no `CREATE POLICY` in them. Adding RLS as defence in depth in the live products is PLANNED and needs FD-R09.
+- **Database isolation:** every product has its own database. PostgreSQL row-level security is used only by the Radiology and Dental API slices (`apps/api/migrations/001_init.sql`, `apps/dental-api/migrations/001_init.sql`). Clinic, Pharmacy, Lab and Kiorly filter by tenant in application code: a grep on 30 Nov found no `CREATE POLICY` in them. Adding RLS as defence in depth in the live products is PLANNED and needs FD-R09.
 - **Tests:** every database-owning product has tenant-isolation and authorization tests. The fitness check confirms presence only; it doesn't measure coverage.
 - **Authorization:** Lab and Pharmacy check fine-grained permissions. Clinic checks roles (G-04). Safety-critical permissions are locked per tenant (Pharmacy `LOCKED_PERMISSIONS`). Safety controls are never flags (ADR-025).
 - **Clinical AI** defaults to DISABLED in every manifest. The validator rejects any other value, and the fitness test scans the runtime code.
 
 #### 9. Configuration control plane
-- **Flags:** the flag catalogue lives in `kiorex-contracts`. Evaluation runs in the Kiorex control plane at global, market and organisation scope, and products consume a signed snapshot. Launch-locked flags need gate evidence (ADR-024). DONE.
+- **Flags:** the flag catalogue lives in `kiorex-contracts`. Evaluation runs in the Kiorly control plane at global, market and organisation scope, and products consume a signed snapshot. Launch-locked flags need gate evidence (ADR-024). DONE.
 - **KVF 1.1 binding:** a manifest names its catalogue keys, so there is one naming scheme. DONE.
 - **Branch, department and service switches** are typed in the resolver. Persistence in products is PLANNED.
 - **Config versioning, maker-checker and rollback** for vertical configuration is PLANNED (A-P1-4).
@@ -682,7 +682,7 @@ It lives inside `kiorly-radiology`, and extracting it to its own repo is PLANNED
 |---|---|
 | Verticals with a validated manifest | 5 of 5 Phase 0 verticals in the registry (Clinic, Pharmacy, Lab, Radiology, Dental), plus the reference vertical; each passes 67 conformance checks |
 | Capabilities consumed (of 30) | Clinic 23, Pharmacy 17, Lab 22, Radiology 25, Dental 29 |
-| Shared capabilities implemented more than once | PSP vendor adapters: was 4 repos (329 lines), now 2 (Clinic, Kiorex platform; 197 lines) after G-01 step 1 |
+| Shared capabilities implemented more than once | PSP vendor adapters: was 4 repos (329 lines), now 2 (Clinic, Kiorly platform; 197 lines) after G-01 step 1 |
 | | Flag client in 3 repos (719 lines) |
 | | Outbox in 4 repos (543 lines) |
 | | Audit in 3 repos (379 lines) |
@@ -707,11 +707,11 @@ It lives inside `kiorly-radiology`, and extracting it to its own repo is PLANNED
 - No renaming of working engines.
 
 **Real problems, in priority order:**
-1. **G-01 payment-provider duplication.** Step 1 is done: Lab and Pharmacy now use `@kiorex/pay-contract/psp-vendors` 0.2.0, with tests unchanged (412 and 340 green). Step 2 is open: Clinic and the Kiorex platform still have their own differently shaped adapters, which need adapter work. Both products are deployed. The messaging vendor copies (WhatsApp, SES, Twilio, push and the AWS signer, byte-identical in Lab and Pharmacy) belong to the Notification engine, as G-01b.
+1. **G-01 payment-provider duplication.** Step 1 is done: Lab and Pharmacy now use `@kiorly/pay-contract/psp-vendors` 0.2.0, with tests unchanged (412 and 340 green). Step 2 is open: Clinic and the Kiorly platform still have their own differently shaped adapters, which need adapter work. Both products are deployed. The messaging vendor copies (WhatsApp, SES, Twilio, push and the AWS signer, byte-identical in Lab and Pharmacy) belong to the Notification engine, as G-01b.
 2. **G-02 plumbing copies.** Each fix has to be made 3 or 4 times. Extract one package at a time.
 3. **KVF lives inside the Radiology repo.** Two verticals (Radiology and Dental) and the workspace registry now depend on it, so extract it to its own repo and package once Dental's 1.2 work settles.
-4. **Contract diff gate and cycle check: done** (A-P0-3b). The Kiorex platform's 69-file import cluster is the largest coupling hotspot, so break it before extracting any module from that monolith.
-5. **Single points of failure:** the Kiorex control plane is already fail-static (cached snapshot). There is a single host per environment in kx-test by design (cost), with no HA until kx-pro.
+4. **Contract diff gate and cycle check: done** (A-P0-3b). The Kiorly platform's 69-file import cluster is the largest coupling hotspot, so break it before extracting any module from that monolith.
+5. **Single points of failure:** the Kiorly control plane is already fail-static (cached snapshot). There is a single host per environment in kx-test by design (cost), with no HA until kx-pro.
 6. **Developer experience:** the registry, conformance, fitness and contract checks run in about 4 s with no dependencies. Keep them that fast.
 
 #### 13. Roadmap
@@ -747,23 +747,23 @@ Date 30 Nov 2026. "Authoritative today" is what I verified in code or docs (path
 
 | Capability | Authoritative today | Duplication or gap | Direction |
 |---|---|---|---|
-| Identity and access | Kiorex Passport (`kiorex-account`, OIDC); per-product RBAC and scope-of-practice (Clinic ADR-029) | Per-product auth modules (Lab 1228 and Pharmacy 1272 non-test lines) | Keep Passport authority; share authorization helper later |
+| Identity and access | Kiorly Passport (`kiorex-account`, OIDC); per-product RBAC and scope-of-practice (Clinic ADR-029) | Per-product auth modules (Lab 1228 and Pharmacy 1272 non-test lines) | Keep Passport authority; share authorization helper later |
 | Organization and tenant | Per-product tenant models; `Organization.edition` (Clinic) | No group, no department; Branch only in Pharmacy | Extend: department and group as attributes of an organization (R-P0-2) |
 | Patient | Per-product patient registries; Passport patient identity; `kiorex-patient-identity` (shared matching and onboarding library, Patient Identity session) | Separate registries per product by design | Keep separate stores; shared matching contract and opaque `patientKey`; integrated departments use the host registry |
 | Referral | eRx pattern in Clinic; Lab report verification v2 (ADR-064) | Pattern repeated per product | One contract family in `kiorex-contracts`; shared verify host (Lab D-L03) |
 | Order | Clinic `ClinicalOrder`; Lab orders; Pharmacy prescriptions | Three order shapes | Generic order reference only; domain keeps its own order |
-| Booking and resources | Clinic appointments (ADR-005); Kiorex holds | Lab reception appointments; radiology slot rules new | Reuse Clinic/Kiorex contracts; no fourth scheduler (R-P0-4) |
+| Booking and resources | Clinic appointments (ADR-005); Kiorly holds | Lab reception appointments; radiology slot rules new | Reuse Clinic/Kiorex contracts; no fourth scheduler (R-P0-4) |
 | Inventory | Pharmacy and Lab inventory modules | Two implementations | Candidate to consolidate (A-P1-3), not now |
 | Equipment | Lab quality and analyzers; radiology availability rules new | Lab only | Shared equipment contract (A-P1-3) |
-| Pay | Kiorex Pay (`kiorex-platform/apps/api/src/pay`, `@kiorex/pay-contract`) | **G-01 (ADR-096, measured 30 Nov):** Paymob and Fawry vendor adapters (intention or checkout, webhook HMAC, refund) in 4 repos, 329 non-test lines. `kiorly-lab` and `kiorly-pharmacy` `providers/vendors/{paymob,fawry}.ts` are byte-identical. Clinic also has its own gateway channel config for front-desk payments | Single authority stays Pay. **Step 1 done 30 Nov:** Lab and Pharmacy import `@kiorex/pay-contract/psp-vendors` 0.2.0. Step 2: move Clinic and Kiorex onto it (adapter work, both deployed). Messaging vendors go to the Notification engine (G-01b) |
+| Pay | Kiorly Pay (`kiorex-platform/apps/api/src/pay`, `@kiorly/pay-contract`) | **G-01 (ADR-096, measured 30 Nov):** Paymob and Fawry vendor adapters (intention or checkout, webhook HMAC, refund) in 4 repos, 329 non-test lines. `kiorly-lab` and `kiorly-pharmacy` `providers/vendors/{paymob,fawry}.ts` are byte-identical. Clinic also has its own gateway channel config for front-desk payments | Single authority stays Pay. **Step 1 done 30 Nov:** Lab and Pharmacy import `@kiorly/pay-contract/psp-vendors` 0.2.0. Step 2: move Clinic and Kiorly onto it (adapter work, both deployed). Messaging vendors go to the Notification engine (G-01b) |
 | Billing and finance | Per-product invoices (Clinic billing, Lab business module) | Per product | Keep; export only (ADR-011) |
 | Insurance | None | Gap | Port defined (Radiology `InsuranceEngine`), build Phase 1 |
-| Notifications | KX-24 adapters (Kiorex, Clinic messaging) | Per-product senders (NV) | Keep adapters; shared template contract |
+| Notifications | KX-24 adapters (Kiorly, Clinic messaging) | Per-product senders (NV) | Keep adapters; shared template contract |
 | Documents and consent | Per-product documents and consent models; KX-25 retention | Per product (NV) | Keep; shared retention policy contract |
 | Marketplace integration | `kiorex-platform` modules (pharmacy, lab, channels, partners) plus per-product integration modules (Lab 822 non-test lines) | Per-product connect wizard and front door | KVF marketplace decision plus one contract shape (A-P1-2) |
 | Subscription and entitlement | Per-product `kernel-adapter` (Lab 180, Pharmacy 234) | Per product | Keep; KVF reads entitlement keys via manifest |
 | Analytics | Per-product analytics modules; growth definitions KX-32 | Per product | Keep; shared KPI definition doc |
-| AI orchestration | Per-product AI gateway pattern (KX-11); Kiorex gateway | Per product | Keep; flags and manifest rule force DISABLED for clinical AI |
+| AI orchestration | Per-product AI gateway pattern (KX-11); Kiorly gateway | Per product | Keep; flags and manifest rule force DISABLED for clinical AI |
 | Audit and compliance | Per-product audit (Lab 80, Pharmacy 76 lines) | Per product | Keep; shared audit event shape later |
 | Prescription verification | `kiorex-erx-core` (own repo, founder decision 30 Nov) | Clinic issues; Pharmacy verifies | Keep one verifier; Dental and future verticals issue through the same lifecycle |
 
@@ -784,7 +784,7 @@ Run every workspace check with `cd kiorex-v2/platform && npm test` (about 2 s, n
 | R2 | No cross-vertical database access; talk by versioned contracts and events | `platform/test/fitness.test.ts`: no product names another product's database, and each `.env.example` uses its own DB (all repos, mutation-checked) |
 | R3 | One authoritative implementation per shared capability | `02_Architecture_and_Diagrams.md`; the KPI baseline (`platform/kpi/baseline.ts`) counts duplicate implementations. Known: G-01 (PSP vendors in 4 repos) and G-02 (ADR-096) |
 | R4 | Every vertical has a validated manifest and passes `runConformance` for all four operating modes | `platform/test/registry.test.ts`: all Phase 0 verticals pass conformance (67 checks each); `fitness.test.ts`: every vertical repo has a registered manifest; drift against the flag catalogue and event index fails |
-| R5 | Kiorex is optional: its outage never removes an internal capability | Conformance suite |
+| R5 | Kiorly is optional: its outage never removes an internal capability | Conformance suite |
 | R6 | Marketplace connectivity needs organization, branch, department and service switches; disabling keeps in-flight work | KVF resolver tests |
 | R7 | Clinical safety: software flags, credentialed humans decide; no automatic clearance, signing or prescribing; clinical AI default DISABLED | Validator, domain tests, `fitness.test.ts` (no runtime code enables clinical AI) |
 | R8 | Payment state never gates clinical state | Domain tests (`canStartExamination`) |
@@ -824,14 +824,14 @@ Worked examples:
 | 8 | Permissions and entitlements | Keys namespaced `<id>.`; `<id>.access` required | Validator; navigation and widgets must reference declared permissions |
 | 9 | Vertical UI | Navigation entries and the shared shell; staff app module (no new app) | EN/AR, RTL, light and dark, axe |
 | 10 | Service catalogue types | `serviceCatalogTypes`, `marketplace.serviceTypes` | Validator `SERVICE_TYPE_UNKNOWN` |
-| 11 | Marketplace integration | `marketplace.eligible`, the `<id>.marketplace` flag (or a `flagBindings` entry) | Conformance: four modes, Kiorex outage, the four switches |
+| 11 | Marketplace integration | `marketplace.eligible`, the `<id>.marketplace` flag (or a `flagBindings` entry) | Conformance: four modes, Kiorly outage, the four switches |
 | 12 | External adapters | `adapters` package, behind ports, mock by default | Adapters fitness rule; `validationStatus` never `HARDWARE_VALIDATED` in a manifest |
 | 13 | Standard tests | `runConformance(manifest)` in the vertical's tests; `platform` suite | Conformance passed; the workspace fitness test is green |
 | 14 | Operational dashboards | `dashboardWidgets`, `reportingCapabilities` | Validator widget-permission rule |
 | 15 | Deployment and activation | Flags in `kiorex-contracts/flags/catalogue.json` (additive, minor version); promote SCAFFOLD, then BUILD, BETA, GA | ADR-024 gate evidence before BETA; founder sign-off; never deploy without approval |
 
 #### What a new vertical does NOT build
-Authentication (Passport), authorization helpers, patient registration and matching (`kiorex-patient-identity`), tenant, organisation and branch management, scheduling (Clinic booking contracts), payments (Kiorex Pay), billing export, notifications (KX-24 adapters), subscriptions (kernel), marketplace plumbing, audit, observability, and deployment (`infra/tofu` modules).
+Authentication (Passport), authorization helpers, patient registration and matching (`kiorex-patient-identity`), tenant, organisation and branch management, scheduling (Clinic booking contracts), payments (Kiorly Pay), billing export, notifications (KX-24 adapters), subscriptions (kernel), marketplace plumbing, audit, observability, and deployment (`infra/tofu` modules).
 
 **Honest exception today:** Lab and Pharmacy still carry their own copies of the flag client, outbox, audit, kernel adapter and PSP vendors (G-01 and G-02 in ADR-096). A new vertical must not copy them. It consumes the shared package once that exists, and until then it uses ports with adapters, as Radiology and Dental do.
 

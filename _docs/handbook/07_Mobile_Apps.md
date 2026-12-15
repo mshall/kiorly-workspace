@@ -6,7 +6,7 @@
 
 ```mermaid
 flowchart TB
-  subgraph Patient["Kiorex patient app (com.kiorex.app)"]
+  subgraph Patient["Kiorly patient app (com.kiorex.app)"]
     P1["Find and book doctors"]
     P2["Record vault and imaging results<br/>read-through"]
     P3["Prescriptions: choose a pharmacy"]
@@ -18,7 +18,7 @@ flowchart TB
     S4["Radiology"]
     S5["Dental"]
   end
-  API1["Kiorex platform API"] --> Patient
+  API1["Kiorly platform API"] --> Patient
   API2["Clinic, Pharmacy, Lab, Radiology and Dental APIs"] --> Staff
 ```
 

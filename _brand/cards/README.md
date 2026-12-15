@@ -1,4 +1,4 @@
-# Card kit ("paper cards"): Kiorex and Kiorly
+# Card kit ("paper cards"): Kiorly and Kiorly
 
 Reference: `_docs/design/PAPER_CARD_SPEC.md`. Screenshots (synthetic data): `_docs/design/screens/cards-*.png`. Preview: `preview.html?theme=&lang=&brand=` (serve `_brand/`, or `node cards/shots.mjs`).
 
@@ -11,7 +11,7 @@ Add `--check` to fail when a copy differs from the source.
 
 - Tailwind v4: `@import '../brand/cards/cards.css' layer(components);` after tailwindcss, so utilities can still adjust a card.
 - Static pages: link the CSS, then `import { enhanceCards } from "/kiorly-cards.js"; enhanceCards();` after each render (module script, CSP-safe).
-- Brand accent: `data-kc-brand="clinic|nurse|pharmacy|lab|radiology|dental|staff"` on `<html>` or any ancestor; default is Kiorex indigo.
+- Brand accent: `data-kc-brand="clinic|nurse|pharmacy|lab|radiology|dental|staff"` on `<html>` or any ancestor; default is Kiorly indigo.
 - Theme: follows `.dark` or `data-theme="light|dark|auto"`. Font: inherited from the product.
 
 ## Pieces

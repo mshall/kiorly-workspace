@@ -4,7 +4,7 @@
 
 ## Rule of the house
 
-Only two surfaces may ever be indexed: the **Kiorly marketing site** (`kiorly.com`, `/ar/` and `/en/`) and the **Kiorex public marketplace pages** (`kiorex.com/{ar,en}/{cc}/...`). Everything else is `noindex` in three layers: HTTP header, robots meta, and `robots.txt` with `Disallow: /`: the patient app shell, ops consoles, Passport, Kiorly Home, Clinic, Pharmacy, Lab, Radiology, staff app, every API and every test host. No sitemap lists them. No page claims eRx is integrated or legally valid, and none shows prices, ratings or reviews unless real data exists.
+Only two surfaces may ever be indexed: the **Kiorly marketing site** (`kiorly.com`, `/ar/` and `/en/`) and the **Kiorly public marketplace pages** (`kiorex.com/{ar,en}/{cc}/...`). Everything else is `noindex` in three layers: HTTP header, robots meta, and `robots.txt` with `Disallow: /`: the patient app shell, ops consoles, Passport, Kiorly Home, Clinic, Pharmacy, Lab, Radiology, staff app, every API and every test host. No sitemap lists them. No page claims eRx is integrated or legally valid, and none shows prices, ratings or reviews unless real data exists.
 
 ```mermaid
 flowchart TB
@@ -25,7 +25,7 @@ Each layer fails closed on its own, so one wrong value cannot expose the test en
 
 ## Marketing-editable SEO settings (3 Dec 2026)
 
-Marketing changes SEO in the ops console, page **SEO settings** (`/seo`, both editions, EN/AR), without a deploy. Kiorex marketing (`marketing`) edits the marketplace, Kiorly marketing (`kiorly_marketing`) edits the Kiorly site, `ops_admin` reads both, `super_admin` does everything.
+Marketing changes SEO in the ops console, page **SEO settings** (`/seo`, both editions, EN/AR), without a deploy. Kiorly marketing (`marketing`) edits the marketplace, Kiorly marketing (`kiorly_marketing`) edits the Kiorly site, `ops_admin` reads both, `super_admin` does everything.
 
 | Section | What Marketing sets | Approval |
 |---|---|---|

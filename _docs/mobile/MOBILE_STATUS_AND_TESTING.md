@@ -7,11 +7,11 @@ Design: `MOBILE_APP_DESIGN.md`. Tiers: `FEATURE_TIER_MATRIX.md`. Decision: `ADR-
 ## Contents of this document
 
 1. Kiorly mobile app: design pack (20 Nov 2026)
-2. Kiorly staff app and Kiorex patient app: sync with final Radiology and Dental (1 Dec 2026)
+2. Kiorly staff app and Kiorly patient app: sync with final Radiology and Dental (1 Dec 2026)
    - Radiology, Dental and Nurse verticals in both apps (3 Dec 2026)
 3. Kiorly app: risks, open questions, legal sign-offs
 4. Kiorly Mobile: App Store / Google Play Policy Note
-5. Mobile testing guide: Kiorex (patient) and Kiorly (staff) against kx-test
+5. Mobile testing guide: Kiorly (patient) and Kiorly (staff) against kx-test
 6. Kiorly staff app: coverage matrix (module x role x capability)
 
 ---
@@ -42,7 +42,7 @@ The patient Expo app (`kiorex-platform/apps/mobile`) now has the Services screen
 
 ---
 
-## Kiorly staff app and Kiorex patient app: sync with final Radiology and Dental (1 Dec 2026)
+## Kiorly staff app and Kiorly patient app: sync with final Radiology and Dental (1 Dec 2026)
 
 _Former file: `_docs/mobile/APP_SYNC_MATRIX_2026-12-01.md`_
 
@@ -62,7 +62,7 @@ Scope: bring both Expo apps level with the final Radiology and Dental products, 
 | App | Jest | Simulator |
 |---|---|---|
 | Kiorly staff app (`com.kiorly.app`, `kiorly` main `7b7b63e`) | **599 pass, 70 suites, 0 fail** (JEST), `tsc` clean | Radiology: sign-in, home tiles, day schedule per machine, worklist, report editor with save to the API, critical results with a worded refusal (SIM-LIVE). Dental: sign-in as a second product, home tiles, chair schedule, patient chart with the odontogram (SIM-LIVE). Arabic RTL only; English, dark mode and Android NOT RUN |
-| Kiorex patient app (`kiorex-platform/apps/mobile`, main `d8bc4bd`) | **382 pass, 44 suites, 0 fail** (JEST), `tsc` clean | Imaging, My results list, report view, share sheet (SIM-FIXTURE, Arabic). The Dental patient screens (`dental/index`, flag `dental.patient_app`, launch-locked) were NOT RUN on the simulator: JEST only |
+| Kiorly patient app (`kiorex-platform/apps/mobile`, main `d8bc4bd`) | **382 pass, 44 suites, 0 fail** (JEST), `tsc` clean | Imaging, My results list, report view, share sheet (SIM-FIXTURE, Arabic). The Dental patient screens (`dental/index`, flag `dental.patient_app`, launch-locked) were NOT RUN on the simulator: JEST only |
 
 Screenshots: `screenshots-2026-12-01/` (all Arabic RTL, iPhone 17e).
 
@@ -99,14 +99,14 @@ Simulator driving notes: two taps sent back to back drop the second one, and typ
 
 ```mermaid
 flowchart LR
-  subgraph APP["Kiorex patient app"]
+  subgraph APP["Kiorly patient app"]
     I["Imaging: referrals, centres, booking"]
     R["My results: list"]
     V["Report view: text, verification code"]
     S["Share sheet"]
     W["Viewer link (review only)"]
   end
-  subgraph KX["Kiorex API"]
+  subgraph KX["Kiorly API"]
     PRX["Read-through proxy, nothing stored"]
     BK["Bookings and referrals"]
   end
@@ -123,7 +123,7 @@ flowchart LR
 
 ### Still open for the apps
 
-Real-device runs (Android, physical iPhone), store submission, the production sign-in (Kiorex Passport client, E-5), real adapters behind the patient proxy, English and dark-mode simulator passes, the large-title check on the remaining screens.
+Real-device runs (Android, physical iPhone), store submission, the production sign-in (Kiorly Passport client, E-5), real adapters behind the patient proxy, English and dark-mode simulator passes, the large-title check on the remaining screens.
 
 ---
 
@@ -138,7 +138,7 @@ flowchart LR
     D1[Dental patient] --> DB[Billing tab: GET /v1/invoices?patientRef]
     N1[Home visit round] --> NM[Medications: /nurse/mar orders, doses]
   end
-  subgraph Patient["Kiorex patient app"]
+  subgraph Patient["Kiorly patient app"]
     P1[Imaging results] -->|POST me/imaging/reports/.../images| PV[Signed https viewer link]
     P2[My dental care] --> P2a[Plan, next visit, ask for a visit]
     P3[Home visit] --> P3a[Tracking: nurse, ETA, steps]
@@ -151,7 +151,7 @@ flowchart LR
 
 Legend: **Built** = in the app with unit or screen tests; **E2E** = also covered by the hermetic Playwright flow with EN and AR screenshots; **Gap** = not in the app; **Backend** = needs backend work first.
 
-| Vertical | Capability | Kiorly staff | Kiorex patient |
+| Vertical | Capability | Kiorly staff | Kiorly patient |
 |---|---|---|---|
 | Radiology | Day schedule, technician and reporting worklists, study states | Built (1 Dec) + E2E (worklist) | n/a |
 | Radiology | Report editor, peer review, sign, release | Built (1 Dec) | n/a |
@@ -237,14 +237,14 @@ Likelihood / impact: L low, M medium, H high.
 | Q1 | KX-19 says the PWA stays primary at launch. Does the native Kiorly app ship **beside** the PWA at launch, replace it for staff, or wait? And is the audience extended to pharmacy and lab staff? | Store submission, support, KX-19 text | Native app ships beside the PWA; audience extended |
 | Q2 | **Closed 23 Nov 2026 (founder), final name Kiorly (ADR-037).** The staff app is named plain **Kiorly**; bundle id `com.kiorly.app`, scheme `kiorly://`, header `X-Kiorly-Client: kiorly/<v>` (legacy `kiorly-team/*`, `kiorly-work/*` accepted), Arabic كيورلي; repo `mshall/kiorly-work` became `mshall/kiorly-team` and is being renamed to `kiorly`. Store accounts and the Passport client registration must use the new ids (NEEDS_HUMAN); old simulator installs of `com.kiorly.work` and `com.kiorly.app` should be uninstalled | Names are hard to change after store registration | Decided (ids remain placeholders until the store accounts exist) |
 | Q3 | Apple Developer Program organization account (needs DUNS) and Google Play organization account: who creates them and when? iOS physical-device dev builds cannot start without the Apple account. | Blocks the "dev builds on physical devices first" gate for iOS | Android-first until Apple account exists |
-| Q4 | Which legal entity is the seller name on the stores (KX-19: "ideally 'Kiorex ...'")? | Apple 5.1.1(ix) | Same entity as the company account |
+| Q4 | Which legal entity is the seller name on the stores (KX-19: "ideally 'Kiorly ...'")? | Apple 5.1.1(ix) | Same entity as the company account |
 | Q5 | KX-19 reserves "Kiorly Lab Collect" and "Kiorly Pharmacy Rider" as possible later field apps. Keep them for courier/phlebotomy-only apps and use "Kiorly Clinic / Pharmacy / Lab" for any future split builds? | Naming collision (R13) | Yes |
 | Q6 | Should the Pharmacy and Lab **modules** ship OFF (flag `mobile.pharmacy|lab`) until their pilots (ADR-017: Pharmacy M13, Lab M19), or ON for early customers? | Premature exposure of unfinished products | OFF globally, ON per org in staging/pilot |
 | Q7 | Rev 2.3 P5 says home-visit booking, **execution** and safety are in every tier. The brief puts "home visits" in Clinic Pro. Confirm: safety actions (SOS, I'm OK, leave-unsafe) always Safety tier; are **depart / arrive / finish** Core (recommended, matches P5) or Pro? | Lite nurse on the road without a way to mark arrival | Core for depart/arrive/finish; Pro for route view, note, samples |
 | Q8 | "Sign docs" under Clinic Pro: which documents (referral letter, medical certificate, sick note, lab/radiology order, discharge summary)? Today only encounter finalize and uploads exist. | Scope of new backend work (P4) | Only encounter finalize + results approval in v1 |
 | Q9 | Pharmacy: `transfers` is Chain/Enterprise-only on web but the brief lists branch transfers under Pharmacy Pro. Keep Chain/Ent-only on mobile, or change the web plan? Also: keep the read-only cash **shift summary** (not POS) on mobile? | C6; plan integrity | Chain/Ent only; keep shift summary read-only |
 | Q10 | Mapping choices: `NURSE_AGENCY` = Pro-level (not Enterprise)? Lab `CHAIN` gets Enterprise controls by override only (Lab has no Enterprise)? Is `mobile.enterprise` an added key (the brief lists none)? Pharmacy/Lab `CHAIN` treated as Pro-equivalent + multi-branch? | Defaults ship with the migration | As in design §5.2 |
-| Q11 | Where are per-market plan-to-mobile policies and per-org overrides edited: extend the **Kiorex control-plane snapshot** (one super admin, same signed channel) or keep them **per product** (each owns its plans)? | Cost L vs M; single place for ops | Control-plane `entitlementPolicy`, product-local overrides for support |
+| Q11 | Where are per-market plan-to-mobile policies and per-org overrides edited: extend the **Kiorly control-plane snapshot** (one super admin, same signed channel) or keep them **per product** (each owns its plans)? | Cost L vs M; single place for ops | Control-plane `entitlementPolicy`, product-local overrides for support |
 | Q12 | May locked-feature tap counts feed sales/CRM (org-level), or stay in internal analytics only? Needed in the privacy policy. | R19 | Internal ops report only |
 | Q13 | AI scribe on phone: recording consent wording, audio retention (delete after draft approved?), and whether audio may leave the device before the clinician consents. | Legal and store privacy labels | No retention beyond the session; consent step before recording |
 | Q14 | Remote wipe vs unsynced work: admin warning then wipe (recommended), or hold the encrypted queue for N days after wipe? | R20 | Wipe wins; warn admin first |
@@ -401,11 +401,11 @@ Full text of 3.1.3(c) multi-user wording; Apple 5.1.1 demo-account text (page ex
 
 
 ### Kiorly store listing: brand colours (24 Nov 2026)
-Icon: solid Indigo `#3730A3` tile, white chevrons, coral `#E8735E` pulse line (artwork `_brand/dist/products/kiorly/expo/icon.png`, adaptive background `#3730A3`). In-app and web marks on light surfaces: Indigo `#3730A3` + Periwinkle `#818CF8` chevrons with the coral pulse; on dark/indigo surfaces white + `#A5B4FC`. Screenshots for the listing must show the light-surface header (no gradient banner) and the single language menu. Kiorex (patient app) keeps Indigo + Ocean.
+Icon: solid Indigo `#3730A3` tile, white chevrons, coral `#E8735E` pulse line (artwork `_brand/dist/products/kiorly/expo/icon.png`, adaptive background `#3730A3`). In-app and web marks on light surfaces: Indigo `#3730A3` + Periwinkle `#818CF8` chevrons with the coral pulse; on dark/indigo surfaces white + `#A5B4FC`. Screenshots for the listing must show the light-surface header (no gradient banner) and the single language menu. Kiorly (patient app) keeps Indigo + Ocean.
 
 ---
 
-## Mobile testing guide: Kiorex (patient) and Kiorly (staff) against kx-test
+## Mobile testing guide: Kiorly (patient) and Kiorly (staff) against kx-test
 
 _Former file: `_docs/guides/MOBILE_TESTING_GUIDE.md`_
 
@@ -415,7 +415,7 @@ Updated 28 Nov 2026 (after the end-to-end pass on kx-test: 311 live tests passed
 
 | App | Repo folder | Bundle / package | Scheme | Passport client |
 |---|---|---|---|---|
-| Kiorex (patients) | `kiorex-platform/apps/mobile` | `com.kiorex.app` | `kiorex://` | `kiorex-mobile` |
+| Kiorly (patients) | `kiorex-platform/apps/mobile` | `com.kiorex.app` | `kiorex://` | `kiorex-mobile` |
 | Kiorly (staff: Clinic, Nurse, Pharmacy, Lab) | `kiorly` | `com.kiorly.app` | `kiorly://` | `kiorly` |
 
 Both builds are the **kx-test profile**: every host comes from `config/env/test.env` of each app, generated from the URL registry (`node _docs/registry/emit-mobile-env.mjs --write-all`; never typed by hand). kx-test hosts follow the pattern `<service>.test.<domain>`: API `api.test.kiorex.com`, Passport `passport.test.kiorex.com`, Clinic `clinics.test.kiorly.com`, Pharmacy `pharmacies.test.kiorly.com`, Lab `labs.test.kiorly.com`, Kiorly Home `app.test.kiorly.com`. The Passport clients already accept both schemes (`kiorex://`, `kiorex-test://`, `kiorly://`, `kiorly-test://`); no change was needed there.
@@ -431,7 +431,7 @@ scripts/kx-test-otp.sh +201000001001          # waits up to 60 s for a NEW code,
 scripts/kx-test-otp.sh +201000001001 --last   # newest code of the last 20 minutes
 ```
 
-Steps: in the app tap **Continue with Kiorex Passport** (patient) or pick the product and tap **Sign in with Kiorex Passport** (staff), type the phone, tap Send code, run the script, type the digits. If Passport offers a passkey or an authenticator, choose "Skip for now".
+Steps: in the app tap **Continue with Kiorly Passport** (patient) or pick the product and tap **Sign in with Kiorly Passport** (staff), type the phone, tap Send code, run the script, type the digits. If Passport offers a passkey or an authenticator, choose "Skip for now".
 
 > **Warning** Limits (security controls, do not reset): 5 codes per phone and 20 per IP and hour. All the phones on one Wi-Fi share one IP bucket, and the automated suites also use it: if the page says "Too many requests from your network", wait an hour or test from mobile data.
 
@@ -461,14 +461,14 @@ Until then: do your iPhone-flavoured testing in the Simulator (same code, same h
 
 Push needs Firebase files and an APNs key; it stays mock (section 7 says what you can still check).
 
-### 4. What to test: Kiorex (patient)
+### 4. What to test: Kiorly (patient)
 
 Account: synthetic patient `+201000001001` (Hoda Mahmoud). Other patient demo phones are in the private register.
 
 | Area | Check | Expected on kx-test today |
 |---|---|---|
 | Sign-in | Welcome screen, language AR/EN (first launch is Arabic, RTL), Passport phone code, return to the app | works (Android emulator verified up to the Passport page; web build verified end to end) |
-| Home | greeting with the name, specialties, services tiles | works; yellow banner "Kiorex is not live in your market yet" |
+| Home | greeting with the name, specialties, services tiles | works; yellow banner "Kiorly is not live in your market yet" |
 | Search and booking | search a doctor, open the provider, pick a slot, deposit in mock mode | **blocked**: the Egypt market gate `market.eg.live` is closed until a human records the gate evidence in the Ops console (admin.test.kiorex.com, role with permission). Until then search is empty and the provider page says "awaiting approval". Founder step to unlock booking tests |
 | Appointments | upcoming, past, waitlist | "No upcoming appointments" (no booking possible yet); the demo bookings exist for other accounts |
 | Pharmacy orders / Lab bookings | list and detail | tiles read "Unavailable / awaiting approval" while the gate is closed |
@@ -486,7 +486,7 @@ Pick the product tile, sign in with Passport. Staff accounts are linked to a Pas
 
 | Persona (phone, see `e2e/kx-test/README.md`) | Product | Notes |
 |---|---|---|
-| `+201000002008` Omar Cashier | Pharmacy | not a privileged role: Home, Work, Inbox, Rx queue, expiry, customers, Growth work. **Kiorex orders show "Your role does not include this"** (orders need a privileged role) |
+| `+201000002008` Omar Cashier | Pharmacy | not a privileged role: Home, Work, Inbox, Rx queue, expiry, customers, Growth work. **Kiorly orders show "Your role does not include this"** (orders need a privileged role) |
 | `+201000002005` Omar Technologist | Lab | orders, worklist, critical values, TAT, QC; Growth says the role lacks it |
 | Pharmacy / Lab owner or pharmacist | Pharmacy, Lab | follow the Passport MFA policy, which is **OFF by default**: a phone-code session is enough. Only if Passport ops turn the policy ON for the role does the API answer **403 MFA_REQUIRED** and the app show "Two-step verification needed"; the owner then needs an authenticator enrolled. Nobody turns the policy on for testing (founder rule) |
 | Clinic / Nurse | Clinic | Passport sign-in links by phone to a Clinic staff row; the demo organisation has none for the synthetic phones, so use the **Password** method for a Clinic account you own. The real organisation Dr Ahmed Shall is live on this host: do not create, edit or delete anything there; use a throwaway account only |
@@ -523,9 +523,9 @@ The three provider web apps (Clinic, Pharmacy, Lab) share one sign-in card with 
 
 ### 10. Staff app: the full private-stack run (28 Nov 2026)
 
-Role by role coverage of the staff app is in `MOBILE_STATUS_AND_TESTING.md`. What was added: Lab result entry and second entry, Clinic Kiorex commission statement, Clinic no-show, deep link `kiorly://open/specimen:<id>`.
+Role by role coverage of the staff app is in `MOBILE_STATUS_AND_TESTING.md`. What was added: Lab result entry and second entry, Clinic Kiorly commission statement, Clinic no-show, deep link `kiorly://open/specimen:<id>`.
 
-**Private stack (never the shared ports).** `bash e2e/scripts/clinic-clone.sh`, then in `.e2e/clinic-clone` `DATABASE_URL=<any private db url> npm run build -w api`, then `REG_STAFF_WEB_PORT=8867 REG_CORS_ORIGINS=http://localhost:8867,http://127.0.0.1:8867 bash e2e/scripts/stf-stack.sh up` (tag `stf`, Passport 4860, Clinic 4862, Kiorex 4863, Pharmacy 4864, Lab 4865; own databases `stf_*`; the Clinic is built from the throw-away clone and takes its dev placeholders from `.env.example`; `SKIP_BUILD=1` reuses `dist-stf`; `down` removes everything). Passport mock code is `000000`.
+**Private stack (never the shared ports).** `bash e2e/scripts/clinic-clone.sh`, then in `.e2e/clinic-clone` `DATABASE_URL=<any private db url> npm run build -w api`, then `REG_STAFF_WEB_PORT=8867 REG_CORS_ORIGINS=http://localhost:8867,http://127.0.0.1:8867 bash e2e/scripts/stf-stack.sh up` (tag `stf`, Passport 4860, Clinic 4862, Kiorly 4863, Pharmacy 4864, Lab 4865; own databases `stf_*`; the Clinic is built from the throw-away clone and takes its dev placeholders from `.env.example`; `SKIP_BUILD=1` reuses `dist-stf`; `down` removes everything). Passport mock code is `000000`.
 
 **Web (Playwright, `kiorly/e2e-web`).** A DEV Expo server from a COPY of the app without `.env.local` (a dev server reads it even with `EXPO_NO_DOTENV=1`): `EXPO_NO_DOTENV=1 EXPO_PUBLIC_CLINIC_API=http://localhost:4862/api/v1 EXPO_PUBLIC_PHARMACY_API=http://localhost:4864/api/v1 EXPO_PUBLIC_LAB_API=http://localhost:4865/api/v1 EXPO_PUBLIC_PASSPORT_ISSUER=http://localhost:4860 npx expo start --web --port 8867 -c` (port 8867 is the one the private Passport allows; use `-c` after copying new sources, Metro served a stale route chunk otherwise). Then `LAB_API=http://localhost:4865/api/v1 WEB_URL=http://localhost:8867 npx playwright test -c lab.config.ts`, `PHARMACY_API=http://localhost:4864/api/v1 ... -c pharmacy.config.ts`, `API_URL=http://localhost:4862/api/v1 DB_NAME=stf_kiorly PSQL=~/.local/bin/psql ... -c clinic.config.ts`, `... -c edge.config.ts` (401, 403, MFA_REQUIRED, 409, 5xx, slow, offline, 300 rows, long names, double tap) and `PASSPORT_URL=http://localhost:4860 REAL_CLINIC_PORT=4862 REAL_PHARMACY_PORT=4864 REAL_LAB_PORT=4865 ... -c real.config.ts`. Always set `DB_NAME` for the Clinic specs.
 
@@ -580,8 +580,8 @@ _Former file: `_docs/guides/STAFF_APP_COVERAGE.md`_
 | Lab results: review and approve | partial (owner/`GROUP_ADMIN` only) | present | n/a (scope of practice) | n/a | n/a | Online only |
 | Home-visit rounds, arrival, SOS, nursing note | partial (Nurse edition) | partial (Nurse edition) | present | partial (dispatcher, Nurse edition) | n/a | `/clinic/rounds`, safety alerts |
 | Revenue snapshot | present | n/a | n/a | n/a | present | `/mobile/revenue/snapshot` |
-| Kiorex commission rate and settlement statement | present (NEW) | n/a | n/a | n/a | present (NEW) | `/clinic/commission`, from Revenue. The Clinic API decides (`GET /billing/kiorex-commissions/access`): finance, and admins when the organisation enables it. Read only; payouts are bank transfers only |
-| Kiorex fee statement (Growth) | present | n/a | n/a | n/a | n/a | admin level of the Growth tab |
+| Kiorly commission rate and settlement statement | present (NEW) | n/a | n/a | n/a | present (NEW) | `/clinic/commission`, from Revenue. The Clinic API decides (`GET /billing/kiorex-commissions/access`): finance, and admins when the organisation enables it. Read only; payouts are bank transfers only |
+| Kiorly fee statement (Growth) | present | n/a | n/a | n/a | n/a | admin level of the Growth tab |
 | Growth links, QR, share | present | present (own link) | n/a | n/a | n/a | Receptionist: web |
 | Collect a payment, invoices, refunds, cash close | NEEDS_HUMAN | n/a | n/a | NEEDS_HUMAN | NEEDS_HUMAN | CLN-PAY-1: collection depends on market transfer rules, transfer receipts, the CASH_TRANSFER tender treatment (LG-COM-20) and commission netting. Mock mode exists on the server, but whether staff may take money on a phone (ADR-033 says no mobile POS) is a founder decision. The outstanding balance is shown read only on the patient summary |
 | Notifications, safety alerts, acknowledge | present | present | present | partial (dispatcher alerts, Nurse edition) | n/a | Inbox, badge, alert acknowledge; push permission sheet; mock push |
@@ -595,7 +595,7 @@ _Former file: `_docs/guides/STAFF_APP_COVERAGE.md`_
 | Rx verification queue and detail | present | present | partial (read only) | present | `/pharmacy/rx` |
 | Validate, reject an Rx | present | present | n/a | present (validate screen) | Server permission `rx.validate` |
 | Run safety checks, override with reason, pharmacist sign-off, dispense (FEFO) | present | present | n/a | partial (no sign-off or override) | Sign-off is licence-bound and never overridable per tenant |
-| Kiorex orders: accept, reject, ready, out for delivery | present | present | n/a | present | Integrated organisations only; SLA countdown; online only |
+| Kiorly orders: accept, reject, ready, out for delivery | present | present | n/a | present | Integrated organisations only; SLA countdown; online only |
 | Barcode, price and stock lookup | present | present | present | present | GS1 parse, lots |
 | Receiving against a purchase order | present | present | n/a | present | Partial receipts; offline queue is out of scope (R-OFF-1) |
 | Stock count | present | present | n/a | present | Variance approval stays web |
@@ -614,7 +614,7 @@ _Former file: `_docs/guides/STAFF_APP_COVERAGE.md`_
 
 | Capability | Owner | Technologist | Receptionist | Results reviewer | Note |
 |---|---|---|---|---|---|
-| Today's orders and bookings (list, search, status) | present | present | present | present | `/lab/orders`; Kiorex bookings arrive as orders |
+| Today's orders and bookings (list, search, status) | present | present | present | present | `/lab/orders`; Kiorly bookings arrive as orders |
 | Create or edit an order or booking | web | n/a | web | n/a | Identity check, consent and price rules; NEEDS_HUMAN LAB-BOOK-1 if mobile booking is wanted |
 | Sample collection (scan, collect, custody, home round) | present | n/a | present | n/a | Offline queue out of scope |
 | Sample receipt and processing (accession, labels) | present | present | partial (labels, collect) | n/a | |
@@ -637,7 +637,7 @@ _Former file: `_docs/guides/STAFF_APP_COVERAGE.md`_
 |---|---|
 | Sign-in with Kiorex Passport (phone OTP), password for Clinic and Pharmacy, dev sign-in never in a shipped build | present |
 | Friendly `MFA_REQUIRED` (two-step verification needed) and 403 role states, 401 session expiry, 409 conflict, 5xx and network error states with retry | present (every screen goes through `ErrorState` or a product error mapper; Jest and Playwright cover them) |
-| "Not connected to Kiorex" states (commission cards, statements) | present |
+| "Not connected to Kiorly" states (commission cards, statements) | present |
 | EN and AR with RTL, dark mode, 44 px targets, accessibility labels | present |
 | No localhost hosts in a shipped build (hosts come from the URL registry profile) | present (guarded by `env-profiles.test.ts`, the kx-test bundle test and `check-no-dev-test-users.mjs`) |
 | Push permission sheet and mock token registration | present |
@@ -648,7 +648,7 @@ _Former file: `_docs/guides/STAFF_APP_COVERAGE.md`_
 ### 5. What this pass built (NEW rows above)
 
 1. **Lab result entry and second entry** (`app/(tabs)/(more)/lab/results/[specimenId].tsx`, `src/modules/lab/entry.ts`). Needs a Lab API that understands `GET /worklist?specimenId=` (additive, `kiorly-lab` commit `5548b72`): the plain list is capped at the oldest 200 processing specimens, so a busy bench could not open a recent one. An older API ignores the parameter and the screen still works for specimens inside the first 200.
-2. **Clinic Kiorex commission** (rate and settlement statement) reusing the Pharmacy and Lab cards, link from Revenue.
+2. **Clinic Kiorly commission** (rate and settlement statement) reusing the Pharmacy and Lab cards, link from Revenue.
 3. **Clinic no-show** from the schedule.
 4. **Role matrix tests** for every role of the three products.
 

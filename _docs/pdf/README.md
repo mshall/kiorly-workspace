@@ -1,4 +1,4 @@
-# Kiorex document PDF builder (`_docs/pdf`)
+# Kiorly document PDF builder (`_docs/pdf`)
 
 ## Handbook PDFs (current set, Rev 3.0)
 
@@ -81,7 +81,7 @@ A document whose source is missing is skipped with a clear message (`SKIP KX-24 
 1. Put the Markdown at `_docs/rev23/KX-NN_Name.md` (or `_docs/`).
 2. Add an entry to `docs.manifest.json`:
    - `code` (`KX-25`), `file` (Drive base name, `KX-25_Something`, becomes `<file>.pdf`), `title`, `subtitle` (cover line)
-   - `family`: `platform` (Kiorex, indigo), `clinic` (ocean), `pharmacy` (green), `lab` (violet), `nurse` (rose), `business` (coral accents on indigo). Colours and logo lockup are defined once under `families`.
+   - `family`: `platform` (Kiorly, indigo), `clinic` (ocean), `pharmacy` (green), `lab` (violet), `nurse` (rose), `business` (coral accents on indigo). Colours and logo lockup are defined once under `families`.
    - `group` (cover eyebrow) and `sources` (first existing path wins, relative to the repo root).
 3. `node build.mjs --doc KX-25`, open the PDF, check `build-report.json` for warnings.
 

@@ -8,7 +8,7 @@ Counts: IMPLEMENTED_UNVERIFIED 6, MISSING 16, PARTIAL 7
 
 | ID | Wave | Capability | Status | Notes |
 |---|---|---|---|---|
-| SMT-01 | 1 | Canonical practitioner identity registry | MISSING | Kiorex Provider rows are marketplace listing projections keyed by Kiorly listing id; no cross-product practitioner record or licence identifiers |
+| SMT-01 | 1 | Canonical practitioner identity registry | MISSING | Kiorly Provider rows are marketplace listing projections keyed by Kiorly listing id; no cross-product practitioner record or licence identifiers |
 | SMT-02 | 1 | Canonical facility / branch identity registry | MISSING | facilityRef on surgical rows is an opaque string; no facility record |
 | SMT-03 | 1 | Duplicate provider resolution (candidates, merge, unmerge) | MISSING |  |
 | SMT-04 | 1 | Practitioner-facility affiliation with counterparty approval and lifecycle | MISSING |  |
@@ -40,7 +40,7 @@ Counts: IMPLEMENTED_UNVERIFIED 6, MISSING 16, PARTIAL 7
 
 ## Ownership (no Engine 51, no new vertical)
 
-- Identity registry, affiliations, privileges: Kiorex platform, extending E09 Provider Onboarding and E04 Organization; products keep their own records and map to the canonical id.
+- Identity registry, affiliations, privileges: Kiorly platform, extending E09 Provider Onboarding and E04 Organization; products keep their own records and map to the canonical id.
 - Eligibility: one evaluator in the platform, reusing the `@kiorex/engines` surgical readiness and credential expiry modules.
 - Fee entitlement and reconciliation: E31, E32, E35. No second ledger.
 

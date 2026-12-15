@@ -28,7 +28,7 @@ With every flag off, the legacy paths behave exactly as before. The full integra
 
 Authoritative ownership: the attempt history is owned by WS2. The PaymentIntent lifecycle is owned by PayService; the orchestrator only adds attempts and routing. The ledger keeps one book per operating model:
 - MARKETPLACE: the existing accounts.
-- STANDALONE: `STANDALONE:<merchant>:*`, the merchant's own record. It is never paid out by Kiorex and carries no commission.
+- STANDALONE: `STANDALONE:<merchant>:*`, the merchant's own record. It is never paid out by Kiorly and carries no commission.
 - SAAS: `SAAS:<tenant>:*`.
 
 ## 3. Control plane
@@ -91,7 +91,7 @@ Error codes added for WS1's OpenAPI: FEATURE_DISABLED (404), IDEMPOTENCY_KEY_REQ
 4. A second super admin approves it.
 5. For LIVE, also approve INTEGRATION_MODES for the adapter's key (two people).
 
-No product, booking, order or ledger change is needed. The synthetic provider (`adapter: synthetic`, SIMULATED only) is the reference implementation. WS1's `@kiorex/pay-contract/reference` is the shared one.
+No product, booking, order or ledger change is needed. The synthetic provider (`adapter: synthetic`, SIMULATED only) is the reference implementation. WS1's `@kiorly/pay-contract/reference` is the shared one.
 
 ## 7. Second Egypt provider: Kashier (step 9)
 
@@ -142,7 +142,7 @@ Known limit: for a PATIENT-owned token the product supplies the owner reference.
 
 **Threat 6 (T-I3): no medical data reaches a provider.** `pay/provider-bound.ts` holds two allow-lists.
 - Port allow-list: the only fields an adapter may receive, per operation (createCheckout, refund, capture, void, status, chargeToken). Every value must be an opaque reference (no spaces), an amount, a currency or an enumerated code. `providerBound()` wraps every adapter that the PSP factory and the control-plane registry return. Any other field, or free text in an allowed field, is refused with `PROVIDER_FIELD_NOT_ALLOWED` before adapter code runs, and the error never repeats the value.
-- Wire allow-list: the only body, form and query keys each vendor request may carry (Paymob, Fawry, Stripe, the neutral gateway used by card, Kiorex Pay and InstaPay, and Kashier). Name, description, person and reason fields may hold only fixed labels such as "Kiorex payment" or `refund <id>`.
+- Wire allow-list: the only body, form and query keys each vendor request may carry (Paymob, Fawry, Stripe, the neutral gateway used by card, Kiorly Pay and InstaPay, and Kashier). Name, description, person and reason fields may hold only fixed labels such as "Kiorly payment" or `refund <id>`.
 - CI test `provider-bound.unit.spec.ts` covers every adapter through a recording transport, with clinical text planted in every input:
   - nothing planted reaches the wire, and every key is in the allow-list;
   - a control case shows the test catches a leaky adapter;

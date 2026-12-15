@@ -108,7 +108,7 @@ The pages were located but could not be opened. Each needs a person to read it, 
 | Technical payment aggregators and payment facilitators regulations (PDF; the bank approves sub-merchants; caps to be checked) | [PDF](https://www.cbe.org.eg/-/media/project/cbe/listing/circulars/payments-regulations/technical-payment-aggregators-payment-facilitators-regulations_en_pos.pdf) | OFFICIAL-UNCLEAR |
 | News, 1 Sep 2025: governance and fit-and-proper rules | [news](https://www.cbe.org.eg/en/news-publications/news/2025/09/01/13/10/payment-system-operators-and-payment-service-providers) | OFFICIAL-UNCLEAR |
 
-Relevance: any model where Kiorex collects for providers or splits payments may fall under these rules. Counsel decides (D17, G23). Until then, the direct merchant settlement model applies.
+Relevance: any model where Kiorly collects for providers or splits payments may fall under these rules. Counsel decides (D17, G23). Until then, the direct merchant settlement model applies.
 
 ## 3. Actions, grouped (mandate section 43)
 
@@ -119,7 +119,7 @@ Relevance: any model where Kiorex collects for providers or splits payments may 
 4. Decide the merchant model per country (who is merchant of record) and the operating models to launch. This feeds counsel and PCI (D17, D22).
 5. Approve RPO 15 minutes and RTO 4 hours, and name the alert owners (D26).
 6. Verify the Huawei Cloud Egypt region, the DEW/CSMS/KMS availability, the CSMS endpoint host, and the IAM action and event names (D24).
-7. Decide FD-R05: whether imaging is paid through the Kiorex marketplace (Radiology model B). Until then only the radiology centre's own payments (model A) exist (D31).
+7. Decide FD-R05: whether imaging is paid through the Kiorly marketplace (Radiology model B). Until then only the radiology centre's own payments (model A) exist (D31).
 8. ~~Decide whether Kiorly finance staff (`kiorly_finance`) get Control Center access (D32).~~ **Decided 8 Dec 2026:** holders = platform Super admin, Founder, Co-Founders. Eng may wire RBAC; no live Pay.
 
 ### B. Needs provider support
@@ -131,15 +131,15 @@ Relevance: any model where Kiorex collects for providers or splits payments may 
 6. Paymob: written confirmation that Quick Payments (Apple Pay, Google Pay) integration ids are sent in the intention like other ids, and the native mobile SDK documentation (D14, D34).
 
 ### C. Needs company registration
-1. Production merchant accounts. For Paymob, follow the nine steps in 2.1. For Kashier, the commercial register and tax card. Doctors as licensed professionals may apply without them, which applies to clinics, not to Kiorex.
-2. Kiorex legal entity data in the Pay control plane: legal name in English and Arabic, tax registration, and whether commission invoices carry VAT (D29, D28).
+1. Production merchant accounts. For Paymob, follow the nine steps in 2.1. For Kashier, the commercial register and tax card. Doctors as licensed professionals may apply without them, which applies to clinics, not to Kiorly.
+2. Kiorly legal entity data in the Pay control plane: legal name in English and Arabic, tax registration, and whether commission invoices carry VAT (D29, D28).
 3. The payout bank and its IPN and payout file specification (D13).
 4. Apply the `payment_secrets` IaC (paid) and put production values in the `prod` store (D25).
 
 ### D. Needs legal or regulatory approval
 1. Counsel and CBE: the funds flow, aggregation, sub-merchants, payouts and stored value, reading the CBE pages in 2.7 (D17). **Gate D stays open until this is approved and a real sandbox run passes.**
 2. The SAQ or ROC requirement from the acquirer or a QSA, in writing; an ASV contract if scans are required (D22, D27).
-3. Optional: a tax adviser's view on Kiorex's own B2B commission invoices (D30). No tax-authority integration (ADR-011).
+3. Optional: a tax adviser's view on Kiorly's own B2B commission invoices (D30). No tax-authority integration (ADR-011).
 
 ### E. Immediately before production
 1. Fees, refund windows, capture policy and 3-D Secure policy per provider account (D08, D09). Fraud calibration (D16).

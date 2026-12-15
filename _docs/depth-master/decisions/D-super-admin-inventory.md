@@ -20,9 +20,9 @@ Evidence: `apps/ops/src/lib/edition.ts`, workspace `service-url-registry.yaml`.
 | `platform_owner` | — | global | NEW break-glass |
 | `marketplace_super_admin` | — | marketplace | NEW |
 | `business_super_admin` | — | business | NEW |
-| `ops_admin`, `support`, `growth_admin`, `marketing`, `sales`, `pricing_publisher` | kiorex | marketplace | Broad/scoped as today |
-| `finance`, `legal`, `hr` | kiorex | global *(shared governance)* or marketplace | Confirm: finance often Pay → global |
-| Identity stewards | kiorex | global | Registry |
+| `ops_admin`, `support`, `growth_admin`, `marketing`, `sales`, `pricing_publisher` | kiorly | marketplace | Broad/scoped as today |
+| `finance`, `legal`, `hr` | kiorly | global *(shared governance)* or marketplace | Confirm: finance often Pay → global |
+| Identity stewards | kiorly | global | Registry |
 | `kiorly_*` | kiorly | business | ADR-062 family |
 
 ## 3. Ops nav → workspace (initial)
