@@ -1,9 +1,10 @@
 # 104-case Acceptance Evidence Register — Control Center Final Enterprise
 
 **Programme:** Kiorly Control Center Final Enterprise (Workstream F — qualification evidence).  
-**Authority:** [`ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md`](./ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md) (A–Z, IDP-A..L); Account `config/identity-k-suite.json` (K01–K20); Marketplace [#273](https://github.com/mshall/kiorly-marketplace/pull/273) / [#274](https://github.com/mshall/kiorly-marketplace/pull/274) / [#275](https://github.com/mshall/kiorly-marketplace/pull/275) (CMS-AT / COM-AT / PROV-AT).  
-**Verified:** 15 Dec 2026 ~02:16 Asia/Qatar (UTC+3) via `gh pr view` / `gh run list` / tip SHAs.  
-**Rule:** evidence labels only — `BUILT`, `FIXTURE_TESTED`, `INTEGRATION_TESTED`, `LOCAL_E2E_TESTED`, `DEPLOYED`, `ENABLED`, `UNVERIFIED`, `BLOCKED_FOUNDER`. **Never invent PASS** for hosted / CDN / live. Mapping ≠ PASS. Tip Deploy ≠ `SIGNED_IN_VERIFIED` / `PRODUCTION_QUALIFIED` / programme 9.9. Use tip-`DEPLOYED_TEST` **only** when Deploy to kx-test is **SUCCESS** for that tip SHA.
+**Authority:** [`CANONICAL_ACCEPTANCE_MANIFEST_R10_2026-12-15.yaml`](./CANONICAL_ACCEPTANCE_MANIFEST_R10_2026-12-15.yaml) (R10 restored 150-case programme: 104 + BIZ-AT + VALUE-AT); [`ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md`](./ACCEPTANCE_AZ_IDP_CANONICAL_2026-12-14.md) (A–Z, IDP-A..L); Account `config/identity-k-suite.json` (K01–K20); Marketplace [#273](https://github.com/mshall/kiorly-marketplace/pull/273) / [#274](https://github.com/mshall/kiorly-marketplace/pull/274) / [#275](https://github.com/mshall/kiorly-marketplace/pull/275) (CMS/COM/PROV fixtures). Findings: [`R10_FINDINGS_REGISTER_2026-12-15.md`](./R10_FINDINGS_REGISTER_2026-12-15.md).  
+**Verified:** 15 Dec 2026 ~03:40 Asia/Dubai via `gh` tip SHAs + R10-07 definition restore.  
+**R10-07 note:** drifted COM-AT08/09/10, PROV-AT01/05/13, CMS-AT12 titles restored to Master Directive meanings; prior fixture claims moved to **`REG-*`** (tests not deleted).  
+**Rule:** evidence labels only — `BUILT`, `FIXTURE_TESTED`, `INTEGRATION_TESTED`, `LOCAL_E2E_TESTED`, `DEPLOYED`, `ENABLED`, `UNVERIFIED`, `BLOCKED_FOUNDER`, `NOT_STARTED`. **Never invent PASS** for hosted / CDN / live. Mapping ≠ PASS. Tip Deploy ≠ `SIGNED_IN_VERIFIED` / `PRODUCTION_QUALIFIED` / programme 9.9. Use tip-`DEPLOYED_TEST` **only** when Deploy to kx-test is **SUCCESS** for that tip SHA.
 
 ## Tip ledger (this refresh)
 
@@ -25,9 +26,11 @@
 | IDP-A..L | 12 | mix `BUILT` / `FIXTURE_TESTED` / `INTEGRATION_TESTED` / `UNVERIFIED` | **0 / 12** |
 | K01–K20 | 20 | local map `FIXTURE_TESTED` or N/A; AWS TEST **`UNVERIFIED`** | **0 / 20** |
 | CMS-AT | 12 | mostly `FIXTURE_TESTED` / `INTEGRATION_TESTED` on tip; AT06–08 **`UNVERIFIED`** | **0 hosted CDN PASS** |
-| COM-AT | 18 | `BUILT` / `FIXTURE_TESTED` on tip lineage (#274 **MERGED**); tip-`DEPLOYED_TEST` | **0 tip-DEPLOYED** |
-| PROV-AT | 16 | `BUILT` / `FIXTURE_TESTED` / `INTEGRATION_TESTED` on tip lineage (#275+#277 **MERGED**); tip-`DEPLOYED_TEST` | **0 tip-DEPLOYED** |
-| **Total** | **104** | — | **Do not claim programme complete** |
+| COM-AT | 18 | Canonical defs restored (R10-07); catalogue panels = `REG-*` only; lifecycle cases `NOT_STARTED` | **0 hosted PASS** |
+| PROV-AT | 16 | Canonical defs restored (R10-07); prior fixture/int = `REG-*` where drifted; several `NOT_STARTED` | **0 hosted PASS** |
+| BIZ-AT | 30 | Documented in R10 manifest | **0 / 30** |
+| VALUE-AT | 16 | Documented in R10 manifest | **0 / 16** |
+| **Total canonical** | **150** | — | **Do not claim programme complete / 9.9** |
 
 Genuine founder residuals: [`FOUNDER_ACTION_REGISTER_2026-12-14.md`](./FOUNDER_ACTION_REGISTER_2026-12-14.md) (updated this refresh).
 
@@ -136,7 +139,7 @@ Source: `kiorly-account` `config/identity-k-suite.json` @ tip `e03235c8`. **`aws
 | CMS-AT09 | Ops-summary real pipeline counts (no fabricated traffic) | `FIXTURE_TESTED` (ops vitest) + tip-`DEPLOYED` code | #273 ops hubs + `GET …/cms/ops-summary` | Flag OFF — UI not `ENABLED` |
 | CMS-AT10 | Product surface ABAC (`FORBIDDEN_SURFACE`) | `FIXTURE_TESTED` + `INTEGRATION_TESTED` | unit AT02/AT10; int AT03/AT10; #273 | — |
 | CMS-AT11 | Shared / Global Content Governance (legal/break-glass, not product supers) | `FIXTURE_TESTED` | unit shared-surface cases under AT02/AT10; #273 | — |
-| CMS-AT12 | Publish flag OFF by default | `FIXTURE_TESTED` + tip-`DEPLOYED` | int “OFF by default”; env key named | Founder enable = `BLOCKED_FOUNDER` (FA-16) |
+| CMS-AT12 | **Canonical:** SEO, localization, responsive rendering and accessibility are verified | `NOT_STARTED` (definition restored R10-07) | See [`CANONICAL_ACCEPTANCE_MANIFEST_R10_2026-12-15.yaml`](./CANONICAL_ACCEPTANCE_MANIFEST_R10_2026-12-15.yaml) | Prior “flag OFF” fixture preserved as **`REG-CMS-AT12-FLAG-OFF`** (not a substitute for CMS-AT12) |
 
 ---
 
@@ -154,9 +157,9 @@ Source: `kiorly-account` `config/identity-k-suite.json` @ tip `e03235c8`. **`aws
 | COM-AT05 | Billing Cycles (COM-05) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 | same |
 | COM-AT06 | Discounts / Promotions (COM-06) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 offers | same |
 | COM-AT07 | Trials (COM-07) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 commercial-simulate | same |
-| COM-AT08 | Subscriptions (COM-08) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 | same |
-| COM-AT09 | Enterprise Contracts (COM-09) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 | same |
-| COM-AT10 | Simulator (COM-10) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 | same |
+| COM-AT08 | **Canonical:** Pause a package for new sales while existing subscribers remain operational | `NOT_STARTED` (definition restored R10-07) | Manifest R10 | Prior catalogue panel COM-08 → **`REG-COM-AT08-PANEL-SUBSCRIPTIONS`** |
+| COM-AT09 | **Canonical:** Resume new sales | `NOT_STARTED` (definition restored R10-07) | Manifest R10 | Prior panel COM-09 → **`REG-COM-AT09-PANEL-ENTERPRISE`** |
+| COM-AT10 | **Canonical:** Retire a package without deleting historical contracts | `NOT_STARTED` (definition restored R10-07) | Manifest R10 | Prior panel COM-10 → **`REG-COM-AT10-PANEL-SIMULATOR`** |
 | COM-AT11 | Scheduled Changes (COM-11) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 | same |
 | COM-AT12 | Approvals (COM-12) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 StepUp approve path reused | same |
 | COM-AT13 | Analytics (COM-13) | `BUILT` / catalogue `FIXTURE_TESTED` | #274 | same |
@@ -174,11 +177,11 @@ Source: `kiorly-account` `config/identity-k-suite.json` @ tip `e03235c8`. **`aws
 
 | ID | Title | Status | Artefact / PR refs | Residual |
 |---|---|---|---|---|
-| PROV-AT01 | Flag OFF by default (env key named) | `FIXTURE_TESTED` | unit AT01; int AT11; #275 | Founder/ops enable after sign-off |
+| PROV-AT01 | **Canonical:** Register an unconverted prospect | `NOT_STARTED` (definition restored R10-07) | Manifest R10 | Prior flag-OFF fixture → **`REG-PROV-AT01-FLAG-OFF`** |
 | PROV-AT02 | Capabilities split CRM/commercial/compliance/bulk; marketplace empty | `FIXTURE_TESTED` | unit AT02; #275 | tip Deploy SUCCESS (nav wired via #277) |
 | PROV-AT03 | `ACTIVITY_UNKNOWN` when login + usage sources unavailable | `FIXTURE_TESTED` | unit AT03; #275 | Login SoR wiring (FA-18) |
 | PROV-AT04 | Separates `lastLogin` vs `lastMeaningfulUsage`; never invents login | `FIXTURE_TESTED` | unit AT04; #275 | Login SoR (FA-18) |
-| PROV-AT05 | Six independent status dimensions | `FIXTURE_TESTED` | unit AT05; #275 | tip Deploy SUCCESS |
+| PROV-AT05 | **Canonical:** Convert a trial into a paid synthetic subscription | `NOT_STARTED` (definition restored R10-07) | Manifest R10 | Prior six-dims fixture → **`REG-PROV-AT05-SIX-DIMS`** |
 | PROV-AT06 | Health score = OB-36 only (null when unevaluated) | `FIXTURE_TESTED` | unit AT06; #275 | tip Deploy SUCCESS |
 | PROV-AT07 | Server-side filter + pagination | `FIXTURE_TESTED` | unit AT07; #275 | tip Deploy SUCCESS |
 | PROV-AT08 | Permission-gated 360 tabs | `FIXTURE_TESTED` | unit AT08; #275 | tip Deploy SUCCESS |
@@ -186,7 +189,7 @@ Source: `kiorly-account` `config/identity-k-suite.json` @ tip `e03235c8`. **`aws
 | PROV-AT10 | Stale meaningful usage → STALE/INACTIVE | `FIXTURE_TESTED` | unit AT10; #275 | tip Deploy SUCCESS |
 | PROV-AT11 | HTTP OFF → `403 FEATURE_DISABLED` | `INTEGRATION_TESTED` | int AT11; #275 | tip Deploy SUCCESS |
 | PROV-AT12 | Business seats list; EG-only never sees SA org | `INTEGRATION_TESTED` | int AT12; #275 | tip Deploy SUCCESS |
-| PROV-AT13 | Out-of-scope profile → `404` + audited deny | `INTEGRATION_TESTED` | int AT13; #275 | tip Deploy SUCCESS |
+| PROV-AT13 | **Canonical:** Create an automated inactive-customer follow-up task without duplication | `NOT_STARTED` (definition restored R10-07) | Manifest R10 | Prior scope-deny int → **`REG-PROV-AT13-SCOPE-DENY`** |
 | PROV-AT14 | `ACTIVITY_UNKNOWN` for lastLogin when source unavailable | `INTEGRATION_TESTED` | int AT14; #275 | Login SoR (FA-18) |
 | PROV-AT15 | Marketplace seats denied; activity filter server-side | `INTEGRATION_TESTED` | int AT15; #275 | tip Deploy SUCCESS |
 | PROV-AT16 | Governed bulk forbids financial; `ASSIGN_OWNER` in scope | `INTEGRATION_TESTED` | int AT16; #275 | tip Deploy SUCCESS |
