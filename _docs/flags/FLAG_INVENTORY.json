@@ -333,8 +333,7 @@
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "",
-   "legacyKey": "kiorex.marketplace"
+   "dependsOn": ""
   },
   {
    "flag": "kiorly.pay_deposits",
@@ -349,8 +348,7 @@
    "testEnv": "KEEP_OFF",
    "reason": "Money path: needs a real PSP or provider credentials; providers stay mock in test.",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "kiorly.marketplace",
-   "legacyKey": "kiorex.pay_deposits"
+   "dependsOn": "kiorly.marketplace"
   },
   {
    "flag": "kiorly.reviews",
@@ -365,8 +363,7 @@
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "kiorly.marketplace",
-   "legacyKey": "kiorex.reviews"
+   "dependsOn": "kiorly.marketplace"
   },
   {
    "flag": "kiorly.family_accounts",
@@ -381,8 +378,7 @@
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "",
-   "legacyKey": "kiorex.family_accounts"
+   "dependsOn": ""
   },
   {
    "flag": "kiorly.record_vault",
@@ -397,8 +393,7 @@
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "",
-   "legacyKey": "kiorex.record_vault"
+   "dependsOn": ""
   },
   {
    "flag": "kiorly.whatsapp_booking",
@@ -413,8 +408,7 @@
    "testEnv": "KEEP_OFF",
    "reason": "Needs a real SMS, email, WhatsApp or push provider account and approved templates; providers stay mock.",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "kiorly.marketplace",
-   "legacyKey": "kiorex.whatsapp_booking"
+   "dependsOn": "kiorly.marketplace"
   },
   {
    "flag": "kiorly.sponsored_listings",
@@ -429,8 +423,7 @@
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Marketing area of the Ops console (Flags page, same service)",
-   "dependsOn": "kiorly.marketplace",
-   "legacyKey": "kiorex.sponsored_listings"
+   "dependsOn": "kiorly.marketplace"
   },
   {
    "flag": "kiorly.pharmacy_orders",
@@ -445,8 +438,7 @@
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Merchant-of-record + counsel memo (Q5). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "pharmacy.kiorex_orders",
-   "legacyKey": "kiorex.pharmacy_orders"
+   "dependsOn": "pharmacy.kiorex_orders"
   },
   {
    "flag": "kiorly.lab_bookings",
@@ -461,8 +453,7 @@
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Counsel memo. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "lab.kiorex_bookings",
-   "legacyKey": "kiorex.lab_bookings"
+   "dependsOn": "lab.kiorex_bookings"
   },
   {
    "flag": "kiorly.telemedicine",
@@ -477,8 +468,7 @@
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Clinical governance sign-off. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "",
-   "legacyKey": "kiorex.telemedicine"
+   "dependsOn": ""
   },
   {
    "flag": "kiorly.ai_navigation",
@@ -493,8 +483,7 @@
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Clinical evaluation (KX11). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "",
-   "legacyKey": "kiorex.ai_navigation"
+   "dependsOn": ""
   },
   {
    "flag": "account.passkeys",
@@ -854,8 +843,7 @@
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: GHV1 + GHV2. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "clinic.home_visits",
-   "legacyKey": "kiorex.home_visits"
+   "dependsOn": "clinic.home_visits"
   },
   {
    "flag": "kiorly.category.physiotherapy",
@@ -870,8 +858,7 @@
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: GPR1. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "",
-   "legacyKey": "kiorex.category.physiotherapy"
+   "dependsOn": ""
   },
   {
    "flag": "kiorly.category.nursing",
@@ -886,8 +873,7 @@
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "kiorly.home_visits,nurse.edition",
-   "legacyKey": "kiorex.category.nursing"
+   "dependsOn": "kiorly.home_visits,nurse.edition"
   },
   {
    "flag": "kiorly.visit_tracking",
@@ -902,8 +888,7 @@
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "kiorly.home_visits",
-   "legacyKey": "kiorex.visit_tracking"
+   "dependsOn": "kiorly.home_visits"
   },
   {
    "flag": "growth.provider_links",
@@ -1083,8 +1068,7 @@
    "testEnv": "KEEP_OFF",
    "reason": "Needs a real SMS, email, WhatsApp or push provider account and approved templates; providers stay mock. Also launch-locked (gate: Meta approval + consent copy + clinical-safety review (NEEDS_HUMAN)).",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "kiorly.whatsapp_booking",
-   "legacyKey": "kiorex.whatsapp_ai_assistant"
+   "dependsOn": "kiorly.whatsapp_booking"
   },
   {
    "flag": "growth.experiments",
@@ -1879,8 +1863,7 @@
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "",
-   "legacyKey": "kiorex.health_passport"
+   "dependsOn": ""
   },
   {
    "flag": "kiorly.comms_ingress",
@@ -1895,8 +1878,7 @@
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: ADR-101 cut-over: shadow-mode parity report for the product, provider go-live of the routed channels in the hub, founder approval (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "",
-   "legacyKey": "kiorex.comms_ingress"
+   "dependsOn": ""
   },
   {
    "flag": "clinic.comms_via_hub",
@@ -2121,8 +2103,7 @@
    "testEnv": "KEEP_OFF",
    "reason": "Needs a real SMS, email, WhatsApp or push provider account and approved templates; providers stay mock. Also launch-locked (gate: ADR-101 cut-over: shadow-mode parity report for the product, provider go-live of the routed channels in the hub, founder approval (NEEDS_HUMAN); real Web Push needs a VAPID key pair in the secret store).",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "kiorly.comms_ingress",
-   "legacyKey": "kiorex.comms_web_push"
+   "dependsOn": "kiorly.comms_ingress"
   },
   {
    "flag": "kiorly.lab_identity_events",
@@ -2137,8 +2118,7 @@
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: G-P1-07: PDPL counsel on cross-product identity events, lab.identity_events on at the Lab, ops review of held results staffed (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "",
-   "legacyKey": "kiorex.lab_identity_events"
+   "dependsOn": ""
   },
   {
    "flag": "account.otp_via_hub",
@@ -3008,8 +2988,7 @@
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org); org admin sees org-scope flags",
-   "dependsOn": "",
-   "legacyKey": "kiorex.patient_plan_acceptance"
+   "dependsOn": ""
   },
   {
    "flag": "kiorly.vertical_grant_verify",
@@ -3024,8 +3003,7 @@
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "",
-   "legacyKey": "kiorex.vertical_grant_verify"
+   "dependsOn": ""
   },
   {
    "flag": "kiorly.vertical_events",
@@ -3040,8 +3018,7 @@
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "",
-   "legacyKey": "kiorex.vertical_events"
+   "dependsOn": ""
   },
   {
    "flag": "dental.vertical_events",
@@ -3116,8 +3093,7 @@
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "",
-   "legacyKey": "kiorex.survey_page"
+   "dependsOn": ""
   },
   {
    "flag": "kiorly.patient_feedback",
@@ -3132,8 +3108,7 @@
    "testEnv": "ON",
    "reason": "Default ON (not launch-locked); no gate, key or provider needed. Verify the live value in the control plane.",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "",
-   "legacyKey": "kiorex.patient_feedback"
+   "dependsOn": ""
   },
   {
    "flag": "kiorly.review_ai_moderation",
@@ -3148,8 +3123,7 @@
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder rule: AI features stay OFF until the founder approves each one (clinical AI OFF by default); enabled only through a Kiorex snapshot with the gate recorded (contracts 1.70.1, verification report 4 Dec 2026). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "kiorly.patient_feedback",
-   "legacyKey": "kiorex.review_ai_moderation"
+   "dependsOn": "kiorly.patient_feedback"
   },
   {
    "flag": "kiorly.patient_reliability",
@@ -3164,8 +3138,7 @@
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: GREL1: counsel review (Egypt data protection law 151/2020, medical ethics) before production. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "kiorly.marketplace",
-   "legacyKey": "kiorex.patient_reliability"
+   "dependsOn": "kiorly.marketplace"
   },
   {
    "flag": "kiorly.valued_patient_badge",
@@ -3180,8 +3153,7 @@
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: GREL1: counsel review (Egypt data protection law 151/2020, medical ethics) before production. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "kiorly.patient_reliability",
-   "legacyKey": "kiorex.valued_patient_badge"
+   "dependsOn": "kiorly.patient_reliability"
   },
   {
    "flag": "kiorly.reliability_deposit_rule",
@@ -3196,8 +3168,7 @@
    "testEnv": "KEEP_OFF",
    "reason": "Money path: needs a real PSP or provider credentials; providers stay mock in test. Also launch-locked (gate: GREL1 counsel review + GREL2 founder sign-off of the threshold and amount).",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "kiorly.patient_reliability,kiorly.pay_deposits",
-   "legacyKey": "kiorex.reliability_deposit_rule"
+   "dependsOn": "kiorly.patient_reliability,kiorly.pay_deposits"
   },
   {
    "flag": "dental.data_requests",
@@ -3932,8 +3903,7 @@
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder: a real document-reading provider (OB-07, OB-39) or an explicit decision to show the FIXTURE in a test environment; its answer is never a verification. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "",
-   "legacyKey": "kiorex.onboarding_document_intelligence"
+   "dependsOn": ""
   },
   {
    "flag": "kiorly.onboarding_whatsapp",
@@ -3948,8 +3918,7 @@
    "testEnv": "KEEP_OFF",
    "reason": "Needs a real SMS, email, WhatsApp or push provider account and approved templates; providers stay mock. Also launch-locked (gate: Founder: approved Meta templates for the onboarding updates and the opt-in wording (OB-12); sends only to an opt-in recorded by Kiorex, through the MessagingHub).",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "",
-   "legacyKey": "kiorex.onboarding_whatsapp"
+   "dependsOn": ""
   },
   {
    "flag": "clinic.credential_expiry_v2",
@@ -4054,8 +4023,7 @@
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder: the applicant portal (OB-14) is reviewed (Arabic, accessibility, document upload with malware scan) before providers use it. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "",
-   "legacyKey": "kiorex.provider_applicant_portal"
+   "dependsOn": ""
   },
   {
    "flag": "kiorly.onboarding_ai_consultant",
@@ -4070,8 +4038,7 @@
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: OB-35: counsel and founder approve the non-clinical AI consultant (recommendations only, approved models, PHI guard). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "kiorly.provider_applicant_portal",
-   "legacyKey": "kiorex.onboarding_ai_consultant"
+   "dependsOn": "kiorly.provider_applicant_portal"
   },
   {
    "flag": "patients.marketplace_acquisition",
@@ -4101,8 +4068,7 @@
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: ADR-110: same counsel + pilot gate as patients.marketplace_acquisition (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "patients.marketplace_acquisition",
-   "legacyKey": "kiorex.patient_acquisition_activation"
+   "dependsOn": "patients.marketplace_acquisition"
   },
   {
    "flag": "kiorly.patient_insurance",
@@ -4117,8 +4083,7 @@
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder: PDPL review for membership identifiers; coverage estimates never shown as payer approval; OCR vendor approved before card capture (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "",
-   "legacyKey": "kiorex.patient_insurance"
+   "dependsOn": ""
   },
   {
    "flag": "kiorly.insurance_control_center",
@@ -4133,8 +4098,7 @@
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Founder: ops trained on partner lifecycle honesty (no LIVE without sandbox evidence); secret refs only. Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "",
-   "legacyKey": "kiorex.insurance_control_center"
+   "dependsOn": ""
   },
   {
    "flag": "kiorly.surgical_care",
@@ -4149,8 +4113,7 @@
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Surgical Care: clinical governance + Egypt healthcare advertising/tourism counsel + synthetic pilot rehearsal (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "kiorly.marketplace",
-   "legacyKey": "kiorex.surgical_care"
+   "dependsOn": "kiorly.marketplace"
   },
   {
    "flag": "kiorly.surgical_travel",
@@ -4165,8 +4128,7 @@
    "testEnv": "KEEP_OFF",
    "reason": "Launch-locked, gate: Surgical travel: partner contracts + tourism licensing review + MANUAL mode ops rehearsal before any sandbox partner (NEEDS_HUMAN). Recorded human evidence is required; none may be invented (Gates D/F/G stay closed).",
    "toggle": "Kiorex marketplace (super_admin, admin.<env>.kiorex.com): Super Admin / Ops Flags page (global, market, org)",
-   "dependsOn": "kiorly.surgical_care",
-   "legacyKey": "kiorex.surgical_travel"
+   "dependsOn": "kiorly.surgical_care"
   },
   {
    "flag": "JOBS_ENABLED",

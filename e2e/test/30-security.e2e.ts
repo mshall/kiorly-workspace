@@ -335,7 +335,7 @@ describe.skipIf(!ON)('30. security (production-mode boot, throw-away databases)'
       for (const p of ['/api/v1/dev/messaging/inbound', '/api/v1/dev/channels/whatsapp/conversation', '/api/v1/dev/payments', '/api/v1/dev/samples']) expect((await get(KIOREX + p)).status, p).toBe(404);
       expect(Number((await q('kiorex_platform', `select count(*)::int c from "FlagGateEvidence" where "gateId" like 'DEV-TEST-FIXTURE%'`))[0].c)).toBe(0);
       const flags = (await kiorex(t.ops, 'GET', '/admin/flags')).body; const arr = Array.isArray(flags) ? flags : (flags.flags ?? flags.items ?? []);
-      for (const f of arr.filter((x: any) => ['growth.patient_referral', 'growth.rewards', 'growth.patient_credit', 'growth.sponsored_promotions', 'growth.marketing_messaging', 'growth.analytics_visitor', 'kiorex.whatsapp_ai_assistant', 'growth.support_goodwill'].includes(x.key))) expect(f.effective?.global, f.key).toBe(false);
+      for (const f of arr.filter((x: any) => ['growth.patient_referral', 'growth.rewards', 'growth.patient_credit', 'growth.sponsored_promotions', 'growth.marketing_messaging', 'growth.analytics_visitor', 'kiorly.whatsapp_ai_assistant', 'growth.support_goodwill'].includes(x.key))) expect(f.effective?.global, f.key).toBe(false);
     });
     it('experiment, assignment and referral endpoints: no consent means no cookie, no assignment and no data; a forged consent header without the visitor cookie is the same; CORS never reflects an arbitrary origin', async () => {
       const r = await fetch(`${KIOREX}/api/v1/growth/v1/experiments/assignments`, { headers: { origin: 'https://evil.example', 'x-kx-consent': 'analytics' } });

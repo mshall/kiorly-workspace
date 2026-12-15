@@ -26,7 +26,7 @@ describe('t. Several live pharmacies and labs: each receives only its own traffi
     sup = (await opsLogin()).accessToken; p1 = await patientToken();
     try { prep = (await loginWithPhone('+201000009001', { clientId: 'kiorex-ops', otp: '000000', totpSecret: OPS_ADMIN_TOTP })).accessToken; }
     catch { await new Promise((r) => setTimeout(r, 31_000)); prep = (await loginWithPhone('+201000009001', { clientId: 'kiorex-ops', otp: '000000', totpSecret: OPS_ADMIN_TOTP })).accessToken; }
-    await recordDevGate(sup, 'kiorex.pharmacy_orders'); await recordDevGate(sup, 'kiorex.lab_bookings');
+    await recordDevGate(sup, 'kiorly.pharmacy_orders'); await recordDevGate(sup, 'kiorly.lab_bookings');
     ownerA = await pharmacyStaff('owner'); pharmA = await pharmacyStaff('pharmacist');
     branchA = (await pharmacy(ownerA, 'GET', '/kiorex-orders/settings')).body.find((x: any) => x.optedIn)?.branchId;
     labIdA = (await q('kiorly_lab', `select l.id from "Lab" l join "Tenant" t on t.id = l."orgId" where t.slug = 'demo-lab' order by l."createdAt" limit 1`))[0].id;
@@ -35,7 +35,7 @@ describe('t. Several live pharmacies and labs: each receives only its own traffi
     phB = await connectPharmacy(prep, sup, 'B'); labB = await connectLab(prep, sup, 'B');
     await waitPartnerFlags();
   }, 180_000);
-  afterAll(async () => { for (const r of nurseRegs) { await q('kiorex_platform', `delete from "NurseLabRelay" where "registrationId" = $1`, [r]); await q('kiorex_platform', `delete from "PartnerRegistration" where id = $1`, [r]); } await q('kiorex_platform', `delete from "NurseLabRelay" where id like 'e2e_nrs_%'`); await q('kiorex_platform', `delete from "WebhookReceipt" where "aggregateId" like 'e2e_nrs_%'`); await cleanupConnected(); await releaseDevGate(sup, 'kiorex.pharmacy_orders'); await releaseDevGate(sup, 'kiorex.lab_bookings'); });
+  afterAll(async () => { for (const r of nurseRegs) { await q('kiorex_platform', `delete from "NurseLabRelay" where "registrationId" = $1`, [r]); await q('kiorex_platform', `delete from "PartnerRegistration" where id = $1`, [r]); } await q('kiorex_platform', `delete from "NurseLabRelay" where id like 'e2e_nrs_%'`); await q('kiorex_platform', `delete from "WebhookReceipt" where "aggregateId" like 'e2e_nrs_%'`); await cleanupConnected(); await releaseDevGate(sup, 'kiorly.pharmacy_orders'); await releaseDevGate(sup, 'kiorly.lab_bookings'); });
 
   it('the registry holds several live registrations of each kind', async () => {
     const regs = (await kiorex(sup, 'GET', '/admin/partners')).body as { id: string; kind: string; active: boolean }[];

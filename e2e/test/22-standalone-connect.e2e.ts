@@ -168,7 +168,7 @@ describe('s. Connect a standalone organisation to Kiorex (ADR-040)', () => {
       expect(db.secretsEnc).toMatch(/^v1\./); expect(db.r).not.toMatch(/E2E Owner|e2e-connect-ph|clientSecret/); // encrypted at rest, PHI/secret-free readiness
     });
     it('ops: automated checks run themselves, human steps are highlighted, two-person approval, Go live registers the partner and notifies it', async () => {
-      const live = await walkOps(id, { gateFlag: 'kiorex.pharmacy_orders' });
+      const live = await walkOps(id, { gateFlag: 'kiorly.pharmacy_orders' });
       expect(live.steps.every((s: any) => ['DONE', 'WARN'].includes(s.state))).toBe(true);
       const [conn] = await q('kiorex_platform', `select "secretsEnc", "registrationId", "clientKey" from "PartnerConnection" where id = $1`, [id]);
       expect(conn.secretsEnc).toBeNull(); expect(conn.registrationId).toBeTruthy(); // secrets moved into the encrypted registry and wiped from the request
@@ -190,7 +190,7 @@ describe('s. Connect a standalone organisation to Kiorex (ADR-040)', () => {
       const ap = await ops(prep, 'POST', `/${id}/apply-rotation`); expect(ap.status, JSON.stringify(ap.body)).toBe(200); expect(ap.body.rotationPending).toBe(false);
       const [reg] = await q('kiorex_platform', `select "clientKey" from "PartnerRegistration" where id = (select "registrationId" from "PartnerConnection" where id = $1)`, [id]);
       expect(reg.clientKey).toBe(rot.body.credentials.clientKey);
-      await releaseDevGate(sup, 'kiorex.pharmacy_orders');
+      await releaseDevGate(sup, 'kiorly.pharmacy_orders');
     });
   });
 
@@ -211,13 +211,13 @@ describe('s. Connect a standalone organisation to Kiorex (ADR-040)', () => {
       expect(r.body.status).toBe('REQUESTED'); expect(JSON.stringify(r.body)).not.toMatch(/clientSecret|webhookSecret/);
       id = await connectionId('LAB', tenantId);
     });
-    it('ops: automated handshake + dry run, highlighted human steps, launch gate for kiorex.lab_bookings, approval and Go live', async () => {
-      const live = await walkOps(id, { gateFlag: 'kiorex.lab_bookings' });
+    it('ops: automated handshake + dry run, highlighted human steps, launch gate for kiorly.lab_bookings, approval and Go live', async () => {
+      const live = await walkOps(id, { gateFlag: 'kiorly.lab_bookings' });
       expect(stepOf(live, 'sync_dry_run').state).toMatch(/DONE|WARN/);
       const [reg] = await q('kiorex_platform', `select kind, active from "PartnerRegistration" where id = (select "registrationId" from "PartnerConnection" where id = $1)`, [id]);
       expect(reg).toMatchObject({ kind: 'LAB', active: true });
       const c = await lab(tok, 'POST', '/kiorex-connect/refresh', {}); expect(c.body.status).toBe('APPROVED'); expect(c.body.progress).toBe(100);
-      await releaseDevGate(sup, 'kiorex.lab_bookings');
+      await releaseDevGate(sup, 'kiorly.lab_bookings');
     });
     it('reject and request-changes need a reason and are visible to the partner', async () => {
       const email2 = `e2e-connect-lab2-${tag}@example.com`;

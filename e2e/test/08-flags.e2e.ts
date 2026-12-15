@@ -14,41 +14,41 @@ describe('g. Feature-flag control plane across Kiorex and Kiorly', () => {
 
   beforeAll(async () => { t = await tokens(); p = await providerBySpecialty(t.p1, 'paediatrics'); staff = await staffLogin('kxdev.mona.fahmy@kiorly.dev'); });
   afterAll(async () => {
-    await set('kiorex.marketplace', 'GLOBAL', 'ON', 'E2E restore');
+    await set('kiorly.marketplace', 'GLOBAL', 'ON', 'E2E restore');
     await set('clinic.kiorex_listing', 'MARKET', 'ON', 'E2E restore', 'EG');
   });
 
   it('a flag change needs a reason and a ticket (OP-08)', async () => {
-    const r = await kiorex(t.ops, 'PUT', '/admin/flags/kiorex.marketplace/values', { scope: 'GLOBAL', value: 'OFF', reason: '', ticket: '' });
+    const r = await kiorex(t.ops, 'PUT', '/admin/flags/kiorly.marketplace/values', { scope: 'GLOBAL', value: 'OFF', reason: '', ticket: '' });
     expect(r.status).toBe(400);
     expect(r.body.code).toBe('REASON_AND_TICKET_REQUIRED');
-    expect((await kiorex(t.p1, 'PUT', '/admin/flags/kiorex.marketplace/values', { scope: 'GLOBAL', value: 'OFF', reason: 'x', ticket: 'y' })).status).toBe(403);
+    expect((await kiorex(t.p1, 'PUT', '/admin/flags/kiorly.marketplace/values', { scope: 'GLOBAL', value: 'OFF', reason: 'x', ticket: 'y' })).status).toBe(403);
   });
 
-  it('kiorex.marketplace OFF globally -> booking endpoints 403 FEATURE_DISABLED; data stays readable; ON restores', async () => {
+  it('kiorly.marketplace OFF globally -> booking endpoints 403 FEATURE_DISABLED; data stays readable; ON restores', async () => {
     const slot = await pickSlot(t.p1, p);
-    const off = await set('kiorex.marketplace', 'GLOBAL', 'OFF', 'E2E: incident drill');
+    const off = await set('kiorly.marketplace', 'GLOBAL', 'OFF', 'E2E: incident drill');
     expect(off.status).toBe(200);
     const blocked = await hold(t.p1, p, slot);
     expect(blocked.status).toBe(403);
     expect(blocked.body.code).toBe('FEATURE_DISABLED');
-    expect(blocked.body.key).toBe('kiorex.marketplace');
+    expect(blocked.body.key).toBe('kiorly.marketplace');
     const eff = await kiorex(t.p1, 'GET', '/flags/effective?market=EG');
-    expect(eff.body.flags['kiorex.marketplace'].enabled).toBe(false);
+    expect(eff.body.flags['kiorly.marketplace'].enabled).toBe(false);
     // OFF never hides data: the booking list and search still answer
     expect((await kiorex(t.p1, 'GET', '/bookings')).status).toBe(200);
     expect((await kiorex(t.p1, 'GET', '/search/providers?specialty=paediatrics')).status).toBe(200);
     const audit = await kiorex(t.ops, 'GET', '/admin/flags/audit');
     expect(JSON.stringify(audit.body)).toContain('E2E: incident drill');
 
-    expect((await set('kiorex.marketplace', 'GLOBAL', 'ON', 'E2E: drill over')).status).toBe(200);
+    expect((await set('kiorly.marketplace', 'GLOBAL', 'ON', 'E2E: drill over')).status).toBe(200);
     const ok = await hold(t.p1, p, slot);
     expect(ok.status).toBe(201);
     await kiorex(t.p1, 'POST', `/bookings/${ok.body.id}/release`);
   });
 
   it('clinic.kiorex_listing OFF for market EG -> Kiorly picks the snapshot up and its effective value is OFF; ON restores', async () => {
-    await waitFor('Kiorly starts from clinic.kiorex_listing effective ON (the previous test just switched kiorex.marketplace back ON and the snapshot is still travelling)', async () => (await kiorlyEffective('clinic.kiorex_listing'))?.effective === true, 60_000, 1000);
+    await waitFor('Kiorly starts from clinic.kiorex_listing effective ON (the previous test just switched kiorly.marketplace back ON and the snapshot is still travelling)', async () => (await kiorlyEffective('clinic.kiorex_listing'))?.effective === true, 60_000, 1000);
     expect((await set('clinic.kiorex_listing', 'MARKET', 'OFF', 'E2E: EG listing pause', 'EG')).status).toBe(200);
     const off = await waitFor('Kiorly effective OFF', async () => { const f = await kiorlyEffective('clinic.kiorex_listing'); return f?.effective === false ? f : undefined; }, 60_000, 1000);
     expect(off.source).toMatch(/market/i);

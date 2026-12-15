@@ -5,7 +5,7 @@ import { kiorex, kiorly, staffLogin, q, waitFor } from '../src/clients.js';
 /**
  * KXMHV08 / KNCP / KNKX01 care-plan request (P3 draft contract), REAL stack: Kiorex POST /care-plans -> Kiorly POST /marketplace/v1/care-plan-requests (HMAC,
  * idempotent on requestRef, address encrypted) -> nurse inbox -> accept creates the plan and its visits -> CARE_PLAN_CONFIRMED -> Kiorex plan CONFIRMED with
- * one booking per visit. Decline path answers DECLINED. Gates nurse.care_plans (GKN1) / kiorex.home_visits are the DEV-ONLY-NOT-A-REAL-GATE rows of the dev DB.
+ * one booking per visit. Decline path answers DECLINED. Gates nurse.care_plans (GKN1) / kiorly.home_visits are the DEV-ONLY-NOT-A-REAL-GATE rows of the dev DB.
  */
 const PROVIDER = 'demo_l_rev23_nsolo_mona';
 const TYPE = 'demo_ty_nsolo_wound_dressing';

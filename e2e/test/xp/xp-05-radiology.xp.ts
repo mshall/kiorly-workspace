@@ -12,7 +12,7 @@ import { secondSuperAdmin } from '../../src/growth.js';
  * Every hop is the products' own transport: Clinic referral -> signed Clinic webhook -> Kiorex ImagingReferral (linked patient) -> Kiorex HttpImagingAdapter with a Passport
  * client-credentials token (kiorex-platform-service, synthetic secret of this private stack) -> Radiology partner API (/partner/v1: facilities, services, slots, inbound referral
  * relay, booking) -> RIS -> Radiology's own signed dispatcher -> Kiorex radiology webhook (booking found by the per-centre pseudonym) -> /me/imaging/reports read through the
- * partner API. Switches ON on this private stack only: Kiorex KX_IMAGING_HTTP_ENABLED (env), kiorex.radiology_bookings (DEV-ONLY gate evidence), Radiology radiology.partner_api
+ * partner API. Switches ON on this private stack only: Kiorex KX_IMAGING_HTTP_ENABLED (env), kiorly.radiology_bookings (DEV-ONLY gate evidence), Radiology radiology.partner_api
  * and radiology.inbound_inbox per organisation. Fixture (labelled): the Kiorex-Clinic patient link row (that link is made by a booking, proven in xp-02). The centre's licence
  * evidence travels in the partner Facility (contracts 1.39.0; G-XP-06 closed by Radiology a1ba3e6, platform 2042f832/af18fd8c); the pseudonym is keyed by the partner registration.
  */
@@ -30,7 +30,7 @@ describe.skipIf(!XP)('xp-05 F5 radiology: referral -> Kiorex -> centre (partner 
   let checker: { token: string; drop: () => Promise<void> } | null = null;
   const centrePhone = `0100${String(Math.floor(Math.random() * 1e7)).padStart(7, '0')}`; // the centre's own patient record (never sent to Kiorex)
   const RAD_KEY = 'kx_rad_xp_dev', RAD_SECRET = 'xp_rad_webhook_secret_0123456789abcdef'; // synthetic, this private stack only (xp-stack.sh RAD_ENV)
-  const FLAG = 'kiorex.radiology_bookings';
+  const FLAG = 'kiorly.radiology_bookings';
 
   beforeAll(async () => {
     // Clinic side: KX-DEV doctor with a verified-prescriber record (private database only), a synthetic patient with the radiology-referral share consent

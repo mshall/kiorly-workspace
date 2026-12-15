@@ -19,7 +19,7 @@ scripts/svc.sh kiorly stop|start                # single service (used by 10-res
 | 04-pharmacy, 05-lab | vertical partners (see INTEGRATION.md) | |
 | 06-lifecycle-review | e. check-in -> COMPLETED -> review invitation -> verified review -> aggregate in Kiorly; commission event | KXM-LC, KXM-RV-01/03, CR-03 |
 | 07-cancellation-refund | f. patient (in policy / window closed) and clinic cancel; deposit capture and refund (sandbox-fake PSP) | KXM-BK-07, KX-06, KXM-PAY-01/02 |
-| 08-flags | g. kiorex.marketplace OFF -> 403 FEATURE_DISABLED; clinic.kiorex_listing OFF (EG) reaches Kiorly; safety controls refused | ADR-023/025, OP-07/08, FF03 |
+| 08-flags | g. kiorly.marketplace OFF -> 403 FEATURE_DISABLED; clinic.kiorex_listing OFF (EG) reaches Kiorly; safety controls refused | ADR-023/025, OP-07/08, FF03 |
 | 09-backchannel-logout | h. Passport session revoke -> Kiorly session invalid | KA-07, KXM-AC-05 |
 | 10-resilience | i. Kiorly down -> 503 CLINIC_SYSTEM_BUSY, HELD/UNCERTAIN, circuit opens; restart -> reconciliation + idempotent re-confirm | KX-09 §05 |
 

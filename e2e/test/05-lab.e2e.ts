@@ -8,7 +8,7 @@ import { LAB_PARTNER, LAB } from '../src/env.js';
  * REAL Kiorex <-> Kiorly Lab over HTTP: Kiorex :4000 (registration pr_lab_dev) -> Lab :3200 /api/v1/integration/v1, Lab outbox -> Kiorex /webhooks/lab
  * (per-partner secret + X-Kiorly-Client-Key). Lab staff steps use the Lab's own API. Kiorex Pay (fake PSP) captures first; funds release on result release.
  * Results reach Kiorex ONLY as LabResultReleased: signed report version + secure link, never values (KLCRIT03).
- * kiorex.lab_bookings is launch-locked: DEV-ONLY-NOT-A-REAL-GATE evidence for this database only, revoked afterwards.
+ * kiorly.lab_bookings is launch-locked: DEV-ONLY-NOT-A-REAL-GATE evidence for this database only, revoked afterwards.
  */
 describe('l. Kiorex lab bookings against the real Kiorly Lab', () => {
   let ops: string, p1: string, owner: string, reception: string, tech: string, director: string, signatory: string, phleb: string, manager: string;
@@ -17,8 +17,8 @@ describe('l. Kiorex lab bookings against the real Kiorly Lab', () => {
   beforeAll(async () => {
     ops = (await opsLogin()).accessToken; p1 = await patientToken();
     [owner, reception, tech, director, signatory, phleb, manager] = await Promise.all((['owner', 'reception', 'tech', 'director', 'signatory', 'phleb', 'manager'] as const).map(labStaff));
-    await setFlag(ops, 'kiorex.lab_bookings', 'ON').catch(() => undefined);
-    await recordDevGate(ops, 'kiorex.lab_bookings');
+    await setFlag(ops, 'kiorly.lab_bookings', 'ON').catch(() => undefined);
+    await recordDevGate(ops, 'kiorly.lab_bookings');
     await waitPartnerFlags();
     code = `E2E${rnd()}`;
     const t = await lab(owner, 'POST', '/catalogue/tests', { code, nameEn: `E2E Glucose ${code}`, nameAr: `جلوكوز اختبار ${code}`, specimenType: 'blood', price: 120, analyteCodes: ['GLU'] });
@@ -26,7 +26,7 @@ describe('l. Kiorex lab bookings against the real Kiorly Lab', () => {
     labId = (await lab(owner, 'GET', '/auth/me')).body?.labs?.[0]?.id ?? (await q('kiorly_lab', `select id from "Lab" order by "createdAt" limit 1`))[0].id;
     bench = (await lab(tech, 'GET', '/instruments')).body.find((i: any) => i.kind === 'MANUAL_BENCH').id;
   });
-  afterAll(async () => { await releaseDevGate(ops, 'kiorex.lab_bookings'); });
+  afterAll(async () => { await releaseDevGate(ops, 'kiorly.lab_bookings'); });
 
   const slotFor = async () => {
     const from = new Date(Date.now() + 2 * 86400_000), to = new Date(Date.now() + 5 * 86400_000);
@@ -167,17 +167,17 @@ describe('l. Kiorex lab bookings against the real Kiorly Lab', () => {
     await q('kiorly_lab', `update "CollectionSlot" set booked = 0 where "startsAt" = $1`, [slot.startsAt]);
   });
 
-  it('flag OFF at KIOREX (kiorex.lab_bookings): new tests/slots/bookings 403 FEATURE_DISABLED {key,scope}; existing bookings readable', async () => {
+  it('flag OFF at KIOREX (kiorly.lab_bookings): new tests/slots/bookings 403 FEATURE_DISABLED {key,scope}; existing bookings readable', async () => {
     const b = await book(); await payFake(b.payment.paymentId); await waitBooking(b.id, 'SUBMITTED');
     try {
-      await setFlag(ops, 'kiorex.lab_bookings', 'OFF');
+      await setFlag(ops, 'kiorly.lab_bookings', 'OFF');
       for (const [m, p, body] of [['GET', '/lab/tests'], ['GET', `/lab/slots?labId=${labId}&collectionType=HOME`], ['POST', '/lab/bookings', {}]] as const) {
         const r = await kiorex(p1, m, p, body);
         expect(r.status, p).toBe(403);
-        expect(r.body).toMatchObject({ code: 'FEATURE_DISABLED', key: 'kiorex.lab_bookings' });
+        expect(r.body).toMatchObject({ code: 'FEATURE_DISABLED', key: 'kiorly.lab_bookings' });
       }
       expect((await kiorex(p1, 'GET', `/lab/bookings/${b.id}`)).status).toBe(200);
-    } finally { await setFlag(ops, 'kiorex.lab_bookings', 'ON'); }
+    } finally { await setFlag(ops, 'kiorly.lab_bookings', 'ON'); }
   });
 
   it('flag OFF at the LAB (lab.kiorex_bookings, org scope): Kiorex sees 403 FEATURE_DISABLED with the lab key; a paid booking is rejected + refunded; ON again restores', async () => {
@@ -196,12 +196,12 @@ describe('l. Kiorex lab bookings against the real Kiorly Lab', () => {
     expect((await kiorex(p1, 'GET', '/lab/tests')).status).toBe(200);
   });
 
-  it('launch-locked: without gate evidence kiorex.lab_bookings is AWAITING_GATE (403 scope GATE); the evidence of this run is labelled DEV-ONLY-NOT-A-REAL-GATE', async () => {
-    expect((await q('kiorex_platform', `select "gateId" from "FlagGateEvidence" where "flagKey" = 'kiorex.lab_bookings'`)).at(-1)?.gateId).toMatch(/^DEV-ONLY-NOT-A-REAL-GATE/);
-    await revokeDevGate(ops, 'kiorex.lab_bookings');
+  it('launch-locked: without gate evidence kiorly.lab_bookings is AWAITING_GATE (403 scope GATE); the evidence of this run is labelled DEV-ONLY-NOT-A-REAL-GATE', async () => {
+    expect((await q('kiorex_platform', `select "gateId" from "FlagGateEvidence" where "flagKey" = 'kiorly.lab_bookings'`)).at(-1)?.gateId).toMatch(/^DEV-ONLY-NOT-A-REAL-GATE/);
+    await revokeDevGate(ops, 'kiorly.lab_bookings');
     const r = await kiorex(p1, 'GET', '/lab/tests');
     expect(r.status).toBe(403);
-    expect(r.body).toMatchObject({ code: 'FEATURE_DISABLED', key: 'kiorex.lab_bookings', scope: 'GATE' });
-    await recordDevGate(ops, 'kiorex.lab_bookings');
+    expect(r.body).toMatchObject({ code: 'FEATURE_DISABLED', key: 'kiorly.lab_bookings', scope: 'GATE' });
+    await recordDevGate(ops, 'kiorly.lab_bookings');
   });
 });
