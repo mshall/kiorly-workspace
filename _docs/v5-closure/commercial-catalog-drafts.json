@@ -1,0 +1,79 @@
+{
+  "$comment": "DRAFT DATA ONLY. Not read by any runtime. Input for the existing maker/checker price proposal flow (Control Center plans admin; Pharmacy, Lab, Dental and Radiology PlanPrice tables). No amount is invented: a null amount means the founder has not decided it. Every entry is approved=NEEDS_FOUNDER. All flags OFF.",
+  "schema": 1,
+  "preparedOn": "2026-12-16",
+  "market": "EG",
+  "currency": "EGP",
+  "approved": "NEEDS_FOUNDER",
+  "enabled": false,
+  "catalogs": [
+    {
+      "product": "clinic",
+      "includes": ["nurse edition", "staff app entitlement mobile_staff_app"],
+      "source": "Clinic Plan / PlanEntitlement / effective-dated PlanPrice, served at GET /api/v1/public/plans (module clinic)",
+      "state": "PRICED on kx-test (Solo, Team, Center with amounts; Enterprise quote only)",
+      "draft": null,
+      "approved": "NEEDS_FOUNDER (existing amounts are test-environment values; production publication is a founder act)"
+    },
+    {
+      "product": "pharmacy",
+      "source": "Pharmacy edition matrix in code (LITE, PRO, CHAIN) plus PlanPrice table; site text from the Control Center content setting",
+      "state": "PLANS_PRESENT_PRICES_MISSING (priceStatus TO_BE_ANNOUNCED)",
+      "draft": {
+        "editions": ["LITE", "PRO", "CHAIN"],
+        "intervals": ["MONTHLY", "ANNUAL"],
+        "prices": { "LITE": { "MONTHLY": null, "ANNUAL": null }, "PRO": { "MONTHLY": null, "ANNUAL": null }, "CHAIN": { "MONTHLY": null, "ANNUAL": null } },
+        "limitsDecided": false
+      },
+      "approved": "NEEDS_FOUNDER"
+    },
+    {
+      "product": "lab",
+      "source": "Lab edition matrix in code (LITE, PRO, CHAIN) plus PlanPrice table",
+      "state": "PLANS_PRESENT_PRICES_MISSING (priceStatus TO_BE_ANNOUNCED)",
+      "draft": {
+        "editions": ["LITE", "PRO", "CHAIN"],
+        "intervals": ["MONTHLY", "ANNUAL"],
+        "prices": { "LITE": { "MONTHLY": null, "ANNUAL": null }, "PRO": { "MONTHLY": null, "ANNUAL": null }, "CHAIN": { "MONTHLY": null, "ANNUAL": null } },
+        "limitsDecided": false
+      },
+      "approved": "NEEDS_FOUNDER"
+    },
+    {
+      "product": "dental",
+      "source": "dentalCatalog in subscription code (LITE rank 0, DENTAL_PRO rank 1); PlanPrice via signed plans admin routes",
+      "state": "EDITIONS_PRESENT_NOT_IN_PUBLIC_PLANS_PRICES_MISSING",
+      "draft": {
+        "editions": ["LITE", "DENTAL_PRO"],
+        "intervals": ["MONTHLY", "ANNUAL"],
+        "prices": { "LITE": "unpaid", "DENTAL_PRO": { "MONTHLY": null, "ANNUAL": null } },
+        "limitsDecided": false
+      },
+      "approved": "NEEDS_FOUNDER"
+    },
+    {
+      "product": "radiology",
+      "source": "radiologyCatalog in subscription code (LITE rank 0, RADIOLOGY_PRO rank 1); PlanPrice table",
+      "state": "EDITIONS_PRESENT_NOT_IN_PUBLIC_PLANS_PRICES_MISSING",
+      "draft": {
+        "editions": ["LITE", "RADIOLOGY_PRO"],
+        "intervals": ["MONTHLY", "ANNUAL"],
+        "prices": { "LITE": "unpaid", "RADIOLOGY_PRO": { "MONTHLY": null, "ANNUAL": null } },
+        "limitsDecided": false
+      },
+      "approved": "NEEDS_FOUNDER"
+    },
+    {
+      "product": "staff-app-and-business",
+      "source": "No catalog of its own: the staff app is the Clinic entitlement mobile_staff_app; the business site and console read the same public plans contract",
+      "state": "NO_SEPARATE_PLAN (decision needed: stay an entitlement, or become a priced add-on)",
+      "draft": { "model": "entitlement of Clinic plans", "separatePrice": null },
+      "approved": "NEEDS_FOUNDER"
+    }
+  ],
+  "openForFounder": [
+    "Decide amounts for Pharmacy, Lab, Dental, Radiology (the price benchmark has no first-party source yet)",
+    "Decide whether Dental and Radiology join the public plans contract (needs a code change in the marketplace module list)",
+    "Decide the staff app model"
+  ]
+}
