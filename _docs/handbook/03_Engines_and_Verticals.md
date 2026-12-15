@@ -20,7 +20,7 @@ Simplified from the Lab engine documents; `ENTERED_IN_ERROR` follows ADR-082.
 
 ```mermaid
 stateDiagram-v2
-  [*] --> Ordered: clinic or Kiorex order
+  [*] --> Ordered: clinic or Kiorly order
   Ordered --> Collected: sample taken
   Collected --> Received: lab accessioning
   Received --> Analysed: analyzer or manual entry
@@ -40,7 +40,7 @@ flowchart LR
   subgraph Doctor["Clinic doctor"]
     D1["Referral with consent"]
   end
-  subgraph Platform["Kiorex platform"]
+  subgraph Platform["Kiorly platform"]
     P1["Relay: RadiologyReferral event<br/>contracts 1.19.0"]
   end
   subgraph Radiology["Radiology staff"]
@@ -53,7 +53,7 @@ flowchart LR
     X3["Sign and release"]
   end
   subgraph Patient["Patient"]
-    PT1["Results in the app<br/>read-through, nothing stored on Kiorex"]
+    PT1["Results in the app<br/>read-through, nothing stored on Kiorly"]
   end
   D1 --> P1 --> R1 --> R2 --> X1 --> X2 --> X3 --> PT1
   X3 -.report released.-> D1
@@ -83,7 +83,7 @@ xychart-beta
 
 | Engine | Repository and package | Owns | Consumers | State |
 |---|---|---|---|---|
-| E51 Health Twin 3D | `mshall/kiorex-health-twin` (private), `@kiorex/health-twin` 0.1.0 | anatomy ids and manifest, 3D rendering, picking, layers, snapshot view models, reference dashboard | Clinic web and Kiorex patient web (local branches, flag off, not pushed); other verticals not integrated | FIXTURE_TESTED; not deployed; not clinically reviewed; not production ready (ADR in `_docs/adr/`) |
+| E51 Health Twin 3D | `mshall/kiorex-health-twin` (private), `@kiorex/health-twin` 0.1.0 | anatomy ids and manifest, 3D rendering, picking, layers, snapshot view models, reference dashboard | Clinic web and Kiorly patient web (local branches, flag off, not pushed); other verticals not integrated | FIXTURE_TESTED; not deployed; not clinically reviewed; not production ready (ADR in `_docs/adr/`) |
 
 Depends on: nothing in the workspace at run time. Products supply authorized reads, consent decisions and routes.
 Never vendor it into a public repository.
@@ -120,7 +120,7 @@ Audited commits (remote tips, read with `git archive`, working trees untouched):
 | `engine-dependency-graph.json` | reference edges, observed shared-module edges, package and module cycles |
 | `user-flow-registry.json` | six flows: stages, resolved endpoints, events, failure paths, as-built and intended diagrams, state machines |
 | `event-producer-registry.json` | every contracts event with emission evidence, plus unregistered and local-only events |
-| `event-consumer-registry.json` | every event with Kiorex route and product handlers, HANDLED or ACK_ONLY |
+| `event-consumer-registry.json` | every event with Kiorly route and product handlers, HANDLED or ACK_ONLY |
 | `event-contract-matrix.json` | schema facts, privacy-review field flags, alias, actual vs expected consumers |
 | `e2e-coverage-matrix.json` | scenario files per flow and mode, failure-path candidate pointers, no results claimed |
 | `engine-readiness-matrix.json` | independent dimensions per engine using the evidence labels |
@@ -195,19 +195,19 @@ Reference design: 219 declared engine edges; observed from shared-module imports
 
 Contracts `1.73.0` index on disk: **186 events** (19 emitted, 4 kiorly-extra, 163 v2-draft); producers by registry metadata: kiorly-clinic 75, kiorex 59, kiorly-pharmacy 5, kiorly-lab 9, kiorex-account 5, kiorex-control-plane 1, kiorly-radiology 15, kiorly-dental 16, kiorly-products 1. Still 138, not a different number. Alias in use: `APPOINTMENT_RESCHEDULED` for `RESCHEDULED` (Kiorex accepts both). No duplicate names, no case-insensitive collisions, no orphan or missing schema files, every event has an example.
 
-Emission evidence in source: 14 EMITTED_VIA_CONSTANT_OR_MAPPER, 163 EMITTED_DIRECT_SITE, 1 OTHER_REPO_ONLY_UNVERIFIED_ROLE, 8 NO_EMISSION_SITE_FOUND. Consumers: the Kiorex route handles 53 case groups and acknowledges 3 without behaviour (default for anything else is IGNORED).
+Emission evidence in source: 14 EMITTED_VIA_CONSTANT_OR_MAPPER, 163 EMITTED_DIRECT_SITE, 1 OTHER_REPO_ONLY_UNVERIFIED_ROLE, 8 NO_EMISSION_SITE_FOUND. Consumers: the Kiorly route handles 53 case groups and acknowledges 3 without behaviour (default for anything else is IGNORED).
 
 | Discrepancy | Count | Examples and meaning |
 |---|---|---|
 | Registered, no emission site found | 9 | `LabStructuredResultsShared`, `session.revoked`, `MedicationOrderShared`, `ProviderVerificationDecided`, `CommunicationRequested`, `VerticalVisitOutcome`, and 3 more. Includes `PatientConsentRevoked` (consent revocation is not published, G-P0-02). |
 | Required consumer without handler | 0 | : Clinic-originated waitlist offers fall to the default IGNORED (G-P0-03). |
 | Registered, no consumer at all | 101 | 59 are v2-draft (no consumer required yet); includes `LabReportCorrected`, which the Clinic handler does not switch on (G-P0-01). |
-| Emitted but unregistered | 29 | Clinic internal notification topics (9), Kiorex outbox jobs that are signed REST commands (`kiorly.*`, `nurse_lab.*`) or internal (`pay.*`), and `LabFacilityRecordUpdated` (signed REST, not an event). All classified. |
-| Domain events local only, unregistered | 0 | Radiology 13 and Dental 11 domain events live in the product outbox by design (no Kiorex consumer). |
+| Emitted but unregistered | 29 | Clinic internal notification topics (9), Kiorly outbox jobs that are signed REST commands (`kiorly.*`, `nurse_lab.*`) or internal (`pay.*`), and `LabFacilityRecordUpdated` (signed REST, not an event). All classified. |
+| Domain events local only, unregistered | 0 | Radiology 13 and Dental 11 domain events live in the product outbox by design (no Kiorly consumer). |
 | Producer metadata incomplete | 6 | `LabResultReleased`, `LabReportRevoked`, `LabStructuredResultsShared`, `LabOrderStatusChanged`: another Kiorly product emits it and the index `producers` list does not name it. |
 | Duplicate, orphan or missing schema | 0 | none |
 
-Generic status words (`COMPLETED`, `CHECKED_IN`, `NO_SHOW`, `RESCHEDULED`) make a text search ambiguous, so their producer and consumer evidence was restricted to the Clinic outbox mapper and the Kiorex `BOOKING_EVENTS` route and read by hand.
+Generic status words (`COMPLETED`, `CHECKED_IN`, `NO_SHOW`, `RESCHEDULED`) make a text search ambiguous, so their producer and consumer evidence was restricted to the Clinic outbox mapper and the Kiorly `BOOKING_EVENTS` route and read by hand.
 
 ### Six flows, as built vs intended
 
@@ -245,7 +245,7 @@ sequenceDiagram
  participant C as Clinic API
  participant ID as patient-identity package
  participant OB as Clinic outbox
- participant KX as Kiorex webhook route
+ participant KX as Kiorly webhook route
  P->>C: POST /public/registration/:token (QR or link)
  C->>ID: normalize and match (blind-index tokens)
  alt strong identifier match
@@ -257,14 +257,14 @@ sequenceDiagram
  end
  C->>OB: PatientRegistration* and PatientIdentity* (identity-events.service)
  OB->>KX: signed webhook (only some are consumed)
- Note over KX: events are acknowledged, not applied: PatientIdentity events have no Kiorex effect yet
+ Note over KX: events are acknowledged, not applied: PatientIdentity events have no Kiorly effect yet
 ```
 
 Differences and findings:
 
-- Registration and identity events are emitted by Clinic only; no other product registers patients through the identity engine into a matching outbox (Pharmacy, Lab, Radiology import @kiorex/patient-identity helpers but emit none of the PatientRegistration* events).
+- Registration and identity events are emitted by Clinic only; no other product registers patients through the identity engine into a matching outbox (Pharmacy, Lab, Radiology import @kiorly/patient-identity helpers but emit none of the PatientRegistration* events).
 - Contracts register PatientIdentityVerified, PatientRecordLinked and PatientConsentRevoked, but no emission site exists in any scanned source (constants only).
-- Kiorex has no consumer behaviour for PatientRegistration*/PatientIdentity* beyond the default acknowledge route (webhooks.service default: IGNORED).
+- Kiorly has no consumer behaviour for PatientRegistration*/PatientIdentity* beyond the default acknowledge route (webhooks.service default: IGNORED).
 - OCR and speech drafts run through a document-text provider port; real OCR/speech hosting is not deployed (handbook 03: needs hosting and PDPL counsel).
 
 | Stage | Engines | Entry points (verified routes) | Events |
@@ -279,16 +279,16 @@ Differences and findings:
 
 Failure scenarios: 8; with a candidate test pointer: 8; with none: 0. Safety gates: Matching never auto-merges on name, phone or date of birth alone (engine rule; verify per test); AI/OCR drafts are suggestions for a human, clinical AI default off; No raw identifiers in Passport events (opaque references).
 
-#### F2: appointment-booking - Appointment booking (Kiorex marketplace orchestrating, Clinic owning the appointment)
+#### F2: appointment-booking - Appointment booking (Kiorly marketplace orchestrating, Clinic owning the appointment)
 
-Modes: marketplace (Kiorex hold, deposit, confirm); standalone (front desk, clinic link; no Kiorex); Kiorex outage (Clinic continues). Engines: E01, E02, E03, E04, E06, E07, E08, E09, E10, E11, E13, E14, E23, E24, E25, E29, E30, E31, E35, E36, E37, E38, E40, E41, E44, E45, E46, E48, E49, E50.
+Modes: marketplace (Kiorly hold, deposit, confirm); standalone (front desk, clinic link; no Kiorly); Kiorly outage (Clinic continues). Engines: E01, E02, E03, E04, E06, E07, E08, E09, E10, E11, E13, E14, E23, E24, E25, E29, E30, E31, E35, E36, E37, E38, E40, E41, E44, E45, E46, E48, E49, E50.
 
 Intended:
 
 ```mermaid
 sequenceDiagram
  participant P as Patient
- participant K as Kiorex
+ participant K as Kiorly
  participant C as Kiorly Clinic
  participant Pay as Pay engine
  participant N as Notification
@@ -315,10 +315,10 @@ As built:
 ```mermaid
 sequenceDiagram
  participant P as Patient
- participant K as Kiorex API
+ participant K as Kiorly API
  participant C as Clinic marketplace API
- participant PAY as Kiorex Pay
- participant WH as Kiorex webhook route
+ participant PAY as Kiorly Pay
+ participant WH as Kiorly webhook route
  P->>K: GET /providers/:id/slots
  K->>C: GET /marketplace/v1/clinics/:clinicId/slots
  P->>K: POST /bookings (Idempotency-Key)
@@ -335,14 +335,14 @@ sequenceDiagram
  C-->>WH: outbox APPOINTMENT_CONFIRMED (signed)
  WH->>K: booking.applyEvent: CONFIRMED
  C-->>WH: CHECKED_IN / COMPLETED / NO_SHOW / CANCELLED_*
- Note over K,C: Kiorex outage: Clinic keeps working, outbox retries. Clinic outage: Kiorex answers 503 CLINIC_SYSTEM_BUSY, booking stays HELD or UNCERTAIN and reconciles by GET-by-ref
+ Note over K,C: Kiorly outage: Clinic keeps working, outbox retries. Clinic outage: Kiorly answers 503 CLINIC_SYSTEM_BUSY, booking stays HELD or UNCERTAIN and reconciles by GET-by-ref
 ```
 
 Differences and findings:
 
-- As-built matches the intended model: Clinic owns the appointment, Kiorex orchestrates (booking-state.ts: 'Kiorly appointment status is authoritative').
-- Notification to the patient is sent by the Kiorex messaging hub (mock senders; real providers blocked FD-04), not by a separate Notification engine hop.
-- WAITLIST_OFFER_CREATED and WAITLIST_OFFER_EXPIRED are acknowledged with no action in Kiorex (route returns IGNORED); WAITLIST_OFFER has no handler under that name (delivery path is the waitlist module).
+- As-built matches the intended model: Clinic owns the appointment, Kiorly orchestrates (booking-state.ts: 'Kiorly appointment status is authoritative').
+- Notification to the patient is sent by the Kiorly messaging hub (mock senders; real providers blocked FD-04), not by a separate Notification engine hop.
+- WAITLIST_OFFER_CREATED and WAITLIST_OFFER_EXPIRED are acknowledged with no action in Kiorly (route returns IGNORED); WAITLIST_OFFER has no handler under that name (delivery path is the waitlist module).
 - Appointment event names are generic status words (CHECKED_IN, COMPLETED, NO_SHOW, RESCHEDULED), so a static search for consumers is ambiguous: consumers were verified by hand in webhooks.service.ts BOOKING_EVENTS.
 
 | Stage | Engines | Entry points (verified routes) | Events |
@@ -351,16 +351,16 @@ Differences and findings:
 | S2 Idempotent hold | E13 E36 | `POST /bookings`; `POST /marketplace/v1/holds` | none |
 | S3 Deposit (optional, supported tenders only) | E30 E31 E24 | `POST /bookings/:id/deposit-checkout`; `POST /marketplace/v1/bookings/:externalRef/deposit-paid` | none |
 | S4 Confirm held slot (Clinic is the only confirmer) | E13 E44 | `POST /bookings/:id/confirm`; `POST /marketplace/v1/bookings` | `APPOINTMENT_CONFIRMED` `MARKETPLACE_BOOKING_CONFIRM_TIMEOUT` |
-| S5 Event delivery to Kiorex (state follows Clinic) | E46 E36 | `POST /webhooks/kiorly` | `CHECKED_IN` `CHECK_IN_REVERTED` `COMPLETED` `NO_SHOW` `CANCELLED_BY_CLINIC` `CANCELLED_BY_PATIENT` `RESCHEDULED` |
+| S5 Event delivery to Kiorly (state follows Clinic) | E46 E36 | `POST /webhooks/kiorly` | `CHECKED_IN` `CHECK_IN_REVERTED` `COMPLETED` `NO_SHOW` `CANCELLED_BY_CLINIC` `CANCELLED_BY_PATIENT` `RESCHEDULED` |
 | S6 Cancel / reschedule by either party | E13 E30 | `POST /bookings/:id/cancel`; `POST /bookings/:id/reschedule`; `POST /marketplace/v1/bookings/:externalRef/cancel`; `POST /marketplace/v1/bookings/:externalRef/reschedule` | none |
 | S7 Waitlist autofill | E13 E38 | `POST /marketplace/v1/waitlist`; `POST /marketplace/v1/waitlist/offers/:offerId/accept` | `WAITLIST_OFFER` `WAITLIST_OFFER_CREATED` `WAITLIST_OFFER_EXPIRED` |
 | S8 Commission charge and review invitation after completion | E35 E41 E40 | none (event or internal path) | `COMMISSION_CHARGE_CREATED` `COMMISSION_CHARGE_REVERSED` `COMMISSION_CHARGE_STATUS_CHANGED` `REVIEW_INVITATION_ELIGIBLE` |
 
-Failure scenarios: 12; with a candidate test pointer: 12; with none: 0. Safety gates: Kiorex never confirms independently of Clinic (ADR-005); Safety controls are never flags (ADR-025); Provider-led bookings never carry the marketplace fee (growth rule).
+Failure scenarios: 12; with a candidate test pointer: 12; with none: 0. Safety gates: Kiorly never confirms independently of Clinic (ADR-005); Safety controls are never flags (ADR-025); Provider-led bookings never carry the marketplace fee (growth rule).
 
 #### F3: erx - eRx: issue, relay, verify, dispense (standalone and marketplace)
 
-Modes: standalone (print or direct hand-off); marketplace (patient picks a pharmacy, Kiorex relays); manual lawful process (Pharmacy manual prescription). Engines: E01, E02, E03, E06, E07, E09, E10, E11, E12, E15, E16, E19, E20, E22, E23, E24, E25, E26, E28, E29, E30, E31, E36, E38, E44, E45, E46, E47, E48, E49, E50.
+Modes: standalone (print or direct hand-off); marketplace (patient picks a pharmacy, Kiorly relays); manual lawful process (Pharmacy manual prescription). Engines: E01, E02, E03, E06, E07, E09, E10, E11, E12, E15, E16, E19, E20, E22, E23, E24, E25, E26, E28, E29, E30, E31, E36, E38, E44, E45, E46, E47, E48, E49, E50.
 
 Intended:
 
@@ -368,7 +368,7 @@ Intended:
 sequenceDiagram
  participant Dr as Credentialed Doctor
  participant C as Clinic
- participant X as Kiorex
+ participant X as Kiorly
  participant P as Patient
  participant Rx as Pharmacy
  Dr->>C: Finalize encounter and prescription
@@ -397,8 +397,8 @@ As built:
 sequenceDiagram
  participant Dr as Doctor
  participant C as Clinic
- participant X as Kiorex webhook and vault
- participant RL as Kiorex rx-relay
+ participant X as Kiorly webhook and vault
+ participant RL as Kiorly rx-relay
  participant Rx as Pharmacy
  Dr->>C: POST /encounters/:id/prescription/send
  Note over C: erx-core trust policy and validity, signing flag OFF, no key, HMAC attestation only
@@ -421,8 +421,8 @@ sequenceDiagram
 Differences and findings:
 
 - As-built relay matches the intended model for choice-bound relay and no broadcast (webhooks.service.ts case PrescriptionIssued).
-- No managed signing in the relay: Kiorex cannot sign (PROVIDER_WIRING: E16 e-signature NOT WIRED by decision); Clinic signing is BUILT with all flags OFF and no key, so trust level remains HMAC attestation only.
-- Dental is an intended gated issuer; DentalPrescriptionIssued is a dental-local event (not in contracts) and no Kiorex or Pharmacy consumer exists.
+- No managed signing in the relay: Kiorly cannot sign (PROVIDER_WIRING: E16 e-signature NOT WIRED by decision); Clinic signing is BUILT with all flags OFF and no key, so trust level remains HMAC attestation only.
+- Dental is an intended gated issuer; DentalPrescriptionIssued is a dental-local event (not in contracts) and no Kiorly or Pharmacy consumer exists.
 - PrescriptionSuperseded: producer found only by constant reference (indirect); verify the emission path before relying on it.
 - Partial fulfilment is modelled in erx-core (PARTIALLY_DISPENSED) and Pharmacy has a 'partial' queue, but the cross-product partial path was not exercised in this audit.
 
@@ -430,25 +430,25 @@ Differences and findings:
 |---|---|---|---|
 | S1 Doctor signs and issues (immutable version) | E16 E12 E22 | `POST /encounters/:id/prescription/send`; `POST /encounters/:id/prescription/handoff`; `GET /encounters/:id/prescription/state` | `PrescriptionIssued` `PRESCRIPTION_SHARED` |
 | S2 Cancel or supersede | E16 | `POST /encounters/:id/prescription/cancel` | `PrescriptionCancelled` `PrescriptionSuperseded` |
-| S3 Kiorex vault copy and pharmacy choice (explicit, no broadcast) | E36 E19 E47 | `GET /me/prescriptions`; `PUT /me/prescriptions/:id/pharmacy` | `PrescriptionPharmacyChosen` |
+| S3 Kiorly vault copy and pharmacy choice (explicit, no broadcast) | E36 E19 E47 | `GET /me/prescriptions`; `PUT /me/prescriptions/:id/pharmacy` | `PrescriptionPharmacyChosen` |
 | S4 Relay to the bound pharmacy | E46 E16 | `POST /webhooks/kiorly`; `GET /admin/rx-relay` | none |
 | S5 Pharmacy receives and verifies | E16 E22 E26 | `POST /webhooks/kiorex`; `POST /prescriptions/:id/verify`; `POST /prescriptions/manual` | none |
 | S6 Credentialed pharmacist signs off, single dispense | E16 E22 E26 E44 | `POST /dispensings`; `POST /dispensings/:id/signoff`; `POST /dispensings/:id/complete` | `DispenseCompleted` |
-| S7 Order status back to Kiorex (pickup or delivery) | E25 E28 | `POST /kiorex-orders/:id/ready`; `POST /kiorex-orders/:id/out-for-delivery`; `POST /kiorex-orders/:id/reject` | `OrderReady` `OrderOutForDelivery` `OrderRejected` |
-| S8 Kiorex pharmacy order and cancel | E25 E30 | `POST /pharmacy/orders`; `POST /pharmacy/orders/:id/cancel` | none |
+| S7 Order status back to Kiorly (pickup or delivery) | E25 E28 | `POST /kiorex-orders/:id/ready`; `POST /kiorex-orders/:id/out-for-delivery`; `POST /kiorex-orders/:id/reject` | `OrderReady` `OrderOutForDelivery` `OrderRejected` |
+| S8 Kiorly pharmacy order and cancel | E25 E30 | `POST /pharmacy/orders`; `POST /pharmacy/orders/:id/cancel` | none |
 
 Failure scenarios: 11; with a candidate test pointer: 11; with none: 0. Safety gates: Controlled-drug eRx blocked (erx-core controlledBlockers); Managed signing, trust enforcement and legal claims stay OFF without key custody and counsel; Credentialed pharmacist sign-off before dispense; No broadcast: delivery only to a patient-chosen pharmacy.
 
 #### F4: lab - Laboratory: order to release
 
-Modes: standalone lab intake; integrated (Clinic electronic order, Kiorex relay); Nurse sample custody; external order. Engines: E02, E03, E10, E11, E13, E14, E15, E17, E18, E19, E20, E22, E23, E24, E25, E26, E27, E28, E29, E38, E44, E45, E46, E47, E48, E49, E50.
+Modes: standalone lab intake; integrated (Clinic electronic order, Kiorly relay); Nurse sample custody; external order. Engines: E02, E03, E10, E11, E13, E14, E15, E17, E18, E19, E20, E22, E23, E24, E25, E26, E27, E28, E29, E38, E44, E45, E46, E47, E48, E49, E50.
 
 Intended:
 
 ```mermaid
 flowchart TD
  A[Clinic order or other authorized origin] --> B[Electronic order version]
- B --> C[Kiorex relay to selected lab or standalone intake]
+ B --> C[Kiorly relay to selected lab or standalone intake]
  C --> D[Verify patient, order, consent]
  D --> E[Collection scheduling and sample collection]
  E --> F[Barcode and accession]
@@ -469,7 +469,7 @@ As built:
 ```mermaid
 sequenceDiagram
  participant C as Clinic
- participant KX as Kiorex webhook route
+ participant KX as Kiorly webhook route
  participant L as Lab API
  participant An as Analyzer (simulated or fixture)
  C->>C: POST /clinical/lab-orders (electronic order version)
@@ -492,7 +492,7 @@ sequenceDiagram
 
 Differences and findings:
 
-- LabReportCorrected, LabOrderCreated, LabInvoiceIssued and LabPaymentRecorded are emitted by Lab but have no Kiorex or Clinic handler (acknowledged by the default route; LOCAL_EVENT_TYPES keeps them local).
+- LabReportCorrected, LabOrderCreated, LabInvoiceIssued and LabPaymentRecorded are emitted by Lab but have no Kiorly or Clinic handler (acknowledged by the default route; LOCAL_EVENT_TYPES keeps them local).
 - Analyzer integration is simulator or fixture only; no hardware evidence (handbook 03).
 - The Clinic lab-results handler switches on LabOrderStatusChanged, LabResultReleased, LabStructuredResultsShared, LabCriticalEscalated and LabReportRevoked; LabReportCorrected is absent from that switch, so a correction does not reach the Clinic through an event.
 - LabFacilityRecordUpdated is a signed REST call (POST /lab/facility-records), not a registered event.
@@ -501,7 +501,7 @@ Differences and findings:
 |---|---|---|---|
 | S1 Clinic issues electronic lab order | E15 E19 | `POST /clinical/lab-orders` | `LabOrderIssued` `LabOrderCancelled` `LabOrderSuperseded` |
 | S2 Nurse hands collected sample to a lab | E28 E15 | none (event or internal path) | `LabOrderPlaced` |
-| S3 Kiorex relay to the selected lab | E46 E36 | `POST /webhooks/kiorly`; `POST /webhooks/lab` | none |
+| S3 Kiorly relay to the selected lab | E46 E36 | `POST /webhooks/kiorly`; `POST /webhooks/lab` | none |
 | S4 Lab intake of electronic order events | E15 E45 | `POST /integration/v1/lab-order-events` | `LabOrderCreated` |
 | S5 Results, QC, validation | E17 E22 | `POST /results`; `POST /results/:id/tech-validate`; `POST /results/:id/medical-validate`; `POST /qc/runs` | `LabOrderStatusChanged` |
 | S6 Critical value escalation and acknowledgement | E22 E38 | `POST /critical-alerts/:id/ack`; `POST /clinical/lab-orders/critical/:id/acknowledge` | `LabCriticalEscalated` `LabCriticalAcknowledged` |
@@ -509,11 +509,11 @@ Differences and findings:
 | S8 Referring clinic and patient vault | E12 E19 | `GET /clinical/lab-orders/patients/:patientId/results` | none |
 | S9 Billing and payment record (separate from release) | E29 E31 | none (event or internal path) | `LabInvoiceIssued` `LabPaymentRecorded` |
 
-Failure scenarios: 11; with a candidate test pointer: 11; with none: 0. Safety gates: No automatic release based on payment, AI inference or device data alone; Results travel to Kiorex only under consent and as ids for critical events; Clinical AI disabled by default.
+Failure scenarios: 11; with a candidate test pointer: 11; with none: 0. Safety gates: No automatic release based on payment, AI inference or device data alone; Results travel to Kiorly only under consent and as ids for critical events; Clinical AI disabled by default.
 
 #### F5: radiology - Radiology: referral to released report
 
-Modes: standalone center intake; integrated department; Clinic referral via Kiorex relay. Engines: E02, E03, E06, E07, E09, E10, E11, E12, E13, E15, E17, E18, E19, E20, E22, E23, E24, E36, E37, E38, E44, E45, E46, E47, E48, E49, E50.
+Modes: standalone center intake; integrated department; Clinic referral via Kiorly relay. Engines: E02, E03, E06, E07, E09, E10, E11, E12, E13, E15, E17, E18, E19, E20, E22, E23, E24, E36, E37, E38, E44, E45, E46, E47, E48, E49, E50.
 
 Intended:
 
@@ -530,7 +530,7 @@ flowchart TD
  I --> J[Radiologist interprets and validates]
  J --> K[Release report]
  K --> L[Authorized referring clinician]
- K --> M[Kiorex read-through patient report and viewer]
+ K --> M[Kiorly read-through patient report and viewer]
  K --> N[Escalate critical finding when applicable]
 ```
 
@@ -539,7 +539,7 @@ As built:
 ```mermaid
 sequenceDiagram
  participant C as Clinic
- participant KX as Kiorex
+ participant KX as Kiorly
  participant R as Radiology API
  participant PACS as PACS (fixture Orthanc)
  C-->>KX: RadiologyReferralIssued (signed webhook, contracts 1.19.0)
@@ -559,32 +559,32 @@ Differences and findings:
 
 - Radiology and Dental are BUILT and pushed but not deployed; no tenant PACS or modality exists; PACS is FIXTURE_TESTED on a local Orthanc, Drive export on a mock.
 - RadiologyReportReleased and RadiologyCriticalFindingEscalated are deliberately not routed on the Clinic-signed /webhooks/kiorly route (forgery guard) and are handled on the radiology route.
-- Radiology has 15 domain events in radiology-domain; only 2 are registered in contracts. The other 13 are local and unregistered by design (not emitted to Kiorex).
+- Radiology has 15 domain events in radiology-domain; only 2 are registered in contracts. The other 13 are local and unregistered by design (not emitted to Kiorly).
 - The referring Clinic gets the released report through patient read-through and the Radiology API, not through a Clinic event handler.
 
 | Stage | Engines | Entry points (verified routes) | Events |
 |---|---|---|---|
 | S1 Clinic issues versioned imaging referral with consent | E18 E19 | none (event or internal path) | `RadiologyReferralIssued` `RadiologyReferralCancelled` `RadiologyReferralSuperseded` |
-| S2 Kiorex keeps referral for the LINKED patient | E18 E36 | `GET /me/imaging/referrals`; `POST /webhooks/kiorly` | none |
+| S2 Kiorly keeps referral for the LINKED patient | E18 E36 | `GET /me/imaging/referrals`; `POST /webhooks/kiorly` | none |
 | S3 Radiology accepts referral, verifies, schedules | E13 E18 | `POST /v1/referrals`; `POST /v1/referrals/claim`; `POST /v1/referrals/:id/confirm`; `POST /v1/exams/:id/schedule` | none |
 | S4 Safety screening | E22 | `POST /v1/exams/:id/screen`; `POST /v1/exams/:id/identity` | none |
 | S5 Perform, acquire, study to PACS | E45 E47 | `POST /v1/exams/:id/start`; `POST /v1/exams/:id/acquisition`; `POST /v1/exams/:id/upload`; `POST /v1/exams/:id/image-access` | none |
 | S6 Radiologist reports, signs, releases | E17 E44 | `PUT /v1/reports/:id/draft`; `POST /v1/reports/:id/sign`; `POST /v1/reports/:id/release`; `POST /v1/reports/:id/amend` | `RadiologyReportReleased` |
 | S7 Critical finding escalation | E22 E38 | `POST /v1/reports/:id/critical`; `POST /v1/critical/:id/acknowledge` | `RadiologyCriticalFindingEscalated` |
-| S8 Patient read-through report and viewer (nothing stored on Kiorex) | E36 E47 | `GET /me/imaging/reports`; `GET /me/imaging/reports/:facilityId/:reportId` | none |
+| S8 Patient read-through report and viewer (nothing stored on Kiorly) | E36 E47 | `GET /me/imaging/reports`; `GET /me/imaging/reports/:facilityId/:reportId` | none |
 
-Failure scenarios: 10; with a candidate test pointer: 10; with none: 0. Safety gates: PACS (DICOMweb), edge gateway and Drive export stay gated until vendor and hardware proof; Entire PACS data is never copied to Kiorex; No release based on payment.
+Failure scenarios: 10; with a candidate test pointer: 10; with none: 0. Safety gates: PACS (DICOMweb), edge gateway and Drive export stay gated until vendor and hardware proof; Entire PACS data is never copied to Kiorly; No release based on payment.
 
 #### F6: payment - Payment: initiation, verified outcome, ledger, reconciliation
 
-Modes: marketplace deposit and orders (Kiorex Pay); standalone provider payments (per product); mock only: no real PSP is live (FD-04). Engines: E02, E03, E07, E24, E25, E29, E30, E31, E32, E33, E34, E35, E38, E44, E45, E46, E48, E49, E50.
+Modes: marketplace deposit and orders (Kiorly Pay); standalone provider payments (per product); mock only: no real PSP is live (FD-04). Engines: E02, E03, E07, E24, E25, E29, E30, E31, E32, E33, E34, E35, E38, E44, E45, E46, E48, E49, E50.
 
 Intended:
 
 ```mermaid
 sequenceDiagram
  participant U as Customer
- participant P as Kiorex or Kiorly product
+ participant P as Kiorly or Kiorly product
  participant E as E30 Pay
  participant PSP as Licensed PSP
  participant L as E31 Ledger
@@ -606,7 +606,7 @@ As built:
 ```mermaid
 sequenceDiagram
  participant U as Customer
- participant K as Kiorex API
+ participant K as Kiorly API
  participant PAY as Pay service (mock PSP adapters)
  participant LG as Pay ledger
  participant C as Clinic
@@ -651,7 +651,7 @@ Clinical machines never read payment status to change a clinical result. The dep
 
 **Clinical state**
 
-Kiorex booking intent (follows the Clinic appointment) (source `kiorex-platform/apps/api/src/booking/booking-state.ts`):
+Kiorly booking intent (follows the Clinic appointment) (source `kiorex-platform/apps/api/src/booking/booking-state.ts`):
 
 ```mermaid
 stateDiagram-v2
@@ -758,7 +758,7 @@ stateDiagram-v2
 
 **Financial state**
 
-Payment intent and refund (Kiorex Pay) (source `kiorex-platform/apps/api/prisma/schema.prisma`):
+Payment intent and refund (Kiorly Pay) (source `kiorex-platform/apps/api/prisma/schema.prisma`):
 
 ```mermaid
 stateDiagram-v2
@@ -838,27 +838,27 @@ Dimensions are independent and never averaged. `tests` uses the Phase 0 evidence
 
 | Id | Pri | Gap | Owner | Prerequisites | Risk | Acceptance | Effort |
 |---|---|---|---|---|---|---|---|
-| G-P0-01 | P0 | Lab report corrections do not reach the ordering Clinic by event | Lab lead + Clinic lead (Kiorex route owner for relay) | decision: correction travels as LabReportCorrected relay or as a LabStructuredResultsShared re-send | A doctor keeps acting on a superseded result; patient-safety class | Clinic lab-results handler has a LabReportCorrected case (or documented alternative) with an idempotent update; Kiorex route forwards it like LabReportRevoked; test: release, correct, assert Clinic shows corrected version and the old one marked superseded | M (3-5 days) |
+| G-P0-01 | P0 | Lab report corrections do not reach the ordering Clinic by event | Lab lead + Clinic lead (Kiorly route owner for relay) | decision: correction travels as LabReportCorrected relay or as a LabStructuredResultsShared re-send | A doctor keeps acting on a superseded result; patient-safety class | Clinic lab-results handler has a LabReportCorrected case (or documented alternative) with an idempotent update; Kiorly route forwards it like LabReportRevoked; test: release, correct, assert Clinic shows corrected version and the old one marked superseded | M (3-5 days) |
 | G-P0-02 | P0 | Consent revocation is not published (PatientConsentRevoked has no emission site) | Clinic lead + Kiorex platform lead | consent source-of-truth decision (per product vs Kiorex vault) | Revoked consent may keep data flowing on relay paths; privacy and regulatory exposure (Gate G) | Clinic emits PatientConsentRevoked in the revoking transaction; Kiorex, Lab, Radiology and Pharmacy stop relays and viewer tokens on receipt, with a test per path; revoked-consent negative test per flows F1, F3, F4, F5 | L (2-3 weeks incl. propagation tests) |
-| G-P0-03 | P0 | WAITLIST_OFFER (wire-live) has no Kiorex handler for Clinic-originated offers | Kiorex platform lead | confirm whether Clinic autofill offers are meant to reach Kiorex patients | Freed slot not offered through the marketplace waitlist, or silent loss; booking funnel | either a route case with a test, or the contract status changed to documented ACK-only with an ADR; e2e 12-waitlist exercises the Clinic-originated path | S (1-2 days) |
+| G-P0-03 | P0 | WAITLIST_OFFER (wire-live) has no Kiorly handler for Clinic-originated offers | Kiorly platform lead | confirm whether Clinic autofill offers are meant to reach Kiorly patients | Freed slot not offered through the marketplace waitlist, or silent loss; booking funnel | either a route case with a test, or the contract status changed to documented ACK-only with an ADR; e2e 12-waitlist exercises the Clinic-originated path | S (1-2 days) |
 | G-P0-04 | P0 | Phase 0 gates D, F and G unmet: financial invariants suite, operations (restore, rollback, capacity), regulatory | Founder + SRE + counsel | counsel engagement; isolated staging stack | NO-GO verdict stands; any production claim is unsupported | shared ledger invariants suite runs green over Clinic, Pharmacy and Lab; restore and rollback drills on the real deploy path with RTO/RPO measured; regulatory matrix items closed or accepted by counsel in writing | L (multi-week, external dependencies) |
 | G-P1-01 | P1 | Contract pins lag the contracts index (Platform, Pharmacy, Lab pin 1.21.0; index 1.25.0) | Each product lead; contracts owner | contracts 1.25.0 published to the vendor tarball channel | Producers and consumers validate against different schemas; silent drift | all consumers pin the same minor; contracts-compat test fails when a pin lags more than one minor | S-M (2-4 days) |
 | G-P1-02 | P1 | 17 registered events have no emission site (contract-only or constants-only) | Event owners per engine (see registry) | decide per event: emit, retire, or mark documented-future | Consumers wait for events that never come; false confidence from the registry count | each event either has an emit site and test or carries a documented disposition ADR; fitness check passes with no UNCLASSIFIED disposition | M (1 week triage, then per-event) |
 | G-P1-03 | P1 | Registry producer metadata incomplete (Pharmacy and Lab also emit ReferralLink*; Radiology 13 and Dental 11 domain events unregistered) | Contracts owner | decision on which local events deserve a contract | Consumers cannot discover real producers; privacy review skipped for unregistered payloads | index lists every cross-product producer; local-only domain events documented as local in a registry file | S-M |
-| G-P1-04 | P1 | Duplicated outbox, audit and flag-gate implementations remain (G-02, G-03) | Phase 0 engine children | shared runner parity test in Clinic | Fix-in-one-place defects; divergent retry and DLQ semantics | Clinic and Kiorex adopt shared audit-chain, inbox-runner and flag-gate or record an ADR waiver; arch-baseline numbers drop | L |
-| G-P1-05 | P1 | Idempotent inbox and DLQ replay are not uniform (Clinic own inbox; DLQ only Lab, Radiology and Kiorex rx-relay; no controlled replay elsewhere) | Platform + product leads | G-P1-04 | Lost or double-applied events on retry; replay without authorisation | every consumer route dedupes by producer/consumer/tenant/event id durably; scoped, audited replay endpoint per product; failure-injection tests (duplicate, delayed, out-of-order) per flow | L |
+| G-P1-04 | P1 | Duplicated outbox, audit and flag-gate implementations remain (G-02, G-03) | Phase 0 engine children | shared runner parity test in Clinic | Fix-in-one-place defects; divergent retry and DLQ semantics | Clinic and Kiorly adopt shared audit-chain, inbox-runner and flag-gate or record an ADR waiver; arch-baseline numbers drop | L |
+| G-P1-05 | P1 | Idempotent inbox and DLQ replay are not uniform (Clinic own inbox; DLQ only Lab, Radiology and Kiorly rx-relay; no controlled replay elsewhere) | Platform + product leads | G-P1-04 | Lost or double-applied events on retry; replay without authorisation | every consumer route dedupes by producer/consumer/tenant/event id durably; scoped, audited replay endpoint per product; failure-injection tests (duplicate, delayed, out-of-order) per flow | L |
 | G-P1-06 | P1 | Failure-path coverage: scenarios with no test title found and none executed in this audit | Product QA leads | isolated synthetic stacks | Untested failure paths in the six flows | every failurePaths row in user-flow-registry has a test pointer and a recorded run (commit, timestamp); e2e-coverage-matrix rows carry real results | L |
-| G-P1-07 | P1 | Kiorex route acknowledges 14 Clinic identity events without behaviour; matching not adopted by Pharmacy, Lab and Radiology as emitters | Patient-identity programme | PDPL counsel | Cross-product registration journeys incomplete; duplicates across products | adoption plan per product with merge/unmerge review; flow F1 as-built converges to intended | L |
-| G-P1-08 | P1 | Radiology and Dental are not deployed and PACS is fixture-only | Radiology lead | vendor PACS, hardware proof | Flow F5 only simulated; no tenant PACS | PACS and modality evidence recorded before any enablement; events needed by Kiorex registered additively | L |
+| G-P1-07 | P1 | Kiorly route acknowledges 14 Clinic identity events without behaviour; matching not adopted by Pharmacy, Lab and Radiology as emitters | Patient-identity programme | PDPL counsel | Cross-product registration journeys incomplete; duplicates across products | adoption plan per product with merge/unmerge review; flow F1 as-built converges to intended | L |
+| G-P1-08 | P1 | Radiology and Dental are not deployed and PACS is fixture-only | Radiology lead | vendor PACS, hardware proof | Flow F5 only simulated; no tenant PACS | PACS and modality evidence recorded before any enablement; events needed by Kiorly registered additively | L |
 | G-P2-01 | P2 | No named engineering owner per engine | Founder | none | Ownership questions unanswerable; single-owner rule unenforceable by name | engine-registry owner fields filled with a person or team; fitness check requires a non-empty owner for BUILT engines | S |
 | G-P2-02 | P2 | Path-signature adoption is a heuristic | Architecture | none | Counts include noise; weak signals can read as adoption | each BUILT cell links an explicit adapter file, then the heuristic is retired; engine capability manifests list entry points | M |
 | G-P2-03 | P2 | Local checkouts lag origin/main (platform by 33 commits, Clinic main by 15) | Each repo owner | none | Anyone reading the working tree sees stale code | audits run from remote tips (snapshot.mjs) or a fresh pull; CI fitness uses the same remote-tip mode | S |
-| G-XP-01 | P1 | Kiorex imaging port is mock-only: no HTTP hop Kiorex -> Radiology, and /me/imaging/reports reads the mock adapter | close-platform (Kiorex imaging module) | Radiology inbound /v1/inbound/events contract (exists) | Clinic radiology referrals never reach a real centre through Kiorex; the patient app cannot show a real released report | an HTTP ImagingPort adapter behind a flag (default off) relaying RadiologyReferral* to the registered centre with the platform service identity; xp-05 Kiorex -> Radiology hop runs without HARNESS_BRIDGED; xp-05 patient-view FINDING turns into a passing read-through | M |
-| G-XP-02 | P1 | Lab correction: the Kiorex wallet keeps the version-1 LAB_STRUCTURED record VERIFIED after a corrected version 2 is released | close-platform (Kiorex wallet), close-lab (event shape) | LabReportCorrected relay (G-P0-01) | The patient sees an outdated value as current | xp-04 'correction reaches Kiorex' passes: v1 not VERIFIED once v2 is released | S |
-| G-XP-03 | P2 | Clinic identity and registration events leave the Clinic only with PATIENT_IDENTITY_EVENTS_OUTBOX=on (default off) | Founder decision, close-clinic | ADR-102 consumer set | With the default, Kiorex never hears registration outcomes; the xp harness runs with the switch on and says so | decision recorded: default stays off or on per environment (recorded 3 Dec 2026: on everywhere); harness runs without the override | S |
+| G-XP-01 | P1 | Kiorly imaging port is mock-only: no HTTP hop Kiorly -> Radiology, and /me/imaging/reports reads the mock adapter | close-platform (Kiorly imaging module) | Radiology inbound /v1/inbound/events contract (exists) | Clinic radiology referrals never reach a real centre through Kiorly; the patient app cannot show a real released report | an HTTP ImagingPort adapter behind a flag (default off) relaying RadiologyReferral* to the registered centre with the platform service identity; xp-05 Kiorly -> Radiology hop runs without HARNESS_BRIDGED; xp-05 patient-view FINDING turns into a passing read-through | M |
+| G-XP-02 | P1 | Lab correction: the Kiorly wallet keeps the version-1 LAB_STRUCTURED record VERIFIED after a corrected version 2 is released | close-platform (Kiorly wallet), close-lab (event shape) | LabReportCorrected relay (G-P0-01) | The patient sees an outdated value as current | xp-04 'correction reaches Kiorly' passes: v1 not VERIFIED once v2 is released | S |
+| G-XP-03 | P2 | Clinic identity and registration events leave the Clinic only with PATIENT_IDENTITY_EVENTS_OUTBOX=on (default off) | Founder decision, close-clinic | ADR-102 consumer set | With the default, Kiorly never hears registration outcomes; the xp harness runs with the switch on and says so | decision recorded: default stays off or on per environment (recorded 3 Dec 2026: on everywhere); harness runs without the override | S |
 | G-XP-04 | P2 | RECEPTIONIST cannot manage QR self-registration without a nav-tab grant (not in PATIENT_MUTATE_ROLES) | Founder decision, close-clinic | none | The front desk may be unable to run the registration inbox it is designed for | decision recorded; role matrix test updated either way | S |
-| G-XP-05 | P2 | Founder decision: should a DIRECT Clinic lab order (Lab -> Clinic, LAB_CLINIC_EVENTS=on, consent KIORLY_CLINIC_IMPORT) also receive structured result values? | Founder decision, close-lab, close-clinic | ADR-080 amendment if yes (today LabStructuredResultsShared goes only to a consenting Kiorex vault) | On the direct path the ordering doctor gets the signed report link and version (correction and supersede proven) but no trended values; on the relay path values arrive | decision recorded; if yes: ADR-080 amended, Lab fan-out of LabStructuredResultsShared under KIORLY_CLINIC_IMPORT, xp-04b asserts the corrected value at the Clinic | M |
-| G-XP-06 | P1 | An HTTP-linked imaging centre could not be listed at Kiorex: the partner contract carried no licence evidence and no ops route recorded it | close-platform, close-rad-dental | none | No real centre listable through the partner API | licence evidence reaches Kiorex from the centre or an audited ops route; xp-05 without a licence fixture | S |
+| G-XP-05 | P2 | Founder decision: should a DIRECT Clinic lab order (Lab -> Clinic, LAB_CLINIC_EVENTS=on, consent KIORLY_CLINIC_IMPORT) also receive structured result values? | Founder decision, close-lab, close-clinic | ADR-080 amendment if yes (today LabStructuredResultsShared goes only to a consenting Kiorly vault) | On the direct path the ordering doctor gets the signed report link and version (correction and supersede proven) but no trended values; on the relay path values arrive | decision recorded; if yes: ADR-080 amended, Lab fan-out of LabStructuredResultsShared under KIORLY_CLINIC_IMPORT, xp-04b asserts the corrected value at the Clinic | M |
+| G-XP-06 | P1 | An HTTP-linked imaging centre could not be listed at Kiorly: the partner contract carried no licence evidence and no ops route recorded it | close-platform, close-rad-dental | none | No real centre listable through the partner API | licence evidence reaches Kiorly from the centre or an audited ops route; xp-05 without a licence fixture | S |
 
 ### Cross-product inbound routes: signature verification
 
@@ -877,7 +877,7 @@ Check rule R11 fails when a cross-product route has no verification on its call 
 
 ### Keeping it honest: the fitness check
 
-`node platform/traceability/check.mjs` (also run by `cd platform && npm test` as `test/traceability.test.ts`, with mutation tests) fails when an engine is missing from the inventory or a registry, a registered event is missing from a registry or has no owner engine, an emitted-but-unregistered name has no documented class, a wire-live event has no Kiorex handler, a registered event has no emission site, or a package or module cycle appears. The last two use a ratchet (`fitness-baseline.json`, linked to gaps G-P0-03 and G-P1-02): existing findings are recorded, new ones fail, and an entry must be removed when it is fixed. It is additive and flag-free.
+`node platform/traceability/check.mjs` (also run by `cd platform && npm test` as `test/traceability.test.ts`, with mutation tests) fails when an engine is missing from the inventory or a registry, a registered event is missing from a registry or has no owner engine, an emitted-but-unregistered name has no documented class, a wire-live event has no Kiorly handler, a registered event has no emission site, or a package or module cycle appears. The last two use a ratchet (`fitness-baseline.json`, linked to gaps G-P0-03 and G-P1-02): existing findings are recorded, new ones fail, and an entry must be removed when it is fixed. It is additive and flag-free.
 
 Regenerate after a repo moves: `node platform/traceability/snapshot.mjs <dir>` then `TRACE_SNAPSHOT=<dir> node platform/traceability/{scan-events,scan-routes,scan-adoption,scan-packages,scan-tests,build}.mjs` and `node platform/traceability/render-handbook.mjs`. Raw scan output stays in the git-ignored `platform/traceability/evidence/`.
 

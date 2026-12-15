@@ -63,7 +63,7 @@ It was extracted from the `local-kernel.ts`, `subscription-policy.ts`, `billing.
 - **Money is in minor units with the currency's exponent.** The products assumed two decimals.
 - **`resolvePrice` returns null rather than 0** when nothing is priced. Lab's adapter keeps its catalogue-price fallback.
 - **The settlement fee rate is a parameter in basis points.** Pharmacy's 4% default stays NEEDS_HUMAN in the product's configuration.
-- **Kiorly Pay is identified with `payerOrgRef`**, the `@kiorex/pay-contract` 1.3.0 `CustomerRef` name. Pharmacy's local wrapper called it `ownerRef`.
+- **Kiorly Pay is identified with `payerOrgRef`**, the `@kiorly/pay-contract` 1.3.0 `CustomerRef` name. Pharmacy's local wrapper called it `ownerRef`.
 
 ## Known limits
 

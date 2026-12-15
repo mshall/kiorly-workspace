@@ -55,8 +55,8 @@ Stage groups follow the prescription lifecycle. "Extra payload" lists the fields
 | PrescriptionSignatureCompleted | SIGNING | kiorly-clinic | SigningSession | signingSessionId, providerId, assuranceLevel, digestSha256, signedAt | none |
 | PrescriptionSignatureFailed | SIGNING | kiorly-clinic | SigningSession | signingSessionId, providerId, failureCode, retryable | none |
 | PrescriptionShared | ISSUED | kiorly-clinic | Prescription | audience, channel | PRESCRIPTION_SHARED (co-emit) |
-| PrescriptionVerified | VERIFICATION | kiorex | Prescription | verdict, callerClass, latencyMs | none |
-| PrescriptionVerificationFailed | VERIFICATION | kiorex | Prescription | verdict, callerClass, suspicious | none |
+| PrescriptionVerified | VERIFICATION | kiorly | Prescription | verdict, callerClass, latencyMs | none |
+| PrescriptionVerificationFailed | VERIFICATION | kiorly | Prescription | verdict, callerClass, suspicious | none |
 | PrescriptionRevoked | LIFECYCLE | kiorly-clinic | Prescription | versionNo, revokedAt, reasonCode | PrescriptionCancelled (co-emit) |
 | PrescriptionExpired | LIFECYCLE | kiorly-clinic | Prescription | expiredAt | none |
 | PharmacyPrescriptionAccepted | PHARMACY | kiorly-pharmacy | PharmacyOrder | pharmacyId, acceptedAt | none |
@@ -75,12 +75,12 @@ Stage groups follow the prescription lifecycle. "Extra payload" lists the fields
 | MedicationReminderScheduled | FOLLOW_UP | kiorly-clinic | Reminder | reminderPlanId, reminderCount | none |
 | PrescriptionRefillRequested | FOLLOW_UP | kiorly-clinic | Refill | refillId, requestedByRole | none |
 | PrescriptionRefillAuthorized | FOLLOW_UP | kiorly-clinic | Refill | refillId, newPrescriptionId | none |
-| DigitalCertificateExpiring | TRUST | kiorex | Certificate | certificateRef, providerId, expiresAt, daysLeft | none |
-| DigitalCertificateRevoked | TRUST | kiorex | Certificate | certificateRef, providerId, revokedAt, reasonCode | none |
-| SigningProviderUnavailable | TRUST | kiorex | Provider | providerId, since, circuit | none |
-| NationalPrescriptionSubmissionRequested | NATIONAL | kiorex | NationalSubmission | submissionId, gatewayId, attempt | none |
-| NationalPrescriptionAcknowledged | NATIONAL | kiorex | NationalSubmission | submissionId, gatewayId, acknowledgedAt | none |
-| NationalPrescriptionRejected | NATIONAL | kiorex | NationalSubmission | submissionId, gatewayId, reasonCode | none |
+| DigitalCertificateExpiring | TRUST | kiorly | Certificate | certificateRef, providerId, expiresAt, daysLeft | none |
+| DigitalCertificateRevoked | TRUST | kiorly | Certificate | certificateRef, providerId, revokedAt, reasonCode | none |
+| SigningProviderUnavailable | TRUST | kiorly | Provider | providerId, since, circuit | none |
+| NationalPrescriptionSubmissionRequested | NATIONAL | kiorly | NationalSubmission | submissionId, gatewayId, attempt | none |
+| NationalPrescriptionAcknowledged | NATIONAL | kiorly | NationalSubmission | submissionId, gatewayId, acknowledgedAt | none |
+| NationalPrescriptionRejected | NATIONAL | kiorly | NationalSubmission | submissionId, gatewayId, reasonCode | none |
 
 ## Consumers (design)
 

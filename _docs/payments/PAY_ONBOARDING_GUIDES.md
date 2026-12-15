@@ -38,7 +38,7 @@ Steps in the platform:
 4. Move the account through the lifecycle (`PAY_STATE_MACHINES_AND_FLOWS.md` section 2). Attach the sandbox contract report before SANDBOX_VERIFIED. Never mark SANDBOX_VERIFIED without a real sandbox interaction.
 5. For LIVE, a second approval of INTEGRATION_MODES for the adapter key is also needed. Pilot and production refuse real mode without a bound secret store.
 
-**What adding a provider must not touch** (scenario A, FIXTURE_TESTED): Kiorex, vertical products, the ledger schema, booking and orders.
+**What adding a provider must not touch** (scenario A, FIXTURE_TESTED): Kiorly, vertical products, the ledger schema, booking and orders.
 
 **Rollback, disable, drain, retire:** use a control-plane version or the kill switch (one person turns it on, a second lifts it). History stays serviceable (scenarios C and I).
 
@@ -97,7 +97,7 @@ The validator refuses an ACTIVE merchant without an APPROVED provider onboarding
 Steps:
 1. **Create the merchant** in a control-plane draft, with status ONBOARDING and the operating model:
    - standalone: the clinic's own provider account (ownership MERCHANT);
-   - marketplace: Kiorex marketplace with commission;
+   - marketplace: Kiorly marketplace with commission;
    - SaaS: Kiorly billing.
 2. **Start provider onboarding** at the provider: the provider's own KYB flow, with documents kept by the provider or in the document store. Record only the references and states. Never copy identity documents or KYC data into the control plane.
 3. **Record the commercial references:** fee schedule, commercial agreement, and commission agreement (marketplace only).

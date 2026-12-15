@@ -1,6 +1,6 @@
 # Agents: start here
 
-This workspace is the Kiorex and Kiorly ecosystem. Before doing anything, read in this order:
+This workspace is the Kiorly and Kiorly ecosystem. Before doing anything, read in this order:
 
 1. `_docs/LLM_HANDOFF.md` : canonical handoff (repos, tips, how to run and test, engines, flows, events, environments, flags, rules, gaps, decisions). `AGENT_ONBOARDING_PROMPT.md` is the short first-read prompt; `platform/traceability/README.md` lists the engine, event and flow registries.
 2. `CLAUDE.md` : permanent rules and condensed brief.

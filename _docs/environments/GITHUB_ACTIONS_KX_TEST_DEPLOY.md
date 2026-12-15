@@ -6,7 +6,7 @@ GitHub is the deployer. Agents push to `main`; Actions build, push images, sync 
 
 | AWS surface (today) | Repo | Trigger | Workflow | Artefacts |
 |---|---|---|---|---|
-| **Live Clinic** App Runner + SPA (Dr Ahmed Shall) | `clinics-management` | push `main` | **Deploy to AWS** | CDK / App Runner / S3+CF (path-scoped). Dual: **Deploy to AWS (Kiorex)** on `kiorex` |
+| **Live Clinic** App Runner + SPA (Dr Ahmed Shall) | `clinics-management` | push `main` | **Deploy to AWS** | CDK / App Runner / S3+CF (path-scoped). Dual: **Deploy to AWS (Kiorly)** on `kiorex` |
 | Platform API + jobs (`api.test.kiorex.com`) | `kiorex-platform` | CI green on `main` | **Deploy to kx-test** | ECR `kx-test/platform:<sha>` → host release |
 | Patient web (`test.kiorex.com`) | `kiorex-platform` | same | **Deploy to kx-test** | S3 `kx-test-site-kiorex-marketplace-…` + CF `E2LL663XIANQEF` |
 | Ops admin (`admin.test.kiorex.com`, `admin.test.kiorly.com`) | `kiorex-platform` | same | **Deploy to kx-test** | S3 kiorex-admin + kiorly-admin buckets |

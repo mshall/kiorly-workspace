@@ -2,9 +2,9 @@
 
 Procedures for the people who run a Kiorly Radiology centre or its platform. Written against the code in `kiorly-radiology`; **not yet exercised in a live drill** (no deployment exists). Metric names are those of `GET /metrics`; alert rules are in `kiorly-radiology/ops/alerts.yml`.
 
-## Kiorex unreachable
+## Kiorly unreachable
 
-Symptom: outbox PENDING grows, dispatch errors. Action: nothing clinical changes (all internal workflows continue); marketplace intake pauses by itself. Backlog drains with backoff when Kiorex returns; DEAD rows (after 8 attempts) need review: fix the cause, set status back to PENDING. Never delete outbox rows.
+Symptom: outbox PENDING grows, dispatch errors. Action: nothing clinical changes (all internal workflows continue); marketplace intake pauses by itself. Backlog drains with backoff when Kiorly returns; DEAD rows (after 8 attempts) need review: fix the cause, set status back to PENDING. Never delete outbox rows.
 
 ## PACS or image transfer failing
 
@@ -68,4 +68,4 @@ One charge is captured per completed examination and never blocks care. Void a w
 
 ## Onboarding a centre
 
-Kiorly administrators use Configuration, "Onboard a radiology centre": it creates the organisation, a branch, a department, a service and a machine per chosen modality, the release policy and built-in EN/AR report templates. Everything starts switched off. To switch the service on, a founder-approved gate evidence reference is recorded with the `radiology.enabled` flag. Then create staff identities in Kiorex Passport and assign radiology roles; set machine AE titles; connect the PACS (Integrations).
+Kiorly administrators use Configuration, "Onboard a radiology centre": it creates the organisation, a branch, a department, a service and a machine per chosen modality, the release policy and built-in EN/AR report templates. Everything starts switched off. To switch the service on, a founder-approved gate evidence reference is recorded with the `radiology.enabled` flag. Then create staff identities in Kiorly Passport and assign radiology roles; set machine AE titles; connect the PACS (Integrations).

@@ -10,7 +10,7 @@ Machine JSON: `IMPLEMENTATION_TRACKER.json` (engines **0.14.0**). Risk register:
 - [x] **Risk closure:** N-1…N-4, N-6…N-9 CLOSED; N-5 CODE CLOSED; D-0/D-1/D-3 FIXED (`RISK_CLOSURE_2026-12-05.md`)
 - [x] Clinic ON-04 strip + document-intelligence behind `clinic.onboarding_provider_policy` OFF (N-4 / OB-22)
 - [x] Guided WhatsApp: opt-in + launch-locked flag + APPROVED template only (N-3 / OB-12)
-- [x] Kiorex-only verification record (N-2 / OB-13)
+- [x] Kiorly-only verification record (N-2 / OB-13)
 - [x] Government registry gate (EMS/EDA/MOH): `AWAITING_HUMAN_CONFIRMATION` by default; live only after `KX_GOV_REGISTRY_LIVE`
 
 ## Remaining (not closable in code alone)
@@ -38,7 +38,7 @@ Machine JSON: `IMPLEMENTATION_TRACKER.json` (engines **0.14.0**). Risk register:
 | Ops policy panel | BUILT |
 | Clinic web policy strip | BUILT |
 | Pharmacy/Lab/Rad/Dental connect policy | BUILT + unit FIXTURE_TESTED |
-| Rad/Dental connect | BUILT (logic FIXTURE_TESTED; live Kiorex intake UNVERIFIED until joint deploy) |
+| Rad/Dental connect | BUILT (logic FIXTURE_TESTED; live Kiorly intake UNVERIFIED until joint deploy) |
 | Mode A/B/C fixture smoke | FIXTURE_TESTED |
 | Document intelligence (platform+Clinic) | BUILT + unit FIXTURE_TESTED |
 | Guided MessagingHub onboarding | BUILT + unit FIXTURE_TESTED |

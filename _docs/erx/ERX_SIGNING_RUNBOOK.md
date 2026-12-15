@@ -11,7 +11,7 @@ Clinic sign-off ──► snapshot (canonical JSON + SHA-256)  ──► RxSigne
         │                                                                                      │
         │  hand-off: PrescriptionIssued { ..., signature: { jws (detached), kid, digestSha256, contentSha256, version, issuer, signedAt, jwksUrl } }
         ▼
-Kiorex relay (stores the envelope untouched) ──► Pharmacy intake ──► verify against a TRUSTED key set + the content RECEIVED ──► erxTrustLevel
+Kiorly relay (stores the envelope untouched) ──► Pharmacy intake ──► verify against a TRUSTED key set + the content RECEIVED ──► erxTrustLevel
                                                                                       │
 Clinic  GET /.well-known/kiorex-erx/jwks.json  (public keys only, cacheable)  ◄─────────┘  (JwksCache: 1 h fresh, stale up to 24 h, unknown kid refetches once a minute)
 ```
@@ -30,12 +30,12 @@ Trust levels (computed by the verifier from the key, never copied from the sende
 | Clinic | `ERX_TRUST_ENFORCE=on` | sign-off fails closed (409 `ERX_TRUST_LEVEL_TOO_LOW` before, `ERX_SIGNING_FAILED` when signing fails); off: a signing failure leaves the Rx at L1 |
 | Clinic | `ERX_DOCTOR_NOTICES=on` | in-app notices for the prescribing doctor (cancel or amend by someone else, patient chose or changed the pharmacy) and the inbound `marketplace/v1/erx/events` route |
 | Pharmacy | `ERX_SIGNATURE_VERIFY=on`, `ERX_TRUSTED_JWKS_URLS=<exact url>[,...]` or `ERX_TRUSTED_JWKS_JSON={"keys":[...]}` | verify at intake and store `erxSigStatus`, `erxTrustLevel`; the URL in an event is a hint that must be on the list |
-| Pharmacy | `ERX_TRUST_ENFORCE=on`, `ERX_TRUST_POLICY={...}` | sign-off and completion refused below the policy (e-Rx hand-offs; marketplace orders keep the Kiorex re-check) |
+| Pharmacy | `ERX_TRUST_ENFORCE=on`, `ERX_TRUST_POLICY={...}` | sign-off and completion refused below the policy (e-Rx hand-offs; marketplace orders keep the Kiorly re-check) |
 | Pharmacy | `ERX_ALLOW_DEV_KEYS=1` | accept `dev-` keys outside production only (test stacks) |
 | Pharmacy | `CONSENT_MODE=real`, `CONSENT_REGISTRY=kiorex` | consent token checked with Kiorex (needs Kiorex `ERX_CONSENT_INTROSPECT=on`); default is the mock |
-| Kiorex | `ERX_PATIENT_NOTICES=on` | patient told on cancel, supersede, pharmacy chosen or changed |
-| Kiorex | `ERX_CLINIC_NOTICES=on` | `PrescriptionPharmacyChosen` sent to the issuing Clinic |
-| Kiorex | `ERX_CONSENT_INTROSPECT=on` | answers the pharmacy's consent question |
+| Kiorly | `ERX_PATIENT_NOTICES=on` | patient told on cancel, supersede, pharmacy chosen or changed |
+| Kiorly | `ERX_CLINIC_NOTICES=on` | `PrescriptionPharmacyChosen` sent to the issuing Clinic |
+| Kiorly | `ERX_CONSENT_INTROSPECT=on` | answers the pharmacy's consent question |
 | infra | `erx_signing.enabled = true` in a stack | creates the KMS key (paid; a human applies it) |
 
 ## 3. Order to turn on (per market, after counsel and the founder say go)
@@ -44,14 +44,14 @@ Trust levels (computed by the verifier from the key, never copied from the sende
 2. Clinic: `ERX_SIGNER`, `ERX_SIGNER_KMS_KEY_ID`, a fresh `ERX_SIGNER_KID` (for example `kms-eg-test-2027-01`), `ERX_JWKS_ENABLED`, `ERX_JWKS_PUBLIC_URL`. The first signature registers the public key (`ErxSigningKey`).
 3. Pharmacy: `ERX_TRUSTED_JWKS_URLS` and `ERX_SIGNATURE_VERIFY=on`. Check a few prescriptions show "Verified (L2)" on the Rx detail.
 4. Only then `ERX_TRUST_ENFORCE=on` at Clinic and Pharmacy (Kiorex reports L1 for marketplace tokens, so the Pharmacy gate applies to e-Rx hand-offs only). Turning it on with no key blocks every prescription: it is a decision, not a default.
-5. Notices (`ERX_DOCTOR_NOTICES`, `ERX_PATIENT_NOTICES`, `ERX_CLINIC_NOTICES`) and the Kiorex consent check are independent of signing and can follow their own plan; WhatsApp template ids stay placeholders (NEEDS_HUMAN).
+5. Notices (`ERX_DOCTOR_NOTICES`, `ERX_PATIENT_NOTICES`, `ERX_CLINIC_NOTICES`) and the Kiorly consent check are independent of signing and can follow their own plan; WhatsApp template ids stay placeholders (NEEDS_HUMAN).
 
 ## 4. JWKS design
 
 - **What is published:** public keys only (`kty EC, crv P-256, x, y, kid, use sig, alg ES256`). `publicOnlyJwk` refuses any `d` and any other algorithm, so a private member can never be served. The set comes from the `ErxSigningKey` table: every key the Clinic ever signed with.
 - **Cache:** `Cache-Control: public, max-age=3600, stale-if-error=86400` and a strong `ETag` (304 on `If-None-Match`). Consumers use erx-core `JwksCache`: fresh 1 h, serve stale up to 24 h when the Clinic is down (old prescriptions must keep verifying), refetch once per minute at most when a `kid` is unknown, fail closed when there is neither a fresh nor a usable stale copy.
 - **Trust anchor:** the pharmacy decides which key sets it trusts (exact URLs or a pinned set). Nothing in an event can add a key.
-- **Where it lives:** on the Clinic host. Whether it also lives on `verify.kiorex.com` (D-9) and whether Kiorex mirrors it is still open (founder question below).
+- **Where it lives:** on the Clinic host. Whether it also lives on `verify.kiorex.com` (D-9) and whether Kiorly mirrors it is still open (founder question below).
 
 ## 5. Key rotation (a runbook step: asymmetric KMS keys cannot rotate themselves)
 
@@ -65,7 +65,7 @@ Trust levels (computed by the verifier from the key, never copied from the sende
 
 - Clinic: a visit that issued a prescription cannot be hard deleted (`409 RX_RETENTION_HOLD`, even when amended); every signature carries `retainUntil = signedAt + 10 years`; retired keys stay in the key set for 10 years from retirement.
 - Pharmacy: no code deletes prescriptions, lines, lifecycle events or tokens (a source guard test fails the build if one appears).
-- Kiorex relay: delivered rows keep ids and codes for 10 years (hard delete only with `RX_RELAY_HARD_DELETE=true` and after the floor); payloads are shorter-lived (section 37 of the handoff).
+- Kiorly relay: delivered rows keep ids and codes for 10 years (hard delete only with `RX_RELAY_HARD_DELETE=true` and after the floor); payloads are shorter-lived (section 37 of the handoff).
 
 ## 7. What a human must do or decide
 

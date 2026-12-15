@@ -28,7 +28,7 @@ Scope `clinic` = listed per clinic (nested rows, own state, deep link carrying t
 | 9 | `first_appointment` | org | yes | front desk + admins | at least one non-sample appointment | `/appointments?book=1` - booking wizard opens |
 | 10 | `first_check_in` | org | yes | front desk + admins | at least one non-sample appointment checked in | `/appointments/:id` of the earliest open appointment (check-in button focused); falls back to `/front-desk/board` |
 | 11 | `doctor_verification` | org | no | admins, physician | a physician is VERIFIED (platform review) | `/profile/verification` |
-| 12 | `kiorex_profile` | clinic | no | admins | bookable Kiorex type exists and a physician is verified | clinic settings - Kiorex listings card |
+| 12 | `kiorex_profile` | clinic | no | admins | bookable Kiorly type exists and a physician is verified | clinic settings - Kiorly listings card |
 | 13 | `connect_kiorex` | org | no | **owner / group admin / clinic admin only (hidden for everyone else)** | `Tenant.providerSettings.kiorexConnect.status` is requested/in review/approved/paused | `/kiorex` |
 
 Nurse edition (same engine, `edition = NURSE`): `clinic_profile` (practice/agency, per entity), `clinic_logo`, `invite_receptionist`, `import_patients`, `first_appointment`, `connect_kiorex` plus `nurse_verification`, `nurse_zones` (solo), `nurse_services`, `nurse_prices`, `nurse_availability` (solo), `nurse_safety_contact`. Clinic-only steps (`working_hours`, `appointment_types`, `first_check_in`, ...) are absent. Agencies have no personal-readiness steps (zones / availability). Rendered on `/nurse/onboarding` (Nurse landing is the visit/dispatch screens, not the dashboard).
@@ -58,7 +58,7 @@ Nurse edition (same engine, `edition = NURSE`): `clinic_profile` (practice/agenc
 | 6 | `safety_contact` | org | no | `settings.manage` | safety contact name and phone set | `/settings?tab=general` - safety name focused |
 | 7 | `first_order` | org | yes | `orders.create` | at least one lab order | `/orders` |
 | 8 | `first_report` | org | yes | `reports.release` | at least one released report | `/release` |
-| 9 | `connect_kiorex` | org | no | `settings.manage`; hidden for roles without it | Kiorex intake key issued | `/kiorex-connect` |
+| 9 | `connect_kiorex` | org | no | `settings.manage`; hidden for roles without it | Kiorly intake key issued | `/kiorex-connect` |
 
 Lab keeps skips and the dismissal as append-only audit events (`setup.step_skipped`, `setup.dismissed`, `setup.reopened`) because its Prisma schema had uncommitted changes by another agent at the time (no schema edit); the state is the replay of those events.
 

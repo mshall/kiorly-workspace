@@ -2,7 +2,7 @@
 
 How to see it (local, mock providers, a private API and database so the shared stack is not touched):
 
-1. `e2e/scripts/w8a2-stack.sh up` clones the dev Kiorex database into `w8a2_kiorex_platform`, applies the lane migrations and starts the lane API on :4330. `down` removes the clone.
+1. `e2e/scripts/w8a2-stack.sh up` clones the dev Kiorly database into `w8a2_kiorex_platform`, applies the lane migrations and starts the lane API on :4330. `down` removes the clone.
 2. Create the market first: `E2E_KIOREX_URL=http://localhost:4330 E2E_DB_MAP=kiorex_platform=w8a2_kiorex_platform npx vitest run test/38-market-zy.e2e.ts` (8 tests; needs a fresh database per run).
 3. Cohorts: seed or use real data, then `POST /api/v1/admin/growth/cohorts/rollup` as a super admin (the page has a Recompute button). Open `/growth/cohorts` in the ops console (Vite on :5332 with `KIOREX_API_URL=http://localhost:4330`, or `apps/ops` `npx playwright test -c playwright.w8a2.config.ts` with `PW_SESSION_JSON` from a real Passport login).
 4. Wizard: `/growth/markets/wizard?cc=ZY` (or "Onboard a market" on the Markets page).

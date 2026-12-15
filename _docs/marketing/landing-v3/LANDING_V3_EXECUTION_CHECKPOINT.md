@@ -66,6 +66,6 @@ Not done
 - Privacy and terms pages: need counsel-approved text.
 - 3D anatomy with rotation, zoom and layers: needs a licensed model and anatomical review. What is live is a plain outline.
 - Prerendering and indexing of the new pages, sitemap entries and `/{lang}/{country}` market routes.
-- The server-rendered public pages still say Kiorex; they move with the domain change.
+- The server-rendered public pages still say Kiorly; they move with the domain change.
 - Live AI, store links, interest registration, payments: not enabled.
 - Native Arabic and English editorial review of the new copy.

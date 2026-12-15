@@ -1,7 +1,7 @@
 # KX-99 — Markdown Conventions Showcase
 Source: fixture
 Revision: Rev 2.3 · Reference Edition · 20 November 2026 · Approved reference
-Owner role: Docs tooling. Audience: Anyone writing Kiorex documents.
+Owner role: Docs tooling. Audience: Anyone writing Kiorly documents.
 Subtitle: Every rich component the PDF builder recognises, rendered from plain Markdown.
 Tags: Callouts · KPI cards · Status pills · Mermaid · Arabic · Landscape tables
 
@@ -22,7 +22,7 @@ Demonstrates the document-control "What changed" panel: this section is lifted o
 
 > **Open question** Arabic name for Kiorly Nurse (Q12).
 
-RULE: Commission charges are created by Kiorly, never by Kiorex.
+RULE: Commission charges are created by Kiorly, never by Kiorly.
 
 ### Key numbers
 <!-- kpis -->
@@ -66,15 +66,15 @@ Steps to onboard a clinic:
 3. Configure plans and entitlements
 4. Go live with a pilot doctor
 
-Flow: Free signup → Daily use → Kiorex demand → Higher-of invoice → Expand
+Flow: Free signup → Daily use → Kiorly demand → Higher-of invoice → Expand
 
-- Patient deposit → capture via PSP → Kiorex Pay → weekly payout → Provider
+- Patient deposit → capture via PSP → Kiorly Pay → weekly payout → Provider
 - [x] Contract tests in CI
 - [ ] Restore drill recorded
 
 ```mermaid
 flowchart LR
-  A[Patient app] -->|HMAC| B(Kiorex API)
+  A[Patient app] -->|HMAC| B(Kiorly API)
   B --> C{Slot free?}
   C -->|yes| D[Hold slot]
   C -->|no| E[3 alternatives]
@@ -83,7 +83,7 @@ flowchart LR
 
 ```mermaid
 sequenceDiagram
-  participant K as Kiorex
+  participant K as Kiorly
   participant C as Kiorly Clinic
   K->>C: POST /holds
   C-->>K: 201 holdId
@@ -108,4 +108,4 @@ export async function hold(slotId: string): Promise<Hold> {
 | Kiorly Lab | كيورلي لاب |
 | Kiorly Pharmacy | كيورلي للصيدليات |
 
-The lockup reads «كيورلي للعيادات» then "by Kiorex" (من كيوريكس) in mixed text.
+The lockup reads «كيورلي للعيادات» then "by Kiorly" (من كيوريكس) in mixed text.

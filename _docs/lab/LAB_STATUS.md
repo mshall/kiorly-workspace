@@ -27,7 +27,7 @@ Status: built, tested and pushed. Nothing deployed, no tofu, no secrets, no paid
 - Gateway agent (`apps/gateway`), simulator and fixtures; enrol and worklist API endpoints (ADR-093).
 - FHIR R4 read-only export, central procurement and consolidated accounting: flags default OFF, no certification claimed.
 - Clinic electronic lab orders plus telemedicine, patient-upload and external-doctor orders, admin UI, PDF with QR (ADR-094).
-- Kiorex diagnostics: wallet, lab comparison, telemedicine and external orders, lab fees by origin; new flags launch-locked.
+- Kiorly diagnostics: wallet, lab comparison, telemedicine and external orders, lab fees by origin; new flags launch-locked.
 - Staff app (`kiorly`): lab orders screen.
 - Contracts 1.17.0 and 1.18.0; cross-product e2e; docs and manuals in `_docs/lab/`.
 
@@ -36,10 +36,10 @@ Status: built, tested and pushed. Nothing deployed, no tofu, no secrets, no paid
 |---|---|---|
 | Lab API unit / e2e | 412 / 371 pass | session report |
 | Lab web unit / Playwright | 162 pass after merge (run by me); 39 + 10 Playwright pass (FHIR, procurement, accounting screens) | run by me / session report |
-| Kiorex diagnostics Playwright patient flows | 12/12 on three consecutive runs, no product bug found | session report |
+| Kiorly diagnostics Playwright patient flows | 12/12 on three consecutive runs, no product bug found | session report |
 | Gateway | 172/172 | re-run by me, 30 Nov |
 | Cross-product e2e | 8/8 | session report |
-| Kiorex API integration | Full re-run on `kiorex-platform` 1329cc8: 1684 pass, 0 fail, 1 skipped (136 of 137 suites pass, 1 skipped) | run by me, 30 Nov |
+| Kiorly API integration | Full re-run on `kiorex-platform` 1329cc8: 1684 pass, 0 fail, 1 skipped (136 of 137 suites pass, 1 skipped) | run by me, 30 Nov |
 | Clinic web unit | 245 pass | private mirror |
 | Clinic API unit | 1649: 1647 pass, 2 skipped | private mirror |
 | Clinic API integration | 708: 707 pass, 1 skipped | private mirror |
@@ -48,7 +48,7 @@ Status: built, tested and pushed. Nothing deployed, no tofu, no secrets, no paid
 Earlier in the day one eRx-owned expectation failed (RC-02, `trustLevel: "L1"`); it was fixed upstream and the full suite now passes.
 
 ### Known gaps and open items
-- Added after the first report: Lab web screens for FHIR export (`/fhir-export`), central procurement (`/procurement`) and branch accounting (`/chain-accounting`); Kiorex Playwright patient flows (12 tests).
+- Added after the first report: Lab web screens for FHIR export (`/fhir-export`), central procurement (`/procurement`) and branch accounting (`/chain-accounting`); Kiorly Playwright patient flows (12 tests).
 - Changes made outside lab scope: Clinic demo seed uses calendar months; `dental` module registered in `module-contexts.ts` to fix a boundary test.
 - Hardware status is SIMULATED or FIXTURE_TESTED only. Needs founder or vendor: real analyzers, PSP, WhatsApp, LOINC data, legal-signature provider, counsel, pathologist and regulator review.
 - Dr Ahmed gate rollout: OFF, then WARN, then ENFORCE as separate explicit steps, performed by the platform admin; see `LAB_STATUS.md`. Not yet applied.
@@ -70,7 +70,7 @@ Legend: Y yes · P partial (see note) · N no · blank = not needed.
 | Report verification v2 (opaque ref, code, attestation, document check, revoke) L-P0-1 | Y | Y | Y (14 Playwright) | D-L10 key custody | | legal signature N/A | HMAC with env secret; KMS key not built; no shared portal (D-L03) |
 | Legal signature / organisational seal | N | N | | D-L04 | provider | Y | not started |
 | Shared `verify.kiorex.com` portal | N | N | | D-L03 | | | Lab verifies on its own host |
-| Report revocation with maker-checker and `LabReportRevoked` | Y | Y | Y | | | | Kiorex and Clinic consumers built and tested; real stack e2e scenario passes |
+| Report revocation with maker-checker and `LabReportRevoked` | Y | Y | Y | | | | Kiorly and Clinic consumers built and tested; real stack e2e scenario passes |
 | Facility verification, accreditation record L-P0-2 | Y | Y | Y | D-L01 | | Y (document list, registry) | two-reviewer rule built; ops screen N; no registry integration |
 | Policy layer (restricted tests, retention, critical window) L-P0-3 | Y | Y | Y | D-L02 | | Y | no Egyptian rules shipped by design |
 | Participation switches (three) | Y | Y | Y | D-L05 confirm | | | |
@@ -85,9 +85,9 @@ Legend: Y yes · P partial (see note) · N no · blank = not needed.
 | Real PSP, refunds, chargebacks | N (mock) | mock only | | D-L11 | Y | | |
 | Electronic lab order, Clinic half L-P1-1 | Y | Y (unit, DB integration, 7 Playwright) | Y (web) | D-L04; flags | | counsel (referral rules) | staff-app screen N; PDF N; admin UI for gate/policy/mapping N; LOINC data N |
 | Electronic order intake, Lab half, reflex authorisation | Y | Y | Y | | | | |
-| External doctor intake (Kiorex) | Y | Y | N | partner keys; `kiorex.lab_order_intake` | | | no partner onboarded |
+| External doctor intake (Kiorly) | Y | Y | N | partner keys; `kiorex.lab_order_intake` | | | no partner onboarded |
 | Telemedicine-originated orders | Y | P (not run on real telemedicine booking) | N | `kiorex.lab_orders` + telemedicine flag | | | catalogue code required per test |
-| Cross-product e2e (Clinic, Kiorex, Lab) | Y | Y (8 pass, local stack) | | | | | facility step ran once |
+| Cross-product e2e (Clinic, Kiorly, Lab) | Y | Y (8 pass, local stack) | | | | | facility step ran once |
 | Diagnostic Wallet (structured results, trends, shares, caregivers) L-P1-2 | Y | Y | P (web and mobile pages exist; Playwright and accessibility audit not run) | `kiorex.diagnostic_wallet` | | pathologist and counsel review of UCUM table and wording | OCR flag off, answers 503 |
 | External report upload (UNVERIFIED) | Y | Y | P | | | | OCR N |
 | Lab comparison, commission-blind ranking L-P1-3 | Y | Y (property test) | P | `kiorex.lab_compare`, D-L12 | | counsel (NH-LB-014) | patient ratings: honest NOT_AVAILABLE |
@@ -105,7 +105,7 @@ Legend: Y yes · P partial (see note) · N no · blank = not needed.
 | Deployment (kx-test or any) | N | | | go-ahead; `REPORT_ATTESTATION_KEY` | | | additive migrations; see deployment notes in `LAB_CONTINUATION.md` |
 
 ### What "Tested" does not mean
-Playwright suites ran on private local stacks; the remaining Kiorex integration files (~127) were not run; no accessibility audit on wallet or comparison pages; no load or availability test; nothing against a real instrument, PSP, WhatsApp account, regulator or partner.
+Playwright suites ran on private local stacks; the remaining Kiorly integration files (~127) were not run; no accessibility audit on wallet or comparison pages; no load or availability test; nothing against a real instrument, PSP, WhatsApp account, regulator or partner.
 
 ---
 
@@ -138,9 +138,9 @@ A row has one primary code; a second code after a slash names the dependency (fo
 
 **Kiorly Lab (`kiorly-lab`, Nest + Prisma + React, 3143-line schema, 38 migrations, 40 e2e files).** A complete standalone LIS. Patient registry with merge and consent, referrers and a doctor portal, order entry with ICD hints and revisions, appointments and queue, Code 128/QR/ZPL labels, specimens with custody events, rejection, recollection, aliquots, storage, retention, transport manifests and couriers, worklists, manual and analyzer entry, derived tests, reference intervals by age, sex and condition, delta checks, auto-verification rules, reruns, microbiology and histopathology case modules, Westgard QC with blocks, calibration, EQA, maintenance, NCR/CAPA, document control, inventory with FEFO lots and consumption rules, purchase orders, price lists, invoices, payments, refunds, cash close, expenses, payer accounts, 22 reports, report sign-off with licence number, release with consent per channel, OTP secure link, critical alerts with escalation and read-back, a mobile work app, a growth module (referral links, acquisition facts), subscription and plan prices, the reference-tests mirror (LOINC, ADR-063) and catalogue reset/import. Standalone and integrated modes are first-class (`Tenant.integrationMode`; `Docs/README.md`). All messaging, payment and storage providers run as mock adapters (`Docs/NEEDS_HUMAN.md`). One tenant is one `Tenant` with one or more `Lab` rows (sites).
 
-**Kiorly Clinic (`clinics-management`, branch kiorex).** `ClinicalOrder` (kind LAB, items with free text name and optional code, results as JSON) is the doctor's order. `handoffToLab` emits `LabOrderPlaced` to Kiorex when the patient consented; results come back as `resultsJson` and a PDF path. No signed order document, no order immutability, no validity, no verification of the ordering doctor at order time, no catalogue-bound test selection. Nurse lab samples (`lab-sample.service.ts`) are a separate, working path (KNLAB01).
+**Kiorly Clinic (`clinics-management`, branch kiorly).** `ClinicalOrder` (kind LAB, items with free text name and optional code, results as JSON) is the doctor's order. `handoffToLab` emits `LabOrderPlaced` to Kiorly when the patient consented; results come back as `resultsJson` and a PDF path. No signed order document, no order immutability, no validity, no verification of the ordering doctor at order time, no catalogue-bound test selection. Nurse lab samples (`lab-sample.service.ts`) are a separate, working path (KNLAB01).
 
-**Kiorex (`kiorex-platform`).** `lab/` module (639 lines): catalogue search, slots, quote and booking relayed to Kiorly Lab over HMAC, resubmit, ops list, nurse relay. Patient vault holds shared records (`records/`). Commissions, Pay, booking, messaging, AI gateway, reference catalogue master (ADR-063) exist. No diagnostics search across labs, no comparison, no multi-lab matching, no wallet of structured results, no lab verification state machine.
+**Kiorly (`kiorex-platform`).** `lab/` module (639 lines): catalogue search, slots, quote and booking relayed to Kiorly Lab over HMAC, resubmit, ops list, nurse relay. Patient vault holds shared records (`records/`). Commissions, Pay, booking, messaging, AI gateway, reference catalogue master (ADR-063) exist. No diagnostics search across labs, no comparison, no multi-lab matching, no wallet of structured results, no lab verification state machine.
 
 **Contracts (`kiorex-contracts`).** `LabOrderPlaced` (emitted), `LabResultReleased` and `LabReportCorrected` (v2-draft), `LabBooking*`, nurse events. No FHIR mapping, no lab order or report signature envelope, no equipment or referral events.
 
@@ -157,7 +157,7 @@ A row has one primary code; a second code after a slash names the dependency (fo
 5. **Analyzer path is a cloud endpoint, not a gateway.** HL7 v2 and ASTM parsing, instrument API key, simulator and QC ingestion are real (`modules/analyzers/*`), but there is no on-premises agent, no device registry with validation status, no message-level duplicate detection (only result-level), no enrolment or key rotation, no offline buffer (S15).
 6. **No FHIR anywhere.** Zero hits in Lab and platform code.
 7. **Egypt regulatory layer is configuration-free.** `NH-LB-024` and `NH-LB-014` are open STOP items; no country policy table exists for lab rules (restricted tests, home collection rules, retention).
-8. **Entitlements exist (edition matrix, Lite/Pro/Chain) but not the spec's package names**; Kiorex booking flag `kiorex.lab_bookings` is launch-locked behind counsel (NH-LB-014).
+8. **Entitlements exist (edition matrix, Lite/Pro/Chain) but not the spec's package names**; Kiorly booking flag `kiorex.lab_bookings` is launch-locked behind counsel (NH-LB-014).
 9. **Accreditation and facility verification are not modelled.** `Lab.licenceNo` is a free string; no accreditation scope, expiry, verification state, maker-checker approval (S7; grep "accredit" returns nothing).
 10. **Mocks are the default for every provider.** Honest in docs (`Docs/NEEDS_HUMAN.md`); nothing in this analysis changes that.
 
@@ -168,8 +168,8 @@ Evidence column: path or test, with `(traced)` or `(listing)`.
 #### A. Operating modes and architecture (S3-S5)
 | Id | Spec | Capability | Class | Evidence and note |
 |---|---|---|---|---|
-| L-01 | S3,S4A | Standalone LIS, no Kiorex dependency | FV | `Docs/README.md`; `admin-analytics.e2e` (standalone refuses partners, no outbox rows) (traced) |
-| L-02 | S4B | Kiorex-connected lab: search, book, pay, order lands in Lab, release back | IC | `kiorex-platform/apps/api/src/lab/lab.service.ts`, Lab `integration/*`, `kiorex-listing.e2e`, e2e `05`. Single-lab catalogue and slots; commission and settlement of lab bookings not verified end to end here (traced partly) |
+| L-01 | S3,S4A | Standalone LIS, no Kiorly dependency | FV | `Docs/README.md`; `admin-analytics.e2e` (standalone refuses partners, no outbox rows) (traced) |
+| L-02 | S4B | Kiorly-connected lab: search, book, pay, order lands in Lab, release back | IC | `kiorex-platform/apps/api/src/lab/lab.service.ts`, Lab `integration/*`, `kiorex-listing.e2e`, e2e `05`. Single-lab catalogue and slots; commission and settlement of lab bookings not verified end to end here (traced partly) |
 | L-03 | S4C | Clinic to lab order, results back to doctor | IC | `clinical-orders.service.ts handoffToLab`, `kcv204-lab-handoff.integration.test.ts`. Free-text items, consent-gated, no signed order, results return as JSON (traced) |
 | L-04 | S4D | Telemedicine to lab order | MS | `kiorex-platform/apps/api/src/telemedicine` has no diagnostic order (listing) |
 | L-05 | S4E | External doctors/clinics submit orders (API, FHIR, portal) | MS | Doctor portal is read-only for results (`registry.e2e`); no order intake API for external doctors |
@@ -214,7 +214,7 @@ Evidence column: path or test, with `(traced)` or `(listing)`.
 #### E. Diagnostics marketplace (S10)
 | Id | Spec | Capability | Class | Evidence and note |
 |---|---|---|---|---|
-| L-31 | S10 | Test search and booking on Kiorex | IC | `lab/tests`, `lab/slots`, `lab/bookings` behind `kiorex.lab_bookings` (launch-locked, NH-LB-014) (traced) |
+| L-31 | S10 | Test search and booking on Kiorly | IC | `lab/tests`, `lab/slots`, `lab/bookings` behind `kiorex.lab_bookings` (launch-locked, NH-LB-014) (traced) |
 | L-32 | S10 | Multi-lab comparison (price, TAT, distance, hours, accreditation, rating) | MS | `lab.service.ts` queries one partner at a time |
 | L-33 | S10 | Multi-test matching and split rules, no commission bias | MS | |
 | L-34 | S10 | Verified patient ratings | MS | |
@@ -227,7 +227,7 @@ Evidence column: path or test, with `(traced)` or `(listing)`.
 | L-37 | S11 | Payment before collection, partial completion | IC | `billing.e2e`; partial test completion at order level: IC |
 | L-38 | S12 | Home collection: coverage, slots, fee, assignment, safety, offline notes | FV/IC | `FIELD_VISIT.md`, `home-collection.e2e`, `home-safety.e2e`; routing is a nearest-neighbour stub (NH-LB-031); distance-based fee, express, capacity per area: IC |
 | L-39 | S12 | Collector mobile app | IC | mobile work app (`modules/mobile`), staff app screens (listing) |
-| L-40 | S12 | Third-party and Kiorex-managed collection networks | MS | |
+| L-40 | S12 | Third-party and Kiorly-managed collection networks | MS | |
 | L-41 | S12 | Temperature and time-sensitive specimens, sharps handling | IC | `temperature` in 15 api files (listing); excursion rejection reason exists; sharps/waste record: MS |
 | L-42 | S13 | Specimen identity, barcode, custody events, aliquots, storage, retention, rejection | FV | `Specimen`, `CustodyEvent`, `preanalytics.e2e` (traced) |
 | L-43 | S13 | No silent reassignment of specimen to another patient | IC | label match check exists (`safety`); a dedicated authorised-exception path with audit: to confirm (listing) |
@@ -279,7 +279,7 @@ Evidence column: path or test, with `(traced)` or `(listing)`.
 | L-73 | S25 | Procurement: suppliers, POs, goods receipt | FV | `createPo`, `receive` (traced) |
 | L-74 | S25 | Kiorly Supply (RFQ, catalogues, supplier verification, scoring) | MS | pharmacy supply domain is "proposed" only |
 | L-75 | S27 | Pay engine: cards, wallets, links, refunds, reconciliation | MK/EC | Lab `PayLink`, mock PSP; platform Pay exists; real PSP needs onboarding (NH-LB-004) |
-| L-76 | S27,S28 | Standalone has no marketplace commission | IC | commission code is on the Kiorex side; Lab `KiorexCommissionRateView`; test that a standalone/storefront order cannot accrue commission: partly (`commission-rate.e2e`) |
+| L-76 | S27,S28 | Standalone has no marketplace commission | IC | commission code is on the Kiorly side; Lab `KiorexCommissionRateView`; test that a standalone/storefront order cannot accrue commission: partly (`commission-rate.e2e`) |
 | L-77 | S28 | POS, invoices, receipts, AR aging, expenses, cash close, P&L by branch | IC | `finance.e2e`; P&L statement and cash-flow report, AP: MS |
 | L-78 | S29 | Insurance eligibility, prior auth, claims | MS | payer accounts only (`B2bAccount`) |
 | L-79 | S29 | Corporate programmes, employer result protection | MS | |
@@ -287,7 +287,7 @@ Evidence column: path or test, with `(traced)` or `(listing)`.
 #### K. Channels and growth (S22, S30-S33)
 | Id | Spec | Capability | Class | Evidence and note |
 |---|---|---|---|---|
-| L-80 | S22 | Diagnostic Wallet on Kiorex (longitudinal, trends, family, share) | MS | vault stores shared records; no structured results (`records/`) |
+| L-80 | S22 | Diagnostic Wallet on Kiorly (longitudinal, trends, family, share) | MS | vault stores shared records; no structured results (`records/`) |
 | L-81 | S22 | Upload external reports labelled unverified, OCR not proof | MS | |
 | L-82 | S30 | White-label storefront | MS | Lab has public pay and secure links only; no storefront |
 | L-83 | S31 | WhatsApp lab commerce | MK/EC | mock messaging; Communication Engine of the platform exists; no lab conversation inbox |
@@ -328,19 +328,19 @@ Companion to `LAB_STATUS.md` (row ids L-nn). Date 30 Nov 2026. Sizes: S up to 2 
 ### 1. Architecture recommendation
 
 1. **The Laboratory Engine is the existing `kiorly-lab` domain.** It already is one logical domain for standalone and connected modes (`Tenant.integrationMode`). Do not create a new service. Extend `kiorly-lab` by module, as the Pharmacy engine was (ADR-065).
-2. **Kiorex stays an optional channel**, via the existing HMAC integration plus the outbox. Participation switches (marketplace, verification network, B2B referral) become three independent per-tenant flags in Lab (D-L05), never one switch.
+2. **Kiorly stays an optional channel**, via the existing HMAC integration plus the outbox. Participation switches (marketplace, verification network, B2B referral) become three independent per-tenant flags in Lab (D-L05), never one switch.
 3. **Authority table**
    | Object | Authority | Copies |
    |---|---|---|
-   | Patient, order (lab-side), specimen, result, report version | The Lab tenant | Kiorex wallet gets released, versioned copies only |
-   | Electronic lab order issued by a doctor | The issuing Clinic or Kiorex telemedicine (signed snapshot) | Lab working copy; Kiorex registry holds status only (same split as eRx 1.2) |
+   | Patient, order (lab-side), specimen, result, report version | The Lab tenant | Kiorly wallet gets released, versioned copies only |
+   | Electronic lab order issued by a doctor | The issuing Clinic or Kiorly telemedicine (signed snapshot) | Lab working copy; Kiorly registry holds status only (same split as eRx 1.2) |
    | Report authenticity and revocation | The issuing Lab; the shared portal reads a status feed | Public verify shows status only |
-   | Payment and commission | Kiorex Pay for marketplace orders; Lab invoices for standalone | Lab sees a settlement statement |
+   | Payment and commission | Kiorly Pay for marketplace orders; Lab invoices for standalone | Lab sees a settlement statement |
    | Device message | Lab Gateway buffer until acknowledged by the cloud | Cloud keeps raw message hash |
 4. **Report authenticity (L-P0-1, ADR-064).** Opaque verification reference, per-version row, platform integrity attestation (HMAC today, KMS-signed later behind the same interface), public verify with uniform errors and throttle, document check by SHA-256, revocation. Honest labelling: platform integrity, not a legal signature.
 5. **Electronic lab order (L-P1-1).** Reuse the eRx snapshot, hash, revocation and prescriber gate pattern in Clinic; contract event versioned in `kiorex-contracts`; Lab verifies the order before accepting it; no auto-initiated chargeable test.
 6. **Lab Gateway (L-P1-4).** A small outbound-only agent (Node, no inbound port) that terminates serial or TCP/MLLP, buffers in an encrypted local queue, and posts to the existing ingest endpoint with a per-gateway credential. Reuse `parsers.ts`. Device registry in the cloud with validation status (SIMULATED, PROTOCOL_TESTED, HARDWARE_VALIDATED).
-7. **Diagnostic Wallet (L-P1-2).** Extend the Kiorex vault with a structured result record (value, original unit, original interval, performing lab, method, provenance) using released `LabResultReleased` data; comparability requires same method and unit family.
+7. **Diagnostic Wallet (L-P1-2).** Extend the Kiorly vault with a structured result record (value, original unit, original interval, performing lab, method, provenance) using released `LabResultReleased` data; comparability requires same method and unit family.
 8. **Alternatives rejected.** A separate lab microservice (no-new-service direction, fourth database); one global "verification service" before two products use it (build in Lab first, federate behind `verify.kiorex.com` when the portal item runs, D-L03).
 
 ### 2. Phased backlog
@@ -371,7 +371,7 @@ Dependencies use ids. "Owner" is the single agent allowed to edit those paths at
 | L-P1-4 | Lab Gateway agent and simulator, fixtures, outbound auth, encrypted buffer | L-65, L-07 | XL | L-P0-4 |
 | L-P1-5 | Lab Network: partner labs as tenants, quotation, referral order, manifests, result sync with performing-lab attribution, B2B invoice and settlement | L-06 | XL | L-P0-2 |
 | L-P1-6 | Shared `verify.kiorex.com`: federated status for Rx and lab reports | L-62 | M | D-L03, eRx portal item |
-| L-P1-7 | Pay integration: lab invoices to Kiorex Pay for connected orders, refunds, chargebacks, home-collection and reference-lab settlement lines | L-75, L-76 | L | PSP onboarding (EC) |
+| L-P1-7 | Pay integration: lab invoices to Kiorly Pay for connected orders, refunds, chargebacks, home-collection and reference-lab settlement lines | L-75, L-76 | L | PSP onboarding (EC) |
 | L-P1-8 | AI copilot first agents (deterministic first): mapping suggestions, delta/QC anomaly hints, result explanation draft for clinician only; safety eval set | L-87 | L | D-L08 |
 | L-P1-9 | Storefront and WhatsApp commerce on existing Communication Engine | L-82, L-83 | XL | EC (WhatsApp Business) |
 | L-P1-10 | Inventory completion: opened stability, recall, returns, branch transfer; Kiorly Supply reuse for RFQ | L-72, L-74 | L | pharmacy supply decision |
@@ -385,7 +385,7 @@ Insurance and claims (L-78), corporate programmes (L-79), predictive maintenance
 
 ### 3. Critical path
 
-`L-P0-3` (policy) and `L-P0-2` (facility verification) gate the marketplace (`L-P1-3`) and the lab network (`L-P1-5`) because "never present a lab as verified or accredited without evidence" needs a state to read. `L-P0-1` gates the wallet and the shared portal. `L-P0-4` gates the gateway. The electronic order (`L-P1-1`) is the longest chain and needs contracts, Clinic, Lab and Kiorex to move in step. External critical path: counsel memo (NH-LB-014), pathologist sign-offs (NH-LB-005/006/015/027), LOINC licence, PSP onboarding, first two analyzer models and a test instrument (NH-LB-010).
+`L-P0-3` (policy) and `L-P0-2` (facility verification) gate the marketplace (`L-P1-3`) and the lab network (`L-P1-5`) because "never present a lab as verified or accredited without evidence" needs a state to read. `L-P0-1` gates the wallet and the shared portal. `L-P0-4` gates the gateway. The electronic order (`L-P1-1`) is the longest chain and needs contracts, Clinic, Lab and Kiorly to move in step. External critical path: counsel memo (NH-LB-014), pathologist sign-offs (NH-LB-005/006/015/027), LOINC licence, PSP onboarding, first two analyzer models and a test instrument (NH-LB-010).
 
 ### 4. Parallel ownership map
 
@@ -395,7 +395,7 @@ Insurance and claims (L-78), corporate programmes (L-79), predictive maintenance
 | B Gateway and devices | kiorly-lab `modules/analyzers`, new `apps/gateway` | A, C |
 | C Contracts | kiorex-contracts (events, FHIR schemas) | all, but it must merge first for anything cross-product |
 | D Clinic orders | clinics-management `clinical/*` | A, B after C |
-| E Kiorex diagnostics and wallet | kiorex-platform `lab/`, `records/` | A after C |
+| E Kiorly diagnostics and wallet | kiorex-platform `lab/`, `records/` | A after C |
 | F Ops and admin UI | kiorex-platform ops, kiorly admin | after A |
 
 ### 5. Tests the programme must produce, by spec section 44

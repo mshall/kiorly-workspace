@@ -1,0 +1,22 @@
+# Live rename runbook (Kiorly naming, 16 Dec 2026)
+
+Evidence labels: BUILT (text sweep merged by PR, CI-checked), UNVERIFIED (runtime and deployed usage), GATED (needs founder approval). Nothing below was executed. No deploy, DNS, database, SSM, queue, secret or workflow change was made.
+
+## 1. What was done
+Text-only sweep (codemod kept outside the repos): capitalised brand word in prose, comments and UI copy, lowercase word in Markdown prose; `@kiorex/{patient-identity,pay-contract,erx-core}` in comments to the new `@kiorly/*` names. Skipped on purpose: generated files, lines that describe the legacy name, migrations, `.sql`/`.prisma`, openapi and schema copies, ledgers, baselines, evidence, historical records, `.github/`, `infra/`, guard tests (one-brand, brand-rendered), the canonical sign-in copy, contract-mirrored flag text. Contracts sweep was reverted (generated schemas drift); marketplace flag text mirrors contracts.
+
+## 2. Steps for the founder, in order (each reader before writer)
+1. **Contracts release (text and aliases).** In `kiorly-contracts`: edit `scripts/event-defs.mjs` and the catalogue, run the generators, bump the minor version, release. Then each consumer bumps and re-syncs its copies (Clinic `apps/api/openapi/events`, marketplace `flag-catalogue.ts`). Add an `aliases` list to flags so `kiorex.<flag>` and `kiorly.<flag>` both resolve; copy (never move) stored per-org decisions to the new key.
+2. **Env keys.** Per product add one resolver reading `KIORLY_X` then `KIOREX_X`, logging `legacy_env_used` (key name only). Then, with approval, create the `KIORLY_*` values beside the old in SSM and task definitions, deploy, watch, then retire `KIOREX_*`. GitHub secrets: add new names, update workflows (workflow-file PRs cannot be merged with the automation token), delete old names last.
+3. **Headers** (`x-kiorex-market`, `X-Kiorex-Assist`, `X-Kiorex-Product-Key`, `x-kiorex-signature`, `X-Kiorex-Enrolment`): servers accept both, signature check accepts either name; partner notice; then writers emit `x-kiorly-*`.
+4. **Hosts** (`*.kiorex.com`, schema `$id` hosts, `no-reply@`/`ops@`/`shall@kiorex.com`): decide the target host per service (kiorly.com is hosted on Huawei Egypt), create DNS and certificates, Cognito/IdP callbacks, then change code and `$id`s.
+5. **Database (live pilot, never touch Dr Ahmed's data).** Run the restore drill first (`platform/ops/product-restore-drill.sh`). Prisma models and enums such as `KiorexCommissionCharge`, `KiorexCommissionRate`, `KiorexCommissionDecision`, `BookingSource.KIOREX_MARKETPLACE`, `KIOREX_PAY`, `KIOREX_WHATSAPP`: rename in code with `@@map`/`@map` so the table and enum value stay, as an additive migration; no in-place rename of a populated table. Pharmacy/Lab `KiorexOrder*`, `kiorexIntakeKeyEnc`, `kiorexPassportRef` columns: add new column, dual write, backfill, switch readers, drop in a later approved migration.
+6. **Infra names:** SSM `/kiorex/prod/*`, `/kiorex/connect`, `/kiorex/growth`, `alias/kiorex-tofu-state`, `kiorex-api`/`kiorex-ops`/`kiorex-account` resources, ECR, queues, topics, log groups, CloudWatch namespaces. Create new beside old, switch consumers, retire. `infra/` and `.github/` files (including the Clinic deploy workflow and `architecture.yml` clone lists) change only with the matching live step.
+7. **Packages:** `@kiorex/contracts`, `@kiorex/engines`, `@kiorex/health-twin` still live. Publish the same tarball under `@kiorly/*` (registry decision, E_ALIAS_PACKAGE_DECISION_BRIEF.md), then one repo per PR switches imports.
+8. **Wire fields and code identifiers** shared across repos (`kiorexStatus`, `kiorexPatientRef`, `kiorexAgreementRef`, `kiorexBaseUrl`, `kiorexPassportRef`, `KiorexEventEnvelope` and so on) and data values (`origin: "KIOREX"`): dual-accept in readers, version bump in contracts, then rename writers.
+9. **Bundle id** `com.kiorex.app`: store listing decision.
+10. **Gitleaks (marketplace):** the sweep touched test-fixture lines in `messaging-config.unit.spec.ts`, `messaging-real.int.spec.ts`, `provider-bound.unit.spec.ts`; the `secrets` job flags them as new lines. Add baseline entries (false positives) yourself.
+11. **Historical records, lockfiles, ADRs, CHANGELOG, `_legacy`, `_wt`, `_private`:** kept as written (the gate treats them as report-only).
+
+## 3. Measured counts
+See `platform/naming/ceilings.json` (lowered to the measured counts in the same PR as this file) and the table in the PR description.

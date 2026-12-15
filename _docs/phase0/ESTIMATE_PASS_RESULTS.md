@@ -22,9 +22,9 @@ Failed or skipped tests are not passes and are listed above; the three non-envir
 ## Defects found by the new tests (all fixed, additive, kill-switched, both Clinic branches)
 | ID | Engine | Defect (red evidence) | Fix | Commits |
 |---|---|---|---|---|
-| E29-G1 | E29 | 6 of 8 parallel invoice requests for one clinic failed on the `(clinicId, invoiceNumber)` unique index (read-then-insert number) | retry on P2002 with the next number | Clinic kiorex 9258632e, main a4f0d6ae |
+| E29-G1 | E29 | 6 of 8 parallel invoice requests for one clinic failed on the `(clinicId, invoiceNumber)` unique index (read-then-insert number) | retry on P2002 with the next number | Clinic kiorly 9258632e, main a4f0d6ae |
 | E13-G1 | E13 | 10 parallel front-desk bookings of one clinician slot stored 10 appointments (conflict check outside the transaction, no DB constraint) | per-clinician advisory lock and re-check in the booking transaction; `APPOINTMENT_BOOKING_LOCK=off` restores old behaviour | same commits |
-| E14-G1 | E14 | 12 simultaneous check-ins got tickets 1 (x10) and 2 (x2) (MAX+1, no lock) | per-clinic advisory lock in `nextQueueTicket`; `QUEUE_TICKET_LOCK=off` | kiorex e128ab27, main ec58aec6 |
+| E14-G1 | E14 | 12 simultaneous check-ins got tickets 1 (x10) and 2 (x2) (MAX+1, no lock) | per-clinic advisory lock in `nextQueueTicket`; `QUEUE_TICKET_LOCK=off` | kiorly e128ab27, main ec58aec6 |
 | E06-G1 | E06 | shared flag gate compared market codes case-sensitively (an OFF for `EG` ignored for context `eg`: **fail-open**), overflowed the stack on a dependency cycle, treated `expiresAt == now` as live | fixed in `platform/engines/flag-gate.ts` (8 tests); Lab normalises the market locally. `@kiorex/engines` package **not rebuilt or re-versioned** (owner decision) | workspace 6ef14c1, Lab a6df4fb |
 
 Findings not fixed (no invented data or policy):
@@ -67,12 +67,12 @@ Clinic groups are file globs per engine (`clinic-eng.sh`, run on a299e124 before
 | E48 | 26/26 | 17/17 | 5/5 | 9/9 | - |
 | E49 | 11/11 | 9/9 | 3/3 | 18/18 | - |
 
-Not separately run per engine (covered only by the whole-suite baselines): **E04 beyond Clinic**, **E08, E09, E11, E12, E18, E41, E49 in Pharmacy/Lab and the Kiorex platform** (E36/E41/E25/E39 on the platform ran in the 20-suite subset only). E10 also has the 231-test patient-identity package. **Engines still lacking evidence**: E08 country tax/terminology beyond Egypt (no other market pack exists), E12 FHIR export (none in Clinic), E15 cross-vertical order (three shapes, no shared test), E35 activation (blocked by counsel gate FD-10), E39 real WhatsApp/telehealth providers (FD-04 vendor), E45 live PACS/DICOM, E48 cross-product chain parity (different algorithms), E49 at scale and any real-environment proof (Gate F). Scores of these stay capped.
+Not separately run per engine (covered only by the whole-suite baselines): **E04 beyond Clinic**, **E08, E09, E11, E12, E18, E41, E49 in Pharmacy/Lab and the Kiorly platform** (E36/E41/E25/E39 on the platform ran in the 20-suite subset only). E10 also has the 231-test patient-identity package. **Engines still lacking evidence**: E08 country tax/terminology beyond Egypt (no other market pack exists), E12 FHIR export (none in Clinic), E15 cross-vertical order (three shapes, no shared test), E35 activation (blocked by counsel gate FD-10), E39 real WhatsApp/telehealth providers (FD-04 vendor), E45 live PACS/DICOM, E48 cross-product chain parity (different algorithms), E49 at scale and any real-environment proof (Gate F). Scores of these stay capped.
 
 ## Round 2 (2 Dec 2026): E16 controlled-drug P0 and follow-ups
 | Place | Change | Red then green | Commit |
 |---|---|---|---|
-| Clinic (issue) | `EncountersService.finalize` refuses CONTROLLED_NOT_PERMITTED before any other gate: catalogue `DrugProduct.controlledSchedule` (additive nullable column, migration `20270318110000`) or market deny list `clinicalConfig.erxControlledIngredients`; no flag, no setting lifts it; dataset import maps `controlledSchedule` | `e16-controlled-block.integration.test.ts`: 3 of 4 failed first, 4/4 after; pure guard tests in `e16-erx-claims.node.test.ts` | kiorex 2203892a, main 921976a9 |
+| Clinic (issue) | `EncountersService.finalize` refuses CONTROLLED_NOT_PERMITTED before any other gate: catalogue `DrugProduct.controlledSchedule` (additive nullable column, migration `20270318110000`) or market deny list `clinicalConfig.erxControlledIngredients`; no flag, no setting lifts it; dataset import maps `controlledSchedule` | `e16-controlled-block.integration.test.ts`: 3 of 4 failed first, 4/4 after; pure guard tests in `e16-erx-claims.node.test.ts` | kiorly 2203892a, main 921976a9 |
 | Pharmacy (intake, validate, line choice, dispense) | inbound PrescriptionIssued with a controlled item or a scheduled catalogue ingredient: 422 CONTROLLED_NOT_PERMITTED, nothing stored; validate, setLineDrug and dispense also refuse for KIORLY_E_RX; not behind ERX_TRUST_ENFORCE | `test/e16-controlled-erx.e2e.test.ts`: 3 of 4 failed first, 4/4 after; old `erx-signature` test updated (a controlled eRx is now refused at intake) | 9b4c6bf |
 | Platform relay | `parseRxEvent` rejects a PrescriptionIssued with a controlled item | `rx-relay-controlled.unit.spec.ts`: 4 failed first, 5/5 after; unit suite 2257 pass, only the old url-policy failure | 9f43e6c |
 | erx-core | rules locked by `controlled-p0.test.ts` (no code change; rules were already right) | 3/3 | 5a36f7d |
@@ -97,10 +97,10 @@ Known limits: free-text drugs on no list are not detected by the Clinic (needs t
 ## Round 3 (2 Dec 2026): races, duplicates and isolation
 | Engine | Result | Evidence |
 |---|---|---|
-| E24 | defect fixed | publish race red (versions 1,2,3,4,4,4,4,4) then green; Clinic kiorex 35246d55, main fcdceea3; `PRICE_PUBLISH_LOCK=off` restores old behaviour |
-| E33 | defect fixed | 7 of 8 parallel dunning runs threw an invalid status transition (red), green after re-reading stored status; kiorex 9096a4dd, main 5d6b4440. Renewal run was already covered by an 8-parallel test |
+| E24 | defect fixed | publish race red (versions 1,2,3,4,4,4,4,4) then green; Clinic kiorly 35246d55, main fcdceea3; `PRICE_PUBLISH_LOCK=off` restores old behaviour |
+| E33 | defect fixed | 7 of 8 parallel dunning runs threw an invalid status transition (red), green after re-reading stored status; kiorly 9096a4dd, main 5d6b4440. Renewal run was already covered by an 8-parallel test |
 | E17 | no defect | Lab: 6 parallel signings = 1 version, 6 parallel releases = 1 record, cross-lab 404 (3 tests) |
-| E11, E12 | no defect | Clinic service-level isolation and authorization, 4 tests (kiorex 7c1ae412, main 732efe3e) |
+| E11, E12 | no defect | Clinic service-level isolation and authorization, 4 tests (kiorly 7c1ae412, main 732efe3e) |
 | E35, E15, E39 | no new test | existing: revenue-share engine unit tests, commission intake 8-parallel test, lab orders parallel test, outbox delivery unit tests; no new race test written; activation stays off |
 | E04 E09 E36 E41 E49 E01 E08 E10 E18 E23 E28 E44 E45 E48 | no new test | covered by the all-routes isolation sweeps (Clinic 927 routes, Pharmacy, Lab) and existing suites only; explicit per-engine tests not written in this pass |
 | platform tests | fixed | `public-site` sitemap test no longer hard-codes November (kiorex-platform 4a39eb1); `demo-data` and `public-site` pass 35/35 on a fresh database (the demo-data failure was a reused-database artefact) |
@@ -135,15 +135,15 @@ Clinic b29e964c and later, Pharmacy cdfcdfc, Lab 197560b, kiorex-platform 3af9dc
 
 | Engine | Old label (score) | New label (score) | Result | Commit |
 |---|---|---|---|---|
-| E08 | EXECUTED existing suites (70) | TESTED this programme (72) | FIXTURE: second market drives currency and labels | Clinic kiorex 16a5a7f9 / main c38086a6 |
-| E09 | EXECUTED existing suites (80) | TESTED this programme (84) | defect fixed: double decision | kiorex 15c8f311 / main 22e8dda3 |
-| E10 | EXECUTED existing suites (76) | TESTED this programme (80) | defect fixed: pool exhaustion under parallel registration | kiorex c69cf5fd / main 38e1d490 |
-| E15 | EXECUTED existing suites (64) | TESTED this programme (64) | defect fixed: duplicate LabOrderPlaced | kiorex 7a4c79b9 / main 33847d96 |
+| E08 | EXECUTED existing suites (70) | TESTED this programme (72) | FIXTURE: second market drives currency and labels | Clinic kiorly 16a5a7f9 / main c38086a6 |
+| E09 | EXECUTED existing suites (80) | TESTED this programme (84) | defect fixed: double decision | kiorly 15c8f311 / main 22e8dda3 |
+| E10 | EXECUTED existing suites (76) | TESTED this programme (80) | defect fixed: pool exhaustion under parallel registration | kiorly c69cf5fd / main 38e1d490 |
+| E15 | EXECUTED existing suites (64) | TESTED this programme (64) | defect fixed: duplicate LabOrderPlaced | kiorly 7a4c79b9 / main 33847d96 |
 | E18 | EXECUTED existing suites (70) | TESTED this programme (70) | re-run 23/23 | no code change (run only) |
-| E23 | EXECUTED existing suites (72) | TESTED this programme (76) | defect fixed: two active dataset versions | kiorex 5e0ca563 / main 979dc963 |
-| E28 | EXECUTED existing suites (70) | TESTED this programme (74) | defect fixed: duplicate field events | kiorex 3a8c382d + 4136f740 / main f4c8a72a + 4b0535c4 |
-| E35 | EXECUTED existing suites (66) | TESTED this programme (68) | defect fixed: lost statement adjustments (activation OFF) | kiorex 3dd85d7b / main 03b84cb9 |
-| E36 | EXECUTED existing suites (82) | TESTED this programme (84) | no defect: parallel retry and client scope | kiorex 3a8c382d / main f4c8a72a |
+| E23 | EXECUTED existing suites (72) | TESTED this programme (76) | defect fixed: two active dataset versions | kiorly 5e0ca563 / main 979dc963 |
+| E28 | EXECUTED existing suites (70) | TESTED this programme (74) | defect fixed: duplicate field events | kiorly 3a8c382d + 4136f740 / main f4c8a72a + 4b0535c4 |
+| E35 | EXECUTED existing suites (66) | TESTED this programme (68) | defect fixed: lost statement adjustments (activation OFF) | kiorly 3dd85d7b / main 03b84cb9 |
+| E36 | EXECUTED existing suites (82) | TESTED this programme (84) | no defect: parallel retry and client scope | kiorly 3a8c382d / main f4c8a72a |
 | E44 | EXECUTED existing suites (70) | TESTED this programme (70) | re-run 12/12 | no code change (run only) |
 | E45 | EXECUTED existing suites (72) | TESTED this programme (74) | FIXTURE: radiology partner API, PACS drive, adapters | no code change (runs only) |
 | E48 | EXECUTED existing suites (72) | TESTED this programme (72) | re-run 21/21 | no code change (run only) |

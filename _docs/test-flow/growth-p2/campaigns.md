@@ -1,6 +1,6 @@
 # Campaign management (GRW-P2-A): how to run and what each test proves
 
-Stack: Kiorex API :4000 (restarted with `e2e/scripts/up.sh --build --restart --seed --only=kiorex`, which also applies the Phase 2 migrations), Passport :4400, ops console :5181. Providers are mocked; no ad platform exists anywhere in the flow.
+Stack: Kiorly API :4000 (restarted with `e2e/scripts/up.sh --build --restart --seed --only=kiorex`, which also applies the Phase 2 migrations), Passport :4400, ops console :5181. Providers are mocked; no ad platform exists anywhere in the flow.
 
 | Layer | Command | What it proves |
 |---|---|---|

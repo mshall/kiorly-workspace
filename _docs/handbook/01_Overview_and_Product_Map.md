@@ -4,21 +4,21 @@
 
 ## What this is
 
-Kiorex and Kiorly form one healthcare ecosystem for Egypt (one live market, multi-market capable):
+Kiorly and Kiorly form one healthcare ecosystem for Egypt (one live market, multi-market capable):
 
-- **Kiorex** is the patient side: a marketplace to find verified doctors and book live slots, **Kiorex Pay** (payment orchestration; licensed partners process funds, Kiorex holds none), **Kiorex Passport** (shared sign-in), the patient record vault and the ops console.
-- **Kiorly** is the provider side: **Clinic** (with a Nurse edition), **Pharmacy**, **Lab**, **Radiology**, **Dental** and one staff mobile app. Each Kiorly product works on its own, with its own database, and connects to Kiorex only through versioned contracts.
+- **Kiorly** is the patient side: a marketplace to find verified doctors and book live slots, **Kiorly Pay** (payment orchestration; licensed partners process funds, Kiorly holds none), **Kiorly Passport** (shared sign-in), the patient record vault and the ops console.
+- **Kiorly** is the provider side: **Clinic** (with a Nurse edition), **Pharmacy**, **Lab**, **Radiology**, **Dental** and one staff mobile app. Each Kiorly product works on its own, with its own database, and connects to Kiorly only through versioned contracts.
 
-Founder and single decision maker: Mohamed Shall. Brand: Kiorex indigo `#3730A3`, ocean `#0369A1`, coral pulse `#E8735E` (lines and highlights only).
+Founder and single decision maker: Mohamed Shall. Brand: Kiorly indigo `#3730A3`, ocean `#0369A1`, coral pulse `#E8735E` (lines and highlights only).
 
 ## Product map
 
 ```mermaid
 flowchart LR
-  PASS["Kiorex Passport<br/>one sign-in,<br/>MFA policy"]
-  subgraph KX["Kiorex (patients)"]
+  PASS["Kiorly Passport<br/>one sign-in,<br/>MFA policy"]
+  subgraph KX["Kiorly (patients)"]
     MKT["Marketplace and booking"]
-    PAY["Kiorex Pay: orchestration only"]
+    PAY["Kiorly Pay: orchestration only"]
     VAULT["Record vault and patient app"]
   end
   subgraph KL["Kiorly (providers)"]
@@ -40,8 +40,8 @@ Shared packages (contracts, erx-core, patient-identity, pay-contract, engines) a
 | Product | Repository | Status (1 Dec 2026) |
 |---|---|---|
 | Kiorly Clinic (+ Nurse edition) | `clinics-management` | BUILT. **Live on AWS** at commit `aa197ff5` for one real pilot organisation; its data is never touched by development. Deploys on every push to `main`. |
-| Kiorex platform (marketplace, ops, patient app) | `kiorex-platform` | BUILT; runs on the **kx-test** host. Mock providers. |
-| Kiorex Passport | `kiorex-account` | BUILT; hosted on kx-test with the dev IdP. Production IdP choice is a founder decision. |
+| Kiorly platform (marketplace, ops, patient app) | `kiorex-platform` | BUILT; runs on the **kx-test** host. Mock providers. |
+| Kiorly Passport | `kiorex-account` | BUILT; hosted on kx-test with the dev IdP. Production IdP choice is a founder decision. |
 | Kiorly Pharmacy, Lab | `kiorly-pharmacy`, `kiorly-lab` | BUILT; on kx-test. Never deployed through their own `deploy.yml` (would create paid infrastructure). |
 | Kiorly Radiology, Dental | `kiorly-radiology` | BUILT; flags OFF; Dental is BETA (ADR-095). Not deployed. |
 | Staff app, patient app | `kiorly`, `kiorex-platform/apps/mobile` | BUILT; simulator pass 1 Dec; no real-device or store run yet. |
@@ -63,7 +63,7 @@ Shared packages (contracts, erx-core, patient-identity, pay-contract, engines) a
 1. No tax-authority integration of any kind (no ETA, ZATCA, FTA). VAT only as lines on Kiorly's own invoices.
 2. Every third-party provider defaults to MOCK. Real mode needs a second approver and fails closed.
 3. Never invent prices, fees, commission numbers or legal wording. Unset means no charge.
-4. Patient credit and provider credit are separate closed-loop ledgers. No money wallet. Kiorex holds no funds.
+4. Patient credit and provider credit are separate closed-loop ledgers. No money wallet. Kiorly holds no funds.
 5. eRx is **never** described as integrated with a national system or legally valid. Controlled-drug eRx stays blocked.
 6. No deploy, no `tofu apply`, no AWS change without the founder's explicit say-so. Clinic changes go to both `kiorex` and `main`.
 7. the real pilot clinic's live data is never touched. Secrets never appear in docs, git or chat.

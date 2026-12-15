@@ -5,7 +5,7 @@
 # Kiorex v2 workspace
 
 **The ecosystem map.** One parent folder, seven repositories, two brands, four products.
-Kiorex (patients) and Kiorly by Kiorex (clinics, pharmacies, labs) built to work together and to work alone.
+Kiorly (patients) and Kiorly by Kiorly (clinics, pharmacies, labs) built to work together and to work alone.
 
 ![Ecosystem](https://img.shields.io/badge/ecosystem-Kiorex%20v2-3730A3)
 ![Reference set](https://img.shields.io/badge/reference-Rev%202.3%20(KX--00..23)-0369A1)
@@ -43,15 +43,15 @@ Kiorex v2 is a healthcare ecosystem for Egypt and the region. **Kiorex** is the 
 
 ```mermaid
 flowchart TB
-  subgraph Patients[Kiorex - patients]
+  subgraph Patients[Kiorly - patients]
     KXW[Patient web :5180]
     KXM[Expo app :8081]
     KXO[Ops console :5181]
-    KXA[Kiorex API :4000<br/>marketplace, Kiorex Pay, flag control plane]
+    KXA[Kiorly API :4000<br/>marketplace, Kiorly Pay, flag control plane]
   end
-  PP[Kiorex Passport :4400<br/>OIDC, phone OTP, passkeys]
+  PP[Kiorly Passport :4400<br/>OIDC, phone OTP, passkeys]
   CT[(kiorex-contracts<br/>OpenAPI, events, flags, HMAC SDK)]
-  subgraph Kiorly[Kiorly by Kiorex - providers]
+  subgraph Kiorly[Kiorly by Kiorly - providers]
     KC[Kiorly Clinic :3010 / :5174<br/>Clinic and Nurse editions]
     KPH[Kiorly Pharmacy :3100 / :5192]
     KLB[Kiorly Lab :3200 / :5193]
@@ -84,10 +84,10 @@ flowchart TB
 
 | | |
 |---|---|
-| **Brands** | Kiorex (patients, company) and Kiorly by Kiorex (providers) |
-| **Products** | Kiorex marketplace, Kiorex Passport, Kiorly Clinic (+ Nurse edition), Kiorly Pharmacy, Kiorly Lab |
+| **Brands** | Kiorly (patients, company) and Kiorly by Kiorly (providers) |
+| **Products** | Kiorly marketplace, Kiorly Passport, Kiorly Clinic (+ Nurse edition), Kiorly Pharmacy, Kiorly Lab |
 | **Shared stack** | NestJS 10, Prisma 6, PostgreSQL 16, React 18 + Vite + TanStack Query + shadcn/ui + Tailwind, i18next (AR/EN, RTL), Expo |
-| **Integration** | HMAC REST + outbox webhooks (KX-09), Passport OIDC, feature-flag control plane, Kiorex Pay |
+| **Integration** | HMAC REST + outbox webhooks (KX-09), Passport OIDC, feature-flag control plane, Kiorly Pay |
 | **Truth rule** | Kiorly Clinic is the only system of record for appointments (ADR-005) |
 | **Reference set** | Rev 2.7 (25 Nov 2026) for the changed volumes (the rest Rev 2.4): 34 volumes KX-00 to KX-33, ADRs 001 to 057 (041 to 057 Proposed), contracts 1.12.0 published (1.12.1 to 1.14.0 unreleased) |
 | **Infra** | OpenTofu only (ADR-028); nothing deployed, no AWS deploy until the founder says so |
@@ -101,11 +101,11 @@ Environment tags **kx-test** (test), **kx-pilot** (pilot), **kx-pro** (prod); ho
 | Repo | Role | GitHub | Branch | Status | README |
 |---|---|---|---|---|---|
 | **kiorex-contracts** | OpenAPI, event schemas, flags, HMAC SDK (`@kiorex/contracts`) | [mshall/kiorex-contracts](https://github.com/mshall/kiorex-contracts) | `main` | :white_check_mark: 1.7.0 | [GitHub](https://github.com/mshall/kiorex-contracts#readme) |
-| **kiorex-platform** | Kiorex API, patient web, Expo app, ops console, Kiorex Pay, control plane | [mshall/kiorex-platform](https://github.com/mshall/kiorex-platform) | `main` | :white_check_mark: built, pre-launch | [GitHub](https://github.com/mshall/kiorex-platform#readme) |
-| **kiorex-account** | Kiorex Passport: IdP config-as-code, dev OIDC provider, OTP sender | [mshall/kiorex-account](https://github.com/mshall/kiorex-account) | `main` | :white_check_mark: dev complete | [GitHub](https://github.com/mshall/kiorex-account#readme) |
+| **kiorex-platform** | Kiorly API, patient web, Expo app, ops console, Kiorly Pay, control plane | [mshall/kiorex-platform](https://github.com/mshall/kiorex-platform) | `main` | :white_check_mark: built, pre-launch | [GitHub](https://github.com/mshall/kiorex-platform#readme) |
+| **kiorex-account** | Kiorly Passport: IdP config-as-code, dev OIDC provider, OTP sender | [mshall/kiorex-account](https://github.com/mshall/kiorex-account) | `main` | :white_check_mark: dev complete | [GitHub](https://github.com/mshall/kiorex-account#readme) |
 | **kiorly-clinic** (dir `clinics-management`) | Kiorly Clinic and Nurse edition; owns appointments; marketplace API + outbox | [mshall/clinics-management](https://github.com/mshall/clinics-management) | **`kiorex`** (never `main`) | :white_check_mark: built | [GitHub](https://github.com/mshall/clinics-management/tree/kiorex#readme) |
-| **kiorly-pharmacy** | Pharmacy SaaS, Kiorex machine API | [mshall/kiorly-pharmacy](https://github.com/mshall/kiorly-pharmacy) | `main` | :construction: in progress; on kx-test (1 Dec 2026) | [GitHub](https://github.com/mshall/kiorly-pharmacy#readme) |
-| **kiorly-lab** | Lab SaaS, Kiorex machine API, nurse sample custody | [mshall/kiorly-lab](https://github.com/mshall/kiorly-lab) | `main` | :construction: in progress; on kx-test (1 Dec 2026) | [GitHub](https://github.com/mshall/kiorly-lab#readme) |
+| **kiorly-pharmacy** | Pharmacy SaaS, Kiorly machine API | [mshall/kiorly-pharmacy](https://github.com/mshall/kiorly-pharmacy) | `main` | :construction: in progress; on kx-test (1 Dec 2026) | [GitHub](https://github.com/mshall/kiorly-pharmacy#readme) |
+| **kiorly-lab** | Lab SaaS, Kiorly machine API, nurse sample custody | [mshall/kiorly-lab](https://github.com/mshall/kiorly-lab) | `main` | :construction: in progress; on kx-test (1 Dec 2026) | [GitHub](https://github.com/mshall/kiorly-lab#readme) |
 | **kiorly** (app name **Kiorly**; repo being renamed to `kiorly`) | Mobile + web staff app (clinic, nurse, pharmacy, lab modules; role-scoped; Lite upgrade slice) | `mshall/kiorly` (private) | n/a | :white_check_mark: running, e2e per role | Expo web :8082 |
 | **kiorex-workspace** (this folder) | Coordination: docs, brand, e2e, scripts | [mshall/kiorex-workspace](https://github.com/mshall/kiorex-workspace) | `main` | :white_check_mark: | you are here |
 
@@ -130,19 +130,19 @@ Kiorly Nurse is an **edition of Kiorly Clinic** (`Organization.edition = CLINIC 
 
 | Channel | Direction | What travels | Security |
 |---|---|---|---|
-| **HMAC REST** | Kiorex to Kiorly Clinic, Pharmacy, Lab | Holds, confirm (with `Idempotency-Key`), reschedule, cancel, orders, quotes | Per-client HMAC over timestamp, nonce, method, path, body hash |
-| **Outbox webhooks** | Kiorly products to Kiorex | `CONFIRMED`, `CHECKED_IN`, `COMPLETED`, `OrderReady`, `LabResultReleased` ... | `X-Kiorly-Signature` over `ts.rawBody`, de-duplicated on `eventId` |
+| **HMAC REST** | Kiorly to Kiorly Clinic, Pharmacy, Lab | Holds, confirm (with `Idempotency-Key`), reschedule, cancel, orders, quotes | Per-client HMAC over timestamp, nonce, method, path, body hash |
+| **Outbox webhooks** | Kiorly products to Kiorly | `CONFIRMED`, `CHECKED_IN`, `COMPLETED`, `OrderReady`, `LabResultReleased` ... | `X-Kiorly-Signature` over `ts.rawBody`, de-duplicated on `eventId` |
 | **Passport OIDC** | Every app to Passport | Sign-in, tokens, session list | Auth code + PKCE, RS256 JWT, back-channel logout |
-| **Feature flags** | Kiorex control plane to every product | Signed snapshot (ETag) every 30 s plus `flag.changed` push | HMAC product key; OFF gives `403 FEATURE_DISABLED` |
-| **Kiorex Pay** | Inside Kiorex API | Deposits, refunds, payouts, ledger | Idempotency key + outbox + ledger + reconciliation |
+| **Feature flags** | Kiorly control plane to every product | Signed snapshot (ETag) every 30 s plus `flag.changed` push | HMAC product key; OFF gives `403 FEATURE_DISABLED` |
+| **Kiorly Pay** | Inside Kiorly API | Deposits, refunds, payouts, ledger | Idempotency key + outbox + ledger + reconciliation |
 
 ```mermaid
 sequenceDiagram
   autonumber
   participant P as Patient
-  participant X as Kiorex API
+  participant X as Kiorly API
   participant C as Kiorly Clinic
-  participant Y as Kiorex Pay (mock PSP)
+  participant Y as Kiorly Pay (mock PSP)
   P->>X: choose slot
   X->>C: HMAC hold (Idempotency-Key)
   X->>Y: deposit intent
@@ -158,12 +158,12 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-  SA[Super admin<br/>Kiorex ops console] --> REG[Flag registry + gate evidence]
+  SA[Super admin<br/>Kiorly ops console] --> REG[Flag registry + gate evidence]
   REG --> SNAP[Signed snapshot<br/>GET /control/v1/flags/snapshot]
   SNAP --> KCf[Kiorly Clinic]
   SNAP --> KPf[Pharmacy]
   SNAP --> KLf[Lab]
-  SNAP --> KXf[Kiorex API]
+  SNAP --> KXf[Kiorly API]
   REG -. push on change .-> KCf
   KCf --> E{Local evaluate<br/>any OFF wins}
   E -->|OFF| F403[403 FEATURE_DISABLED key + scope]
@@ -176,9 +176,9 @@ Every capability ships ON and can be switched OFF at global, market or org scope
 
 Real captures from the apps with synthetic data (English, light). More, including Arabic, dark and phone sizes, are in [`_docs/ui-review/`](_docs/ui-review) and [`_docs/design/UI_UX_REVIEW.md`](_docs/design/UI_UX_REVIEW.md).
 
-| Kiorex patient web | Kiorex Expo app | Kiorex Passport |
+| Kiorly patient web | Kiorly Expo app | Kiorly Passport |
 |---|---|---|
-| <img src="docs/assets/shots/kiorex-web.jpg" alt="Kiorex patient web" width="270"> | <img src="docs/assets/shots/kiorex-mobile.jpg" alt="Kiorex mobile" height="250"> | <img src="docs/assets/shots/passport.jpg" alt="Passport" width="270"> |
+| <img src="docs/assets/shots/kiorex-web.jpg" alt="Kiorly patient web" width="270"> | <img src="docs/assets/shots/kiorex-mobile.jpg" alt="Kiorly mobile" height="250"> | <img src="docs/assets/shots/passport.jpg" alt="Passport" width="270"> |
 
 | Kiorly Clinic | Kiorly Nurse edition | Kiorly Pharmacy | Kiorly Lab |
 |---|---|---|---|
@@ -190,11 +190,11 @@ Real captures from the apps with synthetic data (English, light). More, includin
 |---|---|---|---|
 | Kiorly Clinic API (`/api/v1`) | clinics-management | 3010 | `kiorly` |
 | Kiorly Clinic web | clinics-management | 5174 | n/a |
-| Kiorex API (`/api/v1`) | kiorex-platform | 4000 | `kiorex_platform` |
-| Kiorex patient web | kiorex-platform | 5180 | n/a |
-| Kiorex ops console / super admin | kiorex-platform | 5181 | n/a |
-| Kiorex Expo (web + simulator) | kiorex-platform | 8081 | n/a |
-| Kiorex Passport (dev OIDC, `/account`) | kiorex-account | 4400 | `kiorex_account` |
+| Kiorly API (`/api/v1`) | kiorex-platform | 4000 | `kiorex_platform` |
+| Kiorly patient web | kiorex-platform | 5180 | n/a |
+| Kiorly ops console / super admin | kiorex-platform | 5181 | n/a |
+| Kiorly Expo (web + simulator) | kiorex-platform | 8081 | n/a |
+| Kiorly Passport (dev OIDC, `/account`) | kiorex-account | 4400 | `kiorex_account` |
 | Passport fake upstream IdP (federation tests) | kiorex-account | 4401 | n/a |
 | Kiorly Pharmacy API / web | kiorly-pharmacy | 3100 / 5192 | `kiorly_pharmacy` |
 | Kiorly Lab API / web | kiorly-lab | 3200 / 5193 | `kiorly_lab` |
@@ -209,7 +209,7 @@ Prerequisites: Apple Silicon Mac, Node 22 (contracts need 22+), Docker Desktop (
 # 1. Postgres (workspace cluster)
 PATH=/Users/postgres/bin:$PATH pg_ctl -D .pgdata -l .pgdata/server.log -o "-p 5433" start
 
-# 2. One command: Passport, Kiorly Clinic, Kiorex API, Pharmacy, Lab (first time: build and seed)
+# 2. One command: Passport, Kiorly Clinic, Kiorly API, Pharmacy, Lab (first time: build and seed)
 e2e/scripts/up.sh --build --seed          # later: e2e/scripts/up.sh
 
 # 3. Demo data in dependency order (idempotent)
@@ -260,7 +260,7 @@ Open founder and human decisions: **[handbook 09](_docs/handbook/09_Launch_Prepa
 
 ## Brand
 
-Indigo `#3730A3`, Ocean `#0369A1`, Coral pulse `#E8735E`, Ground `#F4F6FC`. The Kiorex logo is the responsive 8-channel waveform: indigo bars on the left, ocean bars on the right and a coral ECG pulse through the centre (below 32px it becomes the 4-channel micro mark; founder spec 25 Nov 2026, `_brand/KIOREX_LOGO_SPEC_v2.md`). The Kiorly products keep their own chevron marks. Never redraw it: use the SVGs and components in [`_brand/`](_brand/README.md).
+Indigo `#3730A3`, Ocean `#0369A1`, Coral pulse `#E8735E`, Ground `#F4F6FC`. The Kiorly logo is the responsive 8-channel waveform: indigo bars on the left, ocean bars on the right and a coral ECG pulse through the centre (below 32px it becomes the 4-channel micro mark; founder spec 25 Nov 2026, `_brand/KIOREX_LOGO_SPEC_v2.md`). The Kiorly products keep their own chevron marks. Never redraw it: use the SVGs and components in [`_brand/`](_brand/README.md).
 
 <div align="center">
 <img src="docs/assets/kiorly-icon.svg" alt="Kiorly icon" height="56">
@@ -280,8 +280,8 @@ kiorex-v2/
 ├── e2e/                  cross-service end-to-end suite and stack scripts
 ├── scripts/              seed-all, seed-staging, push-all, ops-sync                          (README inside)
 ├── kiorex-contracts/     (nested repo)  contracts and SDK
-├── kiorex-platform/      (nested repo)  Kiorex API + web + ops + mobile
-├── kiorex-account/       (nested repo)  Kiorex Passport
+├── kiorex-platform/      (nested repo)  Kiorly API + web + ops + mobile
+├── kiorex-account/       (nested repo)  Kiorly Passport
 ├── clinics-management/   (nested repo, branch kiorex)  Kiorly Clinic + Nurse
 ├── kiorly-pharmacy/      (nested repo)  Kiorly Pharmacy
 ├── kiorly-lab/           (nested repo)  Kiorly Lab
@@ -325,7 +325,7 @@ Nothing is deployed; each repo carries `infra/tofu/` for staging and prod. See K
 | [_brand/README.md](_brand/README.md) | Brand kit and vendoring |
 | Repo READMEs | [contracts](https://github.com/mshall/kiorex-contracts#readme) · [platform](https://github.com/mshall/kiorex-platform#readme) · [account](https://github.com/mshall/kiorex-account#readme) |
 
-Reading order for a build agent: KX-22, KX-01, KX-08, KX-09, KX-21, KX-10, the product PRD (KX-03 Kiorex, KX-04 Account, KX-05 Clinic, KX-06 Pharmacy, KX-07 Lab, KX-23 Nurse), KX-16, KX-17/18.
+Reading order for a build agent: KX-22, KX-01, KX-08, KX-09, KX-21, KX-10, the product PRD (KX-03 Kiorly, KX-04 Account, KX-05 Clinic, KX-06 Pharmacy, KX-07 Lab, KX-23 Nurse), KX-16, KX-17/18.
 
 ## Contributing
 
@@ -340,10 +340,10 @@ Work in the repo that owns the change; keep contracts first (change `kiorex-cont
 | **Outbox** | Same-transaction event table delivered at least once to another system |
 | **HMAC** | Keyed hash that signs every cross-product request and webhook |
 | **Hold** | Temporary slot reservation before payment and confirm |
-| **Control plane** | Kiorex super admin and registry that owns feature flags |
+| **Control plane** | Kiorly super admin and registry that owns feature flags |
 | **Launch gate** | Human-recorded evidence that unlocks a launch-locked flag |
 | **Edition** | Variant of a product (Kiorly Clinic vs Kiorly Nurse) in the same codebase |
-| **Passport** | Kiorex Passport, the shared OIDC identity |
-| **Kiorex Pay** | Kiorex's deposit and payout ledger |
+| **Passport** | Kiorly Passport, the shared OIDC identity |
+| **Kiorly Pay** | Kiorly's deposit and payout ledger |
 
 <div align="center"><sub>Private workspace repository (mshall/kiorex-workspace). Brand: Indigo, Ocean, Coral.</sub></div>

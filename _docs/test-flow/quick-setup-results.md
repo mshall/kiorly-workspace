@@ -19,10 +19,10 @@ Legend. **Opens screen** = click opens the exact screen (deep link, first field 
 | first_appointment | yes (`/appointments?book=1`, wizard opens) | yes | yes | yes | wizard opened in UI; booking via API |
 | first_check_in | yes (deep link to the open appointment) | yes | yes | yes (next: doctor verification) | UI (cash check-in on the appointment page) |
 | doctor_verification | yes (`/profile/verification`) | needs platform review | n/a | n/a | open only |
-| kiorex_profile | yes (Kiorex listings card) | needs verified doctor + bookable type | n/a | n/a | open only (completion covered in the completion-state test via DB) |
-| connect_kiorex | yes (`/kiorex`; owner/admin only) | status from `kiorexConnect` | n/a | n/a | open only (page owned by the Kiorex-tab agent) |
+| kiorex_profile | yes (Kiorly listings card) | needs verified doctor + bookable type | n/a | n/a | open only (completion covered in the completion-state test via DB) |
+| connect_kiorex | yes (`/kiorex`; owner/admin only) | status from `kiorexConnect` | n/a | n/a | open only (page owned by the Kiorly-tab agent) |
 
-Also verified for Clinic: persistence after reload and after sign-out/in; skip of an optional step; two clinics (nested rows "1 of 2", own deep link with the clinic id, aggregate, collapse/expand, third clinic reopens "2 of 3"); skip for ONE clinic only; branch manager (disabled primary + "Ask the owner", Connect to Kiorex hidden, API 403, API 400 on manual complete); Lite plan (WhatsApp marked Upgrade, not counted); completion state (celebration, Dismiss remembered per organisation on the server, a new clinic reopens it); Arabic RTL + dark + 360/768/1440/2560 px with no horizontal scroll and no layout shift; keyboard (Enter on the primary button); axe (WCAG 2 A/AA) on the checklist and on the bar.
+Also verified for Clinic: persistence after reload and after sign-out/in; skip of an optional step; two clinics (nested rows "1 of 2", own deep link with the clinic id, aggregate, collapse/expand, third clinic reopens "2 of 3"); skip for ONE clinic only; branch manager (disabled primary + "Ask the owner", Connect to Kiorly hidden, API 403, API 400 on manual complete); Lite plan (WhatsApp marked Upgrade, not counted); completion state (celebration, Dismiss remembered per organisation on the server, a new clinic reopens it); Arabic RTL + dark + 360/768/1440/2560 px with no horizontal scroll and no layout shift; keyboard (Enter on the primary button); axe (WCAG 2 A/AA) on the checklist and on the bar.
 
 ## Nurse edition (fresh self-serve Nurse organisations, public sign-up API)
 
@@ -69,7 +69,7 @@ Also verified: two labs (CHAIN) with per-lab rows, third lab reopens, reception 
 ## Honest gaps (updated after the crash fix)
 
 1. **Appointment detail crash: fixed.** Root cause: `VisitCollectionFields` rebuilt its imperative handle every render (`useImperativeHandle` without deps) while `QuickCheckInPanel` stores it in state (`ref={setFieldsHandle}`); every commit re-set the state. Handle is now stable (commit 3feeebdc). The Clinic first check-in is now done through the UI, not the database. Regression: `e2e/no-update-depth.spec.ts`; full sweep `e2e/crash-sweep.spec.ts`.
-2. Steps that need an outside party (doctor verification, Kiorex approval) are still "open only"; the Lab first report is now done in the browser.
+2. Steps that need an outside party (doctor verification, Kiorly approval) are still "open only"; the Lab first report is now done in the browser.
 3. Pharmacy prices/stock/sale, Lab first order and the Clinic booking are made through the API (large flows with their own tests); the screens opened and the checklist reacted without a reload.
 4. Lab: the finished-state card is exercised in the browser (first-report test). The bench pipeline before the release step is driven through the same UI steps as the golden flow; the order itself is created by API.
 5. Nurse: the checklist card now sits on the Nurse home pages (Today and Dispatch) and links to `/nurse/onboarding`. Nurse sign-up is still only reachable through the public API (the Clinic sign-up page has no Nurse switch).

@@ -29,7 +29,7 @@ Commits: `kiorly-radiology` main `e0fba7e`, `c933fa0`, `deb8a7d`, `a6ee3c9`, `7a
 | Suite | Result |
 |---|---|
 | `kiorly-radiology` `npm test` (all workspaces, `KX_CONTRACT_STRICT=1` set by the test helpers so every emitted event is validated against `@kiorex/contracts` at its emission site) | vertical-framework 21, radiology-domain 31, dental-domain 48, edge-gateway 7, interop-fhir 6, adapters 26, architecture 14 (+2 skipped baseline regenerators), **radiology-api 208/208 with Chromium and axe** (`NODE_PATH` and `AXE_CORE_PATH` pointed at the workspace tooling; without them the 22 browser tests skip), **dental-api 119 pass, 1 skipped** |
-| `npm run e2e:stack` (`scripts/e2e-private-stack.ts`: both APIs as real processes on private ports, throwaway databases, a signature-verifying Kiorex stand-in, everything over HTTP) | **29/29 checks** |
+| `npm run e2e:stack` (`scripts/e2e-private-stack.ts`: both APIs as real processes on private ports, throwaway databases, a signature-verifying Kiorly stand-in, everything over HTTP) | **29/29 checks** |
 | `kiorex-contracts` `npm test` at 1.26.0 | 519/519 (PHI ratchet unchanged) |
 | `kiorly` staff app `npx jest`, `npx tsc --noEmit` | 603 pass, 2 skipped; clean |
 
@@ -39,10 +39,10 @@ Screenshots (Chromium via Playwright, **not a device or simulator**): `img/conso
 
 ### Defects found and fixed (red then green)
 
-1. **E16 safety, Dental:** prescription records had no controlled-medicine check. Now refused by the shared rule (`@kiorex/erx-core` `isControlled`, injected as a port) plus a per-organisation ingredient list (`DentalConfig.controlledIngredients`, default empty, NEEDS_HUMAN); re-checked at issue and at eRx hand-off; 422 `CONTROLLED_NOT_PERMITTED`.
-2. **`RadiologyReportReleased` broke its own contract** (no `patientRef`, `contentHash`, `releasedAt`), so Kiorex ignored every release. Fixed; `patientRef` is the patient's per-centre Kiorex reference and a patient without a Kiorex link keeps the event local.
+1. **E16 safety, Dental:** prescription records had no controlled-medicine check. Now refused by the shared rule (`@kiorly/erx-core` `isControlled`, injected as a port) plus a per-organisation ingredient list (`DentalConfig.controlledIngredients`, default empty, NEEDS_HUMAN); re-checked at issue and at eRx hand-off; 422 `CONTROLLED_NOT_PERMITTED`.
+2. **`RadiologyReportReleased` broke its own contract** (no `patientRef`, `contentHash`, `releasedAt`), so Kiorly ignored every release. Fixed; `patientRef` is the patient's per-centre Kiorly reference and a patient without a Kiorly link keeps the event local.
 3. **No outbound delivery existed:** the outbox had a dispatcher but nothing called it and nothing signed. Now: contract envelope, field filter, validation, Kiorly webhook HMAC, leased dispatch, 4xx and contract refusals dead at once, audited replay; worker off unless `RM_KIOREX_WEBHOOK_URL`, `RM_KIOREX_CLIENT_KEY`, `KX_SECRET_RADIOLOGY_WEBHOOK` are set.
-4. **Connected organisations queued every domain event** although the Kiorex radiology source accepts only two types (403 for the rest) and there is no Dental receiver: rows would retry and dead-letter. Now only accepted types are queued; the rest are the local audit trail.
+4. **Connected organisations queued every domain event** although the Kiorly radiology source accepts only two types (403 for the rest) and there is no Dental receiver: rows would retry and dead-letter. Now only accepted types are queued; the rest are the local audit trail.
 5. **Announced Clinic referrals could not be used:** `referral_intake` had no path to a bookable referral. New accept step with the patient's consent token; cancellation, supersession and consent revocation stop booking and exam start for work not started.
 6. **`RM_MODE=simulated` could never confirm identity** (stub refused every proof), so no exam could start on a locally run server; both modes now use the staff ID-sighted / Passport record, and the checker is the signed-in user.
 7. **Manual DICOM upload (PACS-outage fallback) never reached the exam** (stuck at ACQUIRED). Now it is ingested like a PACS study.
@@ -58,14 +58,14 @@ Screenshots (Chromium via Playwright, **not a device or simulator**): `img/conso
 | E46 Outbox/inbox | Shared `SqlInboxStore` on `@kiorex/engines` inboxRunner for R and D; signed outbound; DLQ list and audited replay both directions | `outbound-wire.e2e` (5), D `inbox.e2e` (5), stack checks | LOCAL_E2E_TESTED |
 | E45 Integration / contracts | 24 events registered (1.26.0); pin moved to the current index; strict contract check at every emission site in tests | contracts test (6), every R/D e2e test | FIXTURE_TESTED |
 | E13/E15 Scheduling, orders | Pre-exam steps reachable from the console and staff app | browser test, Jest | LOCAL_E2E_TESTED (browser) |
-| E38 Notification (ADR-101 stage 2) | Radiology notifications and Dental reminders routed through the Kiorex MessagingHub by `commsClient` with a durable `comms_outbox` (flags `radiology.comms_via_hub`, `dental.comms_via_hub` declared, launch-locked, OFF; mode shadow or primary); signed status callback; critical findings local first, a queued safety alert never counts as delivered; an unreachable level shows "phone now" at once | `comms-hub.e2e` R (6, incl. hub down during a critical finding) and D (5) | FIXTURE_TESTED (no hub ingress exists yet to test against) |
+| E38 Notification (ADR-101 stage 2) | Radiology notifications and Dental reminders routed through the Kiorly MessagingHub by `commsClient` with a durable `comms_outbox` (flags `radiology.comms_via_hub`, `dental.comms_via_hub` declared, launch-locked, OFF; mode shadow or primary); signed status callback; critical findings local first, a queued safety alert never counts as delivered; an unreachable level shows "phone now" at once | `comms-hub.e2e` R (6, incl. hub down during a critical finding) and D (5) | FIXTURE_TESTED (no hub ingress exists yet to test against) |
 | E38/E34/E47/E45 providers | Already wired through `ProviderHost` with flags OFF (R: pacs, malware_scan, insurance, push; D: malware_scan, insurance) | `provider-wiring.e2e` (R, D) | FIXTURE_TESTED |
 
 ### What cannot be closed here, and why
 
-- **Kiorex receiver accepts only `RadiologyReportReleased` and `RadiologyCriticalFindingEscalated`** from the radiology source and matches a release by Passport `sub`, while Radiology (correctly) knows only the per-centre pseudonym. Kiorex must resolve the pseudonym (it can recompute `kiorexPatientRef` for its open bookings) and decide which of the seven CROSS_PRODUCT events (`events/classification.json`) it consumes. Owner: kiorex-platform (other session; not edited here).
-- **No Dental webhook source in Kiorex:** Dental events stay local until one exists (owner: platform).
-- **Kiorex imaging port is a mock** (no partner booking API on the radiology side for `port.book/slots`); the marketplace booking path therefore ends at the platform. Building the partner API needs the platform adapter at the same time.
+- **Kiorly receiver accepts only `RadiologyReportReleased` and `RadiologyCriticalFindingEscalated`** from the radiology source and matches a release by Passport `sub`, while Radiology (correctly) knows only the per-centre pseudonym. Kiorly must resolve the pseudonym (it can recompute `kiorexPatientRef` for its open bookings) and decide which of the seven CROSS_PRODUCT events (`events/classification.json`) it consumes. Owner: kiorex-platform (other session; not edited here).
+- **No Dental webhook source in Kiorly:** Dental events stay local until one exists (owner: platform).
+- **Kiorly imaging port is a mock** (no partner booking API on the radiology side for `port.book/slots`); the marketplace booking path therefore ends at the platform. Building the partner API needs the platform adapter at the same time.
 - **Clinic does not emit `PatientConsentRevoked` yet** (G-P0-02 producer); the consumers here are ready and tested with synthetic events.
 - **ADR-101:** stage 2 done with flags OFF (above). Not built: the recipient-lookup and reply endpoints (Radiology and Dental hold no patient phone or e-mail; patients are reached only through their Kiorex link, staff through registered devices); shadow parity counting (`shadowDiff`) and cut-over need the hub ingress (platform stage 1). The legacy webhook notifier and the ProviderHost push family stay until cut-over (stage 6).
 - **Dental prosthetic work orders are not Kiorly Lab orders** (domain decision in `lab-work-orders.ts`: a crown is not a pathology specimen); biopsies go through `PathologyOrderPort`, which has no adapter to Kiorly Lab yet.
@@ -119,10 +119,10 @@ Scope: close every gap in `RAD_STATUS.md` and `RAD_STATUS.md` that can be closed
 | Audit, RBAC, tenant isolation, consent | BUILT and tested: every new action audited; RLS on every new table; department scope on reads; new service-only permission `radiology.gateway`; consent required to share. |
 | Notifications | BUILT: transactional queue, worker with backoff and dead letter, appointment reminders, per-centre opt-out, status endpoint. Provider: E-6. |
 | NestJS controllers that remain | Not done (see gap 7). |
-| Ops console pages | BUILT inside the Radiology web console (Overview KPIs, Bookings, Technician, Reporting, Critical, Billing, Configuration with templates, policy, machines, onboarding). The Kiorex ops console (`kiorex-platform/apps/ops`) is a different repository and was not changed. |
+| Ops console pages | BUILT inside the Radiology web console (Overview KPIs, Bookings, Technician, Reporting, Critical, Billing, Configuration with templates, policy, machines, onboarding). The Kiorly ops console (`kiorex-platform/apps/ops`) is a different repository and was not changed. |
 | Staff-app screens (full, not read only) | BUILT: technician actions, report editor, critical results with acknowledge, reception booking actions, EN/AR, 589 tests green. Not run on a device or simulator in this session. |
 | EN/AR with RTL, accessibility, empty, error, loading states | BUILT and axe-checked on the console; every refusal code the API raises for these flows has an English and Arabic message. |
-| Onboarding of a radiology org through super-admin | BUILT as `POST /v1/admin/onboard` and a console form (Kiorly administrators); everything starts OFF. The Kiorex ops console entry for it is not built. |
+| Onboarding of a radiology org through super-admin | BUILT as `POST /v1/admin/onboard` and a console form (Kiorly administrators); everything starts OFF. The Kiorly ops console entry for it is not built. |
 | Seed and demo data | BUILT: `scripts/seed-demo.ts`, tested through the public API. |
 | Runbooks, monitoring | BUILT: 17 runbook sections, `/healthz`, `/readyz`, token-protected `/metrics` (no PHI, no tenant labels), 10 Prometheus alert rules checked against the metrics the API exposes. Not exercised in a drill, not connected to any Prometheus. |
 | Remove "experimental" labelling | DONE: the preview badge is gone from the console header; the one remaining notice (viewer for review, not primary diagnosis) is regulator-dependent and stays (E-2). Flags that remain: PACS DICOMweb, Drive, marketplace and the master switch (launch-locked, gate evidence). |
@@ -159,16 +159,16 @@ Classification: FV fully implemented and verified, IC implemented but incomplete
 ### 1. What exists today
 
 - **Radiology is almost absent.** Only: `ClinicalOrderKind.IMAGING` and `ClinicalOrder` with `resultsJson`/`resultsPdfRelativePath` (`clinics-management/apps/api/prisma/schema.prisma` ~2321), `EncounterDocumentKind.RADIOLOGY`, a `RADIOLOGY` clinical specialty value, and web document categories. A doctor can record an imaging order and attach a PDF result in the Clinic. No referral object, no verification, no DICOM, no PACS, no report versions, no radiology tenant. (`grep -ril "dicom"` over code: no hits; docs only mention it in the Clinic PRD.)
-- **The vertical pattern is "one product repo per vertical".** `kiorly-lab` and `kiorly-pharmacy` are separate NestJS and Prisma apps with their own database, a `BOUNDED_CONTEXTS` module list (`kiorly-lab/apps/api/src/modules/modules.registry.ts`), a kernel adapter for entitlements (`apps/api/src/kernel-adapter`), flag service (`apps/api/src/feature-flags`), an outbox, and a Kiorex integration module (`apps/api/src/integration`). Contracts come from the vendored `@kiorex/contracts` tarball. That is the closest thing to a framework today, but it is copy-pasted per product, not a shared package.
-- **Standalone versus connected exists in Lab and Pharmacy**: `Tenant.integrationMode` is `STANDALONE | INTEGRATED` (`kiorly-lab/apps/api/prisma/schema.prisma` line 40); Pharmacy answers 403 `STANDALONE_MODE` on the e-Rx webhook. The word INTEGRATED there means "connected to Kiorex", NOT "department inside a hospital". The second dimension (independent organisation versus integrated department) is not modelled anywhere.
+- **The vertical pattern is "one product repo per vertical".** `kiorly-lab` and `kiorly-pharmacy` are separate NestJS and Prisma apps with their own database, a `BOUNDED_CONTEXTS` module list (`kiorly-lab/apps/api/src/modules/modules.registry.ts`), a kernel adapter for entitlements (`apps/api/src/kernel-adapter`), flag service (`apps/api/src/feature-flags`), an outbox, and a Kiorly integration module (`apps/api/src/integration`). Contracts come from the vendored `@kiorex/contracts` tarball. That is the closest thing to a framework today, but it is copy-pasted per product, not a shared package.
+- **Standalone versus connected exists in Lab and Pharmacy**: `Tenant.integrationMode` is `STANDALONE | INTEGRATED` (`kiorly-lab/apps/api/prisma/schema.prisma` line 40); Pharmacy answers 403 `STANDALONE_MODE` on the e-Rx webhook. The word INTEGRATED there means "connected to Kiorly", NOT "department inside a hospital". The second dimension (independent organisation versus integrated department) is not modelled anywhere.
 - **No department entity.** Pharmacy has `Branch`; Clinic uses `Clinic` as the branch; Lab has no branch model. A hospital with clinic, pharmacy, lab and radiology as departments of one organisation does not exist as a concept (`Organization.edition = CLINIC | NURSE` is the only variant mechanism, ADR-031).
-- **Shared engines that exist**: Kiorex Pay (`kiorex-platform/apps/api/src/pay`, `@kiorex/pay-contract`), notifications and messaging adapters (KX-24, mocked), Passport identity (`kiorex-account`), AI gateway per product (`kiorex-platform/apps/api/src/ai-gateway`, KX-11), document storage and retention (KX-25), eRx referral pattern (snapshot, hash, revocation, prescriber gate; `_docs/erx/*`), Lab report verification v2 (ADR-064), Pharmacy engine (ADR-065), reference catalogues (ADR-063), Kiorex marketplace patterns for pharmacy and lab orders (`kiorex-platform/apps/api/src/pharmacy`, `.../lab`).
+- **Shared engines that exist**: Kiorly Pay (`kiorex-platform/apps/api/src/pay`, `@kiorly/pay-contract`), notifications and messaging adapters (KX-24, mocked), Passport identity (`kiorex-account`), AI gateway per product (`kiorex-platform/apps/api/src/ai-gateway`, KX-11), document storage and retention (KX-25), eRx referral pattern (snapshot, hash, revocation, prescriber gate; `_docs/erx/*`), Lab report verification v2 (ADR-064), Pharmacy engine (ADR-065), reference catalogues (ADR-063), Kiorly marketplace patterns for pharmacy and lab orders (`kiorex-platform/apps/api/src/pharmacy`, `.../lab`).
 
 ### 2. Gap table (spec section to state)
 
 | Id | Spec | Target | Today | Class |
 |---|---|---|---|---|
-| G-01 | 3.1 | Kiorly independent of Kiorex | Lab and Pharmacy independent by `integrationMode`; Clinic independent | IC (pattern good, no shared enforcement test) |
+| G-01 | 3.1 | Kiorly independent of Kiorly | Lab and Pharmacy independent by `integrationMode`; Clinic independent | IC (pattern good, no shared enforcement test) |
 | G-02 | 3.2 | One engine per vertical | Clinic, Pharmacy, Lab yes; Radiology none | MS |
 | G-03 | 3.3 | Two dimensions, four combinations | Connectivity dimension in Lab/Pharmacy only; structure dimension missing | IC |
 | G-04 | 3.4 | Group, organisation, branch, department, service unit hierarchy | Branch in Pharmacy only; no department; no group | MS |
@@ -184,7 +184,7 @@ Classification: FV fully implemented and verified, IC implemented but incomplete
 | G-14 | 11 | Cloud-agnostic imaging infra, tiering, residency | Region cells exist (`platform/data-cells.json` in Lab/Pharmacy); no imaging storage | MS, EX (cost decision) |
 | G-15 | 12 | Radiologist workspace, viewer, dictation | None | MS |
 | G-16 | 13 | Cross-vertical flows | Clinic `ClinicalOrder` LAB/IMAGING; Lab handoff exists; radiology side none | MS |
-| G-17 | 14 | Marketplace vertical | Kiorex has pharmacy and lab modules (`kiorex-platform/apps/api/src/pharmacy`, `lab`); lab bookings still launch-locked (`kiorex.lab_bookings`) | MS; marketplace switch resolver FV (framework) |
+| G-17 | 14 | Marketplace vertical | Kiorly has pharmacy and lab modules (`kiorex-platform/apps/api/src/pharmacy`, `lab`); lab bookings still launch-locked (`kiorex.lab_bookings`) | MS; marketplace switch resolver FV (framework) |
 | G-18 | 15 | Pay reuse | Pay engine and contract exist | NV for the radiology charge line; port defined (`PayPort`) |
 | G-19 | 16 | Inventory, equipment | Lab/Pharmacy inventory and Lab quality/maintenance exist; radiology equipment availability rules FV (`scheduling.ts`) | IC |
 | G-20 | 17 | AI agents, disabled clinical AI | KX-11 gateway; clinical AI disabled by rule | IC: manifest enforces `clinicalAiDefault: DISABLED` and `radiology.ai` flag; agents not built |
@@ -204,7 +204,7 @@ Defined as versioned ports in `kiorly-radiology/packages/radiology-domain/src/po
 ### 4. Traced execution paths (what actually happens today)
 
 1. *Doctor orders an MRI in the Clinic*: `ClinicalOrder(kind=IMAGING)` row, status DRAFT to ORDERED to RESULTS_READY set manually; result is a JSON blob and a PDF path. Nothing leaves the Clinic: no patient choice of provider, no external centre, no verification, no signed content. The order can be edited after the fact (same defect class as the eRx finding 2).
-2. *Patient wants a scan in the marketplace*: Kiorex has no imaging service type or provider type. Pharmacy and lab marketplace flows are the templates.
+2. *Patient wants a scan in the marketplace*: Kiorly has no imaging service type or provider type. Pharmacy and lab marketplace flows are the templates.
 3. *Paper referral at a radiology centre*: no product exists for the centre.
 
 ### 5. Duplicated or inconsistent implementations found
@@ -227,7 +227,7 @@ Companion to `RAD_STATUS.md` (rows G-nn). Date 30 Nov 2026. Sizes: S up to 2 day
 
 ### 1. Architecture recommendation
 
-1. **Radiology is its own product repo, `kiorly-radiology`**, same stack and pattern as Lab and Pharmacy (NestJS 12, Prisma 7, PostgreSQL, own database, HMAC REST plus outbox to Kiorex). It holds **one Radiology Engine (KRE)**; standalone, integrated-department and connected modes are configuration (ADR-070, ADR-071). Local git repo created; **not pushed to GitHub** (needs the founder: FD-R01).
+1. **Radiology is its own product repo, `kiorly-radiology`**, same stack and pattern as Lab and Pharmacy (NestJS 12, Prisma 7, PostgreSQL, own database, HMAC REST plus outbox to Kiorly). It holds **one Radiology Engine (KRE)**; standalone, integrated-department and connected modes are configuration (ADR-070, ADR-071). Local git repo created; **not pushed to GitHub** (needs the founder: FD-R01).
 2. **The Vertical Framework (KVF) is a pure TypeScript package** `@kiorly/vertical-framework`: manifest types and validator, controlled registry with dependency order, capability catalogue, operating-mode resolver, marketplace switch resolver with a fixed in-flight policy, scaffold generator, conformance suite. No database, no network, no framework dependency, so Clinic, Lab and Pharmacy can adopt it later by vendored tarball exactly like `@kiorex/contracts`. It is not a microservice (ADR-070).
 3. **Two dimensions, one resolver.** `structure` (INDEPENDENT_ORGANIZATION | INTEGRATED_DEPARTMENT) and `kiorex` (CONNECTED | DISCONNECTED) are inputs to `resolveOperatingMode`; there is no per-mode code path. A department is not a tenant: an integrated department shares the host organisation's patient registry, administration and consolidated billing but keeps department-level permissions and reporting.
 4. **Five separate state machines** (referral, booking, examination, report version, payment) with idempotency keys and optimistic versions; cross-machine rules live in explicit guards, and the payment state is never a clinical gate (ADR-072).
@@ -253,9 +253,9 @@ Dependencies use ids. Owner means the single agent allowed to edit those paths a
 | R-P0-5 | **1 Dec 2026: DICOMweb adapter (QIDO/WADO/STOW), per-tenant config by secret reference, TLS/mTLS, viewer launch with read-only proxy, report attach-back as DICOM SR, MWL item builder and MPPS mapping, tested against a real local Orthanc 1.13.1 and OHIF (ADR-098, `RAD_PRODUCT_ARCHITECTURE.md`).** Earlier: PACS (port, ingest, reconcile, manual upload **built and tested with a simulator**); remaining (superseded where marked): Orthanc adapter against a LOCAL containerised Orthanc with public test datasets only (re-verify version, licence, CVEs first); manual upload; accession and reconcile service; integrity and duplicate handling | G-12 | L | R-P0-2, FD-R04 | kiorly-radiology | Not started |
 | R-P0-6 | Radiologist workspace (web): worklists, viewer embed (OHIF behind a flag, labelled "not for diagnostic use" until FD-R04), report editor, AR/EN RTL | G-15, G-22 | XL | R-P0-3, R-P0-5 | kiorly-radiology web | **Partly built (1 Dec 2026)**: bookings, patients with Passport, technician and radiologist worklists, report draft/sign/release, viewer launch and PACS/Drive workspace (all EN/AR RTL, axe-clean); new: read-only day Schedule by equipment (`GET /v1/schedule`), empty-heading report layouts. Remaining: drag-to-reschedule calendar, embedded OHIF pane in the report editor, per-centre custom layouts |
 | R-P0-7 | Reception, technician and manager screens, queue, screening UI, QC workflow | G-09 | L | R-P0-2 | kiorly-radiology web | Not started |
-| R-P0-8 | Pay: payment mirror, cash, online via `PayPort`, deposit, refunds, failure; payment never gates clinical state | G-18 | M | R-P0-2 | kiorly-radiology | **Built and tested against a fake Pay port**; remaining: real Kiorex Pay adapter, reconciliation, commission and settlement, invoices |
+| R-P0-8 | Pay: payment mirror, cash, online via `PayPort`, deposit, refunds, failure; payment never gates clinical state | G-18 | M | R-P0-2 | kiorly-radiology | **Built and tested against a fake Pay port**; remaining: real Kiorly Pay adapter, reconciliation, commission and settlement, invoices |
 | R-P0-9 | Analytics and KPIs: volume, TAT, utilisation, critical acknowledgement time; definitions doc | G-26 | M | R-P0-3 | kiorly-radiology | Partly: `financeSummary` only |
-| R-P0-10 | Kiorex marketplace: imaging service type, provider verification, listing gated on the framework switches (org, branch, department, service), launch-locked flag `kiorex.radiology_bookings` | G-17 | L | R-P0-4, FD-R05 | kiorex-platform | **Built behind the launch-locked flag against a MOCKED adapter** (30 Nov 2026; `kiorex-platform/Docs/IMAGING.md`: verification maker-checker, switch-gated listing, referral-only booking, 1.19.0 referral events); remaining: real adapter and signed radiology webhook source, UI, payment and commission (FD-R05), vendor contracts 1.19+ |
+| R-P0-10 | Kiorly marketplace: imaging service type, provider verification, listing gated on the framework switches (org, branch, department, service), launch-locked flag `kiorex.radiology_bookings` | G-17 | L | R-P0-4, FD-R05 | kiorex-platform | **Built behind the launch-locked flag against a MOCKED adapter** (30 Nov 2026; `kiorex-platform/Docs/IMAGING.md`: verification maker-checker, switch-gated listing, referral-only booking, 1.19.0 referral events); remaining: real adapter and signed radiology webhook source, UI, payment and commission (FD-R05), vendor contracts 1.19+ |
 | R-P0-11 | Super Admin vertical config: versioned configuration, maker-checker, rollback | G-23 | L | R-P0-2 | kiorex-platform ops | Not started |
 | R-P0-12 | Security test pack: cross-tenant, IDOR, shared links, unauthorised image and report access, upload malware handling | G-25 | M | R-P0-2.. | kiorly-radiology | **Built (15 tests)**; remaining: scanning tools, threat model, pen test |
 | R-P0-13 | E2E for the four operating modes and the clinical flow list (spec 26), regression of Clinic, Pharmacy, Lab | G-27 | L | R-P0-2..8 | e2e | Not started |
@@ -295,22 +295,22 @@ Capacity assumption (labelled estimate, not a measurement): a typical imaging st
 
 ### 4. Platform (three-layer) programme, from the founder's standardization brief (30 Nov 2026)
 
-Gap summary against the brief (detail in ADR-074 and `_docs/architecture/`): Layer 1 engines exist for Clinics, Pharmacy and Lab, radiology domain core started; Layer 2 KVF built as a package, adopted by no existing vertical yet; Layer 3 capabilities exist per product with the duplication shown in the ownership matrix. Not touched on purpose: working Clinic, Pharmacy, Lab and Kiorex code.
+Gap summary against the brief (detail in ADR-074 and `_docs/architecture/`): Layer 1 engines exist for Clinics, Pharmacy and Lab, radiology domain core started; Layer 2 KVF built as a package, adopted by no existing vertical yet; Layer 3 capabilities exist per product with the duplication shown in the ownership matrix. Not touched on purpose: working Clinic, Pharmacy, Lab and Kiorly code.
 
 | Id | Item | Size | Depends |
 |---|---|---|---|
 | A-P0-1 | ADR-074, ownership matrix, standards document | S | none | **Done** |
 | A-P0-2 | Architecture fitness functions for the new packages (7 tests, mutation-checked) | S | none | **Done** |
-| A-P0-3 | Extend fitness functions to Clinic, Lab, Pharmacy, Kiorex (module boundaries, no cross-product DB or import, contract and event schema compatibility, tenant-isolation and authorization test presence, ADR-presence check) as CI checks | L | none (read-only) | **Done** 30 Nov (ADR-096, `platform/test/fitness.test.ts`, CI `architecture.yml`). A-P0-3b done the same day: contract compatibility gate and import-cycle ratchet |
+| A-P0-3 | Extend fitness functions to Clinic, Lab, Pharmacy, Kiorly (module boundaries, no cross-product DB or import, contract and event schema compatibility, tenant-isolation and authorization test presence, ADR-presence check) as CI checks | L | none (read-only) | **Done** 30 Nov (ADR-096, `platform/test/fitness.test.ts`, CI `architecture.yml`). A-P0-3b done the same day: contract compatibility gate and import-cycle ratchet |
 | A-P0-4 | Add the guardrail pointer to workspace `CLAUDE.md` and `AGENTS.md` and each product's agent file | S | none | **Done** 30 Nov for the workspace root (inherited by every product directory under it) |
 | A-P0-5 | KPI baseline measurement script (see below) | M | none | **Done** 30 Nov: `node platform/kpi/baseline.ts` |
 | A-P1-1 | Author KVF manifests for Clinics, Pharmacy and Lab (descriptive, no behaviour change), run conformance against them, map `IntegrationMode` to `kiorex` connectivity | M | FD-R09 for moving them into product repos | **Done (workspace registry)** 30 Nov: `platform/registry/manifests`, facts read from product sources, KVF 1.1 flag bindings. Moving them into the product repos still needs FD-R09 |
 | A-P1-2 | One marketplace integration contract shape across Lab, Pharmacy, Radiology (provider onboarding, publication, availability, settlement) | XL | R-P0-10 |
 | A-P1-3 | Shared inventory and equipment contracts; evaluate consolidating the two inventory implementations | XL | A-P1-1 |
-| A-P1-4 | Configuration control plane: versioned config, maker-checker, rollback, audit in Kiorex ops | L | R-P0-11 |
+| A-P1-4 | Configuration control plane: versioned config, maker-checker, rollback, audit in Kiorly ops | L | R-P0-11 |
 | A-P1-5 | Shared app shell and dynamic vertical navigation in the staff app | L | A-P1-1 |
 | A-P2-1 | Final independent architecture review after implementation (complexity, SPOFs, cost) | M | all | First pass 30 Nov in `02_Architecture_and_Diagrams.md` section 12 |
-| A-P1-6 | G-01: extract the Paymob and Fawry vendor kit into one Pay-owned package (Lab and Pharmacy copies are byte-identical), no behaviour change | M | FD-R09  **Step 1 done** 30 Nov for Lab and Pharmacy (pay-contract 0.2.0). Step 2 Clinic and Kiorex open |
+| A-P1-6 | G-01: extract the Paymob and Fawry vendor kit into one Pay-owned package (Lab and Pharmacy copies are byte-identical), no behaviour change | M | FD-R09  **Step 1 done** 30 Nov for Lab and Pharmacy (pay-contract 0.2.0). Step 2 Clinic and Kiorly open |
 | A-P1-8 | G-01b: messaging vendor kit (WhatsApp, SES, Twilio, push, AWS signer) is byte-identical in Lab and Pharmacy; move it to a Notification-engine package | M | none |
 | A-P1-9 | Break the 69-file import cycle in `kiorex-platform` (fitness ratchet baseline) | M | none |
 | A-P1-7 | Extract KVF from `kiorly-radiology` into its own repo and package (Radiology, Dental and the workspace registry depend on it) | M | Dental KVF 1.2 settled |
@@ -342,7 +342,7 @@ Everything buildable in code for Kiorly Radiology is built (see `RAD_STATUS.md`)
 | E-4 | **Legal e-signature** | Reports are sealed with a SHA-256 hash and verifiable by a public code. That proves integrity and the identity of the logged-in credentialed radiologist inside Kiorly. It is not a qualified electronic signature under Egyptian e-signature law (Law 15 of 2004 and its executive regulation) and is not a licensed signing provider. | Counsel's opinion on whether the seal suffices for reports given to patients and insurers; if not, an integration with a licensed e-signature service provider (ITIDA) and its certificate handling. | None built; the sealed document says "electronically sealed", never "digitally signed" |
 | E-5 | **Kiorex Passport sign-in for staff and patients** | The API accepts a signed token carrying the same principal shape; the dev sign-in is not mounted in production. Passport OIDC client registration is a Kiorex platform action. | A registered RADIOLOGY partner client (id and secret) and the redirect URIs. | `RM_MODE=production` has no dev sign-in |
 | E-6 | **Notification provider** | The queue, retry and dead-letter are built and tested; the provider contract is not. `RM_NOTIFY_URL` posts a signed webhook; the receiver must exist. | Kiorex messaging (or another provider) endpoint, the shared signing secret, approved templates (SMS needs sender registration in Egypt). | Without it nothing counts as delivered, so critical results show the phone fallback |
-| E-7 | **Payments and insurance** | Cash and a payment mirror are built. Online payment needs the Kiorex Pay adapter and a funds-flow decision. Insurance claims need payer contracts and the insurance engine (not built). | Founder and counsel decision on funds flow and commission (FD-R05); payer contracts; the Pay adapter keys. | Online payment answers `PAY_NOT_CONFIGURED` |
+| E-7 | **Payments and insurance** | Cash and a payment mirror are built. Online payment needs the Kiorly Pay adapter and a funds-flow decision. Insurance claims need payer contracts and the insurance engine (not built). | Founder and counsel decision on funds flow and commission (FD-R05); payer contracts; the Pay adapter keys. | Online payment answers `PAY_NOT_CONFIGURED` |
 | E-8 | **Patient app: released reports and images** | **Partly closed 1 Dec 2026.** BUILT: the Kiorex platform read-through proxy (`GET /me/imaging/reports`, `.../:facilityId/:reportId`, `POST .../images`, `POST .../share`, nothing stored) and the patient app screens (results list, report with verification code, viewer link, share sheet, EN/AR RTL); tested with a MOCK port only. Still needs: a real `ImagingPort` adapter (per-centre patient token through Passport, E-5), routing of `RadiologyReportReleased` from a signed Radiology source (the platform webhook deliberately refuses it today), notification de-duplication between the two products, vendored contracts 1.20+. | Passport client (E-5), a partner registration for the webhook source, a decision on which product sends the push | `kiorex.radiology_bookings` (launch-locked; reading own results is not behind it, but a patient only has a centre once a booking was made) |
 | E-9 | **Google Drive** | Verified against a mock OAuth and Drive server only. | A Google Cloud OAuth client (consent screen, `drive.file` scope verification), redirect URI, and a real test account. | `radiology.drive_sync`, `RM_DRIVE_MODE` |
 | E-10 | **Clinical content** | Report templates are neutral starting points, not a clinical standard. Screening rules and critical-result policies are configuration. | Review by the centre's lead radiologist and the medical director before first use; local critical-result list. | Templates are editable and versioned; AI is disabled |
@@ -408,9 +408,9 @@ Updated 30 Nov 2026. Status vocabulary: **DONE-LOCAL** = implemented and covered
 
 | Spec | Requirement | Implementation | Tests | Status | Remaining |
 |---|---|---|---|---|---|
-| 3.1 | Kiorly independent of Kiorex | `vertical-framework/operating-mode.ts`; outbox keeps events local when DISCONNECTED (`apps/api/src/outbox.ts`) | conformance suite; modes e2e (4 modes); resilience "Kiorex downtime" | DONE-LOCAL (radiology only) | Same proof for Clinic, Lab, Pharmacy (A-P1-1) |
+| 3.1 | Kiorly independent of Kiorly | `vertical-framework/operating-mode.ts`; outbox keeps events local when DISCONNECTED (`apps/api/src/outbox.ts`) | conformance suite; modes e2e (4 modes); resilience "Kiorly downtime" | DONE-LOCAL (radiology only) | Same proof for Clinic, Lab, Pharmacy (A-P1-1) |
 | 3.2 | One engine per vertical | `radiology-domain` + `apps/api` (KRE) | all | DONE-LOCAL | Engine modules still PLANNED: worklist UI service, DICOM/DICOMweb, equipment integration, teleradiology, analytics (see `engine-modules.ts`) |
-| 3.3 | Four operating combinations | `resolveOperatingMode`, per-tenant `structure` and `kiorex` | modes e2e runs the full referral-to-report flow in all four | DONE-LOCAL | Real Kiorex marketplace side not built |
+| 3.3 | Four operating combinations | `resolveOperatingMode`, per-tenant `structure` and `kiorex` | modes e2e runs the full referral-to-report flow in all four | DONE-LOCAL | Real Kiorly marketplace side not built |
 | 3.4 | Group, organisation, branch, department, service hierarchy | tables `organizations, branches, departments, services, equipment`; no "group" level | modes e2e (hospital with two departments, selective connection) | PARTIAL | Healthcare group level, service units, department-level consolidated reporting beyond `financeSummary` |
 | 4.1 | Vertical registry and manifest | `vertical-framework` | 14 framework tests | DONE-LOCAL | Control plane UI; adoption by Clinic, Lab, Pharmacy |
 | 4.2 | Capability catalogue | `capabilities.ts` | framework | DONE-LOCAL | |
@@ -424,17 +424,17 @@ Updated 30 Nov 2026. Status vocabulary: **DONE-LOCAL** = implemented and covered
 | 11 | Cloud-agnostic imaging infra | none (object storage never used; archive behind port) | none | NOT STARTED | Needs FD-R10 and cost approval; no provisioning done |
 | 12 | Radiologist workspace | API worklist, report versions, sign, amend, critical findings | e2e | PARTIAL (API only) | Web UI, viewer embed, dictation, comparison, templates, peer review, second opinion |
 | 13 | Cross-vertical flows | ports defined (`ports.ts`); Lab results only as references in screening decisions | domain | PARTIAL | Clinic, Lab and Pharmacy adapters; none built (touch other products) |
-| 14 | Marketplace vertical | framework switches at four levels, in-flight policy, channel KIOREX bookings gated | framework + security e2e + resilience | PARTIAL | Kiorex side (service type, provider verification, search, reviews) NOT STARTED; funds flow gate |
-| 15 | Pay reuse | `PayPort`; payment mirror machine; cash, online, deposit, refund, failure | resilience payments | PARTIAL | Real Kiorex Pay adapter, reconciliation, commission and settlement (EXTERNAL: counsel gate); insurance |
+| 14 | Marketplace vertical | framework switches at four levels, in-flight policy, channel KIORLY bookings gated | framework + security e2e + resilience | PARTIAL | Kiorly side (service type, provider verification, search, reviews) NOT STARTED; funds flow gate |
+| 15 | Pay reuse | `PayPort`; payment mirror machine; cash, online, deposit, refund, failure | resilience payments | PARTIAL | Real Kiorly Pay adapter, reconciliation, commission and settlement (EXTERNAL: counsel gate); insurance |
 | 16 | Inventory and equipment | equipment status, maintenance windows, breakdown handling, slot constraint | resilience | PARTIAL | Inventory (contrast, consumables), maintenance calendars, calibration, radiation exposure records |
 | 17 | AI agents | catalogue and rules in `RAD_PRODUCT_ARCHITECTURE.md`; manifest forces clinical AI DISABLED; AI-assisted text needs human review before sign | framework + e2e | PARTIAL (rules only; no agents) | Agents NOT STARTED (FD-R pending model and budget decision) |
 | 18 | Premium capabilities | feature flags declared, locked | framework | DONE-LOCAL (flags only) | Not built |
 | 19 | UI/UX | none | none | NOT STARTED | All screens |
-| 20 | Super Admin config, versioning, rollback, approvals | `setConfig`, history, rollback, entitlement and flag guards | security e2e | PARTIAL | Ops console UI; maker-checker approvals; Kiorex control plane link |
+| 20 | Super Admin config, versioning, rollback, approvals | `setConfig`, history, rollback, entitlement and flag guards | security e2e | PARTIAL | Ops console UI; maker-checker approvals; Kiorly control plane link |
 | 21 | FHIR R4, HL7 v2 | `packages/interop-fhir` mapping for ServiceRequest, Appointment, ImagingStudy, DiagnosticReport, Bundle | 6 mapping tests | PARTIAL (mapping, not conformance tested) | Patient, Practitioner, Location, Consent, Provenance, AuditEvent, Coverage, Claim; HL7 v2; partner testing (EXTERNAL) |
 | 22 | Security tests | RLS, token service, upload checks, tamper-evident audit, image tokens | security e2e (15 tests) | PARTIAL | SAST/DAST/SCA/secret/container scanning, threat model, pen test, KMS keys, mTLS; privacy and medical-device assessment (EXTERNAL) |
 | 23, 24 | Scale and observability | outbox/inbox, idempotency, retries, dead letter, DB constraints; local perf probe | resilience; perf probe (120 bookings, p95 about 100 ms local, indicative only) | PARTIAL | Tracing, metrics, dashboards, SLOs, capacity plan, load tests on realistic infra |
-| 26 | E2E, resilience, security, regression | see `RAD_STATUS.md` | 103 tests | PARTIAL | Regression runs of Clinic, Pharmacy, Lab, Kiorex not executed by this programme (no code of theirs changed; parallel sessions use the same local databases); real-device and clinical acceptance (EXTERNAL) |
+| 26 | E2E, resilience, security, regression | see `RAD_STATUS.md` | 103 tests | PARTIAL | Regression runs of Clinic, Pharmacy, Lab, Kiorly not executed by this programme (no code of theirs changed; parallel sessions use the same local databases); real-device and clinical acceptance (EXTERNAL) |
 | 27 | Future vertical validation | reference vertical, scaffold generator | framework | DONE-LOCAL | Measured reuse numbers: see HOW_TO_ADD_A_VERTICAL |
 | 28 | Documentation | `_docs/radiology`, `_docs/architecture`, ADR-069..075 | n/a | PARTIAL | C4 diagrams, ERD diagram, sequence diagrams, device integration guide, full runbooks |
 | 29 | Drive sync | none | n/a | EXTERNAL | No Drive write was attempted or made |
@@ -454,7 +454,7 @@ Run 30 Nov 2026 on the founder's Mac, Node 24.15, local PostgreSQL 18 on port 54
 | radiology-domain | 29 | 29 | 0 |
 | edge-gateway | 7 | 7 | 0 |
 | interop-fhir | 6 | 6 | 0 |
-| radiology-adapters (Orthanc REST, Kiorex Pay, inventory; against in-process fakes) | 4 | 4 | 0 |
+| radiology-adapters (Orthanc REST, Kiorly Pay, inventory; against in-process fakes) | 4 | 4 | 0 |
 | architecture fitness functions | 8 | 8 | 0 |
 | radiology-api e2e (modes 7, security 15, resilience 14, http 5 including a perf probe and the web UI static route) | 41 | 41 | 0 |
 | **Total** | **109** | **109** | **0** |
@@ -465,12 +465,12 @@ What the tests exercise: the four operating modes end to end; referral forgery, 
 
 Performance probe (local, indicative only, not a capacity claim): 120 concurrent booking requests over 6 machines, pool of 10: about 100 ms total, p50 about 59 ms, p95 about 95 ms.
 
-**Not run, and why:** regression suites of Clinic, Pharmacy, Lab, Kiorex platform and the e2e kx-test (no code of theirs was changed by this programme; running them concurrently with other sessions would share the same local databases and ports); any test against real equipment, a real PACS, a real PSP, WhatsApp or SMS, or the live kx-test environment; browser UI tests (no UI exists); DAST, SAST, container and dependency scanning; load tests beyond the probe above; disaster-recovery drills beyond the local dump and restore. Simulators prove protocol handling logic only and say nothing about real device behaviour.
+**Not run, and why:** regression suites of Clinic, Pharmacy, Lab, Kiorly platform and the e2e kx-test (no code of theirs was changed by this programme; running them concurrently with other sessions would share the same local databases and ports); any test against real equipment, a real PACS, a real PSP, WhatsApp or SMS, or the live kx-test environment; browser UI tests (no UI exists); DAST, SAST, container and dependency scanning; load tests beyond the probe above; disaster-recovery drills beyond the local dump and restore. Simulators prove protocol handling logic only and say nothing about real device behaviour.
 
 ### Pass 2 (30 Nov 2026): adapters, UI, contracts, regression of other products
 
 - UI smoke: served from the API and opened in the in-app browser: tabs switch, Arabic toggles `dir=rtl`, no console errors under the strict CSP. Not an accessibility audit and not tested on devices; the static-route test checks CSP, traversal refusal and that the UI never uses innerHTML.
-- Adapters are verified against in-process fakes of the documented Orthanc REST and a generic Pay REST shape ONLY. Nothing here proves interoperability with a real Orthanc, a real modality or the real Kiorex Pay.
+- Adapters are verified against in-process fakes of the documented Orthanc REST and a generic Pay REST shape ONLY. Nothing here proves interoperability with a real Orthanc, a real modality or the real Kiorly Pay.
 - kiorex-contracts 1.19.0 (five radiology events, additive): 493 of 493 tests pass (25 files); older version-range assertions widened to accept 1.19.
 - Regression, read-only unit suites of the other products (no database, no code changed by this programme): Pharmacy API 335/335, Lab API 398/398, Clinic API 1614 pass, 1 fail, 2 not passed or failed (of 1617) (one DB-dependent test could not connect; see below). Integration/e2e suites of those products were NOT run: they share local databases with parallel sessions.
 - Clinic's one failing unit test ("free-text unresolved items are flagged unavailable in checkRx") is an environment problem, not a regression: it opens a database connection and fails with "SASL: client password must be a string" because this shell has no Clinic DB password. Not investigated further; rerun it with the Clinic's own environment. Kiorex platform unit suite (jest) was started but its result was not captured, so no claim is made for it.
@@ -504,10 +504,10 @@ Run locally on Node 24 with the local Postgres on 5433. Synthetic data only. No 
 
 | Suite | Result |
 |---|---|
-| Clinic mirror, main (07005486) and kiorex (+ seed fix f9a82859) | web 253/253, API unit 1720 pass + 2 skipped, integration 748 pass + 1 skipped, money 273/273, golden E2E green |
+| Clinic mirror, main (07005486) and kiorly (+ seed fix f9a82859) | web 253/253, API unit 1720 pass + 2 skipped, integration 748 pass + 1 skipped, money 273/273, golden E2E green |
 | Pharmacy | unit 360, DB e2e 329 (incl. new expiry-day test), web 112; Playwright 145 default-run pass; catalogue, golden, staff specs pass on a clean DB; reference-list 11/11 with its own config |
 | Lab | API unit 434, DB e2e 385, web 162, gateway 172; Playwright 213 pass on a seeded DB; reference-tests 11/11, signin 31/31 with their own configs |
-| Kiorex platform | integration 1684 pass + 1 skipped (136 suites); web 454, ops 460, widget 13, mobile 352 |
+| Kiorly platform | integration 1684 pass + 1 skipped (136 suites); web 454, ops 460, widget 13, mobile 352 |
 | Contracts | 505/505 |
 | Radiology (all packages incl. dental API) | 201/201 |
 | Cross-service e2e (private stack, cloned DBs, 60 files) | 558 pass, 0 fail, 55 skipped; 10-resilience 2/2 on the private stack |
@@ -516,10 +516,10 @@ Findings and fixes
 - Pharmacy web expiry dashboard counted lots expiring today as expired (mobile and sweep did not). Fixed in kiorly-pharmacy 7c25348 with a regression test that fails without the fix.
 - e2e D5 (refund after release) asserted an absolute balance on a long-lived dev clinic; it now measures after the release. A historical 24 Nov dev booking (forfeited and also refunded, HELD -20000) remains in the dev ledger; the ledger is append-only and was not edited. Whether the underlying double debit is already fixed in the product has not been confirmed.
 - Pharmacy Playwright: the catalogue reset limit (3 per hour by design) is raised for the e2e API server only (a111d52).
-- Environment causes, not code: vendored @kiorex/patient-identity not installed and Prisma clients stale after pulling; shared dev DBs polluted by earlier runs; specs that need their own config, private DB or stack.
+- Environment causes, not code: vendored @kiorly/patient-identity not installed and Prisma clients stale after pulling; shared dev DBs polluted by earlier runs; specs that need their own config, private DB or stack.
 
 Not run
-- Kiorex platform web Playwright (needs its own real stack on :3000), lab-orders, nurse and security stack variants.
+- Kiorly platform web Playwright (needs its own real stack on :3000), lab-orders, nurse and security stack variants.
 - Real equipment, PACS, clinical, regulatory validation (external).
 
 
@@ -558,7 +558,7 @@ Honest status. BUILT means code and tests exist in the repo; nothing here is dep
 | **Staff app (`kiorly`, `com.kiorly.app`)** | **BUILT (1 Dec):** own product (dev sign-in), bootstrap-driven tiles, day schedule per equipment with reception actions, technician actions, report editor (save, peer review, sign, release), critical results with acknowledge, EN/AR, 28 Radiology tests (Jest only, not run on a device). Earlier: Clinic radiology referrals (issue, amend, cancel). | **BUILT (1 Dec):** own product (dev sign-in), bootstrap-driven tile, lab work orders list (read only), EN/AR, 5 tests. Earlier (Clinic-fronted, fixture-tested only): chairs, odontogram, sterilization pack check. |
 | **Patient app (`kiorex-platform/apps/mobile`)** | BUILT earlier: referrals, verified-centre marketplace, bookings, cancel (flag `kiorex.radiology_bookings`, launch-locked). **Missing:** released reports and images for the patient. | **Missing entirely:** no dental listing, no plan view, no booking category. |
 
-Backend for both: `GET /v1/mobile/bootstrap` (modules from permissions, flags and entitlements; everything off until the vertical is enabled), and a dev-only `POST /v1/auth/dev-login` that is not mounted when `NODE_ENV=production`. Production sign-in is Kiorex Passport OIDC (not integrated yet: needs the Passport client).
+Backend for both: `GET /v1/mobile/bootstrap` (modules from permissions, flags and entitlements; everything off until the vertical is enabled), and a dev-only `POST /v1/auth/dev-login` that is not mounted when `NODE_ENV=production`. Production sign-in is Kiorly Passport OIDC (not integrated yet: needs the Passport client).
 
 ### Defects found
 
@@ -574,7 +574,7 @@ Backend for both: `GET /v1/mobile/bootstrap` (modules from permissions, flags an
 | 3 | Patient app: released radiology reports and image access (needs a platform proxy of released reports and a contract event) | Radiology | Radiology API **BUILT 1 Dec** (`/v1/me/reports*`, image token, notifications); platform proxy and app screens not built (`RAD_PRODUCT_ARCHITECTURE.md` section 8) |
 | 4 | Patient app and marketplace: dental listing, plan view, booking | Dental | Not built (marketplace de-duplication rule exists in the domain) |
 | 5 | Radiology web: drag-to-reschedule calendar, embedded OHIF pane in the report editor, per-centre report templates, peer review, dictation, sealed PDF with public verification | Radiology | **BUILT 1 Dec** except an embedded viewer pane and dictation (see `RAD_STATUS.md`) |
-| 6 | Production auth: Kiorex Passport OIDC for both APIs and the staff app | Both | Blocked: Passport client |
+| 6 | Production auth: Kiorly Passport OIDC for both APIs and the staff app | Both | Blocked: Passport client |
 | 7 | Replace the Node HTTP servers with NestJS and Prisma (ADR-075 deviation) | Both | Decision needed: large, regression risk, no user-visible gain |
 | 8 | Real equipment, PACS, dental sensors, clinical review of screening and perio thresholds, counsel on consent | Both | External |
 | 9 | Insurance engine for dental plans | Dental | Phase 1 port only |

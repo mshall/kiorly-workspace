@@ -26,7 +26,7 @@ flowchart TB
   subgraph Clients
     WEB["Radiology web console<br/>EN/AR, light/dark (BUILT)"]
     STAFF["Kiorly staff app<br/>com.kiorly.app (BUILT)"]
-    PAT["Kiorex patient app<br/>released reports (BUILT API, app screens: see report)"]
+    PAT["Kiorly patient app<br/>released reports (BUILT API, app screens: see report)"]
     PUB["Public pages<br/>/app/verify.html, /app/shared.html (BUILT)"]
   end
   subgraph RM["kiorly-radiology API (Node, Postgres with RLS)"]
@@ -43,7 +43,7 @@ flowchart TB
   end
   PACS["PACS over DICOMweb<br/>(Orthanc FIXTURE_TESTED; vendor UNVERIFIED)"]
   DRIVE["Google Drive<br/>(mock FIXTURE_TESTED; real OFF)"]
-  KX["Kiorex platform<br/>marketplace, Passport, Pay (HMAC REST + outbox)"]
+  KX["Kiorly platform<br/>marketplace, Passport, Pay (HMAC REST + outbox)"]
   NOTIF["Notification provider<br/>(port BUILT; provider UNVERIFIED)"]
   WEB --> HTTP
   STAFF --> HTTP
@@ -267,7 +267,7 @@ flowchart LR
 
 Radiology side (all tested): `GET /v1/me/reports/list`, `GET /v1/me/reports/:id`, `GET /v1/me/reports/:id/document`, `POST /v1/me/reports/:id/images` (five-minute, study-bound, read-only token, only when the centre set `release_policy.patientImages`), `POST /v1/me/reports/:id/share`. A patient token carries `role=PATIENT` and `patientKey`; every query is scoped to that key and tenant; an unreleased report answers 404.
 
-Kiorex platform side (`kiorex-platform`, commit `d8bc4bd` on main, `apps/api/src/imaging`): a **read-through proxy**. Report content is never stored, only ids and an audit row (no clinical text) are written.
+Kiorly platform side (`kiorex-platform`, commit `d8bc4bd` on main, `apps/api/src/imaging`): a **read-through proxy**. Report content is never stored, only ids and an audit row (no clinical text) are written.
 
 | Route | Behaviour |
 |---|---|
@@ -282,7 +282,7 @@ Patient app (`kiorex-platform/apps/mobile`): Imaging, My results (list, newest f
 sequenceDiagram
   autonumber
   participant P as Patient app
-  participant K as Kiorex API (proxy)
+  participant K as Kiorly API (proxy)
   participant R as Radiology API (centre)
   P->>K: GET /me/imaging/reports
   K->>K: centres = patient's non-cancelled imaging bookings
@@ -577,14 +577,14 @@ Audience: engineers and AI coding agents. Framework: `kiorly-radiology/packages/
 5. **Add domain data models** with additive migrations (expand then contract), own database, no cross-product DB access.
 6. **Register**: `new VerticalRegistry().register(manifest)`; `resolveOrder()` fails on missing, out-of-range or cyclic dependencies; `crossCheck()` catches event-name collisions.
 7. **Connect shared engines through ports** (`ports.ts` pattern): Pay, Booking, Notification, Document, Identity, Patient, AI. Implement thin adapters; do not re-implement the engine.
-8. **Marketplace**: set `marketplace.eligible`, publish service types, and gate listing with `marketplaceDecision` (org, branch, department and service switches, Kiorex flag). Disabling must keep in-flight appointments, unsettled money, audit and clinical obligations.
-9. **Run the conformance suite**: `runConformance(manifest)` exercises both structures, both connectivity modes, Kiorex outage, every switch, flags off, entitlement missing. For a SCAFFOLD vertical it proves the vertical is never available. When you promote to BUILD, the full path runs.
+8. **Marketplace**: set `marketplace.eligible`, publish service types, and gate listing with `marketplaceDecision` (org, branch, department and service switches, Kiorly flag). Disabling must keep in-flight appointments, unsettled money, audit and clinical obligations.
+9. **Run the conformance suite**: `runConformance(manifest)` exercises both structures, both connectivity modes, Kiorly outage, every switch, flags off, entitlement missing. For a SCAFFOLD vertical it proves the vertical is never available. When you promote to BUILD, the full path runs.
 10. **UI**: add navigation entries only; reuse the shared shell, RTL and design-system components. No new mobile app per vertical (staff app modules).
 11. **Promotion**: SCAFFOLD to BUILD (flags still off, launch-locked) to BETA (named tenants) to GA needs founder gate evidence (ADR-024); never edit a manifest to claim validation.
 
 ### What is now reusable versus what each vertical still builds
 
-Measured, not estimated (lines of TypeScript, non-test, 30 Nov 2026). Today each of Lab and Pharmacy carries its own copy of: feature-flag gate (Lab 270, Pharmacy 237), kernel/entitlement adapter (180, 234), outbox (176, 136), audit (80, 76), auth (1228, 1272), Kiorex integration (Lab 822). KVF does not remove those yet (extraction is R-P1-9 and needs FD-R09). What KVF already provides in 527 lines of source: manifest schema and validation, registry, operating-mode and marketplace resolver, scaffold and conformance. A generated scaffold is 57 lines across 4 files and passes validation on generation; the reference vertical manifest is about 60 lines. Per new vertical you still build: domain state machines and invariants, data model, services and API, UI screens, the Kiorex marketplace service type, tests. Not measured and therefore not claimed: any percentage reduction in effort.
+Measured, not estimated (lines of TypeScript, non-test, 30 Nov 2026). Today each of Lab and Pharmacy carries its own copy of: feature-flag gate (Lab 270, Pharmacy 237), kernel/entitlement adapter (180, 234), outbox (176, 136), audit (80, 76), auth (1228, 1272), Kiorly integration (Lab 822). KVF does not remove those yet (extraction is R-P1-9 and needs FD-R09). What KVF already provides in 527 lines of source: manifest schema and validation, registry, operating-mode and marketplace resolver, scaffold and conformance. A generated scaffold is 57 lines across 4 files and passes validation on generation; the reference vertical manifest is about 60 lines. Per new vertical you still build: domain state machines and invariants, data model, services and API, UI screens, the Kiorly marketplace service type, tests. Not measured and therefore not claimed: any percentage reduction in effort.
 
 ---
 

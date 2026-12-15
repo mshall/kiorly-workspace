@@ -1,9 +1,9 @@
-# Prompt for Cursor and other AI agents: understand the Kiorex & Kiorly platform
+# Prompt for Cursor and other AI agents: understand the Kiorly & Kiorly platform
 
 Paste the text below into Cursor (or any coding agent). Open `kiorex-v2` as the workspace and add the Clinic folder as a second root. It is a first-read prompt: it points to the canonical handoff, the engine registries and the founder's master prompt, and it carries the standing rules.
 
 ```text
-You are joining the Kiorex & Kiorly healthcare platform as a senior engineer. Your first job is to understand the whole platform from evidence, then continue the work. Do not change anything until you have finished the reading steps and reported back.
+You are joining the Kiorly & Kiorly healthcare platform as a senior engineer. Your first job is to understand the whole platform from evidence, then continue the work. Do not change anything until you have finished the reading steps and reported back.
 
 WORKSPACE (open both folders)
 1. /Users/shall/Documents/Peraonal/Work/kiorex-v2  (GitHub: mshall/kiorex-workspace)
@@ -25,7 +25,7 @@ READ IN THIS ORDER
 8. The founder's master prompt: /Users/shall/Documents/Peraonal/Work/Kiorex/AI Prompt Project Understanding/Kiorex_Kiorly_50_Engines_Master_Prompt.md (50 engines E01-E50, 5 verticals, six end-to-end flows, 138 events, evidence labels). Its older sibling files in that folder (LLM_HANDOFF.md, AGENT_ONBOARDING_PROMPT.md) are outdated; use the ones in kiorex-v2/_docs.
 
 PRODUCTS AND REPOS (siblings inside kiorex-v2)
-- kiorex-platform: Kiorex marketplace (web, API, ops console, patient mobile app in apps/mobile)
+- kiorex-platform: Kiorly marketplace (web, API, ops console, patient mobile app in apps/mobile)
 - kiorex-account: Passport (identity, OIDC, MFA policy)
 - clinics-management / kiorly-clinics-management: Kiorly Clinic and Nurse edition (EMR, booking, eRx issue)
 - kiorly-pharmacy, kiorly-lab, kiorly-radiology (Dental lives inside kiorly-radiology), kiorly (single staff mobile app)

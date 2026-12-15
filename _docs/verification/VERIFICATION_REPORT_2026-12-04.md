@@ -1,6 +1,6 @@
 # Independent verification report (4 Dec 2026)
 
-Scope: the work claimed since 3 Dec 2026 in the Kiorex and Kiorly repositories, checked against code, tests and GitHub CI. The verifier changed no product code. Method:
+Scope: the work claimed since 3 Dec 2026 in the Kiorly and Kiorly repositories, checked against code, tests and GitHub CI. The verifier changed no product code. Method:
 
 - Origin tips were read through `git archive` into a private scratch folder. The shared checkouts were not edited.
 - Tests ran on PRIVATE databases on the local cluster (:5433). They were named `verify1204_*`, or per-run databases created by the repos' own harnesses. No shared database, kx-test, live Clinic or Dr Ahmed data was touched.
@@ -36,7 +36,7 @@ The tips were read on 4 Dec 2026, about 13:10Z.
     - the Lab E31 crash-safe refund (7f59faf).
   - The commerce-kernel 0.1.2 append-only price book is also verified red-then-green.
   - Nurse/Physio orgScope is verified in engines flagGate, in the Clinic and in contracts evaluateFlag parity. General clinics evaluate OFF; the test goes red when the guard is removed.
-  - Kiorex reviews per-centre scoping (6b487ae9) is verified red-then-green. KVF always sends the centre header.
+  - Kiorly reviews per-centre scoping (6b487ae9) is verified red-then-green. KVF always sends the centre header.
   - The reliability record is verified provider-only, never public, and launch-locked (14/14).
   - The safety greps are clean:
     - no tax-authority runtime code;
@@ -67,7 +67,7 @@ The tips were read on 4 Dec 2026, about 13:10Z.
 | M6 | Radiology E32 reconcile; "CONCURRENT ... Red with the lock and conflict guard removed" (ec65eb2) | `reconciliation.e2e` 3/3 and ledger suites 16/16. With `pg_advisory_xact_lock` and `on conflict do nothing` both removed, CONCURRENT stays **green 3 of 3**. | PARTIAL | The red-then-green claim did not reproduce: the test runs are effectively serial. Matching once is still guaranteed by `recon_matches` PK and unique keys, so no money defect was found. |
 | M7 | Dental E32 reconcile | No reconcile code in kiorly-dental at 1b2a606. Dental has E31 Gate D ledger suites only. | NOT VERIFIED (not built) | Still an open REAL_GAP (dental-prod). |
 | T1 | Nurse/Physio orgScope: general clinics evaluate OFF (Clinic, engines 0.13.1+, contracts parity) | Clinic `wc-org-scope.node.test.ts` 9/9. Engines `e06-flag-gate-orgscope` 2/2, with the parity test run against real kiorex-contracts fbc3b47. With the `inOrgScope` guard removed, both fail. The Clinic unit suite passes 2124/2127; the 1 failure was an unseeded-DB precondition and passes after seeding. | VERIFIED | The engines parity test pins contracts **1.57.0**. Org-scoped flags added after 1.57.0 are covered only by the Clinic test. In CI the parity test is skipped unless a contracts sibling is present. |
-| T2 | Kiorex reviews per-centre scoping (6b487ae9) | `feedback.int` 8/8 and `reliability.int` 14/14 on a per-run private DB. With the `tenantOrgRef` branch removed, 1 test fails. KVF `reviews-client.ts` always sends `X-Kiorly-Org-Ref`. | VERIFIED | Without the header, a multi-centre registration still sees all its centres' reviews (opt-in by design). |
+| T2 | Kiorly reviews per-centre scoping (6b487ae9) | `feedback.int` 8/8 and `reliability.int` 14/14 on a per-run private DB. With the `tenantOrgRef` branch removed, 1 test fails. KVF `reviews-client.ts` always sends `X-Kiorly-Org-Ref`. | VERIFIED | Without the header, a multi-centre registration still sees all its centres' reviews (opt-in by design). |
 | T3 | Reliability record visible to the booked provider only, never public, launch-locked | `reliability.int` includes "no public exposure", "scope per provider" and "flags are launch-locked"; all pass. contracts `evaluateFlag` gives `kiorex.patient_reliability` as `no_snapshot_launch_locked`. | VERIFIED | |
 | S1 | No tax-authority integration (ADR-011), including the onboarding work | grep over all tips: no ETA, ZATCA or FTA client in runtime source. Clinic FD-02, Pharmacy and Lab `no-tax-authority` tests pass. Nothing tax-related in `provider-onboarding.ts` or platform `partner-onboarding/`. | VERIFIED | Pre-existing leftover: Clinic `scripts/configure-apprunner-eta.sh` and the `ETA_*` block in `.env.example` (16 Nov) still describe ETA credentials. No runtime use. |
 | S2 | No licence claims in Passport tokens (ADR-029) | kiorex-account `config/idp.json` `$forbiddenClaimsNote`, and the forbidden-claims test exists (`apps/dev-idp/test/flow.test.ts`). No token code adds a licence. The E09 Passport share is a scaffold returning `AWAITING_COUNSEL`. | VERIFIED | The Passport suite was not rerun here; CI test job 57c0c1f has 543/544, with 1 unrelated failure. |

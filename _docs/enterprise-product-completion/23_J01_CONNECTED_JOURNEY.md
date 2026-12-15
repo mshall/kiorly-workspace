@@ -76,7 +76,7 @@ Source: V5 coverage ledger + V4 matrix (`_docs/v4-product-integration-2026-12-13
 - Clinic `https://clinics.test.kiorly.com/api/v1/health/ready` → `200`, `database: ok` (deploy SHA `c36a16b4`, Actions run [49193387287](https://github.com/mshall/kiorly-clinic/actions/runs/49193387287))
 - Marketing `https://test.kiorly.com/ar` → `200`
 - Kiorly Home `https://app.test.kiorly.com/signin` → `200`
-- Kiorex platform `https://api.test.kiorex.com/api/v1/health/ready` → `200`
+- Kiorly platform `https://api.test.kiorex.com/api/v1/health/ready` → `200`
 - `GET /api/v1/ops-depth/status` without auth → `401` (route exists; auth required)
 
 ## J01 orchestrator command matrix (14 Dec 2026, branch `feat/enterprise-j01-orchestration`)
@@ -210,7 +210,7 @@ Run product-specific smoke after Agent 6 confirms rad/dental TEST URLs and healt
 | Clinic providers detail | `…/health/providers` | Internal / authenticated | Not probed |
 | Pharmacy ready | `https://pharmacies.test.kiorly.com/api/v1/health/ready` | Vertical deploy | 200 ok |
 | Lab ready | `https://labs.test.kiorly.com/api/v1/health/ready` | Vertical deploy | 200 ok |
-| Kiorex API | `https://api.test.kiorex.com/api/v1/health/ready` | Marketplace orchestration | 200 |
+| Kiorly API | `https://api.test.kiorex.com/api/v1/health/ready` | Marketplace orchestration | 200 |
 | Passport | `https://passport.test.kiorly.com/` | J01.01 | 302 redirect |
 | Marketing | `https://test.kiorly.com/ar` | J01.02 | 200 HTML |
 | Kiorly Home | `https://app.test.kiorly.com/signin` | Staff product chooser | 200 HTML |

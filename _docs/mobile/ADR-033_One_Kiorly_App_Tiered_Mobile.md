@@ -7,7 +7,7 @@
 *Format follows `_docs/rev23/KX-01_Decision_Log_ADRs.md` (title line, Why, Consequence), expanded with Context and Decision because this ADR changes two earlier ones.*
 
 ## Context
-* ADR-018 (Accepted): "One store account per platform; apps by audience." Consequence as recorded in Rev 2.3: "Kiorex app + Kiorly app (edition-aware for Kiorly Nurse); field apps only on demand." The sentence "no separate Kiorly Nurse app" lives in KX-19 §04 and `CHANGES_2.2_to_2.3.md` item 294, not in the ADR text itself.
+* ADR-018 (Accepted): "One store account per platform; apps by audience." Consequence as recorded in Rev 2.3: "Kiorly app + Kiorly app (edition-aware for Kiorly Nurse); field apps only on demand." The sentence "no separate Kiorly Nurse app" lives in KX-19 §04 and `CHANGES_2.2_to_2.3.md` item 294, not in the ADR text itself.
 * KX-19 lists the Kiorly app audience as doctors, physiotherapists, nurses and clinic staff, says "PWA remains primary at launch", and names possible later field apps "Kiorly Lab Collect" and "Kiorly Pharmacy Rider".
 * A first mobile build (named Kiorly Work, then Kiorly Team) was created with one `mobile_staff_app` entitlement that excludes Lite/entry plans, an iOS upgrade screen listing Pro features, and per-product login. It conflicts with the founder's product decisions and with store policy for iOS.
 * ADR-025 makes safety controls never feature flags (fixed list in KX-08 §09; CI rejects flag keys on safety paths). It does not itself forbid putting a safety control behind a *plan*. The nearest precedent that does is Rev 2.3 principle P5 / KX-12 / KX-23: "home-visit safety is in every plan".
@@ -26,7 +26,7 @@
 
 ## Amendment to ADR-018
 ADR-018's principle (one store account per platform, apps by audience) is unchanged. Its **consequence** is clarified:
-> Kiorex app (patients and families) + **Kiorly app** (provider staff: edition-aware for Kiorly Nurse, and hosting the **Clinic, Pharmacy and Lab** modules). Field apps ("Kiorly Lab Collect", "Kiorly Pharmacy Rider" in KX-19) remain **only on demand**; they are the *split option*, not part of the launch plan.
+> Kiorly app (patients and families) + **Kiorly app** (provider staff: edition-aware for Kiorly Nurse, and hosting the **Clinic, Pharmacy and Lab** modules). Field apps ("Kiorly Lab Collect", "Kiorly Pharmacy Rider" in KX-19) remain **only on demand**; they are the *split option*, not part of the launch plan.
 
 Consequences for KX-19 §04 (text to update after sign-off, not edited by this ADR): the Kiorly app audience adds pharmacy and lab staff; "PWA remains primary at launch" needs a founder ruling on whether the native app ships beside the PWA (open question Q1); the field-app names must not be reused for the split builds.
 

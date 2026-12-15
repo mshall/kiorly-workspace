@@ -6,7 +6,7 @@ Sources: https://uberdesigner.ai/license (updated 24 Oct 2026) and https://uberd
 | Question | Published term | Our reading |
 | --- | --- | --- |
 | Commercial use | Needs a monthly or yearly plan at the time a template is taken | Founder attested (below); not vendor-verified |
-| Number of products and projects | Unlimited personal, commercial and client projects with a plan | Kiorex, Kiorly and future verticals are covered |
+| Number of products and projects | Unlimited personal, commercial and client projects with a plan | Kiorly, Kiorly and future verticals are covered |
 | Modification | Text, images, colours, layout and code may be changed | Adaptation allowed |
 | SaaS and compiled browser delivery | Publish and sell the websites and products built from them | Compiled, adapted output in our own product is allowed |
 | Redistribution | No resale, sharing or redistribution of prompts, project files or Figma files; no public posting | No template file, and no substantial adapted source, in a public repository |

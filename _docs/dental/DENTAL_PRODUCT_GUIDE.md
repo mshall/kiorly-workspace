@@ -63,7 +63,7 @@ Permissions are in the manifest and enforced by the API on every call (a missing
 | dental.billing.view / manage | billing | invoices, payments, claims |
 | dental.consent.manage | legal reviewer | approve consent forms (records the review reference) |
 | dental.admin | clinic administrator | chairs, equipment, fees, settings, reports, audit |
-| dental.patient_service | Kiorex platform service | patient-app plane only |
+| dental.patient_service | Kiorly platform service | patient-app plane only |
 | platform admin | Kiorly staff | provision organisations, entitlements, flags with gate references |
 
 Tenant isolation: every table has a row level security policy keyed by the organisation; tests assert that another tenant sees no rows, cannot insert as another tenant, and cannot delete. Audit: every write is recorded in a hash chain; reads of patient data, notes, consents, prescriptions, files and exports are recorded too (ids only, no PHI).
@@ -78,7 +78,7 @@ Safety controls are never flags: sterilization release, disinfection before a ph
 | `dental.lab_work_orders` | ON with the add-on | nothing: an ordinary capability | |
 | `dental.staff_app` | ON with the add-on | nothing: an ordinary capability | |
 | `dental.imaging` | OFF, launch-locked | a real Radiology engine adapter (today simulated), validated imaging devices, GDN1 | Radiology team, dental lead |
-| `dental.marketplace` | OFF, launch-locked | GDN2: counsel and dental board; Kiorex listing verification | Counsel, founder |
+| `dental.marketplace` | OFF, launch-locked | GDN2: counsel and dental board; Kiorly listing verification | Counsel, founder |
 | `dental.messaging` | OFF, launch-locked | a messaging provider (account, approved templates, sender registration) and a real notifier adapter (not built) | Founder, KX-24 owner |
 | `dental.erx_handoff` | OFF, launch-locked | the Clinic eRx endpoint that accepts a prescription start, a real `PrescriptionPort` adapter (not built), counsel on the prescriber's legal framework | Clinic eRx team, counsel |
 | `dental.patient_app` | OFF, launch-locked | counsel sign-off on sharing records with the patient app; a per-clinic service credential from Kiorex Passport; the real HTTP adapter is tested against a stub only | Counsel, Passport owner |
@@ -113,9 +113,9 @@ flowchart TB
   subgraph Clients
     WEB["Dental web workspace<br/>(apps/dental-web, strict CSP, EN/AR RTL) BUILT"]
     STAFF["Kiorly staff app<br/>(Dental product: schedule, patients, chart, plans, notes,<br/>recalls, sterilization, lab) BUILT"]
-    PAPP["Kiorex patient app<br/>(My dental care) OFF: dental.patient_app"]
+    PAPP["Kiorly patient app<br/>(My dental care) OFF: dental.patient_app"]
   end
-  subgraph Kiorex["Kiorex platform (separate product, HMAC and service plane only)"]
+  subgraph Kiorly["Kiorly platform (separate product, HMAC and service plane only)"]
     KAPI["dental-care module<br/>link, read live, never stores records BUILT"]
     CP["Flag control plane<br/>(gates recorded by humans)"]
     MKT["Dental category in search<br/>OFF: dental.marketplace"]
@@ -293,7 +293,7 @@ No infrastructure code was written and nothing was applied. This is the shape th
 flowchart LR
   subgraph Edge
     U["Staff browsers and phones"]
-    PT["Kiorex patient app"]
+    PT["Kiorly patient app"]
   end
   subgraph Env["Environment (test first, then production)"]
     LB["Load balancer, TLS"]
@@ -303,8 +303,8 @@ flowchart LR
     OBJ["Object store for attachments<br/>NOT BUILT (files are in the database today)"]
     PROM["Prometheus scrape of /metrics<br/>+ alert rules (ops/alerts.yml)"]
   end
-  KX["Kiorex platform"]
-  PASS["Kiorex Passport OIDC<br/>NOT INTEGRATED (needs the Passport client)"]
+  KX["Kiorly platform"]
+  PASS["Kiorly Passport OIDC<br/>NOT INTEGRATED (needs the Passport client)"]
   U --> LB --> API
   PT --> KX --> LB
   API --> PG
@@ -357,7 +357,7 @@ This is an honest record of running the Kiorly Vertical Framework (KVF) golden p
 | Scaffold | `npm run scaffold -- dental "Kiorly Dental" "كيورلي لطب الأسنان" <25 capabilities>` | 0.12 s, 4 files, 57 lines |
 | Scaffold conformance | `node --test test/*.test.ts` | **FAILED** with `AI_FLAG@featureFlags`. KVF 1.1 does not emit the `<id>.ai` flag when `ai-integration` is requested, although the guide says "passes validation on generation". Fixed in KVF 1.2.0, with a regression test. |
 | Workspace install | `npm install` | **FAILED** with a 404 on `@kiorly/vertical-framework@0.1.0`. KVF had moved to 1.1.0, but radiology-domain, the radiology API and the scaffold template still pinned 0.1.0, so a fresh install was already broken at `18cccc3`. Fixed with `"*"` workspace ranges and in the scaffold template. |
-| Manifest | `packages/dental-domain/src/manifest.ts` | 98 lines; `validateManifest` returns no issues; `runConformance` passes all four modes (two structures × Kiorex connected or disconnected, plus outage, every flag off, missing entitlement and each marketplace switch) |
+| Manifest | `packages/dental-domain/src/manifest.ts` | 98 lines; `validateManifest` returns no issues; `runConformance` passes all four modes (two structures × Kiorly connected or disconnected, plus outage, every flag off, missing entitlement and each marketplace switch) |
 | Domain code | 16 modules in `packages/dental-domain/src` | 1,182 lines of source, 412 lines of tests, 31 tests |
 | Registry | `test/registry.test.ts` at the repo root | Radiology and dental register together with no event collision |
 | Fitness functions | `test/architecture.test.ts` | Applied to dental automatically (layer imports, no I/O, no cycles, manifest plus conformance present, no tax-authority code, no clinical-AI enabling). The PHI-free event check was extended to dental. |

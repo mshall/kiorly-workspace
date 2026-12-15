@@ -4,7 +4,7 @@ Method: text search of each product's `origin/main`. **A match shows that code m
 
 | Product | Found in source | Not found, or only partly | Owner of the gap |
 | --- | --- | --- | --- |
-| Kiorex patient (web) | next appointment, family and dependants, health timeline, video visit, messaging mentions | A single "Personal Health Cockpit" home as the prompt describes was not verified; patient mobile not reviewed | platform; cards for visual adoption |
+| Kiorly patient (web) | next appointment, family and dependants, health timeline, video visit, messaging mentions | A single "Personal Health Cockpit" home as the prompt describes was not verified; patient mobile not reviewed | platform; cards for visual adoption |
 | Clinic | waiting queue, allergy information, branch filter, encounter sign-off | Split pane and command palette: no match (the shared shell kit `54a189c` now provides a palette; not adopted in Clinic) | cards (Clinic is PR only) |
 | Dental | timeline, chart, 3D teeth linked to the chart both ways, plans, sterilization records, recall | Screen reader, real tablets, follow-up message template, clinical review | dental lead; founder for wording |
 | Pharmacy | expiry and batch, low stock, pickup, prescription verification, barcode, marketplace source | Kanban or state queue layout and mobile action queue not verified | pharmacy |

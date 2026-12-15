@@ -1,6 +1,6 @@
 # Paper card style: founder's design reference (9 Dec 2026)
 
-Source: the founder's "Paper Widgets" sample prompt, as "how cards should look in a professional animated way", to be applied across Kiorex and Kiorly, **with dark theme**. It is a style reference, not a product: do not ship the demo widgets, the fictional data, the 1080×1080 scaled stage or the 11-second autoplay loop.
+Source: the founder's "Paper Widgets" sample prompt, as "how cards should look in a professional animated way", to be applied across Kiorly and Kiorly, **with dark theme**. It is a style reference, not a product: do not ship the demo widgets, the fictional data, the 1080×1080 scaled stage or the 11-second autoplay loop.
 
 ## The look
 - Warm paper-white tiles on a paper page; black type; thin large numerals; small mono captions; ONE accent per brand.

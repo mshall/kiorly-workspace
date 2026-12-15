@@ -45,7 +45,7 @@ FIXTURE_TESTED on iOS simulator and Android emulator: `com.kiorly.app.test` ("Ki
 
 ## Open after Wave 1
 
-- Brand: icons, splash, colours and in-app lockups use the brand kit's waveform set; "by Kiorex" on the business splash/About (ADR-037) and the "Kiorex Passport" name remain.
+- Brand: icons, splash, colours and in-app lockups use the brand kit's waveform set; "by Kiorly" on the business splash/About (ADR-037) and the "Kiorly Passport" name remain.
 - Patient app: the first Arabic launch on Android lays out left-to-right until relaunch (the business app reloads itself; the patient app does not).
 - URL schemes, domains and Passport client ids still carry old names: needs a coordinated Passport and backend change.
 - Android recents snapshot is not covered; RN modals draw above the iOS cover.
@@ -82,7 +82,7 @@ No backend yet, so not built: caregiver access by phone or name; the patient's o
 
 **Business app** (`kiorly-business-mobile` #3 to #7): professional, surgeon, organisation, hospital, travel company and driver workspaces, switching and one practitioner calendar (see `Docs/WORKSPACES.md` there for each workspace and its missing backends), offline read copy protection, private Android recents, minimum-version block.
 
-**Both:** visible text says Kiorly; "by Kiorex" removed; store listing drafts (`Docs/STORE_LISTING.md`, `apps/mobile/STORE_LISTING.md`).
+**Both:** visible text says Kiorly; "by Kiorly" removed; store listing drafts (`Docs/STORE_LISTING.md`, `apps/mobile/STORE_LISTING.md`).
 
 ### Qualification evidence (11 Dec, TEST variant, Release)
 

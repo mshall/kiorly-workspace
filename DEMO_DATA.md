@@ -10,21 +10,21 @@
 
 | Demo (product) | Repo doc | App URL (dev) | API | Seed command (idempotent unless noted) |
 |---|---|---|---|---|
-| **Kiorex Passport** (identity: OTP, families, orgs, invitations, ops TOTP) | [kiorex-account/DEMO_DATA.md](kiorex-account/DEMO_DATA.md) | http://localhost:4400/account · dev inbox `/dev/inbox` | :4400 | `cd kiorex-account && npm run db:seed:demo` (`npx tsx scripts/seed-demo.ts --reset` to re-create) |
+| **Kiorly Passport** (identity: OTP, families, orgs, invitations, ops TOTP) | [kiorex-account/DEMO_DATA.md](kiorex-account/DEMO_DATA.md) | http://localhost:4400/account · dev inbox `/dev/inbox` | :4400 | `cd kiorex-account && npm run db:seed:demo` (`npx tsx scripts/seed-demo.ts --reset` to re-create) |
 | **Kiorly Clinic + Nurse edition** (clinic, 3 orgs, Basic clinic, solo + agency nurses, home visits, physio) | [clinics-management/DEMO_DATA.md](clinics-management/DEMO_DATA.md) | http://localhost:5174 (`npm run dev -w web`) | :3010 | `cd clinics-management/apps/api && npm run db:seed:demo` (`-- --reset`); `npm run db:seed:mobile` for Kiorly |
 | **Kiorly Pharmacy** (chain, solo, Lite) | [kiorly-pharmacy/DEMO_DATA.md](kiorly-pharmacy/DEMO_DATA.md) | http://localhost:5192 (was 5190, see section 3) | :3100 | `cd kiorly-pharmacy/apps/api && npm run seed:all` (= seed, seed:demo, seed:suite, seed:mobile); no true reset |
 | **Kiorly Lab** (LIS: PRO, chain, Basic) | [kiorly-lab/DEMO_DATA.md](kiorly-lab/DEMO_DATA.md) | http://localhost:5193 (was 5191, see section 3) | :3200 | `cd kiorly-lab/apps/api && npm run db:seed && npm run db:seed:demo && npm run db:seed:mobile`; no true reset |
-| **Kiorex platform**: patient web, patient Expo app, ops console, marketplace, Kiorex Pay | [kiorex-platform/DEMO_DATA.md](kiorex-platform/DEMO_DATA.md) | patient web http://localhost:5180 · Expo web http://localhost:8081 · ops http://localhost:5181 | :4000 | `cd kiorex-platform/apps/api && npm run db:seed:demo` (needs the Kiorly seed + provider sync first) |
+| **Kiorly platform**: patient web, patient Expo app, ops console, marketplace, Kiorly Pay | [kiorex-platform/DEMO_DATA.md](kiorex-platform/DEMO_DATA.md) | patient web http://localhost:5180 · Expo web http://localhost:8081 · ops http://localhost:5181 | :4000 | `cd kiorex-platform/apps/api && npm run db:seed:demo` (needs the Kiorly seed + provider sync first) |
 | **Kiorly** (staff mobile app: Clinic + Pharmacy + Lab modules, Basic/Lite gate) | [kiorly/DEMO_DATA.md](kiorly/DEMO_DATA.md) | Expo web http://localhost:8082 (`npm run web`), iOS / Android via Expo | uses :3010 / :3100 / :3200 | the three `*:mobile` seeds above |
-| **Kiorex contracts** (fixtures only, no service) | [kiorex-contracts/DEMO_DATA.md](kiorex-contracts/DEMO_DATA.md) | n/a | n/a | none: `npm test` |
+| **Kiorly contracts** (fixtures only, no service) | [kiorex-contracts/DEMO_DATA.md](kiorex-contracts/DEMO_DATA.md) | n/a | n/a | none: `npm test` |
 | **All products, in order** | this file + [TEST_DATA.md](TEST_DATA.md) | all of the above | | `scripts/seed-all.sh [--reset]` (see section 2; includes the Kiorly staff-app seeds) |
 
 ## 2. Start the stack and seed everything
 
 ```bash
-# 1) Postgres :5433 + the five APIs (Passport :4400, Kiorly :3010, Kiorex :4000, Pharmacy :3100, Lab :3200)
+# 1) Postgres :5433 + the five APIs (Passport :4400, Kiorly :3010, Kiorly :4000, Pharmacy :3100, Lab :3200)
 e2e/scripts/up.sh --build --seed        # first time; afterwards just e2e/scripts/up.sh   (stop: e2e/scripts/down.sh)
-# 2) demo data in dependency order: Passport -> Kiorly (incl. Nurse tenants) -> Pharmacy -> Lab -> provider sync -> Kiorex
+# 2) demo data in dependency order: Passport -> Kiorly (incl. Nurse tenants) -> Pharmacy -> Lab -> provider sync -> Kiorly
 scripts/seed-all.sh                     # idempotent; add --reset to remove demo records first (never non-demo data)
 #    seed-all.sh also runs the three Kiorly staff-app seeds (Clinic and Lab db:seed:mobile, Pharmacy seed:mobile), each right after its base demo seed; they are idempotent
 # 4) the web apps you want to look at (each is a Vite dev server; the APIs are already running)
@@ -51,7 +51,7 @@ Rules that apply to every seed:
 | 5433 | Postgres | user `postgres` / `postgres` (DEV ONLY) |
 | 4400 / 4401 | Passport dev IdP / second fake upstream | |
 | 3010 / 5174 | Kiorly Clinic API / web | |
-| 4000 / 5180 / 5181 / 8081 | Kiorex API / patient web / ops console / patient Expo app | |
+| 4000 / 5180 / 5181 / 8081 | Kiorly API / patient web / ops console / patient Expo app | |
 | 3100 / 5192 | Pharmacy API / web | Web port configurable with `PHARMACY_WEB_PORT`. It was 5190, which is the default web port of the Kiorly Clinic *main* checkout (`scripts/local-dev-ports.sh`: main = API 3020, web 5190, docs 5191), so the default is now 5192. |
 | 3200 / 5193 | Lab API / web | Web port configurable with `LAB_WEB_PORT`. It was 5191 (the Clinic main checkout's docs server), the default is now 5193. |
 | 8082 | Kiorly (Expo web) | |
@@ -69,7 +69,7 @@ The Vite configs of Pharmacy and Lab honour `PHARMACY_WEB_PORT` / `LAB_WEB_PORT`
 
 | Flow | Start | Then | Docs |
 |---|---|---|---|
-| Book a doctor, pay a deposit, check in, review | Kiorex patient web K1-K5 | Kiorly front desk C1/C5, completion, review | [platform](kiorex-platform/DEMO_DATA.md), [clinic](clinics-management/DEMO_DATA.md) |
+| Book a doctor, pay a deposit, check in, review | Kiorly patient web K1-K5 | Kiorly front desk C1/C5, completion, review | [platform](kiorex-platform/DEMO_DATA.md), [clinic](clinics-management/DEMO_DATA.md) |
 | Pharmacy order from the patient app | platform K6 | Pharmacy PH5 (accept, ready, dispense) | [platform](kiorex-platform/DEMO_DATA.md), [pharmacy](kiorly-pharmacy/DEMO_DATA.md) |
 | Lab booking and result in the vault | platform K7 | Lab L7 (receive, validate, release) | [platform](kiorex-platform/DEMO_DATA.md), [lab](kiorly-lab/DEMO_DATA.md) |
 | Nurse sample -> Lab -> result back (KNLAB01) | Clinic C10 | Lab L3 / L6 | [clinic](clinics-management/DEMO_DATA.md), [lab](kiorly-lab/DEMO_DATA.md) |
@@ -82,7 +82,7 @@ The Vite configs of Pharmacy and Lab honour `PHARMACY_WEB_PORT` / `LAB_WEB_PORT`
 The staff app is now plain **Kiorly** (final name, ADR-037, 23 Nov 2026; earlier Kiorly Work and Kiorly Team; repo `kiorly`; bundle id `com.kiorly.app`): sign-in tiles Clinic / Nurse / Pharmacy / Lab (Nurse signs in through the Clinic API and lands on home-visit rounds), the bottom tab bar on every screen, a confirmed sign-out (Home header and Me), the brand lockup header, a flat native splash that hands off to the animated one, and nurses no longer get the doctor's Lab results queue (sample collection stays under home visits). The patient app gets the same persistent tab bar and sign-out. Details: [kiorly-team/DEMO_DATA.md](kiorly-team/DEMO_DATA.md), [_docs/mobile/DEVICE_TEST_REPORT_2026-11-20.md](_docs/mobile/DEVICE_TEST_REPORT_2026-11-20.md).
 
 ## All 36 specialties (added 22 Nov 2026)
-Every Kiorex specialty (36 codes) now has 2 LIVE verified doctors, with bookable slots, 3 demo bookings in varied states, 14 home-visit doctors and 11 video bookings: new Kiorly tenant `demo_t_sp` (72 doctors, staff logins `<key>.sp@demo.kiorex.test` / `Demo@12345`, owner `owner.sp@`), provider-synced into Kiorex, bookings for the demo patients `+201000001001`..`1012` (OTP `000000`). The full specialty -> doctor -> login/slug -> booking table is in [TEST_DATA.md](TEST_DATA.md) (section "All 36 specialties"). Seed order is unchanged (`scripts/seed-all.sh`).
+Every Kiorly specialty (36 codes) now has 2 LIVE verified doctors, with bookable slots, 3 demo bookings in varied states, 14 home-visit doctors and 11 video bookings: new Kiorly tenant `demo_t_sp` (72 doctors, staff logins `<key>.sp@demo.kiorex.test` / `Demo@12345`, owner `owner.sp@`), provider-synced into Kiorly, bookings for the demo patients `+201000001001`..`1012` (OTP `000000`). The full specialty -> doctor -> login/slug -> booking table is in [TEST_DATA.md](TEST_DATA.md) (section "All 36 specialties"). Seed order is unchanged (`scripts/seed-all.sh`).
 
 ## 6. Verification log (21 Nov 2026)
 
@@ -95,8 +95,8 @@ Logins actually exercised against the running stack: **Passport/Kiorex** Hoda `+
 1. Port clash 5190 / 5191: Pharmacy and Lab web now default to 5192 / 5193 (configurable `PHARMACY_WEB_PORT` / `LAB_WEB_PORT`) in the Vite configs, scripts and every doc; start-up of both verified.
 2. `clinics-management` `npm run dev` now frees only this branch's own ports (scoped 21 Nov); `KIORLY_FREE_ALL_PORTS=1` restores the wide sweep.
 3. Pharmacy `RecallNotice`: `seed:demo` now re-creates the `DEMO-RECALL-001` notice for lot `DM00013` when it is missing (verified: notice linked to the lot).
-4. Pharmacy numbers corrected: 259 shared catalogue rows (44 base + 215 generated; the live 524 tenant drugs and 32 suppliers include 523 `E2E-Med-*` drugs and 27 `E2E Supplier` rows), 5 seeded suppliers (the earlier "6 live" was an e2e leftover); `kx_ph_demo_3` is EXPIRED at the pharmacy and REJECTED (`SLA_EXPIRED`) in Kiorex, now documented as such.
-5. Kiorex flag registry: 68 definitions (docs said 52); 14 demo providers LIVE (docs said 13 doctors; plus 3 older KX-DEV LIVE, 2 demo PAUSED, 3 DELISTED).
+4. Pharmacy numbers corrected: 259 shared catalogue rows (44 base + 215 generated; the live 524 tenant drugs and 32 suppliers include 523 `E2E-Med-*` drugs and 27 `E2E Supplier` rows), 5 seeded suppliers (the earlier "6 live" was an e2e leftover); `kx_ph_demo_3` is EXPIRED at the pharmacy and REJECTED (`SLA_EXPIRED`) in Kiorly, now documented as such.
+5. Kiorly flag registry: 68 definitions (docs said 52); 14 demo providers LIVE (docs said 13 doctors; plus 3 older KX-DEV LIVE, 2 demo PAUSED, 3 DELISTED).
 6. Passport link requests: `+201000001009` is `pending_review`, `+201000001010` is `pending_verification` (docs said 1011/1009); `+201000009003` already has an unconfirmed TOTP row (still enrols on first sign-in).
 7. Delta Family Clinics has 40 patients (docs said 39).
 8. `demo_t_nsolo` home visits: 10 seeded + 56 extra test rows = 66 (22 cancelled, 9 arrived); agency tenant 45 (22 seeded + 23 extra). The extras come from e2e runs and keep growing.
@@ -106,14 +106,14 @@ Logins actually exercised against the running stack: **Passport/Kiorex** Hoda `+
 12. Lab: one critical alert is now deliberately OPEN (`DEMO-OPEN-ALERT-001`, K 6.9, deadline a year ahead); the other alerts stay ESCALATED / ACKNOWLEDGED.
 13. `admin@kiorly.com`, `superadmin@kiorly.com`, `admin@drahmedshall.com` use the password `demo` (bcrypt-checked), now stated in the Test data tables; all other staff use `Demo@12345`.
 14. `kiorly`: `LAB_MANUALS.md` now exists; `.env.local` (git-ignored override) now equals `.env.example` (3010 / 3100 / 3200) and the doc explains that `.env.local` wins.
-15. Ops `finance` and `support` are role claims only (documented in the Passport, Kiorex and index docs).
+15. Ops `finance` and `support` are role claims only (documented in the Passport, Kiorly and index docs).
 
 **Still open**
 
 * Docs drift not touched here: `kiorly/Docs/ARCHITECTURE.md` says Xcode is absent (Xcode and an iPhone simulator exist now) and the workspace README still draws kiorly as "planned" (not touched here).
 * The API returns the group-admin tab set for BRANCH_MANAGER (documented; FINANCE_OFFICER was fixed by the roles work).
-* Dev databases carry e2e leftovers (hundreds of `kx-e2e-*` pharmacy orders, 41+ safety alerts, 1,348+ Kiorex booking intents, 124 lab home-collection rows, an `E2E Till Branch (test)`, 248+ `demo-lab` orders), so counts in every doc are snapshots; the states are what the seeds guarantee.
-* Lab: dev-login e-mails use short role names (`tech@`, `phleb@`, `signatory@`); `kx_lb_demo_7` is CANCELLED in the lab but REJECTED in Kiorex (consistent mapping, easy to misread).
+* Dev databases carry e2e leftovers (hundreds of `kx-e2e-*` pharmacy orders, 41+ safety alerts, 1,348+ Kiorly booking intents, 124 lab home-collection rows, an `E2E Till Branch (test)`, 248+ `demo-lab` orders), so counts in every doc are snapshots; the states are what the seeds guarantee.
+* Lab: dev-login e-mails use short role names (`tech@`, `phleb@`, `signatory@`); `kx_lb_demo_7` is CANCELLED in the lab but REJECTED in Kiorly (consistent mapping, easy to misread).
 * Not run: `seed-all.sh --reset` and the full `seed-all.sh` (Passport restart risk); the individual seeds it calls were run twice instead. Web UIs were not exercised.
 
 ---

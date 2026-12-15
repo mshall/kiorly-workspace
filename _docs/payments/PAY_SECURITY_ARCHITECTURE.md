@@ -19,13 +19,13 @@ Evidence labels follow the programme tracker. Nothing in this document has been 
 ```mermaid
 flowchart LR
   subgraph Patient["Patient device (untrusted)"]
-    W[Kiorex web / app]
+    W[Kiorly web / app]
   end
   subgraph PSP["Licensed provider (PCI DSS Level 1 service provider, to confirm per provider)"]
     HP[Hosted payment page]
     PAPI[Provider API]
   end
-  subgraph Kx["Kiorex platform (Kiorly Pay) — production cloud: AWS today, Huawei Cloud Egypt planned"]
+  subgraph Kx["Kiorly platform (Kiorly Pay) — production cloud: AWS today, Huawei Cloud Egypt planned"]
     API[platform-api: pay, commissions]
     JOBS[platform-jobs: reconciliation, settlement, payouts, outbox]
     DB[(PostgreSQL: intents, attempts, ledger, webhook inbox, audit)]
@@ -42,7 +42,7 @@ flowchart LR
   W -- "1 create checkout (JWT)" --> API
   API -- "2 create session (secret from SS)" --> PAPI
   W -- "3 full-page redirect / system browser" --> HP
-  HP -- "4 card data (never touches Kiorex)" --> PAPI
+  HP -- "4 card data (never touches Kiorly)" --> PAPI
   PAPI -- "5 signed webhook" --> API
   HP -- "6 redirect back (no card data)" --> W
   PR -- "signed service request" --> API
@@ -56,10 +56,10 @@ flowchart LR
 
 | Boundary | Crossing | Control | Status |
 |---|---|---|---|
-| B1 patient to Kiorex | create checkout, view status | Patient JWT; org and patient scoping; rate limits | BUILT |
+| B1 patient to Kiorly | create checkout, view status | Patient JWT; org and patient scoping; rate limits | BUILT |
 | B2 Kiorex to provider | session creation, status, refund, payout | TLS; provider credential from the secret store; idempotency key per operation; circuit breaker; timeouts | BUILT (idempotency per operation is WS2 P0) |
-| B3 patient to provider | card entry | Hosted page on the provider's domain; full-page redirect (web `window.location.assign`), system browser sheet (app `expo-web-browser`); no iframe, no Kiorex script on the payment page | BUILT; see PCI pack for what this implies |
-| B4 provider to Kiorex | webhooks | HMAC or provider signature, timestamp tolerance (`webhookToleranceSec`), dedupe by event id; durable inbox and authorised replay | Signature and dedupe BUILT. Durable inbox is WS2 P0 (Phase 0 finding 1). |
+| B3 patient to provider | card entry | Hosted page on the provider's domain; full-page redirect (web `window.location.assign`), system browser sheet (app `expo-web-browser`); no iframe, no Kiorly script on the payment page | BUILT; see PCI pack for what this implies |
+| B4 provider to Kiorly | webhooks | HMAC or provider signature, timestamp tolerance (`webhookToleranceSec`), dedupe by event id; durable inbox and authorised replay | Signature and dedupe BUILT. Durable inbox is WS2 P0 (Phase 0 finding 1). |
 | B5 product to Kiorly Pay | product payment API | Signed service requests (no provider credentials in products), org scoping | Partial; the unified product API is WS2 and WS5 |
 | B6 Kiorex to secret store | resolve secret | Workload identity only (ECS task role on AWS, CCE workload agency on Huawei), read-only policy on payment secrets, KMS decrypt only through the secret service | IaC written (`infra/tofu/modules/payment_secrets`), not applied |
 | B7 staff to control plane | configuration, refunds, payouts | SSO, MFA, role permissions, maker-checker, audit hash chain (E48) | Partly BUILT; control center is WS6 |
@@ -125,7 +125,7 @@ Per provider: Paymob HMAC-SHA512 over the documented field order; Stripe signatu
 
 | Gate | Status 3 Dec 2026 |
 |---|---|
-| No PAN or CVV in Kiorex | BUILT (hosted checkout only); attest per PCI pack |
+| No PAN or CVV in Kiorly | BUILT (hosted checkout only); attest per PCI pack |
 | Hosted checkout preference | BUILT for card |
 | Secrets management, rotation, cloud-neutral | Engine FIXTURE_TESTED and adopted by pay (scenario J PASS); IaC validated, not applied |
 | Webhook auth and replay protection | BUILT; durable inbox WS2 P0 |

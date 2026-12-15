@@ -1,15 +1,15 @@
 # UI/UX review findings (28 Nov 2026)
 
-Findings from the 28 Nov 2026 reviews of the Kiorex, Passport, landing and CDO surfaces. Check the current build before acting on any item: several were fixed afterwards.
+Findings from the 28 Nov 2026 reviews of the Kiorly, Passport, landing and CDO surfaces. Check the current build before acting on any item: several were fixed afterwards.
 
 > Consolidated 1 Dec 2026 from 6 documents (see `_docs/DOC_MAP.md`). Status labels in each part are unchanged; the earlier files stay in git history.
 
 ## Contents of this document
 
 1. UI review (Q9, 20 Nov 2026)
-2. UI/UX, accessibility, RTL and responsive review, all Kiorex and Kiorly web surfaces (28 Nov 2026)
-3. Chief Design Officer review: Kiorex and Kiorly, all surfaces (28 Nov 2026)
-4. UI/UX review: Kiorex landing, entry and onboarding (28 Nov 2026)
+2. UI/UX, accessibility, RTL and responsive review, all Kiorly and Kiorly web surfaces (28 Nov 2026)
+3. Chief Design Officer review: Kiorly and Kiorly, all surfaces (28 Nov 2026)
+4. UI/UX review: Kiorly landing, entry and onboarding (28 Nov 2026)
 5. UI/UX review: Kiorly landing page (test.kiorly.com), 28 Nov 2026
 6. Passport sign-in, create account and Go back: design review (28 Nov 2026)
 
@@ -47,7 +47,7 @@ accessibility tree (which still catches empty, untranslated and broken states) p
 Larger items to schedule (not done here): mobile app push registration UI (API exists: `POST /me/devices`); Passport UI list of sent invitations with a revoke
 button (API exists: `GET /api/orgs/:id/invitations`); a per-visit cash screen for home visits.
 
-### Q11 UI/UX pass: Kiorex patient web + Ops console (20 Nov 2026)
+### Q11 UI/UX pass: Kiorly patient web + Ops console (20 Nov 2026)
 
 Screenshots (before/after, AR+EN, light+dark; 1280x860 / ops 1360x860, plus 390 px mobile home): `_docs/ui-review/kiorex-web/` and `_docs/ui-review/kiorex-ops/`
 (`before-*` = pre-Q11, `after-*` = final). Regenerate with `TAG=after npx playwright test e2e/ui-review/shots` in each app (not an assertion suite).
@@ -92,7 +92,7 @@ Walked with real demo logins via Playwright screenshots (`apps/web/scripts/ui-sh
 | Clinic | Appointment statuses used saturated orange/blue/violet fills | FIXED: soft semantic chips (coral never means error) |
 | Clinic | Legal banner took ~100 px on phones | FIXED: documents collapse on mobile |
 | All | Old blue/teal Inter palette + old X logos | Replaced by Kiorly by Kiorex tokens, lockup, Jost / IBM Plex Sans Arabic (self-hosted) |
-Known: pre-existing e2e failures unrelated to UI (clinic `theme.spec`/`fs02` fail identically on the base commit; pharmacy `golden-flow` needs the dev Kiorex client key, HMAC "unknown client key").
+Known: pre-existing e2e failures unrelated to UI (clinic `theme.spec`/`fs02` fail identically on the base commit; pharmacy `golden-flow` needs the dev Kiorly client key, HMAC "unknown client key").
 
 #### Q11 P2: patient web signature screens (20 Nov 2026)
 
@@ -137,7 +137,7 @@ Shots: `_docs/ui-review/pharmacy/q11e-<view>-<en|ar>-<light|dark>-<desktop|phone
 | Catalogue | Rich rows (name, strength/form/pack, ingredient, flag chips with icons), search + segmented filter, select-page/selection bar, "showing x-y of n", price drawer = price hero + trend + price book + substitution group (best value, stock, delta %, expiry chip), phone layout collapses columns | DONE |
 | Receiving | Two-column layout, scan field with icon, product search popover, per-line expiry chips and cold-chain badges, running totals + invoice variance, completeness chip, 390 px grid overflow fixed | DONE |
 | Purchasing | Suppliers with credit-usage meter and over-limit state, PO status track + received progress, reorder bulk action, recall empty/danger states, tab icons + arrow-key navigation | DONE |
-| Kiorex orders | KPI strip + view filter (New / In progress / Closed, in the URL), order card with state timeline, draining SLA bar, accept dialog with per-line quantities (partial flow), reject dialog with quick reasons, show-more | DONE |
+| Kiorly orders | KPI strip + view filter (New / In progress / Closed, in the URL), order card with state timeline, draining SLA bar, accept dialog with per-line quantities (partial flow), reject dialog with quick reasons, show-more | DONE |
 | Reports | KPI tiles + hand-drawn SVG/CSS charts in brand ramps (daily sales columns, top sellers, stock retail vs cost, expiry stack, supplier balance vs credit limit), formatted/right-aligned tables, skeletons | DONE |
 | Settings | Tab icons, avatar staff table, new Roles and access matrix (read-only mirror of the API role map), switches for marketplace opt-in, unsaved-changes bar | DONE |
 | Login / Onboarding | Split brand panel (indigo-950 + pulse) and form; onboarding as a stepper with per-step state | DONE |
@@ -178,7 +178,7 @@ Screenshots: `_docs/ui-review/kiorly-clinic/` and `/kiorly-nurse/` (`r2-before-*
 | Front-desk board | PageHeader, tool pills, stat strip (waiting / in exam / free rooms / longest wait), ticket tiles, optimistic "Call", wait-time warning colour, room tiles | DONE |
 | Patient 360 | Allergies as danger chips, vitals tiles, balance emphasis, formatted upcoming visits, skeleton; header card slimmer (avatar, age) | DONE |
 | Encounter | Vitals grid with unit suffixes and proper labels instead of floating icons | DONE |
-| Reports / Kiorex | Charts in brand ramps (`--kx-chart-*`, dark set), hairline grid, calm tooltips, tabular numerals, reduced-motion safe | DONE |
+| Reports / Kiorly | Charts in brand ramps (`--kx-chart-*`, dark set), hairline grid, calm tooltips, tabular numerals, reduced-motion safe | DONE |
 | Tables | Compact filter row (translated placeholder + accessible names), hover/sticky, density-aware rows | DONE |
 | Nurse Today | Field-first cards: big time, status chip, next-up highlight, full-width primary action (On my way / Arrived / Finished), Navigate + Call tiles, progress, optimistic state change with rollback | DONE |
 | RTL | Radix Tabs were hard-coded `dir="ltr"` (Arabic tab lists and panels did not mirror; the calendar rendered LTR in AR) - fixed in `ui/tabs.tsx`; calendar/sign-out chevrons mirror; date/number cells stay LTR | DONE |
@@ -199,7 +199,7 @@ Screenshots: `_docs/ui-review/kiorly-clinic/` and `/kiorly-nurse/` (`r3-before-*
 | Invoices / cash close | Invoice dialog: patient chip, line cards, live total, sticky footer; Cash drawer: `PageHeader` + status chip, 56 px count inputs, `StatCard` close result with variance tone | DONE |
 | Encounter / SOAP | Vitals in one 7-up grid (BP labels no longer truncated), 44 px inputs; create dialog has a sticky Create/Cancel footer | DONE |
 | Onboarding / signup | Signup: lockup, 5-segment progress, proper label rhythm; onboarding checklist: state icons (done/skipped/todo), 48 px rows | DONE |
-| Kiorex tab | Empty month shows the brand empty state instead of a blank chart grid | DONE |
+| Kiorly tab | Empty month shows the brand empty state instead of a blank chart grid | DONE |
 | Nurse safety | 123 / 122 tiles (64 px), check-in timer phases as callouts (before / grace / prompt / alert) with 56 px "I'm safe", SOS and Leave-unsafe actions, success/danger callouts for SOS, abort and missing safety contact | DONE |
 | Nurse MAR | Allergy block is a danger/ok callout (unknown allergy state is danger), per-line 48 px "Administer", refusals as `kx-callout` blocks, given-list timeline | DONE |
 | Nurse visit record | 56 px checklist rows, big vitals inputs, flagged values as chips, sticky action bar (Save / Sign), critical-value banner with a 56 px "Call 123" | DONE |
@@ -214,7 +214,7 @@ Playwright triage of the 15 specs that failed identically before this work on `k
 | ff05 (x3) | stale: org flags moved under Admin > "Organization & settings"; `platform@kiorly.com` does not exist (seed has `superadmin@kiorly.com`) | test |
 | flows-integrity (x2) | stale: 3 buttons match /organization/; create-employee moved to HR (group admin) / staff onboarding (clinic admin); clinic picker is no longer the first combobox (role select was added) | test |
 | hr-create-employee (x2) | stale: role `<select>` is the first combobox; HR officer is clinic-scoped by grant (6th October clinic), not "Capital" | test |
-| on07, on08 (x3) | stale: Kiorex Passport button added a second "Sign in" button (strict-mode) | test |
+| on07, on08 (x3) | stale: Kiorly Passport button added a second "Sign in" button (strict-mode) | test |
 | patient-manage-rbac | race: list still mounted a beat after the URL changed | test |
 | ux04 | stale: print-settings card is under Organization & settings (the thermal printer itself needs hardware, see below) | test |
 | encounter-create | **app bug**: pick-list options unclickable inside modal dialogs (`pointer-events:none`) | app |
@@ -233,7 +233,7 @@ Blocked on hardware/humans: `ux04-thermal-print` only asserts the settings card;
 
 ---
 
-## UI/UX, accessibility, RTL and responsive review, all Kiorex and Kiorly web surfaces (28 Nov 2026)
+## UI/UX, accessibility, RTL and responsive review, all Kiorly and Kiorly web surfaces (28 Nov 2026)
 
 _Former file: `_docs/UI_UX_REVIEW_ALL_2026-11-28.md`_
 
@@ -244,7 +244,7 @@ Reviewer role: senior UI/UX designer. Hosts: the live kx-test hosts. Method: rea
 | Covered | Not covered or only partly |
 |---|---|
 | English and Arabic, light and dark, on every page below | Widget `book.test.kiorex.com` and Nurse `nurse.test.kiorly.com` are not hosted on kx-test (no DNS answer), so not reviewed |
-| Public pages at 360/390/768/1024/1440/1920 (Kiorex web, Kiorly Home, Clinic/Pharmacy/Lab public pages); signed-in pages at 360/768/1440 (and 360/1440 for the after runs) | Signed-in screens at 390/1024/1920 were not run (time and a shared host that returned 502/504 when six browsers ran at once) |
+| Public pages at 360/390/768/1024/1440/1920 (Kiorly web, Kiorly Home, Clinic/Pharmacy/Lab public pages); signed-in pages at 360/768/1440 (and 360/1440 for the after runs) | Signed-in screens at 390/1024/1920 were not run (time and a shared host that returned 502/504 when six browsers ran at once) |
 | Signed in as: patient (Hoda Mahmoud), ops, Kiorly super admin, Pharmacy cashier, Lab technologist, Clinic throwaway owner "[TEST] KX E2E Clinic (removable)" | Passport sign-in, MFA and step-up screens were only looked at as screenshots: the login pages and the unified login component are being edited by another agent (not touched). Passport ops screens (`/account/ops/*`) need a step-up (TOTP) session; the audit session answered 403 and showed the step-up page, so their real content was not reviewed |
 | 12 to 13 pages per signed-in product, 6 to 7 per Passport persona | Real offline/slow network, loading skeletons, validation messages of forms, modals, toasts, print and PDF screens, pagination interactions: not exercised (no state was changed on kx-test); only what a plain page load shows |
 | Keyboard: first 14 Tab stops per page | No screen-reader run, no real device, no zoom 200 percent run |
@@ -255,10 +255,10 @@ Clinic has the live real organisation (Dr Ahmed Shall): only the throwaway test 
 
 | # | Finding | Severity | Status |
 |---|---|---|---|
-| X1 | The UI font on every surface was Jost (Latin) with IBM Plex Sans Arabic, not Plus Jakarta Sans. | Decision | **Fixed (founder decision 28 Nov).** Kiorex surfaces (patient web and its public SSR pages, Kiorex ops console, Passport) use Plus Jakarta Sans 400/500/600/700 (Latin) with IBM Plex Sans Arabic as the Arabic companion, self-hosted woff2, `font-display: swap`, no Google Fonts request. Kiorly keeps Jost (README); the Ops console switches to Jost for the Kiorly edition through `html[data-edition="kiorly"]`. See `_brand/README.md` (Type and numerals). Live: patient web, ops (both hosts), Passport. Public SSR pages of the patient site (served by the API image) carry it from platform `6949c9a6` on. |
-| X2 | Arabic numerals were inconsistent across products (Passport and the Kiorly admin Arabic-Indic, Lab and Pharmacy Western, Clinic toggle). | Moderate | **Fixed (founder decision 28 Nov): Western digits 0-9 by default everywhere.** One vendored Intl wrapper (`_brand/numerals/western-digits.ts`) adds `-u-nu-latn` to Arabic locales in Passport, ops/Kiorly admin, patient web (client and SSR), Pharmacy, Lab and Clinic; digits inside Arabic UI strings were converted; the staff app and Kiorex mobile use `ar-EG-u-nu-latn` in their format helpers. The Clinic numerals toggle (`data-numerals="arab"`) stays a user choice, default Western. |
+| X1 | The UI font on every surface was Jost (Latin) with IBM Plex Sans Arabic, not Plus Jakarta Sans. | Decision | **Fixed (founder decision 28 Nov).** Kiorly surfaces (patient web and its public SSR pages, Kiorly ops console, Passport) use Plus Jakarta Sans 400/500/600/700 (Latin) with IBM Plex Sans Arabic as the Arabic companion, self-hosted woff2, `font-display: swap`, no Google Fonts request. Kiorly keeps Jost (README); the Ops console switches to Jost for the Kiorly edition through `html[data-edition="kiorly"]`. See `_brand/README.md` (Type and numerals). Live: patient web, ops (both hosts), Passport. Public SSR pages of the patient site (served by the API image) carry it from platform `6949c9a6` on. |
+| X2 | Arabic numerals were inconsistent across products (Passport and the Kiorly admin Arabic-Indic, Lab and Pharmacy Western, Clinic toggle). | Moderate | **Fixed (founder decision 28 Nov): Western digits 0-9 by default everywhere.** One vendored Intl wrapper (`_brand/numerals/western-digits.ts`) adds `-u-nu-latn` to Arabic locales in Passport, ops/Kiorly admin, patient web (client and SSR), Pharmacy, Lab and Clinic; digits inside Arabic UI strings were converted; the staff app and Kiorly mobile use `ar-EG-u-nu-latn` in their format helpers. The Clinic numerals toggle (`data-numerals="arab"`) stays a user choice, default Western. |
 | X3 | The browser tab title was one fixed string on Kiorex ops, Kiorly admin, Clinic, Pharmacy, Lab and the signed-in patient web (WCAG 2.4.2). | Moderate | **Fixed.** Shared hook `usePageTitle` (`_brand/pagetitle/use-page-title.ts`, vendored): the title is `<screen h1> - <product>` (fallback: active nav entry), in Ops (both editions), patient web, Pharmacy, Lab and Clinic (not the Nurse edition). Kiorly Home names its current step; Passport sets a title per section (live now). Live check: `Feature flags - Kiorex Ops`, `Provider directory - Kiorly Admin`, `Reports - Kiorly Clinic by Kiorex`, Arabic equivalents. Public Clinic pages (login, sign-up, pricing) keep the product title. |
-| X4 | The Kiorex platform apps spelled the brand `كيوركس` in Arabic (33 files incl. API SEO data and snapshots). | Moderate | **Fixed (founder decision 28 Nov): `كيوريكس` everywhere.** Platform 34 files, Pharmacy 5, Lab 5, staff app 2, Clinic web 7, video briefs 2. Left on purpose: the Clinic API strings (statements, legal pack, push and message templates; 11 files) because the Clinic `main` deploy is web-only; they follow with the next Clinic API release. |
+| X4 | The Kiorly platform apps spelled the brand `كيوركس` in Arabic (33 files incl. API SEO data and snapshots). | Moderate | **Fixed (founder decision 28 Nov): `كيوريكس` everywhere.** Platform 34 files, Pharmacy 5, Lab 5, staff app 2, Clinic web 7, video briefs 2. Left on purpose: the Clinic API strings (statements, legal pack, push and message templates; 11 files) because the Clinic `main` deploy is web-only; they follow with the next Clinic API release. |
 | X5 | Card titles render as `h3` directly under the page `h1` on most Clinic and patient pages (axe heading-order, moderate). A shared `CardTitle` level prop is the fix. | Moderate | Recommendation |
 | X6 | When six browsers loaded kx-test at once the host answered some `/api/*` calls with 502/504 (Pharmacy `auth/me`, Lab `specimens`, Ops `leads/summary`). Pages showed their error states correctly, but the host is small: a capacity note for the test box. | Info | Not a UI defect |
 | X7 | `lang="ar-EG"` on Clinic, `lang="ar"` everywhere else. | Minor | Not fixed |
@@ -269,12 +269,12 @@ Clinic has the live real organisation (Dr Ahmed Shall): only the throwaway test 
 
 Severity uses axe impact where it applies (critical, serious, moderate, minor), otherwise major/minor.
 
-#### 1. Kiorex patient web, test.kiorex.com (public and signed in)
+#### 1. Kiorly patient web, test.kiorex.com (public and signed in)
 Found 7, fixed 3 (live).
 
 | Issue | Severity | Fixed | Commit |
 |---|---|---|---|
-| Logo link `aria-label="Home"` did not contain the visible "KIOREX" (label-in-name, all pages) | serious | Yes, now `KIOREX, Home` / Arabic equivalent | kiorex-platform `be26b5f` |
+| Logo link `aria-label="Home"` did not contain the visible "KIORLY" (label-in-name, all pages) | serious | Yes, now `KIOREX, Home` / Arabic equivalent | kiorex-platform `be26b5f` |
 | Language toggle `aria-label="Switch language"` did not contain the visible language name | serious | Yes (name is "Switch language: English / العربية") | `be26b5f` |
 | Notification preferences: a `<p>` directly inside the `<ul>` (axe list) | serious | Yes (paragraph moved out) | `be26b5f` |
 | Heading order (`h3` after `h1`) on search, appointments, account, records, loyalty, care plans | moderate | No (X5) | |
@@ -283,7 +283,7 @@ Found 7, fixed 3 (live).
 | Console noise: 403 on loyalty for the demo patient (feature gate), 504 on records under load | info | No | |
 | Keyboard: search field has no outline of its own, but its wrapper shows the focus ring (checked with `:focus-within`, a pass) | pass | | |
 
-#### 2. Kiorex ops console, admin.test.kiorex.com
+#### 2. Kiorly ops console, admin.test.kiorex.com
 Found 7, fixed 3 (live; the fixes were verified on the same bundle at admin.test.kiorly.com).
 
 | Issue | Severity | Fixed | Commit |
@@ -291,7 +291,7 @@ Found 7, fixed 3 (live; the fixes were verified on the same bundle at admin.test
 | Data tables had blank header cells for the action column (flags, orders, moderation, outbox: axe empty-table-header) | minor | Yes (screen-reader text from the existing "Actions" string, new key `common.actions` EN/AR) | `be26b5f` |
 | Booking timeline: search field and button overflowed the page at 360 px (button clipped) | major | Yes (`flex-wrap`, `max-w-full`) | `be26b5f` |
 | Market policy (Arabic, 360): the partial-fulfilment select was wider than its card and pushed the page left | major | Yes (`max-w-full`) | `be26b5f` |
-| Fixed title "Kiorex Ops" on every page | moderate | Yes (X3, per-screen titles) | Platform `b0b6448` |
+| Fixed title "Kiorly Ops" on every page | moderate | Yes (X3, per-screen titles) | Platform `b0b6448` |
 | Growth overview: two `section`s share the landmark name (landmark-unique) | moderate | No | |
 | Growth overview: 29 link targets 20 px high; policy checkboxes 13 px | minor | No | |
 | 504s on `leads/summary`, `markets`, `liquidity` while other browsers ran | info | No (X6) | |
@@ -311,7 +311,7 @@ Found 3, fixed 1 (in code only).
 
 | Issue | Severity | Fixed | Commit |
 |---|---|---|---|
-| Title is "Kiorex Passport" on every screen (WCAG 2.4.2) | moderate | Yes, and deployed with the Passport image `f4e8693` (28 Nov second pass) | kiorex-account `3cc2567` |
+| Title is "Kiorly Passport" on every screen (WCAG 2.4.2) | moderate | Yes, and deployed with the Passport image `f4e8693` (28 Nov second pass) | kiorex-account `3cc2567` |
 | Privacy page checkbox 22x22 px | minor | No | |
 | Ops screens answered 403 to a session without step-up; the console logs the 403 even though the step-up page is shown | info | No | |
 | RTL (nav tab strip starts at the right, language and theme controls mirror), dark mode, no axe violation on 10 screens: pass | pass | | |
@@ -322,18 +322,18 @@ Found 1, fixed 1 (second pass: the tab title now names the current step, `Sign i
 #### 6. Clinic web, clinics.test.kiorly.com
 Public pages (login, signup, forgot password, pricing): found 4, fixed 0 (all four belong to the login and Plans work of other agents). Signed-in: found 11, fixed 4. Live on kx-test and the live organisation host (web-only deploy from `main`).
 
-| Issue | Severity | Fixed | Commit (kiorex / main) |
+| Issue | Severity | Fixed | Commit (kiorly / main) |
 |---|---|---|---|
 | Active tab trigger of Revenue and Reports: white on sky-600 4.02:1 (dark mode worse); emerald and amber had the same weakness | serious | Yes (700 shades, AA) | `7d110775` / `390868de` |
-| Blank table headers (10 tables: doctor statements, cash drawer, claims, instalments, invoices, statements, charges, outbox, payment channels, Kiorex booking settings) | minor | Yes (sr-only "Actions") | `7d110775` / `390868de` |
+| Blank table headers (10 tables: doctor statements, cash drawer, claims, instalments, invoices, statements, charges, outbox, payment channels, Kiorly booking settings) | minor | Yes (sr-only "Actions") | `7d110775` / `390868de` |
 | Arabic numerals toggle ("123") accessible name did not contain its visible digits | serious | Yes | `7d110775` / `390868de` |
 | Report error line `text-red-700/70` 4.13:1 | serious | Yes | `524711ae` / `42e71c36` |
 | Reports: amber status text on the muted table row measures 4.49:1 in light mode (found after the red line was fixed) | serious (borderline) | Yes (amber 800 in `reports-page.tsx` and the column-head tone in `patient-acquisition-icons.tsx`) | `c6d80f39` + `29fe51ad` / main `b83e530e` + follow-up |
 | Heading order (card titles are `h3`) | moderate | No (X5) | |
 | Sidebar section labels outside a landmark (axe region) | moderate | No | |
-| "Documents (7)" banner link 85x16 px; 18 px checkboxes on Team and Kiorex | minor | No | |
+| "Documents (7)" banner link 85x16 px; 18 px checkboxes on Team and Kiorly | minor | No | |
 | Branch select (`#kiorex-clinic`) label does not contain the selected value (axe label-content-name-mismatch, a field-label pattern) | serious by axe, low in practice | No | |
-| Fixed title "Kiorly Clinic by Kiorex"; `lang="ar-EG"` | moderate / minor | Title yes (X3, `c3793f58` / main `37b7194a`); `lang` not changed (X7) | |
+| Fixed title "Kiorly Clinic by Kiorly"; `lang="ar-EG"` | moderate / minor | Title yes (X3, `c3793f58` / main `37b7194a`); `lang` not changed (X7) | |
 | Test-data only: avatar initial shows "[" for the name "[TEST] KX E2E Owner" | cosmetic | No | |
 | **Pricing page, dark mode: the header "Sign in" link measures 1.09:1** (#0f1024 on #171936), i.e. unreadable | critical | Yes (the page is a light design: its header and hero outline buttons now keep light colours in dark mode). The live re-check found the same defect on the "See pricing" button and the patients input: fixed too | `c6d80f39`, `29fe51ad` |
 | **Pricing page: one `input` and one `select` without a label** (axe label, select-name) | critical | Yes (`htmlFor`/`id`; axe label violations gone live) | `c6d80f39` |
@@ -346,7 +346,7 @@ Found 4, fixed 1 (live).
 |---|---|---|---|
 | Blank table header cells (catalogue, prescriptions) | minor | Yes (sr-only "Actions", new key `common.actions` EN/AR) | kiorly-pharmacy `08b4e99` |
 | Notification bell: name "Notifications (5)" does not contain the visible badge text | serious | No | |
-| Fixed title "Kiorly Pharmacy by Kiorex" | moderate | Yes (X3 hook in the layout) | kiorly-pharmacy `cf37068` |
+| Fixed title "Kiorly Pharmacy by Kiorly" | moderate | Yes (X3 hook in the layout) | kiorly-pharmacy `cf37068` |
 | Hidden 1x1 inputs on customers/catalogue and 13 px checkboxes; 403 on `growth/commission-rate` logged for the cashier (feature gate) | minor / info | No | |
 
 #### 8. Lab web, labs.test.kiorly.com
@@ -362,8 +362,8 @@ Found 3, fixed 1 (live).
 
 | Surface | Found | Fixed (code) | Live on kx-test |
 |---|---|---|---|
-| Kiorex patient web | 7 | 3 | 3 |
-| Kiorex ops console | 7 | 3 | 3 |
+| Kiorly patient web | 7 | 3 | 3 |
+| Kiorly ops console | 7 | 3 | 3 |
 | Kiorly admin edition | 2 (+ the 3 shared Ops fixes verified) | 0 | shared 3 |
 | Passport | 3 | 1 | 0 (code only) |
 | Kiorly Home | 1 | 0 | 0 |
@@ -375,7 +375,7 @@ Found 3, fixed 1 (live).
 ### Verification
 
 * Unit and type tests per touched repo, run before committing: Ops 375/375 and patient web 382/382 (vitest) plus `tsc -b`; Clinic web `tsc -b` clean and 219/219 unit tests (eslint shows 2 errors in another agent's `unified-sign-in.parity.node.test.ts`, none in the files changed here); Lab 73/73 and Pharmacy 73/73 node tests.
-* After deployment the audit was re-run live (EN and AR, light and dark, 360 and 1440): Ops (bookings, policy, flags, orders, moderation) and patient web (home, notifications, account): zero axe violations apart from the known items above and no horizontal overflow; Clinic (revenue, reports, kiorex, patients, cash drawer): contrast, blank header and numerals-toggle violations gone. Pharmacy and Lab were checked in the live JavaScript bundle (`common.actions`, the sr-only header) because their saved sessions were removed by a concurrent e2e sign-out and a new sign-in would have used another Passport code (3 were used, as allowed).
+* After deployment the audit was re-run live (EN and AR, light and dark, 360 and 1440): Ops (bookings, policy, flags, orders, moderation) and patient web (home, notifications, account): zero axe violations apart from the known items above and no horizontal overflow; Clinic (revenue, reports, kiorly, patients, cash drawer): contrast, blank header and numerals-toggle violations gone. Pharmacy and Lab were checked in the live JavaScript bundle (`common.actions`, the sr-only header) because their saved sessions were removed by a concurrent e2e sign-out and a new sign-in would have used another Passport code (3 were used, as allowed).
 * Before and after screenshots: `_private/ui-review/<surface>/before/` and `/after/`.
 
 ### Deployment (kx-test, nothing outside it)
@@ -387,11 +387,11 @@ Found 3, fixed 1 (live).
 
 ### Second pass, 28 Nov 2026 (founder decisions applied, open accessibility findings closed)
 
-Founder decisions (final): (1) Kiorex surfaces use Plus Jakarta Sans with IBM Plex Sans Arabic; Kiorly keeps Jost; (2) `كيوريكس` everywhere; (3) Western digits by default everywhere, the Clinic numerals toggle stays a user choice. All three are implemented (X1, X2, X4 above) and recorded in `_brand/README.md` ("Type and numerals").
+Founder decisions (final): (1) Kiorly surfaces use Plus Jakarta Sans with IBM Plex Sans Arabic; Kiorly keeps Jost; (2) `كيوريكس` everywhere; (3) Western digits by default everywhere, the Clinic numerals toggle stays a user choice. All three are implemented (X1, X2, X4 above) and recorded in `_brand/README.md` ("Type and numerals").
 
 | Item | Result | Commits |
 |---|---|---|
-| Clinic pricing page, dark mode "Sign in" 1.09:1; "See pricing" button and patients input had the same defect (found by the live re-check) | Fixed: the page is a light design, now scoped `kx-force-light`; axe `color-contrast` and `label` violations 0 on `/pricing` in EN/AR, light/dark, 1440 | kiorex `c6d80f39`, `29fe51ad`, `1fe77f7c`; main `b83e530e`, `b754dc80`, `a116f160` |
+| Clinic pricing page, dark mode "Sign in" 1.09:1; "See pricing" button and patients input had the same defect (found by the live re-check) | Fixed: the page is a light design, now scoped `kx-force-light`; axe `color-contrast` and `label` violations 0 on `/pricing` in EN/AR, light/dark, 1440 | kiorly `c6d80f39`, `29fe51ad`, `1fe77f7c`; main `b83e530e`, `b754dc80`, `a116f160` |
 | Clinic login, sign-up, forgot, reset, invitation: no `h1` / `main` | Fixed (`CardTitle as="h1"`, `main` landmark); live: one `h1` and `main` on login, signup, forgot-password | kiorex `c6d80f39` / main `b83e530e` |
 | Clinic Reports amber text 4.49:1 | Fixed (amber 800 in the page and in the column-head tone helper); axe `color-contrast` 0 live | `c6d80f39`, `29fe51ad` / main `b83e530e`, `b754dc80` |
 | Per-screen titles: Ops (both editions), patient web, Pharmacy, Lab, Clinic; Kiorly Home and Passport | Fixed, see X3 | platform `b0b6448`, pharmacy `cf37068`, lab `1d56250`, Clinic `c3793f58` / `37b7194a`, account `abec596`, `3cc2567` |
@@ -400,9 +400,9 @@ Founder decisions (final): (1) Kiorex surfaces use Plus Jakarta Sans with IBM Pl
 What changed in numbers: 4 cross-cutting items closed (X1 to X4) plus 6 surface findings (pricing contrast, pricing labels, login/sign-up/forgot landmarks, Reports amber, Passport title, Kiorly Home title) = 10 items. Still open from the first pass: X5 heading order (the `CardTitle` level prop now exists, pages not yet migrated), X6 capacity note, X7 `lang="ar-EG"`, Clinic sidebar region, 18 px checkboxes, Pharmacy bell label-in-name, Lab percent sign in Arabic, small link targets. Live axe after the pass (EN/AR, light/dark, 1440): Clinic pricing 0 violations; Clinic Reports `heading-order` 1 and `region` 5 (known, moderate); patient search `heading-order` 1; Ops, Kiorly admin, Passport sign-in and Kiorly Home 0.
 
 Verification of this pass:
-* Unit/type tests before committing: platform ops 375/375 (the 3 new title tests run separately and pass: 3/3), patient web 382/382 (8 SSR snapshots re-recorded: Arabic prices now Western digits, `كيوريكس`), widget 13/13, mobile jest 344/344; Passport (account repo) 487/487 and `tsc -b` clean; Pharmacy 73/73 and Lab 73/73 node tests, `tsc -b` clean; staff app jest 460/460 (digits assertions moved to Western, the `by Kiorex` placement guard needed one sentence reworded); Clinic web `tsc -b` clean and 219/219 unit tests on `kiorex` and on the `main` worktree. Clinic eslint on the touched files: 0 errors.
-* Live, kx-test (Playwright, Chrome, EN and AR, light and dark, 390 and 1440): 96 page runs on 12 surfaces plus Passport and Kiorly Home: no horizontal overflow, computed font is Plus Jakarta Sans on patient web, Ops (Kiorex host) and Passport; Jost on Kiorly admin and every Kiorly product; zero Arabic-Indic digits and Western digits present on the Arabic pages of patient web, both Ops hosts, Clinic and Passport (`digits-probe`); tab titles per screen as listed in X3. Screenshots: `_private/ui-review/after28*/`.
-* NOT tested: signed-in Pharmacy and Lab pages (their saved sessions had expired; checked in the live bundle that the title hook is present, and in code), the staff app and Kiorex mobile on a device (Hermes `Intl` with `-u-nu-latn` is covered by jest only), the booking widget in a host page, print/PDF/e-mail templates (digits and spelling there live in API code: Clinic API strings still say `كيوركس`), real screen readers, Safari/Firefox.
+* Unit/type tests before committing: platform ops 375/375 (the 3 new title tests run separately and pass: 3/3), patient web 382/382 (8 SSR snapshots re-recorded: Arabic prices now Western digits, `كيوريكس`), widget 13/13, mobile jest 344/344; Passport (account repo) 487/487 and `tsc -b` clean; Pharmacy 73/73 and Lab 73/73 node tests, `tsc -b` clean; staff app jest 460/460 (digits assertions moved to Western, the `by Kiorly` placement guard needed one sentence reworded); Clinic web `tsc -b` clean and 219/219 unit tests on `kiorex` and on the `main` worktree. Clinic eslint on the touched files: 0 errors.
+* Live, kx-test (Playwright, Chrome, EN and AR, light and dark, 390 and 1440): 96 page runs on 12 surfaces plus Passport and Kiorly Home: no horizontal overflow, computed font is Plus Jakarta Sans on patient web, Ops (Kiorly host) and Passport; Jost on Kiorly admin and every Kiorly product; zero Arabic-Indic digits and Western digits present on the Arabic pages of patient web, both Ops hosts, Clinic and Passport (`digits-probe`); tab titles per screen as listed in X3. Screenshots: `_private/ui-review/after28*/`.
+* NOT tested: signed-in Pharmacy and Lab pages (their saved sessions had expired; checked in the live bundle that the title hook is present, and in code), the staff app and Kiorly mobile on a device (Hermes `Intl` with `-u-nu-latn` is covered by jest only), the booking widget in a host page, print/PDF/e-mail templates (digits and spelling there live in API code: Clinic API strings still say `كيوركس`), real screen readers, Safari/Firefox.
 
 Deployed on kx-test in this pass (no tofu, no secret, no migration): patient web and Ops (both hosts) static build from platform `b0b6448`; Pharmacy web `cf37068` and Lab web `1d56250` (static, `VITE_KIORLY_HOME_URL` as before); Kiorly Home from `abec596`; Passport image `f4e8693` (the MFA agent's `2ce2134` plus fonts, digits, titles) through `deploy.sh test --tag passport=f4e8693`; platform API: release `6949c9a6` (another agent's, built after my commits) carries the spelling and the public SSR fonts. Clinic `main` run 46092053468 (web-only, success) and 46094918395 (web-only, success), no migration, no port, CI or infra change.
 
@@ -414,7 +414,7 @@ Deployed on kx-test in this pass (no tofu, no secret, no migration): patient web
 
 ---
 
-## Chief Design Officer review: Kiorex and Kiorly, all surfaces (28 Nov 2026)
+## Chief Design Officer review: Kiorly and Kiorly, all surfaces (28 Nov 2026)
 
 _Former file: `_docs/UI_UX_REVIEW_CDO_2026-11-28.md`_
 
@@ -425,7 +425,7 @@ Role: CDO, one design language for both products. Companion: `_docs/design/DESIG
 | Done in this pass | Not done (be clear) |
 |---|---|
 | Live probe of 12 public pages at 360 and 1440 (console and CSP errors, HTTP errors, overflow, h1, computed font, small targets): `e2e/kx-test/ui-review/cdo-probe.mjs` | Signed-in screens were NOT re-shot: the saved Passport sessions had expired and re-signing in all personas would exceed the 8-code budget. Signed-in scoring below is from the 28 Nov screenshots (`_private/ui-review/*/after`, ops bookings reviewed again) plus code, not a fresh walk |
-| Fresh screenshots EN/AR, light/dark, 390 and 1440 of the landing, entry, Kiorly site, Home, Clinic/Pharmacy/Lab/ops sign-in: `_private/ui-review/cdo/<surface>/` | Mobile apps (Kiorex patient app, Kiorly staff app): no fresh web export was built; scores are from code and earlier jest/e2e-web evidence, marked "not reviewed visually" |
+| Fresh screenshots EN/AR, light/dark, 390 and 1440 of the landing, entry, Kiorly site, Home, Clinic/Pharmacy/Lab/ops sign-in: `_private/ui-review/cdo/<surface>/` | Mobile apps (Kiorly patient app, Kiorly staff app): no fresh web export was built; scores are from code and earlier jest/e2e-web evidence, marked "not reviewed visually" |
 | Design system document, fixes below, deploy to kx-test, live re-probe | Dark-mode and Arabic of every signed-in dense screen; real devices, Safari, screen readers, Lighthouse |
 | Platform unit test and TypeScript rootDir fixes | Clinic API strings (not mine, left) |
 
@@ -435,44 +435,44 @@ Scale: 10 = would not be embarrassed next to Stripe/Linear/Apple Health in first
 
 | Surface | Before | After | Why (one line) |
 |---|---|---|---|
-| Kiorex patient landing | 8 | 8 | Strong hero, phone mock-up, scroll reveals, FAQ, CTA band, bilingual. Hero lower third is airy and the trust strip sits under the cookie banner on first paint |
-| Kiorex entry and onboarding | 8 | 8.5 | Calm segmented Sign in / Join, clear Egypt-not-live notice; the consent sheet used to cover a third of a phone: now smaller with a sheet-up entrance |
+| Kiorly patient landing | 8 | 8 | Strong hero, phone mock-up, scroll reveals, FAQ, CTA band, bilingual. Hero lower third is airy and the trust strip sits under the cookie banner on first paint |
+| Kiorly entry and onboarding | 8 | 8.5 | Calm segmented Sign in / Join, clear Egypt-not-live notice; the consent sheet used to cover a third of a phone: now smaller with a sheet-up entrance |
 | Kiorex search, booking, records, account | 7.5 | 7.5 | Consistent tokens, skeletons, reduced-motion; not re-walked live this pass |
 | Passport sign-in / register / MFA | 9 | 9 | Brand panel, drawn mark, six-cell code, shake, countdown (earlier review); Passport root path answers a bare 404 text page (backlog) |
 | Passport account and ops screens (`/account/*`) | 6.5 | 6.5 | Older layout than the sign-in; not touched (backlog) |
-| Kiorex ops console and role dashboards | 7.5 | 7.7 | Clean, dense and readable, good nav; machine codes (`internal_medicine`) now read as words. Clinic column shows ids in test data; row hover and bulk bars to verify per table |
-| Kiorly admin edition | 7.5 | 7.7 | Same bundle as ops; Kiorly marks correct. Sign-in page title says "Kiorex Passport" on the Kiorly admin host (backlog) |
+| Kiorly ops console and role dashboards | 7.5 | 7.7 | Clean, dense and readable, good nav; machine codes (`internal_medicine`) now read as words. Clinic column shows ids in test data; row hover and bulk bars to verify per table |
+| Kiorly admin edition | 7.5 | 7.7 | Same bundle as ops; Kiorly marks correct. Sign-in page title says "Kiorly Passport" on the Kiorly admin host (backlog) |
 | Kiorly landing (test.kiorly.com) incl. Plans and join | 8 | 8.3 | Strong IA, product tabs, diagram, plan tabs, 5-step join. FIXED a real defect: the CDN CSP (`style-src 'self'`) blocked 13 inline style attributes, so the product accent colours (module tabs and panels) were lost; plan buttons now share a baseline and cards lift on hover |
 | Kiorly Home (unified sign-in hub) | 9 | 9 | Excellent: product tiles, Passport/Password switch, brand panel |
 | Clinic web (login, pricing; signed-in per earlier shots) | 7.5 | 7.5 | Login good; MFA field always shown with a dark placeholder that reads as a value |
 | Pharmacy web | 7.5 | 7.5 | Login good; Arabic lockup sub-line in the brand panel is about 7 px (illegible) |
 | Lab web | 7.5 | 7.5 | Same pattern as Pharmacy; worklist tap targets small |
 | Unified login card | 8.5 | 8.5 | Consistent across Home, Clinic, Pharmacy, Lab |
-| Kiorex patient app, Kiorly staff app | n/r | n/r | Not reviewed visually (no export this pass) |
+| Kiorly patient app, Kiorly staff app | n/r | n/r | Not reviewed visually (no export this pass) |
 
 ### Findings and status
 
 | # | Finding | Surface | Severity | Status |
 |---|---|---|---|---|
 | 1 | CSP `style-src 'self'` blocks 13 inline `style` attributes: product accents on module tabs/panels and the SVG sprite were silently unstyled | Kiorly site | High (visible brand loss, console errors) | Fixed: `data-acc` attribute rules, `.sprite` class, test forbids `style="` in built HTML. Live: zero CSP errors |
-| 2 | Consent banner covers about a third of a phone on first paint, appears with no entrance | Kiorex web | Medium | Fixed: compact layout under 640 px (icon hidden, two equal buttons in a row, tighter copy), `kx-sheet-up` entrance delayed 400 ms; equal-weight Accept/Reject unchanged (legal) |
+| 2 | Consent banner covers about a third of a phone on first paint, appears with no entrance | Kiorly web | Medium | Fixed: compact layout under 640 px (icon hidden, two equal buttons in a row, tighter copy), `kx-sheet-up` entrance delayed 400 ms; equal-weight Accept/Reject unchanged (legal) |
 | 3 | `url-policy.unit.spec.ts` failed: `/signin`, `/join`, `/welcome` (new entry routes) were not robots-disallowed | Platform API | Test failure | Fixed in code (they are private SPA flows): PRIVATE_PATH_PREFIXES. 2023/2023 unit tests pass |
 | 4 | TypeScript TS6059 for `ops-role-matrix.int.spec.ts` | Platform API | Build hygiene | Fixed: `tsconfig.json` `rootDir` spans `apps` (build config keeps `./src`); another agent also made the import runtime-loaded. `tsc --noEmit` clean |
 | 5 | Plan cards of unequal length leave the CTA at different heights | Kiorly site | Low | Fixed (CTA on the bottom edge) |
 | 6 | Machine codes (`internal_medicine`, `ent`) in ops tables | Ops | Low | Fixed (`humanizeCode`, 2 tests) |
 | 7 | Plans data: Clinic "per clinic / year" equals the monthly price; Pro "per clinician / year" (999) is lower than monthly (1,299) | Kiorly site (data) | Needs founder | NOT changed: prices are the founder's (maker-checker); known inconsistent annual seeds |
-| 8 | Kiorly admin sign-in tab title reads "Sign in with Kiorex Passport - Kiorex Passport" | Kiorly admin | Low | Backlog |
+| 8 | Kiorly admin sign-in tab title reads "Sign in with Kiorly Passport - Kiorly Passport" | Kiorly admin | Low | Backlog |
 | 9 | Pharmacy/Lab Arabic lockup sub-line about 7 px in the sign-in brand panel | Pharmacy, Lab | Low | Backlog (needs logo size decision; logo is never redrawn) |
 | 10 | Passport root `/` answers a plain "Not Found" | Passport | Low | Backlog: redirect to the account site or a branded 404 |
-| 11 | Pharmacy and Lab default to Arabic regardless of the browser language and ignore the Kiorex language cookie | Pharmacy, Lab | Info | Decision below |
+| 11 | Pharmacy and Lab default to Arabic regardless of the browser language and ignore the Kiorly language cookie | Pharmacy, Lab | Info | Decision below |
 | 12 | Clinic login MFA code field always visible, placeholder looks filled | Clinic | Low | Backlog (Clinic web, both branches) |
 | 13 | Small targets: inline links (20 px), 13 to 18 px checkboxes in dense tables | Ops, Clinic, Pharmacy, Lab | Minor | Backlog (known from the earlier review) |
-| 14 | Landing hero lower third and trust strip: whitespace, strip hidden under the banner on load | Kiorex landing | Low | Backlog (banner now smaller) |
+| 14 | Landing hero lower third and trust strip: whitespace, strip hidden under the banner on load | Kiorly landing | Low | Backlog (banner now smaller) |
 
 ### What was verified
 
 * Platform: API unit 2023/2023 (176 suites), `tsc --noEmit`; web vitest 391/391 and `tsc -b`; ops vitest 408/408 and `tsc -b`. Kiorly site tests 53/53 (account repo run of `apps/kiorly-site`).
-* Release bundles checked with `check-release-bundle.sh` (clean). Live re-probe after deploy (360 and 1440): no CSP error on the Kiorly site, no overflow anywhere, fonts correct (Plus Jakarta Sans on Kiorex, Jost on Kiorly).
+* Release bundles checked with `check-release-bundle.sh` (clean). Live re-probe after deploy (360 and 1440): no CSP error on the Kiorly site, no overflow anywhere, fonts correct (Plus Jakarta Sans on Kiorly, Jost on Kiorly).
 * Reduced motion: the new sheet animation inherits the token collapse in `tokens.css`; not separately emulated in a browser.
 * Not run: Playwright e2e suites (they use phone codes), axe on every page, real devices.
 
@@ -492,7 +492,7 @@ Built from clean worktrees of committed code (platform `ed296ff`, account `75e56
 
 ### Decisions needed
 
-* Pharmacy/Lab default language: follow the browser (and the shared Kiorex cookie) or stay Arabic-first?
+* Pharmacy/Lab default language: follow the browser (and the shared Kiorly cookie) or stay Arabic-first?
 * Should the Kiorly admin host use its own Passport sign-in title ("Kiorly Admin")?
 * Approve the Passport account site redesign (backlog 2) as the next UI task.
 
@@ -507,15 +507,15 @@ Founder decisions applied (final, 28 Nov): Passport account-site redesign approv
 |---|---|
 | Passport `/account/*` and ops screens (same SPA) | Redesigned in the language of the sign-in page: signed-out split layout with the animated brand stage (orbs, three trust points that rise in), avatar in the header, pill navigation, 1008 px grid with 2-up cards and hover lift, skeleton loaders instead of the spinner line, dashed empty states, dark-mode-safe gradient buttons (the primary button text was dark on dark), pill theme select, branded 404 inside the SPA. Ops screens (links, MFA, limits, Kiorly roles) inherit the same components. Passport e2e: 37 passed, 2 skipped (screenshots), axe clean in EN/AR light/dark (axe caught a dark-mode contrast fault on the active tab, fixed) and reduced-motion spec (`12-reduced-motion`) passes |
 | Passport root and 404 | `/` redirects to `/account`; any unknown browser URL gets a branded page (language from cookie or Accept-Language) with the 404 status; API clients unchanged. 3 tests |
-| Kiorly admin title | The Kiorly admin context (client kiorex-ops with a Kiorly redirect host) shows "Kiorly Admin" in the page title: live `Sign in with Kiorex Passport - Kiorly Admin` |
+| Kiorly admin title | The Kiorly admin context (client kiorex-ops with a Kiorly redirect host) shows "Kiorly Admin" in the page title: live `Sign in with Kiorly Passport - Kiorly Admin` |
 | Pharmacy and Lab language | First language = first Arabic or English entry of the browser list, else Arabic; saved choice wins; live: en-US gives English, ar-EG Arabic, fr-FR Arabic |
 | Arabic logo legibility | Larger lockup on the Pharmacy and Lab sign-in brand panel in Arabic (76 and 72 px) |
-| Clinic sign-in MFA | The MFA field is hidden until the server asks for it or the person taps "I have an authenticator code"; no fake "123456" placeholder; `autocomplete=one-time-code`. Both branches (kiorex `04d379da`, main `c48dcd2e`), Deploy to AWS run 46103577009 success (web-only) |
+| Clinic sign-in MFA | The MFA field is hidden until the server asks for it or the person taps "I have an authenticator code"; no fake "123456" placeholder; `autocomplete=one-time-code`. Both branches (kiorly `04d379da`, main `c48dcd2e`), Deploy to AWS run 46103577009 success (web-only) |
 | Ops navigation | Sidebar grouped into Operations, Money, Partners and growth, System (EN and AR); it was a flat list of 20+ items |
 | Dense tables | Ops DataTable already had sticky header, row hover and tabular numerals; added: scrollers are positioning contexts (fixes a 508 px page overflow at 360 on Kiorly plans), keyboard-focusable scroll regions. Lab worklist dilution field widened, Lab sign-out matches Pharmacy |
 | Accessibility | Patient web empty/error/unavailable headings are h2 (heading order on search, appointments, account, records), Pharmacy bell badge decorative (label-in-name), Kiorly admin plans scrollers focusable |
 | Search toolbar | Aligned with the content column on desktop |
-| Mobile apps (web exports of both apps, private ports 8671 and 8672) | Reviewed sign-in screens EN/AR light/dark at 390 px: Kiorex patient app and Kiorly staff app are consistent with the web (cards, brand, language menu, RTL); see findings M1 and M2 |
+| Mobile apps (web exports of both apps, private ports 8671 and 8672) | Reviewed sign-in screens EN/AR light/dark at 390 px: Kiorly patient app and Kiorly staff app are consistent with the web (cards, brand, language menu, RTL); see findings M1 and M2 |
 
 ### Signed-in walk (real sign-ins, saved sessions, 7 of 8 hourly Passport codes used)
 
@@ -525,28 +525,28 @@ Personas: demo patient, ops admin, finance ops, throwaway Kiorly admin, Pharmacy
 
 | Surface | Before | After | Note |
 |---|---|---|---|
-| Kiorex patient landing | 8 | 8 | unchanged; hero lower third still airy |
-| Kiorex entry and onboarding | 8 | 8.5 | consent sheet smaller |
-| Kiorex patient signed-in (home, search, appointments, records, account) | 7.5 | 8.7 | live walk: icon empty states with an action, consistent cards, heading order fixed, search toolbar aligned; account has a duplicate Sign out |
+| Kiorly patient landing | 8 | 8 | unchanged; hero lower third still airy |
+| Kiorly entry and onboarding | 8 | 8.5 | consent sheet smaller |
+| Kiorly patient signed-in (home, search, appointments, records, account) | 7.5 | 8.7 | live walk: icon empty states with an action, consistent cards, heading order fixed, search toolbar aligned; account has a duplicate Sign out |
 | Passport sign-in, register, MFA | 9 | 9 | |
 | Passport account and ops screens | 6.5 | 8.5 | redesigned; dev-only footer line and the dense Family/Orgs forms were not reworked |
 | Passport root and 404 | 3 | 8 | bare text before |
-| Kiorex ops console (dashboards, tables) | 7.5 | 8.5 | grouped sidebar, humanised codes, overflow and focus fixes; per-table bulk bars not added |
+| Kiorly ops console (dashboards, tables) | 7.5 | 8.5 | grouped sidebar, humanised codes, overflow and focus fixes; per-table bulk bars not added |
 | Kiorly admin | 7.5 | 8.3 | own sign-in title, plans page fixed at 360 |
 | Kiorly landing | 8 | 8.3 | CSP-safe accents, plan buttons aligned |
 | Kiorly Home | 9 | 9 | |
 | Clinic web | 7.5 | 8.3 | live walk: dashboard setup guide, density and nav are strong; MFA field fixed; heading order and sidebar region remain |
 | Pharmacy web | 7.5 | 8.3 | POS and tables strong; bell fixed; Arabic logo larger; small targets remain |
 | Lab web | 7.5 | 8.5 | worklist and orders strong; sign-out and dilution fixed; small targets remain |
-| Kiorex patient app (sign-in only) | n/r | 8.5 | polished; typeface is Jost, not Plus Jakarta Sans |
+| Kiorly patient app (sign-in only) | n/r | 8.5 | polished; typeface is Jost, not Plus Jakarta Sans |
 | Kiorly staff app (sign-in only) | n/r | 9 | |
 
 Nothing is rated 9 or above except Passport sign-in, Kiorly Home and the staff app sign-in. What holds the rest below 9: small tap targets in dense tables, bulk-action bars, a hero that does not yet use real product imagery or a demo, and signed-in mobile screens that were not walked.
 
 ### New findings
 
-* M1: the Kiorex patient app uses Jost; the type decision (28 Nov) lists patient web, ops, Passport and the widget only. Decision needed: switch the Kiorex app to Plus Jakarta Sans (needs the font package and a release build).
-* M2: the Kiorex app web export cannot read the test API from a local origin (CORS), so only the signed-out screens could be shown. Signed-in mobile screens are NOT reviewed.
+* M1: the Kiorly patient app uses Jost; the type decision (28 Nov) lists patient web, ops, Passport and the widget only. Decision needed: switch the Kiorly app to Plus Jakarta Sans (needs the font package and a release build).
+* M2: the Kiorly app web export cannot read the test API from a local origin (CORS), so only the signed-out screens could be shown. Signed-in mobile screens are NOT reviewed.
 * Account page (patient web) shows Sign out twice (header and card).
 * Passport account avatar shows the first letter; an isolated Arabic "ه" renders as a small ring (cosmetic).
 * Passport account site still prints the dev-only footer line on test (it is hidden when hosted as production).
@@ -557,7 +557,7 @@ Static: patient web, ops (both admin hosts, three builds, final from kiorex-plat
 
 ### Still NOT covered
 
-* Signed-in mobile app screens (Kiorex app and Kiorly staff app) and any native device behaviour; push, deep links, camera.
+* Signed-in mobile app screens (Kiorly app and Kiorly staff app) and any native device behaviour; push, deep links, camera.
 * Dark-mode and Arabic of every signed-in dense screen (the walk used light for the signed-in pages; dark and Arabic were sampled on the Passport account, Lab worklist and Pharmacy).
 * Ops role dashboards of the other roles (growth admin, Kiorly ops) and the super admin screens (flags, markets gate); Clinic pages beyond the eight walked; booking, checkout, telehealth room flows and the Nurse edition.
 * The Passport e2e suite ran locally (37 pass); the live kx-test Playwright suites were not re-run (they spend phone codes). Real screen readers, Safari, Firefox, Lighthouse, real devices.
@@ -566,14 +566,14 @@ Static: patient web, ops (both admin hosts, three builds, final from kiorex-plat
 
 1. Tap targets in dense tables (Lab patients, Pharmacy catalogue, Clinic checkboxes): 24 px hit areas and row-level selection.
 2. Bulk-action bars and filter chips on the high-volume lists (orders, worklist, inventory).
-3. Decide the Kiorex app typeface (M1) and walk the signed-in mobile screens with a test build.
-4. Hero imagery or a short product loop on the Kiorex and Kiorly landings (needs founder assets); real-number count-ups once data exists.
+3. Decide the Kiorly app typeface (M1) and walk the signed-in mobile screens with a test build.
+4. Hero imagery or a short product loop on the Kiorly and Kiorly landings (needs founder assets); real-number count-ups once data exists.
 5. Clinic: card-title levels (heading order), sidebar landmark, branch select label.
-6. Kiorex patient web: single Sign out on the account page.
+6. Kiorly patient web: single Sign out on the account page.
 
 ---
 
-## UI/UX review: Kiorex landing, entry and onboarding (28 Nov 2026)
+## UI/UX review: Kiorly landing, entry and onboarding (28 Nov 2026)
 
 _Former file: `_docs/UI_UX_REVIEW_KIOREX_LANDING_2026-11-28.md`_
 
@@ -594,7 +594,7 @@ Reviewer role: senior UI/UX designer. Subject: the patient web `test.kiorex.com`
 
 | # | Finding | Severity | Status |
 |---|---|---|---|
-| L1 | Hero art: the KIOREX mark was scaled 2.1x inside an orb, so its bars ran past the orb, the coral pulse was clipped or missing mid-draw and drew outside the disc; the three claim chips were absolutely positioned over the pulse and bars ("Real slots" sat on the pulse tail, "Verified, not just listed" over the bars) | Major (the founder's report) | Fixed: the hero visual is a CSS phone showing the real shape of the booking screen; the claims left the artwork |
+| L1 | Hero art: the KIORLY mark was scaled 2.1x inside an orb, so its bars ran past the orb, the coral pulse was clipped or missing mid-draw and drew outside the disc; the three claim chips were absolutely positioned over the pulse and bars ("Real slots" sat on the pulse tail, "Verified, not just listed" over the bars) | Major (the founder's report) | Fixed: the hero visual is a CSS phone showing the real shape of the booking screen; the claims left the artwork |
 | L2 | The three claims existed only inside that artwork and only from 1024 px up: on phones and tablets they were absent from the hero | Major | Fixed: one dedicated row of three equal cards under the hero at every width (stacked below 768), start edge shared with the logo and the headline in LTR and RTL (asserted by a test that measures the logo's INK edge, the h1 and the row) |
 | L3 | The hero text sat inside an inset card, ~50 px right of the header logo's edge | Moderate | Fixed: no inset card, logo, headline and claims share the page gutter |
 | L4 | Header logo static; hero mark's pulse draw ran under a scale transform | Moderate | Fixed: `animated` on the header lockup and the phone's mark: the pulse draws once on load (geometry from `KiorexLogo`, verbatim from the logo spec, files untouched), then the bars breathe very slightly (4 staggered groups, 4.8 s); `prefers-reduced-motion` removes both |
@@ -618,7 +618,7 @@ Reviewer role: senior UI/UX designer. Subject: the patient web `test.kiorex.com`
 
 * Mockup content is an illustration (skeleton bars, three example slot times, no price, no doctor, no rating, labelled `role="img"` with an illustration name). No counters: no number on the page is a statistic; a test fails the build on a number followed by `+`, `%`, `k`, an EGP amount, "testimonial" or a star.
 * Market status is read from `/markets`: while `market.eg.live` is closed the hero shows "Pilot: booking opens when Egypt launches. Browsing is open now."; the entry page and the onboarding country step say "Launching soon". Verified on the live host against the API.
-* The three claims keep the founder's wording and are true in the product: bookable = LIVE listing after Kiorex verification (ON-03), slots from the clinic's own schedule (Clinic wired), fee and deposit shown before booking. The old line "passed syndicate-number and licence checks" was softened to what the code guarantees ("completed Kiorex verification").
+* The three claims keep the founder's wording and are true in the product: bookable = LIVE listing after Kiorly verification (ON-03), slots from the clinic's own schedule (Clinic wired), fee and deposit shown before booking. The old line "passed syndicate-number and licence checks" was softened to what the code guarantees ("completed Kiorly verification").
 * Digits are Western in Arabic and English; Plus Jakarta Sans for Latin with IBM Plex Sans Arabic; Arabic spelled كيوريكس; tokens only (no new colours); coral is used for the pulse, divider and the one CTA fill, never for body text.
 
 ### Performance (LIVE, 390 px, DPR 2, headless Chromium, 28 Nov 2026)
@@ -683,10 +683,10 @@ Pictures: `_private/ui-review/passport/before/signin-*` and `after/signin-*` and
 
 | Ask | Result |
 |---|---|
-| Passport is THE identity place: registration, not only sign-in | **Sign in / Create account** tabs on the same page. `intent=register` (Kiorex "Join us" sends it) opens the Create tab; `login` or `signin` or nothing opens Sign in. Create needs the terms and privacy consent (checked on the server too: without it no code is sent). Phone number with a verified code, optional name, language switch. Passport e-mail stays optional and is added later in the account site (not part of the sign-in flow). |
+| Passport is THE identity place: registration, not only sign-in | **Sign in / Create account** tabs on the same page. `intent=register` (Kiorly "Join us" sends it) opens the Create tab; `login` or `signin` or nothing opens Sign in. Create needs the terms and privacy consent (checked on the server too: without it no code is sent). Phone number with a verified code, optional name, language switch. Passport e-mail stays optional and is added later in the account site (not part of the sign-in flow). |
 | Duplicate account handling | After the verified code (so nothing is revealed to a stranger): a number that already has an account on the Create tab sees "You already have an account" with a Sign in button; a number without an account on the Sign in tab is offered "Create account" (name, consent) instead of being registered silently. |
-| Client types (patients, providers/staff) | Product context chip "Signing in to Kiorex / Kiorly Pharmacy ..." from the client. Staff products show on the Create tab that an account grants no access to an organisation (ADR-061: binding stays with the products; Passport only ever creates the `patient` role). Ops console has no Create tab. |
-| Redesign, world class, brand-true | Split layout on desktop: a calm animated brand panel (Indigo to Ocean gradient, three slow blurred orbs, the Kiorex mark from the logo spec drawn on load: bars grow in, the coral pulse is traced; three trust points), the form on the other side. Phones: a slim brand band on top and the card under it. Tabs as a segmented control, pill language and theme switchers, "Secure sign-in with Kiorex Passport", product chip with a living coral dot. |
+| Client types (patients, providers/staff) | Product context chip "Signing in to Kiorly / Kiorly Pharmacy ..." from the client. Staff products show on the Create tab that an account grants no access to an organisation (ADR-061: binding stays with the products; Passport only ever creates the `patient` role). Ops console has no Create tab. |
+| Redesign, world class, brand-true | Split layout on desktop: a calm animated brand panel (Indigo to Ocean gradient, three slow blurred orbs, the Kiorly mark from the logo spec drawn on load: bars grow in, the coral pulse is traced; three trust points), the form on the other side. Phones: a slim brand band on top and the card under it. Tabs as a segmented control, pill language and theme switchers, "Secure sign-in with Kiorly Passport", product chip with a living coral dot. |
 | Micro-interactions | Mark draw-in, card rise, button press and hover lift, busy spinner on submit, error shake, one-time code drawn as six cells (ONE real input underneath: paste, SMS autofill, screen readers), cell pop on typing, focus moves to Verify when the sixth digit arrives, resend button with a 30 second countdown, animated check on the notice pages, passkey and federation buttons kept. |
 | Mobile first, EN/AR RTL, light/dark | Layouts checked at six widths in four combinations. RTL mirrors the stage, the Go back chevron and the tabs; the lockup stays LTR (brand). Plus Jakarta Sans with IBM Plex Sans Arabic. |
 | Accessible, fast | axe (WCAG 2.1 A and AA tags) clean on every screen in the four combinations, keyboard order and focus rings tested, reduced motion removes every animation and shows the finished state, 44 px targets. About 39 KB of HTML (10.7 KB gzipped) with inline CSS and the shared fonts, no extra request except the two woff2 files used. |
@@ -729,4 +729,4 @@ Not covered: real Safari and Chrome on physical phones, a screen reader pass (NV
 
 1. Terms of Use and Privacy Notice: the consent line, the version tag `draft-1` and the links are placeholders. Set `KX_TERMS_URL` and `KX_PRIVACY_URL` (https) on Passport when the pages exist; the wording is the founder's and counsel's to approve.
 2. Should signing in with a number that has no account still be allowed to create one (it now asks for consent first), or should it stop and send the person to Create account? Today it offers both on the spot.
-3. Go back for `kiorex-web` ends in Kiorex's "cancelled" message because that is its documented contract; if you prefer the previous page (for example the Kiorex entry page without a message), Kiorex only needs to send `return_to`.
+3. Go back for `kiorex-web` ends in Kiorly's "cancelled" message because that is its documented contract; if you prefer the previous page (for example the Kiorly entry page without a message), Kiorly only needs to send `return_to`.

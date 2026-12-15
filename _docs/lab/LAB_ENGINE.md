@@ -25,7 +25,7 @@ _Former file: `_docs/lab/LAB_ARCHITECTURE.md`_
 30 Nov 2026. Section 48 documentation set. Drawn from what is in code and the ADRs (064, 065, 080 to 092); nothing here is deployed. Companion: `LAB_ENGINE.md` (who owns which record), `LAB_ENGINE.md`. Mermaid renders in GitHub and most editors.
 
 ### 1. Products and channels
-The Laboratory Engine is the existing `kiorly-lab` domain (ADR-065); it runs standalone or connected. Kiorex is an optional channel over signed HMAC events and the outbox. No cross-product code imports.
+The Laboratory Engine is the existing `kiorly-lab` domain (ADR-065); it runs standalone or connected. Kiorly is an optional channel over signed HMAC events and the outbox. No cross-product code imports.
 
 ```mermaid
 flowchart LR
@@ -39,7 +39,7 @@ flowchart LR
     API --- OB[Outbox]
   end
   CLIN[Kiorly Clinic<br/>electronic lab order snapshot] <-->|signed events, contracts 1.18.0| KX
-  OB -->|signed HMAC events| KX[Kiorex platform<br/>wallet, comparison, booking, Pay, ops]
+  OB -->|signed HMAC events| KX[Kiorly platform<br/>wallet, comparison, booking, Pay, ops]
   KX -->|InboundLabOrder + electronicOrder envelope| API
   PAT[Patient web / mobile] --> KX
   PUB[Public verify page /verify and /r/token] --> API
@@ -54,7 +54,7 @@ Standalone mode: no outbox rows, no partner traffic (`admin-analytics.e2e`, inte
 sequenceDiagram
   participant D as Doctor (Clinic)
   participant C as Clinic API
-  participant K as Kiorex
+  participant K as Kiorly
   participant P as Patient
   participant L as Lab
   D->>C: issue order (gate, policy, consent, duplicate check)
@@ -64,12 +64,12 @@ sequenceDiagram
   K->>L: InboundLabOrder + electronicOrder {id, version, digest}
   L->>L: verify digest, version, validity, cancel/supersede (fail closed)
   L-->>K: LabOrderStatusChanged (labOrderId)
-  K-->>C: forwarded status (no Kiorex subject)
+  K-->>C: forwarded status (no Kiorly subject)
   L->>L: collect, analyse, validate, sign report
   L-->>K: LabResultReleased / LabStructuredResultsShared (consent evidence)
   K-->>C: results to ordering doctor, wallet for patient
   L-->>K: LabCriticalEscalated
-  C-->>L: LabCriticalAcknowledged (via Kiorex)
+  C-->>L: LabCriticalAcknowledged (via Kiorly)
   L-->>K: LabReportRevoked (if ever)
 ```
 
@@ -136,16 +136,16 @@ _Former file: `_docs/lab/LAB_OWNERSHIP_AUTHORITY.md`_
 ### 1. Data authority
 | Object | Authority | Copies and what they may do | Evidence |
 |---|---|---|---|
-| Patient, lab-side order, specimen, result, report version | The Lab tenant (`orgId` scoping, app-level) | Kiorex wallet: released, versioned copies only; withdrawn when the Lab revokes | `tenancy-rbac.e2e`; ADR-076, 080 |
-| Electronic lab order | Issuing Clinic (immutable snapshot, SHA-256) | Lab working copy after verifying digest/version/validity; Kiorex keeps status and the issuer's envelope | ADR-086, 088, 092 |
-| Order for an external doctor | Kiorex intake record (partner HMAC) | Lab verifies as for any order; never forwarded to a Clinic | ADR-079, 092 |
+| Patient, lab-side order, specimen, result, report version | The Lab tenant (`orgId` scoping, app-level) | Kiorly wallet: released, versioned copies only; withdrawn when the Lab revokes | `tenancy-rbac.e2e`; ADR-076, 080 |
+| Electronic lab order | Issuing Clinic (immutable snapshot, SHA-256) | Lab working copy after verifying digest/version/validity; Kiorly keeps status and the issuer's envelope | ADR-086, 088, 092 |
+| Order for an external doctor | Kiorly intake record (partner HMAC) | Lab verifies as for any order; never forwarded to a Clinic | ADR-079, 092 |
 | Report authenticity, revocation | The issuing Lab | Public verify shows status only; wallet and Clinic copies marked WITHDRAWN on `LabReportRevoked` | ADR-064, 080 |
-| Facility verification and accreditation state | Decision made in the Lab on two platform reviewers' signed decisions; Kiorex ops proposes and confirms (maker-checker) | Kiorex displays "verified" only from a VERIFIED, unexpired record | ADR-087, 092 |
+| Facility verification and accreditation state | Decision made in the Lab on two platform reviewers' signed decisions; Kiorly ops proposes and confirms (maker-checker) | Kiorly displays "verified" only from a VERIFIED, unexpired record | ADR-087, 092 |
 | Policy rules (restricted tests, retention, critical window) | The lab's own versioned rules, proposer and approver differ | None shipped for Egypt (counsel needed) | ADR-087 |
-| Payment and commission | Kiorex Pay for MARKETPLACE-origin orders; Lab invoices for standalone | Commission only for `origin = MARKETPLACE` | ADR-078; `commission-rate.e2e` |
+| Payment and commission | Kiorly Pay for MARKETPLACE-origin orders; Lab invoices for standalone | Commission only for `origin = MARKETPLACE` | ADR-078; `commission-rate.e2e` |
 | Device message | Gateway queue until cloud ACK; then Lab `AnalyzerMessage` (raw hash) | Gateway keeps sealed dead letters | ADR-081, 091 |
-| Wallet structured values | Kiorex vault (patient-owned) | Shares and caregiver access are grants, revocable | ADR-076 |
-| Catalogue | Lab (own tests); Kiorex reference mirror is read-only | LOINC mapping needs licence acceptance | ADR-063 |
+| Wallet structured values | Kiorly vault (patient-owned) | Shares and caregiver access are grants, revocable | ADR-076 |
+| Catalogue | Lab (own tests); Kiorly reference mirror is read-only | LOINC mapping needs licence acceptance | ADR-063 |
 
 ### 2. Who may act (Lab roles; `StaffRole` in the Lab schema)
 OWNER, LAB_DIRECTOR, AUTHORIZED_SIGNATORY, TECHNOLOGIST, PHLEBOTOMIST, RECEPTION, BRANCH_MANAGER, SUPERVISOR, FINANCE. Navigation and routes are permission-gated (see `kiorly-lab/Docs/LAB_STAFF_SCREENS.md`).
@@ -166,7 +166,7 @@ Maker-checker pairs (the proposer can never be the approver):
 | Lab engine, gateway, web | `kiorly-lab` (`apps/api`, `apps/gateway`, `apps/web`) |
 | Contracts | `kiorex-contracts` (merge first for anything cross-product; 1.18.0) |
 | Clinic orders | `clinics-management` `clinical/*` (branch `kiorex`, then `main`) |
-| Kiorex diagnostics, wallet, ops | `kiorex-platform` (`diagnostics/`, `lab/`, `records/`, `ops`) |
+| Kiorly diagnostics, wallet, ops | `kiorex-platform` (`diagnostics/`, `lab/`, `records/`, `ops`) |
 | Docs and ADRs | workspace `_docs/lab`, `_docs/adr` (ADR numbers via `scripts/adr-new.sh`) |
 Standing rule: no cross-product imports (KX-01); the contract package is the only shared code.
 
@@ -226,7 +226,7 @@ _Former file: `_docs/lab/LAB_FHIR_MAPPING.md`_
 | (constant) | `intent = order` | |
 | priority ROUTINE/URGENT/STAT | `priority` routine/urgent/stat | |
 | test code (+ LOINC when mapped) | `code` (coding) | free text tests are unmapped and flagged |
-| patient claim | `subject` | no Kiorex identifier leaves to the Clinic |
+| patient claim | `subject` | no Kiorly identifier leaves to the Clinic |
 | prescriber, licence | `requester` (licence as identifier) | `PLATFORM_ATTESTED`, not a legal signature |
 | `issuedAt`, `validUntil` | `authoredOn`, `occurrenceDateTime` (upper bound) | validity from policy, 30 day fail-safe |
 | clinical info | `note` | |
@@ -477,7 +477,7 @@ _Former file: `_docs/lab/LAB_AI_ROADMAP.md`_
 | Delta and QC hints | Descriptive rules: large delta, QC shift (8 same-side points), QC trend (6 monotone), implausible value | label `AI_ASSIST_HINT`, `requiresHumanReview`; wording guard forbids diagnosis, treatment, "safe to release" language |
 Two switches, both off by default: platform `AI_ASSIST_ENABLED` and the laboratory setting (`PUT /ai-assist/settings`, `settings.manage`). Read-only: the only write is the lab's own switch. Audit stores counts, never terms or values. A synthetic safety eval set (including prompt-injection strings and ambiguous terms) runs as unit tests. **It is not a model, so "AI" here is a label for rule-based assist.** No screen exists for it (it is not in `LAB_STAFF_SCREENS.md`).
 
-Kiorex has an AI gateway; the wallet OCR flag (`kiorex.wallet_ocr`) is off and answers 503 `OCR_NOT_CONFIGURED`. OCR output would never be proof.
+Kiorly has an AI gateway; the wallet OCR flag (`kiorex.wallet_ocr`) is off and answers 503 `OCR_NOT_CONFIGURED`. OCR output would never be proof.
 
 ### 2. Principles for every future agent
 1. Assist, never decide: no agent releases a result, changes an interval or QC rule, signs, cancels, orders a chargeable test, or contacts a patient about a result.

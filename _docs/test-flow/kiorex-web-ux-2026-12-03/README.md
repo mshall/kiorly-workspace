@@ -1,6 +1,6 @@
-# Kiorex patient web: UX pass (3 Dec 2026)
+# Kiorly patient web: UX pass (3 Dec 2026)
 
-Scope: the Kiorex patient web (`kiorex-platform/apps/web`) and the Passport hosted pages (`kiorex-account/apps/passport-ui`). The ops console and its SEO settings belong to other sessions and were not touched. Commits: kiorex-platform `32b5d026`, kiorex-account `529738f`. Nothing deployed.
+Scope: the Kiorly patient web (`kiorex-platform/apps/web`) and the Passport hosted pages (`kiorex-account/apps/passport-ui`). The ops console and its SEO settings belong to other sessions and were not touched. Commits: kiorex-platform `32b5d026`, kiorex-account `529738f`. Nothing deployed.
 
 ## How it was measured
 

@@ -1,4 +1,4 @@
-# First-read prompt for any AI agent joining Kiorex and Kiorly
+# First-read prompt for any AI agent joining Kiorly and Kiorly
 
 Paste this as the first message, or attach this file. Updated 7 Dec 2026 (GitHub Actions owns every live AWS deploy — Clinic **Deploy to AWS**, products **Deploy to kx-test**; see `_docs/environments/GITHUB_ACTIONS_KX_TEST_DEPLOY.md`). Workspace root on the founder's machine: `/Users/shall/Documents/Peraonal/Work/kiorex-v2/` (repo `kiorex-workspace`).
 
@@ -15,7 +15,7 @@ You are joining a long-running healthcare-ecosystem build for the founder (Moham
 7. `_docs/guides/AGENT_WORKING_METHOD.md` (worktrees, private databases, push hooks).
 8. `_docs/onboarding/CHECKPOINT_2026-12-04.md` (latest provider-onboarding / E09 checkpoint: engines 0.13.4, what is BUILT vs human-gated). Also `_docs/onboarding/IMPLEMENTATION_TRACKER.json` and `PROMPT_TO_PRODUCT_MAP_2026-12-04.md`.
 
-Products today: Kiorly Clinic (Nurse edition, Physiotherapy pack), Pharmacy, Lab, Radiology (`kiorly-radiology`, **public** since 8 Dec), Dental (`kiorly-dental`, public), the Kiorly staff app; Kiorex marketplace and patient app, Kiorex Passport (one identity for all six Kiorly products), Kiorly Pay. Current programme: make Dental, Radiology, Pharmacy, Nurse and Physiotherapy world-class, shared-first (handoff section 9, rules 11-16; status in section 11 and `_docs/verticals/gap-table.json`). Before touching feedback, patient trust, flags, migrations or CI, read handoff rules 14-16 and the migration-naming and CI notes in section 2. Nothing is 'done' without the evidence label and the commit.
+Products today: Kiorly Clinic (Nurse edition, Physiotherapy pack), Pharmacy, Lab, Radiology (`kiorly-radiology`, **public** since 8 Dec), Dental (`kiorly-dental`, public), the Kiorly staff app; Kiorly marketplace and patient app, Kiorly Passport (one identity for all six Kiorly products), Kiorly Pay. Current programme: make Dental, Radiology, Pharmacy, Nurse and Physiotherapy world-class, shared-first (handoff section 9, rules 11-16; status in section 11 and `_docs/verticals/gap-table.json`). Before touching feedback, patient trust, flags, migrations or CI, read handoff rules 14-16 and the migration-naming and CI notes in section 2. Nothing is 'done' without the evidence label and the commit.
 
 ## Rules you must follow (full list in handoff section 9)
 - Evidence first: code, tests and commits beat READMEs and diagrams. Use the labels PLANNED, BUILT, FIXTURE_TESTED, SIMULATED, LOCAL_E2E_TESTED, DEPLOYED, SIGNED_IN_VERIFIED, ENABLED, UNVERIFIED, BLOCKED, NOT_APPLICABLE. If you did not prove it, write UNVERIFIED. Never write "complete".

@@ -10,11 +10,11 @@ Source: code + docs review 6 Dec 2026; explore agents; `_docs/identity/PATIENT_I
 | Area | Verdict |
 |---|---|
 | Local patient registration (care) | **COMPLETE** (Clinic); **PARTIAL** other verticals |
-| Consent-based **Kiorex marketplace** invitation after Kiorly registration (Modes A–D) | **MISSING** as a shared product capability (engine scaffold ADR-110 started 6 Dec) |
+| Consent-based **Kiorly marketplace** invitation after Kiorly registration (Modes A–D) | **MISSING** as a shared product capability (engine scaffold ADR-110 started 6 Dec) |
 | Forced / silent marketplace account creation | **N/A / correctly absent** |
-| Kiorly independence from Kiorex | **COMPLETE** for essential care paths (UNVERIFIED for every edge) |
-| Identity matching / duplicate prevention (tenant-local) | **PARTIAL → COMPLETE-ish** via `@kiorex/patient-identity` + Clinic (FIXTURE_TESTED) |
-| Federated KiorlyPatientLink + MARKETPLACE_SHARING | **PARTIAL** (Clinic emit + Kiorex consume ADR-102; not all verticals) |
+| Kiorly independence from Kiorly | **COMPLETE** for essential care paths (UNVERIFIED for every edge) |
+| Identity matching / duplicate prevention (tenant-local) | **PARTIAL → COMPLETE-ish** via `@kiorly/patient-identity` + Clinic (FIXTURE_TESTED) |
+| Federated KiorlyPatientLink + MARKETPLACE_SHARING | **PARTIAL** (Clinic emit + Kiorly consume ADR-102; not all verticals) |
 | Growth booking attribution | **PARTIAL** (exists; not the registration-invite funnel) |
 | Pilot-ready automated acquisition | **BLOCKED** (missing P0 wiring + counsel + flags) |
 
@@ -28,8 +28,8 @@ Source: code + docs review 6 Dec 2026; explore agents; `_docs/identity/PATIENT_I
 | `@kiorex/patient-identity` matcher / NID / tokens | PARTIAL | Public repo; FIXTURE_TESTED; OCR/speech not production |
 | Clinic registration invites (WhatsApp/SMS/email) | PARTIAL | `registration-invites.service.ts` → **clinic** `/register/:token`, not Kiorex activation |
 | Clinic QR self-registration | PARTIAL | Registration links + public page; key secrets / launch gates |
-| Kiorex Health Passport | PARTIAL | Platform issue/redeem; provider scan X; flag gated |
-| MARKETPLACE_SHARING consent grant/revoke | PARTIAL | Clinic outbox + Kiorex `identity-link-events.service.ts` (ADR-102); G-P0-02 historically contested — Clinic e2e claims emit |
+| Kiorly Health Passport | PARTIAL | Platform issue/redeem; provider scan X; flag gated |
+| MARKETPLACE_SHARING consent grant/revoke | PARTIAL | Clinic outbox + Kiorly `identity-link-events.service.ts` (ADR-102); G-P0-02 historically contested — Clinic e2e claims emit |
 | Invitation permission UI for marketplace | MISSING | No Mode C permission capture on staff register |
 | Secure Kiorex activation token / landing | MISSING | Deep-link `/invite/<providerCode>` is growth provider invite, not patient activation from Kiorly chart |
 | Async invitation via MessagingHub | NOT INTEGRATED | Hub exists (ADR-101); no marketplace-activation purpose wired |
@@ -56,7 +56,7 @@ Source: code + docs review 6 Dec 2026; explore agents; `_docs/identity/PATIENT_I
 
 | Concern | Owner | Action |
 |---|---|---|
-| Match / NID / blind index | `@kiorex/patient-identity` | Reuse |
+| Match / NID / blind index | `@kiorly/patient-identity` | Reuse |
 | Consent check/ledger primitive | `@kiorex/engines` `consent` | Reuse + purpose codes in acquisition engine |
 | Acquisition eligibility + FSM | `@kiorex/engines` `patientMarketplaceAcquisition` | **NEW (ADR-110)** |
 | Messaging | MessagingHub / product outbox | Reuse |
@@ -69,14 +69,14 @@ Source: code + docs review 6 Dec 2026; explore agents; `_docs/identity/PATIENT_I
 
 1. Pure engine + tests (done 6 Dec, FIXTURE_TESTED when `platform` tests green).
 2. Contracts: launch-locked flags + event schemas (additive).
-3. Clinic adapter: evaluate eligibility after register (no-op when OFF); durable invitation table; permission UI; async invite via hub; activation landing on Kiorex.
+3. Clinic adapter: evaluate eligibility after register (no-op when OFF); durable invitation table; permission UI; async invite via hub; activation landing on Kiorly.
 4. Kiorex: redeem activation token → OTP → consent → create or link → attribution.
 5. Roll same contracts to Pharmacy → Lab → Radiology → Dental → Nurse edition.
 6. E2E matrix (§24) on private stack; never real patients.
 
 ## Explicit non-goals for P0
 
-- Auto-create Kiorex accounts on register.
+- Auto-create Kiorly accounts on register.
 - Bulk historical invites.
 - AI auto-consent or auto-merge.
 - Competitor cross-sell from originating provider charts.
