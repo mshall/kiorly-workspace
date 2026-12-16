@@ -202,6 +202,15 @@ function checkAll(reg) {
     for (const e of s.envs) if (!envIds.includes(e)) err(`service ${s.id}: unknown env ${e}`);
     if (s.alias_of && !svc.has(s.alias_of)) err(`service ${s.id}: alias_of ${s.alias_of} unknown`);
     if (s.exposure === "internal" || s.exposure === "gateway-only") { if (s.dns !== "none") err(`service ${s.id}: ${s.exposure} services must have dns: none (no public record)`); }
+    // env_by_env (16 Dec 2026): per-environment opt-in switches, TEST ONLY. Boolean strings for CONTROL_CENTER_*_ENABLED keys; refused for any environment except test.
+    for (const [envId, kv] of Object.entries(s.env_by_env ?? {})) {
+      if (envId !== "test") err(`service ${s.id}: env_by_env is allowed for test only (found ${envId}); pilot, prod and staging keep the code defaults`);
+      for (const [k, v] of Object.entries(kv ?? {})) {
+        if (!/^CONTROL_CENTER_[A-Z0-9_]+_ENABLED$/.test(k)) err(`service ${s.id}: env_by_env ${envId} key ${k} must be a CONTROL_CENTER_*_ENABLED switch`);
+        if (v !== "true" && v !== "false") err(`service ${s.id}: env_by_env ${envId} ${k} must be "true" or "false"`);
+        if (s.env && k in s.env) err(`service ${s.id}: env_by_env ${envId} ${k} duplicates a key of env`);
+      }
+    }
     for (const [k, v] of Object.entries(s.env ?? {})) {
       if (/^https?:\/\//.test(v) || /\b[a-z0-9-]+\.(com|link)\b/.test(v)) err(`service ${s.id}: env ${k} contains a literal host, use a template`);
       for (const m of v.matchAll(/\{(url|host):([a-z0-9.\-]+)\}/g)) if (!svc.has(m[2])) err(`service ${s.id}: env ${k} references unknown service ${m[2]}`);
@@ -310,8 +319,9 @@ function main() {
     else if (emit === "env") {
       for (const s of reg.services) {
         if (val("--service") && s.id !== val("--service")) continue;
-        if (!s.env || !s.envs.includes(env)) continue;
-        for (const [k, v] of Object.entries(s.env)) console.log(`${s.id}\t${k}=${resolveTemplate(reg, v, env).replace("{cors}", corsFor(reg, s.id, env).join(","))}`);
+        if ((!s.env && !s.env_by_env?.[env]) || !s.envs.includes(env)) continue;
+        for (const [k, v] of Object.entries(s.env ?? {})) console.log(`${s.id}\t${k}=${resolveTemplate(reg, v, env).replace("{cors}", corsFor(reg, s.id, env).join(","))}`);
+        for (const [k, v] of Object.entries(s.env_by_env?.[env] ?? {})) console.log(`${s.id}\t${k}=${v}`);
       }
     } else { console.error(`unknown --emit ${emit}`); process.exit(2); }
   }
