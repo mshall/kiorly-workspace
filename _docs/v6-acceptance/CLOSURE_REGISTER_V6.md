@@ -47,6 +47,17 @@ per-run records; this register links to it.
 
 **Checkpoint 3 (16 Dec 2026 ~05:40 Asia/Dubai):** workspace PR #203 merged as `8a5ad25a`; workspace main architecture run 49694406199 SUCCESS. Clinic #242/#243/#244 merged; Deploy to AWS run 49692360015 on `d65e1e59` in progress. Clinic #245 (S01 atomic patient/appointment quotas) opened and watcher started. V7 registers + C mapping + C08 capability register are now on workspace main.
 
+## Durable queue (after the active V6-V8 work)
+
+| Position | Item | Status | Pointer |
+|---|---|---|---|
+| 1 | V6 Enterprise implementation | EXECUTING | this register; `_docs/v6-acceptance/` |
+| 2 | V7 Commercial automation | EXECUTING | `_docs/v7-acceptance/` |
+| 3 | V8 Business Balance, top-ups, affordable plan selection and prepaid renewal | EXECUTING | `_docs/v8-acceptance/` |
+| 4 | V9 Healthcare Enterprise Product Depth & Business Operating System | **QUEUED - NEXT AFTER V6 + V7 + V8; NOT STARTED** | `_docs/v9-acceptance/V9_QUEUE_ENTRY.md`, `V9_QUEUE.json` |
+
+Rule: do not begin V9 edits, branches, schema changes, test deployments or merges while V6, V7 or V8 is still executing. Read the prior final handovers, release manifests and unresolved lists first; external blockers from a prior run stay open. V9 adds CL/PH/LB/RA/DE/NU/OP/CR/WF/GV/BI/UX IDs and D01-D24; the 82 inherited E/X/S/B/T scenarios remain requirements, not a pass count. No automatic scheduling is claimed.
+
 ## 1. Release evidence, baseline and safety (P0)
 
 | ID | Requirement | Repro / finding | Owner repo | Risk | Dependency | Change | Acceptance check | Evidence / PR | Deployed SHA | Status | Next action |
