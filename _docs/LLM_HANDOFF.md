@@ -201,6 +201,8 @@ P0 (reconciled 8 Dec 2026 in Final Product Depth): **G-P0-01 / G-P0-02 / G-P0-03
 
 ## 12. Decisions and sessions log (newest first; details in the files named)
 
+- **16 Dec 2026 — Clinic #249 merged (S02 storage measurement).** `8a506dba` ([skip ci], no deploy). Free Forever measureUsage reads Tenant.storageBytesUsed (rounded up to MB) and reports storage_mb instead of 0/unmeasured; adds 2 node tests (exact 250 MB; 1 byte over → 251; unmeasured cleared) → free-forever node 14/14. Quota enforcement (atomic reserve/finalize/delete at the 250 MB cap, checksum dedupe, expiry) still OPEN.
+
 - **16 Dec 2026 — Clinic #248 merged (S07 ambiguous-terminal retry guard).** `64057f82` ([skip ci], no deploy). `terminal-retry-guard.core`: APPROVED is final; PENDING/UNKNOWN require inquiry by the stable dispatch reference and never retry; only definitive DECLINED/NO_EFFECT/CANCELLED_BEFORE_DISPATCH or an authoritative inquiry answer permits a new attempt on a fresh reference. 7 node tests → 14/14 with the dispatch guard suite. Still no gateway/provider runtime wiring; real one-debit sandbox proof pending.
 
 - **16 Dec 2026 (V17–V19 master prompt + Templates.zip received; queued, not started).** One successor job `V17-V19` at queue position 11, dependsOn V6–V14 + V15-V16. Prompt preserved at `_docs/v17-v19-acceptance/V17_V18_V19_MASTER_PROMPT.txt` (64,098 bytes, sha256 addd4f75...); Templates.zip sha256 738b15f... (10,763,319 bytes, 92 entries, hash matches prompt Annex B), durable copy at `kx-depth/v17-v19-attachments/Templates.zip`, queue entry `V17_V18_V19_QUEUE_ENTRY.md`. Founder confirmed ownership of the templates and directed direct implementation (16 Dec 2026). No V17–V19 implementation while earlier queue runs; V17 → V18 → V19 strictly in sequence.
