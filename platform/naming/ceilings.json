@@ -78,12 +78,12 @@
   "kiorex-account": {
     "infra-name": 83,
     "package": 0,
-    "domain": 41,
+    "domain": 91,
     "brand-text": 76,
     "code-identifier": 3,
     "env": 25,
     "header": 1,
-    "flag-or-contract-id": 13
+    "flag-or-contract-id": 16
   },
   "kiorly": {
     "code-identifier": 5,
@@ -110,7 +110,7 @@
     "infra-name": 0,
     "brand-text": 1629,
     "package": 20,
-    "domain": 515,
+    "domain": 591,
     "env": 337,
     "code-identifier": 106,
     "flag-or-contract-id": 527,

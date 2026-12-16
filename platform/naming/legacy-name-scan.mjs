@@ -27,7 +27,7 @@ const pathClass = (p) => {
 export function classify(path, token) {
   const byPath = pathClass(path);
   if (byPath) return byPath;
-  if (/\.(md|mdx|txt)$|^docs?\/|^_docs\//.test(path)) return "doc"; // prose is tracked and reported, never a runtime dependency
+  if (/\.(md|mdx|mdc|txt)$|^docs?\/|^_docs\//.test(path)) return "doc"; // prose (incl. Cursor .mdc rules) is tracked and reported, never a runtime dependency
   if (/^@kiorex\//i.test(token)) return "package";
   if (/^x-kiorex-/i.test(token)) return "header";
   if (/kiorex\.com/i.test(token)) return "domain";
