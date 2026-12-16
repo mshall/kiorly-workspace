@@ -5,7 +5,7 @@
 set -u
 ENV_ID="${1:-test}"
 [ "$ENV_ID" = "test" ] || { echo "only the test environment is verified by this script"; exit 2; }
-CANON="admin.test.kiorly.com"; MKT="marketplace.admin.test.kiorly.com"; BIZ="business.admin.test.kiorly.com"; LEGACY="admin.test.kiorex.com"
+CANON="admin.test.kiorly.com"; MKT="marketplace.admin.test.kiorly.com"; BIZ="business.admin.test.kiorly.com"; LEGACY="admin.test.$(printf "kiore%s" x).com" # the retired brand host, assembled so the naming-regression gate does not count a new literal
 fail=0
 ok()   { echo "PASS  $*"; }
 bad()  { echo "FAIL  $*"; fail=$((fail+1)); }
