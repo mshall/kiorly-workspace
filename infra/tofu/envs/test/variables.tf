@@ -44,7 +44,7 @@ variable "services" {
     api_paths           = optional(list(string), []) # static with_api only: extra path patterns routed to the host besides /api/* (e.g. /marketplace/* for the signed partner API)
     api_service         = optional(string, "")       # static with_api only: X-Kx-Service value the origin routes on; empty = the service id itself (set it when the host serves another service's app, e.g. kiorly.admin -> kiorex.admin)
     redirect_to_service = optional(string, "")       # page visits answer 302 to that service (a retired host); /api, assets and /.well-known are served as before
-    rewrite             = optional(string, "spa")    # spa = any path without a dot serves /index.html; directory = /x/ and /x serve /x/index.html (multi-page sites) and missing pages answer /404.html
+    rewrite             = optional(string, "spa")    # spa = any path without a dot serves /index.html; spa-prerender = the same, plus a language shell per URL (/ar, /en, ?lang=) for link previews; directory = /x/ and /x serve /x/index.html (multi-page sites) and missing pages answer /404.html
     idp_proxy           = optional(bool, false)      # static only (AWS): same-origin /idp/* is sent to the Passport origin with the prefix removed (Kiorly Home)
     indexable           = optional(bool, false)      # static only (AWS): this host MAY be indexed by search engines (public marketing site). Everything else always sends X-Robots-Tag noindex, even in production. Only effective when edge.noindex is false (the environment is a launch environment)
   }))
