@@ -201,6 +201,8 @@ P0 (reconciled 8 Dec 2026 in Final Product Depth): **G-P0-01 / G-P0-02 / G-P0-03
 
 ## 12. Decisions and sessions log (newest first; details in the files named)
 
+- **16 Dec 2026 — Clinic #251 merged (S02 crop byte delta).** `9bb6dc95` ([skip ci], no deploy). `cropDocument` and `cropEncounterDocumentForPatient` now enforce the storage byte delta quota and adjust Tenant.storageBytesUsed inside the same transaction (previously the crop replaced the blob/size without accounting). Wiring node test 2/2. Still open: national-ID/encounter attach paths, other uploads, checksum dedupe, expiry/reconcile.
+
 - **16 Dec 2026 — Clinic #250 merged (S02 storage cap enforced in upload tx).** `e9ec7cd8` ([skip ci], no deploy). `assertCanStoreBytes` enforces the 250 MB `storage_mb` entitlement byte-exactly under the shared tenant quota lock; `attachDocument` runs quota check + patientDocument insert + byte increment in one transaction and deletes the uploaded blob if refused. 4 new node tests → free-forever node 18/18. Remaining S02: other upload paths, checksum dedupe, expiry/reconcile.
 
 - **16 Dec 2026 — Clinic #249 merged (S02 storage measurement).** `8a506dba` ([skip ci], no deploy). Free Forever measureUsage reads Tenant.storageBytesUsed (rounded up to MB) and reports storage_mb instead of 0/unmeasured; adds 2 node tests (exact 250 MB; 1 byte over → 251; unmeasured cleared) → free-forever node 14/14. Quota enforcement (atomic reserve/finalize/delete at the 250 MB cap, checksum dedupe, expiry) still OPEN.
