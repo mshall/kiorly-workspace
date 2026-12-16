@@ -20,7 +20,7 @@ Counts are uploads.put call sites (grep, 16 Dec 2026):
 | front-desk/front-desk.service.ts | 1 | 0 |
 | ~~expenses/expenses.service.ts~~ metered by #260 (proofSizeBytes) | 1 | 1 |
 | clinician-verification/clinician-verification.service.ts | 1 | 0 |
-| clinical/clinical-orders.service.ts | 1 | 0 |
+| ~~clinical/clinical-orders.service.ts~~ metered by #264 (resultsPdfSizeBytes) | 1 | 1 |
 | billing-platform/kiorly-billing-payments.controller.ts | 1 | 0 |
 | auth/auth.service.ts | 1 | 0 |
 | admin/data-explorer/org-backup.service.ts | 1 | 0 |
@@ -43,3 +43,6 @@ with a deletion credit; then thumbnail credit, dedupe, expiry, reconcile.
 
 
 **Update (checkpoint 24):** expenses.service proof uploads are now metered (Expense.proofSizeBytes + quota delta, #260) — remaining unmetered = 11 files.
+
+**Update (checkpoint 24):** expenses.service metered (#260); remaining unmetered = 11 files.
+**Update (checkpoint 25):** clinical-orders.service results PDF metered (#264); remaining unmetered = 10 files.
