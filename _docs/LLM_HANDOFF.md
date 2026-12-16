@@ -201,6 +201,8 @@ P0 (reconciled 8 Dec 2026 in Final Product Depth): **G-P0-01 / G-P0-02 / G-P0-03
 
 ## 12. Decisions and sessions log (newest first; details in the files named)
 
+- **16 Dec 2026 — Clinic #254 merged (S02 delete credit).** `d852ff47` ([skip ci], no deploy). encounters.removeDocument and patients.removeEncounterDocumentForPatient now subtract doc.sizeBytes from Tenant.storageBytesUsed after delete (uploads billed since #252 had never been credited back). Wiring node 5/5. Remaining: checksum dedupe, expiry/reconcile, concurrent proof.
+
 - **16 Dec 2026 — Clinic #253 merged (S02 national-ID document accounting).** `d1ae0ea7` ([skip ci], no deploy). Patient.nationalIdDocSizeBytes + migration; national-ID upload/replacement enforces the storage quota for its byte delta and adjusts the gauge inside the transaction; replaced blob deleted. Wiring node 4/4. Remaining: checksum dedupe, expiry/reconcile, concurrent proof, other upload sites.
 
 - **16 Dec 2026 — Clinic #252 merged (S02 encounter upload quota).** `1407da54` ([skip ci], no deploy). EncountersService.uploadDocument (with optional FreeForever injection) checks assertCanStoreBytes and runs insert + byte increment in one transaction. Wiring node 3/3. Remaining: national-ID upload accounting, other uploads, checksum dedupe, expiry/reconcile.
