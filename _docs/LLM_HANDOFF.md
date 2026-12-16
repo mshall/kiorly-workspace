@@ -201,6 +201,8 @@ P0 (reconciled 8 Dec 2026 in Final Product Depth): **G-P0-01 / G-P0-02 / G-P0-03
 
 ## 12. Decisions and sessions log (newest first; details in the files named)
 
+- **16 Dec 2026 (V11 prompt received; queued, not started).** V11 recorded once in the durable queue immediately after V10, dependent on V6–V10: full prompt preserved in `_docs/v11-acceptance/V11_PROMPT.md`; queue pointer in `_docs/v9-acceptance/V9_QUEUE.json` (position 6) and the active closure register. No V11 edits, PRs or deployments while any earlier stream is active or queued. V11 covers Kiorly Pay financial infrastructure (FIN01–FIN18, M01–M36) and reconciles 138 inherited E/X/S/B/T/D/Q scenario families; no automatic scheduling is claimed.
+
 - **16 Dec 2026 — Clinic #245 merged (S01 atomic quotas).** `bae481a2` merged with `[skip ci]` after CI green (no deploy triggered); patient and appointment quotas are checked inside the creating transaction under a tenant advisory lock. Remaining S01: staff/branch/seat entitlement-limit atomicity and the wider reschedule/import/bulk-edit/time-zone matrix. V10 queued behind V6–V9 (`c6b5897b`; full prompt preserved).
 
 - **16 Dec 2026 (V10 order received; queued, not started).** V10 recorded once in the durable queue behind V6, V7, V8 and V9. The full prompt is preserved in `_docs/v10-acceptance/V10_PROMPT.md`; the queue pointer is in `_docs/v9-acceptance/V9_QUEUE.json` and the active closure register. No V10 edits, migrations, PRs or deployments while any earlier stream is running or queued. V10 depends on all four; start only after reading their final results, risks, deployed versions and registers. No automatic scheduling is claimed.
