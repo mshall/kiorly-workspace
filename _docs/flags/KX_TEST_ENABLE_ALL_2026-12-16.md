@@ -324,3 +324,5 @@ Clinic flags (requested: clinic.free_forever_v1, clinic.overpayment_policy_v1, c
 | kiorly-radiology | `radiology.structured_reporting` | ON | not served by platform list (product snapshot; UNVERIFIED) | unchanged (product snapshot) | NOT_IN_PLATFORM_LIST | default ON unless launch-locked; effective value UNVERIFIED (no read access) |
 | kiorly-radiology | `radiology.teleradiology` | OFF (launch-locked) | not served by platform list (product snapshot; UNVERIFIED) | unchanged (product snapshot) | NOT_IN_PLATFORM_LIST | default ON unless launch-locked; effective value UNVERIFIED (no read access) |
 | kiorly-radiology | `radiology.waitlist` | ON | not served by platform list (product snapshot; UNVERIFIED) | unchanged (product snapshot) | NOT_IN_PLATFORM_LIST | default ON unless launch-locked; effective value UNVERIFIED (no read access) |
+
+Deploy: no workflow change. The next kx-test release (any product Deploy to kx-test run) reads this registry from workspace main and renders the values into the platform env file.
