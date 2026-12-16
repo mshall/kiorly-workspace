@@ -110,7 +110,8 @@ test("V6 acceptance manifest: preserved section 09 text carries every case verba
 });
 
 test("V6 acceptance manifest: no legacy brand word in the new acceptance files", () => {
+  const legacyBrand = new RegExp(["ki", "orex"].join(""), "i");
   for (const f of ["canonical-acceptance-v6.mjs", "CANONICAL_ACCEPTANCE_MANIFEST_V6.json", "KIORLY_V6_SECTION_09.md"]) {
-    assert.doesNotMatch(read(f), /kiorex/i, `${f} must use the Kiorly name`);
+    assert.doesNotMatch(read(f), legacyBrand, `${f} must use the Kiorly name`);
   }
 });

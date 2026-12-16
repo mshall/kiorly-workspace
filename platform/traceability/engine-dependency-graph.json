@@ -4,69 +4,69 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "f3436bcc",
-    "ref": "origin/main",
-    "localHead": "4628c001"
+    "sha": "99b52e85",
+    "ref": "HEAD",
+    "localHead": "99b52e85"
    },
    "kiorex-platform": {
-    "sha": "d23fb128",
-    "ref": "origin/main",
-    "localHead": "6ac88516"
+    "sha": "ce00d363",
+    "ref": "HEAD",
+    "localHead": "ce00d363"
    },
    "kiorly-pharmacy": {
-    "sha": "630688db",
-    "ref": "origin/main",
-    "localHead": "f1568127"
+    "sha": "74c0b4b6",
+    "ref": "HEAD",
+    "localHead": "74c0b4b6"
    },
    "kiorly-lab": {
-    "sha": "a997e533",
-    "ref": "origin/main",
-    "localHead": "c565c90b"
+    "sha": "7fc8e368",
+    "ref": "HEAD",
+    "localHead": "7fc8e368"
    },
    "kiorly-radiology": {
-    "sha": "8377d01d",
-    "ref": "origin/main",
-    "localHead": "4570fcbf"
+    "sha": "36657981",
+    "ref": "HEAD",
+    "localHead": "36657981"
    },
    "kiorly-dental": {
-    "sha": "b6e36658",
-    "ref": "origin/main",
-    "localHead": "1b2a6061"
+    "sha": "339f3f27",
+    "ref": "HEAD",
+    "localHead": "339f3f27"
    },
    "kiorex-account": {
-    "sha": "007627f2",
-    "ref": "origin/main",
-    "localHead": "529738fa"
+    "sha": "f61a1db8",
+    "ref": "HEAD",
+    "localHead": "f61a1db8"
    },
    "kiorex-erx-core": {
-    "sha": "5a36f7db",
-    "ref": "origin/main",
-    "localHead": "5a36f7db"
+    "sha": "ec914967",
+    "ref": "HEAD",
+    "localHead": "ec914967"
    },
    "kiorex-patient-identity": {
-    "sha": "104865c8",
-    "ref": "origin/main",
-    "localHead": "957a246a"
+    "sha": "58615f27",
+    "ref": "HEAD",
+    "localHead": "58615f27"
    },
    "kiorex-pay-contract": {
-    "sha": "2fe92444",
-    "ref": "origin/main",
-    "localHead": "578d8fba"
+    "sha": "050dca2c",
+    "ref": "HEAD",
+    "localHead": "050dca2c"
    },
    "kiorly-staff-app": {
-    "sha": "8b455b9f",
-    "ref": "origin/main",
-    "localHead": "a8e0b649"
+    "sha": "4e35fae7",
+    "ref": "HEAD",
+    "localHead": "4e35fae7"
    },
    "kiorex-contracts": {
-    "sha": "5428e920",
-    "ref": "origin/main",
-    "localHead": "c90fa2c8"
+    "sha": "23d9d5dd",
+    "ref": "HEAD",
+    "localHead": "23d9d5dd"
    },
    "workspace-root": {
-    "sha": "d6b5ef2c",
+    "sha": "8026a8eb",
     "ref": "origin/main",
-    "localHead": "d6b5ef2c"
+    "localHead": "7fb185a5"
    }
   },
   "labels": [
@@ -2330,8 +2330,33 @@
  },
  "cycleNote": "Business workflows interact bidirectionally, so reference-design engine cycles are expected and are NOT package cycles. The gate that matters (and that the fitness check enforces) is zero PACKAGE and MODULE cycles.",
  "packageGraph": {
-  "packages": 44,
+  "packages": 47,
   "runtimeEdges": [
+   {
+    "from": "api",
+    "to": "@kiorly/contracts",
+    "repo": "kiorly-clinic"
+   },
+   {
+    "from": "api",
+    "to": "@kiorly/engines",
+    "repo": "kiorly-clinic"
+   },
+   {
+    "from": "api",
+    "to": "@kiorly/erx-core",
+    "repo": "kiorly-clinic"
+   },
+   {
+    "from": "api",
+    "to": "@kiorly/patient-identity",
+    "repo": "kiorly-clinic"
+   },
+   {
+    "from": "api",
+    "to": "@kiorly/pay-contract",
+    "repo": "kiorly-clinic"
+   },
    {
     "from": "api",
     "to": "@kiorly/field-visit",
@@ -2343,78 +2368,58 @@
     "repo": "kiorly-clinic"
    },
    {
-    "from": "api",
-    "to": "@kiorex/pay-contract",
-    "repo": "kiorly-clinic"
-   },
-   {
-    "from": "api",
-    "to": "@kiorex/erx-core",
-    "repo": "kiorly-clinic"
-   },
-   {
-    "from": "api",
-    "to": "@kiorex/patient-identity",
-    "repo": "kiorly-clinic"
-   },
-   {
-    "from": "api",
-    "to": "@kiorex/engines",
-    "repo": "kiorly-clinic"
-   },
-   {
-    "from": "api",
-    "to": "@kiorex/contracts",
-    "repo": "kiorly-clinic"
-   },
-   {
-    "from": "@kiorex/api",
-    "to": "@kiorex/contracts",
+    "from": "@kiorly/marketplace-api",
+    "to": "@kiorly/contracts",
     "repo": "kiorex-platform"
    },
    {
-    "from": "@kiorex/api",
-    "to": "@kiorex/engines",
+    "from": "@kiorly/marketplace-api",
+    "to": "@kiorly/engines",
     "repo": "kiorex-platform"
    },
    {
-    "from": "@kiorex/api",
-    "to": "@kiorex/erx-core",
+    "from": "@kiorly/marketplace-api",
+    "to": "@kiorly/erx-core",
     "repo": "kiorex-platform"
    },
    {
-    "from": "@kiorex/api",
-    "to": "@kiorex/patient-identity",
+    "from": "@kiorly/marketplace-api",
+    "to": "@kiorly/patient-identity",
     "repo": "kiorex-platform"
    },
    {
-    "from": "@kiorex/api",
-    "to": "@kiorex/pay-contract",
+    "from": "@kiorly/marketplace-api",
+    "to": "@kiorly/pay-contract",
+    "repo": "kiorex-platform"
+   },
+   {
+    "from": "@kiorex/mobile",
+    "to": "@kiorly/mobile-foundation",
     "repo": "kiorex-platform"
    },
    {
     "from": "api",
-    "to": "@kiorex/contracts",
+    "to": "@kiorly/contracts",
     "repo": "kiorly-pharmacy"
    },
    {
     "from": "api",
-    "to": "@kiorex/engines",
+    "to": "@kiorly/engines",
     "repo": "kiorly-pharmacy"
    },
    {
     "from": "api",
-    "to": "@kiorex/erx-core",
+    "to": "@kiorly/erx-core",
     "repo": "kiorly-pharmacy"
    },
    {
     "from": "api",
-    "to": "@kiorex/patient-identity",
+    "to": "@kiorly/patient-identity",
     "repo": "kiorly-pharmacy"
    },
    {
     "from": "api",
-    "to": "@kiorex/pay-contract",
+    "to": "@kiorly/pay-contract",
     "repo": "kiorly-pharmacy"
    },
    {
@@ -2434,22 +2439,22 @@
    },
    {
     "from": "api",
-    "to": "@kiorex/contracts",
+    "to": "@kiorly/contracts",
     "repo": "kiorly-lab"
    },
    {
     "from": "api",
-    "to": "@kiorex/engines",
+    "to": "@kiorly/engines",
     "repo": "kiorly-lab"
    },
    {
     "from": "api",
-    "to": "@kiorex/patient-identity",
+    "to": "@kiorly/patient-identity",
     "repo": "kiorly-lab"
    },
    {
     "from": "api",
-    "to": "@kiorex/pay-contract",
+    "to": "@kiorly/pay-contract",
     "repo": "kiorly-lab"
    },
    {
@@ -2469,22 +2474,22 @@
    },
    {
     "from": "@kiorly/radiology-api",
-    "to": "@kiorex/contracts",
+    "to": "@kiorly/contracts",
     "repo": "kiorly-radiology"
    },
    {
     "from": "@kiorly/radiology-api",
-    "to": "@kiorex/engines",
+    "to": "@kiorly/engines",
     "repo": "kiorly-radiology"
    },
    {
     "from": "@kiorly/radiology-api",
-    "to": "@kiorex/patient-identity",
+    "to": "@kiorly/patient-identity",
     "repo": "kiorly-radiology"
    },
    {
     "from": "@kiorly/radiology-api",
-    "to": "@kiorex/pay-contract",
+    "to": "@kiorly/pay-contract",
     "repo": "kiorly-radiology"
    },
    {
@@ -2519,27 +2524,32 @@
    },
    {
     "from": "@kiorly/dental-api",
-    "to": "@kiorex/contracts",
+    "to": "@kiorly/commerce-kernel",
     "repo": "kiorly-dental"
    },
    {
     "from": "@kiorly/dental-api",
-    "to": "@kiorex/engines",
+    "to": "@kiorly/contracts",
     "repo": "kiorly-dental"
    },
    {
     "from": "@kiorly/dental-api",
-    "to": "@kiorex/erx-core",
+    "to": "@kiorly/engines",
     "repo": "kiorly-dental"
    },
    {
     "from": "@kiorly/dental-api",
-    "to": "@kiorex/patient-identity",
+    "to": "@kiorly/erx-core",
     "repo": "kiorly-dental"
    },
    {
     "from": "@kiorly/dental-api",
-    "to": "@kiorex/pay-contract",
+    "to": "@kiorly/patient-identity",
+    "repo": "kiorly-dental"
+   },
+   {
+    "from": "@kiorly/dental-api",
+    "to": "@kiorly/pay-contract",
     "repo": "kiorly-dental"
    },
    {
@@ -2558,74 +2568,57 @@
     "repo": "kiorly-dental"
    },
    {
-    "from": "@kiorex/dev-idp",
-    "to": "@kiorex/backchannel",
+    "from": "@kiorly/dev-idp",
+    "to": "@kiorly/backchannel",
     "repo": "kiorex-account"
    },
    {
-    "from": "@kiorex/dev-idp",
-    "to": "@kiorex/engines",
+    "from": "@kiorly/dev-idp",
+    "to": "@kiorly/engines",
     "repo": "kiorex-account"
    },
    {
-    "from": "@kiorex/dev-idp",
-    "to": "@kiorex/otp-sender",
+    "from": "@kiorly/dev-idp",
+    "to": "@kiorly/idp-provider",
+    "repo": "kiorex-account"
+   },
+   {
+    "from": "@kiorly/dev-idp",
+    "to": "@kiorly/otp-sender",
+    "repo": "kiorex-account"
+   },
+   {
+    "from": "@kiorly/idp-provider",
+    "to": "@kiorly/otp-sender",
     "repo": "kiorex-account"
    },
    {
     "from": "@kiorly/app",
     "to": "@kiorly/field-visit",
     "repo": "kiorly-staff-app"
+   },
+   {
+    "from": "@kiorly/app",
+    "to": "@kiorly/mobile-foundation",
+    "repo": "kiorly-staff-app"
    }
   ],
   "devEdges": [
    {
     "from": "kiorly-radiology",
-    "to": "@kiorex/engines",
+    "to": "@kiorly/engines",
     "repo": "kiorly-radiology"
    },
    {
     "from": "kiorly-dental",
-    "to": "@kiorex/engines",
+    "to": "@kiorly/engines",
     "repo": "kiorly-dental"
    }
   ],
-  "repoToSharedPackage": [
-   "kiorex-account->@kiorex/backchannel",
-   "kiorex-account->@kiorex/engines",
-   "kiorex-account->@kiorex/otp-sender",
-   "kiorex-platform->@kiorex/contracts",
-   "kiorex-platform->@kiorex/engines",
-   "kiorex-platform->@kiorex/erx-core",
-   "kiorex-platform->@kiorex/patient-identity",
-   "kiorex-platform->@kiorex/pay-contract",
-   "kiorly-clinic->@kiorex/contracts",
-   "kiorly-clinic->@kiorex/engines",
-   "kiorly-clinic->@kiorex/erx-core",
-   "kiorly-clinic->@kiorex/patient-identity",
-   "kiorly-clinic->@kiorex/pay-contract",
-   "kiorly-dental->@kiorex/contracts",
-   "kiorly-dental->@kiorex/engines",
-   "kiorly-dental->@kiorex/erx-core",
-   "kiorly-dental->@kiorex/patient-identity",
-   "kiorly-dental->@kiorex/pay-contract",
-   "kiorly-lab->@kiorex/contracts",
-   "kiorly-lab->@kiorex/engines",
-   "kiorly-lab->@kiorex/patient-identity",
-   "kiorly-lab->@kiorex/pay-contract",
-   "kiorly-pharmacy->@kiorex/contracts",
-   "kiorly-pharmacy->@kiorex/engines",
-   "kiorly-pharmacy->@kiorex/erx-core",
-   "kiorly-pharmacy->@kiorex/patient-identity",
-   "kiorly-pharmacy->@kiorex/pay-contract",
-   "kiorly-radiology->@kiorex/contracts",
-   "kiorly-radiology->@kiorex/engines",
-   "kiorly-radiology->@kiorex/patient-identity",
-   "kiorly-radiology->@kiorex/pay-contract"
-  ],
+  "repoToSharedPackage": [],
   "engineModuleGraph": {
-   "modules": 78,
-   "edges": 138
+   "modules": 154,
+   "edges": 203
   },
   "radiologyFamilyEdges": [
    [

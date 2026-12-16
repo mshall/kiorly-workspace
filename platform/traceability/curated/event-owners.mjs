@@ -11,7 +11,20 @@ export const EVENT_OWNERS = {
   E12: ["AssessmentScored", "VISIT_SUMMARY_SHARED", "RECORD_SHARE_REVOKED", "DentalExamSigned"],
   E13: ["VerticalVisitOutcome", "VerticalBookingHeld", "VerticalBookingHoldResolved", "APPOINTMENT_CONFIRMED", "RESCHEDULED", "CANCELLED_BY_CLINIC", "CANCELLED_BY_PATIENT", "CHECKED_IN", "CHECK_IN_REVERTED", "COMPLETED", "NO_SHOW", "SLOTS_CHANGED", "WAITLIST_OFFER", "WAITLIST_OFFER_CREATED", "WAITLIST_OFFER_EXPIRED", "MARKETPLACE_BOOKING_CONFIRM_TIMEOUT", "RadiologyAppointmentBooked", "RadiologyPatientCheckedIn", "DentalAppointmentStateChanged"],
   E15: ["LabOrderPlaced", "LabOrderIssued", "LabOrderCancelled", "LabOrderSuperseded", "MedicationOrderShared", "RadiologyExaminationStarted", "RadiologyExaminationCompleted", "DentalImagingRequested", "DentalWorkOrderStateChanged"],
-  E16: ["PrescriptionIssued", "PrescriptionCancelled", "PrescriptionSuperseded", "PRESCRIPTION_SHARED", "DispenseCompleted", "DentalPrescriptionIssued", "PrescriptionClarificationRequested", "PrescriptionClarificationAnswered"],
+  E16: ["PrescriptionIssued", "PrescriptionCancelled", "PrescriptionSuperseded", "PRESCRIPTION_SHARED", "DispenseCompleted", "DentalPrescriptionIssued", "PrescriptionClarificationRequested", "PrescriptionClarificationAnswered",
+    // e-Prescription and Digital Trust spec section 34 (contracts 1.85+/1.89.0, BUILT in contracts only): prescription
+    // lifecycle, signing/trust, pharmacy intake, dispensing, fulfilment, refill and national submission all belong to the
+    // Prescription Engine (E16), which owns signing, verify, cancel/supersede and relay.
+    "PrescriptionCreated", "PrescriptionUpdated", "PrescriptionClinicalReviewCompleted", "PrescriptionReadyForSignature",
+    "PrescriptionSignatureRequested", "PrescriptionSignatureCompleted", "PrescriptionSignatureFailed", "PrescriptionShared",
+    "PrescriptionVerified", "PrescriptionVerificationFailed", "PrescriptionRevoked", "PrescriptionExpired",
+    "PharmacyPrescriptionAccepted", "PharmacyPrescriptionRejected", "PharmacistClarificationRequested",
+    "MedicationAvailabilityConfirmed", "MedicationReserved", "MedicationReservationExpired",
+    "MedicationSubstitutionApproved", "MedicationDispensingAuthorized", "MedicationPartiallyDispensed",
+    "MedicationFullyDispensed", "MedicationDispensingCorrected", "MedicationPickupCompleted",
+    "MedicationDeliveryCompleted", "PrescriptionRefillRequested", "PrescriptionRefillAuthorized",
+    "DigitalCertificateExpiring", "DigitalCertificateRevoked", "SigningProviderUnavailable",
+    "NationalPrescriptionSubmissionRequested", "NationalPrescriptionAcknowledged", "NationalPrescriptionRejected"],
   E17: ["LabResultReleased", "ResultReviewed", "LabResultDeliveryHeld", "LabResultDeliveryResolved", "LabReportCorrected", "LabReportRevoked", "LabStructuredResultsShared", "RadiologyReportReleased", "RadiologyReportSigned", "RadiologyReportAmended", "ImagingQualityCheckCompleted"],
   E18: ["ReferralIssued", "RadiologyReferralIssued", "RadiologyReferralCancelled", "RadiologyReferralSuperseded", "RadiologyReferralCreated", "RadiologyReferralVerified"],
   E19: ["FormSubmitted", "PatientConsentUpdated", "PatientConsentGranted", "PatientConsentRevoked", "CommunicationOptOutRecorded", "RadiologyReportShared", "DentalConsentSigned"],
@@ -28,7 +41,7 @@ export const EVENT_OWNERS = {
   E36: ["PrescriptionPharmacyChosen"],
   E37: ["SeoQualityGateFailed", "SeoVitalBudgetBreached"],
   // ADR-101 single communication layer (contracts 1.28.0): the Kiorex MessagingHub is the only sender; Delivered/Failed realise the master prompt E38 candidates NotificationDelivered/NotificationFailed.
-  E38: ["CommunicationRequested", "CommunicationDelivered", "CommunicationRead", "CommunicationFailed"],
+  E38: ["CommunicationRequested", "CommunicationDelivered", "CommunicationRead", "CommunicationFailed", "MedicationReminderScheduled"],
   E39: ["telehealth.session.created", "telehealth.session.started", "telehealth.session.ended", "telehealth.session.missed", "AssistantConversationEscalated"],
   E40: ["AttributionAssigned", "PatientAcquisitionRecorded", "ReferralLinkCreated", "ReferralLinkRevoked", "CampaignCreated", "CampaignStatusChanged", "CampaignBudgetThresholdReached", "CampaignApprovalDecided", "ReferralCodeIssued", "ReferralRelationshipCreated", "ReferralQualified", "ReferralRejected", "RewardIssued", "RewardRedeemed", "RewardReversed", "RewardExpired", "RewardHeld", "LifecycleDecisionRecorded", "ProductAcquisitionFact", "RewardRestored", "GoodwillGranted", "PROVIDER_PROMOTION_UPDATED", "PromotionReviewDecided", "SponsoredDiscountReserved", "SponsoredDiscountDebited", "SponsoredDiscountReleased", "SponsoredDiscountReversed", "CorporateAccountCreated", "CorporateCodeRedeemed", "CorporateLeadReferred", "ExperimentStarted", "ExperimentStopped", "ExperimentConcluded", "ExperimentSrmDetected", "ExperimentShipRequested", "FraudCaseOpened", "FraudCaseResolved", "GrowthJourneyPublished", "GrowthJourneyKilled", "LoyaltyPointsAccrued", "LoyaltyPointsConverted", "PartnershipCodeRedeemed"],
   E41: ["ProviderRatingUpdated", "REVIEW_INVITATION_ELIGIBLE", "REVIEW_REPLY_POSTED"],
