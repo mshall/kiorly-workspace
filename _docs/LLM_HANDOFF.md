@@ -201,6 +201,8 @@ P0 (reconciled 8 Dec 2026 in Final Product Depth): **G-P0-01 / G-P0-02 / G-P0-03
 
 ## 12. Decisions and sessions log (newest first; details in the files named)
 
+- **16 Dec 2026 — S03 partial verification (no product change).** account kiorly-site/src: no legacy-brand hits; price01.test.ts exists with Team annual 15,990 fixture. Local vitest run not available (exit 194 empty). Pharmacy/Lab prices, Dental/Radiology publication, Nursing coverage still unverified; S03 PARTIAL.
+
 - **16 Dec 2026 — Clinic #259 merged (S01 branch-quota concurrency proof).** `2854b011` ([skip ci], no deploy). New real-DB integration test: LITE tenant max_branches=1, three concurrent ClinicsService.create → exactly one clinic. 1/1 local. Wider S01 matrix still open.
 
 - **16 Dec 2026 — Clinic #258 merged (S02 remaining quota gaps).** `c04b4b49` ([skip ci], no deploy). Image-processing branch now checks the positive nextBilled delta (incl. thumbs/orig — #257 only covered PDF); operations.service uploadDocument checks quota with optional FreeForever. Wiring node 9/9. Remaining: checksum dedupe, expiry, reconcile.
