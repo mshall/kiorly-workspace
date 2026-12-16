@@ -5,6 +5,8 @@
 
 ## 1. Consoles and hosts
 
+> SUPERSEDED 16 Dec 2026 by `D-admin-single-origin.md`: one canonical origin (`admin.<env>.kiorly.com`) serves all three workspaces; the table below is the history.
+
 | Host family | Registry id | SPA | Default workspace (target) | OIDC client |
 |---|---|---|---|---|
 | `admin.<env>.kiorex.com` | `kiorex.admin` | apps/ops | Marketplace (+ Global if permitted) | `kiorex-ops` |

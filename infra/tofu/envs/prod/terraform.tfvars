@@ -18,6 +18,14 @@ services = {
   "kiorly.labs"        = { type = "static", with_api = true }
 }
 
+# D-admin-single-origin, PREPARED ONLY (16 Dec 2026). Nothing here is applied or activated for prod. Canonical origin: admin.kiorly.com (registry service kiorly.admin);
+# aliases marketplace.admin.kiorly.com -> /marketplace and business.admin.kiorly.com -> /business. The alias module is AWS only (CloudFront Function); a Huawei CDN equivalent is a founder decision
+# (NEEDS_FOUNDER) and enabling this on a Huawei environment fails the admin_alias_needs_canonical_host check on purpose. Add the kiorly.admin service and set enabled = true only together with that decision.
+admin_alias_redirect = {
+  enabled = false
+  aliases = { marketplace = "/marketplace", business = "/business" }
+}
+
 images    = ["platform", "passport", "pharmacy-api", "lab-api"]
 databases = ["platform", "passport", "pharmacy", "lab"]
 

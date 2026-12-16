@@ -17,6 +17,12 @@ services = {
   "kiorly.labs"        = { type = "static", with_api = true }
 }
 
+# D-admin-single-origin, PREPARED ONLY: see envs/prod/terraform.tfvars. Not enabled for pilot.
+admin_alias_redirect = {
+  enabled = false
+  aliases = { marketplace = "/marketplace", business = "/business" }
+}
+
 images    = ["platform", "passport", "pharmacy-api", "lab-api"]
 databases = ["platform", "passport", "pharmacy", "lab"]
 

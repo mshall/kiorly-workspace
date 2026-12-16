@@ -7,7 +7,7 @@
 | Capability | Location | Classification |
 |---|---|---|
 | Single admin SPA | `kiorly-marketplace/apps/ops` (`@kiorly/admin-web`) | REUSE → ENHANCE (workspaces) |
-| Dual host edition | `edition.ts` + registry `kiorex.admin` / `kiorly.admin` | REUSE → ENHANCE (workspace switcher) |
+| Dual host edition | `edition.ts` + registry `kiorex.admin` / `kiorly.admin` | SUPERSEDED 16 Dec 2026: single canonical origin + entry routes (`D-admin-single-origin`); edition kept only as rollback |
 | Internal role matrix | `apps/api/src/auth/internal-roles.ts` + ops `roleAccess.ts` | REUSE → REFACTOR (productScope) |
 | ADR-062 brand split | `kiorly-roles.ts`, FORBIDDEN_MIXED_ROLES | REUSE |
 | Drift tests | `internal-roles.int.spec.ts`, `ops-role-matrix.int.spec.ts`, `kiorly-roles.int.spec.ts` | REUSE → ENHANCE |

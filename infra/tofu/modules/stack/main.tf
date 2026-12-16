@@ -346,6 +346,29 @@ module "cdn_api_edge_huawei" {
   region                = var.region
 }
 
+# ---------------------------------------------------------------- admin alias hosts (D-admin-single-origin): redirect-only, one distribution, one edge function, own certificate
+module "admin_alias_redirect_aws" {
+  count          = local.is_aws && var.admin_alias_redirect.enabled && var.enable_custom_domains ? 1 : 0
+  source         = "../admin_alias_redirect/aws"
+  name_prefix    = local.prefix
+  tags           = local.all_tags
+  canonical_fqdn = local.hosts["kiorly.admin"].fqdn
+  zone_id        = module.dns_zone_aws[0].zone_ids[local.hosts["kiorly.admin"].domain_key]
+  aliases        = var.admin_alias_redirect.aliases
+  price_class    = var.edge.price_class
+  web_acl_arn    = local.waf_acl_arn
+  providers = {
+    aws           = aws
+    aws.us_east_1 = aws.us_east_1
+  }
+}
+check "admin_alias_needs_canonical_host" {
+  assert {
+    condition     = !var.admin_alias_redirect.enabled || (contains(keys(var.services), "kiorly.admin") && var.enable_custom_domains && local.is_aws)
+    error_message = "admin_alias_redirect.enabled needs provider aws, enable_custom_domains = true and the kiorly.admin service (the canonical admin origin)."
+  }
+}
+
 # ---------------------------------------------------------------- CDN: static web apps (+ same-origin /api/*)
 module "static_site_aws" {
   count                 = local.is_aws ? 1 : 0

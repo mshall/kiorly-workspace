@@ -38,7 +38,7 @@ flowchart TB
 | Domain SoR | Clinic, Pharmacy, Lab, Radiology, Dental | Clinical logic stays in products |
 | Docs / registry | `kiorly-workspace` | Hosts, ADRs, handoff |
 
-Hosts (registry): `admin.<env>.kiorly.com` (Business default), marketplace admin host family (marketplace default). Preferred long-term brand: **admin.kiorly.com** for the unified Control Center entry; edition/workspace from claims + switcher.
+Hosts (registry): ONE canonical admin origin per environment, `admin.<env>.kiorly.com` (production `admin.kiorly.com`, prepared only), with stable entry routes `/global`, `/marketplace`, `/business`; `marketplace.admin.<env>.kiorly.com` and `business.admin.<env>.kiorly.com` are redirect-only aliases (302, no session). The workspace comes from the route and the claims; the host never decides authority. Decision: `_docs/depth-master/decisions/D-admin-single-origin.md` (supersedes the multi-origin addendum).
 
 ## 3. Workspaces
 

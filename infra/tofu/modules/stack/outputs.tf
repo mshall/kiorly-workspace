@@ -39,3 +39,7 @@ output "erx_signing_config_for_clinic" {
   description = "Environment values the Clinic needs once a human has applied the eRx signing key (empty while erx_signing.enabled is false)."
   value       = var.erx_signing.enabled ? (local.is_aws ? module.erx_signing_kms_aws[0].config_for_clinic : module.erx_signing_kms_huawei[0].config_for_clinic) : {}
 }
+output "admin_alias_redirect" {
+  description = "Redirect-only admin alias hosts (null while admin_alias_redirect.enabled is false)."
+  value       = one([for m in module.admin_alias_redirect_aws : { hosts = m.alias_hosts, certificate_names = m.certificate_names, distribution_id = m.distribution_id }])
+}

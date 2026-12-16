@@ -10,3 +10,4 @@ output "deploy" { value = module.stack.deploy }
 output "budget_note" { value = module.stack.budget_note }
 output "clinic_reference" { value = module.stack.clinic_reference }
 output "legacy_hosts" { value = module.stack.legacy_hosts }
+output "admin_alias_redirect" { value = module.stack.admin_alias_redirect }
