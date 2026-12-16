@@ -302,3 +302,66 @@ Statuses are mapping-first: `MAPPING_REQUIRED` means the owning service, contrac
 | B24 | Hosted renewal on provider sandbox | NOT_STARTED | Account/Kiorly Pay (C01/C08/C17) | hosted sandbox run; requires sandbox evidence |
 
 Priority order from the addendum: C01, C02, C07, C08, C17 first (with minimum ledger + entitlement wiring); then C03–C06, C10, C14, C15; then C09, C11–C13, C16, C18. Keep V6 items moving while V7 dependencies resolve.
+
+## 10. V8 addendum — Kiorly Business Balance, top-ups, affordable plan selection and prepaid renewal
+
+Appended at the V6/V7 checkpoint (16 Dec 2026). V6 E01–E20/X01–X08 and V7 C01–C18/B01–B24 are preserved unchanged; V8 results are separate.
+Machine-readable registers: [V8_P_REGISTER.json](./v8-acceptance/V8_P_REGISTER.json) and [V8_T_REGISTER.json](./v8-acceptance/V8_T_REGISTER.json).
+All P entries start `MAPPING_REQUIRED`, T entries `NOT_STARTED`. No Business Balance is live; live operation stays blocked pending legal, provider, tax and finance reviews.
+
+### P01–P10 capabilities
+
+| ID | Capability | Status | Owner area | Dependency | Next action |
+|---|---|---|---|---|---|
+| P01 | Business Balance | MAPPING_REQUIRED | Kiorly Pay (marketplace) + shared/product ledgers + finance | P09; V7 C17; legal/finance/provider reviews (founder). | Map every ledger writer and define the Business Balance account/lot contract. |
+| P02 | Funding and plan choice | MAPPING_REQUIRED | Kiorly for Business site (Account) + product checkout + Kiorly Pay | V7 C05/C07; P03; P04. | Map plan-selection and checkout entry points; define the funding intent contract. |
+| P03 | Affordability and Smart Top-Up | MAPPING_REQUIRED | Account checkout + Kiorly Pay + pricing/entitlements | P01/P04/P07; V7 C05/C17. | Map quote/pricing sources and define the affordability/shortfall contract. |
+| P04 | Funding options | MAPPING_REQUIRED | Kiorly Pay + Account + marketplace growth | V7 C08 capability register; provider sandbox credentials (founder). | Confirm provider docs/sandbox for each method; draft the funding-option contract. |
+| P05 | Runway | MAPPING_REQUIRED | Account/planning + product pricing | P01/P03/P07/P08; price versions. | Map dated price sources and define the runway calculation contract. |
+| P06 | Renewal and funding permissions | MAPPING_REQUIRED | Kiorly Pay + product subscription billing + commerce kernel | P01/P03/P07/P09; V7 C01/C02/C17. | Map existing renewal dispatch and define the separate permission contract. |
+| P07 | Corporate budgets and reservations | MAPPING_REQUIRED | Kiorly Pay/ledger + enterprise org (Account/products) | P01/P09; F16/F17; enterprise org contracts. | Map enterprise org ownership and define budget/reservation semantics. |
+| P08 | Eligible services and incentives | MAPPING_REQUIRED | Account/marketplace commercial + products | V7 C18; P01/P09. | Map existing campaign/coupon rules and define the eligibility catalog. |
+| P09 | Balance integrity and accounting | MAPPING_REQUIRED | Shared ledger/Kiorly Pay + finance (Clinic accounting periods #235) | P01; V7 C03/C17; F06/F17. | Map ledger writers and define immutable lot/hold postings. |
+| P10 | Experience and operations | MAPPING_REQUIRED | Kiorly for Business site (Account) + product UI + Control Center ops | P01-P09; V7 C07; Control Center contracts. | Inventory current Business billing UI and operations surfaces; no competing console. |
+
+### P mapping (first pass — leads to verify)
+
+| ID | Repositories | Contract / missing interface | Existing behavior | Remaining delta |
+|---|---|---|---|---|
+| P01 | kiorly-marketplace (apps/api/src/pay); kiorly-clinic (billing/ledger); products' ledgers; kiorly-account | Kiorly Pay ledger + product ledger contracts; missing Business Balance account/lot contract. | Kiorly Pay ledger and product ledgers exist; no Business Balance account/lot/eligibility model proven. | Balance account, credit lots, eligible-services catalog, scope rules, refunds, live gate. |
+| P02 | kiorly-account (apps/kiorly-site); kiorly-marketplace (public plans / pay); product checkout surfaces | kiorly.public-plans.v1 + product subscription/pay APIs; missing funding-intent/quote contract. | Plan catalog/public plans and account site exist; no prepaid funding path or combined quote proven. | Prepaid entry, quote-bound intent, separate actions, affordability gating. |
+| P03 | kiorly-account; kiorly-marketplace (pay); product pricing/entitlements | PlanPrice/quote contracts + Kiorly Pay; missing smart top-up/affordability contract. | Pricing, plan quotes and public plans exist; no server-side affordability/smart top-up calculation proven. | Server calculation, eligible-lot selection, intent binding/revalidation, recoverable charge state. |
+| P04 | kiorly-marketplace (pay, growth); kiorly-pay-contract; kiorly-account | Kiorly Pay method/capability + payment-link contracts; missing voucher/funding-schedule contract. | Pay adapters, payment links and provider capability layers exist; C08 register shows no proven recurring; no funding-option orchestration or voucher ledger. | Funding options, vouchers, scheduled/low-balance funding, method evidence. |
+| P05 | kiorly-account; kiorly-marketplace (plans); product pricing | PlanPrice versions + eligibility catalog; missing runway contract. | Plan prices, price indexation and some projections exist; no runway calculation proven. | Runway simulator, dated phases, uncertainty explanation. |
+| P06 | kiorly-marketplace (pay); kiorly-clinic (subscriptions); kiorly-commerce-kernel; products | SubscriptionEngine/BillingChargePort + Pay product API; missing balance-renewal/hybrid permission contract. | SubscriptionEngine auto-renew/forced/runDaily, BillingChargePort saved-method MIT consent guards; no balance-renewal or hybrid permissions. | Permission records, balance-only/hybrid allocation, auto top-up obligation, priority policy. |
+| P07 | kiorly-marketplace; kiorly-account; kiorly-clinic (enterprise-org) | Enterprise org/roles + ledger; missing budget/reservation contract. | Enterprise org/policy and multi-branch shells exist; no corporate budget or reservation model proven. | Budget rights, reservations, priority/tie-breaker, concurrency. |
+| P08 | kiorly-marketplace (growth/commercial); kiorly-account; products | Control Center commercial + campaign contracts; missing eligibility-catalog contract. | Campaigns/price-indexation/coupon surfaces exist in part; no eligibility catalog or lot policy proven. | Eligibility catalog, incentive lot policy, stacking/clawbacks. |
+| P09 | kiorly-marketplace (pay-ledger); kiorly-clinic (enterprise/billing); kiorly-account | Ledger/journal + period lock; missing Business Balance lot/hold contract. | Shared ledger, V5 per-currency money closure and accounting periods exist; no Business Balance lots/projection model. | Lot ledger, holds/consumption, reconciliation, recognition links. |
+| P10 | kiorly-account (apps/kiorly-site); product web apps; kiorly-marketplace (ops/Control Center) | Existing Control Center admin contracts; missing funding/top-up operation contract. | Business site plans/calculators exist; V7 C07 billing portal is not built; no Business Balance UI or ops. | Balance/top-up UI, operations controls, metrics and alerts. |
+
+### T01–T20 acceptance
+
+| ID | Test | Status | Requirement | Next action |
+|---|---|---|---|---|
+| T01 | Usable balance and shortfall previews | NOT_STARTED | 2500 paid + 250 eligible promo = 2750 usable; Solo 699 leaves 2051, Team 1599 leaves 1151, Business 2999 needs 249; independent previews; if promo ineligible for Business the gap becomes 499. | write controlled preview fixture |
+| T02 | Gap top-up and single activation | NOT_STARTED | Choose Business, pay the 249 gap and activate once: one funding receipt, one service invoice, zero eligible funds left, no secondary direct debit. Repeat with funding only and verify no purchase. | write funding/purchase fixture |
+| T03 | Balance-only renewal runway | NOT_STARTED | With 3000 and Solo 699, four authorized cycles leave 2301, 1602, 903, 204; fifth requires 495; keep 204, zero external debit attempts; add 495 and verify one authorized recovery. | write renewal sequence fixture |
+| T04 | Runway alternatives | NOT_STARTED | With 10000 and constant 699/1599/2999 show 14, 6 and 3 full monthly cycles; repeat with expiring bonus, future price change and annual comparison. | write runway fixture |
+| T05 | Reservation accounting | NOT_STARTED | Reserve 1599 from 2000: available 401; reject unrelated spend of 402; consume the reservation exactly once; repeat with cancellation and expiry in separate runs. | write reservation fixture |
+| T06 | Concurrent credit spending | NOT_STARTED | Concurrent branch requests, repeated clicks and two scheduler workers race for the same credit; use an actual overlap barrier; prove no overspend, priority compliance and stable replay. | barrier concurrency fixture |
+| T07 | Duplicate callback and worker crash | NOT_STARTED | Callback arrives twice, stale failure follows success, and a worker crashes after posting: one credit, one intended purchase, projections reconstructed to match the ledger. | fault-injection fixture |
+| T08 | Unverified funding | NOT_STARTED | Pending transfer, canceled redirect and mismatched currency/account/amount: no spend before authoritative evidence; resolve discrepancies without losing confirmed funds. | negative-path fixture |
+| T09 | Quote expiry during funding | NOT_STARTED | Quote expires or price changes while external funding succeeds: preserve credit, show an updated quote, require reconfirmation, never charge extra automatically. | version/expiry fixture |
+| T10 | Permission revocation | NOT_STARTED | Revoke each permission independently before dispatch and during an in-flight operation: no new unauthorized attempts; a balance-only account never invokes external debit. | permission matrix fixture |
+| T11 | Hybrid renewal split | NOT_STARTED | Hybrid invoice 699 with 204 balance: hold 204 and debit exactly 495 externally; test success, decline, additional authentication, timeout, late success and concurrent manual payment. | hybrid fixture |
+| T12 | Auto top-up thresholds and collisions | NOT_STARTED | Cross a low-balance threshold repeatedly during a provider delay; collide with scheduled funding and V7 retry; verify approved limits, one eligible funding action and no loop. | top-up collision fixture |
+| T13 | Voucher, referral and campaign conflicts | NOT_STARTED | Concurrent voucher redemption, duplicate referral qualification, promotion cap exhaustion, campaign rollback and forbidden stacking with V7 trial discounts; verify original terms and traceable reversals. | incentive conflict fixture |
+| T14 | Multi-product budget and pack allocation | NOT_STARTED | Fund two products under one eligible payer; allocate branch budgets, change priorities, attempt cross-entity use, exhaust a prepaid message pack; verify no accidental renewal starvation or duplicate usage charge. | multi-product fixture |
+| T15 | Refund, chargeback and closed period | NOT_STARTED | Partial refund with mixed paid and promo lots, chargeback after spend and adjustment after day close; reconcile opening to closing, paid liability, exception status and recognition without modifying closed entries. | accounting fixture |
+| T16 | Free Forever, trial and lifecycle with unused funds | NOT_STARTED | Free Forever, trial expiry, pause, upgrade, downgrade and cancellation with unused funds: no implied consent, lost balance, hidden paid transition or removal of safety access. | lifecycle fixture |
+| T17 | Authorization and tenant isolation | NOT_STARTED | Server restrictions for revoked finance roles, unrelated tenants, patient identities and separate currencies across checkout, statements, exports, holds and refunds; prove no patient funding source is available. | authorization fixture |
+| T18 | Amount, fee and rounding edges | NOT_STARTED | Funding minimums, fees, tax rounding, zero and negative inputs, maximum values, stale budgets, Arabic digits and shortfalls of one minor unit: no hidden rounding or unauthorized overfunding. | boundary fixture |
+| T19 | Dispatch pause, replay and projection rebuild | NOT_STARTED | Disable dispatch during pending funding, restart workers, replay queue and restore projections from a synthetic snapshot with outbound effects isolated; reconcile before any new attempt; rollback preserves valid credits. | recovery fixture |
+| T20 | Hosted sandbox top-up and renewal | NOT_STARTED | Complete hosted plan selection through real provider sandbox funding, invoice, entitlement reload, second balance-only renewal and statement match; identify unsupported settlement stages separately; demonstrate the manual alternative on a non-recurring method. | hosted sandbox run; provider access required |
+
+Completion contract: core prepaid purchase and renewal across all six products, monthly and annual terms, Arabic and English; record tested combinations and direct provider evidence separately from fixtures. Never represent a mock as a provider pass.

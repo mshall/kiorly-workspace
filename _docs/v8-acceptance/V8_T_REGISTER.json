@@ -1,0 +1,204 @@
+{
+  "registerVersion": "V8-2026-12-16",
+  "family": "V8-T",
+  "authority": "Kiorly for Business V8 addendum (16 Dec 2026)",
+  "counts": {
+    "T": 20
+  },
+  "statusVocabulary": [
+    "NOT_STARTED",
+    "MAPPING_REQUIRED",
+    "BUILT",
+    "FIXTURE_TESTED",
+    "LOCAL_VERIFIED",
+    "CI_VERIFIED",
+    "DEPLOYED_TEST",
+    "SANDBOX_VERIFIED",
+    "BLOCKED",
+    "BLOCKED_FOUNDER",
+    "BLOCKED_EXTERNAL",
+    "NOT_APPLICABLE"
+  ],
+  "tests": [
+    {
+      "id": "T01",
+      "title": "Usable balance and shortfall previews",
+      "requirement": "2500 paid + 250 eligible promo = 2750 usable; Solo 699 leaves 2051, Team 1599 leaves 1151, Business 2999 needs 249; independent previews; if promo ineligible for Business the gap becomes 499.",
+      "next": "write controlled preview fixture",
+      "owner": "V8 balance/funding owners (see P01-P10)",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "T02",
+      "title": "Gap top-up and single activation",
+      "requirement": "Choose Business, pay the 249 gap and activate once: one funding receipt, one service invoice, zero eligible funds left, no secondary direct debit. Repeat with funding only and verify no purchase.",
+      "next": "write funding/purchase fixture",
+      "owner": "V8 balance/funding owners (see P01-P10)",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "T03",
+      "title": "Balance-only renewal runway",
+      "requirement": "With 3000 and Solo 699, four authorized cycles leave 2301, 1602, 903, 204; fifth requires 495; keep 204, zero external debit attempts; add 495 and verify one authorized recovery.",
+      "next": "write renewal sequence fixture",
+      "owner": "V8 balance/funding owners (see P01-P10)",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "T04",
+      "title": "Runway alternatives",
+      "requirement": "With 10000 and constant 699/1599/2999 show 14, 6 and 3 full monthly cycles; repeat with expiring bonus, future price change and annual comparison.",
+      "next": "write runway fixture",
+      "owner": "V8 balance/funding owners (see P01-P10)",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "T05",
+      "title": "Reservation accounting",
+      "requirement": "Reserve 1599 from 2000: available 401; reject unrelated spend of 402; consume the reservation exactly once; repeat with cancellation and expiry in separate runs.",
+      "next": "write reservation fixture",
+      "owner": "V8 balance/funding owners (see P01-P10)",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "T06",
+      "title": "Concurrent credit spending",
+      "requirement": "Concurrent branch requests, repeated clicks and two scheduler workers race for the same credit; use an actual overlap barrier; prove no overspend, priority compliance and stable replay.",
+      "next": "barrier concurrency fixture",
+      "owner": "V8 balance/funding owners (see P01-P10)",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "T07",
+      "title": "Duplicate callback and worker crash",
+      "requirement": "Callback arrives twice, stale failure follows success, and a worker crashes after posting: one credit, one intended purchase, projections reconstructed to match the ledger.",
+      "next": "fault-injection fixture",
+      "owner": "V8 balance/funding owners (see P01-P10)",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "T08",
+      "title": "Unverified funding",
+      "requirement": "Pending transfer, canceled redirect and mismatched currency/account/amount: no spend before authoritative evidence; resolve discrepancies without losing confirmed funds.",
+      "next": "negative-path fixture",
+      "owner": "V8 balance/funding owners (see P01-P10)",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "T09",
+      "title": "Quote expiry during funding",
+      "requirement": "Quote expires or price changes while external funding succeeds: preserve credit, show an updated quote, require reconfirmation, never charge extra automatically.",
+      "next": "version/expiry fixture",
+      "owner": "V8 balance/funding owners (see P01-P10)",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "T10",
+      "title": "Permission revocation",
+      "requirement": "Revoke each permission independently before dispatch and during an in-flight operation: no new unauthorized attempts; a balance-only account never invokes external debit.",
+      "next": "permission matrix fixture",
+      "owner": "V8 balance/funding owners (see P01-P10)",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "T11",
+      "title": "Hybrid renewal split",
+      "requirement": "Hybrid invoice 699 with 204 balance: hold 204 and debit exactly 495 externally; test success, decline, additional authentication, timeout, late success and concurrent manual payment.",
+      "next": "hybrid fixture",
+      "owner": "V8 balance/funding owners (see P01-P10)",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "T12",
+      "title": "Auto top-up thresholds and collisions",
+      "requirement": "Cross a low-balance threshold repeatedly during a provider delay; collide with scheduled funding and V7 retry; verify approved limits, one eligible funding action and no loop.",
+      "next": "top-up collision fixture",
+      "owner": "V8 balance/funding owners (see P01-P10)",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "T13",
+      "title": "Voucher, referral and campaign conflicts",
+      "requirement": "Concurrent voucher redemption, duplicate referral qualification, promotion cap exhaustion, campaign rollback and forbidden stacking with V7 trial discounts; verify original terms and traceable reversals.",
+      "next": "incentive conflict fixture",
+      "owner": "V8 balance/funding owners (see P01-P10)",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "T14",
+      "title": "Multi-product budget and pack allocation",
+      "requirement": "Fund two products under one eligible payer; allocate branch budgets, change priorities, attempt cross-entity use, exhaust a prepaid message pack; verify no accidental renewal starvation or duplicate usage charge.",
+      "next": "multi-product fixture",
+      "owner": "V8 balance/funding owners (see P01-P10)",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "T15",
+      "title": "Refund, chargeback and closed period",
+      "requirement": "Partial refund with mixed paid and promo lots, chargeback after spend and adjustment after day close; reconcile opening to closing, paid liability, exception status and recognition without modifying closed entries.",
+      "next": "accounting fixture",
+      "owner": "V8 balance/funding owners (see P01-P10)",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "T16",
+      "title": "Free Forever, trial and lifecycle with unused funds",
+      "requirement": "Free Forever, trial expiry, pause, upgrade, downgrade and cancellation with unused funds: no implied consent, lost balance, hidden paid transition or removal of safety access.",
+      "next": "lifecycle fixture",
+      "owner": "V8 balance/funding owners (see P01-P10)",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "T17",
+      "title": "Authorization and tenant isolation",
+      "requirement": "Server restrictions for revoked finance roles, unrelated tenants, patient identities and separate currencies across checkout, statements, exports, holds and refunds; prove no patient funding source is available.",
+      "next": "authorization fixture",
+      "owner": "V8 balance/funding owners (see P01-P10)",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "T18",
+      "title": "Amount, fee and rounding edges",
+      "requirement": "Funding minimums, fees, tax rounding, zero and negative inputs, maximum values, stale budgets, Arabic digits and shortfalls of one minor unit: no hidden rounding or unauthorized overfunding.",
+      "next": "boundary fixture",
+      "owner": "V8 balance/funding owners (see P01-P10)",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "T19",
+      "title": "Dispatch pause, replay and projection rebuild",
+      "requirement": "Disable dispatch during pending funding, restart workers, replay queue and restore projections from a synthetic snapshot with outbound effects isolated; reconcile before any new attempt; rollback preserves valid credits.",
+      "next": "recovery fixture",
+      "owner": "V8 balance/funding owners (see P01-P10)",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "T20",
+      "title": "Hosted sandbox top-up and renewal",
+      "requirement": "Complete hosted plan selection through real provider sandbox funding, invoice, entitlement reload, second balance-only renewal and statement match; identify unsupported settlement stages separately; demonstrate the manual alternative on a non-recurring method.",
+      "next": "hosted sandbox run; provider access required",
+      "owner": "V8 balance/funding owners (see P01-P10)",
+      "status": "NOT_STARTED",
+      "evidence": null
+    }
+  ]
+}
