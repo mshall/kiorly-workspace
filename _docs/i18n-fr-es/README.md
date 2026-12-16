@@ -9,6 +9,13 @@ Programme id `KIORLY_I18N_FR_ES`, queue position 13, registered 16 Dec 2026 by t
 | `CONTRACT.md` | the shared four-language contract (`@kiorly/contracts/i18n` 1.90.0), L01 matrix, pseudo tool |
 | `ADDING_A_LANGUAGE.md` | procedure for a fifth language |
 | `glossary.seed.json` | founder glossary seed, do-not-translate list |
+| `glossary.json` | the full glossary (schema glossary/2, 130 terms): founder rows, actors, financial, clinical, UI; do-not-translate; forbidden crossovers (discharge is never logout) |
+| `style-fr.md`, `style-es.md` | style guides: neutral international French (vous) and Spanish (usted) |
+| `critical-keys.json` | T3 (native critical) surfaces, namespaces and key tokens |
+| `TRANSLATOR_NOTES_TEMPLATE.md` | per-batch and per-key notes template |
+| `DESIGN_RULES.md` | logical CSS, 30 to 50 percent expansion, bidi isolation, no flags, laterality, accessible language menu |
+| `COVERAGE_MATRIX.md`, `COVERAGE_MATRIX.json` | generated L01 matrix for the 28 surfaces (`node platform/i18n/cli.ts matrix --write`) |
+| `ACCEPTANCE_L01_L18.md`, `acceptance-catalogue.json` | generated executable acceptance catalogue L01 to L18 with child counts and money fixtures (`node platform/i18n/cli.ts acceptance --write`) |
 
 ## Registration facts
 

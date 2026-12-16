@@ -1,0 +1,1669 @@
+{
+  "schema": "kiorly.i18n.acceptance-catalogue/1",
+  "programme": "KIORLY_I18N_FR_ES",
+  "recordedAt": "2026-12-16",
+  "status": "DEFINED_NOT_RUN",
+  "totals": {
+    "gates": 18,
+    "children": 206,
+    "cases": 8343
+  },
+  "dimensions": {
+    "languages": [
+      "ar",
+      "en",
+      "fr",
+      "es"
+    ],
+    "transitions": [
+      "ar>en",
+      "ar>fr",
+      "ar>es",
+      "en>ar",
+      "en>fr",
+      "en>es",
+      "fr>ar",
+      "fr>en",
+      "fr>es",
+      "es>ar",
+      "es>en",
+      "es>fr"
+    ],
+    "sectors": [
+      "clinic",
+      "dental",
+      "pharmacy",
+      "lab",
+      "radiology",
+      "nurse"
+    ],
+    "terms": [
+      "monthly",
+      "annual"
+    ],
+    "priceCombinations": 48,
+    "widths": [
+      320,
+      360,
+      390,
+      412,
+      768,
+      1024,
+      1280,
+      1440,
+      1920
+    ],
+    "appShells": [
+      "marketplace-web",
+      "marketplace-mobile",
+      "ops-console",
+      "business-mobile",
+      "account-business-site",
+      "passport",
+      "clinic-web",
+      "pharmacy-web",
+      "lab-web",
+      "radiology-web",
+      "dental-web",
+      "migration-hub"
+    ],
+    "testDeployedShells": [
+      "marketplace-web",
+      "ops-console",
+      "account-business-site",
+      "passport",
+      "pharmacy-web",
+      "lab-web",
+      "radiology-web",
+      "dental-web"
+    ],
+    "verticals": [
+      "clinic",
+      "nurse",
+      "pharmacy",
+      "lab",
+      "radiology",
+      "dental"
+    ],
+    "mobileApps": [
+      "marketplace-mobile",
+      "business-mobile"
+    ],
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "pluralProbes": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "11",
+      "100",
+      "0.5",
+      "1.5",
+      "2.5",
+      "1000000"
+    ],
+    "environments": [
+      "browser",
+      "server",
+      "mobile",
+      "export",
+      "print"
+    ],
+    "productNames": [
+      "Kiorly",
+      "Kiorly for Business",
+      "Kiorly Passport",
+      "Kiorly Pay",
+      "Kiorly Clinic",
+      "Kiorly Nurse",
+      "Kiorly Pharmacy",
+      "Kiorly Lab",
+      "Kiorly Radiology",
+      "Kiorly Dental",
+      "Kiorly Migration Hub",
+      "Health Twin"
+    ],
+    "twinConcepts": 813,
+    "templateCount": 99
+  },
+  "moneyFixtures": [
+    {
+      "id": "price_699",
+      "minor": 69900,
+      "note": "699 EGP, plan price fixture"
+    },
+    {
+      "id": "price_6990",
+      "minor": 699000,
+      "note": "6,990 EGP, annual price fixture"
+    },
+    {
+      "id": "price_29990",
+      "minor": 2999000,
+      "note": "29,990 EGP, plan price fixture"
+    },
+    {
+      "id": "price_699_50",
+      "minor": 69950,
+      "note": "699.50 EGP, decimals"
+    },
+    {
+      "id": "price_6990_75",
+      "minor": 699075,
+      "note": "6,990.75 EGP, decimals"
+    },
+    {
+      "id": "price_29990_25",
+      "minor": 2999025,
+      "note": "29,990.25 EGP, decimals"
+    },
+    {
+      "id": "smallest_unit",
+      "minor": 1,
+      "note": "0.01 EGP"
+    },
+    {
+      "id": "zero",
+      "minor": 0,
+      "note": "0.00 EGP, zero total and zero balance"
+    },
+    {
+      "id": "negative_credit",
+      "minor": -69900,
+      "note": "-699.00 EGP, credit note or reversal line"
+    },
+    {
+      "id": "negative_smallest",
+      "minor": -1,
+      "note": "-0.01 EGP"
+    },
+    {
+      "id": "partial_refund",
+      "minor": 25050,
+      "note": "250.50 EGP refunded from a 699.00 EGP payment (remainder 448.50)"
+    },
+    {
+      "id": "partial_refund_remainder",
+      "minor": 44850,
+      "note": "448.50 EGP left after the partial refund"
+    },
+    {
+      "id": "discount_10_percent",
+      "minor": 6990,
+      "note": "10% of 699.00 = 69.90 EGP"
+    },
+    {
+      "id": "discounted_net",
+      "minor": 62910,
+      "note": "699.00 - 69.90 = 629.10 EGP"
+    },
+    {
+      "id": "discount_fixed",
+      "minor": 1250,
+      "note": "12.50 EGP fixed discount"
+    },
+    {
+      "id": "annual_twelve_months",
+      "minor": 838800,
+      "note": "12 x 699.00 = 8,388.00 EGP"
+    },
+    {
+      "id": "annual_savings",
+      "minor": 139800,
+      "note": "8,388.00 - 6,990.00 = 1,398.00 EGP saved by the annual term"
+    },
+    {
+      "id": "tax_line_example",
+      "minor": 9786,
+      "note": "arithmetic example only (rate 14% of 699.00); the real rate and any tax claim come from market configuration, never from this fixture"
+    },
+    {
+      "id": "large_amount",
+      "minor": 999999999,
+      "note": "9,999,999.99 EGP, widest amount the layouts must hold"
+    }
+  ],
+  "gates": [
+    {
+      "id": "L01",
+      "title": "Four-locale coverage matrix",
+      "founder": "four-locale coverage matrix (fail on missing/blank/duplicate/malformed/stale owned strings, plural keys, interpolation names, rich text, Unicode, CMS/native/async assets)",
+      "children": [
+        {
+          "id": "L01-01",
+          "text": "missing: a source key has no string in the language",
+          "cases": 112
+        },
+        {
+          "id": "L01-02",
+          "text": "blank: a string is empty or only whitespace and zero-width characters",
+          "cases": 112
+        },
+        {
+          "id": "L01-03",
+          "text": "duplicate: a key is defined twice in one file or owned by two files",
+          "cases": 112
+        },
+        {
+          "id": "L01-04",
+          "text": "malformed: unbalanced braces or tags, unterminated interpolation",
+          "cases": 112
+        },
+        {
+          "id": "L01-05",
+          "text": "stale: a key exists in the language but not in the source (removed or renamed upstream)",
+          "cases": 112
+        },
+        {
+          "id": "L01-06",
+          "text": "plural keys: every plural group carries all CLDR forms (ar six, en two, fr and es three)",
+          "cases": 112
+        },
+        {
+          "id": "L01-07",
+          "text": "interpolation names: {{x}}, {x}, ICU arguments, %s and $t() identical to the source",
+          "cases": 112
+        },
+        {
+          "id": "L01-08",
+          "text": "rich text: tags and entities identical to the source",
+          "cases": 112
+        },
+        {
+          "id": "L01-09",
+          "text": "Unicode: NFC, no replacement character, lone surrogate, control character, bidi override, zero-width space or mojibake",
+          "cases": 112
+        },
+        {
+          "id": "L01-10",
+          "text": "CMS assets: CMS-held titles, slugs and descriptions exist per language (CMS flag stays OFF)",
+          "cases": 4
+        },
+        {
+          "id": "L01-11",
+          "text": "native assets: iOS Info.plist and Android resource strings and the app name per language, two apps",
+          "cases": 8
+        },
+        {
+          "id": "L01-12",
+          "text": "async assets: lazily loaded language chunks, service-worker precache entries and CDN-served bundles list every language",
+          "cases": 12
+        }
+      ],
+      "expansion": "Checks L01-01 to L01-09 run on every cell of the matrix: 28 surfaces x 4 languages = 112 cells. L01-10 is 4 languages. L01-11 is 2 apps x 4 languages. L01-12 is 3 asset kinds x 4 languages.",
+      "basis": "exact",
+      "automation": [
+        "FIXTURE_TESTED",
+        "LOCAL_BROWSER"
+      ],
+      "packages": [
+        "W1-WS-1",
+        "W3-*",
+        "W4-QA-1"
+      ],
+      "firstWave": 1,
+      "status": "DEFINED_NOT_RUN",
+      "notes": "The aggregator and its defect fixtures exist (platform/i18n/matrix.ts, test/i18n-matrix.test.ts). Fr and es cells are NOT_STARTED until Wave 3.",
+      "childCount": 12,
+      "caseCount": 1032
+    },
+    {
+      "id": "L02",
+      "title": "Language-switch transitions per app shell",
+      "founder": "all 12 ordered language-switch transitions per app shell + same-language no-op, fresh session, unsupported/regional variants, corrupted preference, logout on shared device",
+      "children": [
+        {
+          "id": "L02-01",
+          "text": "switch ar to en from the language menu in every app shell: text, dir, lang attribute, saved preference, URL",
+          "cases": 12
+        },
+        {
+          "id": "L02-02",
+          "text": "switch ar to fr from the language menu in every app shell: text, dir, lang attribute, saved preference, URL",
+          "cases": 12
+        },
+        {
+          "id": "L02-03",
+          "text": "switch ar to es from the language menu in every app shell: text, dir, lang attribute, saved preference, URL",
+          "cases": 12
+        },
+        {
+          "id": "L02-04",
+          "text": "switch en to ar from the language menu in every app shell: text, dir, lang attribute, saved preference, URL",
+          "cases": 12
+        },
+        {
+          "id": "L02-05",
+          "text": "switch en to fr from the language menu in every app shell: text, dir, lang attribute, saved preference, URL",
+          "cases": 12
+        },
+        {
+          "id": "L02-06",
+          "text": "switch en to es from the language menu in every app shell: text, dir, lang attribute, saved preference, URL",
+          "cases": 12
+        },
+        {
+          "id": "L02-07",
+          "text": "switch fr to ar from the language menu in every app shell: text, dir, lang attribute, saved preference, URL",
+          "cases": 12
+        },
+        {
+          "id": "L02-08",
+          "text": "switch fr to en from the language menu in every app shell: text, dir, lang attribute, saved preference, URL",
+          "cases": 12
+        },
+        {
+          "id": "L02-09",
+          "text": "switch fr to es from the language menu in every app shell: text, dir, lang attribute, saved preference, URL",
+          "cases": 12
+        },
+        {
+          "id": "L02-10",
+          "text": "switch es to ar from the language menu in every app shell: text, dir, lang attribute, saved preference, URL",
+          "cases": 12
+        },
+        {
+          "id": "L02-11",
+          "text": "switch es to en from the language menu in every app shell: text, dir, lang attribute, saved preference, URL",
+          "cases": 12
+        },
+        {
+          "id": "L02-12",
+          "text": "switch es to fr from the language menu in every app shell: text, dir, lang attribute, saved preference, URL",
+          "cases": 12
+        },
+        {
+          "id": "L02-13",
+          "text": "same-language no-op: choosing ar while in ar causes no reload, no preference write, no event and no history entry",
+          "cases": 12
+        },
+        {
+          "id": "L02-14",
+          "text": "same-language no-op: choosing en while in en causes no reload, no preference write, no event and no history entry",
+          "cases": 12
+        },
+        {
+          "id": "L02-15",
+          "text": "same-language no-op: choosing fr while in fr causes no reload, no preference write, no event and no history entry",
+          "cases": 12
+        },
+        {
+          "id": "L02-16",
+          "text": "same-language no-op: choosing es while in es causes no reload, no preference write, no event and no history entry",
+          "cases": 12
+        },
+        {
+          "id": "L02-17",
+          "text": "fresh session with device language ar: resolves to ar when selectable, no saved preference written",
+          "cases": 12
+        },
+        {
+          "id": "L02-18",
+          "text": "fresh session with device language en: resolves to en when selectable, no saved preference written",
+          "cases": 12
+        },
+        {
+          "id": "L02-19",
+          "text": "fresh session with device language fr: resolves to fr when selectable, no saved preference written",
+          "cases": 12
+        },
+        {
+          "id": "L02-20",
+          "text": "fresh session with device language es: resolves to es when selectable, no saved preference written",
+          "cases": 12
+        },
+        {
+          "id": "L02-21",
+          "text": "regional variant fr-FR: resolves to its base language and the region never selects a different language",
+          "cases": 12
+        },
+        {
+          "id": "L02-22",
+          "text": "regional variant fr-CA: resolves to its base language and the region never selects a different language",
+          "cases": 12
+        },
+        {
+          "id": "L02-23",
+          "text": "regional variant es-ES: resolves to its base language and the region never selects a different language",
+          "cases": 12
+        },
+        {
+          "id": "L02-24",
+          "text": "regional variant es-MX: resolves to its base language and the region never selects a different language",
+          "cases": 12
+        },
+        {
+          "id": "L02-25",
+          "text": "regional variant es-419: resolves to its base language and the region never selects a different language",
+          "cases": 12
+        },
+        {
+          "id": "L02-26",
+          "text": "regional variant ar-EG: resolves to its base language and the region never selects a different language",
+          "cases": 12
+        },
+        {
+          "id": "L02-27",
+          "text": "regional variant en-GB: resolves to its base language and the region never selects a different language",
+          "cases": 12
+        },
+        {
+          "id": "L02-28",
+          "text": "unsupported de: skipped and reported, next signal or the Arabic default applies, never fatal",
+          "cases": 12
+        },
+        {
+          "id": "L02-29",
+          "text": "unsupported pt-BR: skipped and reported, next signal or the Arabic default applies, never fatal",
+          "cases": 12
+        },
+        {
+          "id": "L02-30",
+          "text": "unsupported zh-Hans: skipped and reported, next signal or the Arabic default applies, never fatal",
+          "cases": 12
+        },
+        {
+          "id": "L02-31",
+          "text": "hostile tag (__proto__, over-length, path traversal, script): rejected, never throws",
+          "cases": 12
+        },
+        {
+          "id": "L02-32",
+          "text": "corrupted stored preference, garbage string: ignored, next signal applies, bad value cleaned",
+          "cases": 12
+        },
+        {
+          "id": "L02-33",
+          "text": "corrupted stored preference, empty string: ignored, next signal applies, bad value cleaned",
+          "cases": 12
+        },
+        {
+          "id": "L02-34",
+          "text": "corrupted stored preference, wrong case (FR): ignored, next signal applies, bad value cleaned",
+          "cases": 12
+        },
+        {
+          "id": "L02-35",
+          "text": "corrupted stored preference, unsupported id (de): ignored, next signal applies, bad value cleaned",
+          "cases": 12
+        },
+        {
+          "id": "L02-36",
+          "text": "corrupted stored preference, JSON object or array: ignored, next signal applies, bad value cleaned",
+          "cases": 12
+        },
+        {
+          "id": "L02-37",
+          "text": "corrupted stored preference, over-length value (10,000 characters): ignored, next signal applies, bad value cleaned",
+          "cases": 12
+        },
+        {
+          "id": "L02-38",
+          "text": "shared device: logout clears the account language from the device storage",
+          "cases": 12
+        },
+        {
+          "id": "L02-39",
+          "text": "shared device: the next user on the same device resolves their own saved preference, not the previous user's",
+          "cases": 12
+        },
+        {
+          "id": "L02-40",
+          "text": "shared device: a language chosen on the sign-in screen is device-scoped and never written to an account",
+          "cases": 12
+        },
+        {
+          "id": "L02-41",
+          "text": "shared device: a language in a shared link never overwrites the saved preference",
+          "cases": 12
+        }
+      ],
+      "expansion": "Each child runs in every app shell (12: marketplace-web, marketplace-mobile, ops-console, business-mobile, account-business-site, passport, clinic-web, pharmacy-web, lab-web, radiology-web, dental-web, migration-hub). 12 transitions + 4 no-ops + 4 fresh sessions + 11 variants + 6 corrupted values + 4 shared-device checks = 41 children x 12 shells.",
+      "basis": "exact",
+      "automation": [
+        "FIXTURE_TESTED",
+        "LOCAL_BROWSER",
+        "DEVICE"
+      ],
+      "packages": [
+        "W2-*",
+        "W4-QA-2"
+      ],
+      "firstWave": 2,
+      "status": "DEFINED_NOT_RUN",
+      "childCount": 41,
+      "caseCount": 492
+    },
+    {
+      "id": "L03",
+      "title": "Direct links in all languages",
+      "founder": "direct links in all languages incl public search, Business sector and pricing, back/refresh/share/login-return, cache isolation, root lang before paint",
+      "children": [
+        {
+          "id": "L03-01",
+          "text": "direct link to the patient home opened cold in each language: right language, dir and lang before paint, canonical and hreflang",
+          "cases": 4
+        },
+        {
+          "id": "L03-02",
+          "text": "direct link to the public search results opened cold in each language: right language, dir and lang before paint, canonical and hreflang",
+          "cases": 4
+        },
+        {
+          "id": "L03-03",
+          "text": "direct link to the provider profile page opened cold in each language: right language, dir and lang before paint, canonical and hreflang",
+          "cases": 4
+        },
+        {
+          "id": "L03-04",
+          "text": "direct link to the Business site home opened cold in each language: right language, dir and lang before paint, canonical and hreflang",
+          "cases": 4
+        },
+        {
+          "id": "L03-05",
+          "text": "direct link to the Business sector page (6 sectors) opened cold in each language: right language, dir and lang before paint, canonical and hreflang",
+          "cases": 24
+        },
+        {
+          "id": "L03-06",
+          "text": "direct link to the Business pricing page opened cold in each language: right language, dir and lang before paint, canonical and hreflang",
+          "cases": 4
+        },
+        {
+          "id": "L03-07",
+          "text": "direct link to the Passport sign-in opened cold in each language: right language, dir and lang before paint, canonical and hreflang",
+          "cases": 4
+        },
+        {
+          "id": "L03-08",
+          "text": "direct link to the privacy and terms pages opened cold in each language: right language, dir and lang before paint, canonical and hreflang",
+          "cases": 8
+        },
+        {
+          "id": "L03-09",
+          "text": "back button returns to the page in the same language after a switch and after navigation",
+          "cases": 4
+        },
+        {
+          "id": "L03-10",
+          "text": "refresh keeps the URL language and never reverts to the saved preference",
+          "cases": 4
+        },
+        {
+          "id": "L03-11",
+          "text": "share: the copied link carries the language; a viewer with another saved language sees the link's language without it being saved",
+          "cases": 12
+        },
+        {
+          "id": "L03-12",
+          "text": "login-return: returning from Passport lands on the language-prefixed URL even when the account preference differs",
+          "cases": 12
+        },
+        {
+          "id": "L03-13",
+          "text": "cache isolation, CDN: one object per language, never the Arabic page served for /fr/",
+          "cases": 4
+        },
+        {
+          "id": "L03-14",
+          "text": "cache isolation, service worker and browser cache: a language switch never serves another language's cached shell",
+          "cases": 4
+        },
+        {
+          "id": "L03-15",
+          "text": "cache isolation, stale entry after a switch: the next load fetches the new language",
+          "cases": 4
+        },
+        {
+          "id": "L03-16",
+          "text": "root lang and dir attributes are in the first HTML response, before paint, no flash of the wrong direction",
+          "cases": 4
+        },
+        {
+          "id": "L03-17",
+          "text": "client-side navigation keeps lang and dir correct on every route",
+          "cases": 4
+        },
+        {
+          "id": "L03-18",
+          "text": "no-JavaScript and crawler view carries lang, dir, canonical and hreflang for four languages plus x-default",
+          "cases": 4
+        }
+      ],
+      "expansion": "Link children run once per language (the sector child once per sector and language, the legal child for two pages); share and login-return run once per ordered transition (12).",
+      "basis": "exact",
+      "automation": [
+        "LOCAL_BROWSER",
+        "HOSTED_TEST"
+      ],
+      "packages": [
+        "W2-MP-WEB",
+        "W2-MP-ROUTES",
+        "W2-AC-SITE",
+        "W4-QA-4"
+      ],
+      "firstWave": 2,
+      "status": "DEFINED_NOT_RUN",
+      "notes": "/es/ is always the language segment, never the country Spain (BASELINE_INVENTORY.md section 3, hazard 3).",
+      "childCount": 18,
+      "caseCount": 112
+    },
+    {
+      "id": "L04",
+      "title": "Patient journey with mixed languages",
+      "founder": "patient signup/recovery, synthetic booking to reception, slot collision, reschedule, cancel, refund, French patient with Spanish staff and Arabic receipt recipient",
+      "children": [
+        {
+          "id": "L04-01",
+          "text": "patient signup in the patient's language, verification code and consent screens",
+          "cases": 4
+        },
+        {
+          "id": "L04-02",
+          "text": "account recovery in the patient's language",
+          "cases": 4
+        },
+        {
+          "id": "L04-03",
+          "text": "synthetic booking created from the public search result",
+          "cases": 4
+        },
+        {
+          "id": "L04-04",
+          "text": "reception sees the booking in the staff member's language, patient and staff languages crossed",
+          "cases": 16
+        },
+        {
+          "id": "L04-05",
+          "text": "slot collision: the second patient gets the collision message in their own language and no double booking",
+          "cases": 4
+        },
+        {
+          "id": "L04-06",
+          "text": "reschedule keeps one booking, releases the old slot",
+          "cases": 4
+        },
+        {
+          "id": "L04-07",
+          "text": "cancel releases the slot and tells the patient and the staff in their languages",
+          "cases": 4
+        },
+        {
+          "id": "L04-08",
+          "text": "refund after cancel: identical minor-unit amount in every language",
+          "cases": 4
+        },
+        {
+          "id": "L04-09",
+          "text": "French patient, Spanish staff, Arabic receipt recipient: three views, each in its own language, one booking, one amount",
+          "cases": 3
+        },
+        {
+          "id": "L04-10",
+          "text": "every notification of the journey is rendered in the recipient's language",
+          "cases": 16
+        },
+        {
+          "id": "L04-11",
+          "text": "synthetic data only: no real person, number or payment appears in any fixture",
+          "cases": 1
+        }
+      ],
+      "expansion": "Journey steps run once per patient language; the reception check runs for every patient x staff language pair (16); the mixed scenario is one scenario with three views; notifications are 4 events x 4 languages.",
+      "basis": "exact",
+      "automation": [
+        "LOCAL_BROWSER",
+        "HOSTED_TEST"
+      ],
+      "packages": [
+        "W2-MP-WEB",
+        "W2-CL-WEB",
+        "W5-REL-1"
+      ],
+      "firstWave": 5,
+      "status": "DEFINED_NOT_RUN",
+      "notes": "Clinic stays HOSTED UNVERIFIED until the founder provides an isolated Clinic TEST or authorises a Pilot deploy (PLAN.md section 8). Reception checks run on Pharmacy, Lab, Radiology and Dental TEST hosts meanwhile.",
+      "childCount": 11,
+      "caseCount": 64
+    },
+    {
+      "id": "L05",
+      "title": "Business pricing: 48 combinations",
+      "founder": "6 sectors x 2 terms x 4 languages = 48 price combinations (market, term, branch count, quote, trial, tax, expiry, checkout, renewal; unpublished offers preserved)",
+      "children": [
+        {
+          "id": "L05-01",
+          "text": "market (Egypt, EGP only, no other market appears), checked on each of the 48 combinations",
+          "cases": 48
+        },
+        {
+          "id": "L05-02",
+          "text": "term (monthly or annual), checked on each of the 48 combinations",
+          "cases": 48
+        },
+        {
+          "id": "L05-03",
+          "text": "branch count, checked on each of the 48 combinations",
+          "cases": 48
+        },
+        {
+          "id": "L05-04",
+          "text": "quote, checked on each of the 48 combinations",
+          "cases": 48
+        },
+        {
+          "id": "L05-05",
+          "text": "trial, checked on each of the 48 combinations",
+          "cases": 48
+        },
+        {
+          "id": "L05-06",
+          "text": "tax, checked on each of the 48 combinations",
+          "cases": 48
+        },
+        {
+          "id": "L05-07",
+          "text": "expiry, checked on each of the 48 combinations",
+          "cases": 48
+        },
+        {
+          "id": "L05-08",
+          "text": "checkout, checked on each of the 48 combinations",
+          "cases": 48
+        },
+        {
+          "id": "L05-09",
+          "text": "renewal, checked on each of the 48 combinations",
+          "cases": 48
+        },
+        {
+          "id": "L05-10",
+          "text": "unpublished offers preserved (not shown, not deleted, not reordered), checked on each of the 48 combinations",
+          "cases": 48
+        },
+        {
+          "id": "L05-11",
+          "text": "price fixtures 699, 6,990 and 29,990 EGP with decimals show the same minor units in every language",
+          "cases": 12
+        },
+        {
+          "id": "L05-12",
+          "text": "a language switch on the pricing page keeps sector, term, branch count and quote",
+          "cases": 12
+        }
+      ],
+      "expansion": "6 sectors (clinic, dental, pharmacy, lab, radiology, nurse) x 2 terms (monthly, annual) x 4 languages = 48 combinations; ten child checks run on each; the fixture child runs 3 prices x 4 languages; the switch child runs once per ordered transition.",
+      "basis": "exact",
+      "automation": [
+        "FIXTURE_TESTED",
+        "LOCAL_BROWSER",
+        "HOSTED_TEST"
+      ],
+      "packages": [
+        "W2-AC-SITE",
+        "W4-QA-5"
+      ],
+      "firstWave": 2,
+      "status": "DEFINED_NOT_RUN",
+      "notes": "Existing guard: apps/kiorly-site/test/price01.test.ts (billing period survives a sector switch). No price is invented or changed; the platform price source stays the only source.",
+      "childCount": 12,
+      "caseCount": 504
+    },
+    {
+      "id": "L06",
+      "title": "Provider activation per language",
+      "founder": "provider activation per language (onboarding, resume, documents, invitation, correction, rejection reason, appeal, trial, first task)",
+      "children": [
+        {
+          "id": "L06-01",
+          "text": "provider activation step in each language: onboarding form",
+          "cases": 4
+        },
+        {
+          "id": "L06-02",
+          "text": "provider activation step in each language: resume after leaving (also in another language)",
+          "cases": 4
+        },
+        {
+          "id": "L06-03",
+          "text": "provider activation step in each language: document upload and requirements list",
+          "cases": 4
+        },
+        {
+          "id": "L06-04",
+          "text": "provider activation step in each language: staff invitation",
+          "cases": 4
+        },
+        {
+          "id": "L06-05",
+          "text": "provider activation step in each language: correction request",
+          "cases": 4
+        },
+        {
+          "id": "L06-06",
+          "text": "provider activation step in each language: rejection reason",
+          "cases": 4
+        },
+        {
+          "id": "L06-07",
+          "text": "provider activation step in each language: appeal",
+          "cases": 4
+        },
+        {
+          "id": "L06-08",
+          "text": "provider activation step in each language: trial start",
+          "cases": 4
+        },
+        {
+          "id": "L06-09",
+          "text": "provider activation step in each language: first task",
+          "cases": 4
+        },
+        {
+          "id": "L06-10",
+          "text": "reviewer language differs from applicant language: the rejection or correction reason is shown in the applicant's language, the reviewer's note is kept as written",
+          "cases": 12
+        },
+        {
+          "id": "L06-11",
+          "text": "invitation recipient language differs from the inviter's: the invitation arrives in the recipient's language",
+          "cases": 12
+        }
+      ],
+      "expansion": "Nine steps x 4 languages; the two cross-language checks run once per ordered transition (12).",
+      "basis": "exact",
+      "automation": [
+        "LOCAL_BROWSER",
+        "HOSTED_TEST"
+      ],
+      "packages": [
+        "W2-AC-PASSPORT",
+        "W2-CL-WEB",
+        "W5-REL-1"
+      ],
+      "firstWave": 5,
+      "status": "DEFINED_NOT_RUN",
+      "childCount": 11,
+      "caseCount": 60
+    },
+    {
+      "id": "L07",
+      "title": "One operational day per vertical per language",
+      "founder": "one operational day per vertical per language with downstream views in another language",
+      "children": [
+        {
+          "id": "L07-01",
+          "text": "an operational day (open, patient arrives, service, documents, money, close) in each language",
+          "cases": 24
+        },
+        {
+          "id": "L07-02",
+          "text": "downstream view: the next role sees the same record in another language (producer and consumer languages differ)",
+          "cases": 72
+        },
+        {
+          "id": "L07-03",
+          "text": "day-close totals equal in minor units in every language",
+          "cases": 24
+        },
+        {
+          "id": "L07-04",
+          "text": "printed and exported outputs of the day exist in each language",
+          "cases": 24
+        },
+        {
+          "id": "L07-05",
+          "text": "audit trail entries are language-neutral codes, not translated text",
+          "cases": 6
+        },
+        {
+          "id": "L07-06",
+          "text": "notifications of the day are rendered in the recipient's language",
+          "cases": 24
+        }
+      ],
+      "expansion": "6 verticals (clinic, nurse, pharmacy, lab, radiology, dental) x 4 languages; downstream views use the 12 ordered transitions.",
+      "basis": "exact",
+      "automation": [
+        "LOCAL_BROWSER",
+        "HOSTED_TEST"
+      ],
+      "packages": [
+        "W2-CL-WEB",
+        "W2-PH-WEB",
+        "W2-LB-WEB",
+        "W2-RD-WEB",
+        "W2-DN-WEB",
+        "W5-REL-1"
+      ],
+      "firstWave": 5,
+      "status": "DEFINED_NOT_RUN",
+      "notes": "Clinic and Nurse verticals stay HOSTED UNVERIFIED (PLAN.md section 8).",
+      "childCount": 6,
+      "caseCount": 174
+    },
+    {
+      "id": "L08",
+      "title": "Money flows and language switching",
+      "founder": "top-up, balance, overpayment, pending terminal, re-entry, duplicate event, refund, printed/shared invoice, statement, day close, no duplicate side effects on switch",
+      "children": [
+        {
+          "id": "L08-01",
+          "text": "top-up (add funds), in each language, identical minor-unit amounts",
+          "cases": 4
+        },
+        {
+          "id": "L08-02",
+          "text": "balance display, in each language, identical minor-unit amounts",
+          "cases": 4
+        },
+        {
+          "id": "L08-03",
+          "text": "overpayment, in each language, identical minor-unit amounts",
+          "cases": 4
+        },
+        {
+          "id": "L08-04",
+          "text": "pending terminal payment, in each language, identical minor-unit amounts",
+          "cases": 4
+        },
+        {
+          "id": "L08-05",
+          "text": "re-entry (return to the page or reload), in each language, identical minor-unit amounts",
+          "cases": 4
+        },
+        {
+          "id": "L08-06",
+          "text": "duplicate event (same payment event delivered twice), in each language, identical minor-unit amounts",
+          "cases": 4
+        },
+        {
+          "id": "L08-07",
+          "text": "refund, in each language, identical minor-unit amounts",
+          "cases": 4
+        },
+        {
+          "id": "L08-08",
+          "text": "printed and shared invoice, in each language, identical minor-unit amounts",
+          "cases": 4
+        },
+        {
+          "id": "L08-09",
+          "text": "statement, in each language, identical minor-unit amounts",
+          "cases": 4
+        },
+        {
+          "id": "L08-10",
+          "text": "day close, in each language, identical minor-unit amounts",
+          "cases": 4
+        },
+        {
+          "id": "L08-11",
+          "text": "language switch at each of 6 states (top-up form, pending terminal, overpayment prompt, refund confirmation, duplicate-event screen, statement): no duplicate side effect, no second charge, same idempotency key",
+          "cases": 72
+        }
+      ],
+      "expansion": "Ten flow checks x 4 languages; the switch check runs at 6 states x 12 ordered transitions. All amounts come from the money fixtures (MONEY_FIXTURES).",
+      "basis": "exact",
+      "automation": [
+        "FIXTURE_TESTED",
+        "LOCAL_BROWSER",
+        "HOSTED_TEST"
+      ],
+      "packages": [
+        "W2-CL-WEB",
+        "W2-PH-WEB",
+        "W2-MP-WEB",
+        "W4-QA-5"
+      ],
+      "firstWave": 2,
+      "status": "DEFINED_NOT_RUN",
+      "notes": "No real payment, no real money. Provider calls stay mock.",
+      "childCount": 11,
+      "caseCount": 112
+    },
+    {
+      "id": "L09",
+      "title": "Admin consoles keep their state across a language switch",
+      "founder": "global/marketplace/business admin switching without changing permissions/market/workplace/approvals/filters/scope",
+      "children": [
+        {
+          "id": "L09-01",
+          "text": "switching language leaves permissions unchanged",
+          "cases": 36
+        },
+        {
+          "id": "L09-02",
+          "text": "switching language leaves market unchanged",
+          "cases": 36
+        },
+        {
+          "id": "L09-03",
+          "text": "switching language leaves workplace unchanged",
+          "cases": 36
+        },
+        {
+          "id": "L09-04",
+          "text": "switching language leaves approvals queue unchanged",
+          "cases": 36
+        },
+        {
+          "id": "L09-05",
+          "text": "switching language leaves filters unchanged",
+          "cases": 36
+        },
+        {
+          "id": "L09-06",
+          "text": "switching language leaves scope unchanged",
+          "cases": 36
+        },
+        {
+          "id": "L09-07",
+          "text": "audit records of a switch hold language-neutral codes and make no permission decision",
+          "cases": 36
+        }
+      ],
+      "expansion": "3 consoles (global, marketplace, business admin) x 12 ordered transitions per child.",
+      "basis": "exact",
+      "automation": [
+        "LOCAL_BROWSER",
+        "HOSTED_TEST"
+      ],
+      "packages": [
+        "W2-MP-OPS",
+        "W2-AC-SITE"
+      ],
+      "firstWave": 2,
+      "status": "DEFINED_NOT_RUN",
+      "childCount": 7,
+      "caseCount": 252
+    },
+    {
+      "id": "L10",
+      "title": "Digital Twin",
+      "founder": "Digital Twin selection, navigation, timeline, stale measurements, no-GPU fallback, identity, source notes, no accidental mirroring",
+      "children": [
+        {
+          "id": "L10-01",
+          "text": "selection of a region or structure, in each language",
+          "cases": 4
+        },
+        {
+          "id": "L10-02",
+          "text": "navigation (zoom, rotate, isolate, hide), in each language",
+          "cases": 4
+        },
+        {
+          "id": "L10-03",
+          "text": "timeline, in each language",
+          "cases": 4
+        },
+        {
+          "id": "L10-04",
+          "text": "stale measurements flagged as stale, in each language",
+          "cases": 4
+        },
+        {
+          "id": "L10-05",
+          "text": "no-GPU fallback list holds the same information, in each language",
+          "cases": 4
+        },
+        {
+          "id": "L10-06",
+          "text": "identity banner (patient name in its own script, bidi-isolated), in each language",
+          "cases": 4
+        },
+        {
+          "id": "L10-07",
+          "text": "source notes and the 'not clinically reviewed' notice, in each language",
+          "cases": 4
+        },
+        {
+          "id": "L10-08",
+          "text": "no accidental mirroring of the model when the interface is Arabic, in each language",
+          "cases": 4
+        },
+        {
+          "id": "L10-09",
+          "text": "laterality invariant: every anatomy concept keeps its left, right, midline or bilateral value and its rendered side in all four languages",
+          "cases": 3252
+        }
+      ],
+      "expansion": "Eight UI checks x 4 languages; the laterality check runs on all 813 anatomy concepts x 4 languages.",
+      "basis": "exact",
+      "automation": [
+        "FIXTURE_TESTED",
+        "LOCAL_BROWSER",
+        "NATIVE_REVIEW"
+      ],
+      "packages": [
+        "W2-TW-1",
+        "W4-QA-6"
+      ],
+      "firstWave": 2,
+      "status": "DEFINED_NOT_RUN",
+      "notes": "Private repository: delivery to consumers stays the private tarball route. Anatomy names and left/right wording need native clinical sign-off (T3).",
+      "childCount": 9,
+      "caseCount": 3284
+    },
+    {
+      "id": "L11",
+      "title": "Migration Hub",
+      "founder": "Migration Hub upload, mapping, preview, mixed-language validation, error download, retry, reconciliation, cleanup, desktop UI",
+      "children": [
+        {
+          "id": "L11-01",
+          "text": "file upload (picker and drag and drop), in each UI language",
+          "cases": 4
+        },
+        {
+          "id": "L11-02",
+          "text": "field mapping, in each UI language",
+          "cases": 4
+        },
+        {
+          "id": "L11-03",
+          "text": "preview, in each UI language",
+          "cases": 4
+        },
+        {
+          "id": "L11-04",
+          "text": "mixed-language validation: datasets mixing ar, en, fr and es values and diacritics (6 pairs + 1 all-four dataset) validate and map correctly in each UI language",
+          "cases": 28
+        },
+        {
+          "id": "L11-05",
+          "text": "error download (codes stable, headers localized), in each UI language",
+          "cases": 4
+        },
+        {
+          "id": "L11-06",
+          "text": "retry, in each UI language",
+          "cases": 4
+        },
+        {
+          "id": "L11-07",
+          "text": "reconciliation, in each UI language",
+          "cases": 4
+        },
+        {
+          "id": "L11-08",
+          "text": "cleanup, in each UI language",
+          "cases": 4
+        },
+        {
+          "id": "L11-09",
+          "text": "desktop agent and installer UI copy, in each UI language",
+          "cases": 4
+        }
+      ],
+      "expansion": "Eight flow checks x 4 UI languages; the mixed-language check runs 7 datasets x 4 UI languages.",
+      "basis": "exact",
+      "automation": [
+        "FIXTURE_TESTED",
+        "LOCAL_BROWSER"
+      ],
+      "packages": [
+        "W2-MH-1",
+        "W4-QA-3"
+      ],
+      "firstWave": 2,
+      "status": "DEFINED_NOT_RUN",
+      "childCount": 9,
+      "caseCount": 60
+    },
+    {
+      "id": "L12",
+      "title": "Account, Keycloak, sessions and redirects",
+      "founder": "account, Keycloak, session expiry, invited users, notification deep links, language-specific errors, no unsafe redirect",
+      "children": [
+        {
+          "id": "L12-01",
+          "text": "account profile language is the saved authenticated preference and changes only on an explicit choice",
+          "cases": 4
+        },
+        {
+          "id": "L12-02",
+          "text": "Keycloak login and recovery screens in each supported language (isolated TEST realm)",
+          "cases": 4
+        },
+        {
+          "id": "L12-03",
+          "text": "Keycloak ui_locales / kc_locale honoured when supported, ignored when not",
+          "cases": 4
+        },
+        {
+          "id": "L12-04",
+          "text": "session expiry mid-use returns to sign-in and back in the same language",
+          "cases": 4
+        },
+        {
+          "id": "L12-05",
+          "text": "invited user lands in the inviter-selected language and may change it",
+          "cases": 4
+        },
+        {
+          "id": "L12-06",
+          "text": "notification deep link opens in the notification's language without saving it",
+          "cases": 4
+        },
+        {
+          "id": "L12-07",
+          "text": "language-specific errors: all 14 OTP error codes have a message in each language",
+          "cases": 56
+        },
+        {
+          "id": "L12-08",
+          "text": "no unsafe redirect: absolute URL, protocol-relative, backslash, javascript:, encoded variants, user-info and locale-segment injection in the language or returnTo parameter are refused",
+          "cases": 28
+        }
+      ],
+      "expansion": "Most checks run once per language; the error check runs 14 codes x 4 languages; the redirect check runs 7 attack shapes x 4 languages.",
+      "basis": "exact",
+      "automation": [
+        "FIXTURE_TESTED",
+        "LOCAL_BROWSER",
+        "HOSTED_TEST"
+      ],
+      "packages": [
+        "W2-AC-PASSPORT",
+        "W2-AC-KC"
+      ],
+      "firstWave": 2,
+      "status": "DEFINED_NOT_RUN",
+      "notes": "Keycloak runs on TEST only and cutover stays OFF. Test credentials come from the repository's own seed files, never typed into chat or docs.",
+      "childCount": 8,
+      "caseCount": 108
+    },
+    {
+      "id": "L13",
+      "title": "Transactional templates in four languages",
+      "founder": "every transactional template in four languages incl recipient overrides, offline retries, expired links, no sensitive preview, stable archived output",
+      "children": [
+        {
+          "id": "L13-01",
+          "text": "every template renders in each language with its placeholders filled",
+          "cases": 396
+        },
+        {
+          "id": "L13-02",
+          "text": "recipient override: the message uses the recipient's language even when the sender context differs (e-mail, SMS, WhatsApp, push)",
+          "cases": 48
+        },
+        {
+          "id": "L13-03",
+          "text": "offline retry: a message queued offline is sent once, in the recipient's language, not the device's current one",
+          "cases": 16
+        },
+        {
+          "id": "L13-04",
+          "text": "expired link: the expired page is in the link's language and offers a fresh link",
+          "cases": 4
+        },
+        {
+          "id": "L13-05",
+          "text": "no sensitive preview: push, SMS, WhatsApp and e-mail subject carry no clinical detail or amount in any language",
+          "cases": 16
+        },
+        {
+          "id": "L13-06",
+          "text": "stable archived output: an archived invoice, receipt or report renders byte-identical after a later template or language change",
+          "cases": 12
+        },
+        {
+          "id": "L13-07",
+          "text": "names in another script inside a sentence are bidi-isolated in every direction pair",
+          "cases": 12
+        }
+      ],
+      "expansion": "Template count 99 (57 notification templates + 42 comms rows, an inventory estimate to be recounted in Wave 3) x 4 languages; four channels; three archived document types.",
+      "basis": "inventory-estimate",
+      "automation": [
+        "FIXTURE_TESTED"
+      ],
+      "packages": [
+        "W2-MP-CONTENT",
+        "W1-ENG-1",
+        "W2-PH-API",
+        "W4-REV-1"
+      ],
+      "firstWave": 3,
+      "status": "DEFINED_NOT_RUN",
+      "notes": "Nothing is sent. Outbound templates need human review (T2) before any use; billing, result and consent messages need T3.",
+      "childCount": 7,
+      "caseCount": 504
+    },
+    {
+      "id": "L14",
+      "title": "Patient and staff mobile apps",
+      "founder": "patient and staff iOS/Android all four languages, first launch, upgrade, restart, device language, offline start, font scaling, VoiceOver/TalkBack, push/deep-link recovery",
+      "children": [
+        {
+          "id": "L14-01",
+          "text": "first launch with each language chosen or resolved",
+          "cases": 16
+        },
+        {
+          "id": "L14-02",
+          "text": "upgrade from a build that knew only ar and en: saved preference kept",
+          "cases": 16
+        },
+        {
+          "id": "L14-03",
+          "text": "restart: language survives kill and relaunch",
+          "cases": 16
+        },
+        {
+          "id": "L14-04",
+          "text": "device language is fr, es, ar, en or unsupported",
+          "cases": 16
+        },
+        {
+          "id": "L14-05",
+          "text": "offline start: bundled strings present, no blank screen",
+          "cases": 16
+        },
+        {
+          "id": "L14-06",
+          "text": "font scaling at the largest system size: critical buttons and amounts not clipped",
+          "cases": 16
+        },
+        {
+          "id": "L14-07",
+          "text": "VoiceOver and TalkBack announce labels in the app language with correct direction",
+          "cases": 16
+        },
+        {
+          "id": "L14-08",
+          "text": "push and deep-link recovery: a push tapped on a killed app opens the right screen in the notification's language",
+          "cases": 16
+        }
+      ],
+      "expansion": "2 apps (patient marketplace-mobile, staff business-mobile) x 2 platforms x 4 languages = 16 combinations per child.",
+      "basis": "exact",
+      "automation": [
+        "FIXTURE_TESTED",
+        "DEVICE"
+      ],
+      "packages": [
+        "W2-MP-MOBILE",
+        "W2-BM-1",
+        "W4-QA-3"
+      ],
+      "firstWave": 2,
+      "status": "DEFINED_NOT_RUN",
+      "notes": "Simulator and emulator runs are LOCAL; real devices and store builds are out of scope (no store release in this programme).",
+      "childCount": 8,
+      "caseCount": 128
+    },
+    {
+      "id": "L15",
+      "title": "Responsive layout, direction and resilience",
+      "founder": "widths 320,360,390,412,768,1024,1280,1440,1920 RTL/LTR, keyboard, zoom, low bandwidth, network loss, loading/error states, visual diffs, RTL Lab regression, long sign-in product names",
+      "children": [
+        {
+          "id": "L15-01",
+          "text": "layout at the 9 widths (320, 360, 390, 412, 768, 1024, 1280, 1440, 1920) in ar (RTL) and en, fr, es (LTR): no overflow, no clipped control",
+          "cases": 180
+        },
+        {
+          "id": "L15-02",
+          "text": "keyboard-only use: tab order and focus follow the direction; arrow keys mirror only where meaning does",
+          "cases": 20
+        },
+        {
+          "id": "L15-03",
+          "text": "browser zoom 200% and 400% reflow without horizontal scroll",
+          "cases": 40
+        },
+        {
+          "id": "L15-04",
+          "text": "low bandwidth (slow 3G profile): cold and warm language load, no layout shift, fallback text shown",
+          "cases": 8
+        },
+        {
+          "id": "L15-05",
+          "text": "network loss during a language switch: stay in the current language, show a retry, never a half-translated screen",
+          "cases": 12
+        },
+        {
+          "id": "L15-06",
+          "text": "loading states in each language",
+          "cases": 20
+        },
+        {
+          "id": "L15-07",
+          "text": "error states in each language",
+          "cases": 20
+        },
+        {
+          "id": "L15-08",
+          "text": "visual diffs at 360, 768 and 1280 px against reviewed baselines",
+          "cases": 60
+        },
+        {
+          "id": "L15-09",
+          "text": "RTL Lab regression: the existing Arabic Lab suite passes unchanged after fr and es are added",
+          "cases": 1
+        },
+        {
+          "id": "L15-10",
+          "text": "long sign-in product names: all 12 product names fit the sign-in chooser at 320 and 360 px with 30 to 50% expansion",
+          "cases": 96
+        },
+        {
+          "id": "L15-11",
+          "text": "pseudo-expansion at 30% and 50% in every app shell: no clipped or overlapping control",
+          "cases": 24
+        }
+      ],
+      "expansion": "Page classes: 5 (home, sign-in, booking, list or invoice table, ops table page). Widths 9 x languages 4 x classes 5 = 180 layout cases.",
+      "basis": "exact",
+      "automation": [
+        "LOCAL_BROWSER"
+      ],
+      "packages": [
+        "W1-DS-1",
+        "W4-QA-2",
+        "W4-QA-3"
+      ],
+      "firstWave": 4,
+      "status": "DEFINED_NOT_RUN",
+      "childCount": 11,
+      "caseCount": 481
+    },
+    {
+      "id": "L16",
+      "title": "Language switch in the middle of a task",
+      "founder": "locale switched during unsaved form, OTP, booking hold, payment, modal, upload, approval with exact amount/subject/consent version and no repeat transaction",
+      "children": [
+        {
+          "id": "L16-01",
+          "text": "unsaved form keeps every value",
+          "cases": 12
+        },
+        {
+          "id": "L16-02",
+          "text": "OTP entry keeps the typed code, does not re-send, timer continues",
+          "cases": 12
+        },
+        {
+          "id": "L16-03",
+          "text": "booking hold keeps the held slot and its timer, no second hold",
+          "cases": 12
+        },
+        {
+          "id": "L16-04",
+          "text": "payment keeps its pending state and exact amount, no second charge",
+          "cases": 12
+        },
+        {
+          "id": "L16-05",
+          "text": "open modal stays open with focus preserved",
+          "cases": 12
+        },
+        {
+          "id": "L16-06",
+          "text": "upload in progress continues and is not restarted",
+          "cases": 12
+        },
+        {
+          "id": "L16-07",
+          "text": "approval shows the exact amount, subject and consent version unchanged in the new language",
+          "cases": 12
+        },
+        {
+          "id": "L16-08",
+          "text": "no repeated transaction: the idempotency key and the stored minor-unit amount are identical before and after",
+          "cases": 12
+        }
+      ],
+      "expansion": "8 situations x 12 ordered transitions.",
+      "basis": "exact",
+      "automation": [
+        "FIXTURE_TESTED",
+        "LOCAL_BROWSER",
+        "HOSTED_TEST"
+      ],
+      "packages": [
+        "W2-*",
+        "W4-QA-5"
+      ],
+      "firstWave": 2,
+      "status": "DEFINED_NOT_RUN",
+      "childCount": 8,
+      "caseCount": 96
+    },
+    {
+      "id": "L17",
+      "title": "Search, sort, plurals, dates, currency and Unicode across environments",
+      "founder": "search/sort/plurals/dates/currency/timezone/accent/Unicode across browser, server, mobile, export, print (plural check 0,1,2,3,11,100, fractions, 1,000,000 for ar/en/fr/es)",
+      "children": [
+        {
+          "id": "L17-01",
+          "text": "search: accent-insensitive where the language allows it (é and e), n-tilde kept distinct in Spanish, Arabic letter variants and diacritics normalized",
+          "cases": 12
+        },
+        {
+          "id": "L17-02",
+          "text": "sort: collation per language (Spanish n-tilde after n, French accents, Arabic alphabet)",
+          "cases": 16
+        },
+        {
+          "id": "L17-03",
+          "text": "plurals: probe values 0, 1, 2, 3, 11, 100, 0.5, 1.5, 2.5, 1000000 give the right CLDR form in ar, en, fr and es",
+          "cases": 200
+        },
+        {
+          "id": "L17-04",
+          "text": "dates: Gregorian calendar, Africa/Cairo, ordinary day and a daylight-saving boundary",
+          "cases": 40
+        },
+        {
+          "id": "L17-05",
+          "text": "currency: EGP shown from minor units, 19 money fixtures round-trip to the same integer",
+          "cases": 380
+        },
+        {
+          "id": "L17-06",
+          "text": "timezone: an appointment shows its Cairo time in every language and every environment",
+          "cases": 20
+        },
+        {
+          "id": "L17-07",
+          "text": "accents and Unicode: NFC and NFD input, diacritics and Arabic shaping survive storage, export and print",
+          "cases": 20
+        },
+        {
+          "id": "L17-08",
+          "text": "numerals: Western digits by default, Arabic-Indic digits as a user setting, both parse back to the same value",
+          "cases": 20
+        }
+      ],
+      "expansion": "Environments: browser, server, mobile, export, print. Plural probes: 10 values (0, 1, 2, 3, 11, 100, three fractions, 1,000,000) x 4 languages x 5 environments = 200. Search runs in browser, server and mobile; sort in four environments.",
+      "basis": "exact",
+      "automation": [
+        "FIXTURE_TESTED",
+        "LOCAL_BROWSER"
+      ],
+      "packages": [
+        "W1-CON-2",
+        "W4-QA-1",
+        "W4-QA-5"
+      ],
+      "firstWave": 2,
+      "status": "DEFINED_NOT_RUN",
+      "childCount": 8,
+      "caseCount": 708
+    },
+    {
+      "id": "L18",
+      "title": "Delivery: CDN, caches, old builds, flags and rollback",
+      "founder": "fresh+warm CDN, offline worker cache, older app builds, missing optional bundle, stale tab, staged flag changes, rollback, re-run critical journeys against deployed digests",
+      "children": [
+        {
+          "id": "L18-01",
+          "text": "fresh CDN (cold edge): each language loads from the origin",
+          "cases": 32
+        },
+        {
+          "id": "L18-02",
+          "text": "warm CDN: each language served from the edge without cross-language leakage",
+          "cases": 32
+        },
+        {
+          "id": "L18-03",
+          "text": "offline worker cache: an offline reload shows the last language",
+          "cases": 32
+        },
+        {
+          "id": "L18-04",
+          "text": "older app builds (before the four-language contract) keep working: the producer maps fr and es to ar or en and never sends them a bundle they cannot read",
+          "cases": 4
+        },
+        {
+          "id": "L18-05",
+          "text": "missing optional bundle: a 404 on the fr or es bundle falls back along the chain with a notice, no crash",
+          "cases": 16
+        },
+        {
+          "id": "L18-06",
+          "text": "stale tab: a tab opened before a deploy switches language after the deploy without a chunk error",
+          "cases": 8
+        },
+        {
+          "id": "L18-07",
+          "text": "staged flag changes: platform.i18n_fr and platform.i18n_es off and on at global, market and organisation scope",
+          "cases": 12
+        },
+        {
+          "id": "L18-08",
+          "text": "rollback: flag off and previous digest redeployed; a saved fr or es preference degrades to the resolved default without an error",
+          "cases": 16
+        },
+        {
+          "id": "L18-09",
+          "text": "critical journeys L03, L04, L05, L08 and L12 re-run against the deployed digests in four languages, digest recorded in the evidence",
+          "cases": 20
+        }
+      ],
+      "expansion": "TEST-deployed app shells: 8 (marketplace-web, ops-console, account-business-site, passport, pharmacy-web, lab-web, radiology-web, dental-web). Clinic is excluded unless the founder decides on an isolated Clinic TEST or a Pilot deploy.",
+      "basis": "exact",
+      "automation": [
+        "HOSTED_TEST"
+      ],
+      "packages": [
+        "W5-REL-1",
+        "W5-REL-2"
+      ],
+      "firstWave": 5,
+      "status": "DEFINED_NOT_RUN",
+      "notes": "HOSTED UNVERIFIED until a hosted run exists. Production, Pilot and store are never touched.",
+      "childCount": 9,
+      "caseCount": 172
+    }
+  ]
+}

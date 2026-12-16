@@ -1,0 +1,48 @@
+{
+  "schema": "kiorly.i18n.critical-keys/1",
+  "programme": "KIORLY_I18N_FR_ES",
+  "recordedAt": "2026-12-16",
+  "status": "WAVE1_LIST_NOT_NATIVE_REVIEWED",
+  "rule": "Tier T3 copy (clinical, consent, financial, legal, safety) is never served in French or Spanish until it is NATIVE_CRITICAL_APPROVED: users see the approved Arabic or English source, marked degraded (contract fallback policy, PLAN.md section 5). This file names what is T3. A key is critical when its surface is wholly T3, when its top-level namespace is listed for its surface, when it matches a surface pattern, or when its words match a universal token class. The list errs on the side of more copy kept in the source language: removing a key from it needs the domain owner. Machine tooling reads it through `platform/i18n/critical.ts`.",
+  "tiers": {
+    "T1": { "status": "MACHINE_DRAFT", "mayBeShown": "TEST only: ui, error, marketing" },
+    "T2": { "status": "HUMAN_REVIEWED", "mayBeShown": "after a native reader: public marketing, SEO, outbound templates, installer copy" },
+    "T3": { "status": "NATIVE_CRITICAL_APPROVED", "mayBeShown": "after a native reviewer plus the domain owner (clinical lead, finance, counsel) sign it" }
+  },
+  "wholeSurfaceT3": {
+    "safety-lexicons": "emergency detection keyword lists (ADR-025 safety control, CMO approval)",
+    "clinic-api": "clinical documents, invoices and consent produced by the server",
+    "pharmacy-receipts": "fiscal receipt and label wording",
+    "lab-reports": "result flags, reference ranges, report wording and specimen labels",
+    "radiology-api": "report templates, sealed report documents and referral wording",
+    "engines": "generated documents (PDF, forms, wording engine)",
+    "keycloak-realms": "terms and recovery wording"
+  },
+  "namespacesBySurface": {
+    "marketplace-web": ["dx", "rxc", "rxw", "care", "careHub", "continuity", "mt", "idn", "ra", "passport"],
+    "marketplace-mobile": ["booking", "payment", "consent", "passport"],
+    "ops-console": ["pay", "commissions", "revenueAssurance", "kiorlyPrices", "internalRoles", "identityGovernance"],
+    "passport": ["draft"],
+    "clinic-web": ["lab-orders", "radiology-referrals", "identity", "plan-billing", "pay", "credits"],
+    "business-mobile": ["clinic-erx", "clinic-credit", "clinic-settlement", "desk-pay", "pharmacy"],
+    "pharmacy-web": ["dispensing", "controlled", "label", "receipt"],
+    "lab-web": ["results", "flags", "reference", "report"],
+    "radiology-web": ["report", "findings", "referral"],
+    "dental-web": ["odontogram", "treatmentPlan", "consent", "fee"],
+    "account-business-site": ["pricing", "plans", "legal", "consent"],
+    "digital-twin": ["anatomy", "laterality", "notReviewed"]
+  },
+  "passportNeedsHumanKeys": ["draft.consent", "draft.deletion", "draft.guardian", "draft.majority", "draft.merge", "draft.export"],
+  "universalTokenClasses": {
+    "consent": { "domain": "consent", "tokens": ["consent", "guardian", "majority", "privacy", "terms", "gdpr", "erasure", "deletion", "withdraw"] },
+    "financial": { "domain": "financial", "tokens": ["price", "pricing", "invoice", "refund", "billing", "payment", "pay", "receipt", "deposit", "fee", "charge", "balance", "statement", "settlement", "commission", "tax", "vat", "credit", "topup", "subscription", "quote", "amountdue"] },
+    "clinical": { "domain": "clinical", "tokens": ["diagnosis", "prescription", "rx", "erx", "dose", "dosage", "allergy", "emergency", "discharge", "finding", "findings", "laterality", "medication", "dispense", "specimen", "referral", "abnormal", "vitals", "result", "results", "critical"] },
+    "legal": { "domain": "legal", "tokens": ["legal", "liability", "disclaimer", "licence", "license", "compliance"] }
+  },
+  "notes": [
+    "Namespaces for inline modules (Clinic *-strings.ts, business mobile modules) are the key prefix the module merges under, listed with the inventory names; Wave 2 confirms the exact prefixes per repository.",
+    "Anatomy names, left and right wording and the not clinically reviewed notice of the Digital Twin are T3 (BASELINE_INVENTORY.md hazard 8).",
+    "Egypt emergency number 123 is data, never translated.",
+    "Native sign-off owners: clinical lead for clinical and safety, finance for payment and price, counsel for consent, terms, privacy and deletion. None is engaged yet (PLAN.md section 9, item 2)."
+  ]
+}

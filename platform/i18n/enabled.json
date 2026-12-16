@@ -1,0 +1,5 @@
+{
+  "schema": "kiorly.i18n.enabled/1",
+  "note": "Surfaces and languages for which the L01 coverage gate and the glossary lint are ENFORCED in `npm test` of the workspace. A language is listed here when its flag is switched on for a surface in the environment under test; a listed language with no catalogue, or an open L01 cell, or a glossary error, fails the workspace test. Empty on 16 Dec 2026: fr and es are NOT_STARTED everywhere. A Wave 3 package adds its surface and language here in the same pull request that writes the catalogue.",
+  "enabled": {}
+}
