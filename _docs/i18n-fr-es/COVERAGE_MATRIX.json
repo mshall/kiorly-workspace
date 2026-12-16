@@ -1,0 +1,976 @@
+{
+  "schema": "kiorly.i18n.coverage-matrix/1",
+  "programme": "KIORLY_I18N_FR_ES",
+  "surfaces": 28,
+  "locales": [
+    "ar",
+    "en",
+    "fr",
+    "es"
+  ],
+  "cells": [
+    {
+      "surface": "marketplace-web",
+      "locale": "ar",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 4172,
+      "servedAs": "own"
+    },
+    {
+      "surface": "marketplace-web",
+      "locale": "en",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 4137,
+      "servedAs": "own"
+    },
+    {
+      "surface": "marketplace-web",
+      "locale": "fr",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "marketplace-web",
+      "locale": "es",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "marketplace-public-seo",
+      "locale": "ar",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "route-table"
+    },
+    {
+      "surface": "marketplace-public-seo",
+      "locale": "en",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "route-table"
+    },
+    {
+      "surface": "marketplace-public-seo",
+      "locale": "fr",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "route-table"
+    },
+    {
+      "surface": "marketplace-public-seo",
+      "locale": "es",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "route-table"
+    },
+    {
+      "surface": "marketplace-mobile",
+      "locale": "ar",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 2093,
+      "servedAs": "own"
+    },
+    {
+      "surface": "marketplace-mobile",
+      "locale": "en",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 2057,
+      "servedAs": "own"
+    },
+    {
+      "surface": "marketplace-mobile",
+      "locale": "fr",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "marketplace-mobile",
+      "locale": "es",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "ops-console",
+      "locale": "ar",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 8455,
+      "servedAs": "own"
+    },
+    {
+      "surface": "ops-console",
+      "locale": "en",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 8431,
+      "servedAs": "own"
+    },
+    {
+      "surface": "ops-console",
+      "locale": "fr",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "ops-console",
+      "locale": "es",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "booking-widget",
+      "locale": "ar",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": "own"
+    },
+    {
+      "surface": "booking-widget",
+      "locale": "en",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": "own"
+    },
+    {
+      "surface": "booking-widget",
+      "locale": "fr",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "booking-widget",
+      "locale": "es",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "marketplace-api-content",
+      "locale": "ar",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "template-set"
+    },
+    {
+      "surface": "marketplace-api-content",
+      "locale": "en",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "template-set"
+    },
+    {
+      "surface": "marketplace-api-content",
+      "locale": "fr",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "template-set"
+    },
+    {
+      "surface": "marketplace-api-content",
+      "locale": "es",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "template-set"
+    },
+    {
+      "surface": "safety-lexicons",
+      "locale": "ar",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 35,
+      "servedAs": "own"
+    },
+    {
+      "surface": "safety-lexicons",
+      "locale": "en",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 35,
+      "servedAs": "own"
+    },
+    {
+      "surface": "safety-lexicons",
+      "locale": "fr",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "safety-lexicons",
+      "locale": "es",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "business-mobile",
+      "locale": "ar",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 3282,
+      "servedAs": "own"
+    },
+    {
+      "surface": "business-mobile",
+      "locale": "en",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 3282,
+      "servedAs": "own"
+    },
+    {
+      "surface": "business-mobile",
+      "locale": "fr",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "business-mobile",
+      "locale": "es",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "account-business-site",
+      "locale": "ar",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 560,
+      "servedAs": "own"
+    },
+    {
+      "surface": "account-business-site",
+      "locale": "en",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 560,
+      "servedAs": "own"
+    },
+    {
+      "surface": "account-business-site",
+      "locale": "fr",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "account-business-site",
+      "locale": "es",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "passport",
+      "locale": "ar",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 837,
+      "servedAs": "own"
+    },
+    {
+      "surface": "passport",
+      "locale": "en",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 837,
+      "servedAs": "own"
+    },
+    {
+      "surface": "passport",
+      "locale": "fr",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "passport",
+      "locale": "es",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "keycloak-realms",
+      "locale": "ar",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "setting"
+    },
+    {
+      "surface": "keycloak-realms",
+      "locale": "en",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "setting"
+    },
+    {
+      "surface": "keycloak-realms",
+      "locale": "fr",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "setting"
+    },
+    {
+      "surface": "keycloak-realms",
+      "locale": "es",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "setting"
+    },
+    {
+      "surface": "clinic-web",
+      "locale": "ar",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 9055,
+      "servedAs": "own"
+    },
+    {
+      "surface": "clinic-web",
+      "locale": "en",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 9010,
+      "servedAs": "own"
+    },
+    {
+      "surface": "clinic-web",
+      "locale": "fr",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "clinic-web",
+      "locale": "es",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "clinic-api",
+      "locale": "ar",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "db-columns"
+    },
+    {
+      "surface": "clinic-api",
+      "locale": "en",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "db-columns"
+    },
+    {
+      "surface": "clinic-api",
+      "locale": "fr",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "db-columns"
+    },
+    {
+      "surface": "clinic-api",
+      "locale": "es",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "db-columns"
+    },
+    {
+      "surface": "pharmacy-web",
+      "locale": "ar",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 3464,
+      "servedAs": "own"
+    },
+    {
+      "surface": "pharmacy-web",
+      "locale": "en",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 3464,
+      "servedAs": "own"
+    },
+    {
+      "surface": "pharmacy-web",
+      "locale": "fr",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "pharmacy-web",
+      "locale": "es",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "pharmacy-receipts",
+      "locale": "ar",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "template-set"
+    },
+    {
+      "surface": "pharmacy-receipts",
+      "locale": "en",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "template-set"
+    },
+    {
+      "surface": "pharmacy-receipts",
+      "locale": "fr",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "template-set"
+    },
+    {
+      "surface": "pharmacy-receipts",
+      "locale": "es",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "template-set"
+    },
+    {
+      "surface": "lab-web",
+      "locale": "ar",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 3657,
+      "servedAs": "own"
+    },
+    {
+      "surface": "lab-web",
+      "locale": "en",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 3657,
+      "servedAs": "own"
+    },
+    {
+      "surface": "lab-web",
+      "locale": "fr",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "lab-web",
+      "locale": "es",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "lab-reports",
+      "locale": "ar",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "db-columns"
+    },
+    {
+      "surface": "lab-reports",
+      "locale": "en",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "db-columns"
+    },
+    {
+      "surface": "lab-reports",
+      "locale": "fr",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "db-columns"
+    },
+    {
+      "surface": "lab-reports",
+      "locale": "es",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "db-columns"
+    },
+    {
+      "surface": "radiology-web",
+      "locale": "ar",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 1239,
+      "servedAs": "own"
+    },
+    {
+      "surface": "radiology-web",
+      "locale": "en",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 1239,
+      "servedAs": "own"
+    },
+    {
+      "surface": "radiology-web",
+      "locale": "fr",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "radiology-web",
+      "locale": "es",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "radiology-api",
+      "locale": "ar",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "db-columns"
+    },
+    {
+      "surface": "radiology-api",
+      "locale": "en",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "db-columns"
+    },
+    {
+      "surface": "radiology-api",
+      "locale": "fr",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "db-columns"
+    },
+    {
+      "surface": "radiology-api",
+      "locale": "es",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "db-columns"
+    },
+    {
+      "surface": "dental-web",
+      "locale": "ar",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 1418,
+      "servedAs": "own"
+    },
+    {
+      "surface": "dental-web",
+      "locale": "en",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 1418,
+      "servedAs": "own"
+    },
+    {
+      "surface": "dental-web",
+      "locale": "fr",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "dental-web",
+      "locale": "es",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "migration-hub",
+      "locale": "ar",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 10,
+      "servedAs": "own"
+    },
+    {
+      "surface": "migration-hub",
+      "locale": "en",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 10,
+      "servedAs": "own"
+    },
+    {
+      "surface": "migration-hub",
+      "locale": "fr",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "migration-hub",
+      "locale": "es",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "contracts",
+      "locale": "ar",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "route-table"
+    },
+    {
+      "surface": "contracts",
+      "locale": "en",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "route-table"
+    },
+    {
+      "surface": "contracts",
+      "locale": "fr",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "route-table"
+    },
+    {
+      "surface": "contracts",
+      "locale": "es",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "route-table"
+    },
+    {
+      "surface": "engines",
+      "locale": "ar",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "template-set"
+    },
+    {
+      "surface": "engines",
+      "locale": "en",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "template-set"
+    },
+    {
+      "surface": "engines",
+      "locale": "fr",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "template-set"
+    },
+    {
+      "surface": "engines",
+      "locale": "es",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "template-set"
+    },
+    {
+      "surface": "digital-twin",
+      "locale": "ar",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 99,
+      "servedAs": "own"
+    },
+    {
+      "surface": "digital-twin",
+      "locale": "en",
+      "state": "SOURCE",
+      "review": "SOURCE_APPROVED",
+      "keys": 99,
+      "servedAs": "own"
+    },
+    {
+      "surface": "digital-twin",
+      "locale": "fr",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "digital-twin",
+      "locale": "es",
+      "state": "NOT_STARTED",
+      "review": null,
+      "keys": null,
+      "servedAs": null
+    },
+    {
+      "surface": "messaging-templates",
+      "locale": "ar",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "template-set"
+    },
+    {
+      "surface": "messaging-templates",
+      "locale": "en",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "template-set"
+    },
+    {
+      "surface": "messaging-templates",
+      "locale": "fr",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "template-set"
+    },
+    {
+      "surface": "messaging-templates",
+      "locale": "es",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "template-set"
+    },
+    {
+      "surface": "cms-content",
+      "locale": "ar",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "db-columns"
+    },
+    {
+      "surface": "cms-content",
+      "locale": "en",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "db-columns"
+    },
+    {
+      "surface": "cms-content",
+      "locale": "fr",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "db-columns"
+    },
+    {
+      "surface": "cms-content",
+      "locale": "es",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "db-columns"
+    },
+    {
+      "surface": "reference-catalogues",
+      "locale": "ar",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "db-columns"
+    },
+    {
+      "surface": "reference-catalogues",
+      "locale": "en",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "db-columns"
+    },
+    {
+      "surface": "reference-catalogues",
+      "locale": "fr",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "db-columns"
+    },
+    {
+      "surface": "reference-catalogues",
+      "locale": "es",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "db-columns"
+    },
+    {
+      "surface": "shared-packages",
+      "locale": "ar",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "none"
+    },
+    {
+      "surface": "shared-packages",
+      "locale": "en",
+      "state": "NO_CATALOGUE",
+      "review": "SOURCE_APPROVED",
+      "keys": null,
+      "servedAs": null,
+      "detail": "none"
+    },
+    {
+      "surface": "shared-packages",
+      "locale": "fr",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "none"
+    },
+    {
+      "surface": "shared-packages",
+      "locale": "es",
+      "state": "NO_CATALOGUE",
+      "review": null,
+      "keys": null,
+      "servedAs": null,
+      "detail": "none"
+    }
+  ],
+  "totals": {
+    "cells": 112,
+    "byState": {
+      "SOURCE": 30,
+      "NOT_STARTED": 30,
+      "NO_CATALOGUE": 52,
+      "MEASURED": 0,
+      "UNLOADABLE": 0
+    },
+    "declaredKeys": {
+      "ar": 38376,
+      "en": 38236
+    },
+    "catalogueSurfaces": 15
+  }
+}

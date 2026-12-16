@@ -11,6 +11,8 @@ Read-only tooling that checks the whole Kiorly and Kiorly workspace against the 
 | `test/registry.test.ts` | Validation, four-mode conformance, the hospital mixed-connectivity example, flag and event drift, snapshot |
 | `test/fitness.test.ts` | Workspace fitness functions R1 to R14 over every product repo, plus the import-cycle ratchet (mutation-checked) |
 | `test/contracts-compat.test.ts` | `kiorex-contracts` at HEAD against the previous release tag: fails on any breaking OpenAPI or event change |
+| `i18n/` | KIORLY_I18N_FR_ES: 28-surface manifest, L01 matrix aggregator, glossary lint, acceptance catalogue (`node i18n/cli.ts all --check`) |
+| `test/i18n-*.test.ts` | matrix, glossary lint and acceptance catalogue tests (synthetic fixtures; no sibling clones needed) |
 | `kpi/baseline.ts` | Architecture KPI baseline: measured values only |
 
 ```
