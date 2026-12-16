@@ -201,6 +201,8 @@ P0 (reconciled 8 Dec 2026 in Final Product Depth): **G-P0-01 / G-P0-02 / G-P0-03
 
 ## 12. Decisions and sessions log (newest first; details in the files named)
 
+- **16 Dec 2026 — Clinic #258 merged (S02 remaining quota gaps).** `c04b4b49` ([skip ci], no deploy). Image-processing branch now checks the positive nextBilled delta (incl. thumbs/orig — #257 only covered PDF); operations.service uploadDocument checks quota with optional FreeForever. Wiring node 9/9. Remaining: checksum dedupe, expiry, reconcile.
+
 - **16 Dec 2026 — Clinic #257 merged (S02 processing-time quota check).** `c919af7d` ([skip ci], no deploy). DocumentProcessingService (optional FreeForever) checks assertCanStoreBytes for positive delta before adjustTenantStorageBytes when processing changes stored bytes or keeps an original. Wiring node 7/7. Remaining: checksum dedupe, expiry, reconcile.
 
 - **16 Dec 2026 — Clinic #256 merged (S02 storage quota actually engages + concurrency proof).** `5c4f4089` ([skip ci], no deploy). Critical: `freeForeverEntitlements()` lacked `storage_mb` → `getLimit("storage_mb")` was null → assertCanStoreBytes was a no-op. Added the key. New real-DB integration test: tenant at cap-1, three concurrent 1-byte transactions under the advisory lock → exactly one commits; then +1 byte refused. free-forever node 31/31, integration 7/7. Remaining: checksum dedupe, expiry, reconcile.
