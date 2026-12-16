@@ -201,6 +201,8 @@ P0 (reconciled 8 Dec 2026 in Final Product Depth): **G-P0-01 / G-P0-02 / G-P0-03
 
 ## 12. Decisions and sessions log (newest first; details in the files named)
 
+- **16 Dec 2026 — Clinic #260 merged (S02 expense proof metering).** `2f22d20f` ([skip ci], no deploy). Expense.proofSizeBytes + migration; attachProof charges the byte delta and stores size; replacement uses prior size. Wiring node 10/10. Remaining unmetered upload sites: 11.
+
 - **16 Dec 2026 — S09 dated runtime flag export + alias-aware reconcile.** Read-only GET https://test.kiorly.com/api/v1/flags/effective?market=EG (HTTP 200): raw 162 flags/54 enabled; 60 kiorex.*↔kiorly.* alias pairs equal → normalized 102/39; 72 match / 7 mismatch / 23 not in inventory (same 7 as OPS_EVIDENCE §8). Evidence: `_docs/v6-acceptance/S09_FLAG_RECONCILIATION_2026-12-16.md`. No flag changed; decide the 7 then capture disable/restore/redeploy proof.
 
 - **16 Dec 2026 — S03 tests verified locally.** account repo root vitest: price01 4/4, plans/commercial/commercial-mount 68/68; no legacy-brand hits in kiorly-site/src. Remaining S03: Pharmacy/Lab numeric prices, Dental/Radiology publication, Nursing coverage.
