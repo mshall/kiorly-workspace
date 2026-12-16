@@ -201,6 +201,8 @@ P0 (reconciled 8 Dec 2026 in Final Product Depth): **G-P0-01 / G-P0-02 / G-P0-03
 
 ## 12. Decisions and sessions log (newest first; details in the files named)
 
+- **16 Dec 2026 — Clinic #270 merged (S02 clinic logo metering).** `9725f23d` ([skip ci], no deploy). Clinic.invoiceLogoSizeBytes + prescriptionLogoSizeBytes + migration; both logo uploads quota delta + gauge. Wiring node 17/17. Remaining unmetered upload sites: 4.
+
 - **16 Dec 2026 — Clinic #269 merged (S02 marketplace provider photo metering).** `48875e55` ([skip ci], no deploy). ProviderProfileJson.photoSizeBytes; uploadPhoto quota delta + gauge. Wiring node 16/16. Remaining unmetered upload sites: 5.
 
 - **16 Dec 2026 — Clinic #268 merged (S02 front-desk transfer receipt metering).** `b915cbe9` ([skip ci], no deploy). RevenueEntry.transferReceiptSizeBytes + migration; quota pre-upload, gauge post-post; ledger persists size. Wiring node 15/15. Remaining unmetered upload sites: 6.
