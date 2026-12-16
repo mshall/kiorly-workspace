@@ -77,8 +77,8 @@
       "contract": "PlanPrice/quote contracts + Kiorly Pay; missing smart top-up/affordability contract.",
       "next": "Map quote/pricing sources and define the affordability/shortfall contract.",
       "status": "MAPPING_REQUIRED",
-      "evidence": null,
-      "pr": null,
+      "evidence": "Partial: pure businessBalanceAffordability core merged in @kiorly/commerce-kernel 0.1.4 (PR #208; T01/T05-style fixtures). Ledger writer, funding-intent, provider funding, product adoption and hosted proof pending.",
+      "pr": "PR #208 (partial)",
       "deployedSha": null
     },
     {
@@ -198,8 +198,8 @@
       "contract": "Ledger/journal + period lock; missing Business Balance lot/hold contract.",
       "next": "Map ledger writers and define immutable lot/hold postings.",
       "status": "MAPPING_REQUIRED",
-      "evidence": null,
-      "pr": null,
+      "evidence": "Partial: pure eligibility/shortfall fixture core merged in @kiorly/commerce-kernel 0.1.4 (PR #208). Immutable lot/hold ledger writer, reconciliation and recognition links pending.",
+      "pr": "PR #208 (partial)",
       "deployedSha": null
     },
     {
