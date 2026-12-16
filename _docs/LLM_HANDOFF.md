@@ -201,6 +201,8 @@ P0 (reconciled 8 Dec 2026 in Final Product Depth): **G-P0-01 / G-P0-02 / G-P0-03
 
 ## 12. Decisions and sessions log (newest first; details in the files named)
 
+- **16 Dec 2026 — S09 dated runtime flag export + alias-aware reconcile.** Read-only GET https://test.kiorly.com/api/v1/flags/effective?market=EG (HTTP 200): raw 162 flags/54 enabled; 60 kiorex.*↔kiorly.* alias pairs equal → normalized 102/39; 72 match / 7 mismatch / 23 not in inventory (same 7 as OPS_EVIDENCE §8). Evidence: `_docs/v6-acceptance/S09_FLAG_RECONCILIATION_2026-12-16.md`. No flag changed; decide the 7 then capture disable/restore/redeploy proof.
+
 - **16 Dec 2026 — S03 tests verified locally.** account repo root vitest: price01 4/4, plans/commercial/commercial-mount 68/68; no legacy-brand hits in kiorly-site/src. Remaining S03: Pharmacy/Lab numeric prices, Dental/Radiology publication, Nursing coverage.
 
 - **16 Dec 2026 — S03 partial verification (no product change).** account kiorly-site/src: no legacy-brand hits; price01.test.ts exists with Team annual 15,990 fixture. Local vitest run not available (exit 194 empty). Pharmacy/Lab prices, Dental/Radiology publication, Nursing coverage still unverified; S03 PARTIAL.
