@@ -8,4 +8,5 @@ export * from "./billing.ts";
 export * from "./store.ts";
 export * from "./lifecycle.ts";
 export * from "./ledger.ts";
-export const COMMERCE_KERNEL_VERSION = "0.1.3";
+export * from "./business-balance.ts";
+export const COMMERCE_KERNEL_VERSION = "0.1.4";

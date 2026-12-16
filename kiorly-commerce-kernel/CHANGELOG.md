@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4 (16 Dec 2026)
+
+- `businessBalanceAffordability` / `BusinessBalanceLot` (V8 P03/P09 seed): pure server-side affordability and shortfall from eligible Business Balance lots. Enforces one currency, seller legal entity, country, product and expiry scope; reservations are earmarks (own counted once, other-purpose holds excluded); discloses minimum top-up, fee, net credit and excess. Fixtures only; no provider, ledger writer or UI yet.
+
 ## 0.1.3 (4 Dec 2026)
 
 - `SubscriptionEngine.readiness(orgId)` (provider onboarding, ADR-109 OB-16): subscription readiness for the software-subscription activation gate. Ready when the subscription is ACTIVE and either on Lite or with a payment method on file. Reason codes: ORG_NOT_FOUND, PAST_DUE, SUSPENDED, NO_PAYMENT_METHOD.
