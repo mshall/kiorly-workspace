@@ -2,7 +2,7 @@
 
 **Status:** ENABLED by default (config; founder GO 12 Dec 2026). **Founder order: finish all merges + AWS deploy.** **Marketplace tip `7067e188` tip-`DEPLOYED_TEST`** (#272 R9-08 + #273 CMS; CI `49388662741` + Deploy `49396547816`; prior `e4c48add` FINAL-GAP-03 **CLOSED** / `22ad3729` FINAL-GAP-01 **CLOSED**; OPEN #274 COM / #275 PROV). **Account tip `e03235c8` tip-`DEPLOYED_TEST`** (#82+#83 R9 residual; Cognito default; **cutover OFF**; CI `49382237742` + Deploy `49384393426`). **Dental tip `29c0cbea` tip-`DEPLOYED_TEST`** (FINAL-GAP-12; Egypt PlanPrice residual = founder). **Clinic runtime tip `df24cc24` tip-`DEPLOYED_TEST`**. **104-case evidence:** [ACCEPTANCE_104_EVIDENCE_REGISTER_2026-12-15.md](./ACCEPTANCE_104_EVIDENCE_REGISTER_2026-12-15.md) — **0 hosted PASS** (do not invent PASS / 9.9). Founder actions: [FOUNDER_ACTION_REGISTER_2026-12-14.md](./FOUNDER_ACTION_REGISTER_2026-12-14.md). Wave 4 residuals: [FINAL_RESIDUAL_REPORT_WAVE4_2026-12-14.md](./FINAL_RESIDUAL_REPORT_WAVE4_2026-12-14.md). Gate D OPEN; FINAL-016 held. No `PRODUCTION_QUALIFIED`. Authoritative tip ledger: [CLOSURE_MATRIX.md](./CLOSURE_MATRIX.md) (refresh lag OK — trust tip SHAs above). Executable residuals: [EXECUTABLE_CLOSURE_BACKLOG.md](./EXECUTABLE_CLOSURE_BACKLOG.md).
 **Programme start:** 13 Dec 2026 (founder Control Center assignment).  
-**Canonical admin UI today:** `kiorly-marketplace` `apps/ops` (`@kiorly/admin-web`) — one SPA on two host families (`admin.<env>.kiorex.com` marketplace edition, `admin.<env>.kiorly.com` Business edition).  
+**Canonical admin UI today:** `kiorly-marketplace` `apps/ops` (`@kiorly/admin-web`) — one SPA on ONE canonical origin per environment (`admin.<env>.kiorly.com`) with entry routes `/global`, `/marketplace`, `/business` (16 Dec 2026, `D-admin-single-origin`; the former second host family is a legacy host kept on a temporary redirect).  
 **Do not** implement two permanently independent Super Admin platforms.  
 **Do not** leave day-to-day work on an unrestricted monolithic `super_admin`.  
 **Do not** force Keycloak-only cutover — support Cognito **and** Keycloak; Passport remains governance (13 Dec 2026).  
@@ -46,4 +46,4 @@ Related Depth Master briefs:
 2. Marketplace and Business remain independently operable.
 3. Authorization is server-side, default-deny, scope-aware.
 4. Prefer existing engines and ops modules; consolidate, do not duplicate.
-5. Prefer `admin.kiorly.com` as the long-term Control Center host family; keep dual hosts during migration.
+5. `admin.<env>.kiorly.com` is the single Control Center origin (production `admin.kiorly.com`, prepared only); the legacy host redirects and keeps its Passport callbacks until the canonical origin is verified (`ADMIN_HOST_INVENTORY_2026-12-16.md`).

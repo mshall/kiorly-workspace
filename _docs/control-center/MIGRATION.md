@@ -47,4 +47,4 @@ Phased; no big-bang. Feature-flag / dual-role compatibility until cutover.
 - Remove day-to-day use of unscoped `super_admin` after mapping complete.
 - Do not delete audit history.
 
-Rollback: keep dual hosts and legacy role name until DEPLOYED_TEST evidence and founder sign-off.
+Rollback: keep the legacy host and its Passport callbacks and the legacy role name until DEPLOYED_TEST evidence and founder sign-off; host rollback steps are in `depth-master/decisions/D-admin-single-origin.md` section 6.

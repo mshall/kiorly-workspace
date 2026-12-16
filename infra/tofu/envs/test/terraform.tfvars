@@ -11,18 +11,24 @@ services = {
   "kiorex.api"         = { type = "api" }
   "kiorex.webhooks"    = { type = "api" }
   "kiorex.passport"    = { type = "api" }
-  "kiorex.marketplace" = { type = "static", with_api = true, redirect_to_service = "kiorly.marketing" }                                 # the patient web calls /api/* on its own origin (apps/web has no API base URL setting)
-  "kiorex.admin"       = { type = "static", with_api = true }                                 # same for the ops console
-  "kiorly.pharmacies"  = { type = "static", with_api = true, api_paths = ["/marketplace/*"] } # signed Kiorex partner API (outside /api/v1 by contract)
+  "kiorex.marketplace" = { type = "static", with_api = true, redirect_to_service = "kiorly.marketing" } # the patient web calls /api/* on its own origin (apps/web has no API base URL setting)
+  "kiorex.admin"       = { type = "static", with_api = true, redirect_to_service = "kiorly.admin" }     # LEGACY marketplace admin host (D-admin-single-origin): page visits answer a temporary 302 to the canonical admin origin; /api, assets and /.well-known are served as before; Passport callbacks stay registered until the canonical origin is verified
+  "kiorly.pharmacies"  = { type = "static", with_api = true, api_paths = ["/marketplace/*"] }           # signed Kiorex partner API (outside /api/v1 by contract)
   "kiorly.labs"        = { type = "static", with_api = true, api_paths = ["/marketplace/*"] }
   "kiorly.marketing"   = { type = "static", with_api = true, api_service = "kiorex.marketplace" } # test.kiorly.com is the PATIENT site (11 Dec 2026): the same build as kiorex.marketplace, SPA + /api/* to the platform. Business moved to business.test
-  "kiorly.business"    = { type = "static", with_api = false, rewrite = "directory" }       # Landing V3: the same site on business.test.kiorly.com
-  "kiorly.admin"       = { type = "static", with_api = true, api_service = "kiorex.admin" } # the same Ops console build as kiorex.admin, Kiorly edition by host; /api/* to the Kiorex API
-  "kiorly.app"         = { type = "static", with_api = false, idp_proxy = true }            # apps/kiorly-home (ADR-038): SPA fallback to /index.html for /signin and /signin/<product>; /idp/* proxied to Passport (workspaces call has no CORS); product APIs directly (CORS)
+  "kiorly.business"    = { type = "static", with_api = false, rewrite = "directory" }             # Landing V3: the same site on business.test.kiorly.com
+  "kiorly.admin"       = { type = "static", with_api = true, api_service = "kiorex.admin" }       # CANONICAL admin origin (admin.test.kiorly.com): one Control Center build, three workspace entry routes /global /marketplace /business; /api/* to the platform API
+  "kiorly.app"         = { type = "static", with_api = false, idp_proxy = true }                  # apps/kiorly-home (ADR-038): SPA fallback to /index.html for /signin and /signin/<product>; /idp/* proxied to Passport (workspaces call has no CORS); product APIs directly (CORS)
   # 3 Dec 2026 (founder approval): Radiology and Dental on kx-test. Type api: the web container serves /app/ and proxies its own API, so every path
   # goes to the origin. Covered by the existing *.test.kiorly.com certificate; no S3 site bucket. The Orthanc image archive stays off.
   "kiorly.radiology" = { type = "api" }
   "kiorly.dental"    = { type = "api" }
+}
+
+# D-admin-single-origin: marketplace.admin.test.kiorly.com and business.admin.test.kiorly.com answer 302 to the fixed entry routes on admin.test.kiorly.com (one edge function, no app).
+admin_alias_redirect = {
+  enabled = true
+  aliases = { marketplace = "/marketplace", business = "/business" }
 }
 
 images    = ["platform", "passport", "pharmacy-api", "lab-api", "radiology-api", "radiology-web", "dental-api", "dental-web"]
