@@ -1,0 +1,240 @@
+{
+  "registerVersion": "V7-2026-12-16",
+  "family": "V7-B",
+  "authority": "Kiorly for Business V7 addendum (16 Dec 2026)",
+  "counts": {
+    "B": 24
+  },
+  "statusVocabulary": [
+    "NOT_STARTED",
+    "MAPPING_REQUIRED",
+    "BUILT",
+    "FIXTURE_TESTED",
+    "LOCAL_VERIFIED",
+    "CI_VERIFIED",
+    "DEPLOYED_TEST",
+    "SANDBOX_VERIFIED",
+    "BLOCKED",
+    "BLOCKED_FOUNDER",
+    "BLOCKED_EXTERNAL",
+    "NOT_APPLICABLE"
+  ],
+  "tests": [
+    {
+      "id": "B01",
+      "title": "Trial without mandate expiry",
+      "requirement": "Trial with no mandate reaches expiry: manual action shown, zero debit attempts, access per accepted plan; Free Forever never accrues a paid renewal merely by reaching a limit.",
+      "owner": "Account/products/Kiorly Pay",
+      "next": "define controlled-clock fixture",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "B02",
+      "title": "Monthly opt-in campaign math",
+      "requirement": "Synthetic EGP 1,000 monthly base; 3 free calendar months then 25% off first paid month = 750, then 1,000 before tax; exact first/second due dates, mandate, receipts.",
+      "owner": "Account/Kiorly Pay",
+      "next": "write controlled-clock fixture",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "B03",
+      "title": "Annual opt-in campaign math",
+      "requirement": "Synthetic EGP 10,000 annual base with 40% off first year: 6,000 once after trial, then 10,000 at next annual renewal when agreed; no monthly debit or stacked discount.",
+      "owner": "Account/Kiorly Pay",
+      "next": "write controlled-clock fixture",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "B04",
+      "title": "Revocation around dispatch",
+      "requirement": "Revocation just before dispatch stops pending charge; after submission reconciles status and prevents later collection; expired method and additional authentication exercised.",
+      "owner": "Kiorly Pay",
+      "next": "design revocation race fixture",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "B05",
+      "title": "Concurrent Pay Now and workers",
+      "requirement": "Two workers + customer Pay Now collide with worker crash: one collectible obligation, one net capture, no duplicated entitlement period; duplicate capture is an incident even if refunded.",
+      "owner": "Kiorly Pay + product billing",
+      "next": "barrier/concurrency fixture",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "B06",
+      "title": "Capture timeout and event reorder",
+      "requirement": "Provider captures but response times out; late success, duplicate webhook and stale failure in reverse order: no second charge, stale downgrade or duplicate receipt.",
+      "owner": "Kiorly Pay",
+      "next": "event ordering fixture",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "B07",
+      "title": "Decline and recovery",
+      "requirement": "Temporary decline then recovery: policy timing, outstanding balance, stopped retries, restored rights; permanent decline follows customer-action route without blind retries.",
+      "owner": "Product billing + Kiorly Pay",
+      "next": "dunning policy fixture",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "B08",
+      "title": "Retry budget exhausted",
+      "requirement": "Grace deadline, safety-preserving limits, manual payment, immediate recovery after confirmation; replay queued reminders after recovery is suppressed.",
+      "owner": "Product billing + Messaging",
+      "next": "grace/recovery fixture",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "B09",
+      "title": "Fallback consent and link reuse",
+      "requirement": "Unsupported recurring rail shows manual path; customer-approved fallback vs absent consent; reject expired/reused payment link; never fail over an unresolved payment.",
+      "owner": "Kiorly Pay",
+      "next": "capability/fallback fixture",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "B10",
+      "title": "Term and plan changes",
+      "requirement": "Monthly↔annual, mid-period upgrade, renewal-time downgrade: minor-unit proration, credit application, anchor, preserved records.",
+      "owner": "Product billing",
+      "next": "proration fixture",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "B11",
+      "title": "Pause/resume/cancel",
+      "requirement": "Pause over a renewal, resume twice, cancel during another pause: no extra charge; month-end, leap year and Africa/Cairo transitions.",
+      "owner": "Product billing",
+      "next": "pause/calendar fixture",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "B12",
+      "title": "Usage concurrency and corrections",
+      "requirement": "Concurrent metering, duplicated and late events, correction and usage cap: reconcile allowance, overage, invoice and audit timeline.",
+      "owner": "Product billing (C04)",
+      "next": "metering fixture",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "B13",
+      "title": "Parent with branches and incompatible entity",
+      "requirement": "Parent with two eligible branches and incompatible third entity: consolidate correctly, purchase order, partial payment, dispute, isolate currencies, branch views.",
+      "owner": "Account finance (C06)",
+      "next": "consolidation fixture",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "B14",
+      "title": "Bundle, referral and campaign collision",
+      "requirement": "Bundle change and referral reward collide with a campaign: no duplicate allowance/credit, correct price allocation, reversal after refund, block self-referrals.",
+      "owner": "Account/Marketplace commercial",
+      "next": "collision fixture",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "B15",
+      "title": "Annual prepayment recognition",
+      "requirement": "Synthetic EGP 12,000 annual prepayment allocated equally over 12 service months: EGP 1,000 earned and 11,000 deferred after one month before tax; partial refund after close with dated adjustment.",
+      "owner": "Finance (C03)",
+      "next": "recognition fixture",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "B16",
+      "title": "Settlement net and reimport",
+      "requirement": "EGP 1,000 captured, 100 refunded, 20 fees = 880 net; reimport same statement, missing line injected, exception handled without changing closed totals.",
+      "owner": "Kiorly Pay (C17)",
+      "next": "settlement fixture",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "B17",
+      "title": "Chargeback after renewal",
+      "requirement": "Chargeback after renewal and settlement: preserve original payment, open dispute, approved access policy, reconcile won and lost outcomes independently.",
+      "owner": "Kiorly Pay (C17)",
+      "next": "chargeback fixture",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "B18",
+      "title": "SLA and loyalty replay",
+      "requirement": "Replay an SLA breach and a loyalty event: one approved credit per eligible event, correct cap, expiry, deterministic reversal.",
+      "owner": "Control Center support/Account (C15/C09)",
+      "next": "idempotency fixture",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "B19",
+      "title": "Amendment, rollback and stale checkout",
+      "requirement": "Contract amendment, experiment rollback and stale checkout tab: preserve accepted contracts, require reconfirmation, reconcile acquisition attribution.",
+      "owner": "Account (C05/C18)",
+      "next": "versioning fixture",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "B20",
+      "title": "MRR bridge and forecasts",
+      "requirement": "Opening MRR 1,000, expansion 100, contraction 50, churn 100, new 200: closing MRR 1,150, ARR 13,800, GRR 85%, NRR 95%; verify forecasts and both profitability views with missing costs.",
+      "owner": "Finance reporting (C12/C16)",
+      "next": "metric fixture",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "B21",
+      "title": "Authorization and revocation",
+      "requirement": "Authorized owner, restricted staff, revoked accountant and independent tenants across portal, invoice download, statement, saved method, adjustment, export and events: redaction and revocation after reload.",
+      "owner": "Account/Control Center (C07)",
+      "next": "authority fixture",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "B22",
+      "title": "Paused dispatch and queue recovery",
+      "requirement": "Pause dispatch while provider events continue; simulate queue outage, restore consumers, replay backlog: reconciliation, bounded catch-up, zero accidental Pilot/external effects.",
+      "owner": "Kiorly Pay + queue owners",
+      "next": "queue outage fixture",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "B23",
+      "title": "Acquisition to win-back",
+      "requirement": "Acquisition→paid→expansion→voluntary churn→win-back: consent, role-specific offers, suppression, measured attribution; expansion recommendation creates no debt.",
+      "owner": "Marketplace/Account (C11/C13/C18)",
+      "next": "funnel fixture",
+      "status": "NOT_STARTED",
+      "evidence": null
+    },
+    {
+      "id": "B24",
+      "title": "Hosted renewal on provider sandbox",
+      "requirement": "Integrated hosted renewal from a real business UI against a supported provider sandbox; tie provider transaction to obligation, invoice, entitlements, receipt, accounting and statement; report settlement separately if unavailable; blocked stages stay BLOCKED.",
+      "owner": "Account/Kiorly Pay (C01/C08/C17)",
+      "next": "hosted sandbox run; requires sandbox evidence",
+      "status": "NOT_STARTED",
+      "evidence": null
+    }
+  ]
+}
