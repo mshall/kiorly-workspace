@@ -86,7 +86,7 @@ flowchart TB
 |---|---|
 | **Brands** | Kiorly (patients, company) and Kiorly by Kiorly (providers) |
 | **Products** | Kiorly marketplace, Kiorly Passport, Kiorly Clinic (+ Nurse edition), Kiorly Pharmacy, Kiorly Lab |
-| **Shared stack** | NestJS 10, Prisma 6, PostgreSQL 16, React 18 + Vite + TanStack Query + shadcn/ui + Tailwind, i18next (AR/EN, RTL), Expo |
+| **Shared stack** | NestJS 10, Prisma 6, PostgreSQL 16, React 18 + Vite + TanStack Query + shadcn/ui + Tailwind, i18next (ar, en, fr, es; Arabic default and RTL; programme KIORLY_I18N_FR_ES, `_docs/i18n-fr-es/`), Expo |
 | **Integration** | HMAC REST + outbox webhooks (KX-09), Passport OIDC, feature-flag control plane, Kiorly Pay |
 | **Truth rule** | Kiorly Clinic is the only system of record for appointments (ADR-005) |
 | **Reference set** | Rev 2.7 (25 Nov 2026) for the changed volumes (the rest Rev 2.4): 34 volumes KX-00 to KX-33, ADRs 001 to 057 (041 to 057 Proposed), contracts 1.12.0 published (1.12.1 to 1.14.0 unreleased) |
