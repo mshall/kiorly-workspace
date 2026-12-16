@@ -201,6 +201,8 @@ P0 (reconciled 8 Dec 2026 in Final Product Depth): **G-P0-01 / G-P0-02 / G-P0-03
 
 ## 12. Decisions and sessions log (newest first; details in the files named)
 
+- **16 Dec 2026 — Clinic #276 merged (S02 billing-platform proof upload metering).** `0d8c4ce4` ([skip ci], no deploy). Manual-transfer proof upload: quota check + gauge adjust (prisma + optional FreeForever injected). Wiring node 20/20. One flaky KX-PT-L1 rate-limit integration test failed; rerun passed. Remaining unmetered upload sites: 1 (admin org-backup restore).
+
 - **16 Dec 2026 — Clinic #272 merged (S02 onboarding import file/report metering).** `367a9882` ([skip ci], no deploy). ImportJob.fileSizeBytes + reportSizeBytes + migration; quota + gauge for import file and error report. Wiring node 19/19. Remaining unmetered upload sites: 2.
 
 - **16 Dec 2026 — Clinic #271 merged (S02 marketplace kiorly-import documents metering).** `de6ff090` ([skip ci], no deploy). kiorly-import documents branch: assertCanStoreBytes in the import tx + adjustTenantStorageBytes in the same tx. Wiring node 18/18. Remaining unmetered upload sites: 3.

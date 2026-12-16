@@ -21,7 +21,7 @@ Counts are uploads.put call sites (grep, 16 Dec 2026):
 | ~~expenses/expenses.service.ts~~ metered by #260 (proofSizeBytes) | 1 | 1 |
 | ~~clinician-verification/clinician-verification.service.ts~~ metered by #266 (ref sizeBytes) | 1 | 1 |
 | ~~clinical/clinical-orders.service.ts~~ metered by #264 (resultsPdfSizeBytes) | 1 | 1 |
-| billing-platform/kiorly-billing-payments.controller.ts | 1 | 0 |
+| ~~billing-platform/kiorly-billing-payments.controller.ts~~ metered by #276 (proof upload) | 1 | 1 |
 | ~~auth/auth.service.ts~~ metered by #267 (avatarSizeBytes) | 1 | 1 |
 | admin/data-explorer/org-backup.service.ts | 1 | 0 |
 
@@ -62,3 +62,5 @@ with a deletion credit; then thumbnail credit, dedupe, expiry, reconcile.
 **Update (checkpoint 32):** marketplace kiorly-import documents metered (#271); remaining unmetered = 3 files.
 
 **Update (checkpoint 33):** onboarding import files + error reports metered (#272); remaining unmetered = 2 files.
+
+**Update (checkpoint 34):** billing-platform manual-transfer proof upload metered (#276); remaining unmetered = 1 file (admin org-backup restore path).
