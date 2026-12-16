@@ -50,7 +50,7 @@ Work usually happens in git worktrees under `/Users/shall/Documents/Peraonal/Wor
 
 ## 6. State on 16 Dec 2026 (re-check with `gh pr list` and `gh run list`)
 - DEPLOYED: Clinic live pilot (commit `d687ee8`, smoke green); kx-test: Account, Pharmacy, Lab, Radiology, Dental (15 Dec), Marketplace `23c386e` (16 Dec).
-- In flight (16 Dec ~05:55 Asia/Dubai): Clinic #245 (S01 atomic quotas) open; Clinic deploy run 49692360015 on `d65e1e59` SUCCESS (founder-triggered; includes #242/#243/#244; S01 flag OFF). Workspace main has V6/V7/V8/V9 registers, V8 ownership map and commerce-kernel 0.1.4 affordability seed; V9 is queued after V6+V7+V8. Re-check with `gh pr list`.
+- State (16 Dec ~06:05 Asia/Dubai): Clinic #245 merged `bae481a2` with `[skip ci]` (S01 atomic patient/appointment quotas; staff/branch/seat atomicity open). Last Clinic deploy run 49692360015 on `d65e1e59` SUCCESS (founder-triggered; includes #242/#243/#244; S01 flag OFF). Workspace main has V6/V7/V8/V9/V10 registers/queue, V8 ownership map and commerce-kernel 0.1.4 affordability seed; V9 and V10 are queued (V10 after V6–V9). Re-check with `gh pr list`.
 - Closure criteria evidence: `_docs/v5-closure/OPS_EVIDENCE.md`, `JOURNEY_MATRIX.md`, `MONEY.md`, `SKIP_AUDIT.md`. Hosted authenticated journeys, restore drill, Keycloak TEST deploy, approved catalog prices and the real-payments gate stay with the founder.
 - Red on workspace `main`: `fitness` (R7 contracts index and other ratchets), architecture, e2e. Dental CI was red on main. V6 PR #203 repairs fitness/traceability/naming (pending Clinic #241 for the architecture ratchet); e2e remains open.
 
