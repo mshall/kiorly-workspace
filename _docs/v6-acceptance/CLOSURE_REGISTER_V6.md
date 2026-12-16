@@ -51,6 +51,8 @@ per-run records; this register links to it.
 
 **Checkpoint 5 (16 Dec 2026 ~06:02 Asia/Dubai):** Clinic #245 merged as `bae481a2` with `[skip ci]` after CI green (no deploy run triggered); S01 atomic patient/appointment quotas landed. V10 queued once behind V6-V9 (full prompt preserved, `c6b5897b`). Workspace main green.
 
+**Checkpoint 6 (16 Dec 2026 ~07:05 Asia/Dubai):** sync/deploy pass — Lab/Dental CI fixed and deployed; canonical unified sign-in copy 4bda8c0a synced across Lab/Pharmacy/Clinic and account hash corrected. kx-test deployed: Marketplace efaa1395, Account 73d6c06b, Pharmacy 0b32c0d9, Lab 13b12a49, Radiology 36657981, Dental 73f53073. Clinic main f33f1a5d (incl. #245 bae481a2) not deployed; last Clinic deploy d65e1e59 SUCCESS (Pilot path held).
+
 ## Durable queue (after the active V6-V8 work)
 
 | Position | Item | Status | Pointer |
