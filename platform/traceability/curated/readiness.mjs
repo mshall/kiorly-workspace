@@ -99,6 +99,12 @@ export const EVENT_DISPOSITIONS = {
   "pay.refund_settled": { class: "INTERNAL_JOB", rationale: "Kiorex-internal pay outbox job." },
   "pay.review_resolved": { class: "INTERNAL_JOB", rationale: "Kiorex-internal pay outbox job." },
   "pay.refund_credit_expired": { class: "INTERNAL_JOB", rationale: "Kiorex-internal pay outbox job." },
+  // V6 baseline reconciliation (16 Dec 2026): emitted names on current product tips that are not cross-product contract events.
+  "claims.settlement.posted": { class: "INTERNAL_OUTBOX_JOB", rationale: "Clinic internal outbox event (target INTERNAL) written when a claim settlement entry posts (billing/claims.service.ts) and consumed locally by messaging/internal-outbox-consumer.service.ts; not a cross-product contract event." },
+  "ControlCenterSeatProjectionRevocation": { class: "INTERNAL_OUTBOX_JOB", rationale: "Kiorly Control Center internal outbox event (ops/control-center-seat-assignment-apply.service.ts) with a registered internal handler for revoking a seat projection; not a cross-product contract event." },
+  "IdentityRelationshipChanged": { class: "INTERNAL_RECORD_ONLY_EVENT", rationale: "Kiorex-private record-only outbox event (outbox/internal-events.ts RECORD_ONLY_EVENTS): durable local history record, no cross-product contract and no subscriber." },
+  "IdentityCredentialChanged": { class: "INTERNAL_RECORD_ONLY_EVENT", rationale: "Kiorex-private record-only outbox event (outbox/internal-events.ts RECORD_ONLY_EVENTS): durable local history record, no cross-product contract and no subscriber." },
+  "RELATIONSHIP": { class: "NOT_AN_EVENT_NAME", rationale: "An identity subject type / exception kind (relationships services and professional organisation exceptions), matched near a notify call; not an emitted contract event." },
 };
 
 export const E2E_HISTORY = {

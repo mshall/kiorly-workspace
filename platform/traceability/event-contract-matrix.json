@@ -4,69 +4,69 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "f3436bcc",
-    "ref": "origin/main",
-    "localHead": "4628c001"
+    "sha": "99b52e85",
+    "ref": "HEAD",
+    "localHead": "99b52e85"
    },
    "kiorex-platform": {
-    "sha": "d23fb128",
-    "ref": "origin/main",
-    "localHead": "6ac88516"
+    "sha": "ce00d363",
+    "ref": "HEAD",
+    "localHead": "ce00d363"
    },
    "kiorly-pharmacy": {
-    "sha": "630688db",
-    "ref": "origin/main",
-    "localHead": "f1568127"
+    "sha": "74c0b4b6",
+    "ref": "HEAD",
+    "localHead": "74c0b4b6"
    },
    "kiorly-lab": {
-    "sha": "a997e533",
-    "ref": "origin/main",
-    "localHead": "c565c90b"
+    "sha": "7fc8e368",
+    "ref": "HEAD",
+    "localHead": "7fc8e368"
    },
    "kiorly-radiology": {
-    "sha": "8377d01d",
-    "ref": "origin/main",
-    "localHead": "4570fcbf"
+    "sha": "36657981",
+    "ref": "HEAD",
+    "localHead": "36657981"
    },
    "kiorly-dental": {
-    "sha": "b6e36658",
-    "ref": "origin/main",
-    "localHead": "1b2a6061"
+    "sha": "339f3f27",
+    "ref": "HEAD",
+    "localHead": "339f3f27"
    },
    "kiorex-account": {
-    "sha": "007627f2",
-    "ref": "origin/main",
-    "localHead": "529738fa"
+    "sha": "f61a1db8",
+    "ref": "HEAD",
+    "localHead": "f61a1db8"
    },
    "kiorex-erx-core": {
-    "sha": "5a36f7db",
-    "ref": "origin/main",
-    "localHead": "5a36f7db"
+    "sha": "ec914967",
+    "ref": "HEAD",
+    "localHead": "ec914967"
    },
    "kiorex-patient-identity": {
-    "sha": "104865c8",
-    "ref": "origin/main",
-    "localHead": "957a246a"
+    "sha": "58615f27",
+    "ref": "HEAD",
+    "localHead": "58615f27"
    },
    "kiorex-pay-contract": {
-    "sha": "2fe92444",
-    "ref": "origin/main",
-    "localHead": "578d8fba"
+    "sha": "050dca2c",
+    "ref": "HEAD",
+    "localHead": "050dca2c"
    },
    "kiorly-staff-app": {
-    "sha": "8b455b9f",
-    "ref": "origin/main",
-    "localHead": "a8e0b649"
+    "sha": "4e35fae7",
+    "ref": "HEAD",
+    "localHead": "4e35fae7"
    },
    "kiorex-contracts": {
-    "sha": "5428e920",
-    "ref": "origin/main",
-    "localHead": "c90fa2c8"
+    "sha": "23d9d5dd",
+    "ref": "HEAD",
+    "localHead": "23d9d5dd"
    },
    "workspace-root": {
-    "sha": "d6b5ef2c",
+    "sha": "8026a8eb",
     "ref": "origin/main",
-    "localHead": "d6b5ef2c"
+    "localHead": "7fb185a5"
    }
   },
   "labels": [
@@ -86,30 +86,31 @@
  },
  "contracts": {
   "path": "kiorex-contracts",
-  "version": "1.73.0",
+  "version": "1.89.1",
   "git": {
-   "head": "5428e920e6bc87492dd07812a06ca2a813fd3f5f",
-   "short": "5428e920",
-   "branch": "origin/main",
-   "localHead": "c90fa2c8",
+   "head": "23d9d5dd6dfd35356d942bdc4086f64e82f4812f",
+   "short": "23d9d5dd",
+   "branch": "HEAD",
+   "localHead": "23d9d5dd",
    "source": "remote-tip snapshot (git archive)"
   },
-  "indexCount": 186,
+  "indexCount": 224,
   "byStatus": {
    "emitted": 19,
    "kiorly-extra": 4,
-   "v2-draft": 163
+   "v2-draft": 201
   },
   "byProducer": {
-   "kiorly-clinic": 75,
+   "kiorly-clinic": 91,
+   "kiorly-pharmacy": 19,
    "kiorex": 59,
-   "kiorly-pharmacy": 5,
    "kiorly-lab": 9,
    "kiorex-account": 5,
    "kiorex-control-plane": 1,
    "kiorly-radiology": 15,
    "kiorly-dental": 16,
-   "kiorly-products": 1
+   "kiorly-products": 1,
+   "kiorly-platform": 8
   },
   "aliases": {
    "APPOINTMENT_RESCHEDULED": "RESCHEDULED",
@@ -973,6 +974,153 @@
    "actualProducerStatus": "EMITTED_VIA_CONSTANT_OR_MAPPER",
    "actualConsumers": [
     "kiorex-platform:HANDLER_STATIC",
+    "kiorly-pharmacy:HANDLER_STATIC",
+    "kiorex-platform:HANDLED"
+   ],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "ResultReviewed",
+   "aliases": [],
+   "ownerEngine": "E17",
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Referral",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/ResultReviewed.schema.json",
+    "title": "ResultReviewed",
+    "propertyCount": 10,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "open",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [
+    "kiorex-platform:HANDLED"
+   ],
+   "expectedConsumerEngines": [
+    "E12",
+    "E19",
+    "E22",
+    "E38",
+    "E47"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "RecallInstructionIssued",
+   "aliases": [],
+   "ownerEngine": "E22",
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Recall",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/RecallInstructionIssued.schema.json",
+    "title": "RecallInstructionIssued",
+    "propertyCount": 8,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "open",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_VIA_CONSTANT_OR_MAPPER",
+   "actualConsumers": [
+    "kiorex-platform:HANDLED"
+   ],
+   "expectedConsumerEngines": [
+    "E12",
+    "E17",
+    "E38",
+    "E48"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "PrescriptionClarificationRequested",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-pharmacy",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Prescription",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/PrescriptionClarificationRequested.schema.json",
+    "title": "PrescriptionClarificationRequested",
+    "propertyCount": 9,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "open",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
+   "actualConsumers": [
+    "kiorly-clinic:HANDLER_STATIC",
+    "kiorex-platform:HANDLED"
+   ],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "PrescriptionClarificationAnswered",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Prescription",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/PrescriptionClarificationAnswered.schema.json",
+    "title": "PrescriptionClarificationAnswered",
+    "propertyCount": 10,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "open",
+    "hasExample": true
+   },
+   "actualProducerStatus": "EMITTED_VIA_CONSTANT_OR_MAPPER",
+   "actualConsumers": [
     "kiorly-pharmacy:HANDLER_STATIC",
     "kiorex-platform:HANDLED"
    ],
@@ -6041,7 +6189,7 @@
     "strictness": "closed (additionalProperties:false somewhere)",
     "hasExample": true
    },
-   "actualProducerStatus": "EMITTED_VIA_CONSTANT_OR_MAPPER",
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
    "actualConsumers": [
     "kiorly-clinic:HANDLER_STATIC"
    ],
@@ -6421,7 +6569,8 @@
     "kiorly-clinic:HANDLER_STATIC",
     "kiorly-pharmacy:HANDLER_STATIC",
     "kiorly-lab:HANDLER_STATIC",
-    "kiorly-radiology:HANDLER_STATIC"
+    "kiorly-radiology:HANDLER_STATIC",
+    "kiorly-dental:HANDLER_STATIC"
    ],
    "expectedConsumerEngines": [
     "E25",
@@ -6776,7 +6925,7 @@
     "strictness": "closed (additionalProperties:false somewhere)",
     "hasExample": true
    },
-   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
    "actualConsumers": [],
    "expectedConsumerEngines": [
     "E36",
@@ -6808,7 +6957,7 @@
     "strictness": "closed (additionalProperties:false somewhere)",
     "hasExample": true
    },
-   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
    "actualConsumers": [],
    "expectedConsumerEngines": [
     "E36",
@@ -6840,7 +6989,7 @@
     "strictness": "closed (additionalProperties:false somewhere)",
     "hasExample": true
    },
-   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualProducerStatus": "EMITTED_DIRECT_SITE",
    "actualConsumers": [],
    "expectedConsumerEngines": [
     "E36",
@@ -6857,79 +7006,440 @@
    ]
   },
   {
-   "eventType": "ResultReviewed",
+   "eventType": "PrescriptionCreated",
    "aliases": [],
-   "ownerEngine": "E17",
+   "ownerEngine": "E16",
    "registryProducer": "kiorly-clinic",
    "contractStatus": "v2-draft",
-   "aggregateType": "Referral",
+   "aggregateType": "Prescription",
    "schema": {
     "exists": true,
-    "id": "https://contracts.kiorex.com/events/ResultReviewed.schema.json",
-    "title": "ResultReviewed",
-    "propertyCount": 3,
+    "id": "https://contracts.kiorex.com/events/PrescriptionCreated.schema.json",
+    "title": "PrescriptionCreated",
+    "propertyCount": 12,
     "fieldsFlaggedForPrivacyReview": [],
-    "strictness": "open",
-    "hasExample": false
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
    },
    "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
    "actualConsumers": [],
    "expectedConsumerEngines": [
     "E12",
-    "E19",
     "E22",
-    "E38",
-    "E47"
+    "E25",
+    "E28",
+    "E36",
+    "E38"
    ],
    "compatibility": "additive-only policy (contracts CHANGELOG)",
-   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED",
-   "restrictedBy": [],
-   "wireLive": false
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
   },
   {
-   "eventType": "RecallInstructionIssued",
+   "eventType": "PrescriptionUpdated",
    "aliases": [],
-   "ownerEngine": "E22",
+   "ownerEngine": "E16",
    "registryProducer": "kiorly-clinic",
    "contractStatus": "v2-draft",
-   "aggregateType": "Recall",
+   "aggregateType": "Prescription",
    "schema": {
     "exists": true,
-    "id": "https://contracts.kiorex.com/events/RecallInstructionIssued.schema.json",
-    "title": "RecallInstructionIssued",
-    "propertyCount": 3,
+    "id": "https://contracts.kiorex.com/events/PrescriptionUpdated.schema.json",
+    "title": "PrescriptionUpdated",
+    "propertyCount": 12,
     "fieldsFlaggedForPrivacyReview": [],
-    "strictness": "open",
-    "hasExample": false
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
    },
    "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
    "actualConsumers": [],
    "expectedConsumerEngines": [
     "E12",
-    "E17",
-    "E38",
-    "E48"
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
    ],
    "compatibility": "additive-only policy (contracts CHANGELOG)",
-   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED",
-   "restrictedBy": [],
-   "wireLive": false
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
   },
   {
-   "eventType": "PrescriptionClarificationRequested",
+   "eventType": "PrescriptionClinicalReviewCompleted",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Prescription",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/PrescriptionClinicalReviewCompleted.schema.json",
+    "title": "PrescriptionClinicalReviewCompleted",
+    "propertyCount": 15,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "PrescriptionReadyForSignature",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Prescription",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/PrescriptionReadyForSignature.schema.json",
+    "title": "PrescriptionReadyForSignature",
+    "propertyCount": 13,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "PrescriptionSignatureRequested",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "SigningSession",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/PrescriptionSignatureRequested.schema.json",
+    "title": "PrescriptionSignatureRequested",
+    "propertyCount": 15,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "PrescriptionSignatureCompleted",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "SigningSession",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/PrescriptionSignatureCompleted.schema.json",
+    "title": "PrescriptionSignatureCompleted",
+    "propertyCount": 16,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "PrescriptionSignatureFailed",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "SigningSession",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/PrescriptionSignatureFailed.schema.json",
+    "title": "PrescriptionSignatureFailed",
+    "propertyCount": 15,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "PrescriptionShared",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Prescription",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/PrescriptionShared.v1.schema.json",
+    "title": "PrescriptionShared.v1",
+    "propertyCount": 13,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "PrescriptionVerified",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Prescription",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/PrescriptionVerified.schema.json",
+    "title": "PrescriptionVerified",
+    "propertyCount": 14,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "PrescriptionVerificationFailed",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Prescription",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/PrescriptionVerificationFailed.schema.json",
+    "title": "PrescriptionVerificationFailed",
+    "propertyCount": 14,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "PrescriptionRevoked",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Prescription",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/PrescriptionRevoked.schema.json",
+    "title": "PrescriptionRevoked",
+    "propertyCount": 14,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "PrescriptionExpired",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Prescription",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/PrescriptionExpired.schema.json",
+    "title": "PrescriptionExpired",
+    "propertyCount": 12,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "PharmacyPrescriptionAccepted",
    "aliases": [],
    "ownerEngine": "E16",
    "registryProducer": "kiorly-pharmacy",
    "contractStatus": "v2-draft",
-   "aggregateType": "Prescription",
+   "aggregateType": "PharmacyOrder",
    "schema": {
     "exists": true,
-    "id": "https://contracts.kiorex.com/events/PrescriptionClarificationRequested.schema.json",
-    "title": "PrescriptionClarificationRequested",
-    "propertyCount": 3,
+    "id": "https://contracts.kiorex.com/events/PharmacyPrescriptionAccepted.schema.json",
+    "title": "PharmacyPrescriptionAccepted",
+    "propertyCount": 13,
     "fieldsFlaggedForPrivacyReview": [],
-    "strictness": "open",
-    "hasExample": false
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
    },
    "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
    "actualConsumers": [],
@@ -6942,25 +7452,477 @@
     "E38"
    ],
    "compatibility": "additive-only policy (contracts CHANGELOG)",
-   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED",
-   "restrictedBy": [],
-   "wireLive": false
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
   },
   {
-   "eventType": "PrescriptionClarificationAnswered",
+   "eventType": "PharmacyPrescriptionRejected",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-pharmacy",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PharmacyOrder",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/PharmacyPrescriptionRejected.schema.json",
+    "title": "PharmacyPrescriptionRejected",
+    "propertyCount": 13,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "PharmacistClarificationRequested",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-pharmacy",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Clarification",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/PharmacistClarificationRequested.schema.json",
+    "title": "PharmacistClarificationRequested",
+    "propertyCount": 14,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "MedicationAvailabilityConfirmed",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-pharmacy",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PharmacyOrder",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/MedicationAvailabilityConfirmed.schema.json",
+    "title": "MedicationAvailabilityConfirmed",
+    "propertyCount": 14,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "MedicationReserved",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-pharmacy",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DispensingReservation",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/MedicationReserved.schema.json",
+    "title": "MedicationReserved",
+    "propertyCount": 15,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "MedicationReservationExpired",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-pharmacy",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DispensingReservation",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/MedicationReservationExpired.schema.json",
+    "title": "MedicationReservationExpired",
+    "propertyCount": 13,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "MedicationSubstitutionApproved",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-pharmacy",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Substitution",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/MedicationSubstitutionApproved.schema.json",
+    "title": "MedicationSubstitutionApproved",
+    "propertyCount": 15,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "MedicationDispensingAuthorized",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-pharmacy",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DispensingReservation",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/MedicationDispensingAuthorized.schema.json",
+    "title": "MedicationDispensingAuthorized",
+    "propertyCount": 13,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "MedicationPartiallyDispensed",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-pharmacy",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DispensingRecord",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/MedicationPartiallyDispensed.schema.json",
+    "title": "MedicationPartiallyDispensed",
+    "propertyCount": 16,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "MedicationFullyDispensed",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-pharmacy",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DispensingRecord",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/MedicationFullyDispensed.schema.json",
+    "title": "MedicationFullyDispensed",
+    "propertyCount": 14,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "MedicationDispensingCorrected",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-pharmacy",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DispensingRecord",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/MedicationDispensingCorrected.schema.json",
+    "title": "MedicationDispensingCorrected",
+    "propertyCount": 15,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "MedicationPickupCompleted",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-pharmacy",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DispensingRecord",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/MedicationPickupCompleted.schema.json",
+    "title": "MedicationPickupCompleted",
+    "propertyCount": 14,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "MedicationDeliveryCompleted",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-pharmacy",
+   "contractStatus": "v2-draft",
+   "aggregateType": "DispensingRecord",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/MedicationDeliveryCompleted.schema.json",
+    "title": "MedicationDeliveryCompleted",
+    "propertyCount": 14,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "MedicationReminderScheduled",
+   "aliases": [],
+   "ownerEngine": "E38",
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Reminder",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/MedicationReminderScheduled.schema.json",
+    "title": "MedicationReminderScheduled",
+    "propertyCount": 13,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "PrescriptionRefillRequested",
    "aliases": [],
    "ownerEngine": "E16",
    "registryProducer": "kiorly-clinic",
    "contractStatus": "v2-draft",
-   "aggregateType": "Prescription",
+   "aggregateType": "Refill",
    "schema": {
     "exists": true,
-    "id": "https://contracts.kiorex.com/events/PrescriptionClarificationAnswered.schema.json",
-    "title": "PrescriptionClarificationAnswered",
-    "propertyCount": 3,
+    "id": "https://contracts.kiorex.com/events/PrescriptionRefillRequested.schema.json",
+    "title": "PrescriptionRefillRequested",
+    "propertyCount": 13,
     "fieldsFlaggedForPrivacyReview": [],
-    "strictness": "open",
-    "hasExample": false
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
    },
    "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
    "actualConsumers": [],
@@ -6973,9 +7935,258 @@
     "E38"
    ],
    "compatibility": "additive-only policy (contracts CHANGELOG)",
-   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED",
-   "restrictedBy": [],
-   "wireLive": false
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "PrescriptionRefillAuthorized",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-clinic",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Refill",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/PrescriptionRefillAuthorized.schema.json",
+    "title": "PrescriptionRefillAuthorized",
+    "propertyCount": 13,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "DigitalCertificateExpiring",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Certificate",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/DigitalCertificateExpiring.schema.json",
+    "title": "DigitalCertificateExpiring",
+    "propertyCount": 14,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "DigitalCertificateRevoked",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Certificate",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/DigitalCertificateRevoked.schema.json",
+    "title": "DigitalCertificateRevoked",
+    "propertyCount": 14,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "SigningProviderUnavailable",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "Provider",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/SigningProviderUnavailable.schema.json",
+    "title": "SigningProviderUnavailable",
+    "propertyCount": 13,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "NationalPrescriptionSubmissionRequested",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "NationalSubmission",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/NationalPrescriptionSubmissionRequested.schema.json",
+    "title": "NationalPrescriptionSubmissionRequested",
+    "propertyCount": 14,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "NationalPrescriptionAcknowledged",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "NationalSubmission",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/NationalPrescriptionAcknowledged.schema.json",
+    "title": "NationalPrescriptionAcknowledged",
+    "propertyCount": 14,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "NationalPrescriptionRejected",
+   "aliases": [],
+   "ownerEngine": "E16",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "NationalSubmission",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorex.com/events/NationalPrescriptionRejected.schema.json",
+    "title": "NationalPrescriptionRejected",
+    "propertyCount": 14,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E12",
+    "E22",
+    "E25",
+    "E28",
+    "E36",
+    "E38"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
   }
  ]
 }

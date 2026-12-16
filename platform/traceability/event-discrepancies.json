@@ -4,69 +4,69 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "f3436bcc",
-    "ref": "origin/main",
-    "localHead": "4628c001"
+    "sha": "99b52e85",
+    "ref": "HEAD",
+    "localHead": "99b52e85"
    },
    "kiorex-platform": {
-    "sha": "d23fb128",
-    "ref": "origin/main",
-    "localHead": "6ac88516"
+    "sha": "ce00d363",
+    "ref": "HEAD",
+    "localHead": "ce00d363"
    },
    "kiorly-pharmacy": {
-    "sha": "630688db",
-    "ref": "origin/main",
-    "localHead": "f1568127"
+    "sha": "74c0b4b6",
+    "ref": "HEAD",
+    "localHead": "74c0b4b6"
    },
    "kiorly-lab": {
-    "sha": "a997e533",
-    "ref": "origin/main",
-    "localHead": "c565c90b"
+    "sha": "7fc8e368",
+    "ref": "HEAD",
+    "localHead": "7fc8e368"
    },
    "kiorly-radiology": {
-    "sha": "8377d01d",
-    "ref": "origin/main",
-    "localHead": "4570fcbf"
+    "sha": "36657981",
+    "ref": "HEAD",
+    "localHead": "36657981"
    },
    "kiorly-dental": {
-    "sha": "b6e36658",
-    "ref": "origin/main",
-    "localHead": "1b2a6061"
+    "sha": "339f3f27",
+    "ref": "HEAD",
+    "localHead": "339f3f27"
    },
    "kiorex-account": {
-    "sha": "007627f2",
-    "ref": "origin/main",
-    "localHead": "529738fa"
+    "sha": "f61a1db8",
+    "ref": "HEAD",
+    "localHead": "f61a1db8"
    },
    "kiorex-erx-core": {
-    "sha": "5a36f7db",
-    "ref": "origin/main",
-    "localHead": "5a36f7db"
+    "sha": "ec914967",
+    "ref": "HEAD",
+    "localHead": "ec914967"
    },
    "kiorex-patient-identity": {
-    "sha": "104865c8",
-    "ref": "origin/main",
-    "localHead": "957a246a"
+    "sha": "58615f27",
+    "ref": "HEAD",
+    "localHead": "58615f27"
    },
    "kiorex-pay-contract": {
-    "sha": "2fe92444",
-    "ref": "origin/main",
-    "localHead": "578d8fba"
+    "sha": "050dca2c",
+    "ref": "HEAD",
+    "localHead": "050dca2c"
    },
    "kiorly-staff-app": {
-    "sha": "8b455b9f",
-    "ref": "origin/main",
-    "localHead": "a8e0b649"
+    "sha": "4e35fae7",
+    "ref": "HEAD",
+    "localHead": "4e35fae7"
    },
    "kiorex-contracts": {
-    "sha": "5428e920",
-    "ref": "origin/main",
-    "localHead": "c90fa2c8"
+    "sha": "23d9d5dd",
+    "ref": "HEAD",
+    "localHead": "23d9d5dd"
    },
    "workspace-root": {
-    "sha": "d6b5ef2c",
+    "sha": "8026a8eb",
     "ref": "origin/main",
-    "localHead": "d6b5ef2c"
+    "localHead": "7fb185a5"
    }
   },
   "labels": [
@@ -85,33 +85,34 @@
   "note": "Static analysis of source at the listed commits. No test, deployment or runtime was exercised by this audit unless a field says so; every unlisted claim is UNVERIFIED."
  },
  "contracts": {
-  "version": "1.73.0",
-  "count": 186,
+  "version": "1.89.1",
+  "count": 224,
   "byStatus": {
    "emitted": 19,
    "kiorly-extra": 4,
-   "v2-draft": 163
+   "v2-draft": 201
   },
   "byProducer": {
-   "kiorly-clinic": 75,
+   "kiorly-clinic": 91,
+   "kiorly-pharmacy": 19,
    "kiorex": 59,
-   "kiorly-pharmacy": 5,
    "kiorly-lab": 9,
    "kiorex-account": 5,
    "kiorex-control-plane": 1,
    "kiorly-radiology": 15,
    "kiorly-dental": 16,
-   "kiorly-products": 1
+   "kiorly-products": 1,
+   "kiorly-platform": 8
   }
  },
  "counts": {
   "producer-metadata-incomplete": 6,
-  "registered-without-emission-site": 9,
-  "registered-without-consumer": 101,
-  "case-insensitive-name-collision": 4,
+  "registered-without-emission-site": 41,
+  "registered-without-consumer": 135,
+  "case-insensitive-name-collision": 5,
   "alias-in-use": 1,
-  "emitted-but-unregistered": 29,
-  "failure-run-unresolved": 4,
+  "emitted-but-unregistered": 34,
+  "failure-run-unresolved": 5,
   "observed-edge-not-in-reference-design": 3
  },
  "discrepancies": [
@@ -1080,6 +1081,14 @@
    "disposition": null
   },
   {
+   "kind": "registered-without-emission-site",
+   "event": "PatientMigrationCompleted",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
    "kind": "registered-without-consumer",
    "event": "HealthPassportRedeemed",
    "registryStatus": "v2-draft",
@@ -1150,28 +1159,12 @@
    "disposition": null
   },
   {
-   "kind": "registered-without-emission-site",
-   "event": "ProviderApplicationStatusChanged",
-   "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "otherRepos": [],
-   "disposition": null
-  },
-  {
    "kind": "registered-without-consumer",
    "event": "ProviderApplicationStatusChanged",
    "registryStatus": "v2-draft",
    "registryProducer": "kiorex",
-   "emission": "NO_EMISSION_SITE_FOUND",
+   "emission": "EMITTED_DIRECT_SITE",
    "wireLive": false,
-   "disposition": null
-  },
-  {
-   "kind": "registered-without-emission-site",
-   "event": "ProviderCredentialStatusChanged",
-   "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "otherRepos": [],
    "disposition": null
   },
   {
@@ -1179,16 +1172,8 @@
    "event": "ProviderCredentialStatusChanged",
    "registryStatus": "v2-draft",
    "registryProducer": "kiorex",
-   "emission": "NO_EMISSION_SITE_FOUND",
+   "emission": "EMITTED_DIRECT_SITE",
    "wireLive": false,
-   "disposition": null
-  },
-  {
-   "kind": "registered-without-emission-site",
-   "event": "ProviderActivationChanged",
-   "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "otherRepos": [],
    "disposition": null
   },
   {
@@ -1196,9 +1181,594 @@
    "event": "ProviderActivationChanged",
    "registryStatus": "v2-draft",
    "registryProducer": "kiorex",
+   "emission": "EMITTED_DIRECT_SITE",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "PrescriptionCreated",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "PrescriptionCreated",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
    "emission": "NO_EMISSION_SITE_FOUND",
    "wireLive": false,
    "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "PrescriptionUpdated",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "PrescriptionUpdated",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "PrescriptionClinicalReviewCompleted",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "PrescriptionClinicalReviewCompleted",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "PrescriptionReadyForSignature",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "PrescriptionReadyForSignature",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "PrescriptionSignatureRequested",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "PrescriptionSignatureRequested",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "PrescriptionSignatureCompleted",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "PrescriptionSignatureCompleted",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "PrescriptionSignatureFailed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "PrescriptionSignatureFailed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "PrescriptionShared",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "PrescriptionShared",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "PrescriptionVerified",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-platform",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "PrescriptionVerified",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-platform",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "PrescriptionVerificationFailed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-platform",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "PrescriptionVerificationFailed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-platform",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "PrescriptionRevoked",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "PrescriptionRevoked",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "PrescriptionExpired",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "PrescriptionExpired",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "PharmacyPrescriptionAccepted",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "PharmacyPrescriptionAccepted",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "PharmacyPrescriptionRejected",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "PharmacyPrescriptionRejected",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "PharmacistClarificationRequested",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "PharmacistClarificationRequested",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "MedicationAvailabilityConfirmed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "MedicationAvailabilityConfirmed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "MedicationReserved",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "MedicationReserved",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "MedicationReservationExpired",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "MedicationReservationExpired",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "MedicationSubstitutionApproved",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "MedicationSubstitutionApproved",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "MedicationDispensingAuthorized",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "MedicationDispensingAuthorized",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "MedicationPartiallyDispensed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "MedicationPartiallyDispensed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "MedicationFullyDispensed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "MedicationFullyDispensed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "MedicationDispensingCorrected",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "MedicationDispensingCorrected",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "MedicationPickupCompleted",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "MedicationPickupCompleted",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "MedicationDeliveryCompleted",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "MedicationDeliveryCompleted",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-pharmacy",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "MedicationReminderScheduled",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "MedicationReminderScheduled",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "PrescriptionRefillRequested",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "PrescriptionRefillRequested",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "PrescriptionRefillAuthorized",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "PrescriptionRefillAuthorized",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-clinic",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "DigitalCertificateExpiring",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-platform",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "DigitalCertificateExpiring",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-platform",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "DigitalCertificateRevoked",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-platform",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "DigitalCertificateRevoked",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-platform",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "SigningProviderUnavailable",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-platform",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "SigningProviderUnavailable",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-platform",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "NationalPrescriptionSubmissionRequested",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-platform",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "NationalPrescriptionSubmissionRequested",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-platform",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "NationalPrescriptionAcknowledged",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-platform",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "NationalPrescriptionAcknowledged",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-platform",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "NationalPrescriptionRejected",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-platform",
+   "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "NationalPrescriptionRejected",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-platform",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "case-insensitive-name-collision",
+   "names": [
+    "PRESCRIPTION_SHARED",
+    "PrescriptionShared"
+   ]
   },
   {
    "kind": "case-insensitive-name-collision",
@@ -1241,6 +1811,15 @@
   },
   {
    "kind": "emitted-but-unregistered",
+   "event": "claims.settlement.posted",
+   "repo": "kiorly-clinic",
+   "classification": "INTERNAL_OUTBOX_JOB",
+   "sites": [
+    "kiorly-clinic:apps/api/src/common/vertical-events.ts:51"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
    "event": "rep.owner_welcome",
    "repo": "kiorly-clinic",
    "classification": "INTERNAL_NOTIFICATION_TOPIC",
@@ -1266,7 +1845,7 @@
    "classification": "INTERNAL_NOTIFICATION_TOPIC",
    "sites": [
     "kiorly-clinic:apps/api/src/common/vertical-events.ts:51",
-    "kiorly-clinic:apps/api/src/users/invitations/invitations.service.ts:147"
+    "kiorly-clinic:apps/api/src/users/invitations/invitations.service.ts:159"
    ]
   },
   {
@@ -1329,8 +1908,8 @@
    "repo": "kiorex-platform",
    "classification": "OUTBOX_JOB_SIGNED_REST",
    "sites": [
-    "kiorex-platform:apps/api/src/commissions/commission-collection.service.ts:256",
-    "kiorex-platform:apps/api/src/commissions/commission-collection.service.ts:331"
+    "kiorex-platform:apps/api/src/commissions/commission-collection.service.ts:258",
+    "kiorex-platform:apps/api/src/commissions/commission-collection.service.ts:333"
    ]
   },
   {
@@ -1361,8 +1940,8 @@
    "repo": "kiorex-platform",
    "classification": "OUTBOX_JOB_SIGNED_REST",
    "sites": [
-    "kiorex-platform:apps/api/src/feedback/feedback.service.ts:291",
-    "kiorex-platform:apps/api/src/trust/trust.service.ts:75"
+    "kiorex-platform:apps/api/src/feedback/feedback.service.ts:322",
+    "kiorex-platform:apps/api/src/trust/trust.service.ts:76"
    ]
   },
   {
@@ -1371,7 +1950,7 @@
    "repo": "kiorex-platform",
    "classification": "OUTBOX_JOB_SIGNED_REST",
    "sites": [
-    "kiorex-platform:apps/api/src/feedback/feedback.service.ts:309"
+    "kiorex-platform:apps/api/src/feedback/feedback.service.ts:340"
    ]
   },
   {
@@ -1394,12 +1973,21 @@
   },
   {
    "kind": "emitted-but-unregistered",
+   "event": "ControlCenterSeatProjectionRevocation",
+   "repo": "kiorex-platform",
+   "classification": "INTERNAL_OUTBOX_JOB",
+   "sites": [
+    "kiorex-platform:apps/api/src/ops/control-center-seat-assignment-apply.service.ts:182"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
    "event": "kiorly.payout_recorded",
    "repo": "kiorex-platform",
    "classification": "OUTBOX_JOB_SIGNED_REST",
    "sites": [
-    "kiorex-platform:apps/api/src/pay/pay-payouts.service.ts:76",
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:803"
+    "kiorex-platform:apps/api/src/pay/pay-payouts.service.ts:77",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:825"
    ]
   },
   {
@@ -1408,9 +1996,9 @@
    "repo": "kiorex-platform",
    "classification": "INTERNAL_JOB",
    "sites": [
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:432",
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:529",
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:689"
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:454",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:551",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:711"
    ]
   },
   {
@@ -1419,7 +2007,7 @@
    "repo": "kiorex-platform",
    "classification": "INTERNAL_JOB",
    "sites": [
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:439"
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:461"
    ]
   },
   {
@@ -1428,7 +2016,7 @@
    "repo": "kiorex-platform",
    "classification": "OUTBOX_JOB_SIGNED_REST",
    "sites": [
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:442"
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:464"
    ]
   },
   {
@@ -1437,7 +2025,7 @@
    "repo": "kiorex-platform",
    "classification": "INTERNAL_JOB",
    "sites": [
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:443"
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:465"
    ]
   },
   {
@@ -1446,8 +2034,8 @@
    "repo": "kiorex-platform",
    "classification": "INTERNAL_JOB",
    "sites": [
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:503",
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:734"
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:525",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:756"
    ]
   },
   {
@@ -1456,9 +2044,9 @@
    "repo": "kiorex-platform",
    "classification": "INTERNAL_JOB",
    "sites": [
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:532",
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:579",
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:653"
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:554",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:601",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:675"
    ]
   },
   {
@@ -1467,9 +2055,9 @@
    "repo": "kiorex-platform",
    "classification": "INTERNAL_JOB",
    "sites": [
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:564",
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:614",
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:959"
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:586",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:636",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:989"
    ]
   },
   {
@@ -1478,8 +2066,8 @@
    "repo": "kiorex-platform",
    "classification": "OUTBOX_JOB_SIGNED_REST",
    "sites": [
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:597",
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:605"
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:619",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:627"
    ]
   },
   {
@@ -1488,7 +2076,8 @@
    "repo": "kiorex-platform",
    "classification": "INTERNAL_IN_PROCESS_HOOK",
    "sites": [
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:602"
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:624",
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:959"
    ]
   },
   {
@@ -1497,7 +2086,7 @@
    "repo": "kiorex-platform",
    "classification": "INTERNAL_OUTBOX_JOB",
    "sites": [
-    "kiorex-platform:apps/api/src/pay/pay.service.ts:843"
+    "kiorex-platform:apps/api/src/pay/pay.service.ts:865"
    ]
   },
   {
@@ -1507,6 +2096,33 @@
    "classification": "OUTBOX_JOB_SIGNED_REST",
    "sites": [
     "kiorex-platform:apps/api/src/records/records.service.ts:314"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "RELATIONSHIP",
+   "repo": "kiorex-platform",
+   "classification": "NOT_AN_EVENT_NAME",
+   "sites": [
+    "kiorex-platform:apps/api/src/relationships/identity-support.service.ts:110"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "IdentityRelationshipChanged",
+   "repo": "kiorex-platform",
+   "classification": "INTERNAL_RECORD_ONLY_EVENT",
+   "sites": [
+    "kiorex-platform:apps/api/src/relationships/identity-support.service.ts:110"
+   ]
+  },
+  {
+   "kind": "emitted-but-unregistered",
+   "event": "IdentityCredentialChanged",
+   "repo": "kiorex-platform",
+   "classification": "INTERNAL_RECORD_ONLY_EVENT",
+   "sites": [
+    "kiorex-platform:apps/api/src/relationships/identity-support.service.ts:110"
    ]
   },
   {
@@ -1533,6 +2149,14 @@
    "repo": "kiorly-radiology",
    "file": "packages/dental-domain/test/controlled-rx.test.ts",
    "title": "issue re-checks: a draft that became controlled under a newer list cannot be issued"
+  },
+  {
+   "kind": "failure-run-unresolved",
+   "flow": "F3-erx",
+   "failurePath": "F3-cancel-race",
+   "repo": "kiorly-pharmacy",
+   "file": "apps/api/test/e16-order-events.e2e.test.ts",
+   "title": "Kiorex cancel racing 'ready'"
   },
   {
    "kind": "failure-run-unresolved",

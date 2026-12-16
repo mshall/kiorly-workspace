@@ -4,69 +4,69 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "f3436bcc",
-    "ref": "origin/main",
-    "localHead": "4628c001"
+    "sha": "99b52e85",
+    "ref": "HEAD",
+    "localHead": "99b52e85"
    },
    "kiorex-platform": {
-    "sha": "d23fb128",
-    "ref": "origin/main",
-    "localHead": "6ac88516"
+    "sha": "ce00d363",
+    "ref": "HEAD",
+    "localHead": "ce00d363"
    },
    "kiorly-pharmacy": {
-    "sha": "630688db",
-    "ref": "origin/main",
-    "localHead": "f1568127"
+    "sha": "74c0b4b6",
+    "ref": "HEAD",
+    "localHead": "74c0b4b6"
    },
    "kiorly-lab": {
-    "sha": "a997e533",
-    "ref": "origin/main",
-    "localHead": "c565c90b"
+    "sha": "7fc8e368",
+    "ref": "HEAD",
+    "localHead": "7fc8e368"
    },
    "kiorly-radiology": {
-    "sha": "8377d01d",
-    "ref": "origin/main",
-    "localHead": "4570fcbf"
+    "sha": "36657981",
+    "ref": "HEAD",
+    "localHead": "36657981"
    },
    "kiorly-dental": {
-    "sha": "b6e36658",
-    "ref": "origin/main",
-    "localHead": "1b2a6061"
+    "sha": "339f3f27",
+    "ref": "HEAD",
+    "localHead": "339f3f27"
    },
    "kiorex-account": {
-    "sha": "007627f2",
-    "ref": "origin/main",
-    "localHead": "529738fa"
+    "sha": "f61a1db8",
+    "ref": "HEAD",
+    "localHead": "f61a1db8"
    },
    "kiorex-erx-core": {
-    "sha": "5a36f7db",
-    "ref": "origin/main",
-    "localHead": "5a36f7db"
+    "sha": "ec914967",
+    "ref": "HEAD",
+    "localHead": "ec914967"
    },
    "kiorex-patient-identity": {
-    "sha": "104865c8",
-    "ref": "origin/main",
-    "localHead": "957a246a"
+    "sha": "58615f27",
+    "ref": "HEAD",
+    "localHead": "58615f27"
    },
    "kiorex-pay-contract": {
-    "sha": "2fe92444",
-    "ref": "origin/main",
-    "localHead": "578d8fba"
+    "sha": "050dca2c",
+    "ref": "HEAD",
+    "localHead": "050dca2c"
    },
    "kiorly-staff-app": {
-    "sha": "8b455b9f",
-    "ref": "origin/main",
-    "localHead": "a8e0b649"
+    "sha": "4e35fae7",
+    "ref": "HEAD",
+    "localHead": "4e35fae7"
    },
    "kiorex-contracts": {
-    "sha": "5428e920",
-    "ref": "origin/main",
-    "localHead": "c90fa2c8"
+    "sha": "23d9d5dd",
+    "ref": "HEAD",
+    "localHead": "23d9d5dd"
    },
    "workspace-root": {
-    "sha": "d6b5ef2c",
+    "sha": "8026a8eb",
     "ref": "origin/main",
-    "localHead": "d6b5ef2c"
+    "localHead": "7fb185a5"
    }
   },
   "labels": [
@@ -254,7 +254,7 @@
        "repo": "kiorly-clinic",
        "method": "POST",
        "path": "/public/kiosk/new-patient",
-       "source": "apps/api/src/patient-onboarding/kiosk-public.controller.ts:52",
+       "source": "apps/api/src/patient-onboarding/kiosk-public.controller.ts:61",
        "resolved": true
       },
       {
@@ -301,7 +301,7 @@
        "repo": "kiorly-clinic",
        "method": "POST",
        "path": "/patients/:id/relationships",
-       "source": "apps/api/src/patient-identity/patient-relationships.controller.ts:31",
+       "source": "apps/api/src/patient-identity/patient-relationships.controller.ts:51",
        "resolved": true
       }
      ]
@@ -399,6 +399,8 @@
      "id": "F1-invalid-token",
      "scenario": "invalid or expired registration token",
      "testPointers": [
+      "kiorex-platform:apps/api/test/identity-relationships.int.spec.ts:65 \"stops a revoked or suspended membership on the very next request, with a still-valid token\"",
+      "kiorex-platform:apps/api/test/qualification/q-identity.int.spec.ts:178 \"[I-072][I-073][I-074][I-075] revoked membership, revoked session, expired token and a fore\"",
       "workspace-e2e:43-edge-identity.e2e.ts:20 \"H1 a code redeems once; the second redemption is invalid_grant and kills the tokens issued\""
      ],
      "reviewedPointers": [],
@@ -413,8 +415,8 @@
      "testPointers": [
       "kiorly-pharmacy:apps/api/test/tenant-isolation-sweep.e2e.test.ts:86 \"tenant B (owner, all permissions) calling EVERY route never receives tenant A's rows, and \"",
       "kiorly-clinic:apps/api/src/e03-tenant-isolation.integration.test.ts:68 \"E03 tenant isolation (cross-tenant, real HTTP)\"",
-      "kiorly-clinic:apps/api/src/patient-identity/patient-identity.integration.test.ts:257 \"another tenant cannot list, show or revoke a link\"",
-      "kiorly-clinic:apps/api/src/patient-identity/patient-identity.integration.test.ts:364 \"cannot link to another tenant's patient, and another tenant cannot review the request\""
+      "kiorly-clinic:apps/api/src/patient-identity/patient-identity.integration.test.ts:258 \"another tenant cannot list, show or revoke a link\"",
+      "kiorly-clinic:apps/api/src/patient-identity/patient-identity.integration.test.ts:365 \"cannot link to another tenant's patient, and another tenant cannot review the request\""
      ],
      "reviewedPointers": [
       "kiorly-pharmacy:apps/api/test/tenant-isolation-sweep.e2e.test.ts:86 \"tenant B (owner, all permissions) calling EVERY route never receives tenant A's rows, and \""
@@ -437,9 +439,9 @@
      "id": "F1-import-dry-run",
      "scenario": "import dry-run does not write",
      "testPointers": [
+      "kiorly-clinic:apps/api/src/migration-hub/mapping/transform-preview.node.test.ts:5 \"dry-run maps present values and nulls missing with warnings\"",
       "kiorly-clinic:apps/api/src/onboarding/imports/import-identity.node.test.ts:41 \"import: planner dry run\"",
-      "kiorly-clinic:apps/api/src/patient-identity/patient-onboarding.integration.test.ts:366 \"dry run plans every row, creates nothing, and never imports a possible match or conflict o\"",
-      "kiorex-platform:apps/api/test/onboarding-import.int.spec.ts:70 \"end to end: resolve → dry-run → two-person approval → crash-resumable idempotent commit → \""
+      "kiorly-clinic:apps/api/src/ops-depth/csv-import-preview.node.test.ts:18 \"migration center CSV preview / dry-run / idempotent reimport\""
      ],
      "reviewedPointers": [],
      "recordedRuns": [],
@@ -451,7 +453,7 @@
      "id": "F1-offline-draft",
      "scenario": "offline draft sync idempotent",
      "testPointers": [
-      "kiorly-clinic:apps/api/src/patient-onboarding/patient-onboarding.integration.test.ts:445 \"offline drafts: idempotent replay, conflicts are never merged, flag, roles\"",
+      "kiorly-clinic:apps/api/src/patient-onboarding/patient-onboarding.integration.test.ts:448 \"offline drafts: idempotent replay, conflicts are never merged, flag, roles\"",
       "kiorly-clinic:apps/api/src/patient-onboarding/patient-onboarding.node.test.ts:161 \"offline drafts: what needs a human\"",
       "kiorly-clinic:apps/web/e2e/onboarding-offline.spec.ts:48 \"offline: the registration is saved encrypted on the device, the chip says so, and it syncs\""
      ],
@@ -466,8 +468,8 @@
      "scenario": "guardian / dependent acts for a patient",
      "testPointers": [
       "kiorly-clinic:apps/api/src/patient-identity/onboarding-phase1b.node.test.ts:112 \"guardian roles need a minor patient with a known date of birth; the actor must be an adult\"",
-      "kiorly-clinic:apps/api/src/patient-identity/patient-identity.integration.test.ts:489 \"more identity events (match, conflict, merge, profile, relationship, consent)\"",
-      "kiorly-clinic:apps/api/src/patient-identity/patient-identity.integration.test.ts:560 \"profile update, relationship and merge emit id/field-name only events\""
+      "kiorly-clinic:apps/api/src/patient-identity/patient-identity.integration.test.ts:490 \"more identity events (match, conflict, merge, profile, relationship, consent)\"",
+      "kiorly-clinic:apps/api/src/patient-identity/patient-identity.integration.test.ts:561 \"profile update, relationship and merge emit id/field-name only events\""
      ],
      "reviewedPointers": [],
      "recordedRuns": [],
@@ -480,7 +482,7 @@
      "scenario": "revoked consent blocks record access",
      "testPointers": [
       "kiorly-clinic:apps/api/src/patient-identity/patient-onboarding.integration.test.ts:222 \"respects messaging consent: a revoked channel is skipped, and with none left nothing is cr\"",
-      "kiorex-platform:apps/api/test/g-p0-02-consent-revoked.int.spec.ts:17 \"G-P0-02 Kiorex acts on the Clinic PatientConsentRevoked\"",
+      "kiorex-platform:apps/api/test/g-p0-02-consent-revoked.int.spec.ts:17 \"G-P0-02 Kiorly acts on the Clinic PatientConsentRevoked\"",
       "kiorex-platform:apps/api/test/patient-identity-events.int.spec.ts:70 \"PatientConsentRevoked for MARKETPLACE_SHARING stops every relay for that link; PatientCons\""
      ],
      "reviewedPointers": [],
@@ -541,7 +543,7 @@
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
     },
     {
-     "key": "kiorly.health_passport",
+     "key": "kiorex.health_passport",
      "class": "Module",
      "launchLocked": false,
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
@@ -559,19 +561,19 @@
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
     },
     {
-     "key": "kiorly.lab_identity_events",
+     "key": "kiorex.lab_identity_events",
      "class": "Launch-locked",
      "launchLocked": true,
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
     },
     {
-     "key": "kiorly.onboarding_document_intelligence",
+     "key": "kiorex.onboarding_document_intelligence",
      "class": "Launch-locked",
      "launchLocked": true,
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
     },
     {
-     "key": "kiorly.onboarding_whatsapp",
+     "key": "kiorex.onboarding_whatsapp",
      "class": "Launch-locked",
      "launchLocked": true,
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
@@ -579,6 +581,18 @@
     {
      "key": "clinic.onboarding_provider_policy",
      "class": "Launch-locked",
+     "launchLocked": true,
+     "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
+    },
+    {
+     "key": "clinic.onboarding_engine",
+     "class": "Launch-locked",
+     "launchLocked": true,
+     "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
+    },
+    {
+     "key": "kiorex.onboarding_ai_consultant",
+     "class": "AI",
      "launchLocked": true,
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
     }
@@ -651,14 +665,14 @@
        "repo": "kiorex-platform",
        "method": "GET",
        "path": "/providers/:id/slots",
-       "source": "apps/api/src/catalog/catalog.controller.ts:54",
+       "source": "apps/api/src/catalog/catalog.controller.ts:63",
        "resolved": true
       },
       {
        "repo": "kiorly-clinic",
        "method": "GET",
        "path": "/marketplace/v1/clinics/:clinicId/slots",
-       "source": "apps/api/src/marketplace/marketplace.controller.ts:112",
+       "source": "apps/api/src/marketplace/marketplace.controller.ts:114",
        "resolved": true
       }
      ]
@@ -677,14 +691,14 @@
        "repo": "kiorex-platform",
        "method": "POST",
        "path": "/bookings",
-       "source": "apps/api/src/booking/booking.controller.ts:62",
+       "source": "apps/api/src/booking/booking.controller.ts:65",
        "resolved": true
       },
       {
        "repo": "kiorly-clinic",
        "method": "POST",
        "path": "/marketplace/v1/holds",
-       "source": "apps/api/src/marketplace/marketplace.controller.ts:142",
+       "source": "apps/api/src/marketplace/marketplace.controller.ts:144",
        "resolved": true
       }
      ]
@@ -704,14 +718,14 @@
        "repo": "kiorex-platform",
        "method": "POST",
        "path": "/bookings/:id/deposit-checkout",
-       "source": "apps/api/src/booking/booking.controller.ts:83",
+       "source": "apps/api/src/booking/booking.controller.ts:86",
        "resolved": true
       },
       {
        "repo": "kiorly-clinic",
        "method": "POST",
        "path": "/marketplace/v1/bookings/:externalRef/deposit-paid",
-       "source": "apps/api/src/marketplace/marketplace.controller.ts:194",
+       "source": "apps/api/src/marketplace/marketplace.controller.ts:202",
        "resolved": true
       }
      ]
@@ -733,14 +747,14 @@
        "repo": "kiorex-platform",
        "method": "POST",
        "path": "/bookings/:id/confirm",
-       "source": "apps/api/src/booking/booking.controller.ts:68",
+       "source": "apps/api/src/booking/booking.controller.ts:71",
        "resolved": true
       },
       {
        "repo": "kiorly-clinic",
        "method": "POST",
        "path": "/marketplace/v1/bookings",
-       "source": "apps/api/src/marketplace/marketplace.controller.ts:155",
+       "source": "apps/api/src/marketplace/marketplace.controller.ts:157",
        "resolved": true
       }
      ]
@@ -786,28 +800,28 @@
        "repo": "kiorex-platform",
        "method": "POST",
        "path": "/bookings/:id/cancel",
-       "source": "apps/api/src/booking/booking.controller.ts:75",
+       "source": "apps/api/src/booking/booking.controller.ts:78",
        "resolved": true
       },
       {
        "repo": "kiorex-platform",
        "method": "POST",
        "path": "/bookings/:id/reschedule",
-       "source": "apps/api/src/booking/booking.controller.ts:78",
+       "source": "apps/api/src/booking/booking.controller.ts:81",
        "resolved": true
       },
       {
        "repo": "kiorly-clinic",
        "method": "POST",
        "path": "/marketplace/v1/bookings/:externalRef/cancel",
-       "source": "apps/api/src/marketplace/marketplace.controller.ts:172",
+       "source": "apps/api/src/marketplace/marketplace.controller.ts:180",
        "resolved": true
       },
       {
        "repo": "kiorly-clinic",
        "method": "POST",
        "path": "/marketplace/v1/bookings/:externalRef/reschedule",
-       "source": "apps/api/src/marketplace/marketplace.controller.ts:183",
+       "source": "apps/api/src/marketplace/marketplace.controller.ts:191",
        "resolved": true
       }
      ]
@@ -830,14 +844,14 @@
        "repo": "kiorly-clinic",
        "method": "POST",
        "path": "/marketplace/v1/waitlist",
-       "source": "apps/api/src/marketplace/marketplace.controller.ts:258",
+       "source": "apps/api/src/marketplace/marketplace.controller.ts:266",
        "resolved": true
       },
       {
        "repo": "kiorly-clinic",
        "method": "POST",
        "path": "/marketplace/v1/waitlist/offers/:offerId/accept",
-       "source": "apps/api/src/marketplace/marketplace.controller.ts:277",
+       "source": "apps/api/src/marketplace/marketplace.controller.ts:285",
        "resolved": true
       }
      ]
@@ -930,9 +944,9 @@
      "id": "F2-slot-race",
      "scenario": "simultaneous requests for the same slot",
      "testPointers": [
-      "kiorly-clinic:apps/api/src/scheduling/kx03-slot-performance.node.test.ts:67 \"50 concurrent slot generations keep p95 under 150ms (QA-07 rps proxy)\"",
-      "kiorly-radiology:apps/api/test/scheduling-invariants.e2e.test.ts:30 \"turnaround: back-to-back is refused inside the machine's turnaround and allowed outside it\"",
-      "kiorly-dental:apps/dental-api/test/scheduling-invariants.e2e.test.ts:30 \"one dentist cannot be in two chairs at once, also when the requests race\""
+      "kiorly-clinic:apps/api/src/marketplace/p0-concurrent-booking.integration.test.ts:50 \"P0-11 concurrent booking (real Postgres, barrier)\"",
+      "kiorly-clinic:apps/api/src/marketplace/p0-concurrent-booking.integration.test.ts:134 \"same idempotency key raced N times: one appointment, every caller gets the same id\"",
+      "kiorly-clinic:apps/api/src/scheduling/kx03-slot-performance.node.test.ts:67 \"50 concurrent slot generations keep p95 under 150ms (QA-07 rps proxy)\""
      ],
      "reviewedPointers": [],
      "recordedRuns": [],
@@ -945,7 +959,7 @@
      "scenario": "idempotent retry of hold and confirm",
      "testPointers": [
       "kiorly-clinic:apps/api/src/marketplace/gc2-whatsapp-channel.integration.test.ts:52 \"an unknown channel is still a 400, the other two channels are unchanged, and the request i\"",
-      "kiorly-clinic:apps/api/src/marketplace/kiorex-import.integration.test.ts:39 \"provisions the org on first chunk, creates patients, de-duplicates, and replays idempotent\"",
+      "kiorly-clinic:apps/api/src/marketplace/kiorly-import.integration.test.ts:41 \"provisions the org on first chunk, creates patients, de-duplicates, and replays idempotent\"",
       "kiorly-clinic:apps/api/src/marketplace/kx-dev-seed.integration.test.ts:32 \"is idempotent\""
      ],
      "reviewedPointers": [],
@@ -958,9 +972,9 @@
      "id": "F2-reschedule",
      "scenario": "reschedule keeps one appointment",
      "testPointers": [
+      "kiorly-clinic:apps/api/src/appointments/reschedule-guard-env.node.test.ts:5 \"isAppointmentRescheduleGuardEnabled\"",
       "kiorly-clinic:apps/api/src/marketplace/edge-policy-boundaries.node.test.ts:46 \"EDGE-41 reschedule window and limit edges\"",
-      "kiorly-clinic:apps/api/src/marketplace/edge-policy-boundaries.node.test.ts:48 \"reschedule: at the minimum is open, 1 ms inside is closed\"",
-      "kiorly-clinic:apps/api/src/marketplace/edge-policy-boundaries.node.test.ts:52 \"the reschedule count limit: count == max-1 still allowed, count == max refused; max 0 neve\""
+      "kiorly-clinic:apps/api/src/marketplace/edge-policy-boundaries.node.test.ts:48 \"reschedule: at the minimum is open, 1 ms inside is closed\""
      ],
      "reviewedPointers": [],
      "recordedRuns": [],
@@ -972,9 +986,9 @@
      "id": "F2-cancel-refund",
      "scenario": "cancellation and deposit refund compensation",
      "testPointers": [
-      "kiorly-clinic:apps/api/src/marketplace/kx06-booking-policy.node.test.ts:32 \"patient cancel: closed inside the window, deposit refundable only before the refund cutoff\"",
-      "kiorly-clinic:apps/api/src/marketplace/kx06-booking-policy.node.test.ts:65 \"clinic cancel of a Kiorex booking needs a reason and always refunds the deposit\"",
-      "kiorly-clinic:apps/api/src/marketplace/kx06-cancellation-policy.integration.test.ts:232 \"patient cancel before the refund cutoff refunds the deposit and notifies Kiorex\""
+      "kiorly-clinic:apps/api/src/billing-platform/pay-booking-matrix.node.test.ts:33 \"PAID_THEN_BOOKING_FAILED: compensate to zero ledger; never second gateway\"",
+      "kiorly-clinic:apps/api/src/enterprise/overpayment.node.test.ts:35 \"CAPTURED: keeps full movement and routes 100 to exception queue with owner, age, preview, \"",
+      "kiorly-clinic:apps/api/src/marketplace/kx06-booking-policy.node.test.ts:32 \"patient cancel: closed inside the window, deposit refundable only before the refund cutoff\""
      ],
      "reviewedPointers": [],
      "recordedRuns": [],
@@ -1042,7 +1056,7 @@
      "testPointers": [
       "kiorex-platform:apps/api/test/booking.int.spec.ts:147 \"circuit breaker per clinic: repeated failures pause new holds for that clinic (503), other\"",
       "kiorex-platform:apps/mobile/src/__tests__/booking-state.test.ts:19 \"network error or CLINIC_SYSTEM_BUSY → look up the booking first, never retry blindly (KXMB\"",
-      "workspace-e2e:10-resilience.e2e.ts:12 \"i. Resilience: Kiorly Clinic API down\""
+      "kiorly-radiology:apps/api/test/resilience.e2e.test.ts:123 \"Kiorly downtime: clinical operations continue; outbox retries with backoff and recovers; d\""
      ],
      "reviewedPointers": [],
      "recordedRuns": [],
@@ -1069,8 +1083,8 @@
      "scenario": "Clinic works standalone, Kiorex offline",
      "testPointers": [
       "kiorly-clinic:apps/api/src/feature-flags/ff04-feature-guard.node.test.ts:43 \"FF04 per-flag OFF contract: 403 FEATURE_DISABLED {key, scope}\"",
-      "kiorly-clinic:apps/api/src/marketplace/kiorex-connect.node.test.ts:13 \"a fully prepared standalone clinic can request to go live; the optional telehealth step ne\"",
-      "kiorly-clinic:apps/api/src/marketplace/kiorex-connect.node.test.ts:52 \"standalone and not requested: DRAFT with the connection blocker last\""
+      "kiorly-clinic:apps/api/src/marketplace/kiorly-connect.node.test.ts:13 \"a fully prepared standalone clinic can request to go live; the optional telehealth step ne\"",
+      "kiorly-clinic:apps/api/src/marketplace/kiorly-connect.node.test.ts:52 \"standalone and not requested: DRAFT with the connection blocker last\""
      ],
      "reviewedPointers": [],
      "recordedRuns": [],
@@ -1094,7 +1108,7 @@
    ],
    "flags": [
     {
-     "key": "kiorly.marketplace",
+     "key": "kiorex.marketplace",
      "class": "Module",
      "launchLocked": false,
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
@@ -1106,7 +1120,7 @@
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
     },
     {
-     "key": "kiorly.pay_deposits",
+     "key": "kiorex.pay_deposits",
      "class": "Commercial",
      "launchLocked": false,
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
@@ -1290,7 +1304,7 @@
        "repo": "kiorly-pharmacy",
        "method": "POST",
        "path": "/webhooks/kiorex",
-       "source": "apps/api/src/webhooks/kiorex-webhook.controller.ts:64",
+       "source": "apps/api/src/webhooks/kiorly-webhook.controller.ts:67",
        "resolved": true
       },
       {
@@ -1457,8 +1471,8 @@
      "scenario": "verification failure rejects the order",
      "testPointers": [
       "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:64 \"identity: a request naming another patient than the prescription's is refused and nothing \"",
-      "kiorex-platform:apps/api/test/rx-security.int.spec.ts:105 \"throttles per IP with 429 RATE_LIMITED + Retry-After, uniformly for valid and invalid toke\"",
-      "kiorex-platform:apps/api/test/rx-security.int.spec.ts:139 \"refuses to issue or verify on the dev default secret outside local development (fail close\"",
+      "kiorex-platform:apps/api/test/rx-security.int.spec.ts:111 \"throttles per IP with 429 RATE_LIMITED + Retry-After, uniformly for valid and invalid toke\"",
+      "kiorex-platform:apps/api/test/rx-security.int.spec.ts:145 \"refuses to issue or verify on the dev default secret outside local development (fail close\"",
       "kiorly-pharmacy:apps/api/src/modules/prescriptions/erx-signature.core.node.test.ts:32 \"judge: verified L2; tampered content INVALID; wrong issuer INVALID; no signature UNSIGNED \""
      ],
      "reviewedPointers": [
@@ -1519,9 +1533,9 @@
      "scenario": "no duplicate dispensing (idempotent single dispense)",
      "testPointers": [
       "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:111 \"single dispense: 6 parallel completions with different keys -> one sale, one DISPENSE per \"",
-      "kiorly-pharmacy:apps/api/src/modules/prescriptions/safety/rx-safety-engine.node.test.ts:59 \"duplicate therapy: same ingredient twice blocks; dispensed within the window warns\"",
-      "kiorly-pharmacy:apps/api/test/erx-needs-review.e2e.test.ts:33 \"lists a cancelled-after-dispense Rx with reason, what was dispensed and the state; resolve\"",
-      "workspace-e2e:xp/xp-03-erx.xp.ts:123 \"single dispense: the same completion twice (same key) is one dispensing and one stock move\""
+      "kiorly-clinic:apps/api/src/clinical/erx-wp2-lifecycle.integration.test.ts:213 \"scenario 14: the Rx window runs out before dispensing: the QR says EXPIRED once lifecycle \"",
+      "kiorly-pharmacy:apps/api/src/modules/dispensing/wp5-rules.node.test.ts:68 \"paid but not dispensable: full refund with a stable idempotency key; partial dispensing re\"",
+      "kiorly-pharmacy:apps/api/src/modules/prescriptions/safety/rx-safety-engine.node.test.ts:59 \"duplicate therapy: same ingredient twice blocks; dispensed within the window warns\""
      ],
      "reviewedPointers": [
       "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:111 \"single dispense: 6 parallel completions with different keys -> one sale, one DISPENSE per \""
@@ -1546,8 +1560,8 @@
      "testPointers": [
       "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:75 \"expiry: an eRx that expires after sign-off cannot complete, nothing moves\"",
       "kiorly-clinic:apps/api/src/clinical/erx-p0.integration.test.ts:96 \"prescriber gate: OFF is silent, WARN audits and warns, ENFORCE blocks unverified/expired a\"",
-      "kiorex-platform:apps/mobile/src/__tests__/imaging-erx.test.tsx:10 \"books only an ISSUED, unbooked, unexpired referral\"",
-      "kiorex-platform:apps/mobile/src/__tests__/imaging-erx.test.tsx:14 \"shows an overdue ISSUED referral as expired and a booked one as booked\""
+      "kiorly-clinic:apps/api/src/clinical/erx-wp2-lifecycle.integration.test.ts:53 \"WP2 Clinic: revoke, replace, expire, doctor signing (flags ON in the test only)\"",
+      "kiorly-clinic:apps/api/src/clinical/erx-wp2-lifecycle.integration.test.ts:213 \"scenario 14: the Rx window runs out before dispensing: the QR says EXPIRED once lifecycle \""
      ],
      "reviewedPointers": [
       "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:75 \"expiry: an eRx that expires after sign-off cannot complete, nothing moves\""
@@ -1572,9 +1586,9 @@
      "testPointers": [
       "kiorly-pharmacy:apps/api/test/e46-uniform-inbox.e2e.test.ts:50 \"flag ON: applied once under sequential and parallel duplicates; a contract violation (4xx)\"",
       "kiorly-pharmacy:apps/api/test/erx-signature.e2e.test.ts:80 \"altered drugs, quantity, validity or prescriber after signing is INVALID (L0); an unsigned\"",
+      "kiorly-clinic:apps/api/src/clinical/erx-wp2-lifecycle.integration.test.ts:266 \"happy path: step-up is required, then verified evidence for the same hash confirms; a repe\"",
       "kiorly-clinic:apps/api/src/clinical/rx-snapshot.node.test.ts:13 \"digest is SHA-256 of the canonical text and detects tampering\"",
-      "kiorex-platform:apps/api/src/growth/consent/link-token.unit.spec.ts:26 \"rejects a tampered payload (org swapped to dodge the fee), a wrong key, garbage and oversi\"",
-      "kiorex-platform:apps/api/src/widget/widget-token.unit.spec.ts:12 \"rejects tampering: changed payload, changed signature, wrong prefix, garbage, oversized\""
+      "kiorex-platform:apps/api/src/growth/consent/link-token.unit.spec.ts:26 \"rejects a tampered payload (org swapped to dodge the fee), a wrong key, garbage and oversi\""
      ],
      "reviewedPointers": [
       "kiorly-pharmacy:apps/api/test/e46-uniform-inbox.e2e.test.ts:50 \"flag ON: applied once under sequential and parallel duplicates; a contract violation (4xx)\"",
@@ -1606,25 +1620,15 @@
      "id": "F3-cancel-race",
      "scenario": "cancel or supersede racing a dispense",
      "testPointers": [
-      "kiorly-pharmacy:apps/api/test/e16-order-events.e2e.test.ts:61 \"Kiorex cancel racing 'ready': the order never goes back from CANCELLED and no OrderReady i\"",
       "kiorly-pharmacy:apps/api/test/e16-order-events.e2e.test.ts:84 \"counter cancel racing completion of the same dispensing: exactly one wins, reservations ne\"",
       "kiorly-clinic:apps/api/src/clinical/erx-notices.integration.test.ts:39 \"eRx doctor notices (cancel, supersede, pharmacy chosen)\"",
       "kiorly-clinic:apps/api/src/clinical/erx-notices.integration.test.ts:99 \"on: a supervisor amending (superseding) notifies the prescriber; the notice is private to \"",
       "kiorly-clinic:apps/api/src/clinical/erx-p0.integration.test.ts:129 \"sign writes an immutable v1 snapshot; amend revokes tokens (superseded); re-sign writes v2\""
      ],
      "reviewedPointers": [
-      "kiorly-pharmacy:apps/api/test/e16-order-events.e2e.test.ts:61 \"Kiorex cancel racing 'ready': the order never goes back from CANCELLED and no OrderReady i\"",
       "kiorly-pharmacy:apps/api/test/e16-order-events.e2e.test.ts:84 \"counter cancel racing completion of the same dispensing: exactly one wins, reservations ne\""
      ],
      "recordedRuns": [
-      {
-       "pointer": "kiorly-pharmacy:apps/api/test/e16-order-events.e2e.test.ts:61 \"Kiorex cancel racing 'ready': the order never goes back from CANCELLED and no OrderReady i\"",
-       "repo": "kiorly-pharmacy",
-       "commit": "cdfcdfc",
-       "ranAt": "2026-12-03T13:17:24Z",
-       "result": "PASS",
-       "suite": "API e2e 465/465, unit 418 (+1 skipped), private PostgreSQL 18, synthetic data"
-      },
       {
        "pointer": "kiorly-pharmacy:apps/api/test/e16-order-events.e2e.test.ts:84 \"counter cancel racing completion of the same dispensing: exactly one wins, reservations ne\"",
        "repo": "kiorly-pharmacy",
@@ -1642,9 +1646,9 @@
      "id": "F3-no-broadcast",
      "scenario": "relay only to the chosen pharmacy",
      "testPointers": [
+      "kiorex-platform:apps/api/src/rx-relay/rx-clarification.unit.spec.ts:25 \"the Clinic answer is a relay type, so it reaches the bound pharmacy through the existing r\"",
       "kiorex-platform:apps/api/src/rx-relay/rx-metrics.unit.spec.ts:8 \"shapes the funnel: skipped and parked are not \"routed\"; delivery rate is delivered over ro\"",
-      "kiorex-platform:apps/api/test/rx-relay.int.spec.ts:37 \"eRx relay: Clinic prescription events to the bound pharmacy\"",
-      "kiorex-platform:apps/api/test/rx-relay.int.spec.ts:58 \"no pharmacy bound: the event is recorded and PARKED, never broadcast, and ops can see it\""
+      "kiorex-platform:apps/api/test/rx-relay.int.spec.ts:37 \"eRx relay: Clinic prescription events to the bound pharmacy\""
      ],
      "reviewedPointers": [],
      "recordedRuns": [],
@@ -1657,9 +1661,9 @@
      "scenario": "partial fulfilment only when policy permits",
      "testPointers": [
       "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:155 \"partial fulfilment follows the organisation policy: ALLOW by default, REASON_REQUIRED need\"",
-      "kiorex-platform:apps/api/test/pharmacy.int.spec.ts:150 \"OrderRejected / synchronous rejection => full refund; a partial dispense WITHOUT per-line \"",
-      "kiorex-platform:apps/api/test/pharmacy.int.spec.ts:169 \"1.8.0: OUT_FOR_DELIVERY, Arabic names and partial fulfilment (PROPOSED_DEFAULT policy)\"",
-      "kiorex-platform:apps/api/test/pharmacy.int.spec.ts:249 \"partial fulfilment (default policy): unavailable lines refunded pro-rata, fulfilled lines \""
+      "kiorly-clinic:apps/api/src/ops-depth/pharmacy-dispense.node.test.ts:5 \"§04 Pharmacy partial dispense + FEFO + recall\"",
+      "kiorly-clinic:apps/api/src/ops-depth/pharmacy-dispense.node.test.ts:22 \"partial dispense leaves remaining; one movement per line; no recalled lot used\"",
+      "kiorex-platform:apps/api/test/pharmacy.int.spec.ts:151 \"OrderRejected / synchronous rejection => full refund; a partial dispense WITHOUT per-line \""
      ],
      "reviewedPointers": [
       "kiorly-pharmacy:apps/api/test/e16-dispense-closure.e2e.test.ts:155 \"partial fulfilment follows the organisation policy: ALLOW by default, REASON_REQUIRED need\""
@@ -1684,9 +1688,9 @@
      "testPointers": [
       "kiorly-pharmacy:apps/api/test/e16-order-events.e2e.test.ts:84 \"counter cancel racing completion of the same dispensing: exactly one wins, reservations ne\"",
       "kiorly-pharmacy:apps/api/test/e29-e32-money.e2e.test.ts:34 \"E30: a return retried with the same idempotency key (sequential and 4 in parallel) returns\"",
-      "kiorex-platform:apps/api/test/pharmacy.int.spec.ts:122 \"Rx order: needs a vault prescription; Rx validation request sent with the verification tok\"",
-      "kiorex-platform:apps/api/test/pharmacy.int.spec.ts:150 \"OrderRejected / synchronous rejection => full refund; a partial dispense WITHOUT per-line \"",
-      "kiorex-platform:apps/api/test/pharmacy.int.spec.ts:249 \"partial fulfilment (default policy): unavailable lines refunded pro-rata, fulfilled lines \""
+      "kiorly-clinic:apps/api/src/ops-depth/pharmacy-dispense.node.test.ts:10 \"excludes recalled stock and picks FEFO\"",
+      "kiorly-clinic:apps/api/src/ops-depth/pharmacy-dispense.node.test.ts:47 \"insufficient non-recalled stock fails closed\"",
+      "kiorex-platform:apps/api/test/control-center-inventory-enforcement.int.spec.ts:78 \"HTTP: inventory-gated elevation apply + financial refund refuse without step-up / when kil\""
      ],
      "reviewedPointers": [
       "kiorly-pharmacy:apps/api/test/e16-order-events.e2e.test.ts:84 \"counter cancel racing completion of the same dispensing: exactly one wins, reservations ne\"",
@@ -1744,17 +1748,17 @@
      "id": "F3-standalone",
      "scenario": "standalone local verification without Kiorex",
      "testPointers": [
-      "kiorly-pharmacy:apps/api/test/e2e-standalone-offline.e2e.test.ts:23 \"STANDALONE: walk-in sale, paper Rx dispense and PO to goods receipt work; Kiorex events an\"",
+      "kiorly-pharmacy:apps/api/test/e2e-standalone-offline.e2e.test.ts:23 \"STANDALONE: walk-in sale, paper Rx dispense and PO to goods receipt work; Kiorly events an\"",
       "kiorly-clinic:apps/api/src/clinical/cl03-rx-print.node.test.ts:40 \"CL-03 printed Rx\"",
       "kiorly-clinic:apps/api/src/clinical/cl03-rx-print.node.test.ts:41 \"prints brand + active ingredients + Arabic instructions\"",
       "kiorly-clinic:apps/api/src/clinical/cl03-rx-print.node.test.ts:57 \"verification view shows no more PHI than the printed Rx\""
      ],
      "reviewedPointers": [
-      "kiorly-pharmacy:apps/api/test/e2e-standalone-offline.e2e.test.ts:23 \"STANDALONE: walk-in sale, paper Rx dispense and PO to goods receipt work; Kiorex events an\""
+      "kiorly-pharmacy:apps/api/test/e2e-standalone-offline.e2e.test.ts:23 \"STANDALONE: walk-in sale, paper Rx dispense and PO to goods receipt work; Kiorly events an\""
      ],
      "recordedRuns": [
       {
-       "pointer": "kiorly-pharmacy:apps/api/test/e2e-standalone-offline.e2e.test.ts:23 \"STANDALONE: walk-in sale, paper Rx dispense and PO to goods receipt work; Kiorex events an\"",
+       "pointer": "kiorly-pharmacy:apps/api/test/e2e-standalone-offline.e2e.test.ts:23 \"STANDALONE: walk-in sale, paper Rx dispense and PO to goods receipt work; Kiorly events an\"",
        "repo": "kiorly-pharmacy",
        "commit": "cdfcdfc",
        "ranAt": "2026-12-03T13:17:24Z",
@@ -1793,6 +1797,18 @@
      "key": "dental.rx_templates",
      "class": "Module",
      "launchLocked": false,
+     "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
+    },
+    {
+     "key": "pharmacy.rx_clarification",
+     "class": "Launch-locked",
+     "launchLocked": true,
+     "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
+    },
+    {
+     "key": "clinic.rx_clarification",
+     "class": "Launch-locked",
+     "launchLocked": true,
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
     }
    ]
@@ -1861,7 +1877,7 @@
        "repo": "kiorly-clinic",
        "method": "POST",
        "path": "/clinical/lab-orders",
-       "source": "apps/api/src/clinical/lab-orders.controller.ts:107",
+       "source": "apps/api/src/clinical/lab-orders.controller.ts:115",
        "resolved": true
       }
      ]
@@ -2104,7 +2120,7 @@
      "testPointers": [
       "kiorly-clinic:apps/api/src/clinical/lab-followups.integration.test.ts:387 \"fail-closed identity: unknown, malformed, expired, used and another organisation's codes a\"",
       "kiorly-clinic:apps/api/src/nurse/lab-sample.integration.test.ts:95 \"safety refusals (identifier mismatch, one identifier, future time, bad hand-over, bad labe\"",
-      "kiorly-clinic:apps/api/src/nurse/lab-sample.integration.test.ts:151 \"status push from Kiorex: monotonic, custody mirrored without PHI, RELEASED marks results r\""
+      "kiorly-clinic:apps/api/src/nurse/lab-sample.integration.test.ts:151 \"status push from Kiorly: monotonic, custody mirrored without PHI, RELEASED marks results r\""
      ],
      "reviewedPointers": [],
      "recordedRuns": [],
@@ -2116,9 +2132,9 @@
      "id": "F4-sample-exception",
      "scenario": "sample exceptions (rejected, hemolysed, insufficient)",
      "testPointers": [
-      "kiorly-lab:apps/api/test/lab-network.e2e.test.ts:161 \"failed referral and recollection: an unsuitable specimen fails the referral, the sender's \"",
-      "kiorly-lab:apps/api/test/nurse-samples.e2e.test.ts:284 \"a rejected nurse sample (e.g. haemolysed) creates a re-collection specimen and never loses\"",
-      "kiorly-lab:apps/api/test/patient-identity.e2e.test.ts:72 \"match endpoint: ranked candidates with masked identifiers, organisation isolated, 400 on a\""
+      "kiorly-lab:apps/api/src/modules/specimens/v5-reject-recollect.node.test.ts:6 \"V5 P1 lab reject + recollection (flags OFF, synthetic)\"",
+      "kiorly-lab:apps/api/src/modules/specimens/v5-reject-report-lifecycle.node.test.ts:44 \"cannot re-reject the rejected tube after recollection is opened\"",
+      "kiorly-lab:apps/api/test/lab-network.e2e.test.ts:161 \"failed referral and recollection: an unsuitable specimen fails the referral, the sender's \""
      ],
      "reviewedPointers": [],
      "recordedRuns": [],
@@ -2132,7 +2148,7 @@
      "testPointers": [
       "kiorly-lab:apps/api/src/modules/analysis-qc/westgard.node.test.ts:8 \"Westgard rules (examples)\"",
       "kiorly-lab:apps/api/src/modules/analysis-qc/westgard.node.test.ts:44 \"Westgard rules (property-based)\"",
-      "kiorly-lab:apps/api/test/analysis.e2e.test.ts:14 \"simulated ASTM analyzer posts results through the same ingest path; QC messages build Leve\""
+      "kiorly-lab:apps/api/src/modules/control-tower/control-tower.node.test.ts:38 \"never routes to an instrument with an open QC block or one that is inactive, and says why \""
      ],
      "reviewedPointers": [],
      "recordedRuns": [],
@@ -2159,7 +2175,7 @@
      "scenario": "two-step validation before release",
      "testPointers": [
       "kiorly-clinic:apps/api/src/clinical/lab-followups.integration.test.ts:387 \"fail-closed identity: unknown, malformed, expired, used and another organisation's codes a\"",
-      "kiorex-platform:apps/api/test/lab.int.spec.ts:84 \"validation: slot must still be offered, home needs address, unknown tests rejected, prices\"",
+      "kiorex-platform:apps/api/test/lab.int.spec.ts:85 \"validation: slot must still be offered, home needs address, unknown tests rejected, prices\"",
       "kiorly-lab:apps/api/src/auth/policy-parity.node.test.ts:27 \"separation of duties: preparer never approves, signatory never touches money, bench never \""
      ],
      "reviewedPointers": [],
@@ -2244,7 +2260,7 @@
      "testPointers": [
       "kiorly-clinic:apps/api/src/auth/kn03-nurse-oidc.integration.test.ts:41 \"config: same client id / audience for both editions; Nurse has its own redirect URI on nur\"",
       "kiorly-clinic:apps/api/src/auth/kn03-nurse-oidc.integration.test.ts:51 \"NURSE sign-in starts and completes on the nurse redirect URI; CLINIC keeps the default; th\"",
-      "kiorly-clinic:apps/api/src/nurse/kn01-nurse.integration.test.ts:31 \"KN* Kiorly Nurse edition (integration)\""
+      "kiorly-clinic:apps/api/src/nurse/k1-nursing-day.integration.test.ts:154 \"primary available: the visits go back to the primary nurse\""
      ],
      "reviewedPointers": [],
      "recordedRuns": [],
@@ -2317,6 +2333,24 @@
     },
     {
      "key": "lab.kiorly_pay",
+     "class": "Launch-locked",
+     "launchLocked": true,
+     "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
+    },
+    {
+     "key": "lab.credential_register",
+     "class": "Launch-locked",
+     "launchLocked": true,
+     "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
+    },
+    {
+     "key": "lab.credential_events",
+     "class": "Launch-locked",
+     "launchLocked": true,
+     "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
+    },
+    {
+     "key": "lab.continuity_events",
      "class": "Launch-locked",
      "launchLocked": true,
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
@@ -2423,28 +2457,28 @@
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/referrals",
-       "source": "apps/api/src/http.ts:105",
+       "source": "apps/api/src/http.ts:119",
        "resolved": true
       },
       {
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/referrals/claim",
-       "source": "apps/api/src/http.ts:107",
+       "source": "apps/api/src/http.ts:121",
        "resolved": true
       },
       {
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/referrals/:id/confirm",
-       "source": "apps/api/src/http.ts:108",
+       "source": "apps/api/src/http.ts:122",
        "resolved": true
       },
       {
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/exams/:id/schedule",
-       "source": "apps/api/src/http.ts:123",
+       "source": "apps/api/src/http.ts:137",
        "resolved": true
       }
      ]
@@ -2462,14 +2496,14 @@
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/exams/:id/screen",
-       "source": "apps/api/src/http.ts:122",
+       "source": "apps/api/src/http.ts:136",
        "resolved": true
       },
       {
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/exams/:id/identity",
-       "source": "apps/api/src/http.ts:121",
+       "source": "apps/api/src/http.ts:135",
        "resolved": true
       }
      ]
@@ -2488,28 +2522,28 @@
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/exams/:id/start",
-       "source": "apps/api/src/http.ts:124",
+       "source": "apps/api/src/http.ts:138",
        "resolved": true
       },
       {
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/exams/:id/acquisition",
-       "source": "apps/api/src/http.ts:125",
+       "source": "apps/api/src/http.ts:139",
        "resolved": true
       },
       {
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/exams/:id/upload",
-       "source": "apps/api/src/http.ts:128",
+       "source": "apps/api/src/http.ts:142",
        "resolved": true
       },
       {
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/exams/:id/image-access",
-       "source": "apps/api/src/http.ts:129",
+       "source": "apps/api/src/http.ts:143",
        "resolved": true
       }
      ]
@@ -2530,28 +2564,28 @@
        "repo": "kiorly-radiology",
        "method": "PUT",
        "path": "/v1/reports/:id/draft",
-       "source": "apps/api/src/http.ts:131",
+       "source": "apps/api/src/http.ts:145",
        "resolved": true
       },
       {
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/reports/:id/sign",
-       "source": "apps/api/src/http.ts:132",
+       "source": "apps/api/src/http.ts:146",
        "resolved": true
       },
       {
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/reports/:id/release",
-       "source": "apps/api/src/http.ts:133",
+       "source": "apps/api/src/http.ts:147",
        "resolved": true
       },
       {
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/reports/:id/amend",
-       "source": "apps/api/src/http.ts:134",
+       "source": "apps/api/src/http.ts:148",
        "resolved": true
       }
      ]
@@ -2572,14 +2606,14 @@
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/reports/:id/critical",
-       "source": "apps/api/src/http.ts:136",
+       "source": "apps/api/src/http.ts:150",
        "resolved": true
       },
       {
        "repo": "kiorly-radiology",
        "method": "POST",
        "path": "/v1/critical/:id/acknowledge",
-       "source": "apps/api/src/http.ts:137",
+       "source": "apps/api/src/http.ts:151",
        "resolved": true
       }
      ]
@@ -2655,7 +2689,7 @@
      "testPointers": [
       "kiorly-radiology:apps/api/test/referral-intake-flow.e2e.test.ts:42 \"race: a cancellation that arrives after booking stops the examination from starting and bl\"",
       "kiorly-radiology:apps/api/test/referral-intake-flow.e2e.test.ts:57 \"race: a supersession blocks the old version; the new version is accepted with its own toke\"",
-      "kiorly-radiology:apps/api/test/inbound-inbox.e2e.test.ts:44 \"out-of-order and repeated deliveries converge: a cancellation is a tombstone, an old versi\"",
+      "kiorly-radiology:apps/api/test/inbound-inbox.e2e.test.ts:45 \"out-of-order and repeated deliveries converge: a cancellation is a tombstone, an old versi\"",
       "kiorly-clinic:apps/api/src/clinical/radiology-referral-contract-1190.node.test.ts:130 \"every write route needs orders.lab_radiology; issue and amend are behind the clinic.radiol\"",
       "kiorly-clinic:apps/api/src/clinical/radiology-referrals.integration.test.ts:253 \"amend is fail-closed too: an unverified clinician (ENFORCE) cannot amend even as a supervi\"",
       "kiorly-clinic:apps/api/src/clinical/radiology-referrals.integration.test.ts:297 \"tenant isolation: another organisation cannot read, issue, amend or cancel a referral\""
@@ -2663,7 +2697,7 @@
      "reviewedPointers": [
       "kiorly-radiology:apps/api/test/referral-intake-flow.e2e.test.ts:42 \"race: a cancellation that arrives after booking stops the examination from starting and bl\"",
       "kiorly-radiology:apps/api/test/referral-intake-flow.e2e.test.ts:57 \"race: a supersession blocks the old version; the new version is accepted with its own toke\"",
-      "kiorly-radiology:apps/api/test/inbound-inbox.e2e.test.ts:44 \"out-of-order and repeated deliveries converge: a cancellation is a tombstone, an old versi\""
+      "kiorly-radiology:apps/api/test/inbound-inbox.e2e.test.ts:45 \"out-of-order and repeated deliveries converge: a cancellation is a tombstone, an old versi\""
      ],
      "recordedRuns": [
       {
@@ -2683,7 +2717,7 @@
        "suite": "per-file node --test at the tip, private PostgreSQL 16, synthetic data, browser on: referral-intake 5, inbound-inbox 8, scheduling-invariants 5, resilience 14, web-ris 11, manual-upload-ingest 2, security 16, comms-hub 8, partner-api 9, ledger-gate-d 7; Dental practice 8, ledger-gate-d 7, controlled-rx 6; all passed, none skipped"
       },
       {
-       "pointer": "kiorly-radiology:apps/api/test/inbound-inbox.e2e.test.ts:44 \"out-of-order and repeated deliveries converge: a cancellation is a tombstone, an old versi\"",
+       "pointer": "kiorly-radiology:apps/api/test/inbound-inbox.e2e.test.ts:45 \"out-of-order and repeated deliveries converge: a cancellation is a tombstone, an old versi\"",
        "repo": "kiorly-radiology",
        "commit": "8c8a376",
        "ranAt": "2026-12-03T13:10:17Z",
@@ -2738,9 +2772,9 @@
       "kiorly-radiology:apps/api/test/scheduling-invariants.e2e.test.ts:24 \"eight parallel requests for one machine and one time: exactly one wins, the others are tol\"",
       "kiorly-radiology:apps/api/test/scheduling-invariants.e2e.test.ts:39 \"seeded random load on two machines (150 attempts, in parallel batches): whatever was accep\"",
       "kiorly-radiology:apps/api/test/scheduling-invariants.e2e.test.ts:58 \"breakdown: the machine stops taking bookings, the affected bookings are returned for resch\"",
+      "kiorly-clinic:apps/api/src/appointments/reschedule-guard-env.node.test.ts:5 \"isAppointmentRescheduleGuardEnabled\"",
       "kiorly-clinic:apps/api/src/clinical/radiology-referral-contract-1190.node.test.ts:76 \"every closed reason code and modality is accepted by the contract; a bogus one is rejected\"",
-      "kiorly-clinic:apps/api/src/clinical/radiology-referral-contract-1190.node.test.ts:123 \"supersede reason is inferred from the modality\"",
-      "kiorly-clinic:apps/api/src/clinical/radiology-referrals.integration.test.ts:85 \"draft: modality, priority and examinations are validated; another tenant's patient is not \""
+      "kiorly-clinic:apps/api/src/clinical/radiology-referral-contract-1190.node.test.ts:123 \"supersede reason is inferred from the modality\""
      ],
      "reviewedPointers": [
       "kiorly-radiology:apps/api/test/scheduling-invariants.e2e.test.ts:24 \"eight parallel requests for one machine and one time: exactly one wins, the others are tol\"",
@@ -2944,7 +2978,7 @@
       "kiorly-radiology:apps/api/test/resilience.e2e.test.ts:88 \"PACS outage, retry, duplicates, corruption and patient mismatch\"",
       "kiorex-platform:apps/api/test/imaging-radiology-http.int.spec.ts:214 \"a patient the centre has not linked is refused with the centre\\'s code and the referral is\"",
       "kiorex-platform:apps/api/test/imaging-radiology-http.int.spec.ts:226 \"failure paths: centre down = retryable 503 and the list marks it unavailable; service iden\"",
-      "kiorly-radiology:apps/api/test/inbound-inbox.e2e.test.ts:53 \"a malformed event is dead at once (retrying cannot fix it); replay needs permission, a rea\""
+      "kiorly-radiology:apps/api/test/inbound-inbox.e2e.test.ts:54 \"a malformed event is dead at once (retrying cannot fix it); replay needs permission, a rea\""
      ],
      "reviewedPointers": [
       "kiorly-radiology:apps/api/test/resilience.e2e.test.ts:88 \"PACS outage, retry, duplicates, corruption and patient mismatch\""
@@ -2970,8 +3004,8 @@
       "kiorly-radiology:apps/api/test/partner-api.e2e.test.ts:132 \"1.36.0 read-through: released reports of the linked patient only, no name or date of birth\"",
       "kiorly-radiology:apps/api/test/security.e2e.test.ts:226 \"no PHI leaks into the outbox: events carry ids only\"",
       "kiorex-platform:apps/api/src/webhooks/patient-identity-events.unit.spec.ts:46 \"a payload that carries PII (extra fields) fails the contract and is NOT stored\"",
-      "kiorex-platform:apps/api/test/commission-policy.int.spec.ts:47 \"ships NO sign-off and NO wording: NOT_REVIEWED, every real-money gate blocked with a reaso\"",
-      "kiorex-platform:apps/api/test/comms-ingress.int.spec.ts:35 \"flag OFF (default): 403 COMMS_DISABLED, nothing stored or sent\""
+      "kiorex-platform:apps/api/test/applicant-portal.int.spec.ts:82 \"uploads: type sniffed from the bytes, size limit, malware scan (nothing stored when refuse\"",
+      "kiorex-platform:apps/api/test/commission-policy.int.spec.ts:47 \"ships NO sign-off and NO wording: NOT_REVIEWED, every real-money gate blocked with a reaso\""
      ],
      "reviewedPointers": [
       "kiorly-radiology:apps/api/test/partner-api.e2e.test.ts:132 \"1.36.0 read-through: released reports of the linked patient only, no name or date of birth\"",
@@ -3230,7 +3264,7 @@
        "repo": "kiorex-platform",
        "method": "POST",
        "path": "/bookings/:id/deposit-checkout",
-       "source": "apps/api/src/booking/booking.controller.ts:83",
+       "source": "apps/api/src/booking/booking.controller.ts:86",
        "resolved": true
       }
      ]
@@ -3268,7 +3302,7 @@
        "repo": "kiorly-clinic",
        "method": "POST",
        "path": "/marketplace/v1/deposit-links/:token/paid",
-       "source": "apps/api/src/marketplace/marketplace.controller.ts:205",
+       "source": "apps/api/src/marketplace/marketplace.controller.ts:213",
        "resolved": true
       }
      ]
@@ -3289,7 +3323,7 @@
        "repo": "kiorex-platform",
        "method": "POST",
        "path": "/admin/payments/refund",
-       "source": "apps/api/src/ops/ops.controller.ts:76",
+       "source": "apps/api/src/ops/ops.controller.ts:117",
        "resolved": true
       }
      ]
@@ -3308,21 +3342,21 @@
        "repo": "kiorex-platform",
        "method": "GET",
        "path": "/admin/payments/held-for-review",
-       "source": "apps/api/src/ops/ops.controller.ts:82",
+       "source": "apps/api/src/ops/ops.controller.ts:123",
        "resolved": true
       },
       {
        "repo": "kiorex-platform",
        "method": "POST",
        "path": "/admin/payments/:paymentId/review/release",
-       "source": "apps/api/src/ops/ops.controller.ts:85",
+       "source": "apps/api/src/ops/ops.controller.ts:126",
        "resolved": true
       },
       {
        "repo": "kiorex-platform",
        "method": "POST",
        "path": "/admin/payments/:paymentId/review/refund",
-       "source": "apps/api/src/ops/ops.controller.ts:88",
+       "source": "apps/api/src/ops/ops.controller.ts:129",
        "resolved": true
       }
      ]
@@ -3374,14 +3408,14 @@
        "repo": "kiorex-platform",
        "method": "POST",
        "path": "/admin/payouts/run",
-       "source": "apps/api/src/ops/ops.controller.ts:107",
+       "source": "apps/api/src/ops/ops.controller.ts:148",
        "resolved": true
       },
       {
        "repo": "kiorly-clinic",
        "method": "POST",
        "path": "/marketplace/v1/payouts",
-       "source": "apps/api/src/marketplace/marketplace.controller.ts:212",
+       "source": "apps/api/src/marketplace/marketplace.controller.ts:220",
        "resolved": true
       }
      ]
@@ -3405,7 +3439,7 @@
        "repo": "kiorly-clinic",
        "method": "POST",
        "path": "/marketplace/v1/commission-collections",
-       "source": "apps/api/src/marketplace/marketplace.controller.ts:219",
+       "source": "apps/api/src/marketplace/marketplace.controller.ts:227",
        "resolved": true
       },
       {
@@ -3485,7 +3519,7 @@
       "kiorly-pharmacy:apps/api/test/providers.e2e.test.ts:50 \"public webhook: bad / missing / stale signatures are 401, valid applies once, replay is de\"",
       "kiorly-clinic:apps/api/src/billing/e25-payment-vs-clinical-state.integration.test.ts:85 \"a successful partial payment moves money only; replaying it with the same key posts nothin\"",
       "kiorly-clinic:apps/api/src/billing/e25-payment-vs-clinical-state.integration.test.ts:96 \"parallel duplicate submissions with one key post exactly once\"",
-      "kiorly-clinic:apps/api/src/billing-platform/payment-gateways/vendor-psp.gateways.node.test.ts:62 \"retries 5xx with the SAME idempotency key; 401 is a non-retried AUTH error that never echo\""
+      "kiorly-clinic:apps/api/src/billing/fin05-overpayment-wire.integration.test.ts:184 \"idempotent: the same key replays the first result and holds the excess once\""
      ],
      "reviewedPointers": [
       "kiorly-pharmacy:apps/api/test/e29-e32-money.e2e.test.ts:69 \"E30: pay-by-link success webhooks in parallel (same id x3 and different ids x3) book exact\"",
@@ -3531,9 +3565,9 @@
      "id": "F6-amount-currency",
      "scenario": "currency and amount mismatch",
      "testPointers": [
-      "kiorly-clinic:apps/api/src/billing/pay/pay-collections.integration.test.ts:40 \"exact reference + amount is applied as a TRANSFER payment; amount-only, partial and unknow\"",
-      "kiorly-clinic:apps/api/src/billing/pay/pay-collections.integration.test.ts:71 \"links: amount-locked to what is owed, consumed by the exact payment, cancel and expiry ref\"",
-      "kiorly-clinic:apps/api/src/billing-platform/payment-gateways/vendor-psp.gateways.node.test.ts:47 \"amounts\""
+      "kiorly-clinic:apps/api/src/billing/fin05-overpayment-wire.integration.test.ts:197 \"per currency: EGP and AED excess are held and reported separately; an unsupported currency\"",
+      "kiorly-clinic:apps/api/src/billing/overpayment-policy.node.test.ts:38 \"cents are exact (no float drift) and unsupported currency is an explicit refusal\"",
+      "kiorly-clinic:apps/api/src/billing/overpayment-policy.node.test.ts:64 \"summaries are per currency, open rows only, never summed across currencies\""
      ],
      "reviewedPointers": [],
      "recordedRuns": [],
@@ -3574,8 +3608,8 @@
       "kiorly-pharmacy:apps/api/test/e29-e32-money.e2e.test.ts:51 \"E30: a card refund uses a deterministic PSP idempotency key; a retry of the same return ne\"",
       "kiorly-pharmacy:apps/api/test/e29-e32-money.e2e.test.ts:85 \"E31: refunds never exceed payments on any sale of this organisation (recomputed from rows)\"",
       "kiorly-clinic:apps/api/src/billing/e25-payment-vs-clinical-state.integration.test.ts:105 \"a refund (and a refund that exceeds the payment) leaves the clinical record untouched\"",
-      "kiorly-clinic:apps/api/src/billing/kx07-kiorex-deposits.integration.test.ts:145 \"a refunded deposit reverses revenue and cash correctly\"",
-      "kiorly-clinic:apps/api/src/billing/kx07-kiorex-deposits.integration.test.ts:166 \"cancellation follows the policy: refundable → returned without revenue, late → kept as rev\""
+      "kiorly-clinic:apps/api/src/billing/fin05-overpayment-wire.integration.test.ts:146 \"REFUND_PENDING with a split payment: revenue only for the applied part; cash split stays w\"",
+      "kiorly-clinic:apps/api/src/billing/kx07-kiorly-deposits.integration.test.ts:145 \"a refunded deposit reverses revenue and cash correctly\""
      ],
      "reviewedPointers": [
       "kiorly-pharmacy:apps/api/test/e29-e32-money.e2e.test.ts:51 \"E30: a card refund uses a deterministic PSP idempotency key; a retry of the same return ne\"",
@@ -3607,9 +3641,9 @@
      "id": "F6-chargeback",
      "scenario": "chargeback / dispute",
      "testPointers": [
-      "kiorly-clinic:apps/api/src/kiorex/com1-commission-collections.integration.test.ts:51 \"confirming a charge tells Kiorex with tenant, clinic, decision amount and dispute window\"",
-      "kiorly-clinic:apps/api/src/kiorex/com3-commission-parity.integration.test.ts:86 \"PARITY: one charge reads the same in the Clinic ledger as in the Kiorex ops claim row (sta\"",
-      "kiorly-clinic:apps/api/src/kiorex/cr03-commission-charge.node.test.ts:8 \"treats PENDING CONFIRMED DISPUTED BILLED as active\""
+      "kiorly-clinic:apps/api/src/kiorly/com1-commission-collections.integration.test.ts:51 \"confirming a charge tells Kiorly with tenant, clinic, decision amount and dispute window\"",
+      "kiorly-clinic:apps/api/src/kiorly/com3-commission-parity.integration.test.ts:86 \"PARITY: one charge reads the same in the Clinic ledger as in the Kiorly ops claim row (sta\"",
+      "kiorly-clinic:apps/api/src/kiorly/cr03-commission-charge.node.test.ts:8 \"treats PENDING CONFIRMED DISPUTED BILLED as active\""
      ],
      "reviewedPointers": [],
      "recordedRuns": [],
@@ -3636,9 +3670,9 @@
      "scenario": "maker-checker on adjustments",
      "testPointers": [
       "kiorly-pharmacy:apps/api/test/e27-three-way-match.e2e.test.ts:40 \"ENFORCE: payment refused until a second person accepts; creator and receiver cannot accept\"",
+      "kiorly-clinic:apps/api/src/billing/fin05-overpayment-wire.integration.test.ts:220 \"resolution: desk cannot approve, the taker cannot approve their own, a second approver can\"",
       "kiorly-clinic:apps/api/src/billing-platform/ws5-kiorly-pay-refunds.integration.test.ts:93 \"maker-checker, partial then full: the requester cannot approve; money moves only on the si\"",
-      "kiorly-clinic:apps/api/src/marketplace/kiorly-admin-plans.integration.test.ts:91 \"price: a publish needs the maker-checker record and a different person; a preview needs ne\"",
-      "kiorly-clinic:apps/api/src/plans/e24-price-publish-concurrency.integration.test.ts:55 \"maker-checker: the proposer cannot approve; a missing or malformed record is refused\""
+      "kiorly-clinic:apps/api/src/marketplace/kiorly-admin-plans.integration.test.ts:91 \"price: a publish needs the maker-checker record and a different person; a preview needs ne\""
      ],
      "reviewedPointers": [
       "kiorly-pharmacy:apps/api/test/e27-three-way-match.e2e.test.ts:40 \"ENFORCE: payment refused until a second person accepts; creator and receiver cannot accept\""
@@ -3830,7 +3864,7 @@
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
     },
     {
-     "key": "kiorly.pay_deposits",
+     "key": "kiorex.pay_deposits",
      "class": "Commercial",
      "launchLocked": false,
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
@@ -3942,7 +3976,7 @@
   "separation": "Clinical machines never read payment status to change a clinical result. The deposit path reads the appointment status (deposit-settlement.service) to decide settlement; the reverse direction (payment failure changing a clinical state) was not found. Unsafe home-visit abort moves the booking to CANCELLED and the deposit to HOLD_FOR_REVIEW, not to NO_SHOW (booking-state.ts)."
  },
  "flagCatalogue": {
-  "count": 261,
+  "count": 288,
   "defaultState": "ON"
  }
 }

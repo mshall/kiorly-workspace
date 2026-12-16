@@ -2,7 +2,7 @@
   "workspace": {
     "infra-name": 291,
     "env": 488,
-    "domain": 278,
+    "domain": 309,
     "brand-text": 2636,
     "code-identifier": 261,
     "flag-or-contract-id": 838,
@@ -12,15 +12,15 @@
     "package": 704
   },
   "kiorex-platform": {
-    "brand-text": 767,
+    "brand-text": 892,
     "package": 11,
     "infra-name": 315,
     "env": 316,
     "domain": 352,
-    "flag-or-contract-id": 1347,
+    "flag-or-contract-id": 381,
     "code-identifier": 300,
     "header": 124,
-    "db": 120,
+    "db": 170,
     "bundle-id": 10
   },
   "clinics-management": {
@@ -78,12 +78,12 @@
   "kiorex-account": {
     "infra-name": 83,
     "package": 0,
-    "domain": 41,
+    "domain": 91,
     "brand-text": 76,
     "code-identifier": 3,
     "env": 25,
     "header": 1,
-    "flag-or-contract-id": 13
+    "flag-or-contract-id": 16
   },
   "kiorly": {
     "code-identifier": 5,
@@ -110,7 +110,7 @@
     "infra-name": 0,
     "brand-text": 1629,
     "package": 20,
-    "domain": 515,
+    "domain": 591,
     "env": 337,
     "code-identifier": 106,
     "flag-or-contract-id": 527,

@@ -118,7 +118,7 @@ export function runChecks({ live = true, data = null } = {}) {
     const cmp = (a, b) => { for (let i = 0; i < 3; i++) { if ((a[i] ?? 0) !== (b[i] ?? 0)) return (a[i] ?? 0) - (b[i] ?? 0); } return 0; };
     const idxVer = idxJson ? ver(idxJson.version) : null;
     for (const [product, deps] of Object.entries(prod.pinned ?? {})) {
-      const pin = deps?.["@kiorex/contracts"]; if (!pin) continue;
+      const pin = deps?.["@kiorex/contracts"] ?? deps?.["@kiorly/contracts"]; if (!pin) continue;
       const v = ver(pin); const base = baseline.contractPins[product];
       if (!base) { fail("R9", `${product} pins @kiorex/contracts ${v.join(".")} and has no ratchet entry in fitness-baseline.json contractPins`); continue; }
       if (cmp(v, ver(base)) < 0) fail("R9", `${product} contracts pin went BACK from ${base} to ${v.join(".")}`);

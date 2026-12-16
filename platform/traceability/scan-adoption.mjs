@@ -64,7 +64,10 @@ function productsOf(repo, rel) {
   return [];
 }
 const layerOf = (rel) => (/(^|\/)apps\/(web|mobile|ops|widget|passport-ui|kiorly-home|kiorly-site|dental-web)\//.test(rel) || /^(src\/(components|modules|hooks|theme|i18n))/.test(rel) ? "ui" : "api");
-const SHARED_PKGS = [["@kiorex/engines", "engines"], ["@kiorex/erx-core", "erx-core"], ["@kiorex/patient-identity", "patient-identity"], ["@kiorex/pay-contract", "pay-contract"], ["@kiorex/contracts", "contracts"], ["@kiorly/commerce-kernel", "commerce-kernel"], ["@kiorly/field-visit", "field-visit"], ["@kiorex/engines/testkit", "engines-testkit"]];
+// Shared packages are migrating to the @kiorly/* names (staged aliases). Recognise both names so the adoption evidence
+// does not report false gaps while consumers move at their own pace.
+const pkgAlias = (s) => s.replace(/^@kiorly\/(engines|erx-core|patient-identity|pay-contract|contracts)(\/|$)/, "@kiorex/$1$2");
+const SHARED_PKGS = [["@kiorex/engines", "engines"], ["@kiorly/engines", "engines"], ["@kiorex/erx-core", "erx-core"], ["@kiorly/erx-core", "erx-core"], ["@kiorex/patient-identity", "patient-identity"], ["@kiorly/patient-identity", "patient-identity"], ["@kiorex/pay-contract", "pay-contract"], ["@kiorly/pay-contract", "pay-contract"], ["@kiorex/contracts", "contracts"], ["@kiorly/contracts", "contracts"], ["@kiorly/commerce-kernel", "commerce-kernel"], ["@kiorly/field-visit", "field-visit"], ["@kiorex/engines/testkit", "engines-testkit"], ["@kiorly/engines/testkit", "engines-testkit"]];
 
 const records = [];
 const importUse = {}; // repo -> pkg -> {files, symbols:{}}
@@ -80,7 +83,7 @@ for (const r of REPOS) {
     const prod = PRODUCT_OF_REPO[r.id];
     if (prod && !/packages\/vertical-framework\//.test(rel)) for (const [role, sig] of Object.entries(ROLE_SIGNATURES)) {
       const hit = sig.all ? sig.all.every((re) => re.test(t)) : sig.any.some((re) => re.test(t));
-      const usesEngine = sig.modules.some((m) => new RegExp("\\b" + m.replace(/-([a-z])/g, (_, c) => c.toUpperCase()) + "\\b").test(t) && /@kiorex\/engines/.test(t));
+      const usesEngine = sig.modules.some((m) => new RegExp("\\b" + m.replace(/-([a-z])/g, (_, c) => c.toUpperCase()) + "\\b").test(t) && /@(kiorex|kiorly)\/engines/.test(t));
       if (hit && !usesEngine) (roleDuplicates[prod] ??= []).push({ role, file: rel, why: sig.why, modules: sig.modules });
     }
     if (prod && dupRe && !/packages\/vertical-framework\//.test(rel)) for (const m of t.matchAll(dupRe)) { const name = m[1] ?? m[2]; const mod = ENGINE_EXPORTS.get(name); const sim = jaccard(fnText(t, name), fnText(ENGINE_SRC.get(mod) ?? "", name)); if (sim >= DUP_SIMILARITY) (duplicates[prod] ??= []).push({ name, module: mod, file: rel, similarity: Math.round(sim * 100) / 100 }); else (nameCollisions[prod] ??= []).push({ name, module: mod, file: rel, similarity: Math.round(sim * 100) / 100 }); }
@@ -89,7 +92,7 @@ for (const r of REPOS) {
       if (m[1]) continue; // type-only imports prove no runtime use
       const spec = m[3] ?? m[4]; const clause = m[2] ?? ""; const names = namesOf(clause);
       const ns = clause.match(/\*\s+as\s+(\w+)/)?.[1];
-      if (spec === "@kiorex/engines") {
+      if (spec === "@kiorex/engines" || spec === "@kiorly/engines") {
         const used = [...names];
         if (ns) for (const u of t.matchAll(new RegExp("\\b" + ns + "\\.(\\w+)", "g"))) used.push(u[1]);
         for (const n of used) { const mod = kebab(n); for (const e of ENGINE_MODULES[mod] ?? []) prove(e, prod, rel, `@kiorex/engines:${mod}`); }
@@ -98,8 +101,9 @@ for (const r of REPOS) {
         const mods = direct && direct !== "index" ? [direct] : names.map((n) => KVF_EXPORT.get(n)).filter(Boolean);
         for (const mod of mods) for (const e of KVF_MODULES[mod] ?? []) prove(e, prod, rel, `KVF:${mod}`);
       } else {
-        const pkg = Object.keys(PACKAGE_ENGINES).find((k) => spec === k || spec.startsWith(k + "/"));
-        if (pkg) for (const n of names.length ? names : [spec.slice(pkg.length + 1) || ""]) for (const e of PACKAGE_ENGINES[pkg](n + " " + spec)) prove(e, prod, rel, `${pkg}${spec.length > pkg.length ? spec.slice(pkg.length) : ""}`);
+        const canonSpec = pkgAlias(spec);
+        const pkg = Object.keys(PACKAGE_ENGINES).find((k) => canonSpec === k || canonSpec.startsWith(k + "/"));
+        if (pkg) for (const n of names.length ? names : [canonSpec.slice(pkg.length + 1) || ""]) for (const e of PACKAGE_ENGINES[pkg](n + " " + canonSpec)) prove(e, prod, rel, `${pkg}${canonSpec.length > pkg.length ? canonSpec.slice(pkg.length) : ""}`);
       }
     }
     for (const [pkg, key] of SHARED_PKGS) {

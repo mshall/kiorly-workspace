@@ -4,69 +4,69 @@
   "mode": "remote-tip snapshot (git archive of origin/main; working trees untouched)",
   "commits": {
    "kiorly-clinic": {
-    "sha": "f3436bcc",
-    "ref": "origin/main",
-    "localHead": "4628c001"
+    "sha": "99b52e85",
+    "ref": "HEAD",
+    "localHead": "99b52e85"
    },
    "kiorex-platform": {
-    "sha": "d23fb128",
-    "ref": "origin/main",
-    "localHead": "6ac88516"
+    "sha": "ce00d363",
+    "ref": "HEAD",
+    "localHead": "ce00d363"
    },
    "kiorly-pharmacy": {
-    "sha": "630688db",
-    "ref": "origin/main",
-    "localHead": "f1568127"
+    "sha": "74c0b4b6",
+    "ref": "HEAD",
+    "localHead": "74c0b4b6"
    },
    "kiorly-lab": {
-    "sha": "a997e533",
-    "ref": "origin/main",
-    "localHead": "c565c90b"
+    "sha": "7fc8e368",
+    "ref": "HEAD",
+    "localHead": "7fc8e368"
    },
    "kiorly-radiology": {
-    "sha": "8377d01d",
-    "ref": "origin/main",
-    "localHead": "4570fcbf"
+    "sha": "36657981",
+    "ref": "HEAD",
+    "localHead": "36657981"
    },
    "kiorly-dental": {
-    "sha": "b6e36658",
-    "ref": "origin/main",
-    "localHead": "1b2a6061"
+    "sha": "339f3f27",
+    "ref": "HEAD",
+    "localHead": "339f3f27"
    },
    "kiorex-account": {
-    "sha": "007627f2",
-    "ref": "origin/main",
-    "localHead": "529738fa"
+    "sha": "f61a1db8",
+    "ref": "HEAD",
+    "localHead": "f61a1db8"
    },
    "kiorex-erx-core": {
-    "sha": "5a36f7db",
-    "ref": "origin/main",
-    "localHead": "5a36f7db"
+    "sha": "ec914967",
+    "ref": "HEAD",
+    "localHead": "ec914967"
    },
    "kiorex-patient-identity": {
-    "sha": "104865c8",
-    "ref": "origin/main",
-    "localHead": "957a246a"
+    "sha": "58615f27",
+    "ref": "HEAD",
+    "localHead": "58615f27"
    },
    "kiorex-pay-contract": {
-    "sha": "2fe92444",
-    "ref": "origin/main",
-    "localHead": "578d8fba"
+    "sha": "050dca2c",
+    "ref": "HEAD",
+    "localHead": "050dca2c"
    },
    "kiorly-staff-app": {
-    "sha": "8b455b9f",
-    "ref": "origin/main",
-    "localHead": "a8e0b649"
+    "sha": "4e35fae7",
+    "ref": "HEAD",
+    "localHead": "4e35fae7"
    },
    "kiorex-contracts": {
-    "sha": "5428e920",
-    "ref": "origin/main",
-    "localHead": "c90fa2c8"
+    "sha": "23d9d5dd",
+    "ref": "HEAD",
+    "localHead": "23d9d5dd"
    },
    "workspace-root": {
-    "sha": "d6b5ef2c",
+    "sha": "8026a8eb",
     "ref": "origin/main",
-    "localHead": "d6b5ef2c"
+    "localHead": "7fb185a5"
    }
   },
   "labels": [
@@ -117,19 +117,19 @@
      "kiorly-clinic:apps/api/src/patient-onboarding (3)"
     ],
     "KX": [
+     "kiorex-platform:apps/api/src/auth (20)",
      "kiorex-platform:apps/api/src/passport (10)",
-     "kiorex-platform:apps/api/src/auth (9)",
-     "kiorex-platform:apps/mobile/src/auth (3)",
-     "kiorex-platform:apps/ops/src/auth (3)"
+     "kiorex-platform:apps/api/src/ops (4)",
+     "kiorex-platform:apps/mobile/src/auth (3)"
     ],
     "P": [
-     "kiorly-pharmacy:apps/api/src/auth (22)",
+     "kiorly-pharmacy:apps/api/src/auth (23)",
      "kiorly-pharmacy:apps/api/src/modules/customers (2)",
      "kiorly-pharmacy:apps/web/src/lib (2)",
      "kiorly-pharmacy:apps/web/src/components (1)"
     ],
     "L": [
-     "kiorly-lab:apps/api/src/auth (20)",
+     "kiorly-lab:apps/api/src/auth (21)",
      "kiorly-lab:apps/web/src/features/auth (5)",
      "kiorly-lab:apps/web/src/lib (2)",
      "kiorly-lab:apps/api/src/modules/orders (1)"
@@ -144,10 +144,10 @@
      "kiorly-dental:apps/dental-api/src (1)"
     ],
     "PP": [
-     "kiorex-account:apps/passport-ui/src/pages (13)",
+     "kiorex-account:apps/passport-ui/src/pages (15)",
+     "kiorex-account:packages/otp-sender/src (14)",
      "kiorex-account:packages/otp-sender/src/providers (12)",
-     "kiorex-account:apps/passport-ui/src (10)",
-     "kiorex-account:packages/otp-sender/src (6)"
+     "kiorex-account:apps/passport-ui/src (10)"
     ]
    },
    "interfaces": [
@@ -180,7 +180,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "subject.deleted",
@@ -252,14 +252,14 @@
     "KX": [
      "kiorex-platform:apps/api/src/policy (6)",
      "kiorex-platform:apps/api/src/growth/policy (5)",
-     "kiorex-platform:apps/api/src/commissions (4)",
-     "kiorex-platform:apps/ops/src/pages (3)"
+     "kiorex-platform:apps/api/src/ops (5)",
+     "kiorex-platform:apps/api/src/commissions (4)"
     ],
     "P": [
      "kiorly-pharmacy:apps/api/src/auth (3)",
+     "kiorly-pharmacy:apps/api/src/common (1)",
      "kiorly-pharmacy:apps/api/src/modules/admin (1)",
-     "kiorly-pharmacy:apps/api/src/modules/dispensing (1)",
-     "kiorly-pharmacy:apps/api/src/modules/inventory (1)"
+     "kiorly-pharmacy:apps/api/src/modules/dispensing (1)"
     ],
     "L": [
      "kiorly-lab:apps/api/src/auth (2)",
@@ -268,7 +268,8 @@
     ],
     "PP": [
      "kiorex-account:apps/dev-idp/src (2)",
-     "kiorex-account:apps/passport-ui/src/pages (1)"
+     "kiorex-account:apps/passport-ui/src/pages (1)",
+     "kiorex-account:packages/idp-provider/src (1)"
     ]
    },
    "interfaces": [
@@ -297,7 +298,7 @@
      "policy"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -334,6 +335,9 @@
      "kiorly-clinic:apps/api/prisma (2)",
      "kiorly-clinic:apps/api/src/admin/data-explorer (2)"
     ],
+    "KX": [
+     "kiorex-platform:apps/api/src/sandbox (1)"
+    ],
     "P": [
      "kiorly-pharmacy:apps/api/src/modules/growth (1)",
      "kiorly-pharmacy:apps/api/src/tenancy (1)"
@@ -366,7 +370,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -417,10 +421,10 @@
      "kiorly-clinic:apps/web/src/features/nurse (1)"
     ],
     "KX": [
+     "kiorex-platform:apps/api/src/organization-registry (17)",
      "kiorex-platform:apps/api/src/partner-onboarding (14)",
-     "kiorex-platform:apps/api/src/onboarding-import/lib (8)",
-     "kiorex-platform:apps/api/src/onboarding-import (6)",
-     "kiorex-platform:apps/ops/src/pages (5)"
+     "kiorex-platform:apps/api/src/onboarding-import/lib (10)",
+     "kiorex-platform:apps/ops/src/pages (7)"
     ],
     "P": [
      "kiorly-pharmacy:apps/api/src/common (1)",
@@ -434,7 +438,7 @@
     ],
     "PP": [
      "kiorex-account:apps/dev-idp/src (2)",
-     "kiorex-account:apps/passport-ui/src/pages (1)"
+     "kiorex-account:apps/passport-ui/src/pages (2)"
     ]
    },
    "interfaces": [
@@ -459,7 +463,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "membership.changed",
@@ -508,23 +512,31 @@
     }
    ],
    "detectedLocations": {
+    "C": [
+     "kiorly-clinic:apps/api/src/enterprise-interop (1)",
+     "kiorly-clinic:apps/api/src/migration-hub/portability (1)"
+    ],
+    "KX": [
+     "kiorex-platform:apps/api/src/organization-registry (17)",
+     "kiorex-platform:apps/api/src/provider-registry (4)"
+    ],
     "P": [
      "kiorly-pharmacy:apps/api/src/modules (1)"
     ],
     "L": [
-     "kiorly-lab:apps/api/src/modules/registry (7)",
+     "kiorly-lab:apps/api/src/modules/registry (8)",
      "kiorly-lab:apps/api/src/modules (1)",
      "kiorly-lab:apps/api/src/modules/preanalytics (1)",
      "kiorly-lab:apps/gateway/src/update (1)"
     ],
     "R": [
-     "kiorly-radiology:packages/vertical-framework/src (39)",
+     "kiorly-radiology:packages/vertical-framework/src (40)",
      "kiorly-radiology:packages/radiology-domain/src (1)",
      "kiorly-radiology:packages/vertical-framework/reference (1)",
      "kiorly-radiology:packages/vertical-framework/scripts (1)"
     ],
     "D": [
-     "kiorly-radiology:packages/vertical-framework/src (39)",
+     "kiorly-radiology:packages/vertical-framework/src (40)",
      "kiorly-radiology:packages/vertical-framework/reference (1)",
      "kiorly-radiology:packages/vertical-framework/scripts (1)",
      "kiorly-dental:packages/dental-domain/src (1)"
@@ -555,7 +567,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -595,13 +607,14 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/api/src/feature-flags (15)",
-     "kiorly-clinic:apps/api/src/entitlements (11)",
+     "kiorly-clinic:apps/api/src/feature-flags (16)",
+     "kiorly-clinic:apps/api/src/entitlements (12)",
      "kiorly-clinic:apps/web/src/features/flags (4)",
      "kiorly-clinic:apps/api/src/admin/dto (2)"
     ],
     "P": [
-     "kiorly-pharmacy:apps/api/src/feature-flags (7)",
+     "kiorly-pharmacy:apps/api/src/feature-flags (8)",
+     "kiorly-pharmacy:apps/api/src/modules/dispensing (6)",
      "kiorly-pharmacy:apps/api/src/kernel-adapter (1)",
      "kiorly-pharmacy:apps/api/src/modules/mobile (1)"
     ],
@@ -639,7 +652,7 @@
      "flag-gate"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "flag.changed"
@@ -688,6 +701,7 @@
    ],
    "detectedLocations": {
     "C": [
+     "kiorly-clinic:apps/api/src/business-growth/config (2)",
      "kiorly-clinic:apps/api/src/config (1)",
      "kiorly-clinic:apps/api/src/markets (1)",
      "kiorly-clinic:apps/web/src/lib (1)"
@@ -715,7 +729,9 @@
     ],
     "PP": [
      "kiorex-account:apps/dev-idp/src (1)",
-     "kiorex-account:apps/kiorly-site/src (1)"
+     "kiorex-account:apps/kiorly-site/src (1)",
+     "kiorex-account:packages/idp-provider/src (1)",
+     "kiorex-account:packages/idp-provider/src/recovery (1)"
     ]
    },
    "interfaces": [
@@ -743,7 +759,7 @@
      "config-store"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -781,15 +797,15 @@
    "detectedLocations": {
     "C": [
      "kiorly-clinic:apps/web/src/features/growth (3)",
-     "kiorly-clinic:apps/web/src/features/kiorex (2)",
+     "kiorly-clinic:apps/web/src/features/kiorly (2)",
      "kiorly-clinic:apps/web/src/features/patients (2)",
      "kiorly-clinic:apps/api/src/integrations (1)"
     ],
     "KX": [
-     "kiorex-platform:apps/web/src/i18n (4)",
-     "kiorex-platform:apps/mobile/src/i18n (1)",
-     "kiorex-platform:apps/ops/src/hooks (1)",
-     "kiorex-platform:apps/ops/src/i18n (1)"
+     "kiorex-platform:apps/web/src/i18n (5)",
+     "kiorex-platform:apps/mobile/src/i18n (2)",
+     "kiorex-platform:apps/mobile/src/i18n/modules (2)",
+     "kiorex-platform:apps/api/src/surgical-care (1)"
     ],
     "P": [
      "kiorly-pharmacy:apps/web/src/lib (1)"
@@ -803,7 +819,8 @@
     ],
     "PP": [
      "kiorex-account:apps/kiorly-home/src (1)",
-     "kiorex-account:apps/passport-ui/src (1)"
+     "kiorex-account:apps/passport-ui/src (1)",
+     "kiorex-account:packages/otp-sender/src (1)"
     ]
    },
    "interfaces": [],
@@ -823,7 +840,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -865,26 +882,30 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/api/src/clinician-verification (14)",
+     "kiorly-clinic:apps/api/src/clinician-verification (19)",
      "kiorly-clinic:apps/api/src/clinician-verification/dto (4)",
      "kiorly-clinic:apps/api/src/clinical/instruments (2)",
      "kiorly-clinic:apps/web/src/features/clinicians (2)"
     ],
     "KX": [
      "kiorex-platform:apps/api/src/partner-onboarding (14)",
-     "kiorex-platform:apps/api/src/onboarding-import/lib (8)",
+     "kiorex-platform:apps/api/src/onboarding-import/lib (10)",
      "kiorex-platform:apps/api/src/onboarding-import (6)",
-     "kiorex-platform:apps/api/src/common (1)"
+     "kiorex-platform:apps/api/src/relationships (2)"
     ],
     "P": [
      "kiorly-pharmacy:apps/api/src/modules/credentials (3)",
      "kiorly-pharmacy:apps/web/src/pages/wc (1)"
     ],
     "L": [
+     "kiorly-lab:apps/api/src/modules/credentials (4)",
      "kiorly-lab:apps/gateway/src/cloud (1)"
     ],
     "R": [
-     "kiorly-radiology:apps/api/src (1)"
+     "kiorly-radiology:apps/api/src (2)"
+    ],
+    "D": [
+     "kiorly-dental:apps/dental-api/src (1)"
     ]
    },
    "interfaces": [
@@ -915,7 +936,7 @@
      "provider-kyc"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "ProviderApplicationStatusChanged",
@@ -929,15 +950,15 @@
    "eventsEmitsEvidence": [
     {
      "event": "ProviderApplicationStatusChanged",
-     "emission": "NO_EMISSION_SITE_FOUND"
+     "emission": "EMITTED_DIRECT_SITE"
     },
     {
      "event": "ProviderCredentialStatusChanged",
-     "emission": "NO_EMISSION_SITE_FOUND"
+     "emission": "EMITTED_DIRECT_SITE"
     },
     {
      "event": "ProviderActivationChanged",
-     "emission": "NO_EMISSION_SITE_FOUND"
+     "emission": "EMITTED_DIRECT_SITE"
     },
     {
      "event": "PROVIDER_PROFILE_UPDATED",
@@ -994,9 +1015,9 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/api/src/patient-identity (39)",
+     "kiorly-clinic:apps/api/src/patient-identity (42)",
      "kiorly-clinic:apps/api/src/patient-onboarding (17)",
-     "kiorly-clinic:apps/api/src/patient-identity/dto (5)",
+     "kiorly-clinic:apps/api/src/patient-identity/dto (6)",
      "kiorly-clinic:apps/web/src/features/kiosk (5)"
     ],
     "KX": [
@@ -1004,13 +1025,13 @@
      "kiorex-platform:apps/api/src/webhooks (1)"
     ],
     "P": [
-     "kiorly-pharmacy:apps/api/src/modules/customers (2)",
+     "kiorly-pharmacy:apps/api/src/modules/customers (3)",
      "kiorly-pharmacy:apps/api/src/auth (1)",
      "kiorly-pharmacy:apps/web/src/lib (1)"
     ],
     "L": [
+     "kiorly-lab:apps/api/src/modules/orders (2)",
      "kiorly-lab:apps/api/src/auth (1)",
-     "kiorly-lab:apps/api/src/modules/orders (1)",
      "kiorly-lab:apps/web/src/lib (1)"
     ],
     "R": [
@@ -1046,7 +1067,7 @@
      "provider-nid"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "PatientRegistrationStarted",
@@ -1100,7 +1121,7 @@
     },
     {
      "event": "PatientMigrationCompleted",
-     "emission": "EMITTED_VIA_CONSTANT_OR_MAPPER"
+     "emission": "NO_EMISSION_SITE_FOUND"
     },
     {
      "event": "HealthPassportRedeemed",
@@ -1145,17 +1166,19 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/web/src/features/patients (47)",
-     "kiorly-clinic:apps/api/src/patients (24)",
+     "kiorly-clinic:apps/web/src/features/patients (48)",
+     "kiorly-clinic:apps/api/src/patients (32)",
      "kiorly-clinic:apps/api/src/patients/dto (6)",
      "kiorly-clinic:apps/api/src/staging (1)"
     ],
     "KX": [
      "kiorex-platform:apps/api/src/patient (6)",
-     "kiorex-platform:apps/api/src/patient/consent (4)"
+     "kiorex-platform:apps/api/src/patient/consent (4)",
+     "kiorex-platform:apps/ops/src/pages (2)",
+     "kiorex-platform:apps/ops/src/lib (1)"
     ],
     "P": [
-     "kiorly-pharmacy:apps/api/src/modules/customers (8)",
+     "kiorly-pharmacy:apps/api/src/modules/customers (11)",
      "kiorly-pharmacy:apps/api/src/modules/pos (1)",
      "kiorly-pharmacy:apps/web/src/components (1)",
      "kiorly-pharmacy:apps/web/src/pages (1)"
@@ -1191,7 +1214,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "PatientProfileUpdated",
@@ -1240,15 +1263,16 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/api/src/clinical (71)",
+     "kiorly-clinic:apps/api/src/clinical (79)",
      "kiorly-clinic:apps/web/src/features/clinical (11)",
-     "kiorly-clinic:apps/web/src/features/encounters (8)",
+     "kiorly-clinic:apps/web/src/features/encounters (9)",
      "kiorly-clinic:apps/api/src/encounters (7)"
     ],
     "KX": [
      "kiorex-platform:apps/api/src/records (8)",
      "kiorex-platform:apps/mobile/app/(tabs)/(more) (3)",
-     "kiorex-platform:apps/web/src/components (1)"
+     "kiorex-platform:apps/web/src/components (1)",
+     "kiorex-platform:apps/web/src/features/health-twin (1)"
     ],
     "P": [
      "kiorly-pharmacy:apps/api/src/modules/clinical (7)"
@@ -1286,7 +1310,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "AssessmentScored",
@@ -1358,20 +1382,20 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/api/src/home-visits (25)",
-     "kiorly-clinic:apps/api/src/scheduling (17)",
-     "kiorly-clinic:apps/api/src/appointments (14)",
+     "kiorly-clinic:apps/api/src/home-visits (26)",
+     "kiorly-clinic:apps/api/src/scheduling (22)",
+     "kiorly-clinic:apps/api/src/appointments (18)",
      "kiorly-clinic:apps/api/src/marketplace (11)"
     ],
     "N": [
-     "kiorly-clinic:apps/api/src/home-visits (25)",
+     "kiorly-clinic:apps/api/src/home-visits (26)",
      "kiorly-clinic:apps/api/src/home-visits/maps (3)",
      "kiorly-clinic:apps/api/src/nurse (1)",
      "kiorly-clinic:apps/api/src/provider-host (1)"
     ],
     "KX": [
      "kiorex-platform:apps/api/src/booking (7)",
-     "kiorex-platform:apps/web/src/components (6)",
+     "kiorex-platform:apps/web/src/components (7)",
      "kiorex-platform:apps/api/src/waitlist (5)",
      "kiorex-platform:apps/mobile/app/(tabs)/(more) (4)"
     ],
@@ -1379,14 +1403,17 @@
      "kiorly-lab:apps/api/src/modules/reception (2)"
     ],
     "R": [
+     "kiorly-radiology:packages/radiology-domain/src (2)",
      "kiorly-radiology:packages/vertical-framework/src (2)",
-     "kiorly-radiology:apps/api/src (1)",
-     "kiorly-radiology:packages/radiology-domain/src (1)"
+     "kiorly-radiology:apps/api/src (1)"
     ],
     "D": [
      "kiorly-radiology:packages/vertical-framework/src (2)",
      "kiorly-dental:packages/dental-domain/src (2)",
      "kiorly-dental:apps/dental-api/src (1)"
+    ],
+    "PP": [
+     "kiorex-account:scripts (1)"
     ]
    },
    "interfaces": [
@@ -1416,7 +1443,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "VerticalVisitOutcome",
@@ -1552,25 +1579,29 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/web/src/features/front-desk (12)",
-     "kiorly-clinic:apps/api/src/front-desk (9)",
-     "kiorly-clinic:apps/api/src/front-desk/dto (3)",
-     "kiorly-clinic:apps/api/src/messaging (3)"
+     "kiorly-clinic:apps/web/src/features/front-desk (15)",
+     "kiorly-clinic:apps/api/src/front-desk (11)",
+     "kiorly-clinic:apps/api/src/receptionist (7)",
+     "kiorly-clinic:apps/api/src/appointments (3)"
     ],
     "KX": [
+     "kiorex-platform:apps/api/src/ops (3)",
      "kiorex-platform:apps/ops/src/pages/growth (2)",
-     "kiorex-platform:apps/api/src/growth/fraud (1)"
+     "kiorex-platform:apps/api/src/growth/fraud (1)",
+     "kiorex-platform:apps/api/src/organization-registry (1)"
     ],
     "P": [
+     "kiorly-pharmacy:apps/api/src/modules/insurance (1)",
      "kiorly-pharmacy:apps/web/src/pages (1)"
     ],
     "L": [
      "kiorly-lab:apps/api/src/modules/reception (7)",
      "kiorly-lab:apps/web/src/features/reception (2)",
+     "kiorly-lab:apps/api/src/modules/insurance (1)",
      "kiorly-lab:apps/gateway/src/queue (1)"
     ],
     "R": [
-     "kiorly-radiology:apps/api/src (2)",
+     "kiorly-radiology:apps/api/src (4)",
      "kiorly-radiology:packages/edge-gateway/src (1)",
      "kiorly-radiology:packages/vertical-framework/src (1)"
     ],
@@ -1599,7 +1630,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -1642,9 +1673,9 @@
    "detectedLocations": {
     "C": [
      "kiorly-clinic:apps/api/src/clinical (13)",
+     "kiorly-clinic:apps/web/src/features/prescriptions (11)",
      "kiorly-clinic:apps/web/src/features/lab-orders (10)",
-     "kiorly-clinic:apps/api/src/growth (7)",
-     "kiorly-clinic:apps/web/src/features/prescriptions (7)"
+     "kiorly-clinic:apps/api/src/growth (7)"
     ],
     "N": [
      "kiorly-clinic:apps/api/src/nurse (1)"
@@ -1659,7 +1690,7 @@
      "kiorly-pharmacy:apps/api/src/modules/prescriptions (13)"
     ],
     "L": [
-     "kiorly-lab:apps/api/src/modules/orders (9)",
+     "kiorly-lab:apps/api/src/modules/orders (11)",
      "kiorly-lab:apps/api/src/modules/electronic-orders (4)",
      "kiorly-lab:apps/web/src/features/orders (3)",
      "kiorly-lab:apps/api/src/integration (1)"
@@ -1698,7 +1729,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "LabOrderPlaced",
@@ -1784,21 +1815,22 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/web/src/features/prescriptions (7)",
+     "kiorly-clinic:apps/web/src/features/prescriptions (11)",
      "kiorly-clinic:apps/api/src/clinical (6)",
      "kiorly-clinic:apps/web/src/lib (4)",
      "kiorly-clinic:apps/web/src/components (2)"
     ],
     "KX": [
-     "kiorex-platform:apps/api/src/rx-relay (15)",
+     "kiorex-platform:apps/api/src/rx-relay (18)",
      "kiorex-platform:apps/mobile/src/modules/erx (2)",
-     "kiorex-platform:apps/api/src/common (1)",
-     "kiorex-platform:apps/web/src/components (1)"
+     "kiorex-platform:apps/web/src/components (2)",
+     "kiorex-platform:apps/api/src/common (1)"
     ],
     "P": [
+     "kiorly-pharmacy:apps/api/src/modules/dispensing (22)",
      "kiorly-pharmacy:apps/api/src/modules/prescriptions (13)",
-     "kiorly-pharmacy:apps/api/src/modules/dispensing (8)",
-     "kiorly-pharmacy:apps/api/src/common (1)"
+     "kiorly-pharmacy:apps/api/src/common (2)",
+     "kiorly-pharmacy:apps/web/src/lib (1)"
     ]
    },
    "interfaces": [
@@ -1834,7 +1866,7 @@
      "provider-esign"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "PrescriptionIssued",
@@ -1842,7 +1874,42 @@
     "PrescriptionSuperseded",
     "PRESCRIPTION_SHARED",
     "DispenseCompleted",
-    "DentalPrescriptionIssued"
+    "DentalPrescriptionIssued",
+    "PrescriptionClarificationRequested",
+    "PrescriptionClarificationAnswered",
+    "PrescriptionCreated",
+    "PrescriptionUpdated",
+    "PrescriptionClinicalReviewCompleted",
+    "PrescriptionReadyForSignature",
+    "PrescriptionSignatureRequested",
+    "PrescriptionSignatureCompleted",
+    "PrescriptionSignatureFailed",
+    "PrescriptionShared",
+    "PrescriptionVerified",
+    "PrescriptionVerificationFailed",
+    "PrescriptionRevoked",
+    "PrescriptionExpired",
+    "PharmacyPrescriptionAccepted",
+    "PharmacyPrescriptionRejected",
+    "PharmacistClarificationRequested",
+    "MedicationAvailabilityConfirmed",
+    "MedicationReserved",
+    "MedicationReservationExpired",
+    "MedicationSubstitutionApproved",
+    "MedicationDispensingAuthorized",
+    "MedicationPartiallyDispensed",
+    "MedicationFullyDispensed",
+    "MedicationDispensingCorrected",
+    "MedicationPickupCompleted",
+    "MedicationDeliveryCompleted",
+    "PrescriptionRefillRequested",
+    "PrescriptionRefillAuthorized",
+    "DigitalCertificateExpiring",
+    "DigitalCertificateRevoked",
+    "SigningProviderUnavailable",
+    "NationalPrescriptionSubmissionRequested",
+    "NationalPrescriptionAcknowledged",
+    "NationalPrescriptionRejected"
    ],
    "eventsEmitsEvidence": [
     {
@@ -1868,6 +1935,146 @@
     {
      "event": "DentalPrescriptionIssued",
      "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "PrescriptionClarificationRequested",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "PrescriptionClarificationAnswered",
+     "emission": "EMITTED_VIA_CONSTANT_OR_MAPPER"
+    },
+    {
+     "event": "PrescriptionCreated",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "PrescriptionUpdated",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "PrescriptionClinicalReviewCompleted",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "PrescriptionReadyForSignature",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "PrescriptionSignatureRequested",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "PrescriptionSignatureCompleted",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "PrescriptionSignatureFailed",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "PrescriptionShared",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "PrescriptionVerified",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "PrescriptionVerificationFailed",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "PrescriptionRevoked",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "PrescriptionExpired",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "PharmacyPrescriptionAccepted",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "PharmacyPrescriptionRejected",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "PharmacistClarificationRequested",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "MedicationAvailabilityConfirmed",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "MedicationReserved",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "MedicationReservationExpired",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "MedicationSubstitutionApproved",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "MedicationDispensingAuthorized",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "MedicationPartiallyDispensed",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "MedicationFullyDispensed",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "MedicationDispensingCorrected",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "MedicationPickupCompleted",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "MedicationDeliveryCompleted",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "PrescriptionRefillRequested",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "PrescriptionRefillAuthorized",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "DigitalCertificateExpiring",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "DigitalCertificateRevoked",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "SigningProviderUnavailable",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "NationalPrescriptionSubmissionRequested",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "NationalPrescriptionAcknowledged",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "NationalPrescriptionRejected",
+     "emission": "NO_EMISSION_SITE_FOUND"
     }
    ],
    "eventNote": null,
@@ -1903,8 +2110,8 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/api/src/clinician-verification (14)",
-     "kiorly-clinic:apps/api/src/reports (11)",
+     "kiorly-clinic:apps/api/src/clinician-verification (19)",
+     "kiorly-clinic:apps/api/src/reports (14)",
      "kiorly-clinic:apps/api/src/clinician-verification/dto (4)",
      "kiorly-clinic:apps/api/scripts (3)"
     ],
@@ -1914,10 +2121,10 @@
      "kiorly-clinic:apps/web/src/features/nurse (1)"
     ],
     "KX": [
+     "kiorex-platform:apps/api/src/ops (5)",
      "kiorex-platform:apps/mobile/app/(tabs)/(more) (3)",
      "kiorex-platform:apps/api/src/growth/corporate (2)",
-     "kiorex-platform:apps/api/src/growth/attribution-models (1)",
-     "kiorex-platform:apps/api/src/growth/campaigns (1)"
+     "kiorex-platform:apps/ops/src/pages (2)"
     ],
     "P": [
      "kiorly-pharmacy:apps/api/src/modules/reports (4)",
@@ -1930,12 +2137,15 @@
      "kiorly-lab:apps/web/src/features/release (3)"
     ],
     "R": [
-     "kiorly-radiology:packages/radiology-domain/src (1)",
+     "kiorly-radiology:packages/radiology-domain/src (2)",
      "kiorly-radiology:packages/vertical-framework/src (1)"
     ],
     "D": [
      "kiorly-radiology:packages/vertical-framework/src (1)",
      "kiorly-dental:apps/dental-web/public/js/views (1)"
+    ],
+    "PP": [
+     "kiorex-account:packages/idp-provider/src (1)"
     ]
    },
    "interfaces": [
@@ -1966,10 +2176,11 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "LabResultReleased",
+    "ResultReviewed",
     "LabResultDeliveryHeld",
     "LabResultDeliveryResolved",
     "LabReportCorrected",
@@ -1983,6 +2194,10 @@
    "eventsEmitsEvidence": [
     {
      "event": "LabResultReleased",
+     "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "ResultReviewed",
      "emission": "EMITTED_DIRECT_SITE"
     },
     {
@@ -2056,7 +2271,7 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/api/src/marketplace (62)",
+     "kiorly-clinic:apps/api/src/marketplace (70)",
      "kiorly-clinic:apps/api/src/growth (7)",
      "kiorly-clinic:apps/api/src/clinical (5)",
      "kiorly-clinic:apps/web/src/features/radiology-referrals (4)"
@@ -2108,7 +2323,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "ReferralIssued",
@@ -2183,7 +2398,7 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/api/src/compliance (14)",
+     "kiorly-clinic:apps/api/src/compliance (17)",
      "kiorly-clinic:apps/api/src/patients (4)",
      "kiorly-clinic:apps/web/src/features/patients (3)",
      "kiorly-clinic:apps/api/src/front-desk/dto (1)"
@@ -2230,7 +2445,7 @@
      "consent"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "FormSubmitted",
@@ -2307,8 +2522,8 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/api/prisma (1)",
-     "kiorly-clinic:apps/api/src/clinical (1)"
+     "kiorly-clinic:apps/api/src/clinical (2)",
+     "kiorly-clinic:apps/api/prisma (1)"
     ],
     "KX": [
      "kiorex-platform:apps/api/src/reference-catalogue (11)",
@@ -2345,7 +2560,7 @@
      "terminology"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -2384,6 +2599,7 @@
    "detectedLocations": {
     "C": [
      "kiorly-clinic:apps/api/src/clinical/care-pathway (4)",
+     "kiorly-clinic:apps/api/src/appointments (3)",
      "kiorly-clinic:apps/api/src/nurse (3)",
      "kiorly-clinic:apps/web/src/features/nurse (2)"
     ],
@@ -2392,6 +2608,7 @@
      "kiorly-clinic:apps/web/src/features/nurse (2)"
     ],
     "KX": [
+     "kiorex-platform:apps/api/src/continuity (2)",
      "kiorex-platform:apps/api/src/homecare (1)",
      "kiorex-platform:apps/mobile/app/(tabs)/(more) (1)",
      "kiorex-platform:apps/web/src/pages (1)"
@@ -2401,7 +2618,8 @@
     ],
     "D": [
      "kiorly-dental:packages/dental-domain/src (2)",
-     "kiorly-dental:apps/dental-web/public/js/views (1)"
+     "kiorly-dental:apps/dental-web/public/js/views (1)",
+     "kiorly-dental:apps/dental-web/public/js/widgets (1)"
     ]
    },
    "interfaces": [],
@@ -2427,7 +2645,7 @@
      "pathway"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "CARE_PLAN_SUGGESTED",
@@ -2501,7 +2719,7 @@
      "kiorly-clinic:apps/web/src/features/nurse (1)"
     ],
     "KX": [
-     "kiorex-platform:apps/api/src/safety (5)",
+     "kiorex-platform:apps/api/src/safety (6)",
      "kiorex-platform:apps/api/src/homecare (2)",
      "kiorex-platform:apps/api/src/ai-gateway/assistant (1)",
      "kiorex-platform:apps/api/src/control-plane (1)"
@@ -2554,10 +2772,11 @@
      "safety-rules"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "SAFETY_ALERT_RAISED",
+    "RecallInstructionIssued",
     "LabCriticalEscalated",
     "LabCriticalAcknowledged",
     "RadiologyCriticalFindingEscalated",
@@ -2568,6 +2787,10 @@
     {
      "event": "SAFETY_ALERT_RAISED",
      "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "RecallInstructionIssued",
+     "emission": "EMITTED_VIA_CONSTANT_OR_MAPPER"
     },
     {
      "event": "LabCriticalEscalated",
@@ -2630,22 +2853,22 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/api/src/nurse (24)",
-     "kiorly-clinic:apps/api/src/marketplace (21)",
-     "kiorly-clinic:apps/api/src/clinical (19)",
+     "kiorly-clinic:apps/api/src/nurse (27)",
+     "kiorly-clinic:apps/api/src/marketplace (24)",
+     "kiorly-clinic:apps/api/src/clinical (23)",
      "kiorly-clinic:apps/api/src/messaging (18)"
     ],
     "N": [
-     "kiorly-clinic:apps/api/src/nurse (24)",
+     "kiorly-clinic:apps/api/src/nurse (27)",
      "kiorly-clinic:apps/api/src/home-visits (7)",
      "kiorly-clinic:apps/api/src/field-visit (1)",
      "kiorly-clinic:apps/api/src/provider-host (1)"
     ],
     "KX": [
+     "kiorex-platform:apps/api/src/ops (20)",
      "kiorex-platform:apps/api/src/growth/rewards (12)",
-     "kiorex-platform:apps/api/src/reference-catalogue (11)",
-     "kiorex-platform:apps/api/src/pay (9)",
-     "kiorex-platform:apps/api/src/commissions (8)"
+     "kiorex-platform:apps/api/src/professional (11)",
+     "kiorex-platform:apps/api/src/reference-catalogue (11)"
     ],
     "P": [
      "kiorly-pharmacy:apps/api/src/modules/catalogue (19)",
@@ -2655,7 +2878,7 @@
     ],
     "L": [
      "kiorly-lab:apps/api/src/modules/catalogue (13)",
-     "kiorly-lab:apps/api/src/modules/business (7)",
+     "kiorly-lab:apps/api/src/modules/business (10)",
      "kiorly-lab:apps/api/src/integration (6)",
      "kiorly-lab:apps/api/src/modules/analyzers (6)"
     ],
@@ -2663,6 +2886,7 @@
      "kiorly-dental:apps/dental-api/src (2)"
     ],
     "PP": [
+     "kiorex-account:apps/dev-idp/src/activity (1)",
      "kiorex-account:apps/dev-idp/src (1)"
     ]
    },
@@ -2685,7 +2909,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -2734,16 +2958,17 @@
      "kiorex-platform:apps/ops/src/api (1)"
     ],
     "P": [
-     "kiorly-pharmacy:apps/api/src/plan-prices (5)",
+     "kiorly-pharmacy:apps/api/src/plan-prices (12)",
      "kiorly-pharmacy:apps/api/src/modules/pos (2)",
      "kiorly-pharmacy:apps/api/src/kernel-adapter/kernel (1)",
      "kiorly-pharmacy:apps/web/src/pages (1)"
     ],
     "L": [
-     "kiorly-lab:apps/api/src/plan-prices (5)"
+     "kiorly-lab:apps/api/src/plan-prices (12)"
     ],
     "PP": [
      "kiorex-account:apps/dev-idp/src (1)",
+     "kiorex-account:apps/kiorly-site/src (1)",
      "kiorex-account:scripts/lib (1)"
     ]
    },
@@ -2766,7 +2991,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -2809,6 +3034,7 @@
    ],
    "detectedLocations": {
     "C": [
+     "kiorly-clinic:apps/api/src/business-growth/channels (2)",
      "kiorly-clinic:apps/api/src/admin (1)",
      "kiorly-clinic:apps/web/src/features/admin (1)"
     ],
@@ -2824,7 +3050,7 @@
      "kiorly-pharmacy:apps/web/src/pages/wc (1)"
     ],
     "L": [
-     "kiorly-lab:apps/api/src/modules/orders (9)",
+     "kiorly-lab:apps/api/src/modules/orders (11)",
      "kiorly-lab:apps/api/src/modules/storefront (3)",
      "kiorly-lab:apps/web/src/features/orders (3)",
      "kiorly-lab:apps/api/src/common (2)"
@@ -2859,7 +3085,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "OrderReady",
@@ -2926,10 +3152,13 @@
      "kiorly-clinic:apps/api/prisma (1)"
     ],
     "KX": [
+     "kiorex-platform:apps/api/src/ops (2)",
+     "kiorex-platform:apps/api/scripts (1)",
      "kiorex-platform:apps/ops/src/pages (1)"
     ],
     "P": [
      "kiorly-pharmacy:apps/api/src/modules/inventory (15)",
+     "kiorly-pharmacy:apps/api/src/modules/dispensing (1)",
      "kiorly-pharmacy:apps/web/src/pages (1)",
      "kiorly-pharmacy:apps/web/src/pages/inventory (1)"
     ],
@@ -2966,7 +3195,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "SerialDispensed"
@@ -3019,7 +3248,7 @@
      "kiorly-lab:apps/api/src/modules/central-procurement (5)",
      "kiorly-lab:apps/web/src/features/inventory (3)",
      "kiorly-lab:apps/api/src/modules/inventory (2)",
-     "kiorly-lab:apps/web/src/features/lx (1)"
+     "kiorly-lab:apps/api/src/modules/control-tower (1)"
     ]
    },
    "interfaces": [],
@@ -3045,7 +3274,7 @@
      "maker-checker"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -3085,13 +3314,13 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/api/src/home-visits (25)",
+     "kiorly-clinic:apps/api/src/home-visits (26)",
      "kiorly-clinic:packages/field-visit/src (8)",
      "kiorly-clinic:apps/api/src/field-visit (4)",
      "kiorly-clinic:apps/api/src/billing/pay (3)"
     ],
     "N": [
-     "kiorly-clinic:apps/api/src/home-visits (25)",
+     "kiorly-clinic:apps/api/src/home-visits (26)",
      "kiorly-clinic:packages/field-visit/src (8)",
      "kiorly-clinic:apps/api/src/field-visit (4)",
      "kiorly-clinic:apps/api/src/home-visits/maps (3)"
@@ -3103,12 +3332,13 @@
      "kiorex-platform:apps/mobile/src/api (1)"
     ],
     "P": [
-     "kiorly-pharmacy:apps/api/src/modules/delivery (4)",
+     "kiorly-pharmacy:apps/api/src/modules/delivery (5)",
+     "kiorly-pharmacy:apps/api/src/modules/dispensing (1)",
      "kiorly-pharmacy:apps/api/src/outbox (1)",
      "kiorly-pharmacy:apps/web/src/pages/wc (1)"
     ],
     "L": [
-     "kiorly-lab:apps/api/src/modules/specimens (9)",
+     "kiorly-lab:apps/api/src/modules/specimens (11)",
      "kiorly-lab:apps/api/src/modules/field-safety (7)",
      "kiorly-lab:apps/web/src/features/specimens (2)",
      "kiorly-lab:apps/api/src/integration (1)"
@@ -3143,7 +3373,7 @@
      "provider-maps"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "OrderOutForDelivery",
@@ -3208,26 +3438,32 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/api/src/billing-platform (37)",
-     "kiorly-clinic:apps/api/src/billing (27)",
+     "kiorly-clinic:apps/api/src/billing-platform (40)",
+     "kiorly-clinic:apps/api/src/billing (29)",
      "kiorly-clinic:apps/api/src/billing-platform/payment-gateways (12)",
-     "kiorly-clinic:apps/api/src/invoices (6)"
+     "kiorly-clinic:apps/api/src/invoices (7)"
     ],
     "KX": [
+     "kiorex-platform:apps/api/src/ops (6)",
      "kiorex-platform:apps/api/src/commissions (2)",
      "kiorex-platform:apps/mobile/src/modules/dental (1)"
     ],
     "P": [
      "kiorly-pharmacy:apps/api/src/modules/growth (4)",
+     "kiorly-pharmacy:apps/api/src/plan-prices (3)",
      "kiorly-pharmacy:apps/api/src/modules/pos (1)"
     ],
     "L": [
      "kiorly-lab:apps/api/src/modules/growth (4)",
+     "kiorly-lab:apps/api/src/plan-prices (3)",
      "kiorly-lab:apps/api/src/modules/business (1)",
-     "kiorly-lab:apps/api/src/subscription (1)",
-     "kiorly-lab:apps/web/src/features/billing (1)"
+     "kiorly-lab:apps/api/src/subscription (1)"
+    ],
+    "R": [
+     "kiorly-radiology:apps/api/src (1)"
     ],
     "D": [
+     "kiorly-dental:apps/dental-api/src (1)",
      "kiorly-dental:apps/dental-web/public/js/views (1)",
      "kiorly-dental:packages/dental-domain/src (1)"
     ]
@@ -3252,7 +3488,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "LabInvoiceIssued",
@@ -3322,12 +3558,6 @@
     ],
     "L": [
      "kiorly-lab:apps/api/src/adapters (1)"
-    ],
-    "R": [
-     "kiorly-radiology:packages/adapters/src (1)"
-    ],
-    "D": [
-     "kiorly-radiology:packages/adapters/src (1)"
     ]
    },
    "interfaces": [
@@ -3358,7 +3588,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "RefundDestinationChosen",
@@ -3425,6 +3655,7 @@
      "kiorex-platform:apps/api/src/growth/rewards (1)"
     ],
     "P": [
+     "kiorly-pharmacy:apps/api/src/modules/dispensing (3)",
      "kiorly-pharmacy:apps/api/src/modules/inventory (1)"
     ],
     "L": [
@@ -3458,7 +3689,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "LabPaymentRecorded",
@@ -3518,9 +3749,9 @@
    "detectedLocations": {
     "C": [
      "kiorly-clinic:apps/api/src/billing-platform (9)",
+     "kiorly-clinic:apps/api/src/migration-hub/validation (3)",
      "kiorly-clinic:apps/api/src/billing (1)",
-     "kiorly-clinic:apps/api/src/credits (1)",
-     "kiorly-clinic:apps/api/src/kiorex (1)"
+     "kiorly-clinic:apps/api/src/clinical (1)"
     ],
     "KX": [
      "kiorex-platform:apps/api/src/commissions (3)",
@@ -3569,7 +3800,7 @@
      "provider-bank"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -3606,7 +3837,7 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/api/src/billing-platform (37)",
+     "kiorly-clinic:apps/api/src/billing-platform (40)",
      "kiorly-clinic:apps/api/src/subscriptions (31)",
      "kiorly-clinic:apps/api/src/billing-platform/payment-gateways (12)",
      "kiorly-clinic:apps/api/src/plans (10)"
@@ -3636,8 +3867,8 @@
      "kiorly-radiology:packages/vertical-framework/src (1)"
     ],
     "D": [
+     "kiorly-dental:apps/dental-api/src (2)",
      "kiorly-radiology:packages/vertical-framework/src (1)",
-     "kiorly-dental:apps/dental-api/src (1)",
      "kiorly-dental:apps/dental-web/public/js/views (1)",
      "kiorly-dental:packages/dental-domain/src (1)"
     ],
@@ -3665,7 +3896,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -3700,31 +3931,35 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/api/src/billing (4)",
+     "kiorly-clinic:apps/api/src/billing (5)",
      "kiorly-clinic:apps/api/src/nurse (4)",
      "kiorly-clinic:apps/api/src/provider-host (3)",
-     "kiorly-clinic:apps/web/src/features/patients (2)"
+     "kiorly-clinic:apps/web/src/features/front-desk (2)"
     ],
     "N": [
      "kiorly-clinic:apps/api/src/nurse (4)"
     ],
     "KX": [
+     "kiorex-platform:apps/api/src/insurance (9)",
+     "kiorex-platform:apps/api/src/auth (1)",
      "kiorex-platform:apps/api/src/commissions (1)",
-     "kiorex-platform:apps/api/src/growth/campaigns (1)",
-     "kiorex-platform:apps/api/src/growth/corporate (1)",
-     "kiorex-platform:apps/api/src/growth/experiments (1)"
+     "kiorex-platform:apps/api/src/growth/campaigns (1)"
     ],
     "P": [
-     "kiorly-pharmacy:apps/api/src/modules/insurance (7)",
+     "kiorly-pharmacy:apps/api/src/modules/insurance (8)",
      "kiorly-pharmacy:apps/api/src/modules/claims (1)",
      "kiorly-pharmacy:apps/api/src/providers/host (1)",
      "kiorly-pharmacy:apps/web/src/pages/pos (1)"
     ],
     "L": [
-     "kiorly-lab:apps/api/src/modules/insurance (3)"
+     "kiorly-lab:apps/api/src/modules/insurance (4)",
+     "kiorly-lab:apps/web/src/features/insurance (1)"
     ],
     "R": [
-     "kiorly-radiology:apps/api/src (1)"
+     "kiorly-radiology:apps/api/src (3)"
+    ],
+    "PP": [
+     "kiorex-account:packages/idp-provider/src/migration (1)"
     ]
    },
    "interfaces": [
@@ -3755,7 +3990,7 @@
      "provider-insurance"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "InsuranceClaimStateChanged"
@@ -3797,16 +4032,16 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/api/src/kiorex (27)",
+     "kiorly-clinic:apps/api/src/kiorly (27)",
      "kiorly-clinic:apps/api/src/revenue-share (5)",
      "kiorly-clinic:apps/web/src/features/admin (3)",
-     "kiorly-clinic:apps/api/src/kiorex/dto (2)"
+     "kiorly-clinic:apps/api/src/kiorly/dto (2)"
     ],
     "KX": [
-     "kiorex-platform:apps/api/src/commissions (28)",
+     "kiorex-platform:apps/api/src/commissions (33)",
      "kiorex-platform:apps/api/src/growth/attribution-models (13)",
      "kiorex-platform:apps/ops/src/pages/growth (5)",
-     "kiorex-platform:apps/api/src/growth/attribution (3)"
+     "kiorex-platform:apps/ops/src/pages (4)"
     ],
     "P": [
      "kiorly-pharmacy:apps/api/src/modules/growth (5)",
@@ -3840,7 +4075,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "COMMISSION_CHARGE_CREATED",
@@ -3900,16 +4135,16 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/api/src/marketplace (62)",
-     "kiorly-clinic:apps/web/src/features/kiorex (3)",
-     "kiorly-clinic:apps/api/src/integrations (2)",
-     "kiorly-clinic:apps/api/src/messaging (2)"
+     "kiorly-clinic:apps/api/src/marketplace (70)",
+     "kiorly-clinic:apps/api/src/billing-platform (4)",
+     "kiorly-clinic:apps/web/src/features/kiorly (3)",
+     "kiorly-clinic:apps/api/src/business-growth/channels (2)"
     ],
     "N": [
      "kiorly-clinic:apps/api/src/home-visits (1)"
     ],
     "KX": [
-     "kiorex-platform:apps/api/src/public-site (33)",
+     "kiorex-platform:apps/api/src/public-site (36)",
      "kiorex-platform:apps/api/src/widget (16)",
      "kiorex-platform:apps/widget/src/app (10)",
      "kiorex-platform:apps/api/src/booking (7)"
@@ -3917,14 +4152,23 @@
     "P": [
      "kiorly-pharmacy:apps/api/src/modules/marketplace (12)",
      "kiorly-pharmacy:apps/api/src/providers (2)",
+     "kiorly-pharmacy:apps/api/src/modules/customers (1)",
      "kiorly-pharmacy:apps/api/src/webhooks (1)"
     ],
     "L": [
      "kiorly-lab:apps/api/src/providers (2)",
      "kiorly-lab:apps/api/src/integration (1)",
+     "kiorly-lab:apps/api/src/modules/registry (1)",
      "kiorly-lab:apps/api/src/outbox (1)"
     ],
+    "R": [
+     "kiorly-radiology:apps/api/src/marketplace-acquisition (2)",
+     "kiorly-radiology:apps/api/src (1)"
+    ],
     "D": [
+     "kiorly-dental:apps/dental-web/public/js/widgets (11)",
+     "kiorly-dental:apps/dental-api/src/marketplace-acquisition (2)",
+     "kiorly-dental:apps/dental-api/src (1)",
      "kiorly-dental:packages/dental-domain/src (1)"
     ],
     "PP": [
@@ -3961,7 +4205,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "PrescriptionPharmacyChosen"
@@ -4010,12 +4254,13 @@
     "C": [
      "kiorly-clinic:apps/web/src/components (3)",
      "kiorly-clinic:apps/api/src/assistant (1)",
+     "kiorly-clinic:apps/api/src/ops-depth (1)",
      "kiorly-clinic:apps/web/src/features/clinical (1)"
     ],
     "KX": [
-     "kiorex-platform:apps/api/src/public-site (33)",
+     "kiorex-platform:apps/api/src/public-site (36)",
      "kiorex-platform:apps/api/src/growth/seo-automation (30)",
-     "kiorex-platform:apps/api/src/catalog (7)",
+     "kiorex-platform:apps/api/src/catalog (8)",
      "kiorex-platform:apps/api/src/seo-settings (6)"
     ],
     "PP": [
@@ -4042,7 +4287,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "SeoQualityGateFailed",
@@ -4099,7 +4344,7 @@
      "kiorly-clinic:apps/api/src/messaging (50)",
      "kiorly-clinic:apps/api/src/messaging/providers (11)",
      "kiorly-clinic:apps/api/src/dev-inbox (5)",
-     "kiorly-clinic:apps/api/src/patients (4)"
+     "kiorly-clinic:apps/api/src/patients (5)"
     ],
     "KX": [
      "kiorex-platform:apps/api/src/messaging (19)",
@@ -4120,8 +4365,8 @@
      "kiorly-lab:apps/api/src/providers/vendors (2)"
     ],
     "PP": [
+     "kiorex-account:packages/otp-sender/src (14)",
      "kiorex-account:packages/otp-sender/src/providers (12)",
-     "kiorex-account:packages/otp-sender/src (6)",
      "kiorex-account:packages/otp-sender/src/providers/vendors (4)",
      "kiorex-account:apps/dev-idp/src (1)"
     ]
@@ -4163,13 +4408,14 @@
      "provider-otp"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "CommunicationRequested",
     "CommunicationDelivered",
     "CommunicationRead",
-    "CommunicationFailed"
+    "CommunicationFailed",
+    "MedicationReminderScheduled"
    ],
    "eventsEmitsEvidence": [
     {
@@ -4187,6 +4433,10 @@
     {
      "event": "CommunicationFailed",
      "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "MedicationReminderScheduled",
+     "emission": "NO_EMISSION_SITE_FOUND"
     }
    ],
    "eventNote": null,
@@ -4275,7 +4525,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "telehealth.session.created",
@@ -4391,7 +4641,7 @@
      "engagement"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "AttributionAssigned",
@@ -4640,10 +4890,10 @@
    ],
    "detectedLocations": {
     "C": [
+     "kiorly-clinic:apps/api/src/org-settings (3)",
      "kiorly-clinic:apps/api/src/clinician-verification (2)",
      "kiorly-clinic:apps/api/src/marketplace (2)",
-     "kiorly-clinic:apps/api/src/clinics/dto (1)",
-     "kiorly-clinic:apps/api/src/messaging (1)"
+     "kiorly-clinic:apps/api/src/clinics/dto (1)"
     ],
     "KX": [
      "kiorex-platform:apps/api/src/trust (5)",
@@ -4686,7 +4936,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "ProviderRatingUpdated",
@@ -4751,7 +5001,7 @@
      "kiorly-clinic:apps/api/src/messaging (2)"
     ],
     "KX": [
-     "kiorex-platform:apps/api/src/ai-gateway/assistant (31)",
+     "kiorex-platform:apps/api/src/ai-gateway/assistant (32)",
      "kiorex-platform:apps/api/src/ai-gateway (5)",
      "kiorex-platform:apps/ops/src/pages/growth (2)",
      "kiorex-platform:apps/ops/src/api (1)"
@@ -4788,7 +5038,7 @@
      "ai-orchestration"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "AssistantBudgetBreakerTripped",
@@ -4858,7 +5108,7 @@
      "rag"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -4889,19 +5139,25 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/api/src/plans (1)"
+     "kiorly-clinic:apps/api/src/workflow-automation (6)",
+     "kiorly-clinic:apps/api/src/onboarding/workflow (4)",
+     "kiorly-clinic:apps/api/src/enterprise (1)",
+     "kiorly-clinic:apps/api/src/enterprise-org (1)"
     ],
     "KX": [
+     "kiorex-platform:apps/api/src/workflow-automation (6)",
      "kiorex-platform:apps/ops/src/pages/growth (2)",
-     "kiorex-platform:apps/api/src/growth/campaigns (1)"
+     "kiorex-platform:apps/api/src/growth/campaigns (1)",
+     "kiorex-platform:apps/api/src/ops (1)"
     ],
     "P": [
+     "kiorly-pharmacy:apps/api/src/modules/workflow-automation (5)",
      "kiorly-pharmacy:apps/api/src/auth (2)",
      "kiorly-pharmacy:apps/api/src/modules/catalogue (2)",
-     "kiorly-pharmacy:apps/api/src/modules/clinical (2)",
-     "kiorly-pharmacy:apps/api/src/modules/purchasing (2)"
+     "kiorly-pharmacy:apps/api/src/modules/clinical (2)"
     ],
     "L": [
+     "kiorly-lab:apps/api/src/modules/workflow-automation (5)",
      "kiorly-lab:apps/api/src/modules/business (2)",
      "kiorly-lab:apps/api/src/modules/inventory (1)"
     ],
@@ -4910,7 +5166,11 @@
      "kiorly-radiology:packages/vertical-framework/src (1)"
     ],
     "D": [
-     "kiorly-radiology:packages/vertical-framework/src (1)"
+     "kiorly-radiology:packages/vertical-framework/src (1)",
+     "kiorly-dental:apps/dental-api/src (1)"
+    ],
+    "PP": [
+     "kiorex-account:packages/idp-provider/src/control-plane (1)"
     ]
    },
    "interfaces": [],
@@ -4935,7 +5195,7 @@
      "maker-checker"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -4979,12 +5239,12 @@
     "C": [
      "kiorly-clinic:apps/api/src/integrations (22)",
      "kiorly-clinic:apps/api/src/messaging/providers (11)",
-     "kiorly-clinic:apps/api/src/providers/ai (8)",
-     "kiorly-clinic:apps/api/src/platform/adapters (6)"
+     "kiorly-clinic:apps/api/src/enterprise-interop (9)",
+     "kiorly-clinic:apps/api/src/providers/ai (8)"
     ],
     "KX": [
      "kiorex-platform:apps/api/src/common/providers (31)",
-     "kiorex-platform:apps/api/src/platform/adapters (14)",
+     "kiorex-platform:apps/api/src/platform/adapters (16)",
      "kiorex-platform:apps/api/src/growth/integrations (10)",
      "kiorex-platform:apps/api/src/providers (7)"
     ],
@@ -5012,9 +5272,10 @@
      "kiorly-radiology:packages/interop-fhir/src (1)"
     ],
     "PP": [
+     "kiorex-account:packages/idp-provider/src (12)",
      "kiorex-account:packages/otp-sender/src/providers (12)",
-     "kiorex-account:packages/otp-sender/src/providers/vendors (4)",
-     "kiorex-account:scripts/adapters (1)"
+     "kiorex-account:packages/idp-provider/src/migration (10)",
+     "kiorex-account:packages/idp-provider/src/recovery (10)"
     ]
    },
    "interfaces": [
@@ -5050,7 +5311,7 @@
      "providers"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "IntegrationRunFailed"
@@ -5150,7 +5411,7 @@
      "inbox-runner"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -5189,9 +5450,9 @@
     ],
     "KX": [
      "kiorex-platform:apps/api/src/finance-documents (5)",
-     "kiorex-platform:apps/api/src/partner-onboarding (1)",
-     "kiorex-platform:apps/api/src/records (1)",
-     "kiorex-platform:apps/mobile/src/lib (1)"
+     "kiorex-platform:apps/api/src/ops (2)",
+     "kiorex-platform:apps/api/src/platform/adapters (2)",
+     "kiorex-platform:apps/api/src/medical-travel (1)"
     ],
     "P": [
      "kiorly-pharmacy:apps/api/src/modules/documents (3)",
@@ -5242,7 +5503,7 @@
      "provider-malware"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [
     "ImagingStudyReceived"
@@ -5294,10 +5555,10 @@
      "kiorly-clinic:apps/api/scripts (1)"
     ],
     "KX": [
-     "kiorex-platform:apps/api/src/ops (2)",
+     "kiorex-platform:apps/api/src/ops (3)",
      "kiorex-platform:apps/api/scripts (1)",
      "kiorex-platform:apps/api/src/ai-gateway/assistant (1)",
-     "kiorex-platform:apps/api/src/comms (1)"
+     "kiorex-platform:apps/api/src/auth (1)"
     ],
     "P": [
      "kiorly-pharmacy:apps/api/src/audit (4)",
@@ -5315,7 +5576,8 @@
      "kiorly-dental:apps/dental-api/src (1)"
     ],
     "PP": [
-     "kiorex-account:apps/dev-idp/src (1)"
+     "kiorex-account:apps/dev-idp/src (1)",
+     "kiorex-account:packages/idp-provider/src/migration (1)"
     ]
    },
    "interfaces": [
@@ -5345,7 +5607,7 @@
      "provider-audit"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -5387,21 +5649,25 @@
    ],
    "detectedLocations": {
     "C": [
-     "kiorly-clinic:apps/api/src/reports (11)",
-     "kiorly-clinic:apps/api/src/dashboard (4)",
-     "kiorly-clinic:apps/api/src/patient-identity (3)",
-     "kiorly-clinic:apps/web/src/features/dashboard (2)"
+     "kiorly-clinic:apps/api/src/reports (14)",
+     "kiorly-clinic:apps/api/src/dashboard (5)",
+     "kiorly-clinic:apps/web/src/features/dashboard (4)",
+     "kiorly-clinic:apps/api/src/patient-identity (3)"
+    ],
+    "N": [
+     "kiorly-clinic:apps/api/src/nurse (1)",
+     "kiorly-clinic:apps/web/src/features/nurse (1)"
     ],
     "KX": [
      "kiorex-platform:apps/api/src/growth/analytics (12)",
+     "kiorex-platform:apps/api/src/ops (7)",
      "kiorex-platform:apps/ops/src/pages/dashboards (7)",
-     "kiorex-platform:apps/api/src/analytics (4)",
-     "kiorex-platform:apps/ops/src/pages/growth-analytics (3)"
+     "kiorex-platform:apps/api/src/onboarding-kpis (5)"
     ],
     "P": [
      "kiorly-pharmacy:apps/api/src/modules/analytics (4)",
      "kiorly-pharmacy:apps/api/src/modules/reports (4)",
-     "kiorly-pharmacy:apps/api/src/modules/dashboard (1)",
+     "kiorly-pharmacy:apps/api/src/modules/dashboard (2)",
      "kiorly-pharmacy:apps/api/src/modules/growth (1)"
     ],
     "L": [
@@ -5437,7 +5703,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -5477,16 +5743,21 @@
      "kiorly-clinic:apps/api/src/observability (8)",
      "kiorly-clinic:apps/api/src/observability/slo (5)"
     ],
+    "N": [
+     "kiorly-clinic:apps/api/src/nurse (1)",
+     "kiorly-clinic:apps/web/src/features/nurse (1)"
+    ],
     "KX": [
+     "kiorex-platform:apps/web/src/components (5)",
      "kiorex-platform:apps/ops/src/lib (4)",
-     "kiorex-platform:apps/web/src/components (4)",
      "kiorex-platform:apps/api/src/health (3)",
      "kiorex-platform:apps/api/src/growth/analytics (2)"
     ],
     "P": [
      "kiorly-pharmacy:apps/api/src/modules/observability (3)",
      "kiorly-pharmacy:apps/api/src/health (2)",
-     "kiorly-pharmacy:apps/api/src/modules/growth (1)"
+     "kiorly-pharmacy:apps/api/src/modules/growth (1)",
+     "kiorly-pharmacy:apps/api/src/modules/intelligence (1)"
     ],
     "L": [
      "kiorly-lab:apps/api/src/modules/observability (8)",
@@ -5526,7 +5797,7 @@
      "request-stats"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.14.0"
+    "sourceVersion": "0.25.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
