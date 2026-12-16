@@ -201,6 +201,8 @@ P0 (reconciled 8 Dec 2026 in Final Product Depth): **G-P0-01 / G-P0-02 / G-P0-03
 
 ## 12. Decisions and sessions log (newest first; details in the files named)
 
+- **16 Dec 2026 — Clinic #266 merged (S02 clinician verification document metering).** `03e2b656` ([skip ci], no deploy). VerificationDocumentRef.sizeBytes parsed from JSON; attachDocument quota delta/gauge. Wiring node 13/13. Remaining unmetered upload sites: 8.
+
 - **16 Dec 2026 — Clinic #265 merged (S02 employee ID doc metering).** `8f5b92b7` ([skip ci], no deploy). Employee.idDocSizeBytes + migration; attachEmployeeIdDocument quota delta/gauge; stores size. Wiring node 12/12. One flaky patient-identity throttle test failed in the synth/build CI test job; rerun passed. Remaining unmetered upload sites: 9.
 
 - **16 Dec 2026 — Clinic #264 merged (S02 clinical-order results PDF metering).** `a09e54ce` ([skip ci], no deploy). ClinicalOrder.resultsPdfSizeBytes + migration; attachResultsPdf quota delta/gauge; stores size; uses public storage-usage.service surface. Wiring node 11/11. Remaining unmetered upload sites: 10.
