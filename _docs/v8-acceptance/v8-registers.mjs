@@ -175,11 +175,17 @@ const T = [
   { id: "T20", title: "Hosted sandbox top-up and renewal", requirement: "Complete hosted plan selection through real provider sandbox funding, invoice, entitlement reload, second balance-only renewal and statement match; identify unsupported settlement stages separately; demonstrate the manual alternative on a non-recurring method.", next: "hosted sandbox run; provider access required" },
 ];
 
+const P_EVIDENCE = {
+  P03: "Partial: pure businessBalanceAffordability core merged in @kiorly/commerce-kernel 0.1.4 (PR #208; T01/T05-style fixtures). Ledger writer, funding-intent, provider funding, product adoption and hosted proof pending.",
+  P09: "Partial: pure eligibility/shortfall fixture core merged in @kiorly/commerce-kernel 0.1.4 (PR #208). Immutable lot/hold ledger writer, reconciliation and recognition links pending.",
+};
+const P_PR = { P03: "PR #208 (partial)", P09: "PR #208 (partial)" };
+
 export const P_REGISTER = P.map((p) => ({
   ...p,
   status: "MAPPING_REQUIRED",
-  evidence: null,
-  pr: null,
+  evidence: P_EVIDENCE[p.id] ?? null,
+  pr: P_PR[p.id] ?? null,
   deployedSha: null,
 }));
 export const T_REGISTER = T.map((t) => ({
