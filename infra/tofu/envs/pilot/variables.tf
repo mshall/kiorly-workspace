@@ -22,7 +22,7 @@ variable "aws_region" {
 
 variable "aws_account_id" {
   type        = string
-  default     = "REPLACE_WITH_PILOT_AWS_ACCOUNT_ID"
+  default     = "990597228737"
   description = "Safety lock: OpenTofu refuses to run against any other AWS account."
 }
 

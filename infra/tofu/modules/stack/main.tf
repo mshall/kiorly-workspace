@@ -35,7 +35,8 @@ locals {
   registry_url       = try(module.container_registry_aws[0].registry_url, module.container_registry_huawei[0].registry_url)
   certificate_arns   = try(module.certificate_aws[0].certificate_arns, module.certificate_huawei[0].certificate_arns)
   zone_ids           = try(module.dns_zone_aws[0].zone_ids, module.dns_zone_huawei[0].zone_ids)
-  edge_distributions = try(module.cdn_api_edge_aws[0].distributions, module.cdn_api_edge_huawei[0].distributions)
+  # same reason as static_sites_out below: try() would make the alarm keys unknown on the first apply
+  edge_distributions = one(concat(module.cdn_api_edge_aws[*].distributions, module.cdn_api_edge_huawei[*].distributions))
   # one(concat(splat)) rather than try(): try() turns the whole map unknown as soon as one site has apply-time attributes, which breaks for_each keys downstream
   static_sites_out = one(concat(module.static_site_aws[*].sites, module.static_site_huawei[*].sites))
   waf_acl_arn      = try(module.cdn_api_edge_aws[0].web_acl_arn, null)

@@ -5,6 +5,10 @@ services:
   passport: { mem_limit: 640m }
   pharmacy-api: { mem_limit: 640m }
   lab-api: { mem_limit: 640m }
+  radiology-api: { mem_limit: 512m }
+  radiology-web: { mem_limit: 48m }
+  dental-api: { mem_limit: 384m }
+  dental-web: { mem_limit: 48m }
   postgres:
     mem_limit: 2048m
     command: ["postgres", "-c", "shared_buffers=768MB", "-c", "effective_cache_size=3GB", "-c", "max_connections=200", "-c", "log_min_duration_statement=500", "-c", "password_encryption=scram-sha-256"]
