@@ -1,11 +1,50 @@
 {
   "queue": [
-    { "position": 1, "id": "V6", "title": "Enterprise implementation master prompt", "status": "EXECUTING", "evidence": "_docs/v6-acceptance/CLOSURE_REGISTER_V6.md" },
-    { "position": 2, "id": "V7", "title": "Commercial automation addendum", "status": "EXECUTING", "evidence": "_docs/v7-acceptance/V7_C_REGISTER.json" },
-    { "position": 3, "id": "V8", "title": "Business Balance, top-ups, affordable plan selection and prepaid renewal", "status": "EXECUTING", "evidence": "_docs/v8-acceptance/V8_OWNERSHIP_MAP.md" },
-    { "position": 4, "id": "V9", "title": "Healthcare Enterprise Product Depth & Business Operating System", "status": "QUEUED_NEXT_AFTER_V6_V7_V8", "started": false, "evidence": "_docs/v9-acceptance/V9_QUEUE_ENTRY.md" }
+    {
+      "position": 1,
+      "id": "V6",
+      "title": "Enterprise implementation master prompt",
+      "status": "EXECUTING",
+      "evidence": "_docs/v6-acceptance/CLOSURE_REGISTER_V6.md"
+    },
+    {
+      "position": 2,
+      "id": "V7",
+      "title": "Commercial automation addendum",
+      "status": "EXECUTING",
+      "evidence": "_docs/v7-acceptance/V7_C_REGISTER.json"
+    },
+    {
+      "position": 3,
+      "id": "V8",
+      "title": "Business Balance, top-ups, affordable plan selection and prepaid renewal",
+      "status": "EXECUTING",
+      "evidence": "_docs/v8-acceptance/V8_OWNERSHIP_MAP.md"
+    },
+    {
+      "position": 4,
+      "id": "V9",
+      "title": "Healthcare Enterprise Product Depth & Business Operating System",
+      "status": "QUEUED_NEXT_AFTER_V6_V7_V8",
+      "started": false,
+      "evidence": "_docs/v9-acceptance/V9_QUEUE_ENTRY.md"
+    },
+    {
+      "position": 5,
+      "id": "V10",
+      "title": "Global Healthcare Identity, Passport & Trust Infrastructure",
+      "status": "QUEUED_NEXT_AFTER_V6_V7_V8_V9",
+      "started": false,
+      "dependsOn": [
+        "V6",
+        "V7",
+        "V8",
+        "V9"
+      ],
+      "evidence": "_docs/v10-acceptance/V10_PROMPT.md"
+    }
   ],
-  "rule": "Do not begin V9 edits, branches, schema changes, test deployments or merges while V6, V7 or V8 is still executing. Read the prior final handovers, release manifests and unresolved lists first. External blockers from a prior run stay open.",
+  "rule": "Do not begin V9 edits, branches, schema changes, test deployments or merges while V6, V7 or V8 is still executing. Read the prior final handovers, release manifests and unresolved lists first. External blockers from a prior run stay open. V10 depends on all four (V6, V7, V8, V9) and must not start until all have concluded; V9 remains queued behind V6-V8.",
   "inheritedRequirementCounts": {
     "V6_E": 20,
     "V6_X": 8,
@@ -19,15 +58,84 @@
   },
   "v9Ids": {
     "workstreams": {
-      "vertical": ["CL01", "CL02", "CL03", "PH01", "PH02", "PH03", "LB01", "LB02", "RA01", "RA02", "RA03", "DE01", "DE02", "NU01", "NU02"],
-      "operations": ["OP01", "OP02", "OP03", "OP04", "OP05"],
-      "patient_relationships": ["CR01", "CR02"],
-      "workflows": ["WF01", "WF02"],
-      "governance": ["GV01", "GV02", "GV03", "GV04"],
-      "economics": ["BI01", "BI02", "BI03", "BI04", "BI05"],
-      "usability": ["UX01", "UX02", "UX03", "UX04"]
+      "vertical": [
+        "CL01",
+        "CL02",
+        "CL03",
+        "PH01",
+        "PH02",
+        "PH03",
+        "LB01",
+        "LB02",
+        "RA01",
+        "RA02",
+        "RA03",
+        "DE01",
+        "DE02",
+        "NU01",
+        "NU02"
+      ],
+      "operations": [
+        "OP01",
+        "OP02",
+        "OP03",
+        "OP04",
+        "OP05"
+      ],
+      "patient_relationships": [
+        "CR01",
+        "CR02"
+      ],
+      "workflows": [
+        "WF01",
+        "WF02"
+      ],
+      "governance": [
+        "GV01",
+        "GV02",
+        "GV03",
+        "GV04"
+      ],
+      "economics": [
+        "BI01",
+        "BI02",
+        "BI03",
+        "BI04",
+        "BI05"
+      ],
+      "usability": [
+        "UX01",
+        "UX02",
+        "UX03",
+        "UX04"
+      ]
     },
-    "verification": ["D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10", "D11", "D12", "D13", "D14", "D15", "D16", "D17", "D18", "D19", "D20", "D21", "D22", "D23", "D24"]
+    "verification": [
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08",
+      "D09",
+      "D10",
+      "D11",
+      "D12",
+      "D13",
+      "D14",
+      "D15",
+      "D16",
+      "D17",
+      "D18",
+      "D19",
+      "D20",
+      "D21",
+      "D22",
+      "D23",
+      "D24"
+    ]
   },
   "recordedAt": "2026-12-16"
 }
