@@ -1,0 +1,42 @@
+# S02 storage metering — remaining gap inventory (16 Dec 2026)
+
+State verified today: `storage_mb` measured from `Tenant.storageBytesUsed`; the Free Forever
+overlay exposes `storage_mb = 250` (#256 — before that `getLimit` was null and the cap was a no-op);
+byte-exact quota enforced under the tenant quota lock on patient document attach, both crop paths,
+encounter upload/delete, national-ID upload, prescription-document delete, encounter document
+delete, image/PDF processing growth, and operation document upload; concurrent proof: 3×1 byte
+from cap−1 → exactly one commit. Node 31/31; integration 7/7; wiring node 9/9.
+
+## Unmetered upload sites (uploads.put with no adjustTenantStorageBytes in the file)
+Counts are uploads.put call sites (grep, 16 Dec 2026):
+
+| file | uploads.put | adjust calls |
+|---|---|---|
+| onboarding/imports/imports.service.ts | 2 | 0 |
+| invoices/invoices.service.ts | 2 | 0 |
+| marketplace/marketplace-provider-profile.service.ts | 1 | 0 |
+| marketplace/kiorly-import.service.ts | 1 | 0 |
+| hr/hr.service.ts | 1 | 0 |
+| front-desk/front-desk.service.ts | 1 | 0 |
+| expenses/expenses.service.ts | 1 | 0 |
+| clinician-verification/clinician-verification.service.ts | 1 | 0 |
+| clinical/clinical-orders.service.ts | 1 | 0 |
+| billing-platform/kiorly-billing-payments.controller.ts | 1 | 0 |
+| auth/auth.service.ts | 1 | 0 |
+| admin/data-explorer/org-backup.service.ts | 1 | 0 |
+
+These files upload bytes but never change the gauge → `storage_mb` under-reports for them and the
+250 MB cap does not see those bytes. Do not claim full storage accounting until they are wired
+(or explicitly classified as non-tenant / not-billed).
+
+## Other known gaps
+- Thumbnail credit: image processing bills thumbs (`nextBilled` includes thumbBytes) but
+  `removeDocument` credits only `sizeBytes` (+`originalSizeBytes` when an original exists) —
+  deleting an image-processed document leaks the thumb bytes.
+- Checksum-aware dedupe not built.
+- Reservation expiry / finalization / reconcile not built (current quota is synchronous on the
+  write path; no pending-upload reservation state).
+- `measureUsage` `unmeasured` is now `[]` but the table above shows coverage is not universal.
+
+Next: wire the 12 unmetered upload sites behind `assertCanStoreBytes` + `adjustTenantStorageBytes`
+with a deletion credit; then thumbnail credit, dedupe, expiry, reconcile.
