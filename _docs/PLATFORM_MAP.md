@@ -50,7 +50,7 @@ Work usually happens in git worktrees under `/Users/shall/Documents/Peraonal/Wor
 
 ## 6. State on 16 Dec 2026 (re-check with `gh pr list` and `gh run list`)
 - DEPLOYED: Clinic live pilot (commit `d687ee8`, smoke green); kx-test: Account, Pharmacy, Lab, Radiology, Dental (15 Dec), Marketplace `23c386e` (16 Dec).
-- State (16 Dec ~08:10 Asia/Dubai): kx-test deployed and matching main — Marketplace efaa1395, Account 73d6c06b, Pharmacy 0b32c0d9, Lab 13b12a49, Radiology 36657981, Dental 73f53073. Clinic main 9725f23d (adds #270) merged with [skip ci]; last Clinic deploy d65e1e59 SUCCESS (Pilot deploy path held). Workspace main 6c094923. V6/V7/V8 executing; V9-V14 queued; V15-V16 queued after V14; V17-V19 queued after V16.
+- State (16 Dec ~08:10 Asia/Dubai): kx-test deployed and matching main — Marketplace efaa1395, Account 73d6c06b, Pharmacy 0b32c0d9, Lab 13b12a49, Radiology 36657981, Dental 73f53073. Clinic main de6ff090 (adds #271) merged with [skip ci]; last Clinic deploy d65e1e59 SUCCESS (Pilot deploy path held). Workspace main 6c094923. V6/V7/V8 executing; V9-V14 queued; V15-V16 queued after V14; V17-V19 queued after V16.
 - Closure criteria evidence: `_docs/v5-closure/OPS_EVIDENCE.md`, `JOURNEY_MATRIX.md`, `MONEY.md`, `SKIP_AUDIT.md`. Hosted authenticated journeys, restore drill, Keycloak TEST deploy, approved catalog prices and the real-payments gate stay with the founder.
 - Red on workspace `main`: `fitness` (R7 contracts index and other ratchets), architecture, e2e. Dental CI was red on main. V6 PR #203 repairs fitness/traceability/naming (pending Clinic #241 for the architecture ratchet); e2e remains open.
 
