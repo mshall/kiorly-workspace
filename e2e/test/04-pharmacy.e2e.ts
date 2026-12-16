@@ -21,13 +21,13 @@ describe('p. Kiorex pharmacy orders against the real Kiorly Pharmacy', () => {
     const s = await pharmacy(owner, 'GET', '/kiorex-orders/settings');
     branchId = s.body.find((x: any) => x.optedIn)?.branchId;
     if (!branchId) throw new Error('no opted-in pharmacy branch (run `up.sh --seed`)');
-    await setFlag(ops, 'kiorex.pharmacy_orders', 'ON').catch(() => undefined);
-    await recordDevGate(ops, 'kiorex.pharmacy_orders');
+    await setFlag(ops, 'kiorly.pharmacy_orders', 'ON').catch(() => undefined);
+    await recordDevGate(ops, 'kiorly.pharmacy_orders');
     await waitPartnerFlags();
     // quiet hours must not depend on the time of day: an explicit 0-0 window (= none) for the patient's external channels (an own test below covers the quiet window itself)
     for (const ch of ['WHATSAPP', 'PUSH']) expect((await kiorex(p1, 'PUT', `/me/notification-preferences/${ch}`, { quietStart: 0, quietEnd: 0 })).status).toBe(200);
   });
-  afterAll(async () => { for (const ch of ['WHATSAPP', 'PUSH']) await kiorex(p1, 'PUT', `/me/notification-preferences/${ch}`, { quietStart: null, quietEnd: null }).catch(() => undefined); await releaseDevGate(ops, 'kiorex.pharmacy_orders'); await purgeE2eConsentPushes(); }); // fake pat_e2e_* link must not outlive the suite
+  afterAll(async () => { for (const ch of ['WHATSAPP', 'PUSH']) await kiorex(p1, 'PUT', `/me/notification-preferences/${ch}`, { quietStart: null, quietEnd: null }).catch(() => undefined); await releaseDevGate(ops, 'kiorly.pharmacy_orders'); await purgeE2eConsentPushes(); }); // fake pat_e2e_* link must not outlive the suite
 
   async function makeDrug(o: { rx?: boolean; price?: string; qty?: number; schedule?: string; nameAr?: string } = {}) {
     const tag = rnd();
@@ -217,23 +217,23 @@ describe('p. Kiorex pharmacy orders against the real Kiorly Pharmacy', () => {
     expect((await q('kiorex_platform', `select "amountMinor" from "Refund" where "paymentId" = $1`, [o2.payment.paymentId]))[0].amountMinor).toBe(o2.totalMinor);
   });
 
-  it('flag OFF at KIOREX (kiorex.pharmacy_orders): new search/cart/order => 403 FEATURE_DISABLED {key,scope}; an existing order stays readable and cancellable (refunded)', async () => {
+  it('flag OFF at KIOREX (kiorly.pharmacy_orders): new search/cart/order => 403 FEATURE_DISABLED {key,scope}; an existing order stays readable and cancellable (refunded)', async () => {
     const drug = await makeDrug({ qty: 5 });
     const o = await order(drug, 1);
     await waitOrder(o.id, 'SUBMITTED');
     try {
-      await setFlag(ops, 'kiorex.pharmacy_orders', 'OFF');
+      await setFlag(ops, 'kiorly.pharmacy_orders', 'OFF');
       for (const [m, p, b] of [['GET', '/pharmacy/search?q=x'], ['PUT', '/pharmacy/cart', { pharmacyId: branchId, items: [{ sku: drug.id, qty: 1 }] }], ['POST', '/pharmacy/orders', {}]] as const) {
         const r = await kiorex(p1, m, p, b);
         expect(r.status, `${m} ${p}`).toBe(403);
-        expect(r.body).toMatchObject({ code: 'FEATURE_DISABLED', key: 'kiorex.pharmacy_orders' });
+        expect(r.body).toMatchObject({ code: 'FEATURE_DISABLED', key: 'kiorly.pharmacy_orders' });
       }
       expect((await kiorex(p1, 'GET', `/pharmacy/orders/${o.id}`)).status).toBe(200); // OFF never hides data
       const c = await kiorex(p1, 'POST', `/pharmacy/orders/${o.id}/cancel`);
       expect(c.status, JSON.stringify(c.body)).toBe(200);
       expect(c.body).toMatchObject({ status: 'CANCELLED', payment: { status: 'REFUNDED' } });
       expect((await pharmacy(pharm, 'GET', '/kiorex-orders')).body.find((x: any) => x.externalOrderId === o.id).status).toBe('CANCELLED'); // Kiorex cancelled it at the pharmacy too
-    } finally { await setFlag(ops, 'kiorex.pharmacy_orders', 'ON'); }
+    } finally { await setFlag(ops, 'kiorly.pharmacy_orders', 'ON'); }
   });
 
   it('flag OFF at the PHARMACY (pharmacy.kiorex_orders, org scope): reads 403 with the pharmacy key; a paid order is rejected + refunded; staff inbox 403, data stays; ON again restores', async () => {
@@ -403,14 +403,14 @@ describe('p. Kiorex pharmacy orders against the real Kiorly Pharmacy', () => {
     expect(b2).toMatchObject({ rejectionReason: 'SLA_EXPIRED', payment: { status: 'REFUNDED' } });
   });
 
-  it('launch-locked: without gate evidence kiorex.pharmacy_orders is AWAITING_GATE (403 scope GATE); evidence in this run is labelled DEV-ONLY-NOT-A-REAL-GATE', async () => {
-    const ev = await q('kiorex_platform', `select "gateId" from "FlagGateEvidence" where "flagKey" = 'kiorex.pharmacy_orders'`);
+  it('launch-locked: without gate evidence kiorly.pharmacy_orders is AWAITING_GATE (403 scope GATE); evidence in this run is labelled DEV-ONLY-NOT-A-REAL-GATE', async () => {
+    const ev = await q('kiorex_platform', `select "gateId" from "FlagGateEvidence" where "flagKey" = 'kiorly.pharmacy_orders'`);
     expect(ev.at(-1)?.gateId).toMatch(/^DEV-ONLY-NOT-A-REAL-GATE/);
-    await revokeDevGate(ops, 'kiorex.pharmacy_orders');
+    await revokeDevGate(ops, 'kiorly.pharmacy_orders');
     const r = await kiorex(p1, 'GET', '/pharmacy/pharmacies');
     expect(r.status).toBe(403);
-    expect(r.body).toMatchObject({ code: 'FEATURE_DISABLED', key: 'kiorex.pharmacy_orders', scope: 'GATE' });
-    await recordDevGate(ops, 'kiorex.pharmacy_orders');
+    expect(r.body).toMatchObject({ code: 'FEATURE_DISABLED', key: 'kiorly.pharmacy_orders', scope: 'GATE' });
+    await recordDevGate(ops, 'kiorly.pharmacy_orders');
     expect((await kiorex(p1, 'GET', '/pharmacy/pharmacies')).status).toBe(200);
     await sleep(0);
   });

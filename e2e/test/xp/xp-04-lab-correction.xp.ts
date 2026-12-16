@@ -17,7 +17,7 @@ describe.skipIf(!XP)('xp-04 F4 lab: order -> release (KIOREX_VAULT) -> CORRECTIO
   let ops: string, p1: string, doc: string, owner: string, reception: string, tech: string, director: string, signatory: string;
   let tenantId: string, clinicId: string, doctorId: string, patientId: string, sub: string, labId: string, bench: string;
   const code1 = `E2EA${sfx}`, code2 = `E2EB${sfx}`;
-  const flags = ['kiorex.lab_bookings', 'kiorex.telemedicine', 'kiorex.lab_orders', 'kiorex.diagnostic_wallet'];
+  const flags = ['kiorly.lab_bookings', 'kiorly.telemedicine', 'kiorly.lab_orders', 'kiorly.diagnostic_wallet'];
   let orderId: string, bookingId: string, labOrderRowId: string, reportId: string, corrected = '';
 
   const doctor = (m: string, path: string, body?: unknown) => kiorly(doc, m, path, body);

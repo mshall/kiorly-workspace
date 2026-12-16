@@ -541,7 +541,7 @@
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
     },
     {
-     "key": "kiorex.health_passport",
+     "key": "kiorly.health_passport",
      "class": "Module",
      "launchLocked": false,
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
@@ -559,19 +559,19 @@
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
     },
     {
-     "key": "kiorex.lab_identity_events",
+     "key": "kiorly.lab_identity_events",
      "class": "Launch-locked",
      "launchLocked": true,
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
     },
     {
-     "key": "kiorex.onboarding_document_intelligence",
+     "key": "kiorly.onboarding_document_intelligence",
      "class": "Launch-locked",
      "launchLocked": true,
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
     },
     {
-     "key": "kiorex.onboarding_whatsapp",
+     "key": "kiorly.onboarding_whatsapp",
      "class": "Launch-locked",
      "launchLocked": true,
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
@@ -1094,7 +1094,7 @@
    ],
    "flags": [
     {
-     "key": "kiorex.marketplace",
+     "key": "kiorly.marketplace",
      "class": "Module",
      "launchLocked": false,
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
@@ -1106,7 +1106,7 @@
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
     },
     {
-     "key": "kiorex.pay_deposits",
+     "key": "kiorly.pay_deposits",
      "class": "Commercial",
      "launchLocked": false,
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
@@ -3830,7 +3830,7 @@
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"
     },
     {
-     "key": "kiorex.pay_deposits",
+     "key": "kiorly.pay_deposits",
      "class": "Commercial",
      "launchLocked": false,
      "defaultStateRef": "kiorex-contracts flags/catalogue.json defaultState"

@@ -26,13 +26,13 @@ describe.skipIf(!XP)('xp-25 Kiorly Pay marketplace: bound booking deposit and ph
     await bumpAndSync();
     owner = await pharmacyStaff('owner');
     branchId = (await pharmacy(owner, 'GET', '/kiorex-orders/settings')).body.find((x: any) => x.optedIn)?.branchId;
-    await recordDevGate(ops, 'kiorex.pharmacy_orders'); await setFlag(ops, 'kiorex.pharmacy_orders', 'ON').catch(() => undefined); await waitPartnerFlags().catch(() => undefined);
+    await recordDevGate(ops, 'kiorly.pharmacy_orders'); await setFlag(ops, 'kiorly.pharmacy_orders', 'ON').catch(() => undefined); await waitPartnerFlags().catch(() => undefined);
     await ensureMerchants([{ id: 'm_xp_kx_clinic', tenantRef: clinicId, product: 'kiorex', operatingModel: 'MARKETPLACE' }, { id: 'm_xp_kx_pharmacy', tenantRef: `ph:${branchId}`, product: 'kiorex', operatingModel: 'MARKETPLACE' }]);
   });
   afterAll(async () => {
     if (typeRows.length) await q('kiorly', `update "AppointmentType" set "depositAmount" = null where id = any($1)`, [typeRows.map((r) => r.id)]);
     await bumpAndSync().catch(() => undefined);
-    await releaseDevGate(ops, 'kiorex.pharmacy_orders').catch(() => undefined);
+    await releaseDevGate(ops, 'kiorly.pharmacy_orders').catch(() => undefined);
   });
 
   it('booking deposit, orchestrated: routed to a synthetic account with an attempt, purpose DEPOSIT kept; captured into HELD:<clinic> as today; the Clinic records ONE held deposit', async () => {

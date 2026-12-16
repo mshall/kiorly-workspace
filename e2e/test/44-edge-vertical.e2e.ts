@@ -39,8 +39,8 @@ beforeAll(async () => {
   owner = await pharmacyStaff('owner'); pharm = await pharmacyStaff('pharmacist');
   branchId = (await pharmacy(owner, 'GET', '/kiorex-orders/settings')).body.find((x: any) => x.optedIn)?.branchId;
   if (!branchId) throw new Error('no opted-in pharmacy branch (run up.sh --seed)');
-  await setFlag(ops, 'kiorex.pharmacy_orders', 'ON').catch(() => undefined);
-  await recordDevGate(ops, 'kiorex.pharmacy_orders'); await waitPartnerFlags();
+  await setFlag(ops, 'kiorly.pharmacy_orders', 'ON').catch(() => undefined);
+  await recordDevGate(ops, 'kiorly.pharmacy_orders'); await waitPartnerFlags();
   for (const ch of ['WHATSAPP', 'PUSH']) await kiorex(p1, 'PUT', `/me/notification-preferences/${ch}`, { quietStart: 0, quietEnd: 0 });
 });
 afterAll(async () => {
@@ -49,7 +49,7 @@ afterAll(async () => {
     if (o && ['RECEIVED', 'ACCEPTED', 'PARTIALLY_ACCEPTED'].includes(o.status)) await pharmacy(pharm, 'POST', `/kiorex-orders/${o.id}/reject`, { reason: 'edge cleanup', reasonCode: 'DAMAGED' }).catch(() => undefined);
   }
   for (const ch of ['WHATSAPP', 'PUSH']) await kiorex(p1, 'PUT', `/me/notification-preferences/${ch}`, { quietStart: null, quietEnd: null }).catch(() => undefined);
-  await releaseDevGate(ops, 'kiorex.pharmacy_orders');
+  await releaseDevGate(ops, 'kiorly.pharmacy_orders');
 });
 
 describe('V. Hostile carts and cross-patient access', () => {

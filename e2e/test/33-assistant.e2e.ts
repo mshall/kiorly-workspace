@@ -9,7 +9,7 @@ import { providerBySpecialty, tokens, waitStatus, type Provider } from '../src/f
  * launch-locked flags get DEV TEST FIXTURE gate evidence for this run only and are put back at the end (never a real safety review). Needs the Kiorex API to run this branch: the stack on :4000 does
  * after `scripts/up.sh --build --restart --only=kiorex`; or point `E2E_KIOREX_URL` at another instance of the same code.
  */
-const KEY = 'kiorex.whatsapp_ai_assistant'; const GATE = 'DEV-TEST-FIXTURE-NOT-A-REAL-GATE'; const ADM = '/admin/growth/assistant';
+const KEY = 'kiorly.whatsapp_ai_assistant'; const GATE = 'DEV-TEST-FIXTURE-NOT-A-REAL-GATE'; const ADM = '/admin/growth/assistant';
 
 describe('WhatsApp AI assistant: search, hold, button-confirmed booking, cancel, hand-off, emergency, injection, ops view', () => {
   let t: Awaited<ReturnType<typeof tokens>>; let prov: Provider; let bookingId: string | undefined; const touched: string[] = [];

@@ -50,7 +50,7 @@ export async function connectPharmacy(prep: string, sup: string, label: string):
   const r = await pharmacy(tok, 'POST', '/kiorex-connect/request', { contactEmail: email, enrolmentCode: await enrol(prep, 'PHARMACY', tag) });
   expect(r.status, JSON.stringify(r.body)).toBe(200);
   const id = await connection('PHARMACY', s.body.tenantId);
-  await walk(prep, sup, id, 'kiorex.pharmacy_orders');
+  await walk(prep, sup, id, 'kiorly.pharmacy_orders');
   const reg = await registrationOf(id);
   return { kind: 'PHARMACY', token: tok, tenantId: s.body.tenantId, locationId: s.body.branchId, connectionId: id, registrationId: reg.id, clientKey: reg.clientKey, sku: d.body.id };
 }
@@ -66,7 +66,7 @@ export async function connectLab(prep: string, sup: string, label: string): Prom
   const r = await lab(tok, 'POST', '/kiorex-connect/request', { contactEmail: email, enrolmentCode: await enrol(prep, 'LAB', tag) });
   expect(r.status, JSON.stringify(r.body)).toBe(200);
   const id = await connection('LAB', o.body.tenantId);
-  await walk(prep, sup, id, 'kiorex.lab_bookings');
+  await walk(prep, sup, id, 'kiorly.lab_bookings');
   const reg = await registrationOf(id);
   return { kind: 'LAB', token: tok, tenantId: o.body.tenantId, locationId: o.body.labId, connectionId: id, registrationId: reg.id, clientKey: reg.clientKey };
 }

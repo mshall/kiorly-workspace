@@ -24,7 +24,7 @@ d('39. Cross-product journeys: clinic visit to Pharmacy and Lab on the real priv
     branchId = (await pharmacy(owner, 'GET', '/kiorex-orders/settings')).body.find((x: any) => x.optedIn)?.branchId;
     if (!branchId) throw new Error('no opted-in pharmacy branch (the private stack seeds it)');
     sub = (await kiorex(p1, 'GET', '/me/profile')).body.sub;
-    for (const k of ['kiorex.pharmacy_orders', 'kiorex.lab_bookings']) { await setFlag(ops, k, 'ON').catch(() => undefined); await recordDevGate(ops, k); }
+    for (const k of ['kiorly.pharmacy_orders', 'kiorly.lab_bookings']) { await setFlag(ops, k, 'ON').catch(() => undefined); await recordDevGate(ops, k); }
     await recordDevGate(ops, 'growth.cross_product'); await waitPartnerFlags();
     for (const ch of ['WHATSAPP', 'PUSH']) await kiorex(p1, 'PUT', `/me/notification-preferences/${ch}`, { quietStart: 0, quietEnd: 0 });
     await q('kiorex_platform', `delete from "CrossProductEntryPoint" where sub = $1`, [sub]); await kiorex(p1, 'PUT', `${B}/consent`, { granted: false, source: 'web' }); // the consent history is append-only: a repeat run starts from a withdrawal
@@ -45,7 +45,7 @@ d('39. Cross-product journeys: clinic visit to Pharmacy and Lab on the real priv
     labId = (await lab(labOwner, 'GET', '/auth/me')).body?.labs?.[0]?.id ?? (await q('kiorly_lab', `select id from "Lab" order by "createdAt" limit 1`))[0].id;
   });
   afterAll(async () => {
-    for (const k of ['growth.cross_product', 'kiorex.pharmacy_orders', 'kiorex.lab_bookings']) await releaseDevGate(ops, k).catch(() => undefined);
+    for (const k of ['growth.cross_product', 'kiorly.pharmacy_orders', 'kiorly.lab_bookings']) await releaseDevGate(ops, k).catch(() => undefined);
     for (const ch of ['WHATSAPP', 'PUSH']) await kiorex(p1, 'PUT', `/me/notification-preferences/${ch}`, { quietStart: null, quietEnd: null }).catch(() => undefined);
   });
 

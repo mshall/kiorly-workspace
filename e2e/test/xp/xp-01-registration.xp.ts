@@ -34,7 +34,7 @@ describe.skipIf(!XP)('xp-01 F1 registration: QR, duplicate and human review, Hea
     tenantB = (await q('kiorly', `select "tenantId" from "User" where email = 'kxdev.mona.fahmy@kiorly.dev'`))[0].tenantId;
     recB = await staffLogin('kxdev.mona.fahmy@kiorly.dev');
     const ops = (await opsLogin()).accessToken;
-    await recordDevGate(ops, 'kiorex.health_passport').catch(() => undefined); // private database only: launch gate evidence is labelled DEV-ONLY-NOT-A-REAL-GATE
+    await recordDevGate(ops, 'kiorly.health_passport').catch(() => undefined); // private database only: launch gate evidence is labelled DEV-ONLY-NOT-A-REAL-GATE
   });
 
   it('the RECEPTIONIST (no tab grant) holds the registration rights by default (G-XP-04)', async () => {

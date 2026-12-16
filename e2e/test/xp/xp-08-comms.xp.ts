@@ -42,8 +42,8 @@ describe.skipIf(!XP)('xp-08 ADR-101 single communication layer (brief F)', () =>
     CLINIC_HUB = true;
     // private database only: the launch-locked ingress flag ON with DEV-ONLY gate evidence, and the two product keys bound to one organisation each
     const ops = (await opsLogin()).accessToken;
-    await recordDevGate(ops, 'kiorex.comms_ingress'); await setFlag(ops, 'kiorex.comms_ingress', 'ON');
-    // the Clinic flag (launch-locked, parent kiorex.comms_ingress): private stack only; reaches the Clinic through the control-plane snapshot
+    await recordDevGate(ops, 'kiorly.comms_ingress'); await setFlag(ops, 'kiorly.comms_ingress', 'ON');
+    // the Clinic flag (launch-locked, parent kiorly.comms_ingress): private stack only; reaches the Clinic through the control-plane snapshot
     try { await recordDevGate(ops, 'clinic.comms_via_hub'); await setFlag(ops, 'clinic.comms_via_hub', 'ON'); } catch { CLINIC_HUB = false; }
     for (const [product, org] of [['kiorly-clinic', ORG_A], ['kiorly-pharmacy', ORG_B]]) await q('kiorex_platform', `insert into "CommsProductConfig"(product, "orgIds", "updatedAt") values ($1, array[$2], now()) on conflict (product) do update set "orgIds" = array(select distinct unnest("CommsProductConfig"."orgIds" || array[$2]))`, [product, org]);
   });

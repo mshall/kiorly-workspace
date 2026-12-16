@@ -11,7 +11,7 @@ import { hasMarkup, unlockForRun } from '../src/growth-p3.js';
  * fall back to the deterministic machine and stop spending); emergency strings in AR and EN, alone and hidden inside an injection, never reach the model and never queue for a human; redaction of what is stored.
  * The two launch-locked flags get DEV TEST FIXTURE gate evidence for this run only and are put back at the end.
  */
-const ASSISTANT = 'kiorex.whatsapp_ai_assistant';
+const ASSISTANT = 'kiorly.whatsapp_ai_assistant';
 const modelSteps = async () => Number((await q('kiorex_platform', `select count(*)::int c from "AuditLog" where action = 'assistant.model_step'`))[0].c);
 const bookingCount = async (phone: string) => Number((await q('kiorex_platform', `select count(*)::int c from "BookingIntent" where sub = (select sub from "PatientProfile" where phone = $1 limit 1) and status in ('HELD','PENDING_CLINIC','CONFIRMED')`, [phone]))[0].c);
 

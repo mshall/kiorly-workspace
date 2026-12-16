@@ -237,7 +237,7 @@ d('58. eRx relay: Clinic prescription events reach the bound pharmacy (real Clin
     const rec = `kx_rec_e2e_${tag}`;
     await q('kiorex_platform', `delete from "SharedRecord" where id = $1`, [rec]);
     await q('kiorex_platform', `insert into "SharedRecord"(id, sub, kind, "clinicId", "sourceRef", status, "signedAt", "createdAt", "updatedAt") values ($1,$2,'PRESCRIPTION',$3,$4,'ACTIVE', now(), now(), now())`, [rec, login.sub, clinicId, enc]);
-    await q('kiorex_platform', `insert into "FlagGateEvidence"("flagKey", "gateId", approver, "approvedOn", "documentUrl", "recordedBy") values ('kiorex.pharmacy_orders','E2E-PRIVATE-CLONE-FIXTURE','e2e fixture', now(),'https://example.test/e2e','E2E') on conflict do nothing`); // private clone only: the launch gate is a human decision, never set on a shared or live database
+    await q('kiorex_platform', `insert into "FlagGateEvidence"("flagKey", "gateId", approver, "approvedOn", "documentUrl", "recordedBy") values ('kiorly.pharmacy_orders','E2E-PRIVATE-CLONE-FIXTURE','e2e fixture', now(),'https://example.test/e2e','E2E') on conflict do nothing`); // private clone only: the launch gate is a human decision, never set on a shared or live database
     const view = await waitFor('choice view', async () => { const r = await kiorex(login.accessToken, 'GET', `/me/prescriptions/${rec}/pharmacy`); return r.status === 200 && r.body.eligible?.length ? r : undefined; }, 30_000);
     expect(view.body.chosen).toBeNull();
     expect(view.body.eligible.length).toBeGreaterThan(0);

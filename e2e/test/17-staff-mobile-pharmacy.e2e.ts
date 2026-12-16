@@ -590,12 +590,12 @@ describe('x. Online (Kiorex) order status progression on the app, mirrored in Ki
   let ops = '', p1 = '';
   beforeAll(async () => {
     ops = (await opsLogin()).accessToken; p1 = await patientToken();
-    await setFlag(ops, 'kiorex.pharmacy_orders', 'ON').catch(() => undefined);
-    await recordDevGate(ops, 'kiorex.pharmacy_orders');      // DEV-ONLY-NOT-A-REAL-GATE evidence for this database, revoked below
+    await setFlag(ops, 'kiorly.pharmacy_orders', 'ON').catch(() => undefined);
+    await recordDevGate(ops, 'kiorly.pharmacy_orders');      // DEV-ONLY-NOT-A-REAL-GATE evidence for this database, revoked below
     // the pharmacy/lab flag pollers of a long-running dev stack can lag; order ingestion does not depend on the partner snapshot, so do not fail on it
     await waitPartnerFlags(4_000).catch(() => console.warn('[17] partner flag snapshot not refreshed (pollers idle); continuing'));
   });
-  afterAll(async () => { await releaseDevGate(ops, 'kiorex.pharmacy_orders'); await purgeE2eConsentPushes(); });
+  afterAll(async () => { await releaseDevGate(ops, 'kiorly.pharmacy_orders'); await purgeE2eConsentPushes(); });
 
   async function placeOrder(qty: number) {
     const d = await makeDrug({ price: '40.00' }); await receive(d.id, `ORD-${d.tag}`, 10, 300);

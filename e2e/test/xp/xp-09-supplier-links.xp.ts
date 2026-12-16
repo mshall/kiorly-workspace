@@ -10,7 +10,7 @@ import { XP } from '../../src/xp.js';
  * expiring, single-use link, delivered through the REAL Kiorex hub (purpose SUPPLIER_ORDER, the product in hub PRIMARY mode on this private stack). The harness plays the
  * supplier only from what the supplier received: the link is read from the hub's delivered message (Kiorex MESSAGING_MODE=log dev outbox), never re-signed by the harness.
  * Then the supplier opens the read-only page (business data only, no-store) and answers; a second, different answer is refused; the buyer sees the response.
- * Flags ON only on this private stack with DEV-ONLY gate evidence: pharmacy.supplier_order_link, lab.supplier_order_link, the comms_via_hub flags, kiorex.comms_ingress.
+ * Flags ON only on this private stack with DEV-ONLY gate evidence: pharmacy.supplier_order_link, lab.supplier_order_link, the comms_via_hub flags, kiorly.comms_ingress.
  */
 const TOKEN_RE = /\/supplier-orders\/(sl1[A-Za-z0-9_-]{20,})/;
 const dev = () => fetch(`${KIOREX_API}/dev/messaging/outbox?limit=200`).then((r) => r.json()).then((b: any) => (b.items ?? []) as any[]);
@@ -31,7 +31,7 @@ async function received(what: string, since: number) {
 
 describe.skipIf(!XP)('xp-09 supplier order links through the hub: Pharmacy and Lab', () => {
   let ops = '';
-  const flags = ['kiorex.comms_ingress', 'pharmacy.comms_via_hub', 'lab.comms_via_hub', 'pharmacy.supplier_order_link', 'lab.supplier_order_link'];
+  const flags = ['kiorly.comms_ingress', 'pharmacy.comms_via_hub', 'lab.comms_via_hub', 'pharmacy.supplier_order_link', 'lab.supplier_order_link'];
   const gated: string[] = [];
   beforeAll(async () => {
     ops = (await opsLogin()).accessToken;

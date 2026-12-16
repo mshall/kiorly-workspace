@@ -21,8 +21,8 @@ describe('53. Kiorex product ingest and decision against the real Kiorly Pharmac
     if (!branchId) throw new Error('no opted-in pharmacy branch (run `up.sh --seed`)');
     orgId = (await q('kiorly_pharmacy', `select "orgId" from "IntegrationClient" where "key" = 'kx_dev_pharmacy_client'`))[0].orgId;
     sub = (await kiorex(p1, 'GET', '/me/profile')).body.sub;
-    await setFlag(ops, 'kiorex.pharmacy_orders', 'ON').catch(() => undefined);
-    await recordDevGate(ops, 'kiorex.pharmacy_orders'); await waitPartnerFlags();
+    await setFlag(ops, 'kiorly.pharmacy_orders', 'ON').catch(() => undefined);
+    await recordDevGate(ops, 'kiorly.pharmacy_orders'); await waitPartnerFlags();
     for (const ch of ['WHATSAPP', 'PUSH']) await kiorex(p1, 'PUT', `/me/notification-preferences/${ch}`, { quietStart: 0, quietEnd: 0 });
     // an earlier suite of the ordered run (32 lifecycle: withdrawal) leaves the patient's analytics consent WITHDRAWN; touches of a person without it are ignored by design, so this suite states its own precondition
     expect((await kiorex(p1, 'PUT', '/me/consents/ANALYTICS_MEASUREMENT', { granted: true })).status).toBe(200);
@@ -35,7 +35,7 @@ describe('53. Kiorex product ingest and decision against the real Kiorly Pharmac
   afterAll(async () => {
     await q('kiorex_platform', `delete from "PartnerConnection" where id = 'pc_e2e_53'`).catch(() => undefined);
     for (const ch of ['WHATSAPP', 'PUSH']) await kiorex(p1, 'PUT', `/me/notification-preferences/${ch}`, { quietStart: null, quietEnd: null }).catch(() => undefined);
-    await releaseDevGate(ops, 'kiorex.pharmacy_orders').catch(() => undefined);
+    await releaseDevGate(ops, 'kiorly.pharmacy_orders').catch(() => undefined);
   });
 
   async function drug() {
