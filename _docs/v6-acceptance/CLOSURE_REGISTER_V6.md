@@ -1,0 +1,202 @@
+# Kiorly V6 closure register (16 December 2026)
+
+Durable in-repo register for the Kiorly Enterprise Implementation Master Prompt V6
+(sections 01–12). Every actionable bullet, sector requirement, regression, F capability,
+S test and E/X journey gets one stable ID. Status is a label, not a promise:
+`VERIFIED` only with current evidence at the named level. Run data lives in the separate
+per-run records; this register links to it.
+
+- **Authorization:** the V6 master prompt (founder, 16 Dec 2026). No production, no Pilot mutation,
+  no public launch, no real funds, no real messages, no AI, no Migration Hub edits, no competing
+  Control Center console. TEST only, synthetic tenants only.
+- **Acceptance definitions:** [CANONICAL_ACCEPTANCE_MANIFEST_V6.json](./CANONICAL_ACCEPTANCE_MANIFEST_V6.json)
+  (E01–E20, X01–X08; checksum `1ad221f70fcfea91a741ec3bd549bc5153c6c56179e9a6e5bce75ad3298a9e4e`) and the
+  preserved source [KIORLY_V6_SECTION_09.md](./KIORLY_V6_SECTION_09.md). Validator:
+  `platform/test/v6-acceptance-manifest-integrity.test.ts`.
+- **Baseline at register open (default-branch tips, 16 Dec 2026 ~00:15Z):**
+  workspace `8026a8eb`; clinic main `99b52e85`; marketplace `2f7311af`; account `f61a1db8`;
+  pharmacy `74c0b4b6`; lab `7fc8e368`; radiology `36657981`; dental `339f3f27`;
+  contracts `23d9d5dd`; staff app `4e35fae7`; migration hub `cc2affd0`.
+- **Latest recorded deploy:** Clinic Pilot `d687ee84` (15 Dec); Clinic deploy attempt on `a2d40d99`
+  FAILED at web unit tests; kx-test marketplace `23c386e` (16 Dec), account `f61a1db8` (16 Dec).
+  Nothing in this register is `DEPLOYED_TEST` unless a deploy run on that SHA is linked.
+- **Testing rule (V6):** a missing required test is MISSING; a failure is FAIL; an unmet external
+  prerequisite is BLOCKED with evidence; SKIPPED only for an explicitly inapplicable optional case
+  with a recorded reason. A readiness check never closes a business journey.
+
+## Legend
+
+- **Status:** NOT_STARTED, IN_PROGRESS, BUILT, FIXTURE_TESTED, LOCAL_VERIFIED, CI_VERIFIED,
+  DEPLOYED_TEST, SIGNED_IN_VERIFIED, UNVERIFIED, BLOCKED, BLOCKED_FOUNDER, NOT_APPLICABLE, DONE.
+- **Evidence labels** follow `_docs/PLATFORM_MAP.md`. A PR merge is not deployment; CI is not a journey.
+
+## 1. Release evidence, baseline and safety (P0)
+
+| ID | Requirement | Repro / finding | Owner repo | Risk | Dependency | Change | Acceptance check | Evidence / PR | Deployed SHA | Status | Next action |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| BE-01 | Versioned canonical acceptance manifest (E/X verbatim) | V6 section 09; prior repo had no E/X manifest | workspace | High | — | Manifest + source + pinned validator | `node --test platform/test/v6-acceptance-manifest-integrity.test.ts` | this PR | n/a (docs) | BUILT (this PR) | merge on green CI |
+| BE-02 | Workspace `fitness` red: R7 contracts index drift | CI run 49681247966 on `07ef0afe`: R7 lists 34 events missing from registries | workspace | High | contracts main | regenerate `platform/traceability` + registry snapshot | `cd platform && npm test` green | OPEN | n/a | IN_PROGRESS | rebuild traceability + snapshot |
+| BE-03 | Workspace naming ceilings overrun | clinic brand-text 407>406; account domain 91>81, flag 16>13; contracts domain 591>530 | workspace | High | product tips; audited runbook | align ceilings/exceptions to audited `E_LIVE_RENAME_RUNBOOK.md` measurements or reduce hits | naming check green | OPEN | n/a | IN_PROGRESS | audit measurement, minimal audited change |
+| BE-04 | Workspace Clinic arch ratchet | 4 new non-public imports from merged Clinic PRs (`overpayment-policy`, `free-forever.*`) | clinic + workspace | Medium | Clinic public surfaces | export through the module index or accept only with reviewed baseline | fitness green | OPEN | n/a | IN_PROGRESS | add public-surface exports in Clinic |
+| BE-05 | Clinic deploy attempt failed on `a2d40d99` | Deploy to AWS run 49674105134 failed at web unit tests (sign-in parity hash); deploy skipped | clinic + workspace | High | fixed parity hash `3692c394` | one authorised Pilot deploy only when safe; never from this stream without isolation | Deploy run green on intended SHA + smoke | CI logs | `d687ee84` | BLOCKED (Pilot safety) | hold Pilot deploy; use `[skip ci]` merges; isolate TEST |
+| BE-06 | TEST vs Pilot isolation proof | Clinic main push deploys Pilot unless `[skip ci]` | clinic + workspace | Critical | workflow permissions | auditable dry-run proving TEST promotion cannot touch Pilot | dry-run evidence + workflow review | `_docs/depth-master/E_LIVE_RENAME_RUNBOOK.md` | n/a | NOT_STARTED | write dry-run check; hold unsafe merges |
+| BE-07 | Competing sign-in hash PRs | Clinic #238–#240 vs `3692c394` | clinic | Medium | current parity test | determine current implementation and test deep links/back/reload/redirect/expired session | browser regression green | merged #239 + `3692c394` | `d687ee84` | UNVERIFIED | add deep-link/back/reload regression |
+| BE-08 | Workspace e2e red | CI e2e runs failing (erx relay, corporate pay, growth, real clinic, lab orders) | workspace + products | High | synthetic stack | fresh logs; separate infra from behaviour; fix causes | workflow green | OPEN | n/a | NOT_STARTED | rerun with fresh logs |
+| BE-09 | Dental CI red on main `339f3f27` | CI run failed; earlier `f90f263a` deploy skipped | dental | High | cause TBD | reproduce + fix | CI green | OPEN | `f90f263a` | NOT_STARTED | read fresh CI log, fix |
+| BE-10 | Lab CI red on main `7fc8e368` and PR #26 | `typecheck + tests` fail; two `fi.e2e` tests (also present on main) | lab | High | parity fixes | reproduce, fix or classify | CI green | #26 | prior | NOT_STARTED | inspect fresh log |
+
+## 2. P0/P1 leads, regressions and S-tests
+
+| ID | Requirement / finding | Repro | Owner repo | Risk | Dependency | Change | Acceptance check | Evidence | Deployed SHA | Status | Next action |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| PRICE-01 | Annual toggle must persist through sector change | `/ar/pricing/`: Annual → Clinic → Pharmacy → Clinic → Solo; URL flips to monthly and shows 699 instead of 6,990 | account (Business site) | High | published price context | single state transition; canonical quote context; stale responses discarded | failing regression → green; 30 ordered transitions × periods × languages | V6 prompt 06 | TBD | NOT_STARTED | write failing test |
+| S01 | Free Forever local month bounds | 2027-01-01 00:30 Africa/Cairo previously in December by UTC | clinic | High | `clinic.free_forever_v1` (OFF) | half-open local month bounds → instants; atomic quota at 59 | DST/year boundary/reschedule/concurrency tests | #237 merged | TBD | NOT_STARTED | inspect service, add tests |
+| S02 | Free Forever storage metering | 250 MB scope; atomic reservation/dedupe/deletion | clinic | Medium | S01 | atomic reserve, checksum dedupe, expiry, finalize, delete, reconcile | exact cap and one byte over concurrently | #237 | TBD | NOT_STARTED | add tests |
+| S03 | Free Forever / pricing brand and catalog | Team annual 15,990 restore; localized catalog legacy text; Pharmacy/Lab prices; Dental/Radiology publication; Nursing coverage | account + marketplace + products | High | maker-checker TEST publish | content fix at source, cache invalidation, honest unavailable states | localized display + checkout/sandbox invoice parity | V6 prompt 06 | TBD | NOT_STARTED | reproduce + fix |
+| FIN-05 | Overpayment EGP 600 vs 500 | #234 wiring merged; API/receipt/balances/daily close local; no web UI; flag OFF; APPLY not consuming credit | clinic | High | payment sandbox | prove REJECT/CREDIT/REFUND/APPLY with real sandbox fixtures, race tests | S05 scenarios; no double use; pending stays pending | #234 merged | TBD | BUILT (API), NOT DEPLOYED | verify wiring + add apply/refund race |
+| POS-02 | Device timestamp validation | connected device with future/NaN/missing `lastSeenMs` could pass; #227 fix | clinic + pos | High | server-clock validation | reject absent/negative/invalid/future/expired; trusted receipt time | unit + dispatch tests | #227 merged | TBD | FIXTURE_TESTED | verify on deployed SHA |
+| POS-02b | Cashier/shift/role/capability re-check at dispatch | #236 OPEN (conflicting earlier); provider-call counting | clinic | High | #236 | server re-check before dispatch; zero provider calls on rejection | S07 scenarios | #236 | TBD | IN_PROGRESS | rebase/merge when green |
+| S04 | Replay/same-id different amounts; MAX_SAFE_INTEGER | `dayCloseSplit` same movement id 50000 vs 60000; 9007199254740991+2 | clinic + shared money | High | #230 | canonical provenance or quarantine; safe integer/decimal end-to-end | permutation/late-conflict/replay tests | #230 merged | TBD | FIXTURE_TESTED (partial) | reproduce exact cases |
+| S06 | Dated adjustments / accounting periods | #235 merged; flag `clinic.period_adjustments_v1`? (verify name) | clinic | High | #235 | fingerprint closed period; linked compensation; as-closed vs adjusted | backdate denial, separation, re-export, reconcile | #235 merged | TBD | NOT_STARTED | inspect implementation + tests |
+| S07 | Cashier shift guard | #236; shift closure between intent and dispatch; ambiguous provider status | clinic + pay | High | #236 | query by stable reference before retry | S07 tests; no second debit | #236 | TBD | IN_PROGRESS | finish #236 |
+| S08 | Hosted E01 with patient browser + reception after reload; J01.17 barrier; J01.09 browser | Existing J01 evidence counts readiness/direct POST as pass | clinic + marketplace + workspace | High | synthetic bookable tenant + secrets | real drivers, strict mode `J01_STRICT=1` | immutable per-run evidence | `_docs/v5-closure/` | n/a | BLOCKED | build allowed-host harness |
+| S09 | Flag reconciliation | 102 flags/39 enabled vs inventory; 7 mismatches; 23 unlisted; 150/107 snapshots | marketplace + workspace | High | #298 flag aliases | dated runtime export per target; correct causes; prove before/after | effective behaviour before/after disable/restore/redeploy | OPS_EVIDENCE §8 | TBD | NOT_STARTED | runtime export + reconcile |
+| S10 | Identity + restore | Cognito default; Keycloak TEST; restore dry-run only | account + infra | High | AWS isolated env | real TEST sessions per product; isolated synthetic restore with RPO/RTO | proof + cleanup | OPS_EVIDENCE §7/§10 | n/a | BLOCKED (founder/cloud authorization) | prepare isolated drill |
+
+## 3. E01–E20 and X01–X08 (definitions in the manifest; run data separate)
+
+Every row starts `NOT_STARTED` for hosted proof. Existing component/fixture evidence is tracked
+in `_docs/v5-closure/JOURNEY_MATRIX.md` and `platform/traceability`; a component test is not a
+hosted journey.
+
+| ID | Acceptance definition (see manifest for verbatim text) | Owner | Required driver | Blocking dependency | Status | Next action |
+|---|---|---|---|---|---|---|
+| E01 | Patient books via Marketplace; reception sees same booking after reload | Marketplace + Clinic | hosted synthetic patient browser | synthetic bookable tenant, secrets, allowed-host browser | NOT_STARTED | build E01 driver |
+| E02 | Clinic reschedule; one notification; old slot released; stale conflict | Clinic + Marketplace | hosted reschedule + reload | linked synthetic booking | NOT_STARTED | build E02 driver |
+| E03 | Cancel prepaid; refund policy; receipt reconciles; no second refund | Marketplace + Clinic | hosted cancel + sandbox refund | sandbox PSP | NOT_STARTED | build E03 driver |
+| E04 | Authorized clinician eRx; pharmacy verifies and fulfills | Clinic + Pharmacy | cross-product hosted | Clinic-Pharmacy connect | NOT_STARTED | build E04 driver |
+| E05 | Partial dispense + authorized remainder; concurrent cap | Pharmacy | concurrent integration + hosted | Pharmacy private DB | NOT_STARTED | build E05 driver |
+| E06 | Lab collection/release/correction; versions follow access | Lab + Clinic | hosted correction journey | lab order intake | NOT_STARTED | build E06 driver |
+| E07 | Imaging order/schedule/study/report/amend/share revoke | Radiology + Clinic | hosted radiology journey | hosted synthetic radio stack | NOT_STARTED | build E07 driver |
+| E08 | Dental staged plan/deposit/installment/revised/final settlement | Dental | hosted Dental journey | dental synthetic org + sandbox | NOT_STARTED | build E08 driver |
+| E09 | Home visit reassign + offline sync; superseded cannot complete; one payout | Clinic Nursing | hosted offline fixture | field-offline harness | NOT_STARTED | build E09 driver |
+| E10 | Provider onboarding starts/resumes/delegates/replaces/appeal/expiry | Account + Marketplace + CC | hosted onboarding | CC contract + synthetic market | NOT_STARTED | build E10 driver |
+| E11 | Trial/activation/renewal/failure/recovery/upgrade/downgrade/cancel | Products + Passport plans | hosted billing sandbox | sandbox payment + TEST prices | NOT_STARTED | build E11 driver |
+| E12 | Central price change through approval/publication and rollback | CC + Account + products | hosted admin + consumer | CC contract, TEST publisher | NOT_STARTED | build E12 driver |
+| E13 | Invite staff, accept, role change, revoke across products | Account + products | hosted multi-product session | synthetic staff + MFA pool | NOT_STARTED | build E13 driver |
+| E14 | Guardian limited access then revocation across channels/devices | Account + patient products | hosted delegation + second device | synthetic patient + session | NOT_STARTED | build E14 driver |
+| E15 | Notification fail/retry/replay; one delivery; opt-out respected | Messaging + products | sink-only integration | synthetic sinks; mock providers | NOT_STARTED | build E15 driver |
+| E16 | Terminal disconnect; reconcile before retry; one charge/receipt/journal | POS + pay-contract | sandbox terminal test | sandbox PSP; hardware blocked | NOT_STARTED | build E16 driver |
+| E17 | Barrier-synchronized simultaneous booking; one winner; waitlist | Clinic + Marketplace | barrier integration + hosted | synchronized barrier harness | NOT_STARTED | build E17 driver |
+| E18 | Cancel partially collected; deposit/refund/credit/commission policy | Clinic | hosted/private-DB money test | FIN-05 wiring | NOT_STARTED | build E18 driver |
+| E19 | Standalone→connect→booking→disconnect→reconnect without duplicates | Products + Marketplace | hosted connect journey | synthetic provider | NOT_STARTED | build E19 driver |
+| E20 | Branch day close cash/card/wallet/refunds/discrepancies | Clinic + finance | hosted close + ledger | per-currency money fix | NOT_STARTED | build E20 driver |
+| X01 | Clinic→Lab→Radiology→Clinic→patient; versions, invoices, follow-up | Clinic + Lab + Radiology | cross-product hosted | connect contracts | NOT_STARTED | build X01 driver |
+| X02 | Clinic→Pharmacy→delivery→finance; split/last unit/return | Clinic + Pharmacy + Marketplace | cross-product hosted | inventory + sandbox | NOT_STARTED | build X02 driver |
+| X03 | Dental→independent Radiology→Dental→staged invoice | Dental + Radiology | cross-product hosted | connect + TEST prices | NOT_STARTED | build X03 driver |
+| X04 | Clinic→Nursing→Lab→guardian; reassign offline, revoke | Clinic Nursing + Lab | offline/reassignment hosted | field-offline + delegation | NOT_STARTED | build X04 driver |
+| X05 | Demand→CRM→provider→trial→paid→listing→booking | Marketplace + Account + CC | multi-product hosted | CRM/onboarding contracts | NOT_STARTED | build X05 driver |
+| X06 | Multi-branch: transfer, inventory, excess payment, close, consolidated export | Clinic + finance | hosted enterprise journey | F17 + synthetic branches | NOT_STARTED | build X06 driver |
+| X07 | Config propagation via existing admin contracts; cache/OFF/rollback | CC + Account + products | hosted config test | admin contracts | NOT_STARTED | build X07 driver |
+| X08 | Failure/recovery: interrupt consumer, retry duplicates, restore | Workspace + products | failure-injection test | outbox/DLQ + F07 | NOT_STARTED | build X08 driver |
+
+## 4. F01–F25 capabilities
+
+| ID | Capability | Owner area | Reuse / gap | Acceptance focus | Status | Next action |
+|---|---|---|---|---|---|---|
+| F01 | Unified Patient Request Center | patient web + products | locate existing request/care views | owner/status/next action/due/appeal/reopen; revoked viewer loses access | NOT_STARTED | audit existing |
+| F02 | Care Episode Management | products + patient | reuse episodes | grouping, consent, handoffs, correction/reopen | NOT_STARTED | audit existing |
+| F03 | Provider Activation Readiness | Account/CC/onboarding | reuse activation checklist | weighted breakdown, gates, expiry, remediation link | NOT_STARTED | audit existing |
+| F04 | Customer Success Health Score | CC/marketplace + products | reuse customer health if present | explainable factors/confidence, missing data, playbooks, outcomes | NOT_STARTED | audit existing |
+| F05 | Owner Daily Brief | clinic + finance | reuse daily-close/dashboard | reconcile drill-down to source, snapshots, local day | NOT_STARTED | audit existing |
+| F06 | Financial Exception Center | finance shared | FIN-05 policy + exception queues | classify, age, evidence, dual control, confirmed resolution | NOT_STARTED | wire FIN-05 |
+| F07 | Integration Health Dashboard | workspace/CC/products | reuse existing integration/outbox views | last success, backlog, error, safe replay, recovery | NOT_STARTED | audit existing |
+| F08 | Cross-Branch Capacity Management | scheduling products | reuse scheduling/capacity | staff/room/machine/stock, transfer consent, atomic release | NOT_STARTED | audit existing |
+| F09 | Revenue Leakage Dashboard | finance/products | reuse revenue/leakage surfaces | estimated vs recovered, no duplicate attribution | NOT_STARTED | audit existing |
+| F10 | Subscription Entitlement Simulator | CC/plans | reuse plan simulator | preview vs applied sandbox, no mutation on preview | NOT_STARTED | audit existing |
+| F11 | Branch Launch Wizard | clinic/org admin | reuse branch creation | copy allowed config, validation, resume without duplicates | NOT_STARTED | audit existing |
+| F12 | Hardware Compatibility Center | POS/devices | reuse device picker | discovery/pairing/capability/compat version/test receipt/fallback | NOT_STARTED | audit existing |
+| F13 | Enterprise Training Mode | products/Account | privacy-separated training | isolated resettable synthetic exercises, no real effects | NOT_STARTED | audit existing |
+| F14 | Market Readiness Checklist | CC/workspace | reuse market checklist | country owners, expiring evidence, release blocks | NOT_STARTED | audit existing |
+| F15 | Provider Demand Map | marketplace + CC | reuse demand aggregation | suppress small groups, added supply vs fulfilled demand | NOT_STARTED | audit existing |
+| F16 | Corporate Healthcare Contracts | marketplace/products | reuse corporate contracts | version rate cards, eligibility, retroactive amendments | NOT_STARTED | audit existing |
+| F17 | Multi-Entity Consolidation | finance/CC | gap for X06 | separate books, eliminations, FX, reconciles to entities | NOT_STARTED | audit existing |
+| F18 | Partner Integration Portal | CC/platform | reuse onboarding/partner portal | scoped sandbox, contracts, delivery history, credential lifecycle | NOT_STARTED | audit existing |
+| F19 | White-label Booking Widgets | marketplace/widget | reuse widget | allowlist, AR/EN, host branding, attribution, revoke domain | NOT_STARTED | audit existing |
+| F20 | Configuration Version History | CC | reuse CC config contracts | diff/actor/reason/effective/conflict/rollback-as-new-version | NOT_STARTED | consume CC contracts |
+| F21 | Centralized Operational Inbox | products/CC | reuse queues | routing, claim once, delegate ack, escalate, source evidence | NOT_STARTED | audit existing |
+| F22 | Customer Implementation Workspace | Account/CC | boundary only for Migration Hub | milestones/docs/training/acceptance/handover; no Hub edits | NOT_STARTED | audit existing |
+| F23 | Service Costing Engine | finance/products | reuse costing where present | labor/materials/equipment/overhead, flag missing inputs | NOT_STARTED | audit existing |
+| F24 | Data Quality Dashboard | workspace/CC/products | reuse quality checks | duplicates/orphans/missing units, reversible audited correction | NOT_STARTED | audit existing |
+| F25 | Multi-brand Organization Management | workspace/Account | reuse org admin | parent admin, separate branding/domains/catalogs/entities, no leakage | NOT_STARTED | audit existing |
+
+## 5. Sector operating depth and shared enterprise workflows
+
+| ID | Requirement | Owner | Evidence / gap | Status | Next action |
+|---|---|---|---|---|---|
+| CLINIC-DEPTH | Reception/walk-ins, calendar/rooms/queue/waitlist, signed notes/amendments, eRx, diagnostics, payer claims/remittance, commissions, daily close, owner reconciliation, branch-move partial payment | clinic | `_docs/v5-closure/`, depth-master matrices | NOT_STARTED (hosted) | reuse suites, add hosted gaps |
+| PHARMACY-DEPTH | Inventory/FEFO/reservation/PO/returns/matching/transfers/stocktake/recall/quarantine; Rx verify/dispense; POS adapters; device picker separate from dispatch; compatibility evidence | pharmacy | existing depth + #28/#30/#31 rails | NOT_STARTED (hosted) | audit and build gaps |
+| LAB-DEPTH | Order/collection/custody/handoff/recollection/outsource/SLA/reagent/instruments/review/release/amendments | lab | existing Lab depth | NOT_STARTED (hosted) | audit and build gaps |
+| RADIOLOGY-DEPTH | Modality/device/room/staff atomic scheduling; maintenance/downtime; RIS/PACS/DICOM; studies; amendments; expiring/revoked share; utilization/margin | radiology | existing Rad depth | NOT_STARTED (hosted) | audit and build gaps |
+| DENTAL-DEPTH | Odontogram/versioned history/alternatives/stages/consent/installments/deposits/chair scheduling/ortho recall/lab/prosthesis/images/costs | dental | existing Dental depth | NOT_STARTED (hosted) | audit and build gaps |
+| NURSING-DEPTH | Qualifications/expiry/territory/rota/substitution/travel/check-in-out/offline queue/handover/incidents/family/consumables/payout | clinic (Nursing) | prior offline evidence | NOT_STARTED (hosted) | audit and build gaps |
+| SHARED-A | Unified work queue with owner/deadline/SLA/escalation/reopen/dedup | products + CC | queues exist in part | NOT_STARTED | audit and close gaps |
+| SHARED-B | Owner Daily Brief + revenue leakage, versioned definitions, recovered attribution | clinic + finance | daily close/dashboard exist | NOT_STARTED | implement gaps |
+| SHARED-C | Cross-branch capacity: reserve target then release source, compensate, expire | scheduling | partial | NOT_STARTED | implement gaps |
+| SHARED-D | Insurance + consolidated finance: eligibility/PA/claims/denials/remittance/close/rollups/period locks | finance/products | FIN/insurance scaffolds | NOT_STARTED | implement gaps |
+| SHARED-E | Integration health + partner portal (within ownership) | workspace/CC | partial | NOT_STARTED | implement gaps |
+| SHARED-F | Identity and handoff contracts (owners, external IDs, correlation/causation, idempotency, ack) | workspace + products | shared engines exist | NOT_STARTED | map owners, close gaps |
+
+## 6. Cross-cutting V6 requirements (brand, UX, marketplace, conversion, pricing, identity, flags, performance, release)
+
+| ID | Requirement | Owner | Status | Next action |
+|---|---|---|---|---|
+| BRAND-01 | Use Kiorly / كيورلي and Kiorly for Business everywhere; remove retired brand with staged aliases; persisted records, receipts, reports, metadata, flags, contracts; source + rendered regression | all | IN_PROGRESS (text sweep done; identifiers/flags/hosts/packages/DB remain; runbook gated) | follow `E_LIVE_RENAME_RUNBOOK.md`; no active domain transfer |
+| UX-01 | Role-based surfaces; branch/org context; no stale selections; drafts; unsaved warnings; recovery; empty/loading/degraded states | all web apps | NOT_STARTED | inventory and test matrix |
+| UX-02 | RTL/LTR, EGP/dates/units/PDF/receipts, widths 320–1920, keyboard/zoom/screen reader, reduced motion, WCAG 2.2 AA, Chromium/WebKit/Firefox | all web apps | NOT_STARTED | add browser/a11y matrix |
+| UX-03 | Usability targets (lookup 3s, check-in 5s, appointment 15s, collection 10s, reprint 3s, invite <60s, daily report <10s) measured on representative hardware | all | NOT_STARTED | script + human usability plan |
+| MKT-01 | Egypt PRELAUNCH bookingOpen=false; aligned notice; Paediatrics/Maadi AR+EN; back/reload/share | marketplace | NOT_STARTED (recheck) | hosted retest |
+| MKT-02 | Voluntary specialty/area alerts with consent/dedup/expiry/unsubscribe; aggregate demand with minimum cohorts; no sensitive ads data | marketplace | NOT_STARTED | audit existing, build gaps |
+| MKT-03 | Isolated bookable synthetic market end-to-end: filters, ranking, reviews, fees, slot hold, reminders, reschedule, cancel, refund, waitlist, concurrency | marketplace + clinic | NOT_STARTED | build isolated market harness |
+| MKT-04 | Patient timeline/family/delegation/care plans/documents/prescriptions/results/invoices/complaints/SLA; subject identity across caches/downloads/links | marketplace/products | NOT_STARTED | audit and close gaps |
+| MKT-05 | Unified patient request center + demand map using existing CRM contracts | marketplace | NOT_STARTED | F01/F15 work |
+| CONV-01 | Six sector pages with real workflow preview, sector CTA, transparent trial terms; remove premature license questions | account | NOT_STARTED | audit and build |
+| CONV-02 | Isolated resumable sandbox per prospect, TTL/quota/reset, allowlisted conversion copy only | account + products | NOT_STARTED | build |
+| CONV-03 | 60-second first step; dedupe; source attribution; autosave; expiring resume; cross-device recovery; onboarding state machine; document quarantine/versioning; CRM SLA/attribution/funnel metrics; health score | account + CC | NOT_STARTED | audit existing, build gaps |
+| CONV-04 | Four entry paths with source attribution (callback, guided demo 500/300/200/0, real sandbox/trial server-side resume, marketplace join) | account + marketplace | NOT_STARTED | reproduce and fix |
+| CONV-05 | V6 conversion: six sectors AR/EN routes; sector context through reload/sign-in; sector-specific sandbox home; /request-demo/ quick contact first; cross-device resume scope/expiry/delete; role/branch/patient switch safety | account | NOT_STARTED | reproduce and build |
+| FREE-FOREVER | `clinic.free_forever_v1` overlay OFF; 1 clinician/branch/assistant, 100 patients, 60 appointments, 250 MB; no messaging/payment rails; upgrade intent only; downgrade never deletes | clinic | MERGED #237 (flag OFF); no UI; storage not measured | S01–S03 |
+| PRICING-01 | Verified Egyptian benchmarks (dated first-party), 80% of cheapest comparable recurring price, approved margin, publish TEST plans through maker-checker, all six products, no invented prices | CC/Account/products | NOT_STARTED | refresh scan evidence; publish via authorized flow |
+| PRICING-02 | Plan lifecycle: country/product/tier/user/practitioner/branch/usage/add-ons/period/effective dates/pause/retire/coupon/referral/trial/rollback; taxes/renewal/invoice/cancel; campaign 3 free months + 25% monthly / 40% annual rules; ROI regression | CC/products | NOT_STARTED | audit existing and build gaps |
+| ID-01 | Verify issuer/audience per app; Keycloak TEST rollout reversible with synthetic tenants; SSO/MFA/invite/recovery/logout/revocation/service identity/key rotation/backup/failover/role mapping/audit; no production identity change | account + products | NOT_STARTED / BLOCKED (founder/cloud) | prepare isolated TEST plan |
+| PRIV-01 | Access matrix across subject/delegation/role/org/branch/country/product/expiry; redaction; encryption; retention; access history; support access; verify #280 status | all | NOT_STARTED | isolation tests |
+| FLAGS-01 | Reconcile 150/107/18 and runtime 102/39; ordinary features default ON; explicit OFF persists on upgrade/rename/cache/redeploy; grants/paid/auth/safety never default-on; no false success when config unavailable | CC/products | IN_PROGRESS (#298 aliases OPEN) | S09 runtime export |
+| PERF-01 | Deterministic 100k-patient / 100-branch synthetic datasets; p75 LCP <2.5s, INP <200ms, CLS <0.1, p95 reads <300ms, writes <500ms, search <700ms, propagation <2s, error <0.1%; availability 99.95%, RPO ≤5min, RTO ≤30min; isolated only | workspace + products | NOT_STARTED | build harness |
+| OPS-01 | Privacy-safe traces, alerts, ownership, incident/rollback runbooks, reconciliation backlogs, queue replay, business-failure dashboards, graceful degradation | workspace + CC + products | NOT_STARTED | audit existing |
+| DELIVERY-01 | Merge eligible green PRs, auto-merge, monitor CI/deploy/post-deploy, compare deployed revision to expected build, rollback on critical regression | all | IN_PROGRESS | merge #299/#298/#236, fix CI, deploy TEST |
+| REPORT-01 | Linked evidence index + Arabic founder GO/CONDITIONAL/NO-GO report per scope; release manifest with build IDs, versions, config revision, PR, run, account alias, rollback artifact, owner | workspace | NOT_STARTED | build as evidence lands |
+| INHERITED-01 | Inspect V4/V5 leads: Clinic #225/#227, Workspace #193, Account #87–#91, Marketplace #280/#287–#292, Pharmacy #31, Lab #24, Dental #34, Radiology #27; leave Clinic #226 to Hub | workspace | NOT_STARTED | inspect contents against current code |
+| BOUNDARY-HUB | No edits to Migration Hub; preserve public compatibility boundary; no embedding/alternative | all | NOT_APPLICABLE (out of scope) | respect boundary |
+| BOUNDARY-CC | No second admin console/store/redesign; consume authorized Control Center contracts; publish contract gaps | all | IN_PROGRESS | use existing contracts |
+
+## 7. Founder-only / external blockers (not engineering)
+
+| ID | Blocker | Owner role | Safe workaround | Next executable verification |
+|---|---|---|---|---|
+| FND-01 | Catalog prices and commercial approval (Egypt dental/pharmacy/lab/radiology/nursing amounts) | founder | draft data only; no invented amounts | authorize maker/checker publish on TEST |
+| FND-02 | Gate D real payments / live PSP sandbox accounts | founder | sandbox-fake only | sandbox PSP qualification |
+| FND-03 | Public launch / Enterprise public launch | founder | keep PRELAUNCH bookingOpen=false | separate launch decision |
+| FND-04 | Restore drill NH-018 / AWS authorization | founder | local isolated disposable restore only | run Frankfurt drill or authorize workflow |
+| FND-05 | Keycloak TEST deploy (K19) / production identity conversion | founder | Cognito default; isolated local Keycloak | isolated TEST deploy |
+| FND-06 | Live renames (DB tables/enums, SSM, secrets, DNS, queues, CloudWatch) | founder | text/aliases only; runbook prepared | execute runbook in order |
+| FND-07 | Workflow-file merges (trivy-action pin, build stamps) | founder | propose exact change | authorized merge |
+| FND-08 | 7 flag mismatches on kx-test + read-only pilot token | founder/ops | public read-only observations only | review mismatches / provide token |
+| FND-09 | Board-level/clinical/privacy/licensing signoffs | founder/counsel | record blocked, no claims | qualified signoff |
+| FND-10 | Physical hardware certification | founder/ops | sandbox/simulated evidence only | device lab |
+
+## 8. Update protocol
+
+Every PR or checkpoint updates the affected row in this register and the handoff files
+(`_docs/LLM_HANDOFF.md` §2/§7/§11/§12, `_docs/PLATFORM_MAP.md` where state changed) so the next
+AI agent resumes from evidence, not memory. Run data stays in the per-run records; this register
+holds links and status only.
