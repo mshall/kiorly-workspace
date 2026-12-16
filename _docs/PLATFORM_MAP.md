@@ -38,7 +38,7 @@ Work usually happens in git worktrees under `/Users/shall/Documents/Peraonal/Wor
 - Payments: gated (Gate D open). No real charges, no real patient payments, no real subscription collection.
 - Finance: per-currency day close, replay-safe posting, overpayment policy, cashier and shift validation (see `_docs/v5-closure/`, Clinic FIN-01..05, POS-02).
 - Identity: Cognito default; Keycloak is TEST only, cutover OFF. Privileged step-up uses a separate staff pool with required MFA (founder decision 10 Dec).
-- Plans: the Free Forever plan is specified behind the flag `clinic.free_forever_v1` (launch-locked, default OFF, no collection). Its Clinic PR 231 showed CLOSED (not merged) on 16 Dec: check `gh pr list` for the replacement before assuming it is in code.
+- Plans: the Free Forever plan is specified behind the flag `clinic.free_forever_v1` (launch-locked, default OFF, no collection). Clinic PR 231 was CLOSED (not merged); its replacement **#237 merged 15 Dec 2026** and contracts #13 (1.89.1) is in main. Deployment is not verified (no UI; storage not measured). Re-check `gh pr list` / `gh run list` before assuming the deployed state.
 
 ## 5. How to read the documentation (in this order)
 1. `AGENTS.md`, `CLAUDE.md`, `README.md`, `INTEGRATION.md` at the workspace root.
@@ -50,9 +50,9 @@ Work usually happens in git worktrees under `/Users/shall/Documents/Peraonal/Wor
 
 ## 6. State on 16 Dec 2026 (re-check with `gh pr list` and `gh run list`)
 - DEPLOYED: Clinic live pilot (commit `d687ee8`, smoke green); kx-test: Account, Pharmacy, Lab, Radiology, Dental (15 Dec), Marketplace `23c386e` (16 Dec).
-- In flight: Clinic finance PRs (FIN-05 wiring, per-currency money fix), Free Forever, naming waves, marketplace CORS fix 295.
+- In flight (16 Dec ~05:00 Asia/Dubai): Clinic #236 POS-02b merged concurrently; V6 workspace #203 and Clinic #241 (acceptance manifest + fitness repair); Marketplace #298 (flag-key rename, conflicting); Lab #26 (naming fix-forward). #295 (CORS) merged. Re-check with `gh pr list`.
 - Closure criteria evidence: `_docs/v5-closure/OPS_EVIDENCE.md`, `JOURNEY_MATRIX.md`, `MONEY.md`, `SKIP_AUDIT.md`. Hosted authenticated journeys, restore drill, Keycloak TEST deploy, approved catalog prices and the real-payments gate stay with the founder.
-- Red on workspace `main`: `fitness` (R7 contracts index and other ratchets), architecture, e2e. Dental CI was red on main.
+- Red on workspace `main`: `fitness` (R7 contracts index and other ratchets), architecture, e2e. Dental CI was red on main. V6 PR #203 repairs fitness/traceability/naming (pending Clinic #241 for the architecture ratchet); e2e remains open.
 
 ## 7. Founder-only decisions (do not decide for him)
 Catalog prices and approval, Gate D and any real charge, public launch, counsel text, privileged identity cutovers, live-production renames (Prisma tables, SSM paths, secrets, DNS, queues, CloudWatch), workflow-file merges.

@@ -24,6 +24,19 @@ per-run records; this register links to it.
   prerequisite is BLOCKED with evidence; SKIPPED only for an explicitly inapplicable optional case
   with a recorded reason. A readiness check never closes a business journey.
 
+**Checkpoint 16 Dec 2026 ~05:00 Asia/Dubai (V6 baseline pass, in progress):**
+- Workspace branch `v6/acceptance-baseline` opened as PR **#203** (manifest, register,
+  traceability + naming fitness repair, traceability regeneration at contracts 1.89.1).
+- Clinic branch `v6/clinic-public-surfaces` opened as PR **#241** (six module-boundary
+  imports routed through additive public surfaces; merge with `[skip ci]`, no Pilot deploy).
+- Local workspace suite: **777 tests, 774 pass, 0 fail, 3 skipped** (environmental).
+- Workspace #203 fitness currently fails **only** on the Clinic architecture ratchet until #241
+  is on Clinic main; re-run after #241 merges.
+- Clinic #236 (POS-02b) merged concurrently at 00:37Z; a workflow_dispatch "Deploy to AWS" run
+  on Clinic main `83c16304` was in progress (not started by this stream). Do not disturb it.
+- `apps/kiorly-site/test/price01.test.ts` (PRICE-01: 4 tests covering 30 ordered sector
+  transitions × 2 periods × 2 languages) passes on Account main `f61a1db8`.
+
 ## Legend
 
 - **Status:** NOT_STARTED, IN_PROGRESS, BUILT, FIXTURE_TESTED, LOCAL_VERIFIED, CI_VERIFIED,
@@ -34,13 +47,13 @@ per-run records; this register links to it.
 
 | ID | Requirement | Repro / finding | Owner repo | Risk | Dependency | Change | Acceptance check | Evidence / PR | Deployed SHA | Status | Next action |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| BE-01 | Versioned canonical acceptance manifest (E/X verbatim) | V6 section 09; prior repo had no E/X manifest | workspace | High | — | Manifest + source + pinned validator | `node --test platform/test/v6-acceptance-manifest-integrity.test.ts` | this PR | n/a (docs) | BUILT (this PR) | merge on green CI |
-| BE-02 | Workspace `fitness` red: R7 contracts index drift | CI run 49681247966 on `07ef0afe`: R7 lists 34 events missing from registries | workspace | High | contracts main | regenerate `platform/traceability` + registry snapshot | `cd platform && npm test` green | OPEN | n/a | IN_PROGRESS | rebuild traceability + snapshot |
-| BE-03 | Workspace naming ceilings overrun | clinic brand-text 407>406; account domain 91>81, flag 16>13; contracts domain 591>530 | workspace | High | product tips; audited runbook | align ceilings/exceptions to audited `E_LIVE_RENAME_RUNBOOK.md` measurements or reduce hits | naming check green | OPEN | n/a | IN_PROGRESS | audit measurement, minimal audited change |
-| BE-04 | Workspace Clinic arch ratchet | 4 new non-public imports from merged Clinic PRs (`overpayment-policy`, `free-forever.*`) | clinic + workspace | Medium | Clinic public surfaces | export through the module index or accept only with reviewed baseline | fitness green | OPEN | n/a | IN_PROGRESS | add public-surface exports in Clinic |
+| BE-01 | Versioned canonical acceptance manifest (E/X verbatim) | V6 section 09; prior repo had no E/X manifest | workspace | High | — | Manifest + source + pinned validator | `node --test platform/test/v6-acceptance-manifest-integrity.test.ts` (6/6) | PR #203 | n/a (docs) | BUILT (PR #203, CI pending) | merge on green CI |
+| BE-02 | Workspace `fitness` red: R7 contracts index drift | CI run 49681247966 on `07ef0afe`: R7 lists 34 events missing from registries | workspace | High | contracts main | rebuilt registries at origin tips (contracts 1.89.1), alias-aware adoption, E16/E38 owners, dispositions, baseline reconciled | `cd platform && npm test`: 777 tests / 0 fail local | PR #203 | n/a | IN_PROGRESS (PR #203; CI pending Clinic #241) | re-run after #241 |
+| BE-03 | Workspace naming ceilings overrun | clinic brand-text 407>406; account domain 91>81, flag 16>13; contracts domain 591>530 | workspace | High | product tips; audited runbook | `.mdc` treated as prose; account/contracts/workspace ceilings aligned to audited runbook measurement | naming gate 17/17 local | PR #203 | n/a | IN_PROGRESS (PR #203) | merge, then shrink ceilings |
+| BE-04 | Workspace Clinic arch ratchet | 6 non-public imports from merged Free Forever/V5 finance work | clinic + workspace | Medium | Clinic public surfaces | `enterprise/index.ts`, `entitlements/index.ts`, `billing/index.ts` exports; imports routed through surfaces | engine-architecture 10/10 local | PR #241 | TBD | IN_PROGRESS (PR #241, CI running) | merge #241 with `[skip ci]` |
 | BE-05 | Clinic deploy attempt failed on `a2d40d99` | Deploy to AWS run 49674105134 failed at web unit tests (sign-in parity hash); deploy skipped | clinic + workspace | High | fixed parity hash `3692c394` | one authorised Pilot deploy only when safe; never from this stream without isolation | Deploy run green on intended SHA + smoke | CI logs | `d687ee84` | BLOCKED (Pilot safety) | hold Pilot deploy; use `[skip ci]` merges; isolate TEST |
 | BE-06 | TEST vs Pilot isolation proof | Clinic main push deploys Pilot unless `[skip ci]` | clinic + workspace | Critical | workflow permissions | auditable dry-run proving TEST promotion cannot touch Pilot | dry-run evidence + workflow review | `_docs/depth-master/E_LIVE_RENAME_RUNBOOK.md` | n/a | NOT_STARTED | write dry-run check; hold unsafe merges |
-| BE-07 | Competing sign-in hash PRs | Clinic #238–#240 vs `3692c394` | clinic | Medium | current parity test | determine current implementation and test deep links/back/reload/redirect/expired session | browser regression green | merged #239 + `3692c394` | `d687ee84` | UNVERIFIED | add deep-link/back/reload regression |
+| BE-07 | Competing sign-in hash PRs | Clinic #238–#240 vs `3692c394` | clinic | Medium | current parity test | determine current implementation and test deep links/back/reload/redirect/expired session | browser regression green | merged #239 + `3692c394`; #236 merged 00:37Z | `d687ee84` (deploy on `83c16304` in progress, not this stream) | UNVERIFIED | add deep-link/back/reload regression |
 | BE-08 | Workspace e2e red | CI e2e runs failing (erx relay, corporate pay, growth, real clinic, lab orders) | workspace + products | High | synthetic stack | fresh logs; separate infra from behaviour; fix causes | workflow green | OPEN | n/a | NOT_STARTED | rerun with fresh logs |
 | BE-09 | Dental CI red on main `339f3f27` | CI run failed; earlier `f90f263a` deploy skipped | dental | High | cause TBD | reproduce + fix | CI green | OPEN | `f90f263a` | NOT_STARTED | read fresh CI log, fix |
 | BE-10 | Lab CI red on main `7fc8e368` and PR #26 | `typecheck + tests` fail; two `fi.e2e` tests (also present on main) | lab | High | parity fixes | reproduce, fix or classify | CI green | #26 | prior | NOT_STARTED | inspect fresh log |
@@ -49,7 +62,7 @@ per-run records; this register links to it.
 
 | ID | Requirement / finding | Repro | Owner repo | Risk | Dependency | Change | Acceptance check | Evidence | Deployed SHA | Status | Next action |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| PRICE-01 | Annual toggle must persist through sector change | `/ar/pricing/`: Annual → Clinic → Pharmacy → Clinic → Solo; URL flips to monthly and shows 699 instead of 6,990 | account (Business site) | High | published price context | single state transition; canonical quote context; stale responses discarded | failing regression → green; 30 ordered transitions × periods × languages | V6 prompt 06 | TBD | NOT_STARTED | write failing test |
+| PRICE-01 | Annual toggle must persist through sector change | `/ar/pricing/`: Annual → Clinic → Pharmacy → Clinic → Solo; URL flips to monthly and shows 699 instead of 6,990 | account (Business site) | High | published price context | already fixed; single state transition + canonical quote context + stale-response guard | regression exists and passes: 30 ordered transitions × 2 periods × 2 languages | `apps/kiorly-site/test/price01.test.ts` on Account main `f61a1db8` | TBD | FIXTURE_TESTED (already fixed on main; regression present) | verify on deployed TEST revision |
 | S01 | Free Forever local month bounds | 2027-01-01 00:30 Africa/Cairo previously in December by UTC | clinic | High | `clinic.free_forever_v1` (OFF) | half-open local month bounds → instants; atomic quota at 59 | DST/year boundary/reschedule/concurrency tests | #237 merged | TBD | NOT_STARTED | inspect service, add tests |
 | S02 | Free Forever storage metering | 250 MB scope; atomic reservation/dedupe/deletion | clinic | Medium | S01 | atomic reserve, checksum dedupe, expiry, finalize, delete, reconcile | exact cap and one byte over concurrently | #237 | TBD | NOT_STARTED | add tests |
 | S03 | Free Forever / pricing brand and catalog | Team annual 15,990 restore; localized catalog legacy text; Pharmacy/Lab prices; Dental/Radiology publication; Nursing coverage | account + marketplace + products | High | maker-checker TEST publish | content fix at source, cache invalidation, honest unavailable states | localized display + checkout/sandbox invoice parity | V6 prompt 06 | TBD | NOT_STARTED | reproduce + fix |
