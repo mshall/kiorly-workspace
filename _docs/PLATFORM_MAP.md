@@ -56,3 +56,6 @@ Work usually happens in git worktrees under `/Users/shall/Documents/Peraonal/Wor
 
 ## 7. Founder-only decisions (do not decide for him)
 Catalog prices and approval, Gate D and any real charge, public launch, counsel text, privileged identity cutovers, live-production renames (Prisma tables, SSM paths, secrets, DNS, queues, CloudWatch), workflow-file merges.
+
+## 8. Languages (programme KIORLY_I18N_FR_ES, 16 Dec 2026)
+Four languages: Arabic (default, RTL), English, French, Spanish. Read `_docs/i18n-fr-es/` (PLAN, BASELINE_INVENTORY, CONTRACT). Shared code: `@kiorly/contracts/i18n` (1.90.0). French and Spanish are machine-assisted drafts until a native reviewer signs them; critical copy is never served unreviewed. Clinic main deploys the Pilot: Clinic work merges with the CI-skip token only.
