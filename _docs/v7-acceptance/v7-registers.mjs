@@ -324,14 +324,18 @@ const C_MAPPING = {
   },
 };
 
+const C_EVIDENCE = {
+  C08: "C08_PAYMENT_CAPABILITY_REGISTER.md (code-inspected provider manifests; no vendor calls, no sandbox verification)",
+};
+
 for (const c of C) {
   if (!/^C\d{2}$/.test(c.id)) throw new Error(`bad C id ${c.id}`);
   const m = C_MAPPING[c.id] ?? { repos: [], contract: "" };
   c.repos = m.repos;
   c.contract = m.contract;
   if (m.existing) c.existing = m.existing;
-  c.status = "MAPPING_REQUIRED";
-  c.evidence = null;
+  c.status = c.id === "C08" ? "BLOCKED_EXTERNAL" : "MAPPING_REQUIRED";
+  c.evidence = C_EVIDENCE[c.id] ?? null;
   c.pr = null;
   c.deployedSha = null;
 }
@@ -341,7 +345,7 @@ for (const b of B) {
   b.evidence = null;
 }
 
-export const C_REGISTER = C.map((c) => ({ ...c, status: "MAPPING_REQUIRED" }));
+export const C_REGISTER = C.map((c) => ({ ...c }));
 export const B_REGISTER = B;
 
 export function buildC() {

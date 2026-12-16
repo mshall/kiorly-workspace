@@ -17,7 +17,7 @@ Statuses are mapping-first: `MAPPING_REQUIRED` means the owning service, contrac
 | C05 | Enterprise Contract Billing | MAPPING_REQUIRED | Account/Marketplace plans and contracts + Kiorly Pay + product billing | C03/C17; existing plan-price contracts. | Audit existing enterprise quote and plan-price surfaces for reuse. |
 | C06 | Consolidated Billing | MAPPING_REQUIRED | Account/Marketplace finance (multi-entity, F17) | F17; C05/C03. | Confirm legal-entity ownership and the consolidation contract gap. |
 | C07 | Subscription Self-Service Portal | MAPPING_REQUIRED | Kiorly for Business site (Account) + product billing | C01/C03/C08/C17 owner contracts. | Inventory existing Account subscription screens and the billing API gap. |
-| C08 | Payment Orchestration | MAPPING_REQUIRED | Kiorly Pay (marketplace) + pay-contract | Founder-provided sandbox credentials per provider. | Inspect pay adapters and draft the capability matrix from documented support. |
+| C08 | Payment Orchestration | BLOCKED_EXTERNAL | Kiorly Pay (marketplace) + pay-contract | Founder-provided sandbox credentials per provider. | Inspect pay adapters and draft the capability matrix from documented support. |
 | C09 | Loyalty & Retention Engine | MAPPING_REQUIRED | Account/Marketplace commercial | C03/C06; Control Center commercial contracts. | Check Control Center commercial/coupon surfaces for reuse. |
 | C10 | Cross-Product Bundles | MAPPING_REQUIRED | Account plan catalog + product billing | C05; product plan catalogs. | Inspect plan catalog for bundle readiness. |
 | C11 | Provider Referral Program | MAPPING_REQUIRED | Marketplace growth/CRM + Account | C03/C17; CRM owner contract. | Locate existing acquisition attribution and its owner. |

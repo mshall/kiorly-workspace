@@ -175,8 +175,8 @@
         "kiorly-contracts"
       ],
       "contract": "Kiorly Pay orchestration + pay-contract provider adapters",
-      "status": "MAPPING_REQUIRED",
-      "evidence": null,
+      "status": "BLOCKED_EXTERNAL",
+      "evidence": "C08_PAYMENT_CAPABILITY_REGISTER.md (code-inspected provider manifests; no vendor calls, no sandbox verification)",
       "pr": null,
       "deployedSha": null
     },
