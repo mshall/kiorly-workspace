@@ -50,7 +50,7 @@ Work usually happens in git worktrees under `/Users/shall/Documents/Peraonal/Wor
 
 ## 6. State on 16 Dec 2026 (re-check with `gh pr list` and `gh run list`)
 - DEPLOYED: Clinic live pilot (commit `d687ee8`, smoke green); kx-test: Account, Pharmacy, Lab, Radiology, Dental (15 Dec), Marketplace `23c386e` (16 Dec).
-- In flight (16 Dec ~05:00 Asia/Dubai): Clinic #236 POS-02b merged concurrently; V6 workspace #203 and Clinic #241 (acceptance manifest + fitness repair); Marketplace #298 (flag-key rename, conflicting); Lab #26 (naming fix-forward). #295 (CORS) merged. Re-check with `gh pr list`.
+- In flight (16 Dec ~05:25 Asia/Dubai): Clinic #244 (S01 scheduling public surface); V6/V7 workspace #203 (V6 manifest, closure register, V7 C/B registers + C mapping, C08 capability register, fitness repair); Marketplace #298 (flag-key rename, conflicting); Lab #26 (naming fix-forward). Clinic #241/#242/#243 merged; founder deploy run 49690283265 on `ae221bbf` in progress (S01 flag OFF). #295 (CORS) merged. Re-check with `gh pr list`.
 - Closure criteria evidence: `_docs/v5-closure/OPS_EVIDENCE.md`, `JOURNEY_MATRIX.md`, `MONEY.md`, `SKIP_AUDIT.md`. Hosted authenticated journeys, restore drill, Keycloak TEST deploy, approved catalog prices and the real-payments gate stay with the founder.
 - Red on workspace `main`: `fitness` (R7 contracts index and other ratchets), architecture, e2e. Dental CI was red on main. V6 PR #203 repairs fitness/traceability/naming (pending Clinic #241 for the architecture ratchet); e2e remains open.
 
