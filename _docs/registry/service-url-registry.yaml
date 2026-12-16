@@ -137,6 +137,30 @@ services:
       KIORLY_PLANS_ADMIN_LAB_URL: "{url:kiorly.labs}" # same for the Lab
       COMMS_SURVEY_BASE_URL: "{url:kiorex.marketplace}/survey/" # 4 Dec 2026 (contracts 1.63.0): the hub renders review-invitation survey links as <this><signed sv1 token>; the patient web serves /survey/:token (public, noindex). Plain URL, not a secret
       RX_ORDER_TOKEN_BIND_PHARMACY: "true" # 29 Nov 2026 (eRx P0-6): order tokens are bound to the Pharmacy that the order names; the Pharmacy sends p=<pharmacyId> on verify since kiorly-pharmacy 0e49bd7. Ships in urls/platform.env with every release; set false here to switch it off
+    # 16 Dec 2026 (founder: enable the opt-in Control Center switches on the TEST environment for end-to-end testing). TEST ONLY: the validator refuses env_by_env for any other
+    # environment, so pilot and prod keep the code defaults (OFF). Read-only analytics and internal operations domains; no money movement, no outbound messages, no identity cutover.
+    # Deliberately NOT here: CONTROL_CENTER_IDENTITY_PROVIDERS_ENABLED, _PATIENT_ACCOUNT_ACTIONS_ENABLED, _MARKETING_CENTER_ENABLED, _PROVIDER_FOLLOWUP_AUTOMATION_ENABLED, _CMS_PUBLISH_ENABLED
+    # (see _docs/flags/KX_TEST_ENABLE_ALL_2026-12-16.md). Registry flags are not set here: they live in the control plane.
+    env_by_env:
+      test:
+        CONTROL_CENTER_UNIT_ECONOMICS_ENABLED: "true"
+        CONTROL_CENTER_PROVIDER_REVENUE_ENABLED: "true"
+        CONTROL_CENTER_PROVIDER_360_ENABLED: "true"
+        CONTROL_CENTER_CUSTOMER_SUCCESS_ENABLED: "true"
+        CONTROL_CENTER_PRODUCT_ADOPTION_ENABLED: "true"
+        CONTROL_CENTER_RENEWAL_RETENTION_ENABLED: "true"
+        CONTROL_CENTER_EXEC_BILLING_PROJECTION_ENABLED: "true"
+        CONTROL_CENTER_EXEC_INTELLIGENCE_ENABLED: "true"
+        CONTROL_CENTER_REPORTING_ENABLED: "true"
+        CONTROL_CENTER_COMMERCIAL_MANAGEMENT_ENABLED: "true"
+        CONTROL_CENTER_SUPPORT_OPS_ENABLED: "true"
+        CONTROL_CENTER_TRUST_SAFETY_ENABLED: "true"
+        CONTROL_CENTER_PLATFORM_HEALTH_ENABLED: "true"
+        CONTROL_CENTER_ACCESS_GOVERNANCE_ENABLED: "true"
+        CONTROL_CENTER_CONFIG_GOVERNANCE_ENABLED: "true"
+        CONTROL_CENTER_COMPLIANCE_CENTER_ENABLED: "true"
+        CONTROL_CENTER_REGISTRY_LIFECYCLE_ENABLED: "true"
+        CONTROL_CENTER_ACTIVITY_POLICY_ENABLED: "true"
   - id: kiorex.admin
     domain: kiorex
     label: admin
