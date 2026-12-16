@@ -98,6 +98,19 @@ resource "aws_cloudfront_function" "directory" {
   code    = file("${path.module}/../../../../../kiorex-account/apps/kiorly-site/deploy/cloudfront-index-rewrite.js")
 }
 
+# Patient web SPA with per-language link previews (rewrite = "spa-prerender"): the shells under /prerender/<lang>/ are chosen from the URL (/ar, /en, ?lang=)
+# so crawlers that run no JavaScript get the right language. The code is the file the web app ships (single source, run by its unit test).
+locals {
+  prerender_sites = { for k, s in var.sites : k => s if s.rewrite == "spa-prerender" }
+}
+resource "aws_cloudfront_function" "spa_prerender" {
+  count   = length(local.prerender_sites) > 0 ? 1 : 0
+  name    = "${var.name_prefix}-spa-prerender-rewrite"
+  runtime = "cloudfront-js-2.0"
+  publish = true
+  code    = file("${path.module}/../../../../../kiorex-platform/apps/web/edge/spa-rewrite.js")
+}
+
 # Same-origin Passport path for Kiorly Home: /idp/token becomes /token on the Passport origin. Only sites with idp_proxy get the behaviour.
 locals {
   idp_sites = { for k, s in var.sites : k => s if s.idp_proxy }
@@ -276,7 +289,7 @@ resource "aws_cloudfront_distribution" "site" {
     compress                   = true
     function_association {
       event_type   = "viewer-request"
-      function_arn = each.value.redirect_host != "" ? aws_cloudfront_function.redirect[each.key].arn : each.value.rewrite == "directory" ? aws_cloudfront_function.directory[0].arn : aws_cloudfront_function.spa.arn
+      function_arn = each.value.redirect_host != "" ? aws_cloudfront_function.redirect[each.key].arn : each.value.rewrite == "directory" ? aws_cloudfront_function.directory[0].arn : each.value.rewrite == "spa-prerender" ? aws_cloudfront_function.spa_prerender[0].arn : aws_cloudfront_function.spa.arn
     }
   }
 
