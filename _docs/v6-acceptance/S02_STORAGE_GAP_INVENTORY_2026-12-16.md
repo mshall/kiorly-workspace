@@ -12,7 +12,7 @@ Counts are uploads.put call sites (grep, 16 Dec 2026):
 
 | file | uploads.put | adjust calls |
 |---|---|---|
-| onboarding/imports/imports.service.ts | 2 | 0 |
+| ~~onboarding/imports/imports.service.ts~~ metered by #272 (fileSizeBytes/reportSizeBytes) | 2 | 2 |
 | ~~invoices/invoices.service.ts~~ metered by #270 (logo size fields) | 2 | 2 |
 | ~~marketplace/marketplace-provider-profile.service.ts~~ metered by #269 (photoSizeBytes) | 1 | 1 |
 | ~~marketplace/kiorly-import.service.ts~~ metered by #271 (import tx quota) | 1 | 1 |
@@ -60,3 +60,5 @@ with a deletion credit; then thumbnail credit, dedupe, expiry, reconcile.
 **Update (checkpoint 31):** invoices.service clinic logos metered (#270); remaining unmetered = 4 files.
 
 **Update (checkpoint 32):** marketplace kiorly-import documents metered (#271); remaining unmetered = 3 files.
+
+**Update (checkpoint 33):** onboarding import files + error reports metered (#272); remaining unmetered = 2 files.
