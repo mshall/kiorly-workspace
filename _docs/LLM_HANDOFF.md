@@ -201,6 +201,8 @@ P0 (reconciled 8 Dec 2026 in Final Product Depth): **G-P0-01 / G-P0-02 / G-P0-03
 
 ## 12. Decisions and sessions log (newest first; details in the files named)
 
+- **16 Dec 2026 — S06 period-adjustments verification (no code change).** Verified flag `clinic.period_adjustments_v1`; ran `period-adjustment.core.node.test.ts` 5/5 and `fin04-period-adjustments.integration.test.ts` 9/9 locally (after `db:deploy` + `prisma generate`, fresh worktree node_modules install). S06 recorded FIXTURE_TESTED; remaining: as-closed/adjusted gap review.
+
 - **16 Dec 2026 — Clinic #255 merged (S02 prescription delete credit).** `bc9db50f` ([skip ci], no deploy). deletePrescriptionDocuments (noMedications clearing) subtracts the summed doc.sizeBytes from Tenant.storageBytesUsed. Wiring node 6/6. Remaining: checksum dedupe, expiry/reconcile, concurrent proof.
 
 - **16 Dec 2026 — Clinic #254 merged (S02 delete credit).** `d852ff47` ([skip ci], no deploy). encounters.removeDocument and patients.removeEncounterDocumentForPatient now subtract doc.sizeBytes from Tenant.storageBytesUsed after delete (uploads billed since #252 had never been credited back). Wiring node 5/5. Remaining: checksum dedupe, expiry/reconcile, concurrent proof.
