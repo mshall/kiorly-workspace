@@ -18,7 +18,7 @@ Counts are uploads.put call sites (grep, 16 Dec 2026):
 | marketplace/kiorly-import.service.ts | 1 | 0 |
 | hr/hr.service.ts | 1 | 0 |
 | front-desk/front-desk.service.ts | 1 | 0 |
-| expenses/expenses.service.ts | 1 | 0 |
+| ~~expenses/expenses.service.ts~~ metered by #260 (proofSizeBytes) | 1 | 1 |
 | clinician-verification/clinician-verification.service.ts | 1 | 0 |
 | clinical/clinical-orders.service.ts | 1 | 0 |
 | billing-platform/kiorly-billing-payments.controller.ts | 1 | 0 |
@@ -40,3 +40,6 @@ These files upload bytes but never change the gauge → `storage_mb` under-repor
 
 Next: wire the 12 unmetered upload sites behind `assertCanStoreBytes` + `adjustTenantStorageBytes`
 with a deletion credit; then thumbnail credit, dedupe, expiry, reconcile.
+
+
+**Update (checkpoint 24):** expenses.service proof uploads are now metered (Expense.proofSizeBytes + quota delta, #260) — remaining unmetered = 11 files.
