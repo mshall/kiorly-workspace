@@ -201,6 +201,8 @@ P0 (reconciled 8 Dec 2026 in Final Product Depth): **G-P0-01 / G-P0-02 / G-P0-03
 
 ## 12. Decisions and sessions log (newest first; details in the files named)
 
+- **16 Dec 2026 — POST_V19_ENTERPRISE_CLOSURE intake only (queued after V17-V19).** Registered the complete prompt at `_docs/post-v19-acceptance/POST_V19_ENTERPRISE_CLOSURE_PROMPT.txt` sha256 `d322eaeec403c8c64c85623a4d93903ba0770f60083e48f5b45868d754afd435` (73,890 B, 306 lines); queue position 12 in `_docs/v9-acceptance/V9_QUEUE.json`; entry + machine record in `_docs/post-v19-acceptance/`. Dependency check: V6-V8 EXECUTING, V9-V19 QUEUED, Migration Hub parent ACTIVE, supplement queued, Control Center IN_PROGRESS -> NOT READY TO START. Intake only: no execution, no worker, no POST_V19 branch. No scheduler exists; enqueueing does not schedule a process.
+
 - **16 Dec 2026 — Clinic #270 merged (S02 clinic logo metering).** `9725f23d` ([skip ci], no deploy). Clinic.invoiceLogoSizeBytes + prescriptionLogoSizeBytes + migration; both logo uploads quota delta + gauge. Wiring node 17/17. Remaining unmetered upload sites: 4.
 
 - **16 Dec 2026 — Clinic #269 merged (S02 marketplace provider photo metering).** `48875e55` ([skip ci], no deploy). ProviderProfileJson.photoSizeBytes; uploadPhoto quota delta + gauge. Wiring node 16/16. Remaining unmetered upload sites: 5.
