@@ -201,6 +201,8 @@ P0 (reconciled 8 Dec 2026 in Final Product Depth): **G-P0-01 / G-P0-02 / G-P0-03
 
 ## 12. Decisions and sessions log (newest first; details in the files named)
 
+- **16 Dec 2026 (V14 prompt received; queued, not started).** V14 recorded once in the durable queue immediately after V13, dependent on V6–V13. Full prompt preserved in `_docs/v14-acceptance/V14_PROMPT.md`; queue pointer in `_docs/v9-acceptance/V9_QUEUE.json` (position 9) and the active closure register. No V14 edits, branches, deployments or schema changes while any earlier stream is active or queued. V14 covers the Kiorly for Business Financial OS / FinOps (FO01–FO11, AR01–AR06, FA01–FA30); no automatic scheduling is claimed.
+
 - **16 Dec 2026 (V13 prompt received; queued, not started).** V13 recorded once in the durable queue immediately after V12, dependent on V6–V12. Full prompt preserved in `_docs/v13-acceptance/V13_PROMPT.md`; queue pointer in `_docs/v9-acceptance/V9_QUEUE.json` (position 8) and the active closure register. No V13 edits, branches, deployments or schema changes while any earlier stream is active or queued. V13 covers the Independent FinTech Platform / Merchant OS (OS01–OS10, AT01–AT30); no automatic scheduling is claimed.
 
 - **16 Dec 2026 (V12 prompt received; queued, not started).** V12 recorded once in the durable queue immediately after V11, dependent on V6–V11. Full prompt preserved in `_docs/v12-acceptance/V12_PROMPT.md`; queue pointer in `_docs/v9-acceptance/V9_QUEUE.json` (position 7) and the active closure register. No V12 implementation, PRs or deployments while any earlier stream is active or queued. V12 covers Kiorly Tap to Pay / Nearpay-first SoftPOS (NP01–NP15, SP01–SP24); no automatic scheduling is claimed.
