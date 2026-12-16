@@ -64,3 +64,5 @@ with a deletion credit; then thumbnail credit, dedupe, expiry, reconcile.
 **Update (checkpoint 33):** onboarding import files + error reports metered (#272); remaining unmetered = 2 files.
 
 **Update (checkpoint 34):** billing-platform manual-transfer proof upload metered (#276); remaining unmetered = 1 file (admin org-backup restore path).
+
+**Update (checkpoint 36):** admin org-backup restore stays unmetered by design rationale (#278): re-import double-counting, gauge must match persisted row sizes, no tx boundary. Needs a tx redesign. Verified tests 42/42.
