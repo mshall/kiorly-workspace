@@ -1,6 +1,10 @@
 // S17 document engine: real server-made PDFs (invoices, reports, letters, labels) with Arabic shaping, right-to-left layout and a QR verification seal.
 // The font is INJECTED as TrueType bytes (a licensed Arabic font is a stated dependency); the engine embeds a subset of only the glyphs used, renumbered,
 // with a ToUnicode map so text can be searched and copied. Text whose glyphs the font lacks is refused (never drawn as empty boxes).
+// Fonts (0.27.0, i18n fr/es): pass one Font (unchanged bytes), or a FontStack / Font[] (an Arabic font plus a Latin font, plus optional fallbacks). Every character
+// is drawn with the font for its script (Arabic script to the Arabic font, Latin letters and accents to the Latin font, numerals and punctuation follow the run they
+// sit in), so French and Spanish (é è ê à ç œ ù ñ ¿ ¡ « » ’ and the narrow no-break space) render even when the Arabic font has no Latin glyphs. Only fonts that
+// draw at least one glyph are embedded. Wrap an identifier of the other script with isolate() from arabic-text.ts so it keeps its own direction.
 // Seal hook, two steps: documentHash(spec) -> the product's seal service issues a verification code and URL -> renderPdf(spec, font, { seal }).
 // Deterministic: the same spec, font and createdAt give the same bytes. Source design: Radiology `sealed-document.ts` (HTML print), which this replaces.
 import { createHash } from "node:crypto";
@@ -81,6 +85,37 @@ export function subsetFont(f: Font, used: Iterable<number>): { bytes: Buffer; ma
   return { bytes: font, map, advances };
 }
 
+// ───────────────────────────── font stacks (per-run font selection) ─────────────────────────────
+/** An Arabic font and a Latin font (either may be missing when the other covers both), plus optional last-resort fonts. */
+export interface FontStack { arabic?: Font; latin?: Font; fallbacks?: Font[] }
+export type FontSource = Font | Font[] | FontStack;
+export const isArabicScriptCp = (cp: number) => (cp >= 0x0600 && cp <= 0x06ff) || (cp >= 0x0750 && cp <= 0x077f) || (cp >= 0x08a0 && cp <= 0x08ff) || (cp >= 0xfb50 && cp <= 0xfdff) || (cp >= 0xfe70 && cp <= 0xfeff);
+const isLatinLetterCp = (cp: number) => !isArabicScriptCp(cp) && /^[\p{L}\p{M}]$/u.test(String.fromCodePoint(cp));
+const hasArabic = (f: Font) => f.cmap.has(0x0627) || f.cmap.has(0xfe8d);
+const hasLatin = (f: Font) => f.cmap.has(0x65) && f.cmap.has(0xe9);
+export interface ResolvedFonts { fonts: Font[]; arabic: number; latin: number }
+/** Normalise the injected fonts: the ordered list, and which one is the Arabic font and which the Latin font (-1 when none). A Font[] is classified by coverage. */
+export function resolveFonts(src: FontSource): ResolvedFonts {
+  const isStack = (x: FontSource): x is FontStack => !Array.isArray(x) && !("bytes" in x);
+  if (!Array.isArray(src) && !isStack(src)) return { fonts: [src], arabic: 0, latin: 0 };
+  let list: Font[]; let arabic = -1; let latin = -1;
+  if (Array.isArray(src)) {
+    list = src.filter((f, i) => src.indexOf(f) === i); arabic = list.findIndex(hasArabic); latin = list.findIndex((f, i) => i !== arabic && hasLatin(f)); if (latin < 0 && arabic >= 0 && hasLatin(list[arabic]!)) latin = arabic;
+  } else {
+    list = [src.arabic, src.latin, ...(src.fallbacks ?? [])].filter((f): f is Font => !!f).filter((f, i, a) => a.indexOf(f) === i);
+    arabic = src.arabic ? list.indexOf(src.arabic) : -1; latin = src.latin ? list.indexOf(src.latin) : -1;
+  }
+  if (!list.length) die("FONT_INVALID", "at least one font is required");
+  return { fonts: list, arabic, latin };
+}
+const glyphIn = (f: Font, cp: number): number | undefined => f.cmap.get(cp) ?? (cp === 0xa0 || cp === 0x202f ? f.cmap.get(0x20) : undefined);
+/** Code points of `text` that none of the fonts can draw (empty = fully covered). U+00A0 and U+202F are drawn with the font's space glyph when it has no glyph of its own. */
+export function missingGlyphs(text: string, src: FontSource): number[] {
+  const { fonts } = resolveFonts(src); const out = new Set<number>();
+  for (const ch of text) { const cp = ch.codePointAt(0)!; if (!fonts.some((f) => glyphIn(f, cp) !== undefined)) out.add(cp); }
+  return [...out];
+}
+
 // ───────────────────────────── document model ─────────────────────────────
 export type Block =
   | { kind: "title" | "heading"; text: string }
@@ -88,7 +123,8 @@ export type Block =
   | { kind: "fields"; rows: Array<[string, string]> }
   | { kind: "table"; columns: string[]; rows: string[][]; widths?: number[]; align?: Array<"start" | "end"> }
   | { kind: "rule" } | { kind: "spacer"; height: number };
-export interface DocumentSpec { direction: "rtl" | "ltr"; title: string; blocks: Block[]; createdAt: string; footerText?: string; pageSize?: "A4" | "A5" }
+/** `lang` (0.27.0, optional) is the BCP 47 language of the document for the PDF catalog (fr, es, ar, en ...); when absent it is ar for rtl and en for ltr, as before. It is not part of documentHash. */
+export interface DocumentSpec { direction: "rtl" | "ltr"; title: string; blocks: Block[]; createdAt: string; footerText?: string; pageSize?: "A4" | "A5"; lang?: string }
 export interface Seal { verificationCode: string; verifyUrl: string; labels?: { code: string; verify: string; seal: string } }
 const SEAL_LABELS = { rtl: { code: "رمز التحقق", verify: "تحقق من المستند", seal: "الختم" }, ltr: { code: "Verification code", verify: "Verify this document", seal: "Seal" } };
 
@@ -98,23 +134,50 @@ export function documentHash(spec: DocumentSpec): string {
   return createHash("sha256").update(JSON.stringify(canon({ title: spec.title, direction: spec.direction, blocks: spec.blocks }))).digest("hex");
 }
 
-export interface DrawText { x: number; y: number; size: number; gids: number[]; width: number; color?: [number, number, number] }
+/** `fonts` (only when several fonts are injected) holds, per glyph id, the index of its font in the resolved list. */
+export interface DrawText { x: number; y: number; size: number; gids: number[]; width: number; color?: [number, number, number]; fonts?: number[] }
 export interface PageOps { texts: DrawText[]; lines: Array<[number, number, number, number]>; rects: Array<[number, number, number, number]> }
 const SIZES = { A4: [595.28, 841.89], A5: [419.53, 595.28] } as const;
 const INK: [number, number, number] = [0.106, 0.122, 0.231]; const INDIGO: [number, number, number] = [0.216, 0.188, 0.639]; const MUTED: [number, number, number] = [0.35, 0.37, 0.45];
 
 /** Render the document. Throws FONT_MISSING_GLYPHS when the font cannot draw a character (names the code points). */
-export function renderPdf(spec: DocumentSpec, font: Font, opts: { seal?: Seal; documentId?: string } = {}): Buffer {
+export function renderPdf(spec: DocumentSpec, font: FontSource, opts: { seal?: Seal; documentId?: string } = {}): Buffer {
   const l = layoutDocument(spec, font, opts);
-  return writePdf(spec, font, l.pages, l.used, l.toUnicode, l.width, l.height, opts.documentId);
+  return writePdf(spec, l.fonts, l.pages, l.usedByFont, l.toUnicodeByFont, l.width, l.height, opts.documentId);
 }
-export interface Layout { pages: PageOps[]; width: number; height: number; used: Set<number>; toUnicode: Map<number, number>; qrBox?: { x: number; y: number; w: number; h: number } }
+/** `used` and `toUnicode` are those of the first font (all of them for a single injected font); `fonts`, `usedByFont` and `toUnicodeByFont` cover every font of a stack. */
+export interface Layout { pages: PageOps[]; width: number; height: number; used: Set<number>; toUnicode: Map<number, number>; fonts: Font[]; usedByFont: Array<Set<number>>; toUnicodeByFont: Array<Map<number, number>>; qrBox?: { x: number; y: number; w: number; h: number } }
 /** Page layout without writing bytes: every text run with its position and width, lines, QR modules (used by renderPdf, and by tests to check overlaps). */
-export function layoutDocument(spec: DocumentSpec, font: Font, opts: { seal?: Seal } = {}): Layout {
+export function layoutDocument(spec: DocumentSpec, fontSource: FontSource, opts: { seal?: Seal } = {}): Layout {
   const [W, H] = SIZES[spec.pageSize ?? "A4"]; const M = 48; const left = M; const right = W - M; const width = right - left; const rtl = spec.direction === "rtl";
-  const used = new Set<number>(); const missing = new Set<number>(); const toUnicode = new Map<number, number>();
-  const glyphs = (visual: string) => [...visual].map((ch) => { const cp = ch.codePointAt(0)!; const g = font.cmap.get(cp) ?? (cp === 0xa0 ? font.cmap.get(0x20) : undefined); if (!g) { if (cp !== 0x200f && cp !== 0x200e) missing.add(cp); return 0; } used.add(g); if (!toUnicode.has(g)) toUnicode.set(g, cp); return g; });
-  const widthOf = (gids: number[], size: number) => gids.reduce((s, g) => s + font.advances[g]!, 0) * size / font.unitsPerEm;
+  const rf = resolveFonts(fontSource); const fonts = rf.fonts; const multi = fonts.length > 1;
+  const usedByFont = fonts.map(() => new Set<number>()); const toUnicodeByFont = fonts.map(() => new Map<number, number>()); const missing = new Set<number>();
+  const used = usedByFont[0]!; const toUnicode = toUnicodeByFont[0]!;
+  const fallbackOrder = [rf.arabic, rf.latin, ...fonts.keys()].filter((v, i, a) => v >= 0 && a.indexOf(v) === i);
+  const baseFont = rtl ? (rf.arabic >= 0 ? rf.arabic : rf.latin) : (rf.latin >= 0 ? rf.latin : rf.arabic);
+  /** Font index per character of a visual string: script decides (Arabic to the Arabic font, Latin letters to the Latin font); numerals, spaces and punctuation follow the previous letter of the run, else the next, else the document's base font. -1 = no font can draw it. */
+  const pickFonts = (cps: number[]): number[] => {
+    const own = (cp: number, pref: number) => { for (const fi of [pref, ...fallbackOrder]) if (fi >= 0 && glyphIn(fonts[fi]!, cp) !== undefined) return fi; return -1; };
+    const out = cps.map((cp) => (isArabicScriptCp(cp) ? own(cp, rf.arabic) : isLatinLetterCp(cp) ? own(cp, rf.latin) : -2));
+    let prev = -1;
+    for (let i = 0; i < out.length; i++) {
+      if (out[i] !== -2) { if (out[i]! >= 0) prev = out[i]!; continue; }
+      let next = -1; for (let k = i + 1; k < out.length; k++) if (out[k]! >= 0) { next = out[k]!; break; }
+      out[i] = own(cps[i]!, prev >= 0 ? prev : next >= 0 ? next : baseFont);
+    }
+    return out;
+  };
+  /** Glyph ids of a visual string with the font index of each. */
+  const glyphs = (visual: string): { g: number[]; f: number[] } => {
+    const cps = [...visual].map((ch) => ch.codePointAt(0)!); const fi = multi ? pickFonts(cps) : cps.map(() => 0); const g: number[] = []; const f: number[] = [];
+    cps.forEach((cp, i) => {
+      const k = Math.max(0, fi[i]!); const gid = fi[i]! < 0 ? undefined : glyphIn(fonts[k]!, cp);
+      if (!gid) { if (cp !== 0x200f && cp !== 0x200e) missing.add(cp); g.push(0); f.push(k); return; }
+      usedByFont[k]!.add(gid); if (!toUnicodeByFont[k]!.has(gid)) toUnicodeByFont[k]!.set(gid, cp); g.push(gid); f.push(k);
+    });
+    return { g, f };
+  };
+  const widthOf = (r: { g: number[]; f: number[] }, size: number) => { const sums = fonts.map(() => 0); r.g.forEach((gid, i) => { sums[r.f[i]!] = sums[r.f[i]!]! + fonts[r.f[i]!]!.advances[gid]!; }); return sums.reduce((t, sum, k) => t + sum * size / fonts[k]!.unitsPerEm, 0); };
   /** Every line takes the document's direction (like HTML dir="rtl"), so a cell that starts with a Latin code still aligns with the page. */
   const lineDir = (_s: string): "ltr" | "rtl" => spec.direction;
   const wrap = (text: string, size: number, max: number): string[] => {
@@ -135,6 +198,8 @@ export function layoutDocument(spec: DocumentSpec, font: Font, opts: { seal?: Se
   const pages: PageOps[] = []; let page: PageOps = { texts: [], lines: [], rects: [] }; pages.push(page);
   // Seal footer, measured before the body so the reserved space fits it: QR on one side, text wrapped in the column beside it (never over the QR).
   const Q = 80; const sealX0 = rtl ? left + Q + 12 : left; const sealX1 = rtl ? right : right - Q - 12;
+  // The built-in seal labels exist for ar and en only. A French or Spanish document must pass reviewed labels (legal wording is never guessed: contract fallback policy).
+  if (opts.seal && !opts.seal.labels && spec.lang && /^(fr|es)(-|$)/i.test(spec.lang)) die("DOC_SEAL_LABELS_REQUIRED", "a fr or es document needs seal.labels (code, verify, seal) in that language");
   const sealL = opts.seal ? (opts.seal.labels ?? SEAL_LABELS[spec.direction]) : undefined;
   const sealLines: Array<[string, number, [number, number, number]]> = opts.seal && sealL ? [
     ...wrap(`${sealL.verify}: ${opts.seal.verifyUrl}`, 9, sealX1 - sealX0).map((t): [string, number, [number, number, number]] => [t, 9, INDIGO]),
@@ -148,7 +213,7 @@ export function layoutDocument(spec: DocumentSpec, font: Font, opts: { seal?: Se
   /** Draw one line inside [x0, x1]; `align` start follows the line's paragraph direction. */
   const put = (s: string, size: number, x0: number, x1: number, color: [number, number, number] = INK, align: "start" | "end" = "start") => {
     const d = lineDir(s); const g = glyphs(toVisual(s, d)); const w = widthOf(g, size); const startRight = (d === "rtl") !== (align === "end");
-    page.texts.push({ x: startRight ? x1 - w : x0, y, size, gids: g, width: w, color });
+    page.texts.push({ x: startRight ? x1 - w : x0, y, size, gids: g.g, width: w, color, ...(multi ? { fonts: g.f } : {}) });
   };
   const para = (text: string, size: number, color: [number, number, number] = INK) => { for (const l of wrap(text, size, width)) { need(size * 1.5); y -= size * 1.5; put(l, size, left, right, color); } };
   const colsX = (fr: number[]) => { const tot = fr.reduce((a, b) => a + b, 0); const xs: Array<[number, number]> = []; let acc = 0; for (const f of fr) { const a = left + (acc / tot) * width; acc += f; const b = left + (acc / tot) * width; xs.push(rtl ? [right - (b - left), right - (a - left)] : [a, b]); } return xs; };
@@ -185,41 +250,54 @@ export function layoutDocument(spec: DocumentSpec, font: Font, opts: { seal?: Se
     y = blockTop; for (const [t, sz, color] of sealLines) { y -= sz * 1.5; put(t, sz, sealX0, sealX1, color); }
     if (missing.size) die("FONT_MISSING_GLYPHS", `the font cannot draw: ${[...missing].map((c) => `U+${c.toString(16).toUpperCase()}`).join(", ")}`);
   }
-  return { pages, width: W, height: H, used, toUnicode, ...(qrBox ? { qrBox } : {}) };
+  return { pages, width: W, height: H, used, toUnicode, fonts, usedByFont, toUnicodeByFont, ...(qrBox ? { qrBox } : {}) };
 }
 
 const pdfHexText = (s: string) => `<FEFF${[...Buffer.from(s, "utf16le")].reduce((a, _b, i, arr) => (i % 2 ? a : a + arr[i + 1]!.toString(16).padStart(2, "0") + arr[i]!.toString(16).padStart(2, "0")), "").toUpperCase()}>`;
+const pdfLang = (spec: DocumentSpec) => { if (spec.lang === undefined) return spec.direction === "rtl" ? "ar" : "en"; if (!/^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8}){0,3}$/.test(spec.lang)) die("DOC_BAD_LANG", "lang must be a BCP 47 tag such as fr or es-EG"); return spec.lang; };
 const num = (n: number) => (Math.round(n * 100) / 100).toString();
-function writePdf(spec: DocumentSpec, font: Font, pages: PageOps[], used: Set<number>, toUni: Map<number, number>, W: number, H: number, documentId?: string): Buffer {
-  const sub = subsetFont(font, used); const k = 1000 / font.unitsPerEm;
-  const tagSeed = createHash("sha256").update(sub.bytes).digest(); const tag = [...tagSeed.subarray(0, 6)].map((b) => String.fromCharCode(65 + (b % 26))).join("");
-  const base = `${tag}+${font.name}`;
+function writePdf(spec: DocumentSpec, fonts: Font[], pages: PageOps[], usedBy: Array<Set<number>>, toUniBy: Array<Map<number, number>>, W: number, H: number, documentId?: string): Buffer {
   const objs: Array<string | Buffer> = []; const add = (o: string | Buffer) => { objs.push(o); return objs.length; };
   const stream = (dict: string, data: Buffer) => Buffer.concat([Buffer.from(`<< ${dict} /Length ${data.length} >>\nstream\n`, "latin1"), data, Buffer.from("\nendstream", "latin1")]);
-  const fontFile = add(stream(`/Length1 ${sub.bytes.length}`, sub.bytes));
-  const newIds = [...sub.map.entries()].sort((a, b) => a[1] - b[1]);
-  const fd = add(`<< /Type /FontDescriptor /FontName /${base} /Flags 4 /FontBBox [${font.bbox.map((v) => Math.round(v * k)).join(" ")}] /ItalicAngle 0 /Ascent ${Math.round(font.ascender * k)} /Descent ${Math.round(font.descender * k)} /CapHeight ${Math.round(font.ascender * k * 0.7)} /StemV 80 /FontFile2 ${fontFile} 0 R >>`);
-  const wArr = newIds.map(([, n]) => `${n} [${Math.round(sub.advances[n]! * k)}]`).join(" ");
-  const cid = add(`<< /Type /Font /Subtype /CIDFontType2 /BaseFont /${base} /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor ${fd} 0 R /DW 1000 /W [${wArr}] /CIDToGIDMap /Identity >>`);
-  const bf = newIds.filter(([o]) => toUni.has(o)).map(([o, n]) => { const cp = toUni.get(o)!; const u = Buffer.from(String.fromCodePoint(cp), "utf16le"); let hex = ""; for (let i = 0; i < u.length; i += 2) hex += u[i + 1]!.toString(16).padStart(2, "0") + u[i]!.toString(16).padStart(2, "0"); return `<${n.toString(16).padStart(4, "0").toUpperCase()}> <${hex.toUpperCase()}>`; });
-  const chunks: string[] = []; for (let i = 0; i < bf.length; i += 100) chunks.push(`${bf.slice(i, i + 100).length} beginbfchar\n${bf.slice(i, i + 100).join("\n")}\nendbfchar`);
-  const cmapTxt = `/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n${chunks.join("\n")}\nendcmap\nCMapName currentdict /CMap defineresource pop\nend\nend`;
-  const tu = add(stream("", Buffer.from(cmapTxt, "latin1")));
-  const f1 = add(`<< /Type /Font /Subtype /Type0 /BaseFont /${base} /Encoding /Identity-H /DescendantFonts [${cid} 0 R] /ToUnicode ${tu} 0 R >>`);
+  // Only fonts that draw something are embedded (the first one when nothing is drawn, so a text-less document keeps its single font as before); /F1, /F2 ... follow that order.
+  const emitted = fonts.map((_, i) => i).filter((i) => usedBy[i]!.size > 0); if (!emitted.length) emitted.push(0);
+  const subs = new Map<number, ReturnType<typeof subsetFont>>(); const names = new Map<number, string>(); const fontObjs: string[] = [];
+  emitted.forEach((fi, n) => {
+    const font = fonts[fi]!; const used = usedBy[fi]!; const toUni = toUniBy[fi]!;
+    const sub = subsetFont(font, used); const k = 1000 / font.unitsPerEm; subs.set(fi, sub); names.set(fi, `F${n + 1}`);
+    const tagSeed = createHash("sha256").update(sub.bytes).digest(); const tag = [...tagSeed.subarray(0, 6)].map((x) => String.fromCharCode(65 + (x % 26))).join("");
+    const base = `${tag}+${font.name}`;
+    const fontFile = add(stream(`/Length1 ${sub.bytes.length}`, sub.bytes));
+    const newIds = [...sub.map.entries()].sort((x, y) => x[1] - y[1]);
+    const fd = add(`<< /Type /FontDescriptor /FontName /${base} /Flags 4 /FontBBox [${font.bbox.map((v) => Math.round(v * k)).join(" ")}] /ItalicAngle 0 /Ascent ${Math.round(font.ascender * k)} /Descent ${Math.round(font.descender * k)} /CapHeight ${Math.round(font.ascender * k * 0.7)} /StemV 80 /FontFile2 ${fontFile} 0 R >>`);
+    const wArr = newIds.map(([, nn]) => `${nn} [${Math.round(sub.advances[nn]! * k)}]`).join(" ");
+    const cid = add(`<< /Type /Font /Subtype /CIDFontType2 /BaseFont /${base} /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor ${fd} 0 R /DW 1000 /W [${wArr}] /CIDToGIDMap /Identity >>`);
+    const bf = newIds.filter(([o]) => toUni.has(o)).map(([o, nn]) => { const cp = toUni.get(o)!; const u = Buffer.from(String.fromCodePoint(cp), "utf16le"); let hex = ""; for (let i = 0; i < u.length; i += 2) hex += u[i + 1]!.toString(16).padStart(2, "0") + u[i]!.toString(16).padStart(2, "0"); return `<${nn.toString(16).padStart(4, "0").toUpperCase()}> <${hex.toUpperCase()}>`; });
+    const chunks: string[] = []; for (let i = 0; i < bf.length; i += 100) chunks.push(`${bf.slice(i, i + 100).length} beginbfchar\n${bf.slice(i, i + 100).join("\n")}\nendbfchar`);
+    const cmapTxt = `/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n${chunks.join("\n")}\nendcmap\nCMapName currentdict /CMap defineresource pop\nend\nend`;
+    const tu = add(stream("", Buffer.from(cmapTxt, "latin1")));
+    fontObjs.push(`/F${n + 1} ${add(`<< /Type /Font /Subtype /Type0 /BaseFont /${base} /Encoding /Identity-H /DescendantFonts [${cid} 0 R] /ToUnicode ${tu} 0 R >>`)} 0 R`);
+  });
   const pagesId = objs.length + 1 + pages.length * 2; const pageIds: number[] = [];
   for (const p of pages) {
     let c = "q 0.75 w 0.84 0.85 0.91 RG\n"; for (const [x1, y1, x2, y2] of p.lines) c += `${num(x1)} ${num(y1)} m ${num(x2)} ${num(y2)} l S\n`;
     if (p.rects.length) { c += "0 0 0 rg\n"; for (const [x, y, w, h] of p.rects) c += `${num(x)} ${num(y)} ${num(w)} ${num(h)} re\n`; c += "f\n"; }
-    for (const t of p.texts) { if (!t.gids.length) continue; const [r, g, b] = t.color ?? INK; c += `BT ${r} ${g} ${b} rg /F1 ${num(t.size)} Tf ${num(t.x)} ${num(t.y)} Td <${t.gids.map((x) => sub.map.get(x)!.toString(16).padStart(4, "0")).join("")}> Tj ET\n`; }
+    for (const t of p.texts) {
+      if (!t.gids.length) continue; const [r, g, b] = t.color ?? INK;
+      // consecutive glyphs of one font form one Tj; a font change inside the line is a new Tf + Tj (the text position advances by the glyph widths)
+      const segs: Array<{ fi: number; hex: string }> = [];
+      t.gids.forEach((gid, i) => { const fi = t.fonts?.[i] ?? 0; const hex = subs.get(fi)!.map.get(gid)!.toString(16).padStart(4, "0"); const last = segs.at(-1); if (last && last.fi === fi) last.hex += hex; else segs.push({ fi, hex }); });
+      c += `BT ${r} ${g} ${b} rg ${segs.map((sg, i) => `/${names.get(sg.fi)!} ${num(t.size)} Tf ${i === 0 ? `${num(t.x)} ${num(t.y)} Td ` : ""}<${sg.hex}> Tj`).join(" ")} ET\n`;
+    }
     c += "Q\n";
     const content = add(stream("", Buffer.from(c, "latin1")));
-    pageIds.push(add(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${num(W)} ${num(H)}] /Resources << /Font << /F1 ${f1} 0 R >> >> /Contents ${content} 0 R >>`));
+    pageIds.push(add(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${num(W)} ${num(H)}] /Resources << /Font << ${fontObjs.join(" ")} >> >> /Contents ${content} 0 R >>`));
   }
   if (add(`<< /Type /Pages /Kids [${pageIds.map((i) => `${i} 0 R`).join(" ")}] /Count ${pageIds.length} >>`) !== pagesId) die("DOC_INTERNAL", "page tree id");
   const d = new Date(spec.createdAt); if (!Number.isFinite(d.getTime())) die("DOC_BAD_DATE", "createdAt must be an instant");
   const pdfDate = `D:${d.toISOString().replace(/[-:T]/g, "").slice(0, 14)}Z`;
   const info = add(`<< /Title ${pdfHexText(spec.title)} /Producer (Kiorex document engine) /CreationDate (${pdfDate}) >>`);
-  const catalog = add(`<< /Type /Catalog /Pages ${pagesId} 0 R /Lang (${spec.direction === "rtl" ? "ar" : "en"}) /ViewerPreferences << /Direction /${spec.direction === "rtl" ? "R2L" : "L2R"} >> >>`);
+  const catalog = add(`<< /Type /Catalog /Pages ${pagesId} 0 R /Lang (${pdfLang(spec)}) /ViewerPreferences << /Direction /${spec.direction === "rtl" ? "R2L" : "L2R"} >> >>`);
   const parts: Buffer[] = [Buffer.from("%PDF-1.7\n%\xE2\xE3\xCF\xD3\n", "latin1")]; const offsets: number[] = []; let len = parts[0]!.length;
   objs.forEach((o, i) => { offsets.push(len); const b = Buffer.concat([Buffer.from(`${i + 1} 0 obj\n`, "latin1"), typeof o === "string" ? Buffer.from(o, "latin1") : o, Buffer.from("\nendobj\n", "latin1")]); parts.push(b); len += b.length; });
   const id = createHash("md5").update(documentId ?? documentHash(spec)).digest("hex");

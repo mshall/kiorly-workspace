@@ -24,6 +24,11 @@ export const COMMS_PATHS = {
 export const COMMS_RECEIVER_PATHS = { status: "/api/v1/webhooks/kiorex/communications", replies: "/api/v1/webhooks/kiorex/communications/replies", recipientLookup: "/api/v1/comms/recipients/:contactRef" } as const;
 
 export type CommsChannel = "WHATSAPP" | "SMS" | "EMAIL" | "PUSH" | "WEB_PUSH";
+/** Template languages (0.27.0). Structurally the LocaleId of @kiorly/contracts/i18n (contracts 1.90.0: ar, en, fr, es); engines stays dependency-free, a test pins the two lists together. "ar" and "en" are the old values and stay valid. */
+export const COMMS_LOCALES = ["ar", "en", "fr", "es"] as const;
+export type CommsLocale = (typeof COMMS_LOCALES)[number];
+/** What to send to a hub or consumer that predates the widening (contracts before 1.90.0 accept only ar and en): fr and es become en, the approved source language of the contract (toLegacyLocale). Widen servers first, then clients (CONTRACT.md section 5). */
+export const toLegacyCommsLocale = (l: CommsLocale): "ar" | "en" => (l === "ar" ? "ar" : "en");
 /** Purpose code (the closed catalogue is COMMS_PURPOSES in @kiorex/contracts; the hub refuses unknown codes). */
 export type CommsPurposeCode = string;
 /** Default expiry and the local-fallback rule per purpose; MUST equal the contracts catalogue (parity test in platform/test/comms-client.test.ts). */
@@ -43,7 +48,7 @@ export const PURPOSE_RUNTIME: Readonly<Record<string, { ttlSeconds: number; loca
 
 /** The request body (CommunicationRequest in the contract). Kept structural so products pass what the contract allows; the hub validates fully. */
 export interface CommsRequest {
-  idempotencyKey: string; orgId: string; branchId?: string; market?: string; purpose: CommsPurposeCode; templateKey: string; templateVersion?: number; locale?: "ar" | "en";
+  idempotencyKey: string; orgId: string; branchId?: string; market?: string; purpose: CommsPurposeCode; templateKey: string; templateVersion?: number; locale?: CommsLocale;
   recipient: { ref: string; kind: string; subjectRef?: string; phone?: string; email?: string; push?: Array<{ deviceRef: string; token: string; platform: string; app?: string }>;
     /** Browser Web Push (contracts 1.40.0). Endpoint and keys only ever travel in this signed request; events return subscriptionRef. */ webPush?: Array<{ subscriptionRef: string; endpoint: string; keys: { p256dh: string; auth: string } }>; contactRef?: string; firstName?: string; preferredChannels?: CommsChannel[]; quietHours?: { start?: string; end?: string; timezone?: string } };
   variables?: Record<string, string | number>; consent: { basis: string; consentRef?: string; capturedAt?: string }; channels?: CommsChannel[];

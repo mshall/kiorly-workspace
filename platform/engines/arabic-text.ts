@@ -49,9 +49,10 @@ function bidiClass(c: number): B {
   if ((c >= 0x0590 && c <= 0x05ff)) return "R";
   if (c === 0x2b || c === 0x2d) return "ES";
   if (c === 0x23 || c === 0x24 || c === 0x25 || c === 0xa3 || c === 0xb0 || c === 0x20ac || c === 0xb1) return "ET";
-  if (c === 0x2c || c === 0x2e || c === 0x2f || c === 0x3a || c === 0xa0) return "CS";
+  if (c === 0x2c || c === 0x2e || c === 0x2f || c === 0x3a || c === 0xa0 || c === 0x202f) return "CS"; // U+202F (narrow no-break space) is the French thousands separator: CS keeps "1 234,56" one number
+  if (c >= 0x0300 && c <= 0x036f) return "NSM"; // combining accents (decomposed é) follow their base letter
   if (c === 0x20 || c === 0x09) return "WS";
-  if ((c >= 0x41 && c <= 0x5a) || (c >= 0x61 && c <= 0x7a) || (c >= 0xc0 && c <= 0x024f && c !== 0xd7 && c !== 0xf7)) return "L";
+  if ((c >= 0x41 && c <= 0x5a) || (c >= 0x61 && c <= 0x7a) || (c >= 0xc0 && c <= 0x024f && c !== 0xd7 && c !== 0xf7) || (c >= 0x1e00 && c <= 0x1eff)) return "L";
   return "ON";
 }
 const MIRROR: Record<number, number> = { 0x28: 0x29, 0x29: 0x28, 0x5b: 0x5d, 0x5d: 0x5b, 0x7b: 0x7d, 0x7d: 0x7b, 0x3c: 0x3e, 0x3e: 0x3c, 0xab: 0xbb, 0xbb: 0xab };
@@ -80,9 +81,30 @@ export function bidiLevels(text: string, dir: "ltr" | "rtl"): number[] {
   for (let i = n - 1; i >= 0 && (cps[i] === 0x20 || cps[i] === 0x09); i--) lv[i] = base; // L1 trailing whitespace
   return lv;
 }
-/** Visual order of one line (L2 reversal, L4 mirroring at odd levels). */
+const ISOLATE_OPEN: Record<number, "ltr" | "rtl" | "auto"> = { 0x2066: "ltr", 0x2067: "rtl", 0x2068: "auto" }; const PDI = 0x2069;
+const isIsolateControl = (c: number) => c === PDI || c in ISOLATE_OPEN;
+const ISOLATE_SLOT = 0xf0000; // supplementary private-use code points stand in for a whole isolated run while the outer line is ordered
+/** Wrap `text` as one bidi isolate (Unicode FSI/LRI/RLI ... PDI) so an identifier, a code or a name in the other script keeps its own direction and never reorders its neighbours. Any isolate control already in `text` is removed first. */
+export function isolate(text: string, dir: "ltr" | "rtl" | "auto" = "auto"): string { return `${dir === "ltr" ? "\u2066" : dir === "rtl" ? "\u2067" : "\u2068"}${text.replace(/[\u2066-\u2069]/g, "")}\u2069`; }
+/** Visual order of one line (L2 reversal, L4 mirroring at odd levels). Isolates (U+2066 to U+2069, rules X5a-X6a) are ordered on their own and placed as one neutral unit; an unmatched isolate control is dropped. Controls never appear in the output. */
 export function visualOrder(text: string, dir: "ltr" | "rtl"): string {
-  const cps = [...text].map((c) => c.codePointAt(0)!); const lv = bidiLevels(text, dir);
+  const all = [...text].map((c) => c.codePointAt(0)!);
+  if (!all.some(isIsolateControl)) return orderPlain(all, dir);
+  const outer: number[] = []; const inner: string[] = [];
+  for (let i = 0; i < all.length; i++) {
+    const c = all[i]!;
+    if (c === PDI) continue; // stray close
+    const kind = ISOLATE_OPEN[c]; if (!kind) { outer.push(c); continue; }
+    let depth = 1; let j = i + 1; for (; j < all.length; j++) { if (all[j]! in ISOLATE_OPEN) depth++; else if (all[j] === PDI && --depth === 0) break; }
+    if (j >= all.length) continue; // unmatched open: drop the control, keep the text in the outer run
+    const body = String.fromCodePoint(...all.slice(i + 1, j)); const d = kind === "auto" ? baseDirection(body.replace(/[\u2066-\u2069]/g, ""), dir) : kind;
+    outer.push(ISOLATE_SLOT + inner.length); inner.push(visualOrder(body, d)); i = j;
+  }
+  const ordered = [...orderPlain(outer, dir)].map((ch) => { const cp = ch.codePointAt(0)!; return cp >= ISOLATE_SLOT && cp - ISOLATE_SLOT < inner.length ? inner[cp - ISOLATE_SLOT]! : ch; });
+  return ordered.join("");
+}
+function orderPlain(cps: number[], dir: "ltr" | "rtl"): string {
+  const text = String.fromCodePoint(...cps); const lv = bidiLevels(text, dir);
   const idx = cps.map((_, i) => i); const max = Math.max(0, ...lv); const minOdd = Math.min(...lv.filter((l) => l % 2 === 1), Infinity);
   for (let level = max; level >= minOdd && level >= 1; level--) for (let i = 0; i < idx.length; i++) { if (lv[idx[i]!]! < level) continue; let j = i; while (j < idx.length && lv[idx[j]!]! >= level) j++; idx.splice(i, j - i, ...idx.slice(i, j).reverse()); i = j - 1; }
   return String.fromCodePoint(...idx.map((i) => (lv[i]! % 2 === 1 && MIRROR[cps[i]!] ? MIRROR[cps[i]!]! : cps[i]!)));
