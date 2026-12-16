@@ -12,15 +12,15 @@
     "package": 704
   },
   "kiorex-platform": {
-    "brand-text": 767,
+    "brand-text": 892,
     "package": 11,
     "infra-name": 315,
     "env": 316,
     "domain": 352,
-    "flag-or-contract-id": 1347,
+    "flag-or-contract-id": 381,
     "code-identifier": 300,
     "header": 124,
-    "db": 120,
+    "db": 170,
     "bundle-id": 10
   },
   "clinics-management": {
