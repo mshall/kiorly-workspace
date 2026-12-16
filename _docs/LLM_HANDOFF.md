@@ -201,6 +201,8 @@ P0 (reconciled 8 Dec 2026 in Final Product Depth): **G-P0-01 / G-P0-02 / G-P0-03
 
 ## 12. Decisions and sessions log (newest first; details in the files named)
 
+- **16 Dec 2026 — Swarm round 35 (8 concurrent workers, Lead integrated).** Clinic #278 `e2e3d6ba` ([skip ci], no deploy): S02 checksum dedupe core (17/17, unwired); org-backup restore metering rationale (unmetered comment, 42/42); S01 quota boundary matrix (14/14) + flagged appointment-import bypass of monthly_appointments quota. Workspace docs: S03 price publication evidence, S06 as-closed vs adjusted review (PARTIAL), E01/E02/E17/E20 readiness review, S07 retry-guard wiring review, F04 customer-health wiring proposal.
+
 - **16 Dec 2026 — Swarm round 34 (4 isolated workers, Lead integrated).** Clinic #277 `cff15cd8` ([skip ci], no deploy): S01 clinicDay spring-forward DST fix + 40-test boundary matrix (47/47); S02 read-only storage reconciliation core + `FreeForeverService.storageReconciliation` (7/7, free-forever 38/38); thumbnail bytes not persisted note. Workspace: `S09_FLAG_MISMATCH_DECISIONS_2026-12-16.md` (7 mismatch options + 23 unlisted) and `F_CAPABILITY_AUDIT_2026-12-16.md` (9 EXISTS_CANDIDATE, 10 PARTIAL, 3 NOT_FOUND_IN_READ_ONLY_SCAN, 3 NOT_AUDITED).
 
 - **16 Dec 2026 — Clinic #276 merged (S02 billing-platform proof upload metering).** `0d8c4ce4` ([skip ci], no deploy). Manual-transfer proof upload: quota check + gauge adjust (prisma + optional FreeForever injected). Wiring node 20/20. One flaky KX-PT-L1 rate-limit integration test failed; rerun passed. Remaining unmetered upload sites: 1 (admin org-backup restore).
