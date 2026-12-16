@@ -229,9 +229,108 @@ const B = [
   { id: "B24", title: "Hosted renewal on provider sandbox", requirement: "Integrated hosted renewal from a real business UI against a supported provider sandbox; tie provider transaction to obligation, invoice, entitlements, receipt, accounting and statement; report settlement separately if unavailable; blocked stages stay BLOCKED.", owner: "Account/Kiorly Pay (C01/C08/C17)", next: "hosted sandbox run; requires sandbox evidence" },
 ];
 
+// First-pass mapping to existing owners, contracts and components (16 Dec 2026 checkpoint). It is a lead to verify,
+// not a claim of completeness; corrected deltas stay in each capability row.
+const C_MAPPING = {
+  C01: {
+    repos: ["kiorly-marketplace (apps/api/src/pay)", "kiorly-clinic (apps/api/src/subscriptions)", "kiorly-account", "kiorly-dental/pharmacy/lab/radiology (commerce-kernel adopters)"],
+    contract: "Kiorly Pay product API; SubscriptionEngine/BillingChargePort; missing: versioned mandate/consent + pre-debit notice contract",
+    existing: "kiorly-commerce-kernel SubscriptionEngine (setAutoRenew, setPaymentMethod, forceAutoRenew, runDaily, applyRenewalOutcome), ModeSelectedBillingCharge/KiorlyPayBillingCharge (mock unless mode real + flag; pending until signed callback), Clinic subscription-renewal/dunning services and schedulers; no off-session mandate proven against a live sandbox.",
+  },
+  C02: {
+    repos: ["kiorly-clinic (apps/api/src/subscriptions)", "kiorly-commerce-kernel (policy/lifecycle)", "kiorly-marketplace (MessagingHub)"],
+    contract: "SubscriptionPolicy JSON + LifecycleHooks + MessagingHub events",
+    existing: "Clinic dunning-config.ts, dunning-timeline.ts, dunning.service.ts, dunning.scheduler.ts (sb03-dunning/e33-dunning-idempotency tests); kernel decidePeriodEnd, reminderOffsetsDue, quiet hours, LifecycleHooks; no configured policy proven end-to-end against a sandbox collection.",
+  },
+  C03: {
+    repos: ["kiorly-clinic (billing/enterprise + accounting periods #235)", "kiorly-marketplace (pay-ledger)", "kiorly-account"],
+    contract: "Ledger/journal + period lock; missing: recognition schedule/roll-forward contract",
+    existing: "V5 accounting periods and dated adjustments (#235), per-currency day close and money closure (MONEY-01/02), shared ledger primitives; no versioned recognition schedules, deferred revenue or roll-forward proven.",
+  },
+  C04: {
+    repos: ["kiorly-commerce-kernel (plans/checkLimit)", "product billing and usage views"],
+    contract: "Usage meter event contract (missing)",
+    existing: "Plan limits/entitlements and some usage views; no durable meter, allowance/tier calculation, correction path or overage invoice proven.",
+  },
+  C05: {
+    repos: ["kiorly-account (apps/kiorly-site plan catalog)", "kiorly-marketplace (plans/ops)", "products (subscriptions)"],
+    contract: "PlanCatalog/PriceBook + Control Center commercial contracts; missing: negotiated contract snapshot/PO/amendment contract",
+    existing: "Plan catalog, price book/versions, maker-checker price publication and enterprise quote-only surface; no negotiated rates, purchase orders, commitments, amendments or invoice-only account proven.",
+  },
+  C06: {
+    repos: ["kiorly-account", "kiorly-marketplace", "products"],
+    contract: "Multi-entity/consolidation contracts (F17, missing)",
+    existing: "Per-tenant subscriptions and plan entitlements; multi-entity consolidation is not built (F17) and consolidated billing is not proven.",
+  },
+  C07: {
+    repos: ["kiorly-account (apps/kiorly-site)", "kiorly-marketplace (public plans API)", "product subscription controllers"],
+    contract: "kiorly.public-plans.v1 + product subscription APIs; missing: billing portal contract (invoices, mandates, methods, disputes)",
+    existing: "Business site plans/calculators and product subscription-autorenew/upgrade surfaces; no complete AR/EN billing portal with invoice/method/mandate/dispute state proven.",
+  },
+  C08: {
+    repos: ["kiorly-marketplace (apps/api/src/pay)", "kiorly-pay-contract", "kiorly-contracts"],
+    contract: "Kiorly Pay orchestration + pay-contract provider adapters",
+    existing: "Pay orchestration core, provider adapter/sandbox fixtures, saved-method and MIT consent error codes in the commerce kernel; a dated recurring/off-session capability register per provider is not proven.",
+  },
+  C09: {
+    repos: ["kiorly-account", "kiorly-marketplace (commercial)"],
+    contract: "Commercial offers/coupons contracts (partial)",
+    existing: "Plan/offer and price-indexation surfaces exist in part; no loyalty/retention tenure benefit, save-offer or control-cohort engine proven.",
+  },
+  C10: {
+    repos: ["kiorly-account", "kiorly-marketplace", "products"],
+    contract: "PlanCatalog + bundle contract (missing)",
+    existing: "Independent per-product plans and price book; cross-product bundles with shared allowances and auditable price allocation are not proven.",
+  },
+  C11: {
+    repos: ["kiorly-marketplace (growth/CRM)", "kiorly-account"],
+    contract: "CRM lead attribution (existing); referral reward ledger (missing)",
+    existing: "Provider acquisition/attribution rails exist (ADR-110); referral reward qualification/reversal ledger is not proven.",
+  },
+  C12: {
+    repos: ["kiorly-marketplace (finance/ops reporting)", "kiorly-clinic (financial-intelligence)"],
+    contract: "Reporting contracts (partial)",
+    existing: "Business metrics and reporting foundations; reproducible contracted-revenue/forecast projections with assumptions and historical error are not proven.",
+  },
+  C13: {
+    repos: ["kiorly-marketplace (CRM/provider-success)", "product usage owners"],
+    contract: "F04 customer-success and CRM contracts",
+    existing: "Partial customer-success/health-score work (R10/R11); expansion recommendations, owner routing and acceptance are not proven.",
+  },
+  C14: {
+    repos: ["kiorly-clinic (subscriptions)", "kiorly-commerce-kernel", "products"],
+    contract: "SubscriptionStore/lifecycle (missing: pause policy/preview contract)",
+    existing: "Subscription lifecycle, auto-renew, downgrade/reactivate and period policy; pause/resume with persisted preview and anchor rules is not proven.",
+  },
+  C15: {
+    repos: ["kiorly-marketplace (ops/support, Control Center)", "kiorly-account"],
+    contract: "Control Center support/SLA contracts",
+    existing: "Support tickets and some SLA reporting scaffolds (R10/R11); versioned SLA clocks, breach visibility and one approved service credit per incident are not proven.",
+  },
+  C16: {
+    repos: ["kiorly-clinic (financial-intelligence)", "kiorly-marketplace (Control Center finance)", "products"],
+    contract: "F23 costing and finance contracts; missing: internal subscription-contribution view contract",
+    existing: "Provider costing/FI foundations exist (F23, Clinic FI); the Kiorly-internal subscription-contribution view with missing-cost honesty is not proven.",
+  },
+  C17: {
+    repos: ["kiorly-marketplace (apps/api/src/pay/pay-reconcile.service.ts, pay-ledger.ts)", "product ledgers"],
+    contract: "Kiorly Pay callback/statement + ledger contract",
+    existing: "Payment reconciliation service/ledger scaffolds and product day close; full provider-statement/chargeback allocation, replay identity and suspense exceptions are not proven.",
+  },
+  C18: {
+    repos: ["kiorly-account (plans/price-indexation)", "kiorly-marketplace (commercial/campaigns)"],
+    contract: "Control Center commercial contracts + plan-price versions",
+    existing: "Campaign/price-indexation surfaces exist in part; versioned experiments with stable cohorts, holdouts, mutual exclusion and rollback are not proven.",
+  },
+};
+
 for (const c of C) {
   if (!/^C\d{2}$/.test(c.id)) throw new Error(`bad C id ${c.id}`);
-  c.status = c.status ?? (c.existing?.startsWith("No ") || c.existing?.startsWith("Category") ? "NOT_STARTED" : "MAPPING_REQUIRED");
+  const m = C_MAPPING[c.id] ?? { repos: [], contract: "" };
+  c.repos = m.repos;
+  c.contract = m.contract;
+  if (m.existing) c.existing = m.existing;
+  c.status = "MAPPING_REQUIRED";
   c.evidence = null;
   c.pr = null;
   c.deployedSha = null;
@@ -253,6 +352,7 @@ export function buildB() {
 }
 export function markdown() {
   const cRows = C_REGISTER.map((c) => `| ${c.id} | ${c.title} | ${c.status} | ${c.owner} | ${c.dependency} | ${c.next} |`).join("\n");
+  const mRows = C_REGISTER.map((c) => `| ${c.id} | ${c.repos.join("; ")} | ${c.contract} | ${c.existing} | ${c.delta} |`).join("\n");
   const bRows = B_REGISTER.map((b) => `| ${b.id} | ${b.title} | ${b.status} | ${b.owner} | ${b.next} |`).join("\n");
   return [
     "",
@@ -268,6 +368,12 @@ export function markdown() {
     "| ID | Capability | Status | Owner area | Dependency | Next action |",
     "|---|---|---|---|---|---|",
     cRows,
+    "",
+    "### C mapping (first pass, 16 Dec 2026 — leads to verify)",
+    "",
+    "| ID | Repositories | Contract / missing interface | Existing behavior | Remaining delta |",
+    "|---|---|---|---|---|",
+    mRows,
     "",
     "### B01–B24 supplemental acceptance",
     "",
