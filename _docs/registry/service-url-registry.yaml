@@ -336,7 +336,10 @@ services:
       # 18 Dec 2026 (founder: no kiorex anywhere). API and patient web moved to the kiorly hosts, each verified read-only on kx-test
       # (api.test.kiorly.com answers /api/v1/health/ready 200; test.kiorly.com answers 200). webhooks.test.kiorly.com and book.test.kiorly.com
       # have NO DNS record yet, so the next two stay on the planned hosts until they exist; emit-clinic-config.mjs flags them as unresolved.
-      KIORLY_OUTBOX_WEBHOOK_URL: "{url:kiorex.webhooks}/api/v1/webhooks/kiorly"
+      # 18 Dec 2026 (dns-test-hosts): the outbox webhook needs no new host. api.test.kiorly.com is a CDN distribution whose origin header
+      # (X-Kx-Service kiorex.api) routes ALL paths to the same platform-api container that serves /api/v1/webhooks/kiorly, so the receiver is
+      # reachable there (infra/tofu/deploy/compose/Caddyfile @platform). The widget host (book) still needs a CDN distribution, see kiorex.widget.
+      KIORLY_OUTBOX_WEBHOOK_URL: "{url:kiorly.api}/api/v1/webhooks/kiorly"
       KIORLY_WIDGET_BASE_URL: "{url:kiorex.widget}"
       KIORLY_API_BASE_URL: "{url:kiorly.api}/api/v1"
       KIORLY_PATIENT_WEB_URL: "{url:kiorly.marketing}"

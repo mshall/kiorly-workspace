@@ -29,7 +29,7 @@ const secretName = `/kx/${env}/clinic`;
 const ref = (key) => ({ secretName, key });
 // Hosts the registry still points at the planned name because the kiorly host has no DNS record yet (checked read-only 18 Dec 2026).
 // Remove an entry as soon as the host resolves and the registry value moves to it.
-const UNRESOLVED = { test: { KIORLY_OUTBOX_WEBHOOK_URL: 'webhooks.test.kiorly.com has no DNS record', KIORLY_WIDGET_BASE_URL: 'book.test.kiorly.com has no DNS record' } }[env] ?? {};
+const UNRESOLVED = { test: { KIORLY_WIDGET_BASE_URL: 'book.test.kiorly.com has no DNS record and no CDN distribution yet (needs a tofu apply by the founder, then a platform WIDGET_HOST release); value is still the planned legacy host' } }[env] ?? {};
 const cfg = {
   _generated: `node _docs/registry/emit-clinic-config.mjs --env ${env} (do not edit by hand; no secret values, references only)`,
   environment: `kx-${env}`,
