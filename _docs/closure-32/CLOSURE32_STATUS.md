@@ -1,11 +1,11 @@
-# KIORLY_CLOSURE_32 — status view (17 Dec 2026, third evidence pass)
+# KIORLY_CLOSURE_32 — status view (17 Dec 2026, fourth evidence pass)
 
 - Section rows: **1716** (S01–S32, frozen) · cross-cutting **S00 rows: 385** · **total 2101**
 - Kinds (sections): requirement 1197, scenario 255, metric 125, prohibition 102, contract 29, procedure 8
-- Results: MERGED 17 | NOT_STARTED 2084 (S22: MERGED 17 / NOT_STARTED 38; the other 31 sections and S00 are NOT_STARTED)
+- Results: MERGED 18 | NOT_STARTED 2083 (S22: MERGED 18 / NOT_STARTED 37; the other 31 sections and S00 are NOT_STARTED)
 - Prompt sha256 `fe0a494df3fd4d5e2f915d43f6728325d8aca1c8e198764341dd72c31e95f0b6` · manifest 2101 rows · revision 1 · frozen
 
-> Authoring rows is NOT implementation. Seventeen S22 rows are now `MERGED`: the twelve documentation rows from the first evidence pass (current-state data-flow/permission matrix, export-control matrix and the two limits documents, workspace PRs #271 `e110bec9` and #279 `4d639cd4`) and five enforcement rows backed by merged code + recorded tests (S22-R013 session revocation, S22-R014 device revocation, S22-R015/R016/R017 scoped support access: reason / expiry / required approval). `MERGED` records merged documentation or merged code+test evidence only — no row is `DEPLOYED_TEST`, `VERIFIED_TEST` or `ACCEPTED`, and the other 2,084 rows remain `NOT_STARTED`. Discovery baselines below supply current-behaviour pointers only.
+> Authoring rows is NOT implementation. Eighteen S22 rows are now `MERGED`: the twelve documentation rows from the first evidence pass (current-state data-flow/permission matrix, export-control matrix and the two limits documents, workspace PRs #271 `e110bec9` and #279 `4d639cd4`), five enforcement rows backed by merged code + recorded tests from the second pass (S22-R013 session revocation, S22-R014 device revocation, S22-R015/R016/R017 scoped support access: reason / expiry / required approval), and S22-R024 offboarding from the fourth pass (staff user deactivation/archive revokes sessions and access; merged clinic code + recorded tests). `MERGED` records merged documentation or merged code+test evidence only — no row is `DEPLOYED_TEST`, `VERIFIED_TEST` or `ACCEPTED`, and the other 2,083 rows remain `NOT_STARTED`. Discovery baselines below supply current-behaviour pointers only.
 
 | Section | Title | Rows | Result |
 |---|---|---:|---|
@@ -30,7 +30,7 @@
 | S19 | FEATURE FLAGS AND SAFETY | 48 | NOT_STARTED |
 | S20 | ARCHITECTURE AND UNIT COST | 70 | NOT_STARTED |
 | S21 | REGIONAL PORTABILITY | 34 | NOT_STARTED |
-| S22 | SECURITY, PRIVACY AND RECOVERY | 55 | MERGED 17 / NOT_STARTED 38 |
+| S22 | SECURITY, PRIVACY AND RECOVERY | 55 | MERGED 18 / NOT_STARTED 37 |
 | S23 | PRICING, PACKAGES AND UNIT ECONOMICS | 74 | NOT_STARTED |
 | S24 | ACQUISITION THROUGH RETAINED USAGE | 64 | NOT_STARTED |
 | S25 | SCALABLE SUPPORT | 44 | NOT_STARTED |
@@ -42,7 +42,7 @@
 | S31 | ENTERPRISE ACCEPTANCE SCORECARD | 48 | NOT_STARTED |
 | S32 | FOUNDER DECISIONS AND DELIVERY CLOSURE | 34 | NOT_STARTED |
 | S00 | Execution contract A–F + mandatory final release procedure | 385 | NOT_STARTED |
-| **Total** | | **2101** | **MERGED 17 / NOT_STARTED 2084** |
+| **Total** | | **2101** | **MERGED 18 / NOT_STARTED 2083** |
 
 Discovery coverage: **32/32 sections** baselined (S01–S32). See `discovery/README.md`.
 
@@ -59,7 +59,7 @@ Discovery coverage: **32/32 sections** baselined (S01–S32). See `discovery/REA
 - **Still open on these rows:** security-owner review/adjudication (D-44, D-45, D-46, D-47, D-48, D-49, D-50, D-51, D-53, D-54, D-55, D-95, D-96 as applicable), a link from the security documentation index for the two limits documents (S22-R042/R043 acceptance wording), and hosted/pilot verification. None of the 12 rows is DEPLOYED_TEST, VERIFIED_TEST or ACCEPTED.
 - **Not advanced:** S22 enforcement rows (R011–R041, R044–R055) and every row in the other 31 sections and S00 remain `NOT_STARTED`; open decisions and acceptance assertions beyond the merged documentation are recorded above and in `decisions/CLOSURE32_OPEN_DECISIONS_2026-12-17.md`. The S22 section status in the manifest is `RUNNING` (12 of 55 rows MERGED).
 
-> The first-pass section above is retained as the round-58 historical record. R013–R017 were subsequently advanced by the second evidence pass below; the manifest S22 section status remains `RUNNING` (17 of 55 rows MERGED).
+> The first-pass section above is retained as the round-58 historical record. R013–R017 were subsequently advanced by the second evidence pass below and R024 by the fourth; the manifest S22 section status remains `RUNNING` (18 of 55 rows MERGED).
 
 ## Second evidence pass — MERGED rows (W141, 17 Dec 2026)
 
@@ -89,6 +89,8 @@ Second pass advances five S22 enforcement rows only where the row's acceptance a
 
 Headline facts: live access/usage is UNKNOWN for every product; no verified cost source; flags 163 raw/54 on with 7 open mismatches; no S27 scenario catalog (Q01–Q24 partly covered, Q06/Q14 absent); no complete Clinic restore drill; no confirmed approved RPO/RTO; pricing amounts mostly founder-gated.
 
+> The second-pass section above is retained as the round-59 historical record. R024 offboarding was subsequently advanced by the fourth evidence pass below (the third pass advanced no rows); the manifest S22 section status remains `RUNNING` (18 of 55 rows MERGED).
+
 ## Third evidence pass — no additional rows advanced (W147, 17 Dec 2026)
 
 Third pass re-examined the S22 surface-revocation rows deliberately left `NOT_STARTED` in round 59 — **R034–R041**, focused on **R035** (mobile sync), **R036** (links), **R039** (notifications) and **R041** (caches) — against each row's acceptance assertion and the merged clinic test sources at their merged SHAs. **Conclusion: none of the rows is defensible as satisfied; all remain `NOT_STARTED`. No manifest row, fragment, count or acceptance snapshot changed.** Counts remain `MERGED` **17** / `NOT_STARTED` **2,084** (S22: `MERGED` 17 / `NOT_STARTED` 38). `testIds`/`evidenceUri`/`pr`/`sha` stay empty on these rows; `deployedBuild` stays `""` everywhere.
@@ -107,3 +109,19 @@ Third pass re-examined the S22 surface-revocation rows deliberately left `NOT_ST
 **Also judged (unchanged):** **S22-R037** search — no merged test that search results/suggestions/counts shrink after revocation; **S22-R038** reports — reports tests cover branch scope and export authorization/audit, plus the flag-OFF Passport report/export consent channel, not removal/re-check of an already-accessible report after user revocation. Both remain `NOT_STARTED`.
 
 **Manifest/snapshot integrity:** `CLOSURE32_MANIFEST.json` and the `manifest/rows-*.json` fragments remain deep-equal (section rows 1,716 + S00 385 = 2,101); manifest sha256 remains `fca297b7…0cf22d`; acceptance snapshot and closure32 scorecard test are unchanged (same counts/IDs). `node --test platform/test/closure32-manifest-integrity.test.ts platform/test/closure32-scenario-catalog.test.ts platform/test/closure32-acceptance-scorecard.test.ts` → **32 pass / 0 fail**; `git diff --check` clean.
+
+> The third-pass section above is retained as the round-61 historical record. R024 was subsequently advanced by the fourth evidence pass below; the manifest S22 section status remains `RUNNING` (18 of 55 rows MERGED).
+
+## Fourth evidence pass — MERGED row (W157, 17 Dec 2026)
+
+Fourth pass advances one S22 enforcement row — **S22-R024 Offboarding** — because the row's acceptance assertion is satisfied by merged code AND recorded tests. Test sources were read at the merged `kiorly-clinic` SHAs (main `c7edd81d`, #297 `7cc962ed`, #302 `f985fd40`) and in this workspace at HEAD `5b71326b`; the suites were not executed in this worktree and no hosted build was verified.
+
+| Row | Title | Result | Merged evidence (code + recorded tests) | Merged via |
+|---|---|---|---|---|
+| S22-R024 | Offboarding | MERGED | Staff offboarding revokes access: the admin tenant-user deactivate/archive routes (`POST /admin/users/:userId/deactivate`, `DELETE /admin/users/:userId`) and HR employee deactivate/archive routes (`POST /hr/employees/:id/deactivate`, `DELETE /hr/employees/:id`) call the user-employee cascade — `User` marked `deactivatedAt` or `deletedAt`, every live `UserSession` revoked (refresh-token rotation refused), `PushSubscription` rows deleted, linked `Employee` deactivated/archived. `JwtStrategy.validate` refuses a deactivated or archived account (401) or a revoked `sid` session; password login refuses deactivated/archived accounts; Passport bearer auth refuses deactivated/deleted users and revoked sessions. Tests: clinic `apps/api/src/common/user-employee-cascade.deactivation.node.test.ts` (12 tests, fake Prisma tx — deactivate/archive/soft-delete sweep sessions + push, idempotent re-sweep, cross-tenant users untouched); clinic `apps/api/src/auth/kiorly-bearer.node.test.ts` ("a deactivated or deleted user is refused" + Passport bearer revocation); workspace `e2e/test/46-edge-tenant.e2e.ts` M2 (soft-deleted synthetic staff user locked out on the very next request with the SAME token — 401/403 — and login refused; restored user works again); workspace `e2e/test/21-staff-web-session-revocation.e2e.ts` (deactivating a synthetic Pharmacy/Lab staff member via `PATCH`/`PUT /staff/:id` `active:false` ends the Passport web session at once — `/auth/me` 401) | `kiorly-clinic` PR #297 `7cc962ed566b080a4e0bd13daa35d783e2b135d9` (expanding #296 `5e9dcc7c`; bearer refusal at #302 `f985fd40`) |
+
+- **Scope of the advance:** merged code + recorded tests only. `testIds` on R024 lists the four test files; `evidenceUri` points to the in-tree merged-evidence record [`PROGRESS_LEDGER_2026-12-17.md`](PROGRESS_LEDGER_2026-12-17.md) because the `kiorly-clinic` test files live in the sibling repo and are not present in this workspace. No row is `DEPLOYED_TEST`, `VERIFIED_TEST` or `ACCEPTED`; `deployedBuild` stays `""`.
+- **Test-evidence caveat:** the clinic cascade suite is a fake-Prisma unit test and the clinic admin deactivate/archive endpoints have no single clinic e2e that calls the endpoint and then asserts a 401; the cascade unit tests prove sessions/push are revoked by that code, the refusal checks are in `jwt.strategy.ts` / `auth.service.ts` / `kiorly-bearer.service.ts`, and HTTP-level next-request denial is recorded by workspace e2e 46 M2 (soft-delete applied directly in the DB) and e2e 21 (Pharmacy/Lab staff deactivation through the API). Suites were read, not run here; not hosted-verified.
+- **Still open on this row:** hosted/pilot verification and owner/security adjudication. Residuals: staff offboarding evidence only — tenant offboarding still records a schedule with no deletion executor and legal-hold/exported-copy gaps remain (`EX-05`, `EX-16`; D-55, D-95, D-96 OPEN), and already-issued export download tokens are not invalidated by user deactivation (`EX-03`).
+
+**Manifest/snapshot integrity (fourth pass):** `CLOSURE32_MANIFEST.json` and the `manifest/rows-*.json` fragments are deep-equal (section rows 1,716 + S00 385 = 2,101); manifest sha256 is `3aba5b1910dcfdc0626126c2e8068a7e54367ae34724ba0cb2052b330df1f0f4`; the acceptance snapshot was regenerated with the same `generatedAt` (`2026-12-17T07:47:32.686Z`) at counts `MERGED` 18 / `NOT_STARTED` 2,083 (section rows `MERGED` 18 / `NOT_STARTED` 1,698; S22 `MERGED` 18 / `NOT_STARTED` 37). `node --test platform/test/closure32-manifest-integrity.test.ts platform/test/closure32-scenario-catalog.test.ts platform/test/closure32-acceptance-scorecard.test.ts` → **32 pass / 0 fail**; `git diff --check` clean.
