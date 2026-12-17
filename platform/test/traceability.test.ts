@@ -6,6 +6,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { runChecks } from "../traceability/check.mjs";
+import { auditDate } from "../traceability/lib/audit-date.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const T = join(HERE, "../traceability");
@@ -16,6 +17,17 @@ const failed = (data: any, rule: string) => runChecks({ live: false, data }).fai
 test("committed registries pass the traceability fitness check (live against the contracts index and inventory)", () => {
   const { failures } = runChecks({ live: true });
   assert.deepEqual(failures, []);
+});
+test("_audit.auditDate derives from the build date (UTC) or TRACE_AUDIT_DATE, never a hard-coded constant", () => {
+  const now = new Date("2026-12-17T23:30:00Z");
+  assert.equal(auditDate({}, now), "2026-12-17");
+  assert.equal(auditDate({ TRACE_AUDIT_DATE: "" }, now), "2026-12-17");
+  assert.equal(auditDate({ TRACE_AUDIT_DATE: "2026-12-16" }, now), "2026-12-16");
+  assert.throws(() => auditDate({ TRACE_AUDIT_DATE: "2026-02-30" }, now), /YYYY-MM-DD/);
+  assert.throws(() => auditDate({ TRACE_AUDIT_DATE: "17-12-2026" }, now), /YYYY-MM-DD/);
+  const build = readFileSync(join(T, "build.mjs"), "utf8");
+  assert.match(build, /auditDate: auditDate\(\)/);
+  assert.doesNotMatch(build, /auditDate:\s*"\d{4}-\d{2}-\d{2}"/);
 });
 test("all fifty engines are present in every registry with eight product rows each", () => {
   const d = load();
