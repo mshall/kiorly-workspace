@@ -279,6 +279,16 @@
       "reason": "Round 64 fitness drift: kiorex-platform passport PRs (#335/#337, ps-05/ps-07) raised package legacy-name hits above the recorded ceiling (10 over). Temporary audited raise so workspace fitness can stay green while naming cleanup shrinks the count before expiry.",
       "owner": "workspace",
       "approvedBy": "coordinator-r64-fitness-2026-12-17"
+    },
+    {
+      "id": "NX-DNS-WIDGET-ALIAS-2026-12",
+      "repo": "workspace",
+      "class": "infra-name",
+      "extraHits": 2,
+      "expires": "2027-03-31",
+      "reason": "Audited temporary raise: infra-name 298 vs ceiling 296. infra/tofu/envs/test/terraform.tfvars api_host_aliases adds the legacy-keyed registry id kiorex.widget (value kiorex.api) so the booking widget gets book.test.kiorly.com on its own CDN distribution. Service ids are infra identifiers that stay unchanged until the id rename wave; shrink then, before expiry.",
+      "owner": "workspace",
+      "approvedBy": "founder-approved-via-coordinator-2026-12-18"
     }
   ]
 }
