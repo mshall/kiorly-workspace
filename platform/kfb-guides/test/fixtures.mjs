@@ -4,7 +4,7 @@ export const GUIDE = "g.clinic.appointment-booking.reschedule";
 const BUILD = { appVersion: "1.0.0", gitSha: "0123456789abcdef0123456789abcdef01234567" };
 const sha = (c) => c.repeat(64);
 export const lay = (device, locale) => (device === "web" ? "desktop" : "phone") + (locale === "ar" ? "-rtl" : "");
-export const shot = (step, device, locale, layout) => `ss.clinic.appointment-reschedule.${step}.${device}.${locale}.${layout}`;
+export const shot = (step, device, locale, layout) => `ss.clinic.appointment-booking.reschedule.${step}.${device}.${locale}.${layout}`;
 
 export function inventory() {
   return { schemaVersion: 1, product: "clinic", appVersion: "1.0.0", derivedFrom: [{ kind: "route-table", path: "apps/web/src/routes.tsx" }, { kind: "permission-registry", path: "apps/api/src/auth/permissions.ts" }],

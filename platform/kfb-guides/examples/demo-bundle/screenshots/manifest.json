@@ -3,7 +3,7 @@
   "product": "clinic",
   "records": [
     {
-      "screenshotId": "ss.clinic.appointment-reschedule.s01.web.en.desktop",
+      "screenshotId": "ss.clinic.appointment-booking.reschedule.s01.web.en.desktop",
       "product": "clinic",
       "taskId": "CLN.APPOINTMENT-BOOKING:reschedule",
       "stepId": "s01",
@@ -56,7 +56,7 @@
       }
     },
     {
-      "screenshotId": "ss.clinic.appointment-reschedule.s02.web.en.desktop",
+      "screenshotId": "ss.clinic.appointment-booking.reschedule.s02.web.en.desktop",
       "product": "clinic",
       "taskId": "CLN.APPOINTMENT-BOOKING:reschedule",
       "stepId": "s02",
@@ -109,7 +109,7 @@
       }
     },
     {
-      "screenshotId": "ss.clinic.appointment-reschedule.s03.web.en.desktop",
+      "screenshotId": "ss.clinic.appointment-booking.reschedule.s03.web.en.desktop",
       "product": "clinic",
       "taskId": "CLN.APPOINTMENT-BOOKING:reschedule",
       "stepId": "s03",
@@ -162,7 +162,7 @@
       }
     },
     {
-      "screenshotId": "ss.clinic.appointment-reschedule.s01.ios.en.phone",
+      "screenshotId": "ss.clinic.appointment-booking.reschedule.s01.ios.en.phone",
       "product": "clinic",
       "taskId": "CLN.APPOINTMENT-BOOKING:reschedule",
       "stepId": "s01",
@@ -216,7 +216,7 @@
       }
     },
     {
-      "screenshotId": "ss.clinic.appointment-reschedule.s02.ios.en.phone",
+      "screenshotId": "ss.clinic.appointment-booking.reschedule.s02.ios.en.phone",
       "product": "clinic",
       "taskId": "CLN.APPOINTMENT-BOOKING:reschedule",
       "stepId": "s02",
@@ -270,7 +270,7 @@
       }
     },
     {
-      "screenshotId": "ss.clinic.appointment-reschedule.s01.web.ar.desktop-rtl",
+      "screenshotId": "ss.clinic.appointment-booking.reschedule.s01.web.ar.desktop-rtl",
       "product": "clinic",
       "taskId": "CLN.APPOINTMENT-BOOKING:reschedule",
       "stepId": "s01",
@@ -323,7 +323,7 @@
       }
     },
     {
-      "screenshotId": "ss.clinic.appointment-reschedule.s02.web.ar.desktop-rtl",
+      "screenshotId": "ss.clinic.appointment-booking.reschedule.s02.web.ar.desktop-rtl",
       "product": "clinic",
       "taskId": "CLN.APPOINTMENT-BOOKING:reschedule",
       "stepId": "s02",
@@ -376,7 +376,7 @@
       }
     },
     {
-      "screenshotId": "ss.clinic.appointment-reschedule.s03.web.ar.desktop-rtl",
+      "screenshotId": "ss.clinic.appointment-booking.reschedule.s03.web.ar.desktop-rtl",
       "product": "clinic",
       "taskId": "CLN.APPOINTMENT-BOOKING:reschedule",
       "stepId": "s03",
@@ -429,7 +429,7 @@
       }
     },
     {
-      "screenshotId": "ss.clinic.appointment-reschedule.s01.ios.ar.phone-rtl",
+      "screenshotId": "ss.clinic.appointment-booking.reschedule.s01.ios.ar.phone-rtl",
       "product": "clinic",
       "taskId": "CLN.APPOINTMENT-BOOKING:reschedule",
       "stepId": "s01",
@@ -483,7 +483,7 @@
       }
     },
     {
-      "screenshotId": "ss.clinic.appointment-reschedule.s02.ios.ar.phone-rtl",
+      "screenshotId": "ss.clinic.appointment-booking.reschedule.s02.ios.ar.phone-rtl",
       "product": "clinic",
       "taskId": "CLN.APPOINTMENT-BOOKING:reschedule",
       "stepId": "s02",

@@ -46,14 +46,14 @@
       "exactLabel": "فتح",
       "imageRefs": [
         {
-          "screenshotId": "ss.clinic.appointment-reschedule.s01.web.ar.desktop-rtl",
+          "screenshotId": "ss.clinic.appointment-booking.reschedule.s01.web.ar.desktop-rtl",
           "device": "web",
           "calloutIds": [
             1
           ]
         },
         {
-          "screenshotId": "ss.clinic.appointment-reschedule.s01.ios.ar.phone-rtl",
+          "screenshotId": "ss.clinic.appointment-booking.reschedule.s01.ios.ar.phone-rtl",
           "device": "ios",
           "calloutIds": [
             1
@@ -70,14 +70,14 @@
       "exactLabel": "الوقت الجديد",
       "imageRefs": [
         {
-          "screenshotId": "ss.clinic.appointment-reschedule.s02.web.ar.desktop-rtl",
+          "screenshotId": "ss.clinic.appointment-booking.reschedule.s02.web.ar.desktop-rtl",
           "device": "web",
           "calloutIds": [
             1
           ]
         },
         {
-          "screenshotId": "ss.clinic.appointment-reschedule.s02.ios.ar.phone-rtl",
+          "screenshotId": "ss.clinic.appointment-booking.reschedule.s02.ios.ar.phone-rtl",
           "device": "ios",
           "calloutIds": [
             1
@@ -100,7 +100,7 @@
       "exactLabel": "فتح",
       "imageRefs": [
         {
-          "screenshotId": "ss.clinic.appointment-reschedule.s03.web.ar.desktop-rtl",
+          "screenshotId": "ss.clinic.appointment-booking.reschedule.s03.web.ar.desktop-rtl",
           "device": "web",
           "calloutIds": [
             1

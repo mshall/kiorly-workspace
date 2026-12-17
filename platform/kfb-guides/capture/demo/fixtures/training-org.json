@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "fixtureId": "fx.demo-clinic.v1",
+  "seedVersion": 1,
+  "fixedNow": "2026-01-15T09:00:00Z",
+  "timezone": "Africa/Cairo",
+  "organisation": {
+    "orgId": "org-demo-clinic",
+    "name": "Demo Training Clinic",
+    "market": "EG",
+    "plan": "pro",
+    "branches": [
+      { "branchId": "br-demo-main", "name": "Demo Main Branch", "type": "clinic" },
+      { "branchId": "br-demo-second", "name": "Demo Second Branch", "type": "clinic" }
+    ]
+  },
+  "users": [
+    { "userKey": "u-front-desk", "displayName": "Sara Demo", "email": "front.desk@training.invalid", "phone": "+999 555 0101", "branchIds": ["br-demo-main"], "permissions": ["appointments.write"], "flags": ["appointments.reschedule"] },
+    { "userKey": "u-lead", "displayName": "Omar Demo", "email": "lead@training.invalid", "phone": "+999 555 0102", "branchIds": ["br-demo-main", "br-demo-second"], "permissions": ["appointments.write", "appointments.bulk"], "flags": ["appointments.reschedule"] },
+    { "userKey": "u-viewer", "displayName": "Nour Demo", "email": "viewer@training.example", "phone": "+999 555 0103", "branchIds": ["br-demo-main"], "permissions": ["appointments.read"] }
+  ],
+  "records": [
+    { "recordKey": "r-appt-1", "kind": "appointment", "label": "Layla Demo, check-up", "fields": { "start": "2026-01-15T09:00:00Z" } }
+  ]
+}

@@ -46,14 +46,14 @@
       "exactLabel": "Open",
       "imageRefs": [
         {
-          "screenshotId": "ss.clinic.appointment-reschedule.s01.web.en.desktop",
+          "screenshotId": "ss.clinic.appointment-booking.reschedule.s01.web.en.desktop",
           "device": "web",
           "calloutIds": [
             1
           ]
         },
         {
-          "screenshotId": "ss.clinic.appointment-reschedule.s01.ios.en.phone",
+          "screenshotId": "ss.clinic.appointment-booking.reschedule.s01.ios.en.phone",
           "device": "ios",
           "calloutIds": [
             1
@@ -70,14 +70,14 @@
       "exactLabel": "New time",
       "imageRefs": [
         {
-          "screenshotId": "ss.clinic.appointment-reschedule.s02.web.en.desktop",
+          "screenshotId": "ss.clinic.appointment-booking.reschedule.s02.web.en.desktop",
           "device": "web",
           "calloutIds": [
             1
           ]
         },
         {
-          "screenshotId": "ss.clinic.appointment-reschedule.s02.ios.en.phone",
+          "screenshotId": "ss.clinic.appointment-booking.reschedule.s02.ios.en.phone",
           "device": "ios",
           "calloutIds": [
             1
@@ -100,7 +100,7 @@
       "exactLabel": "Open",
       "imageRefs": [
         {
-          "screenshotId": "ss.clinic.appointment-reschedule.s03.web.en.desktop",
+          "screenshotId": "ss.clinic.appointment-booking.reschedule.s03.web.en.desktop",
           "device": "web",
           "calloutIds": [
             1

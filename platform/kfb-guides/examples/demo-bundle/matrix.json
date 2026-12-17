@@ -42,8 +42,8 @@
       "stepId": "s02",
       "deepLink": "/appointments/{appointmentId}",
       "screenshotIds": [
-        "ss.clinic.appointment-reschedule.s01.web.en.desktop",
-        "ss.clinic.appointment-reschedule.s02.web.en.desktop"
+        "ss.clinic.appointment-booking.reschedule.s01.web.en.desktop",
+        "ss.clinic.appointment-booking.reschedule.s02.web.en.desktop"
       ],
       "contentOwner": "team:clinic-docs",
       "sourceVersion": {
@@ -103,8 +103,8 @@
       "stepId": "s02",
       "deepLink": "kiorly-business://appointments/{appointmentId}",
       "screenshotIds": [
-        "ss.clinic.appointment-reschedule.s01.ios.en.phone",
-        "ss.clinic.appointment-reschedule.s02.ios.en.phone"
+        "ss.clinic.appointment-booking.reschedule.s01.ios.en.phone",
+        "ss.clinic.appointment-booking.reschedule.s02.ios.en.phone"
       ],
       "contentOwner": "team:clinic-docs",
       "sourceVersion": {
@@ -165,8 +165,8 @@
       "stepId": "s02",
       "deepLink": "/appointments/{appointmentId}",
       "screenshotIds": [
-        "ss.clinic.appointment-reschedule.s01.web.ar.desktop-rtl",
-        "ss.clinic.appointment-reschedule.s02.web.ar.desktop-rtl"
+        "ss.clinic.appointment-booking.reschedule.s01.web.ar.desktop-rtl",
+        "ss.clinic.appointment-booking.reschedule.s02.web.ar.desktop-rtl"
       ],
       "contentOwner": "team:clinic-docs",
       "sourceVersion": {
@@ -226,8 +226,8 @@
       "stepId": "s02",
       "deepLink": "kiorly-business://appointments/{appointmentId}",
       "screenshotIds": [
-        "ss.clinic.appointment-reschedule.s01.ios.ar.phone-rtl",
-        "ss.clinic.appointment-reschedule.s02.ios.ar.phone-rtl"
+        "ss.clinic.appointment-booking.reschedule.s01.ios.ar.phone-rtl",
+        "ss.clinic.appointment-booking.reschedule.s02.ios.ar.phone-rtl"
       ],
       "contentOwner": "team:clinic-docs",
       "sourceVersion": {

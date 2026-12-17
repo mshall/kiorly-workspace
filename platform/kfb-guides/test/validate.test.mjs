@@ -49,7 +49,7 @@ test("matrix: PASS needs evidence, screenshots and a real label; BLOCKED needs a
 test("matrix: rowId, product device, duplicates, screenshot locale", () => {
   let m = matrix(); m.rows[0].rowId = "x|web|en"; assert.ok(codes(validateMatrix(m)).includes("rowId") || codes(validateMatrix(m)).includes("pattern"));
   m = matrix(); m.rows.push(clone(m.rows[0])); assert.ok(codes(validateMatrix(m)).includes("duplicate"));
-  m = matrix(); m.rows[0].screenshotIds = ["ss.clinic.appointment-reschedule.s01.ios.en.phone"]; assert.ok(codes(validateMatrix(m)).includes("screenshotMismatch"));
+  m = matrix(); m.rows[0].screenshotIds = ["ss.clinic.appointment-booking.reschedule.s01.ios.en.phone"]; assert.ok(codes(validateMatrix(m)).includes("screenshotMismatch"));
   m = matrix(); m.rows[2].device = "android"; m.rows[2].rowId = `${TASK}|android|ar`; assert.ok(!codes(validateMatrix(m)).includes("deviceNotShipped"));
 });
 
