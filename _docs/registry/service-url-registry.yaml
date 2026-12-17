@@ -236,7 +236,7 @@ services:
     core: false
     envs: [test, pilot, prod]
     status: planned
-    note: "Existing decision ADR-044 (booking widget host, role of the platform API image). 18 Dec 2026 (founder approved via coordinator): domain moved to kiorly, so the host is book.test.kiorly.com on test (own CDN distribution through api_host_aliases, backend kiorex.api; WIDGET_HOST follows the registry)."
+    note: "Existing decision ADR-044 (booking widget host, role of the platform API image). 18 Dec 2026 (founder approved via coordinator): domain moved to kiorly, so the host is book.test.kiorly.com on test (own CDN distribution through api_host_aliases, backend the platform API; WIDGET_HOST follows the registry)."
   - id: kiorex.developers
     domain: kiorex
     label: developers
