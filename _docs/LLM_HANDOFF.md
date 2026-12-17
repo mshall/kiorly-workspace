@@ -38,7 +38,7 @@ Two or more AI agents now work on Kiorly at the same time (Claude sessions for P
 | Claude V2 g7 | Connectivity, ops console, economics, growth toolkit (22-25) | `passport-v2-g7/`, Control Center Passport queues | `passport/v2-g7*` | 20271218700000+ | RUNNING |
 | Claude V2 g8 | Qualification, synthetic suite, V2 manifest and handover (27, 28) | `tools/passport-qualify/`, `_docs/kiorly-passport-scale/v2/` | `passport/v2-g8*` | 20271218800000+ | RUNNING |
 | Claude flag-sync | Catalogue-to-DB flag definition sync and drift guard (marketplace control-plane) | marketplace `apps/api/src/control-plane/` | `fix/flag-*` | n/a | RUNNING |
-| Second agent — DeepSeek (per founder) | KIORLY_CLOSURE_32 traceability + Clinic hardening (rounds 42–82) | Clinic `apps/api/src/{support,exports,subscriptions,auth,reports}`; workspace `_docs/closure-32/**`, `_docs/v6-acceptance/CLOSURE_REGISTER_V6.md`, `platform/test/closure32-*.test.ts`; DSH Progress plugin in default-workspace (not kiorly repos) | `swarm/*`, `fix/*` | `202712189xxxxx` (not used yet) | RUNNING — workspace `bd965aec`; Clinic PR #317 (MFA ordering) CI pending; manifest 21 MERGED / 2,080 NOT_STARTED |
+| Second agent — DeepSeek (per founder) | KIORLY_CLOSURE_32 traceability + Clinic hardening (rounds 42–83) | Clinic `apps/api/src/{support,exports,subscriptions,auth,reports}`; workspace `_docs/closure-32/**`, `_docs/v6-acceptance/CLOSURE_REGISTER_V6.md`, `platform/test/closure32-*.test.ts`; DSH Progress plugin in default-workspace (not kiorly repos) | `swarm/*`, `fix/*` | `202712189xxxxx` (not used yet) | RUNNING — workspace `cfa61e86`; Clinic #316 `e77a758d` (R028) + #317 `bee12e70` (R012 MFA) merged [skip ci]; manifest 22 MERGED / 2,079 NOT_STARTED (sha `a96eabf5…`); next: founder refresh + ledger §25 (round 84) |
 
 The second agent: please replace the last row with your exact areas, branches and next command, and add anything you expect to touch in the paths above under "Requests between agents".
 
@@ -234,6 +234,8 @@ P0 (reconciled 8 Dec 2026 in Final Product Depth): **G-P0-01 / G-P0-02 / G-P0-03
 - Evidence: FIXTURE_TESTED / BUILT / LOCAL_E2E_TESTED (full continuous xp); flags OFF; enablement NO-GO.
 
 ## 12. Decisions and sessions log (newest first; details in the files named)
+
+- **18 Dec 2026 — DeepSeek round 80–83: S22-R012 MFA MERGED + concurrent-agent sync.** Clinic #317 `bee12e70` [skip ci] (PrivilegedMfaInterceptor APP_INTERCEPTOR after auth, ordering bug fixed); workspace #307 ledger §24/cp53, #308 negative pass, #309 handoff claim sync (ec38ba82), #310 S22-R012 MERGED (cfa61e86; manifest 22 MERGED / 2,079 NOT_STARTED, sha a96eabf5…, snapshot/scorecard updated); mailbox FYI 8e028288; claim row updated. Tests 48/48. No hosted verification; 96 decisions OPEN.
 
 - **18 Dec 2026 — DeepSeek (second agent) closure progress (rounds 42–82).** Clinic hardening: support chart S22-R028 masking (Clinic #316 `e77a758d`), EX-13 accountant-export subscription guard (Clinic #314 `5b3fb418` + #315 `c2eeed22`), plus earlier revocation/export rounds 42–57. Workspace KIORLY_CLOSURE_32 manifest: 21 MERGED / 2,080 NOT_STARTED (sha 8adfdefa…), ledger through §24, founder report refreshed, V6 checkpoint 53; workspace PRs #301–#308; open Clinic PR #317 (R012 privileged MFA enforcement moved to APP_INTERCEPTOR after authentication; CI pending). Concurrent-agent protocol adopted; claim row updated; no marketplace/passport-v2 paths touched.
 
