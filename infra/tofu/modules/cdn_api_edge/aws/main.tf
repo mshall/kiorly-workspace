@@ -99,7 +99,7 @@ resource "aws_cloudfront_distribution" "this" {
       }
       custom_header {
         name  = "X-Kx-Service"
-        value = each.key
+        value = each.value.backend_service != "" ? each.value.backend_service : each.key
       }
     }
   }

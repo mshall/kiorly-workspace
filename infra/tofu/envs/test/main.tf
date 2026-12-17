@@ -34,4 +34,5 @@ module "stack" {
   create_github_oidc_provider = var.create_github_oidc_provider
   clinic_distribution_id      = local.on_aws ? var.clinic_distribution_id : ""
   admin_alias_redirect        = var.admin_alias_redirect
+  api_host_aliases            = var.api_host_aliases
 }
