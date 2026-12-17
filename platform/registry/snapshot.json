@@ -541,6 +541,7 @@
       "radiology.pacs.dicomweb [on]",
       "radiology.pacs.managed [locked]",
       "radiology.partner_api [locked]",
+      "radiology.passport_portal_v1 [locked]",
       "radiology.portable_home [locked]",
       "radiology.prep_instructions [on]",
       "radiology.protocolling [on]",

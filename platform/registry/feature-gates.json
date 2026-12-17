@@ -289,6 +289,14 @@
         "evidence": "manifest state recorded 2026-12-09; changing it needs a new approval entry here"
       }
     },
+    "radiology.passport_portal_v1": {
+      "defaultOn": false,
+      "launchLocked": true,
+      "approval": {
+        "status": "BASELINE_2026_12_17",
+        "evidence": "manifest state recorded 2026-12-17 at kiorly-radiology 0d91719 (#38): branded public centre page /p/:slug, launch-locked OFF; changing it needs a new approval entry here"
+      }
+    },
     "radiology.safety.rule_approval": {
       "defaultOn": false,
       "launchLocked": false,
