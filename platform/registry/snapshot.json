@@ -657,6 +657,7 @@
       "dental.marketplace_acquisition [locked]",
       "dental.messaging [locked]",
       "dental.online_booking [on]",
+      "dental.passport_portal [locked]",
       "dental.patient_app [locked]",
       "dental.procedure_economics [on]",
       "dental.provider_insurance [locked]",
