@@ -1681,7 +1681,7 @@
     "title": "Default support view excludes identifiable patient details",
     "requirement": "Default support view excludes identifiable patient details.",
     "predecessorIds": [],
-    "currentBehavior": "Unverified (NOT_STARTED): current behavior for Default support view excludes identifiable patient details has not been recorded yet; inspect during S22 discovery.",
+    "currentBehavior": "MERGED (code + recorded tests; kiorly-clinic PR #316 e77a758d — \"fix(support): mask patient names, MRN and gender in default support chart (S22-R028 gap) [skip ci]\", merged 17 Dec 2026 19:41 UTC): the default support-chart response excludes identifiable patient details. (1) apps/api/src/support/support-access-session.service.ts openPatientChart builds the masked chart when masked = !active.phiUnmasked: id null, mrn via maskMrn (at most last 4), firstNameEn/lastNameEn/firstNameAr/lastNameAr via maskName (first character + '***', EN and AR), gender null, dateOfBirth null, email null, phone via maskPhone ('***' + last 4 digits), nationalId via maskNationalId (last 4), with phiMasked true; the unmasked view (active.phiUnmasked true) still returns raw id/mrn/names/gender/phone/nationalId/DOB/email with phiMasked false. (2) New pure helpers in apps/api/src/support/support-mask.ts: maskName (first Unicode character + '***'; single-character names fully masked; null/blank -> null), maskMrn ('***' + last 4; <=4 chars fully masked), maskPhone and maskNationalId (kept existing behavior). (3) Tests added by PR #316: apps/api/src/support/pa04-support-access.integration.test.ts — 'allows masked chart only after owner approval and audits the read' asserts chart.id === null, firstNameEn 'S***', lastNameEn 'H***', firstNameAr 'س***', lastNameAr 'ح***', gender null, mrn '***' + last 4 of the stored MRN, phone/nationalId masked, dateOfBirth/email null, then scans JSON.stringify(chart) against the stored patient's raw id, mrn, EN/AR names, phone, nationalId, email, DOB ISO date and the literals 'Sara', 'Hassan', 'سارة', 'حسن', 'MRN-PA04-' — all absent; the approved-unmasked case asserts raw id/mrn/EN+AR names/gender/phone/nationalId/DOB/email return with phiMasked false; the cross-tenant case asserts the legitimate patient still opens masked (id null, phiMasked true). (4) New DB-less node suites: apps/api/src/support/support-mask.node.test.ts (3 tests: EN/AR name masking incl. single-character, MRN, phone/national-id) and apps/api/src/support/support-access-session.node.test.ts (2 tests: default view exposes no identifiable details + records masked read/audit; unmasked view returns raw values as before) — 5/5 recorded per W171 handoff. PA-04 20/20 in an isolated schema and tsc exit 0 per W171 handoff; clinic suites were not executed in this worktree; not hosted-verified. Caveat: the scanning test operates on the support-chart JSON response (JSON.stringify(chart)), not a browser-rendered UI test; unmasked view only after an approved phiUnmasked session; residual support-console scope beyond this patient-chart endpoint (R028 vs wider support surfaces) remains open.",
     "persona": "Security and privacy lead",
     "capability": "support-privacy",
     "channel": "application",
@@ -1690,16 +1690,20 @@
     "dependency": "S16 identity and consent; S20 architecture baseline; S22 data flow and permission matrix",
     "owner": "lead",
     "repoPath": "platform/ops",
-    "reproduction": "Inspect platform/ops for Default support view excludes identifiable patient details and record the observed behavior; no closure-32 test or evidence exists yet.",
+    "reproduction": "Code + test evidence at kiorly-clinic PR #316 / merge e77a758d903d2a92bb96c4c6d7fb6f649bcf3fc7 (merged 17 Dec 2026 19:41 UTC): read/run apps/api/src/support/support-mask.node.test.ts and apps/api/src/support/support-access-session.node.test.ts (DB-less node tests) and apps/api/src/support/pa04-support-access.integration.test.ts (needs Postgres, isolated schema; 20/20 per W171 handoff). Implementation: apps/api/src/support/support-access-session.service.ts openPatientChart and apps/api/src/support/support-mask.ts; controller GET /support/access-sessions/patients/:patientId unchanged. The identifier scan is JSON.stringify(chart) over the support-chart API response, not a browser-rendered UI test. Sibling-repo files are not present in this workspace and were not executed here; no hosted run or deployed build is claimed.",
     "acceptanceAssertion": "Loading the support view for a synthetic patient shows no identifiable patient details by default; a test scans rendered output for identifiers.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/support/support-mask.node.test.ts",
+      "apps/api/src/support/support-access-session.node.test.ts",
+      "apps/api/src/support/pa04-support-access.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/PROGRESS_LEDGER_2026-12-17.md",
+    "pr": "316",
+    "sha": "e77a758d903d2a92bb96c4c6d7fb6f649bcf3fc7",
     "deployedBuild": "",
     "rollback": "Revert the security/privacy change to the prior build and re-run allowed/denied tests; no production data mutation.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify: Default support view excludes identifiable patient details."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification pending; owner/security adjudication pending. Caveats: the scanning test operates on the support-chart JSON response (JSON.stringify(chart)), not a browser-rendered UI test; the unmasked raw view is returned only after an approved session with phiUnmasked=true; residual support-console scope beyond this patient-chart endpoint remains (R028 vs wider support surfaces). MERGED is code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S22-R029",
