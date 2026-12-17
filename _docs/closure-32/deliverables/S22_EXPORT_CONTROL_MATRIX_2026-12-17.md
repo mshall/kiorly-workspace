@@ -375,4 +375,50 @@ Round 55 fixes only the rows above. **Round 54's EX-02, EX-18 and the EX-09 arti
 
 ---
 
+## Appendix D — Round 62 remediation: EX-13 accountant-export subscription guard (appended 17 Dec 2026, append-only)
+
+> **Append-only; the `6c2c7ce1` snapshot above (§1–§7, including the §2.2 E-02 row and the §4 EX-13 finding) and the round-53/54/55 addenda (§8–§11) are retained unchanged.** This appendix records the round-62 clinic change that fixes EX-13 in code. The §2.2 E-02 row ("No `SubscriptionAccessGuard`/`EXPORT` action on this route") and the §4 EX-13 gap ("only `JwtAuthGuard`") describe the earlier snapshot; the merged state at `5b3fb418` is in §D.2. **Merged code is not hosted verification.** The bottom line that exported copies cannot be recalled is unchanged.
+
+**Status of this appendix:** compiled from the GitHub PR/commit/check-run record for clinic PR #314 and the round-62 handoff record; sibling-repo local test counts and tsc results are the handoff's recorded results and were **not re-run here** (CI results below are read from GitHub check runs); no hosted environment was called, deployed or probed. **Not hosted-verified; no manifest result changed by this appendix; owner review pending.**
+
+### D.1 Sources and verification basis
+
+| Source | How it is treated in this appendix |
+|---|---|
+| `kiorly-clinic` PR #314 (`swarm/ex13-accountant-export-guard` → `main`) | Verified via `gh pr view 314`: state `MERGED`, merged 2026-12-17T17:13:43Z, merge commit `5b3fb418918f4929d7c4887fb7e38bd9e1aedd64`; 3 files changed, +113 / −2. |
+| Merge commit `5b3fb418` | Verified via `gh api repos/mshall/kiorly-clinic/commits/5b3fb418`: subject `fix(exports): guard accountant export with SubscriptionAccessGuard EXPORT action (EX-13) [skip ci]`, parent `06eac19e`; patch read for the three files; `compare/5b3fb418...main` reported `identical` at check time (the merge commit was clinic `main` HEAD when checked). |
+| PR #314 checks (`gh pr checks 314`) | `synth-and-build` **pass** 1m17s; `CI test / CI test` **pass** 22m45s; `CI test / CI test` **pass** 17m12s. Read from GitHub; not re-run here. |
+| Round-62 handoff record (W149) | Source for the local verification counts in §D.3 (guard test 5/5; combined node run 18/18; targeted strict tsc exit 0; full tsc 322 pre-existing errors outside touched files; integration test not re-run). Recorded, not re-run in this docs worktree. |
+| `apps/api/src/entitlements/plans-matrix.ts` and `accountant-export.service.ts` at `5b3fb418` | Read via GitHub contents: the accountant-export entry stays `{ kind: "open" }` with the CM10 flag + roles comment; the service keeps its `clinic.accountant_export` flag and role checks (§D.4). |
+| Workspace manifest at this branch (`7c1c108e`) | `_docs/closure-32/CLOSURE32_MANIFEST.json` + `_docs/closure-32/manifest/*.json`: **2,101 rows** = `MERGED` **17** / `NOT_STARTED` **2,084**; **S22-R025** (`Export controls`) `NOT_STARTED`; `deployedBuild` `""` on every row. Not edited by this appendix. |
+| Hosted environments | **Nothing was called, deployed, probed or changed.** No `DEPLOYED_TEST` / `VERIFIED_TEST` / `ACCEPTED` evidence exists. |
+
+### D.2 Merged change — clinic PR #314 `5b3fb418` (EX-13)
+
+| EX | State at `5b3fb418` | Evidence (Clinic paths at `5b3fb418`) | Still open / limits |
+|---|---|---|---|
+| **EX-13** — CM10 accountant export had only `JwtAuthGuard`; no `SubscriptionAccessGuard`/`EXPORT` action | **Fixed in code (merged).** `AccountantExportController` is guarded by `JwtAuthGuard` + `SubscriptionAccessGuard`; the `@Get()` download handler requires `SubscriptionAccessAction.EXPORT`; `ReportsModule` imports `SubscriptionsModule`, which provides and exports `SubscriptionAccessGuard` and `DunningService`. | `apps/api/src/reports/accountant-export.controller.ts:7-9` (imports), `:16` (`@UseGuards(JwtAuthGuard, SubscriptionAccessGuard)`), `:20-21` (`@Get()` + `@RequiresSubscriptionAccess(SubscriptionAccessAction.EXPORT)`); `apps/api/src/reports/reports.module.ts:5` (import `SubscriptionsModule`), `:15` (`imports: [..., SubscriptionsModule]`); `apps/api/src/subscriptions/subscriptions.module.ts:33,35` (providers `DunningService`, `SubscriptionAccessGuard`), `:46-47` (exports both). New test `apps/api/src/reports/accountant-export-guard.node.test.ts` (106 lines, **5 tests**): guard metadata (`:51`: controller `[JwtAuthGuard, SubscriptionAccessGuard]`, handler `EXPORT`, class no metadata); allowed path calls `dunning.assertAccess(tenantId, user, "EXPORT")` (`:61`); denied path propagates a 403 `SUBSCRIPTION_READ_ONLY` `ForbiddenException` (`:67`); no-metadata guard is a no-op (`:81`); `ReportsModule` imports / `SubscriptionsModule` providers+exports wiring (`:92`). | Not hosted/deployed-verified; owner review pending. Deliberately **no** `EntitlementGuard` added (§D.4). The existing `accountant-export.integration.test.ts` was **not re-run** (local DB schema behind — recorded honestly); flag/role behaviour in the service is unchanged (`accountant-export.service.ts:24-26`). |
+
+### D.3 Round-62 verification recorded
+
+- **New guard unit test:** `apps/api/src/reports/accountant-export-guard.node.test.ts` — **5/5** pass (recorded in the round-62 handoff; not re-run in this docs worktree).
+- **Combined node run:** new guard test + `accountant-export.node` + `sb03-dunning.node` + `sc05-tenant-export.node` + `pl04-controller-coverage.node` — **18/18** pass (recorded).
+- **Type check:** targeted strict `tsc` of the touched files **exit 0**; full `tsc` still reports **322 pre-existing errors outside the touched files** (recorded).
+- **Existing integration test:** `accountant-export.integration.test.ts` **not re-run** — local DB schema is behind the merged code (recorded honestly; neither pass nor fail evidence).
+- **Clinic CI on PR #314** (read from GitHub, not re-run here): `synth-and-build` **pass** (1m17s); `CI test` **pass** (22m45s); `CI test` **pass** (17m12s).
+
+### D.4 EntitlementGuard decision — deliberately not added
+
+No `EntitlementGuard` was added by PR #314. `apps/api/src/entitlements/plans-matrix.ts:231` keeps `"reports/accountant-export.controller.ts": { kind: "open" }` with the comment `// CM10: clinic.accountant_export (launch-locked OFF) and the owner/manager/finance roles checked in the service`. The service still gates on `clinic.accountant_export` (`accountant-export.service.ts:12,24`: `requireFeature` when `FeatureFlagsService` is injected) and on role (`:25-26`: tenant owner, or `GROUP_ADMIN` / `CLINIC_ADMIN` / `BRANCH_MANAGER` / `FINANCE_OFFICER`, else 403 `FINANCE_ROLE_REQUIRED`). The round-62 handoff attributes this to the **PL-04 policy** (flag + owner/manager/finance roles in the service); adding an entitlement requirement would be a **separate policy decision**, not part of EX-13. The gate-policy divergence recorded in the §3.8 Subscription/policy bullet and EX-17 therefore remains for owner adjudication.
+
+### D.5 Manifest and status — unchanged
+
+- **EX-13 status after round 62:** fixed in code (merged `5b3fb418`), pending hosted/deployed verification and owner review.
+- **Manifest state read at this branch (`7c1c108e`):** no row in `_docs/closure-32/CLOSURE32_MANIFEST.json` or `_docs/closure-32/manifest/*.json` was edited by this appendix. **S22-R025 (`Export controls`) remains `NOT_STARTED`** — still partial (EX-05, EX-06/EX-07 residuals, EX-10, EX-11, EX-15 residuals, EX-17 etc. remain open per §4/§10/§11). Counts unchanged: **17 `MERGED` / 2,084 `NOT_STARTED`** (2,101 rows); `deployedBuild` `""` on every row.
+- **Repo-merge evidence only:** no deploy, no hosted verification, `deployedBuild` empty. This appendix does not self-close S22-R025 or any other row.
+
+**No manifest row changed:** no row in `_docs/closure-32/CLOSURE32_MANIFEST.json` or `_docs/closure-32/manifest/*.json` was edited by this appendix. Merged code is not hosted verification; this section does not self-close S22-R025 or any other row.
+
+---
+
 *End of deliverable.*
