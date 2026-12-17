@@ -299,3 +299,24 @@
 - **Still no approval.** All 95 listed decisions remain OPEN; no founder, product-owner, DPO/counsel or security sign-off is recorded by this addendum. Manifest unchanged: 2,101 rows `NOT_STARTED`.
 
 *Addendum compiled 17 Dec 2026 by worker W120 (zero-history) in worktree `w120-ledger-r49-52-ledger-r49-52`, branch `swarm/closure32-ledger-r49-52`, base `4d639cd4`. Only this file and `_docs/closure-32/PROGRESS_LEDGER_2026-12-17.md` were edited. Verification: `node --test platform/test/closure32-manifest-integrity.test.ts` → 4 pass / 0 fail.*
+
+---
+
+## ADDENDUM 2 — new OPEN item surfaced since the rounds 49–52 addendum (rounds 53–56; appended 17 Dec 2026)
+
+> **Append-only; new items only.** Sections 0–3 and the rounds 49–52 addendum above (D-01–D-95) are unchanged and are **not renumbered**. This addendum registers **1 additional** decision surfaced by the rounds 53–56 work, labelled **NEW — OPEN**. It is not folded into the §1 summary tables, which remain the round-50 snapshot; the full listed total is now **96** (92 + 3 + 1), all `OPEN`, **none approved**. Manifest effect: none — all 2,101 manifest rows remain `NOT_STARTED`; no row, result, evidence field or denominator is changed by this addendum.
+
+### New decision (NEW — OPEN, none approved)
+
+| ID | Decision (question) | Why it is needed / manifest rows | Options / trade-off → proposed recommendation | Accountable decider | Urgency | Status | Source |
+|---|---|---|---|---|---|---|---|
+| **D-96** | Export download token lifecycle after the revoke API: is owner-initiated revocation of an SC-05 export link sufficient for a reusable 72 h bearer token, or must export download tokens also be one-time and/or session-bound — and does the same model apply to org-backup tokens? | Round 56 Clinic PR #308 added `POST /exports/:id/revoke` + audit for SC-05 export links (per round handoff), and round 53 already added per-download audit and scope isolation. Token reuse for 72 h, single-use and session/user binding are not recorded as changed; plaintext token return/remint on org-backup remains (`EX-15`), and org-backup parity for revoke is not stated. S22-R008, S22-R025, S22-R043, S22-R036; narrows/extends D-95, relates to D-51/D-55. | Owner-initiated revoke is sufficient (document the 72 h reusable-bearer limit) **vs** require one-time/session-bound tokens and extend revoke to org-backup tokens. No recommendation stated in the handoff. | Security lead + product owner | blocks release | **NEW — OPEN** | Round 53–56 handoff (W129, Clinic PR #308 `710ba0b8`; W117, PR #305 `af3de984`); ledger §11.6; relates to D-95 |
+
+### Addendum notes
+
+- **New item only.** No D-01–D-95 row, option, owner, urgency, status or §1 summary count was edited or renumbered. The register's 92-row round-50 count stands; with the two addenda **96** decisions are listed, all `OPEN`.
+- **Relationship to D-95.** D-95 asked whether to keep 72 h reusable bearer tokens with no revoke API or move to single-use/session-bound tokens with revoke and per-download audit. Round 56 adds the revoke API and audit in code per handoff; the question that remains is whether revocation alone is sufficient or one-time/session binding is still required (and whether org-backup tokens follow). D-95 remains open as recorded; D-96 records the post-revoke-API residual and does not replace it.
+- **Source and verification.** Round-56 clinic PRs #308 `710ba0b8` and #309 `749f9cf8` are per the round 53–56 handoff only; the sibling clinic checkout was not opened here and the revoke API was not inspected at a clinic checkout. In-worktree evidence covers the round-53 token scope/per-download audit state (matrix §8) at `af3de984`; later clinic revisions are corroborated only through round 55 by the matrix §10–§11. The round-56 credit-expiry `FOR UPDATE` lock (PR #309) is an engineering reliability fix with no new policy question and is not registered here.
+- **Still no approval.** All 96 listed decisions remain OPEN; no founder, product-owner, DPO/counsel or security sign-off is recorded by this addendum. Manifest unchanged: 2,101 rows `NOT_STARTED`.
+
+*Addendum compiled 17 Dec 2026 by worker W135 (zero-history) in worktree `w135-ledger-r53-56`, branch `swarm/closure32-ledger-r53-56`, base `cdb07bf0`. Only this file and `_docs/closure-32/PROGRESS_LEDGER_2026-12-17.md` were edited. Verification: `node --test platform/test/closure32-manifest-integrity.test.ts` → 4 pass / 0 fail.*
