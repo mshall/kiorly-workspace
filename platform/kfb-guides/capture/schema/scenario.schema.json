@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kfb-guides/capture/scenario",
+  "title": "Capture scenario: resettable, one persona, one task, ordered steps",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "scenarioId", "product", "taskId", "fixtureId", "userKey", "device", "locales", "layouts", "startPath", "steps"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "scenarioId": { "type": "string", "pattern": "^sc\\.[a-z0-9.-]{3,80}$" },
+    "product": { "$ref": "common.schema.json#/$defs/product" },
+    "taskId": { "$ref": "common.schema.json#/$defs/taskId" },
+    "fixtureId": { "type": "string" },
+    "userKey": { "type": "string", "pattern": "^u-[a-z0-9-]{2,40}$" },
+    "device": { "const": "web", "description": "Native scenarios use capture/native, never this harness." },
+    "locales": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/locale" } },
+    "layouts": { "type": "array", "minItems": 1, "items": { "enum": ["desktop", "tablet", "phone", "text-200"] }, "description": "Base layouts; ar adds the -rtl suffix automatically (text-200 stays text-200)." },
+    "startPath": { "type": "string", "pattern": "^/[A-Za-z0-9/_.\\-?=&{}]*$" },
+    "resetBefore": { "type": "boolean", "description": "Call the reset hook before each locale x layout run (default true)." },
+    "visibleAtoms": { "type": "array", "items": { "type": "string" }, "description": "Overrides the atoms derived from the fixture user (rare)." },
+    "steps": {
+      "type": "array", "minItems": 1,
+      "items": { "type": "object", "additionalProperties": false, "required": ["stepId", "sourceView", "capture"], "properties": {
+        "stepId": { "$ref": "common.schema.json#/$defs/stepId" },
+        "sourceView": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "actions": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["type"], "properties": { "type": { "enum": ["click", "fill", "press", "select", "waitFor"] }, "target": { "$ref": "common.schema.json#/$defs/elementId" }, "value": { "type": "string" } } } },
+        "capture": { "type": "object", "additionalProperties": false, "required": ["targetElementId", "annotations", "altText"], "properties": {
+          "targetElementId": { "$ref": "common.schema.json#/$defs/elementId" },
+          "annotations": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["n", "elementId", "caption"], "properties": { "n": { "type": "integer", "minimum": 1 }, "elementId": { "$ref": "common.schema.json#/$defs/elementId" }, "caption": { "type": "object", "description": "Localized captions keyed by locale; every scenario locale is required." } } } },
+          "altText": { "type": "object", "description": "Localized alt text keyed by locale; every scenario locale is required." },
+          "waitFor": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/elementId" } },
+          "expectedControls": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/elementId" } },
+          "allowedControls": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/elementId" }, "description": "When present, any other visible data-kfb-id control fails the frame." },
+          "forbiddenControls": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/elementId" } },
+          "expectedOverlays": { "type": "array", "items": { "type": "string" }, "description": "CSS selectors of overlays that are meant to be open in this frame." },
+          "allowText": { "type": "array", "items": { "type": "string" }, "description": "Regexes removed from the privacy text scan (documented false positives)." }
+        } }
+      } }
+    }
+  }
+}

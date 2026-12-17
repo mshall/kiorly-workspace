@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Demo Clinic</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;background:#f6f7fb;color:#1b2140}
+  header{background:#2c3a8c;color:#fff;padding:16px 24px;font-weight:600}
+  main{padding:24px;max-width:720px}
+  button{font:inherit;padding:10px 16px;border-radius:8px;border:1px solid #2c3a8c;background:#fff;color:#2c3a8c;cursor:pointer}
+  button.primary{background:#2c3a8c;color:#fff}
+  .card{background:#fff;border:1px solid #d9dcea;border-radius:12px;padding:16px;margin:12px 0}
+  .panel{border-top:3px solid #2c3a8c;margin-top:12px;padding-top:12px}
+  .toast{position:fixed;bottom:16px;inset-inline-start:16px;background:#222;color:#fff;padding:10px 14px;border-radius:8px}
+</style>
+</head>
+<body>
+<header data-kfb-id="nav.appointments" id="title"></header>
+<main>
+  <div class="card" data-kfb-id="appointment.card">
+    <div id="who"></div>
+    <div id="when"></div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="primary" data-kfb-id="appointment.reschedule-button" id="resched"></button>
+      <button data-kfb-id="appointment.bulk-button" id="bulk" hidden></button>
+    </div>
+    <div class="panel" id="panel" hidden>
+      <div id="pick"></div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button data-kfb-id="appointment.time-1030" id="t1">10:30</button>
+        <button data-kfb-id="appointment.time-1100" id="t2">11:00</button>
+      </div>
+      <p><button class="primary" data-kfb-id="appointment.save" id="save"></button></p>
+    </div>
+  </div>
+</main>
+<script>
+const T = {
+  en: { title: "Appointments", who: "Layla Demo, check-up", resched: "Reschedule", bulk: "Bulk move", pick: "Choose the new time", save: "Save", saved: "Saved" },
+  ar: { title: "المواعيد", who: "ليلى (تجريبي)، كشف", resched: "نقل الموعد", bulk: "نقل جماعي", pick: "اختر الوقت الجديد", save: "حفظ", saved: "تم الحفظ" },
+  fr: { title: "Rendez-vous", who: "Layla Démo, bilan", resched: "Reporter", bulk: "Déplacement groupé", pick: "Choisissez la nouvelle heure", save: "Enregistrer", saved: "Enregistré" },
+  es: { title: "Citas", who: "Layla Prueba, revisión", resched: "Reprogramar", bulk: "Mover en bloque", pick: "Elija la nueva hora", save: "Guardar", saved: "Guardado" },
+};
+const q = new URLSearchParams(location.search);
+const locale = q.get("kfbLocale") || "en"; const fault = q.get("fault") || "";
+const t = T[locale] || T.en;
+document.documentElement.lang = locale; document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+const $ = (id) => document.getElementById(id);
+$("title").textContent = t.title; $("who").textContent = t.who; $("resched").textContent = t.resched; $("bulk").textContent = t.bulk; $("pick").textContent = t.pick; $("save").textContent = t.save;
+$("when").textContent = new Date().toISOString().slice(0, 10) + " 09:00"; // fixed clock: always the fixture date
+fetch("/__seed").then((r) => r.json()).then((seed) => {
+  const u = seed.fixture.users.find((x) => x.userKey === q.get("kfbUser"));
+  const perms = new Set(u ? u.permissions : []); (u && u.explicitDenials || []).forEach((d) => perms.delete(d));
+  if (!perms.has("appointments.write")) $("resched").hidden = true;
+  if (perms.has("appointments.bulk") || fault === "extra") $("bulk").hidden = false;
+});
+$("resched").onclick = () => { $("panel").hidden = false; };
+$("save").onclick = () => { const d = document.createElement("div"); d.className = "toast"; d.setAttribute("role", "status"); d.textContent = t.saved; document.body.appendChild(d); };
+if (fault === "ext") fetch("https://example.com/x.json").catch(() => {});
+if (fault === "console") console.error("demo failure");
+if (fault === "http") fetch("/missing.json");
+if (fault === "overlay") { const d = document.createElement("div"); d.setAttribute("role", "dialog"); d.textContent = "Cookie notice"; d.style.cssText = "position:fixed;top:60px;inset-inline-end:10px;background:#fff;padding:8px;border:1px solid #999"; document.body.appendChild(d); }
+if (fault === "blank") { document.body.innerHTML = '<div data-kfb-id="appointment.reschedule-button" style="width:200px;height:40px"></div><div data-kfb-id="nav.appointments"></div>'; document.body.style.background = "#fff"; }
+if (fault === "leak") { const p = document.createElement("p"); p.textContent = "Contact sara.real@gmail.com or +20 100 123 4567, api_key=abcd1234efgh"; document.querySelector("main").appendChild(p); }
+if (fault === "qr") { const c = document.createElement("canvas"); c.setAttribute("data-qr", "1"); c.width = 60; c.height = 60; document.querySelector("main").appendChild(c); }
+</script>
+</body>
+</html>

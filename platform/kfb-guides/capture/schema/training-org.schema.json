@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kfb-guides/capture/training-org",
+  "title": "Synthetic training organisation fixture. Fictional names, non-routable contacts, fixed dates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "fixtureId", "seedVersion", "fixedNow", "timezone", "organisation", "users"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "fixtureId": { "type": "string", "pattern": "^fx\\.[a-z0-9.-]{3,60}$" },
+    "seedVersion": { "type": "integer", "minimum": 1 },
+    "fixedNow": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$", "description": "The clock every capture runs at." },
+    "timezone": { "type": "string", "pattern": "^[A-Za-z_]+/[A-Za-z_]+$" },
+    "organisation": {
+      "type": "object", "additionalProperties": false, "required": ["orgId", "name", "market", "plan", "branches"],
+      "properties": {
+        "orgId": { "type": "string", "pattern": "^org-[a-z0-9-]{3,40}$" },
+        "name": { "$ref": "common.schema.json#/$defs/shortText" },
+        "market": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "plan": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{1,40}$" },
+        "branches": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["branchId", "name", "type"], "properties": { "branchId": { "type": "string", "pattern": "^br-[a-z0-9-]{3,40}$" }, "name": { "$ref": "common.schema.json#/$defs/shortText" }, "type": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{1,30}$" } } } }
+      }
+    },
+    "users": {
+      "type": "array", "minItems": 1,
+      "items": { "type": "object", "additionalProperties": false, "required": ["userKey", "displayName", "email", "phone", "branchIds", "permissions"],
+        "properties": {
+          "userKey": { "type": "string", "pattern": "^u-[a-z0-9-]{2,40}$" },
+          "displayName": { "$ref": "common.schema.json#/$defs/shortText" },
+          "email": { "type": "string", "maxLength": 120 },
+          "phone": { "type": "string", "maxLength": 30 },
+          "branchIds": { "type": "array", "items": { "type": "string" } },
+          "permissions": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]*$" } },
+          "customOverrides": { "type": "object", "additionalProperties": false, "properties": { "grant": { "type": "array", "items": { "type": "string" } }, "revoke": { "type": "array", "items": { "type": "string" } } } },
+          "explicitDenials": { "type": "array", "items": { "type": "string" } },
+          "entitlements": { "type": "array", "items": { "type": "string" } },
+          "flags": { "type": "array", "items": { "type": "string" } }
+        } }
+    },
+    "records": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["recordKey", "kind", "label"], "properties": { "recordKey": { "type": "string", "pattern": "^r-[a-z0-9-]{2,40}$" }, "kind": { "type": "string", "maxLength": 40 }, "label": { "$ref": "common.schema.json#/$defs/shortText" }, "fields": { "type": "object" } } }, "description": "Synthetic records (patients, appointments, invoices...). Labels carry a Demo marker." }
+  }
+}

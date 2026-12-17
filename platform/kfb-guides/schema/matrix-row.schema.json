@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kfb-guides/matrix-row",
+  "title": "Feature-to-guide matrix row",
+  "description": "One row per (taskId, device, locale). A matrix file is {schemaVersion:1, product, rows:[...]}.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["rowId", "product", "module", "featureId", "taskId", "route", "actionType", "preconditions", "persona", "permissionPredicate", "plan", "orgBranchConstraints", "featureGates", "dependencies", "device", "locale", "riskTier", "guideId", "stepId", "deepLink", "screenshotIds", "contentOwner", "sourceVersion", "lastVerifiedResult", "status"],
+  "properties": {
+    "rowId": { "type": "string", "pattern": "^[A-Za-z0-9.:_-]+\\|(web|ios|android)\\|(ar|en|fr|es)$", "description": "<taskId>|<device>|<locale>" },
+    "product": { "$ref": "common.schema.json#/$defs/product" },
+    "module": { "$ref": "common.schema.json#/$defs/shortText" },
+    "featureId": { "$ref": "common.schema.json#/$defs/featureId" },
+    "taskId": { "$ref": "common.schema.json#/$defs/taskId" },
+    "route": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "value"],
+      "properties": {
+        "kind": { "enum": ["route", "screen", "sheet", "state"] },
+        "value": { "type": "string", "minLength": 1, "maxLength": 200, "description": "Route template (/patients/:patientId), native screen name, or sheet/state name." },
+        "state": { "type": "string", "maxLength": 120, "description": "Optional UI state (for example edit-mode, empty-list)." }
+      }
+    },
+    "actionType": { "enum": ["view", "create", "edit", "delete", "approve", "submit", "print", "export", "configure", "scan", "pay", "refund", "cancel", "search", "navigate", "other"] },
+    "preconditions": {
+      "type": "array",
+      "items": { "type": "object", "additionalProperties": false, "required": ["id", "summary"], "properties": { "id": { "type": "string", "pattern": "^pc-[a-z0-9-]+$" }, "predicate": { "$ref": "common.schema.json#/$defs/predicate" }, "summary": { "$ref": "common.schema.json#/$defs/shortText" } } }
+    },
+    "persona": { "type": "string", "pattern": "^persona:[a-z0-9-]{2,40}$", "description": "Descriptive audience label only. Never an authorization input." },
+    "permissionPredicate": { "$ref": "common.schema.json#/$defs/predicate", "description": "Expression over real permission / entitlement / flag keys. Role names are rejected." },
+    "plan": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^(\\*|[a-z][a-z0-9_-]{1,40})$" }, "description": "Plan keys that include the feature, or ['*']." },
+    "orgBranchConstraints": {
+      "type": "object", "additionalProperties": false, "required": ["scope"],
+      "properties": {
+        "scope": { "enum": ["org", "branch", "either"] },
+        "requiresMultiBranch": { "type": "boolean" },
+        "marketAllow": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}$" } },
+        "branchTypes": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{1,30}$" } }
+      }
+    },
+    "featureGates": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{2,80}$" }, "description": "Feature-flag keys that must be ON." },
+    "dependencies": { "type": "array", "items": { "type": "string", "pattern": "^(module|ent|task):[A-Za-z0-9_.:-]{2,80}$" }, "description": "Other modules, entitlements or tasks that must be enabled / done first." },
+    "device": { "$ref": "common.schema.json#/$defs/device" },
+    "locale": { "$ref": "common.schema.json#/$defs/locale" },
+    "riskTier": { "enum": ["low", "medium", "high", "critical"], "description": "low=read/navigate, medium=edits own data, high=money/clinical record/approvals, critical=irreversible or regulated." },
+    "guideId": { "$ref": "common.schema.json#/$defs/guideId" },
+    "stepId": { "$ref": "common.schema.json#/$defs/stepId", "description": "The step in the guide where the feature's own action happens." },
+    "deepLink": { "oneOf": [{ "$ref": "common.schema.json#/$defs/deepLink" }, { "type": "null" }] },
+    "screenshotIds": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/screenshotId" } },
+    "contentOwner": { "$ref": "common.schema.json#/$defs/teamId" },
+    "sourceVersion": {
+      "type": "object", "additionalProperties": false, "required": ["appVersion", "gitSha"],
+      "properties": { "appVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([-+][A-Za-z0-9.-]+)?$" }, "gitSha": { "$ref": "common.schema.json#/$defs/gitSha" }, "sourceHashes": { "type": "object", "additionalProperties": { "$ref": "common.schema.json#/$defs/sha256" }, "description": "Hashes of ui | permission | translation | workflow sources that drive invalidation." } }
+    },
+    "lastVerifiedResult": {
+      "type": "object", "additionalProperties": false, "required": ["result", "evidenceLabel"],
+      "properties": {
+        "result": { "enum": ["PASS", "FAIL", "BLOCKED", "NOT_RUN"] },
+        "evidenceLabel": { "$ref": "common.schema.json#/$defs/evidenceLabel" },
+        "verifiedAt": { "$ref": "common.schema.json#/$defs/isoDate" },
+        "runId": { "type": "string", "pattern": "^[A-Za-z0-9._-]{3,80}$" },
+        "blockedReason": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "status": { "enum": ["AVAILABLE", "PLANNED_PRIVATE", "DISABLED"] },
+    "reviewStatus": { "enum": ["MACHINE_DRAFT", "NEEDS_NATIVE_REVIEW", "NATIVE_REVIEWED"], "description": "Translation review state of the guide text for this locale. NATIVE_REVIEWED needs an approval record." },
+    "naJustification": { "type": "string", "minLength": 20, "maxLength": 400, "description": "Only when the task genuinely does not exist on this device. Counted as justified-N/A, never as covered." }
+  }
+}

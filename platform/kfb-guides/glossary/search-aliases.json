@@ -1,0 +1,25 @@
+{
+  "schema": "kiorly.kfb.search-aliases/1",
+  "recordedAt": "2026-12-17",
+  "status": "MACHINE_DRAFT_NOT_NATIVE_REVIEWED",
+  "rules": [
+    "Queries and aliases are normalised with normalizeQuery() (delivery/filter.ts) before comparison: Arabic diacritics and tatweel removed; alef forms (أ إ آ) fold to ا; ى to ي; ة to ه; ؤ to و; ئ to ي; Arabic-Indic digits to ASCII; Latin accents stripped (é e, ñ n); lower case; punctuation to space.",
+    "An alias maps what people type to the canonical words the guides use. Write aliases in their natural spelling; do not pre-normalise them.",
+    "Egyptian colloquial phrases are aliases only. They are never shown as titles.",
+    "Aliases never bypass authorization: search runs on the already-filtered guides (DELIVERY.md section 5).",
+    "Every alias list is per locale; a Franco-Arabic (Latin letters) form is added only when seen in real feedback."
+  ],
+  "aliases": [
+    { "id": "reschedule", "locale": "ar", "canonical": ["نقل", "تغيير الموعد", "معاد"], "variants": ["أغيّر معاد", "اغير معاد", "اغير الميعاد", "غيّر الميعاد", "تغيير الميعاد", "تأجيل موعد", "اأجل الحجز", "نقل الحجز", "ميعاد جديد"] },
+    { "id": "issue-invoice", "locale": "ar", "canonical": ["فاتورة", "إصدار فاتورة"], "variants": ["أطلع فاتورة", "اطلع فاتورة", "اعمل فاتورة", "عمل فاتورة", "طلع فاتوره", "انشاء فاتورة", "إنشاء فاتورة"] },
+    { "id": "cancel-appointment", "locale": "ar", "canonical": ["إلغاء الموعد"], "variants": ["الغي الحجز", "ألغي الميعاد", "كنسل الحجز", "امسح الموعد"] },
+    { "id": "receipt", "locale": "ar", "canonical": ["إيصال"], "variants": ["ايصال", "وصل", "وصل دفع", "ايصال دفع"] },
+    { "id": "add-patient", "locale": "ar", "canonical": ["تسجيل مريض", "إضافة مريض"], "variants": ["اسجل مريض", "اضيف مريض", "مريض جديد", "عاوز اسجل مريض"] },
+    { "id": "reschedule", "locale": "en", "canonical": ["reschedule", "move appointment"], "variants": ["change appointment time", "change booking", "move booking", "postpone appointment"] },
+    { "id": "issue-invoice", "locale": "en", "canonical": ["issue invoice", "create invoice"], "variants": ["make a bill", "generate invoice", "bill a patient"] },
+    { "id": "reschedule", "locale": "fr", "canonical": ["déplacer le rendez-vous", "reporter"], "variants": ["decaler un rdv", "changer l'heure du rendez-vous", "deplacer rendez vous", "reporter rdv", "modifier rendez-vous"] },
+    { "id": "issue-invoice", "locale": "fr", "canonical": ["émettre une facture", "facture"], "variants": ["creer une facture", "faire une facture", "generer facture", "emettre facture"] },
+    { "id": "reschedule", "locale": "es", "canonical": ["cambiar la cita", "reprogramar"], "variants": ["reagendar cita", "mover cita", "cambiar hora de la cita", "posponer cita"] },
+    { "id": "issue-invoice", "locale": "es", "canonical": ["emitir factura", "factura"], "variants": ["hacer una factura", "generar factura", "crear factura", "facturar"] }
+  ]
+}

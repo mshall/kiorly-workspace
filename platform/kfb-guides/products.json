@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "note": "Products in scope of the KFB visual guides programme. Devices are the surfaces the product ships.",
+  "products": [
+    { "product": "clinic", "devices": ["web", "ios", "android"] },
+    { "product": "nurse", "devices": ["web", "ios", "android"] },
+    { "product": "physio", "devices": ["web", "ios", "android"] },
+    { "product": "dental", "devices": ["web", "ios", "android"] },
+    { "product": "pharmacy", "devices": ["web", "ios", "android"] },
+    { "product": "lab", "devices": ["web", "ios", "android"] },
+    { "product": "radiology", "devices": ["web", "ios", "android"] },
+    { "product": "account", "devices": ["web", "ios", "android"] },
+    { "product": "business-mobile", "devices": ["ios", "android"] }
+  ]
+}

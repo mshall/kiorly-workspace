@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kfb-guides/screenshot-manifest",
+  "title": "Screenshot manifest: {schemaVersion:1, product, records:[...]} one record per image",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["screenshotId", "product", "taskId", "stepId", "locale", "platform", "layout", "visibilitySignature", "build", "scenario", "sourceView", "targetLocator", "dimensions", "altText", "annotations", "checksum", "lastVerification", "file"],
+  "properties": {
+    "screenshotId": { "$ref": "common.schema.json#/$defs/screenshotId" },
+    "product": { "$ref": "common.schema.json#/$defs/product" },
+    "taskId": { "$ref": "common.schema.json#/$defs/taskId" },
+    "stepId": { "$ref": "common.schema.json#/$defs/stepId" },
+    "locale": { "$ref": "common.schema.json#/$defs/locale" },
+    "platform": {
+      "type": "object", "additionalProperties": false, "required": ["device", "captureKind"],
+      "properties": {
+        "device": { "$ref": "common.schema.json#/$defs/device" },
+        "captureKind": { "enum": ["web-browser", "native-simulator", "native-emulator", "native-device"], "description": "Web screenshots resized to phone width are web-browser and NEVER count as native evidence for ios/android." },
+        "os": { "type": "string", "maxLength": 40 },
+        "deviceModel": { "type": "string", "maxLength": 60 }
+      }
+    },
+    "layout": { "enum": ["desktop", "tablet", "phone", "phone-rtl", "desktop-rtl", "tablet-rtl", "text-200"], "description": "Layout bucket; RTL for ar." },
+    "visibilitySignature": { "type": "string", "pattern": "^vs:[a-f0-9]{16}$", "description": "Hash of the sorted permission/entitlement/flag/plan/state atoms under which the frame was captured, so a frame is only served to a context with the same visible controls." },
+    "build": { "type": "object", "additionalProperties": false, "required": ["appVersion", "gitSha"], "properties": { "appVersion": { "type": "string" }, "gitSha": { "$ref": "common.schema.json#/$defs/gitSha" }, "sourceHashes": { "type": "object", "additionalProperties": { "$ref": "common.schema.json#/$defs/sha256" } } } },
+    "scenario": { "type": "string", "pattern": "^sc\\.[a-z0-9.-]{3,80}$" },
+    "sourceView": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "targetLocator": { "type": "object", "additionalProperties": false, "required": ["elementId"], "properties": { "elementId": { "$ref": "common.schema.json#/$defs/elementId" }, "role": { "type": "string" }, "name": { "type": "string" } } },
+    "dimensions": { "type": "object", "additionalProperties": false, "required": ["width", "height", "deviceScaleFactor"], "properties": { "width": { "type": "integer", "minimum": 200 }, "height": { "type": "integer", "minimum": 200 }, "deviceScaleFactor": { "type": "number", "minimum": 1 } } },
+    "altText": { "$ref": "common.schema.json#/$defs/text", "description": "Describes the screen content and the step's target, not 'screenshot of'." },
+    "annotations": {
+      "type": "array", "minItems": 1,
+      "items": { "type": "object", "additionalProperties": false, "required": ["n", "elementId", "caption", "bbox"], "properties": {
+        "n": { "type": "integer", "minimum": 1 },
+        "elementId": { "$ref": "common.schema.json#/$defs/elementId" },
+        "caption": { "$ref": "common.schema.json#/$defs/shortText", "description": "Localized; the same text appears in the article, so callouts are never the only carrier." },
+        "bbox": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number", "minimum": 0 }, "description": "[x, y, w, h] in image pixels." }
+      } }
+    },
+    "file": { "type": "string", "pattern": "^(?!/)(?!.*\\.\\.)[A-Za-z0-9._/-]+\\.(png|webp)$", "description": "Repo-relative; never absolute, never a URL." },
+    "checksum": { "$ref": "common.schema.json#/$defs/sha256" },
+    "lastVerification": {
+      "type": "object", "additionalProperties": false, "required": ["result", "evidenceLabel", "checks"],
+      "properties": {
+        "result": { "enum": ["PASS", "FAIL", "BLOCKED", "NOT_RUN"] },
+        "evidenceLabel": { "$ref": "common.schema.json#/$defs/evidenceLabel" },
+        "verifiedAt": { "$ref": "common.schema.json#/$defs/isoDate" },
+        "checks": { "type": "object", "additionalProperties": { "enum": ["pass", "fail", "skipped"] }, "description": "e.g. noConsoleErrors, noRequestErrors, noBlankRegion, noStaleOverlay, targetPresent, noUnexpectedControls, privacyScan, fontsReady." }
+      }
+    },
+    "approval": { "type": "object", "additionalProperties": false, "properties": { "approvedAt": { "$ref": "common.schema.json#/$defs/isoDate" }, "approvalRef": { "type": "string", "pattern": "^approval:[A-Za-z0-9._-]{3,80}$" } } },
+    "invalidated": { "type": "object", "additionalProperties": false, "properties": { "reason": { "enum": ["ui", "permission", "translation", "workflow", "build", "manual"] }, "at": { "$ref": "common.schema.json#/$defs/isoDate" } } }
+  }
+}

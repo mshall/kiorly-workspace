@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "guideId": "g.clinic.appointment-booking.reschedule",
+  "taskId": "CLN.APPOINTMENT-BOOKING:reschedule",
+  "featureId": "CLN.APPOINTMENT-BOOKING",
+  "product": "clinic",
+  "locale": "ar",
+  "devices": [
+    "web",
+    "ios"
+  ],
+  "reviewStatus": "NEEDS_NATIVE_REVIEW",
+  "outcome": {
+    "title": "نقل معاد المريض إلى وقت جديد",
+    "purpose": "استخدم هذا الدليل لما المريض يطلب معاد تاني.",
+    "who": "موظفو الاستقبال الذين يديرون الجدول.",
+    "canDo": [
+      "اختيار تاريخ ووقت جديدين",
+      "حفظ التغيير"
+    ],
+    "expectedResult": "يظهر الموعد في الوقت الجديد."
+  },
+  "start": {
+    "breadcrumb": [
+      "المواعيد",
+      "التقويم"
+    ],
+    "openShortcut": {
+      "deepLink": "/appointments/{appointmentId}",
+      "requires": "perm:appointments.write"
+    },
+    "mobileAlternative": "أكمل على الكمبيوتر للتغييرات الكبيرة.",
+    "desktopOnlyHandoff": "أكمل على الكمبيوتر للتغييرات الكبيرة."
+  },
+  "prerequisites": [
+    {
+      "id": "pc-appointment-open",
+      "text": "لا شيء يتغير بعد.",
+      "unmetState": "يُحجز الموعد حتى تحفظ."
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "s01",
+      "action": "افتح الموعد من التقويم.",
+      "exactLabel": "فتح",
+      "imageRefs": [
+        {
+          "screenshotId": "ss.clinic.appointment-booking.reschedule.s01.web.ar.desktop-rtl",
+          "device": "web",
+          "calloutIds": [
+            1
+          ]
+        },
+        {
+          "screenshotId": "ss.clinic.appointment-booking.reschedule.s01.ios.ar.phone-rtl",
+          "device": "ios",
+          "calloutIds": [
+            1
+          ]
+        }
+      ],
+      "requirement": "mandatory",
+      "whatChanges": "لا شيء يتغير بعد.",
+      "recognise": "تظهر لوحة جانبية."
+    },
+    {
+      "stepId": "s02",
+      "action": "اختر الوقت الجديد.",
+      "exactLabel": "الوقت الجديد",
+      "imageRefs": [
+        {
+          "screenshotId": "ss.clinic.appointment-booking.reschedule.s02.web.ar.desktop-rtl",
+          "device": "web",
+          "calloutIds": [
+            1
+          ]
+        },
+        {
+          "screenshotId": "ss.clinic.appointment-booking.reschedule.s02.ios.ar.phone-rtl",
+          "device": "ios",
+          "calloutIds": [
+            1
+          ]
+        }
+      ],
+      "enter": "اختر الوقت الجديد.",
+      "requirement": "mandatory",
+      "example": "10:30",
+      "whatChanges": "يُحجز الموعد حتى تحفظ.",
+      "recognise": "يتم تمييز الوقت الجديد.",
+      "shortcut": {
+        "keyboard": "Enter"
+      }
+    },
+    {
+      "stepId": "s03",
+      "visibleWhen": "device:web && perm:appointments.bulk",
+      "action": "افتح الموعد من التقويم.",
+      "exactLabel": "فتح",
+      "imageRefs": [
+        {
+          "screenshotId": "ss.clinic.appointment-booking.reschedule.s03.web.ar.desktop-rtl",
+          "device": "web",
+          "calloutIds": [
+            1
+          ]
+        }
+      ],
+      "requirement": "optional",
+      "whatChanges": "لا شيء يتغير بعد.",
+      "recognise": "تظهر لوحة جانبية."
+    }
+  ],
+  "branches": [
+    {
+      "branchId": "b-read-only",
+      "kind": "readOnly",
+      "visibleWhen": "!perm:appointments.write",
+      "title": "فتح",
+      "body": "لا شيء يتغير بعد.",
+      "stepIds": [
+        "s01"
+      ]
+    }
+  ],
+  "confirmation": {
+    "text": "يعرض التقويم الموعد في الوقت الجديد.",
+    "verifyAt": {
+      "breadcrumb": [
+        "المواعيد",
+        "التقويم"
+      ]
+    }
+  },
+  "recovery": {
+    "actions": [
+      {
+        "kind": "cancel",
+        "text": "ألغِ الموعد بدلاً من ذلك.",
+        "supportedTaskId": "CLN.APPOINTMENT-BOOKING:cancel"
+      },
+      {
+        "kind": "escalate",
+        "text": "لا شيء يتغير بعد.",
+        "escalateTo": "المواعيد"
+      }
+    ]
+  },
+  "errors": [
+    {
+      "errorId": "e-slot-taken",
+      "whatYouSee": "الموعد لم يعد متاحاً",
+      "likelyReason": "حجزه شخص آخر قبلك.",
+      "safeNextStep": "اختر وقتاً آخر."
+    }
+  ],
+  "closing": {
+    "related": [],
+    "faq": [
+      {
+        "q": "هل يتم إشعار المريض؟",
+        "a": "فقط إذا كانت الرسائل مفعّلة في عيادتك."
+      }
+    ],
+    "accessibilityAlternative": "استخدم Tab للوصول إلى قائمة الأوقات وEnter للاختيار.",
+    "lastVerifiedVersion": "1.0.0",
+    "feedback": {
+      "enabled": true,
+      "channelKey": "guides.feedback"
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kfb-guides/coverage-report",
+  "title": "Coverage report. Denominators come from the product inventory only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "generatedAt",
+    "gate",
+    "cells",
+    "totals"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "generatedAt": {
+      "$ref": "common.schema.json#/$defs/isoDate"
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "passed",
+        "reasons"
+      ],
+      "properties": {
+        "passed": {
+          "type": "boolean"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "product",
+          "locale",
+          "surface",
+          "denominator",
+          "covered",
+          "failed",
+          "blocked",
+          "justifiedNA",
+          "missing"
+        ],
+        "properties": {
+          "product": {
+            "$ref": "common.schema.json#/$defs/product"
+          },
+          "locale": {
+            "$ref": "common.schema.json#/$defs/locale"
+          },
+          "surface": {
+            "$ref": "common.schema.json#/$defs/device"
+          },
+          "denominator": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Inventory tasks on this surface x locale that are AVAILABLE and not justified N/A, plus the N/A ones (total = covered+failed+blocked+justifiedNA+missing)."
+          },
+          "covered": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "failed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "blocked": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "justifiedNA": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "missing": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "uncoveredTaskIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "denominator",
+        "covered",
+        "failed",
+        "blocked",
+        "justifiedNA",
+        "missing"
+      ],
+      "properties": {
+        "denominator": {
+          "type": "integer"
+        },
+        "covered": {
+          "type": "integer"
+        },
+        "failed": {
+          "type": "integer"
+        },
+        "blocked": {
+          "type": "integer"
+        },
+        "justifiedNA": {
+          "type": "integer"
+        },
+        "missing": {
+          "type": "integer"
+        }
+      }
+    },
+    "orphans": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Matrix rows / guides whose task is not in the inventory (cannot raise coverage)."
+    },
+    "excluded": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Inventory tasks that are PLANNED_PRIVATE or DISABLED: not in the denominator, and they must not be delivered."
+    }
+  }
+}
