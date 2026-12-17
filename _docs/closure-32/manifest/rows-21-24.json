@@ -1621,7 +1621,7 @@
     "title": "Consent",
     "requirement": "Enforce consent.",
     "predecessorIds": [],
-    "currentBehavior": "Unverified (NOT_STARTED): current behavior for Consent has not been recorded yet; inspect during S22 discovery.",
+    "currentBehavior": "MERGED (code + recorded tests; kiorly-clinic PR #310 5c3443b9 adds the ps-04 Passport consent-center suites; the Clinic consent-policy gates that also satisfy the assertion were already on main — SC-03 consent policy from 48ce54f4 and E19 parity from 3e0a59bd — and all cited files are present at main c7edd81d): consent is enforced in merged code and tests. (1) SC-03: ConsentPolicyService.require reads the persisted PatientConsent row and denies a missing/denied purpose with ForbiddenException carrying PATIENT_CONSENT_*_REQUIRED; AiGatewayService.chatCompletion calls consent.require(..., AI_PROCESSING) before any LLM call. apps/api/src/compliance/sc03-consent-policy.integration.test.ts 'AI gateway blocks LLM when AI_PROCESSING consent is missing' rejects with errorCode PATIENT_CONSENT_AI_REQUIRED, then calls consent.capture(tenantId, patientId, AI_PROCESSING, { granted: true, source: 'test' }) and the same chatCompletion returns ok; 'marketplace require blocks without MARKETPLACE_SHARING' rejects before capture and resolves after a granted capture. (2) apps/api/src/compliance/e19-consent-parity.integration.test.ts pins 'absent consent denies' = DENY and 'grant allows' = ALLOW across 7 grant/revoke scenarios and all 5 record-share scopes (incl. PRESCRIPTIONS eRx/Rx hand-off and RADIOLOGY_REFERRALS) against the E19 engine; it records 4 known Clinic/engine divergences (D1 hasActiveConsent ignores tenant, D2 no expiry, D3 re-grant overwrites, D4 legacy DATA_PROCESSING row accepted). (3) PR #310 apps/api/src/passport-consent/passport-consent.node.test.ts (P20 consent engine: 'allows exactly the granted resource...'; 'another organisation, a revoked, an expired and a consumed grant all deny') and passport-consent.integration.test.ts ('reference journey...': evaluate denies with no grant, allows after the patient records an APPROVE grant, and denies after revoke/expiry; reception denied by role ceiling); the Passport consent center is behind launch-locked flag clinic.passport_consent_v1 (OFF). (4) workspace platform/test/reference-engines.test.ts 'E19 consent: purpose-bound, expires, revocation immediate, absent means deny' asserts check(q).allowed === false with no grant, true after grant(...), and false for wrong purpose/scope/tenant or after expiry/revocation. Test sources read at main c7edd81d / PR #310 5c3443b9; clinic DB suites not executed here; the workspace engine test passed 13/13 in this worktree; not hosted-verified.",
     "persona": "Security and privacy lead",
     "capability": "access-control-and-privacy",
     "channel": "application",
@@ -1630,16 +1630,22 @@
     "dependency": "S16 identity and consent; S20 architecture baseline; S22 data flow and permission matrix",
     "owner": "lead",
     "repoPath": "platform/engines",
-    "reproduction": "Inspect platform/engines for Consent and record the observed behavior; no closure-32 test or evidence exists yet.",
+    "reproduction": "Code + test evidence: run node --test platform/test/reference-engines.test.ts in this workspace (13 pass / 0 fail at this worktree, incl. E19). Clinic DB suites need Postgres: read/run apps/api/src/compliance/sc03-consent-policy.integration.test.ts, apps/api/src/compliance/e19-consent-parity.integration.test.ts, apps/api/src/passport-consent/passport-consent.node.test.ts and passport-consent.integration.test.ts at kiorly-clinic main c7edd81d / PR #310 5c3443b9. Implementation: apps/api/src/compliance/consent-policy.service.ts, apps/api/src/providers/ai/ai-gateway.service.ts, apps/api/src/passport-consent/consent-engine.core.ts, passport-consent.service.ts; workspace engine platform/engines/consent.ts. No hosted run or deployed build is claimed.",
     "acceptanceAssertion": "An operation requiring consent is denied without consent and allowed with recorded consent in a test.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/passport-consent/passport-consent.node.test.ts",
+      "apps/api/src/passport-consent/passport-consent.integration.test.ts",
+      "apps/api/src/compliance/sc03-consent-policy.integration.test.ts",
+      "apps/api/src/compliance/e19-consent-parity.integration.test.ts",
+      "platform/test/reference-engines.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "310",
+    "sha": "5c3443b9219ae189404243909383a2c5bb6f5f26",
     "deployedBuild": "",
     "rollback": "Revert the security/privacy change to the prior build and re-run allowed/denied tests; no production data mutation.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify: Consent."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification pending; owner/security adjudication pending. Residuals: the Passport consent center (#310) is launch-locked OFF (flag clinic.passport_consent_v1, founder gate pending) and its suites were not executed here; the clinic DB integration suites were read at merged SHAs and not run in this worktree. Known consent parity divergences D1-D4 remain (hasActiveConsent ignores tenant, no expiry, re-grant overwrites, legacy DATA_PROCESSING row accepted); consent wording/notice counsel-DPO review and withdrawal across every downstream copy remain open. MERGED is code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S22-R027",
