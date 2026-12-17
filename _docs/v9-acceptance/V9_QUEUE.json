@@ -192,6 +192,32 @@
       "queueOrderNote": "Founder-authorised parallel programme (16 Dec 2026): listed here only to keep one ordered list. It does not wait for V6-V19 or POST_V19, and none of them waits for it. No scheduler exists.",
       "evidence": "_docs/i18n-fr-es/README.md",
       "contract": "@kiorly/contracts/i18n 1.90.0 (kiorly-contracts PR #16, merge 426f972891902651d943b522792046c779d764ea)"
+    },
+    {
+      "position": 14,
+      "id": "KIORLY_CLOSURE_32",
+      "title": "KIORLY | ENTERPRISE SIMPLIFICATION, OPERATIONAL EXCELLENCE AND COMMERCIAL VALIDATION — 32 sections",
+      "status": "QUEUED_AFTER_POST_V19",
+      "started": true,
+      "dependsOn": [
+        "V6",
+        "V7",
+        "V8",
+        "V9",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15-V16",
+        "V17-V19",
+        "POST_V19_ENTERPRISE_CLOSURE"
+      ],
+      "phase": "INTAKE_AND_MANIFEST_AUTHORING",
+      "evidence": "_docs/closure-32/KIORLY_CLOSURE_32_PROMPT.txt",
+      "queueEntry": "_docs/closure-32/CLOSURE32_QUEUE_ENTRY.md",
+      "sha256": "fe0a494df3fd4d5e2f915d43f6728325d8aca1c8e198764341dd72c31e95f0b6",
+      "intake": "_docs/closure-32/KIORLY_CLOSURE_32_INTAKE.json"
     }
   ],
   "rule": "Do not begin V9 edits, branches, schema changes, test deployments or merges while V6, V7 or V8 is still executing. Read the prior final handovers, release manifests and unresolved lists first. External blockers from a prior run stay open. V10 depends on all four (V6, V7, V8, V9) and must not start until all have concluded; V9 remains queued behind V6-V8. V11 depends on all five (V6-V10) and may not start until all have concluded. V12 depends on all six (V6-V11) and may not start until all have concluded. V13 depends on all seven (V6-V12) and may not start until all have concluded. V14 depends on all eight (V6-V13) and may not start until all have concluded. V15-V16 depends on all nine (V6-V14) and may not start until all have concluded. V17-V19 depends on all prior entries (V6-V16) and may not start until they have concluded. POST_V19_ENTERPRISE_CLOSURE (position 12) depends on all prior entries (V6-V17-V19) and on the Migration Hub streams (MH-PARENT-2026-12-16, then MH-SUP01); do not start it until those handovers are terminal. It is enqueued only - no scheduler exists; resume from its queue entry.",
