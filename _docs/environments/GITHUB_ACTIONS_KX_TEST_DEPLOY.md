@@ -1,12 +1,12 @@
 # GitHub Actions: CI/CD map for every live AWS surface
 
-GitHub is the deployer. Agents push to `main`; Actions build, push images, sync static, and release. Do not sit in laptop `docker build` / `deploy.sh` polls.
+GitHub is the deployer. Agents push to `main`; Actions build, push images, sync static, and release. Do not sit in laptop `docker build` / `deploy.sh` polls. Clinic is the exception: `Deploy to AWS` is manual `workflow_dispatch` only since Clinic PR #286 (`a56f434f`) — a push to Clinic `main` does NOT deploy.
 
 ## Live surfaces → owning workflow
 
 | AWS surface (today) | Repo | Trigger | Workflow | Artefacts |
 |---|---|---|---|---|
-| **Live Clinic** App Runner + SPA (Dr Ahmed Shall) | `clinics-management` | push `main` | **Deploy to AWS** | CDK / App Runner / S3+CF (path-scoped). Dual: **Deploy to AWS (Kiorly)** on `kiorex` |
+| **Live Clinic** App Runner + SPA (Dr Ahmed Shall) | `clinics-management` | manual `workflow_dispatch` only (no push; #286) | **Deploy to AWS** | CDK / App Runner / S3+CF (path-scoped). Live pilot only — no isolated TEST Clinic. Dual: **Deploy to AWS (Kiorly)** on `kiorex` |
 | Platform API + jobs (`api.test.kiorex.com`) | `kiorex-platform` | CI green on `main` | **Deploy to kx-test** | ECR `kx-test/platform:<sha>` → host release |
 | Patient web (`test.kiorex.com`) | `kiorex-platform` | same | **Deploy to kx-test** | S3 `kx-test-site-kiorex-marketplace-…` + CF `E2LL663XIANQEF` |
 | Ops admin (`admin.test.kiorex.com`, `admin.test.kiorly.com`) | `kiorex-platform` | same | **Deploy to kx-test** | S3 kiorex-admin + kiorly-admin buckets |
@@ -51,7 +51,7 @@ The role trust must allow both classic (`repo:mshall/<repo>:*`) and custom (`rep
 
 | Repo | Workflow on `main` | OIDC assume | Auto path (CI → Deploy) | Notes |
 |---|---|---|---|---|
-| `clinics-management` | **Deploy to AWS** | OK (live) | push `main` (omit `[skip ci]`) | Live App Runner tip `9e78f9f1` (CAS); success `47736625665`. Pre-push skips local `ci:test` |
+| `clinics-management` | **Deploy to AWS** | OK (live) | manual `workflow_dispatch` only (#286; push to `main` does NOT deploy) | Live App Runner tip `9e78f9f1` (CAS); success `47736625665` (7 Dec, before #286). No isolated TEST Clinic. Pre-push skips local `ci:test` |
 | `kiorex-platform` | **Deploy to kx-test** on `main` (`b613f856`) | OK | after `ci` green on `main` | Prior Deploy `47742930076` (`6fe67dfd`); W2 tip Deploy follows main ci |
 | `kiorex-account` | **Deploy to kx-test** | OK | blocked: dark axe on IdP/register | Full release success `47700525766` (dispatch) |
 | `kiorly-pharmacy` | **Deploy to kx-test** | OK | after `CI` green | Adapter tip Deploy `47836353446` success |
@@ -67,8 +67,8 @@ IAM trust includes classic `repo:mshall/<repo>:*` **and** custom-claim `repo:msh
 
 - Prefer **push to `main`** and let Actions CI + deploy; link the run, do not poll for tens of minutes in chat.
 - Do **not** run a full local Orthanc / Playwright / private-stack e2e / `deploy.sh` as a default push tax on Pharmacy, Lab, Radiology, Dental, Platform, or Account — GitHub already runs those suites. Optional laptop mirror only when debugging a red Actions job (Dental: `npm run ci:test`).
-- `[skip ci]` / `[ci skip]` skips CI and therefore skips auto Deploy to kx-test.
-- Live Clinic remains Clinic-only (**Deploy to AWS**); never point kx-test workflows at Dr Ahmed Shall App Runner.
+- `[skip ci]` / `[ci skip]` skips CI and therefore skips auto Deploy to kx-test. It is not a Clinic deploy control: Clinic's `Deploy to AWS` has no `push` trigger since #286 and runs only by manual `workflow_dispatch`.
+- Live Clinic remains Clinic-only (**Deploy to AWS**, manual `workflow_dispatch` only since #286 — a push to `main` does not deploy; there is no isolated TEST Clinic, so a dispatch targets the live pilot); never point kx-test workflows at Dr Ahmed Shall App Runner.
 - Seed stays incremental; releases only flip image tags / static assets.
 - If Deploy is **skipped**, product CI on `main` failed — fix CI first, or use **workflow_dispatch** for an intentional release.
 - Deploy concurrency uses `cancel-in-progress: false` so a skipped `workflow_run` after red CI does not cancel an in-flight dispatch/release.

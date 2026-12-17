@@ -421,7 +421,7 @@ flowchart TB
 | **kx-test** | AWS test plane; the live Clinic exists here | EXISTS (one real organisation, rest synthetic) |
 | kx-pilot, kx-pro | real customers, one shared prod data plane | NOT PROVISIONED; Egypt on Huawei is **UNVERIFIED** (account, region services, residency, counsel) |
 
-Rules: no deploy, no `tofu apply` and no paid resource without the founder; every Clinic `main` push carries `[skip ci]` unless a deploy is intended.
+Rules: no deploy, no `tofu apply` and no paid resource without the founder; Clinic deploy is manual `workflow_dispatch` only since Clinic PR #286 — a push to `main` does NOT deploy and there is no isolated TEST Clinic.
 
 ---
 

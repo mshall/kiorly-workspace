@@ -39,7 +39,7 @@ Shared packages (contracts, erx-core, patient-identity, pay-contract, engines) a
 
 | Product | Repository | Status (1 Dec 2026) |
 |---|---|---|
-| Kiorly Clinic (+ Nurse edition) | `clinics-management` | BUILT. **Live on AWS** at commit `aa197ff5` for one real pilot organisation; its data is never touched by development. Deploys on every push to `main`. |
+| Kiorly Clinic (+ Nurse edition) | `clinics-management` | BUILT. **Live on AWS** at commit `aa197ff5` for one real pilot organisation; its data is never touched by development. Deploy is manual `workflow_dispatch` only since Clinic PR #286 (a push to `main` does NOT deploy; no isolated TEST Clinic). |
 | Kiorly platform (marketplace, ops, patient app) | `kiorex-platform` | BUILT; runs on the **kx-test** host. Mock providers. |
 | Kiorly Passport | `kiorex-account` | BUILT; hosted on kx-test with the dev IdP. Production IdP choice is a founder decision. |
 | Kiorly Pharmacy, Lab | `kiorly-pharmacy`, `kiorly-lab` | BUILT; on kx-test. Never deployed through their own `deploy.yml` (would create paid infrastructure). |

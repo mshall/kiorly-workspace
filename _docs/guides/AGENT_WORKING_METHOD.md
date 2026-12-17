@@ -38,8 +38,8 @@ Read `_docs/LLM_HANDOFF.md` first. This page is the method one session used end 
 ## 6. Before you push
 - **CI runs ONLY on GitHub Actions.** Never run full-repo `npm test` / `ci:test` / Orthanc / Playwright / `deploy.sh` on the laptop unless the founder’s **same message** explicitly asks for a **one-time** local run. Default: push and use `gh run list` / Actions.
 - Clinic `pre-push` skips local `ci:test`; set `FORCE_LOCAL_CI_TEST=1` only under that same-message one-time ask.
-- Commit message: Conventional Commits; for Clinic `main` use `[skip ci]` unless the founder wants a live Deploy; for other products omit `[skip ci]` when you want CI → Deploy to kx-test. Co-Authored-By line. `git fetch` and `git rebase origin/<branch>` right before pushing; never force-push.
-- **Clinic goes to both `main` and `kiorex`**: commit on a branch from `origin/main`, push to `main`, then `git cherry-pick` the commit onto a worktree from `origin/kiorex` and push that too. Deploying the live pilot needs the founder's explicit go-ahead.
+- Commit message: Conventional Commits; for other products omit `[skip ci]` when you want CI → Deploy to kx-test. Clinic deploy is manual `workflow_dispatch` only since Clinic PR #286 (a push to `main` does NOT deploy; `[skip ci]` is not a deploy guard; no isolated TEST Clinic). Co-Authored-By line. `git fetch` and `git rebase origin/<branch>` right before pushing; never force-push.
+- **Clinic goes to both `main` and `kiorex`**: commit on a branch from `origin/main`, push to `main`, then `git cherry-pick` the commit onto a worktree from `origin/kiorex` and push that too. Deploying the live pilot is a manual `workflow_dispatch` of **Deploy to AWS** (the only Clinic deploy path since #286; push does not deploy) and needs the founder's explicit go-ahead.
 - Map: `_docs/environments/GITHUB_ACTIONS_KX_TEST_DEPLOY.md`. Global rule: `~/.cursor/rules/github-actions-owns-ci.mdc`.
 
 ## 7. Reporting

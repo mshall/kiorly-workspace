@@ -78,7 +78,7 @@ The data volume has `prevent_destroy = true`, the buckets have `force_destroy = 
 
 Per product repo (kiorex-platform, kiorex-account, kiorly-pharmacy, kiorly-lab): create Environments `test`, `pilot`, `prod`; reviewers required on pilot and prod. Environment variables: `AWS_ROLE_ARN` (`tofu output -json deploy | jq -r .ci_role_arn`), `AWS_REGION`, `KX_REGISTRY` (`.registry_url`), `DEPLOY_BUCKET`, `SSM_DOCUMENT`. Secret `INFRA_REPO_TOKEN` (read-only token for the repo that contains `infra/tofu/deploy`). The OIDC trust is limited to `repo:<owner>/<repo>:environment:<env>`, so a job only gets the role when it runs in that GitHub Environment. Huawei (interim): a push-only IAM user, its keys as environment secrets `HUAWEI_AK`, `HUAWEI_SK`.
 
-Do not enable a workflow that pushes to the Clinic's `main`; the Clinic keeps its own workflow and its `[skip ci]` rule.
+Do not enable a workflow that pushes to the Clinic's `main`; the Clinic keeps its own workflow. Since Clinic PR #286 (`a56f434f`) the Clinic `Deploy to AWS` deploy is manual `workflow_dispatch` only — a push to `main` does not deploy, `[skip ci]` is not a deploy guard, and there is no isolated TEST Clinic (a dispatch targets the live pilot).
 
 ## 12. Huawei notes
 
