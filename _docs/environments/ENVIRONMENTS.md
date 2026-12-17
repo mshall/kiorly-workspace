@@ -18,7 +18,7 @@ Environment promotion, naming, configuration and DNS. Service URLs: `SERVICE_URL
 
 _Former file: `_docs/environments/ENVIRONMENT_STRATEGY.md`_
 
-Written 27 Nov 2026 as part of ADR-059 (`../adr/ADR-059-unified-environment-dns-subdomain-and-domain-routing.md`, Proposed). Source brief: `../briefs/ENV_DOMAIN_STANDARD_BRIEF.md`. Nothing in this document is deployed; no DNS, certificate, AWS or CI change was made. Hostnames are NOT repeated here as a source of truth: the canonical list is `../registry/service-url-registry.yaml` (run `node _docs/registry/validate-registry.mjs --print`). Sibling documents: `ENVIRONMENTS.md`, `SERVICE_URL_REGISTRY.md`, `ENVIRONMENTS.md`, `ENVIRONMENTS.md`, `ENVIRONMENTS.md`.
+Written 27 Nov 2026 as part of ADR-059 (`../adr/ADR-059-unified-environment-dns-subdomain-and-domain-routing.md`, Accepted by the founder's instruction of 27 Nov 2026; formal signature line still open; originally Proposed). Source brief: `../briefs/ENV_DOMAIN_STANDARD_BRIEF.md`. Nothing in this document is deployed; no DNS, certificate, AWS or CI change was made. Hostnames are NOT repeated here as a source of truth: the canonical list is `../registry/service-url-registry.yaml` (run `node _docs/registry/validate-registry.mjs --print`). Sibling documents: `SERVICE_URL_REGISTRY.md`, `GITHUB_ACTIONS_KX_TEST_DEPLOY.md`, `KX_TEST_COST_RIGHTSIZING_PLAN.md`.
 
 ### 1. Environment catalogue
 
@@ -56,8 +56,8 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-  P["passport.kiorex.com (prod issuer)"]
-  PT["passport.test.kiorex.com (test issuer)"]
+  P["passport.kiorly.com (prod issuer)"]
+  PT["passport.test.kiorly.com (test issuer)"]
   subgraph prodplane["prod plane"]
     PILOT["*.pilot.* hostnames<br/>tenant cohort = pilot"]
     PROD["*.kiorex.com / *.kiorly.com"]
@@ -70,17 +70,17 @@ flowchart TB
   T -->|"OIDC issuer"| PT
 ```
 
-Walk-through of one booking in kx-test: patient browser at `test.kiorex.com` signs in at `passport.test.kiorex.com`, the platform API (`api.test.kiorex.com`) calls the Clinic (`clinics.test.kiorly.com` today the CloudFront default host) with HMAC, the Clinic returns events by signed webhook to `webhooks.test.kiorex.com`. Every one of those names is generated from the registry; none is typed into code.
+Walk-through of one booking in kx-test: patient browser at `test.kiorex.com` signs in at `passport.test.kiorly.com`, the platform API (`api.test.kiorex.com`) calls the Clinic (`clinics.test.kiorly.com` today the CloudFront default host) with HMAC, the Clinic returns events by signed webhook to `webhooks.test.kiorex.com`. Every one of those names is generated from the registry; none is typed into code.
 
 ### 3. Hostnames per environment
 
-Registry-derived (83 names in total across five environments, 17 in test, 17 in pilot, 21 in prod, 14 each in dev and staging). Summary of roles (full table in `SERVICE_URL_REGISTRY.md`):
+Registry-derived: **90 names in total across five environments** — dev 15, test 20, staging 15, pilot 18, prod 22 — plus 24 services and 12 OIDC clients (verified 17 Dec 2026 with `node _docs/registry/validate-registry.mjs`; the registry itself is `updated: 2026-12-16`). Summary of roles (full table in `SERVICE_URL_REGISTRY.md`):
 
 | Domain | Roles in every environment | Production-only shared |
 |---|---|---|
-| kiorex.com | marketplace (apex of the environment), `api`, `admin`, `passport`, `ai` (no DNS), `webhooks`, `cdn`, `book` (widget) | `developers`, `docs`, `status`, `support` |
-| kiorly.com | marketing (apex), `app` (Kiorly Home), `clinics`, `pharmacies`, `labs`, `admin`, `api`, `nurse` (alias of `clinics`) | none |
-| kiorly.link | reserved short links (open decision) | none |
+| kiorex.com | marketplace (apex of the environment), `api`, `admin`, `ai` (no DNS), `webhooks`, `cdn` in all five environments; `book` (widget) in test, pilot and prod only | `developers`, `docs`, `status`, `support` |
+| kiorly.com | marketing (apex), `business`, `app` (Kiorly Home), `passport` (issuer; moved here by the founder decision of 12 Dec 2026), `clinics`, `pharmacies`, `labs`, `admin`, `api` in all five environments; `nurse` (alias of `clinics`) in test, pilot and prod only; `radiology`, `dental` in test only | none |
+| kiorly.link | reserved short links (open decision), in test, pilot and prod only | none |
 
 AI and other internal services get no public DNS record: they are reachable only through the authenticated `api` gateway or private service discovery (`kiorex.ai` has `dns: none`, enforced by the validator).
 
@@ -137,7 +137,7 @@ The live Clinic at `https://d92iz83i79c05.cloudfront.net/` holds a real organisa
 | C10 | Clinic API `enableCors({ origin: true })` reflects any Origin | `clinics-management/apps/api/src/main.ts:55` | Acceptable only because it is bearer-token with no cookies; replace by the registry-generated allow-list before pilot |
 | C11 | AWS plan puts real-capable databases in a public SSL-only RDS | AWS plan D2 | Not for real identities (section 5) |
 | C12 | `*.kiorex.com` cannot cover `api.test.kiorex.com` | brief section 9 | Per-environment certificates, enforced by the validator |
-| C13 | Pilot clients on `passport.pilot.kiorex.com` would break the "no account migration" goal because the issuer string is part of every token and subject | OIDC | Pilot uses the production issuer (`oidc.issuer_env.pilot: prod`) |
+| C13 | Pilot clients on `passport.pilot.kiorly.com` would break the "no account migration" goal because the issuer string is part of every token and subject | OIDC | Pilot uses the production issuer (`oidc.issuer_env.pilot: prod`); `passport.pilot.kiorly.com` is redirect-only |
 | C14 | The Passport back-channel production URIs are `TODO_NEEDS_HUMAN` in `idp.json` | `idp.json:131,166,184` | Generated from the registry (`--emit redirects`) |
 | C15 | Event type identifiers `https://schemas.kiorex.com/event/...` look like hosts | `packages/backchannel`, contracts | They are immutable identifiers and must never be changed or resolved; the scan ignores `schemas.*`. No DNS record is needed |
 
@@ -163,7 +163,7 @@ The live Clinic at `https://d92iz83i79c05.cloudfront.net/` holds a real organisa
 3. Create the two Route 53 child zones for `test` (OpenTofu `live/test`, plan only); founder adds two NS record sets at the registrars. No production record changes.
 4. Request ACM certificates for `test.kiorly.com` + `*.test.kiorly.com` and the same for kiorly (DNS validation CNAMEs live in the child zones, so no further registrar edits).
 5. Add `clinics.test.kiorly.com` as an alternate domain name to the existing Clinic distribution. The cloudfront.net URL keeps working at every moment.
-6. Stand up the other kx-test products from the AWS plan using the registry names; Passport at `passport.test.kiorex.com`.
+6. Stand up the other kx-test products from the AWS plan using the registry names; Passport at `passport.test.kiorly.com`.
 7. Real organisation moves its bookmark to `clinics.test.kiorly.com`; nothing breaks if it does not.
 8. Before pilot: decide production IdP, create the production AWS account, delegate the full apex zones, issue production and pilot certificates, WAF, backups, then the pilot hostnames.
 9. GA: switch pilot customers to canonical URLs per `ENVIRONMENTS.md`.
@@ -185,7 +185,7 @@ The live Clinic at `https://d92iz83i79c05.cloudfront.net/` holds a real organisa
 
 _Former file: `_docs/environments/PILOT_ENVIRONMENT_STRATEGY.md`_
 
-ADR-059 (Proposed). Hostnames: `../registry/service-url-registry.yaml` (environment `pilot`, `plane: prod`). Nothing here is built or deployed.
+ADR-059 (Accepted). Hostnames: `../registry/service-url-registry.yaml` (environment `pilot`, `plane: prod`). Nothing here is built or deployed.
 
 ### 1. What pilot is
 
@@ -196,7 +196,7 @@ Design that satisfies this with the least moving parts: **pilot is a hostname se
 | Concern | Pilot | Why |
 |---|---|---|
 | Databases, object storage, KMS keys, backups | the production ones | A second copy would make pilot to production a data migration |
-| Identity provider | `https://passport.kiorex.com` (the production issuer) | The issuer string is inside every token and every subject; a different pilot issuer means every pilot person is a different account |
+| Identity provider | `https://passport.kiorly.com` (the production issuer) | The issuer string is inside every token and every subject; a different pilot issuer means every pilot person is a different account |
 | Hostnames | `*.pilot.kiorex.com`, `*.pilot.kiorly.com` served by the same distributions and services as production (alternate domain names), with their own ACM certificate | Pilot names can be retired without touching the production certificate |
 | Who can sign in | invitation-only; tenant cohort `pilot` required (gap G-COHORT) | "Controlled release" |
 | Release | feature flags per tenant and cohort (ADR-023 mechanism; super admin owns every flag; maker-checker) | "Release cohorts", no new mechanism needed except the cohort attribute |
@@ -219,7 +219,7 @@ Goal: the pilot customer notices nothing except a new address. Everything below 
 1. Lower TTL of the pilot and canonical records to 300 seconds seven days earlier.
 2. Open the canonical hosts for pilot tenants (they already serve the same plane; pilot tenants are allowed because the cohort gate is lifted for general availability, or kept on for a staged release).
 3. **Web pages:** configure `pilot.*` web hosts (`pilot.kiorex.com`, `clinics.pilot.kiorly.com`, `app.pilot.kiorly.com`, ...) to answer **301 Moved Permanently** for GET and HEAD to the same path on the canonical host (CloudFront Function, toggle without a deploy). Bookmarks and old links keep working; search engines never saw them (`noindex`). Keep the redirect at least 12 months.
-4. **Authentication:** nothing to migrate. Passport sessions live on `passport.kiorex.com` and are untouched; a user landing on a canonical host with no host-only session cookie does one silent authorization-code round trip (a redirect, no password) and is signed in. Session cookies are host-only by design, so they cannot be carried across hosts: this single redirect is the only visible effect. Refresh tokens and subjects are unchanged because the issuer is unchanged.
+4. **Authentication:** nothing to migrate. Passport sessions live on `passport.kiorly.com` and are untouched; a user landing on a canonical host with no host-only session cookie does one silent authorization-code round trip (a redirect, no password) and is signed in. Session cookies are host-only by design, so they cannot be carried across hosts: this single redirect is the only visible effect. Refresh tokens and subjects are unchanged because the issuer is unchanged.
 5. **APIs and webhooks (do not redirect):** POST bodies and signed requests do not survive redirects reliably. `api.pilot.*` and `webhooks.pilot.*` keep serving as full aliases of the canonical services for a published deprecation window (recommended six months minimum) and answer every response with `Deprecation` and `Sunset` headers (RFC 9745 and RFC 8594) naming the canonical host. Before the window ends, a report lists which partners still call the pilot names. **To verify before pilot:** that the HMAC canonical string of signed partner requests does not include the Host header; if it does, both hosts must be accepted.
 6. **OIDC:** unchanged. After the retirement of the pilot hostnames, remove the pilot redirect URIs from the clients (the registry output shrinks; the validator keeps it consistent).
 7. **Cohort:** tenants leave the `pilot` cohort when their flags are promoted; analytics keep the `pilot` tag in history.
@@ -267,7 +267,7 @@ Options:
 
 _Former file: `_docs/environments/ENVIRONMENT_CONFIGURATION_STANDARD.md`_
 
-ADR-059 (Proposed). Every application resolves its URLs and integration endpoints through environment configuration; the values for a deployed environment are **generated from the registry** (`../registry/service-url-registry.yaml`, tool `validate-registry.mjs --emit`). Provider-agnostic: nothing below assumes AWS except where a section says so. Existing variable names are kept (no rename); this standard adds a handful of identity variables and a generation and validation discipline. Names were collected from the code on 27 Nov 2026 and the repositories remain the authority for exact semantics.
+ADR-059 (Accepted). Every application resolves its URLs and integration endpoints through environment configuration; the values for a deployed environment are **generated from the registry** (`../registry/service-url-registry.yaml`, tool `validate-registry.mjs --emit`). Provider-agnostic: nothing below assumes AWS except where a section says so. Existing variable names are kept (no rename); this standard adds a handful of identity variables and a generation and validation discipline. Names were collected from the code on 27 Nov 2026 and the repositories remain the authority for exact semantics.
 
 ### 1. Rules
 
@@ -351,7 +351,7 @@ The registry has no AWS concept except `aws_account` and `region` in `environmen
 
 _Former file: `_docs/environments/DNS_AND_DOMAIN_ARCHITECTURE.md`_
 
-ADR-059 (Proposed). Hostnames come from `../registry/service-url-registry.yaml`; this document explains how they are served, secured and operated. Costs are estimates at public list prices as understood on 27 Nov 2026: verify before committing. Nothing here was applied.
+ADR-059 (Accepted). Hostnames come from `../registry/service-url-registry.yaml`; this document explains how they are served, secured and operated. Costs are estimates at public list prices as understood on 27 Nov 2026: verify before committing. Nothing here was applied.
 
 ### 1. Scope
 
@@ -430,10 +430,10 @@ Databases, brokers, caches, observability, secrets and internal comms stay priva
 ### 8. Security
 
 #### 8.1 Cookies and sibling subdomains
-- Rule (already ADR-038, kept): session cookies are host-only. Passport cookies are set on `passport.<env>.kiorex.com` only; **never `Domain=.kiorex.com` or `.kiorly.com` in any environment**, and never a cookie shared between `test` and `prod` hosts.
-- Add the `__Host-` prefix to session and CSRF cookie names (requires `Secure`, `Path=/`, no `Domain`). A `__Host-` cookie cannot be overwritten by a `Domain=.kiorex.com` cookie planted by a sibling subdomain ("cookie tossing"), which is the realistic attack from a compromised or abandoned `test.*` host against `passport.kiorex.com`.
+- Rule (already ADR-038, kept): session cookies are host-only. Passport cookies are set on `passport.<env>.kiorly.com` only; **never `Domain=.kiorex.com` or `.kiorly.com` in any environment**, and never a cookie shared between `test` and `prod` hosts.
+- Add the `__Host-` prefix to session and CSRF cookie names (requires `Secure`, `Path=/`, no `Domain`). A `__Host-` cookie cannot be overwritten by a `Domain=.kiorly.com` cookie planted by a sibling subdomain ("cookie tossing"), which is the realistic attack from a compromised or abandoned `*.test.kiorly.com` host against `passport.kiorly.com`.
 - `SameSite=Lax` for the SSO redirect flow, `HttpOnly`, `Secure`. Tokens go in `Authorization` headers for APIs (bearer-only, as the Clinic API already is).
-- Residual risk the brief asks about: because `test.kiorex.com` and `passport.kiorex.com` share a registrable domain, a compromised non-production app could still set a *non-prefixed* cookie for the whole domain, read nothing, but cause confusion for apps that do not use `__Host-`. Mitigations: `__Host-` everywhere, no application reads an unprefixed cookie, HSTS with `includeSubDomains` only once every subdomain is HTTPS, and a CI test that fails if any `Set-Cookie` contains `Domain=`. If an audit still rejects the shared domain, move non-production to a separate registrable domain (about USD 10 to 15 per year); the registry already derives names from `domains`, so the change is one edit.
+- Residual risk the brief asks about: because the `*.kiorly.com` test hosts (for example `app.test.kiorly.com`, `clinics.test.kiorly.com`) and `passport.kiorly.com` share a registrable domain, a compromised non-production app could still set a *non-prefixed* cookie for the whole domain, read nothing, but cause confusion for apps that do not use `__Host-`. Mitigations: `__Host-` everywhere, no application reads an unprefixed cookie, HSTS with `includeSubDomains` only once every subdomain is HTTPS, and a CI test that fails if any `Set-Cookie` contains `Domain=`. If an audit still rejects the shared domain, move non-production to a separate registrable domain (about USD 10 to 15 per year); the registry already derives names from `domains`, so the change is one edit.
 - Non-production and production never share secrets, OIDC clients, JWT keys, KMS keys, databases or buckets. `kx-test` clients have `kx-test`-only redirect URIs; the production issuer never lists a `test` redirect URI. The one deliberate overlap is pilot, which uses the production issuer on purpose and lists pilot redirect URIs (generated, see `ENVIRONMENTS.md`).
 
 #### 8.2 Non-production access control and indexing
@@ -448,7 +448,7 @@ The edge gate is NOT applied to `clinics.test.kiorly.com` (and the legacy `cloud
 Generated, never hand-typed: `node _docs/registry/validate-registry.mjs --emit cors --env test` and `--emit redirects --env test` (the second prints, for the issuer environment, every OIDC client's redirect URIs, post-logout URIs and back-channel URI). In production the list is the union of prod and pilot (same plane). `cloudfront.net` legacy hosts appear only in the environment they belong to. Exact-match comparisons only, no wildcard origins, no reflected `Origin` (Clinic `origin: true` is the one exception and is a gap, section 9 of the strategy doc). Apps keep rejecting a redirect URI not in their list.
 
 #### 8.4 Cross-domain authentication
-Passport is the single IdP per plane: `kiorly.app` (Kiorly Home) and all products on `kiorly.com` sign in at `passport.<issuer env>.kiorex.com` through standard authorization code with PKCE. Cross-domain SSO works through the Passport session cookie on the Passport host only; products never share a cookie. Back-channel logout URIs are generated per client. Third-party sign-in (Apple, Google) stays behind Passport.
+Passport is the single IdP per plane: `app.<env>.kiorly.com` (Kiorly Home) and all products on `kiorly.com` sign in at `passport.<issuer env>.kiorly.com` through standard authorization code with PKCE. Cross-domain SSO works through the Passport session cookie on the Passport host only; products never share a cookie. Back-channel logout URIs are generated per client. Third-party sign-in (Apple, Google) stays behind Passport.
 
 #### 8.5 Secrets and configuration
 Secrets by reference only, `/{product}/{env}/{purpose}` in Secrets Manager; the registry holds no secret and no credential. CI role per environment; kx-test may use the existing admin OIDC role, pilot and prod may not.
@@ -485,7 +485,7 @@ Secrets by reference only, `/{product}/{env}/{purpose}` in Secrets Manager; the 
 
 _Former file: `_docs/environments/INTERNATIONAL_DOMAIN_ROUTING.md`_
 
-ADR-059 (Proposed). A new country is launched by configuration, not by a new codebase, host or deployment. Market configuration itself is ADR-055 (`MARKET_PROFILE`, Proposed) and the per-market packs of ADR-014. This document only fixes how countries appear in URLs. Hostnames: `../registry/service-url-registry.yaml` (no country-specific host exists or is needed).
+ADR-059 (Accepted). A new country is launched by configuration, not by a new codebase, host or deployment. Market configuration itself is ADR-055 (`MARKET_PROFILE`, Proposed) and the per-market packs of ADR-014. This document only fixes how countries appear in URLs. Hostnames: `../registry/service-url-registry.yaml` (no country-specific host exists or is needed).
 
 ### 1. Kiorly (patients): country in the path of the marketplace host
 
