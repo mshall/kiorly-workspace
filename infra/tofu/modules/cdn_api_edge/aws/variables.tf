@@ -7,6 +7,7 @@ variable "services" {
   type = map(object({
     fqdn            = string
     certificate_key = string
+    backend_service = optional(string, "") # value of X-Kx-Service sent to the origin; empty = the service id itself
   }))
   default     = {}
   description = "API / gateway / IdP services (registry id => host). One CDN distribution each; the origin routes by the X-Kx-Service header the CDN adds."

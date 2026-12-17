@@ -182,3 +182,12 @@ variable "imaging_archive" {
   })
   default = {}
 }
+variable "api_host_aliases" {
+  type        = map(string)
+  default     = {}
+  description = "Additional canonical API hosts: registry service id (host generated from the registry) => backend API service id whose X-Kx-Service the origin sees. Each gets its own CDN distribution (one certificate per distribution) plus A/AAAA alias records, and the backend service must be in services with type api. AWS only; needs enable_custom_domains."
+  validation {
+    condition     = alltrue([for k, v in var.api_host_aliases : !contains(keys(var.services), k) && contains(keys(var.services), v)])
+    error_message = "api_host_aliases keys must not be deployed services and every value must be a deployed api service."
+  }
+}

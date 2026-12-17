@@ -171,3 +171,8 @@ variable "admin_alias_redirect" {
   default     = {}
   description = "Redirect-only admin alias hosts (D-admin-single-origin). OFF by default."
 }
+variable "api_host_aliases" {
+  type        = map(string)
+  default     = {}
+  description = "Additional canonical API hosts (registry id => backend api service id). See modules/stack."
+}

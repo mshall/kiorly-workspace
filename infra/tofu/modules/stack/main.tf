@@ -29,13 +29,14 @@ locals {
   vpc_id             = try(module.network_aws[0].vpc_id, module.network_huawei[0].vpc_id)
   private_subnet_ids = try(module.network_aws[0].private_subnet_ids, module.network_huawei[0].private_subnet_ids)
 
-  host               = try(module.compute_host_aws[0], module.compute_host_huawei[0])
-  origin_domains     = try(module.compute_host_aws[0].origin_domains, module.compute_host_huawei[0].origin_domains)
-  origin_port        = 80
-  registry_url       = try(module.container_registry_aws[0].registry_url, module.container_registry_huawei[0].registry_url)
-  certificate_arns   = try(module.certificate_aws[0].certificate_arns, module.certificate_huawei[0].certificate_arns)
-  zone_ids           = try(module.dns_zone_aws[0].zone_ids, module.dns_zone_huawei[0].zone_ids)
-  edge_distributions = try(module.cdn_api_edge_aws[0].distributions, module.cdn_api_edge_huawei[0].distributions)
+  host             = try(module.compute_host_aws[0], module.compute_host_huawei[0])
+  origin_domains   = try(module.compute_host_aws[0].origin_domains, module.compute_host_huawei[0].origin_domains)
+  origin_port      = 80
+  registry_url     = try(module.container_registry_aws[0].registry_url, module.container_registry_huawei[0].registry_url)
+  certificate_arns = try(module.certificate_aws[0].certificate_arns, module.certificate_huawei[0].certificate_arns)
+  zone_ids         = try(module.dns_zone_aws[0].zone_ids, module.dns_zone_huawei[0].zone_ids)
+  # one(concat(splat)) for the same reason as static_sites_out: a new distribution has apply-time attributes and try() would make the whole map unknown
+  edge_distributions = one(concat(module.cdn_api_edge_aws[*].distributions, module.cdn_api_edge_huawei[*].distributions))
   # one(concat(splat)) rather than try(): try() turns the whole map unknown as soon as one site has apply-time attributes, which breaks for_each keys downstream
   static_sites_out = one(concat(module.static_site_aws[*].sites, module.static_site_huawei[*].sites))
   waf_acl_arn      = try(module.cdn_api_edge_aws[0].web_acl_arn, null)
@@ -48,14 +49,21 @@ locals {
     { for id, d in local.edge_distributions : id => d },
     { for id, d in local.static_sites_out : id => d },
   )
-  cdn_records = var.enable_custom_domains ? {
+  cdn_records = var.enable_custom_domains ? merge({
     for id, h in local.hosts : id => {
       zone_key      = h.domain_key
       fqdn          = h.fqdn
       target        = local.cdn_targets[id].domain_name
       alias_zone_id = local.cdn_targets[id].hosted_zone_id
     }
-  } : {}
+    }, {
+    for id, h in module.registry_api_hosts.hosts : id => {
+      zone_key      = h.domain_key
+      fqdn          = h.fqdn
+      target        = local.cdn_targets[id].domain_name
+      alias_zone_id = local.cdn_targets[id].hosted_zone_id
+    }
+  }) : {}
 }
 
 check "huawei_needs_custom_domains" {
@@ -83,6 +91,15 @@ module "registry" {
   registry_file   = var.registry_file
   env_id          = var.env_id
   deploy_services = keys(var.services)
+}
+
+# Additional canonical API hosts (api_host_aliases): resolved from the same registry, never typed. A separate data instance keeps them out of
+# local.hosts, so the static-site CSP lists and every other consumer of local.hosts are unchanged.
+module "registry_api_hosts" {
+  source          = "../registry"
+  registry_file   = var.registry_file
+  env_id          = var.env_id
+  deploy_services = keys(var.api_host_aliases)
 }
 
 # ---------------------------------------------------------------- origin secret (documented exception: lives in encrypted state)
@@ -312,11 +329,15 @@ module "certificate_huawei" {
 
 # ---------------------------------------------------------------- CDN: APIs behind the CDN (origin-secret header, SG limited to the CDN)
 module "cdn_api_edge_aws" {
-  count                 = local.is_aws ? 1 : 0
-  source                = "../cdn_api_edge/aws"
-  name_prefix           = local.prefix
-  tags                  = local.all_tags
-  services              = { for id, s in local.api_services : id => { fqdn = local.hosts[id].fqdn, certificate_key = local.hosts[id].domain_key } }
+  count       = local.is_aws ? 1 : 0
+  source      = "../cdn_api_edge/aws"
+  name_prefix = local.prefix
+  tags        = local.all_tags
+  services = merge(
+    { for id, s in local.api_services : id => { fqdn = local.hosts[id].fqdn, certificate_key = local.hosts[id].domain_key, backend_service = id } },
+    # Extra host on its own distribution (one CloudFront distribution carries one ACM certificate, and a legacy-domain certificate cannot cover a second domain).
+    { for id, backend in var.api_host_aliases : id => { fqdn = module.registry_api_hosts.hosts[id].fqdn, certificate_key = module.registry_api_hosts.hosts[id].domain_key, backend_service = backend } },
+  )
   origin_domains        = local.origin_domains
   origin_port           = local.origin_port
   origin_secret         = random_password.origin.result
