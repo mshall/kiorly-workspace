@@ -7,7 +7,7 @@ Date 12 Dec 2026. Spec section 53. This guide covers the **kx-test** environment
 - Everything e-Prescription is behind flags that default OFF; a deploy does not turn a feature on.
 - Providers are mock. No real credentials, no real patient data, synthetic data only.
 - Migrations are additive and run with the normal release; there is no separate migration step for this programme.
-- **Kiorly Clinic is special**: a push to Clinic `main` deploys the live pilot. Changes go to both `main` and `kiorex` branches. Put `[skip ci]` in the commit message unless a deploy is intended and approved. kx-test does not host Clinic.
+- **Kiorly Clinic is special**: deploy is manual `workflow_dispatch` only since Clinic PR #286 — a push to Clinic `main` does NOT deploy, `[skip ci]` is not a deploy guard, and there is no isolated TEST Clinic (a dispatch targets the live pilot). Changes go to both `main` and `kiorex` branches. kx-test does not host Clinic.
 
 ## Steps for a product on kx-test (Platform, Pharmacy, Passport and sites)
 1. Merge the pull request to the product's `main` after CI is green.

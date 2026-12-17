@@ -28,7 +28,7 @@ Waves 2 and 3 overlap per repo: a repo starts Wave 3 as soon as its Wave 2 runti
 
 ## 4. Work packages
 
-Rules for every package: one agent owns its files; fetch and rebase before pushing; run the repo's own CI steps locally first; merge only when every check is green; normal pushes only; flags OFF; additive migrations only; no `.github/workflows` edits (a workflow change is NEEDS_FOUNDER); no retired brand word; Clinic commits carry the CI-skip token. "Parallel group" means packages in the same group touch different files and can run at the same time.
+Rules for every package: one agent owns its files; fetch and rebase before pushing; run the repo's own CI steps locally first; merge only when every check is green; normal pushes only; flags OFF; additive migrations only; no `.github/workflows` edits (a workflow change is NEEDS_FOUNDER); no retired brand word; Clinic deploy is manual `workflow_dispatch` only since Clinic PR #286, so a push to `main` does not deploy and the CI-skip token is not a deploy guard. "Parallel group" means packages in the same group touch different files and can run at the same time.
 
 ### Wave 1 (parallel group A: all disjoint)
 
@@ -56,7 +56,7 @@ Rules for every package: one agent owns its files; fetch and rebase before pushi
 | W2-AC-SITE | kiorly-account | `apps/kiorly-site/src/config.ts` (`Lang`, `LANGS`, `L10n`), `render.ts`, `platform.ts`, `build.ts`, `lang-pref.ts`, `plural.ts`, generators, per-locale build checks, sitemap, tests | W1-CON-2 | `L10n<T>` pairs gain `fr` and `es`; routes `/fr/`, `/es/`; hreflang plus `x-default`; price fixtures 699 / 6,990 / 29,990 EGP asserted per language (`price01.test.ts`). Parallel group C. |
 | W2-AC-PASSPORT | kiorly-account | `apps/passport-ui/src/i18n.tsx` (split by namespace), `apps/kiorly-home/src/i18n.ts`, `packages/otp-sender/src/i18n-errors.ts`, profile language validator and API | W1-CON-2 | Passport's profile language is the "saved authenticated preference" the contract reads. Parallel group C (different folders). |
 | W2-AC-KC | kiorly-account | `identity/keycloak/realms/*.json`, isolated realm | W1-CON-2 | TEST only; adds `fr`, `es` to `supportedLocales`; Kiorly-owned text only. Cutover stays OFF. |
-| W2-CL-WEB | kiorly-clinic | `apps/web/src/lib/i18n.ts` (lazy chunks for `ar`, `fr`, `es`), `locale-cookie.ts`, `locale-display.ts` (replace Arabic-text classification with codes), `arabic-numerals.ts`, `features/**/*-strings.ts` and `*-i18n.ts`, `edition.ts` (Nurse title) | W1-CON-2 | **Every commit carries the CI-skip token; flags OFF; no promotion.** Physio and Nurse editions covered here. |
+| W2-CL-WEB | kiorly-clinic | `apps/web/src/lib/i18n.ts` (lazy chunks for `ar`, `fr`, `es`), `locale-cookie.ts`, `locale-display.ts` (replace Arabic-text classification with codes), `arabic-numerals.ts`, `features/**/*-strings.ts` and `*-i18n.ts`, `edition.ts` (Nurse title) | W1-CON-2 | **Flags OFF; no promotion.** Clinic deploy is manual `workflow_dispatch` only since Clinic PR #286 (a push to `main` does not deploy; `[skip ci]` is not a deploy guard). Physio and Nurse editions covered here. |
 | W2-CL-API | kiorly-clinic | `apps/api/src` validators and schemas, `integration-failure-hints-i18n.ts`, document and invoice code | W1-ENG-1 | Same Clinic rules. |
 | W2-PH-WEB / W2-PH-API | kiorly-pharmacy | `apps/web/src/lib/i18n.ts`, locales, `growth-strings*.ts`, `setup-strings.ts`, `subscription-strings.ts`, `topbar-strings.ts` / `modules/pos/receipt-template.ts` | W1-CON-2, W1-ENG-1 | Receipts: thermal width with 35% longer text; fiscal wording T3. |
 | W2-LB-WEB / W2-LB-API | kiorly-lab | `apps/web/src/lib/i18n.ts`, locales, same four modules / reports and specimen labels | W1-CON-2 | **Check Lab PR #26 (locale parity restore) is merged first**; it edits the same locale files. |
@@ -102,7 +102,7 @@ L01 coverage matrix: contract tool built (FIXTURE_TESTED); aggregator W1-WS-1. N
 
 ## 8. Deploy-path risks and blockers
 
-1. **Clinic main deploys the live Pilot** (`deploy-aws.yml` on push). No isolated Clinic TEST exists. Clinic merges: CI-skip token only, flags OFF, never promoted. Hosted Clinic check in fr or es stays HOSTED UNVERIFIED. NEEDS_FOUNDER: provide an isolated Clinic TEST or authorise a Pilot deploy.
+1. **Clinic deploy is manual `workflow_dispatch` only** (Clinic PR #286, `a56f434f`, removed the automatic `push` trigger from `deploy-aws.yml`; a push to `main` does NOT deploy, so the CI-skip token is not a deploy control). No isolated Clinic TEST exists — a dispatch targets the live Pilot. Clinic merges: flags OFF, never promoted. Hosted Clinic check in fr or es stays HOSTED UNVERIFIED. NEEDS_FOUNDER: provide an isolated Clinic TEST or authorise a Pilot deploy.
 2. The six TEST-deploying repos (marketplace, account, pharmacy, lab, radiology, dental) deploy to AWS kx-test after green CI on every merge, so each Wave 2 and 3 merge goes to TEST automatically; flags OFF keeps fr and es hidden until Wave 5. Their production and staging workflows are manual only.
 3. `.github/workflows` edits are not possible with the coordinator's token: any CI step that needs a workflow change is NEEDS_FOUNDER (the plan puts new checks inside existing `npm test` chains).
 4. Open PRs and queued work that edit the same files: Lab #26, Clinic #272, health-twin #4; V6, V7, V8 executing; V17 to V19 and POST_V19 queued.

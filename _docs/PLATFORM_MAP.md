@@ -16,7 +16,7 @@ Workspace root: `/Users/shall/Documents/Peraonal/Work/kiorex-v2/` (GitHub `mshal
 | GitHub repo | Local path | Role |
 |---|---|---|
 | kiorly-workspace | `/Users/shall/Documents/Peraonal/Work/kiorex-v2/` | docs, platform/traceability, engines, e2e, infra, handoff |
-| kiorly-clinic | `/Users/shall/Documents/Peraonal/Work/kiorly-clinics-management/` (also `kiorex-v2/clinics-management`) | Clinic + Nurse API/web; **live pilot deploys from `main`** |
+| kiorly-clinic | `/Users/shall/Documents/Peraonal/Work/kiorly-clinics-management/` (also `kiorex-v2/clinics-management`) | Clinic + Nurse API/web; **live pilot deploy is manual `workflow_dispatch` only** (automatic push deploy removed by Clinic PR #286; no isolated TEST Clinic) |
 | kiorly-marketplace | `kiorex-v2/kiorex-platform` | marketplace API, web, ops console, widget, public site |
 | kiorly-account | `kiorex-v2/kiorex-account` | Passport and Business site |
 | kiorly-pharmacy, kiorly-lab, kiorly-radiology, kiorly-dental | `kiorex-v2/kiorly-pharmacy` etc. | provider products |
@@ -29,9 +29,9 @@ Work usually happens in git worktrees under `/Users/shall/Documents/Peraonal/Wor
 
 ## 3. Environments and delivery
 - **kx-test (AWS eu-central-1):** every product repo has `deploy-kx-test.yml` (runs after `ci` succeeds on `main`, or by `workflow_dispatch`). Hosts: `test.kiorly.com`, `business.test.kiorly.com`, `clinics.test.kiorly.com`, `admin.test.kiorly.com`.
-- **Live pilot:** Clinic only, one organisation (Dr Ahmed). A push to Clinic `main` deploys it (CI test, deploy, post-deploy smoke) unless the commit message has the CI-skip token. Never touch his data.
+- **Live pilot:** Clinic only, one organisation (Dr Ahmed). Deploy is manual `workflow_dispatch` only: Clinic PR #286 (commit `a56f434f`) removed the automatic `push` trigger from `deploy-aws.yml` (BE-06 guard). A push to `main` does NOT deploy, `[skip ci]` is not a deploy guard, and there is no isolated TEST Clinic — a dispatched deploy runs the Deploy to AWS pipeline against the live pilot. Never touch his data.
 - **Production Egypt (Huawei), UAE, Saudi:** not active.
-- Rules: no deploy by hand, additive migrations only, flags default OFF, no real credentials or PHI, providers stay mock, normal pushes only, fetch and rebase before pushing, never force-push. PRs that edit `.github/workflows` cannot be merged with the coordinator's token.
+- Rules: no local deploy by hand (Clinic deploys only through manual `workflow_dispatch` on `Deploy to AWS`), additive migrations only, flags default OFF, no real credentials or PHI, providers stay mock, normal pushes only, fetch and rebase before pushing, never force-push. PRs that edit `.github/workflows` cannot be merged with the coordinator's token.
 - Merging: branches are not protected, so merge only when every check is complete and green (an automatic watcher script did this on 16 Dec).
 
 ## 4. Where the money and identity rules live
@@ -58,4 +58,4 @@ Work usually happens in git worktrees under `/Users/shall/Documents/Peraonal/Wor
 Catalog prices and approval, Gate D and any real charge, public launch, counsel text, privileged identity cutovers, live-production renames (Prisma tables, SSM paths, secrets, DNS, queues, CloudWatch), workflow-file merges.
 
 ## 8. Languages (programme KIORLY_I18N_FR_ES, 16 Dec 2026)
-Four languages: Arabic (default, RTL), English, French, Spanish. Read `_docs/i18n-fr-es/` (PLAN, BASELINE_INVENTORY, CONTRACT). Shared code: `@kiorly/contracts/i18n` (1.90.0). French and Spanish are machine-assisted drafts until a native reviewer signs them; critical copy is never served unreviewed. Clinic main deploys the Pilot: Clinic work merges with the CI-skip token only.
+Four languages: Arabic (default, RTL), English, French, Spanish. Read `_docs/i18n-fr-es/` (PLAN, BASELINE_INVENTORY, CONTRACT). Shared code: `@kiorly/contracts/i18n` (1.90.0). French and Spanish are machine-assisted drafts until a native reviewer signs them; critical copy is never served unreviewed. Clinic deploy is manual `workflow_dispatch` only (#286): a push to `main` does not deploy, the CI-skip token is not a deploy control, and there is no isolated TEST Clinic — a dispatched deploy targets the live pilot.

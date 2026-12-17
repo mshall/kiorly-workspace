@@ -39,7 +39,7 @@ HOW TO WORK
 
 NON-NEGOTIABLE RULES
 - Never touch Dr Ahmed's live data or the live Clinic stack. Use private synthetic databases only.
-- Clinic changes go to BOTH the kiorex and main branches. A push to Clinic main deploys to the live pilot, so only push to main with [skip ci] and only when I say so.
+- Clinic changes go to BOTH the kiorex and main branches. Clinic deploy is manual workflow_dispatch only (Clinic PR #286 removed the automatic push trigger; BE-06): a push to Clinic main does NOT deploy, [skip ci] is not a deploy guard, and there is no isolated TEST Clinic — a dispatched deploy targets the live pilot. Do not dispatch a deploy without my explicit approval.
 - No deploy, no tofu apply, no paid cloud resources, no enabling feature flags without my explicit approval. New behaviour stays flag-off by default. Migrations are additive only.
 - Never enter, invent, or commit credentials, keys or passwords. Real providers (payments, SMS, WhatsApp, email, PACS, e-signature, insurance, KYC) stay simulated or fixture-tested; real mode fails closed. Never simulate a successful real transaction.
 - eRx: never claim national integration or legal validity; controlled drugs are always blocked; HMAC attestation is not a legal signature. Clinical AI stays disabled by default.
