@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Builds the nine traceability registries from scanned evidence + curated inputs. Read-only on every audited repo.
 //   TRACE_SNAPSHOT=<dir from snapshot.mjs> node platform/traceability/build.mjs
+//   TRACE_AUDIT_DATE=YYYY-MM-DD pins _audit.auditDate (optional; default = the UTC build date, see lib/audit-date.mjs)
 // Inputs : evidence/*.json (scan-*.mjs), curated/*.mjs, _docs/phase0/engine-inventory.json, kiorex-contracts (events index, flags, schemas)
 // Outputs: platform/traceability/*.json (committed) and evidence/discrepancies.json
 // Nothing here marks anything complete: every status carries one of the evidence labels PLANNED, BUILT, FIXTURE_TESTED, SIMULATED,
@@ -14,6 +15,7 @@ import { FLOWS, STATE_MODELS } from "./curated/flows.mjs";
 import { CLASSIFICATION } from "./curated/adoption-classification.mjs";
 import { READINESS, DEPLOYMENT, EVENT_DISPOSITIONS, GAPS, E2E_HISTORY, LABELS } from "./curated/readiness.mjs";
 import { tarjan } from "./lib/graph.mjs";
+import { auditDate } from "./lib/audit-date.mjs";
 import { FAILURE_RUNS } from "./curated/failure-runs.mjs";
 
 const OUT = join(WORKSPACE, "platform/traceability");
@@ -25,7 +27,7 @@ const index = JSON.parse(readFileSync(join(CONTRACTS_DIR, "events/index.json"), 
 const flagsCat = JSON.parse(readFileSync(join(CONTRACTS_DIR, "flags/catalogue.json"), "utf8"));
 const snapOf = (id) => SNAPSHOT_MANIFEST?.find((m) => m.id === id) ?? null;
 const commitOf = (id) => { const m = snapOf(id); return m ? { sha: m.short, ref: m.ref, localHead: m.localHead } : null; };
-const AUDIT = { auditDate: "2026-12-01", mode: SNAP ? "remote-tip snapshot (git archive of origin/main; working trees untouched)" : "working checkouts", commits: Object.fromEntries((SNAPSHOT_MANIFEST ?? []).map((m) => [m.id, { sha: m.short, ref: m.ref, localHead: m.localHead }])), labels: LABELS, note: "Static analysis of source at the listed commits. No test, deployment or runtime was exercised by this audit unless a field says so; every unlisted claim is UNVERIFIED." };
+const AUDIT = { auditDate: auditDate(), mode: SNAP ? "remote-tip snapshot (git archive of origin/main; working trees untouched)" : "working checkouts", commits: Object.fromEntries((SNAPSHOT_MANIFEST ?? []).map((m) => [m.id, { sha: m.short, ref: m.ref, localHead: m.localHead }])), labels: LABELS, note: "Static analysis of source at the listed commits. No test, deployment or runtime was exercised by this audit unless a field says so; every unlisted claim is UNVERIFIED." };
 const write = (name, obj) => writeFileSync(join(OUT, name), JSON.stringify({ _audit: AUDIT, ...obj }, null, 1) + "\n");
 const fileText = (repoId, rel) => { const m = REPOS.find((r) => r.id === repoId); if (!m) return null; const p = join(m.path, rel); return existsSync(p) ? readFileSync(p, "utf8") : null; };
 const lineOf = (t, i) => { let n = 1; for (let k = 0; k < i; k++) if (t.charCodeAt(k) === 10) n++; return n; };
