@@ -19,3 +19,13 @@
 - One canonical implementation per capability; no silent cancellation of earlier streams.
 - No production/Pilot mutation; nothing deployed without an isolated, allowlisted TEST target and green evidence.
 - CI must detect missing sections, dropped rows, duplicated IDs, invalid evidence and denominator changes.
+
+## Discovery baselines (17 Dec 2026)
+- `discovery/S01_PRODUCT_INVENTORY_2026-12-17.md`
+- `discovery/S19_FLAG_INVENTORY_2026-12-17.md`
+- `discovery/S20_ARCHITECTURE_COST_BASELINE_2026-12-17.md`
+- `discovery/S22_SECURITY_PRIVACY_RECOVERY_BASELINE_2026-12-17.md`
+- `discovery/S23_PRICING_PLANS_BASELINE_2026-12-17.md`
+- `discovery/S26_ENGINEERING_GOVERNANCE_BASELINE_2026-12-17.md`
+- `discovery/S27_QUALIFICATION_HARNESS_BASELINE_2026-12-17.md`
+- S00 execution-contract rows: `manifest/rows-00.json` (385 rows; in manifest.crossCutting.rows)

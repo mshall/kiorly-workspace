@@ -1,12 +1,11 @@
-# KIORLY_CLOSURE_32 — status view (17 Dec 2026)
+# KIORLY_CLOSURE_32 — status view (17 Dec 2026, round 41)
 
-- Manifest: `_docs/closure-32/CLOSURE32_MANIFEST.json` (schema v1, revision 1)
-- Atomic rows: **1716** across 32 sections (denominator frozen)
-- Kinds: requirement 1197, scenario 255, metric 125, prohibition 102, contract 29, procedure 8
-- Results: NOT_STARTED 1716
-- Prompt: sha256 `fe0a494df3fd4d5e2f915d43f6728325d8aca1c8e198764341dd72c31e95f0b6`
+- Section rows: **1716** (S01–S32, frozen) · cross-cutting **S00 rows: 385** · **total 2101**
+- Kinds (sections): requirement 1197, scenario 255, metric 125, prohibition 102, contract 29, procedure 8
+- Results: NOT_STARTED 1716 | S00: NOT_STARTED 385
+- Prompt sha256 `fe0a494df3fd4d5e2f915d43f6728325d8aca1c8e198764341dd72c31e95f0b6` · manifest 2101 rows · frozen
 
-> Status is the literal per-row `result`; authoring rows does NOT mean any requirement is implemented. Every row is NOT_STARTED: requirement texts were extracted from the prompt, with no verified current behavior or evidence yet.
+> Authoring rows is NOT implementation. All rows remain NOT_STARTED; discovery baselines below supply current-behaviour pointers only (no manifest result advanced).
 
 | Section | Title | Rows | Result |
 |---|---|---:|---|
@@ -42,11 +41,16 @@
 | S30 | 90-DAY VALIDATION PROGRAM | 62 | NOT_STARTED |
 | S31 | ENTERPRISE ACCEPTANCE SCORECARD | 48 | NOT_STARTED |
 | S32 | FOUNDER DECISIONS AND DELIVERY CLOSURE | 34 | NOT_STARTED |
+| S00 | Execution contract A–F + mandatory final release procedure | 385 | NOT_STARTED |
 
-## Immediate caveats
+## Discovery baselines (17 Dec 2026, verified read-only)
+- `_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md`
+- `_docs/closure-32/discovery/S19_FLAG_INVENTORY_2026-12-17.md`
+- `_docs/closure-32/discovery/S20_ARCHITECTURE_COST_BASELINE_2026-12-17.md`
+- `_docs/closure-32/discovery/S22_SECURITY_PRIVACY_RECOVERY_BASELINE_2026-12-17.md`
+- `_docs/closure-32/discovery/S23_PRICING_PLANS_BASELINE_2026-12-17.md`
+- `_docs/closure-32/discovery/S26_ENGINEERING_GOVERNANCE_BASELINE_2026-12-17.md`
+- `_docs/closure-32/discovery/S27_QUALIFICATION_HARNESS_BASELINE_2026-12-17.md`
 
-- S00 (execution contract A–F + mandatory final release procedure) is recorded as `crossCutting` and still needs its own S00-Rnnn rows.
-- No `currentBehavior`, repoPath, test, evidence, PR, SHA, deployedBuild is claimed by any row (all empty / UNVERIFIED placeholders per authoring policy).
-- Predecessors are not terminal: V6 EXECUTING, V7/V8 EXECUTING, V9–V19 QUEUED, POST_V19 QUEUED (see `CLOSURE32_QUEUE_ENTRY.md`).
-- Next: discovery snapshot per section (S01, S19–S26 first), then fill currentBehavior/evidence from verified sources and prioritise highest-risk unblocked work.
+Headline facts: live access/usage is UNKNOWN for every product; no verified cost source; flags 163 raw/54 on with 7 open mismatches; no S27 scenario catalog (Q01–Q24 partly covered, Q06/Q14 absent); no complete Clinic restore drill; no confirmed approved RPO/RTO; pricing amounts mostly founder-gated.
 
