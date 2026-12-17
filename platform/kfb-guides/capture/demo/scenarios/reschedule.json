@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "sc.demo.reschedule",
+  "product": "clinic",
+  "taskId": "CLN.APPOINTMENT-BOOKING:reschedule",
+  "fixtureId": "fx.demo-clinic.v1",
+  "userKey": "u-front-desk",
+  "device": "web",
+  "locales": ["en", "ar", "fr", "es"],
+  "layouts": ["desktop", "phone"],
+  "startPath": "/index.html",
+  "steps": [
+    {
+      "stepId": "s01", "sourceView": "AppointmentCard",
+      "capture": {
+        "targetElementId": "appointment.reschedule-button",
+        "annotations": [{ "n": 1, "elementId": "appointment.reschedule-button", "caption": { "en": "Reschedule button", "ar": "زر نقل الموعد", "fr": "Bouton Reporter", "es": "Botón Reprogramar" } }],
+        "altText": { "en": "Appointment card with the Reschedule button highlighted.", "ar": "بطاقة الموعد مع تمييز زر نقل الموعد.", "fr": "Fiche de rendez-vous avec le bouton Reporter mis en évidence.", "es": "Tarjeta de cita con el botón Reprogramar resaltado." },
+        "expectedControls": ["appointment.reschedule-button"],
+        "allowedControls": ["nav.appointments", "appointment.card", "appointment.reschedule-button"],
+        "forbiddenControls": ["appointment.bulk-button"]
+      }
+    },
+    {
+      "stepId": "s02", "sourceView": "AppointmentCard.TimePanel",
+      "actions": [{ "type": "click", "target": "appointment.reschedule-button" }, { "type": "waitFor", "target": "appointment.time-1030" }],
+      "capture": {
+        "targetElementId": "appointment.time-1030",
+        "annotations": [{ "n": 1, "elementId": "appointment.time-1030", "caption": { "en": "New time", "ar": "الوقت الجديد", "fr": "Nouvelle heure", "es": "Nueva hora" } }],
+        "altText": { "en": "Time panel with the 10:30 option highlighted.", "ar": "لوحة الوقت مع تمييز خيار 10:30.", "fr": "Panneau des heures avec l'option 10:30 mise en évidence.", "es": "Panel de horas con la opción 10:30 resaltada." },
+        "waitFor": ["appointment.time-1030"],
+        "forbiddenControls": ["appointment.bulk-button"]
+      }
+    }
+  ]
+}
