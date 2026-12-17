@@ -1562,7 +1562,7 @@
     "title": "Offboarding",
     "requirement": "Enforce offboarding.",
     "predecessorIds": [],
-    "currentBehavior": "Unverified (NOT_STARTED): current behavior for Offboarding has not been recorded yet; inspect during S22 discovery.",
+    "currentBehavior": "MERGED (code + recorded tests; kiorly-clinic PR #297 7cc962ed, expanding #296 5e9dcc7c; bearer refusal at #302 f985fd40): offboarding a staff user revokes application access — the admin tenant-user deactivate/archive routes (POST /admin/users/:userId/deactivate, DELETE /admin/users/:userId) and HR employee deactivate/archive routes (POST /hr/employees/:id/deactivate, DELETE /hr/employees/:id) call the user-employee cascade: the User row is marked deactivatedAt or deletedAt, every live UserSession is revoked (so refresh-token rotation is refused), the user's PushSubscription rows are deleted, and the linked Employee is deactivated/archived. JwtStrategy.validate re-reads the User and refuses a deactivated or archived account (401) or a revoked sid session; password login refuses deactivated/archived accounts; Passport bearer auth refuses deactivated/deleted users and revoked sessions. Tests: the 12-test cascade node suite (deactivate / archive / soft-delete sweep sessions + push; fake Prisma tx, no DB); kiorly-bearer.node.test.ts 'a deactivated or deleted user is refused' plus Passport bearer revocation; workspace e2e/test/46-edge-tenant.e2e.ts M2 locks a soft-deleted synthetic staff user (frontdesk2.na@demo.kiorex.test) out on the very next request with the SAME token (401/403) and refuses login until restoration; workspace e2e/test/21-staff-web-session-revocation.e2e.ts deactivates a synthetic Pharmacy/Lab staff member through PATCH/PUT /staff/:id active:false and the Passport web session is refused 401 at once. Test sources read at the merged SHAs / workspace HEAD; suites not executed here; not hosted-verified.",
     "persona": "Security and privacy lead",
     "capability": "access-control-and-privacy",
     "channel": "application",
@@ -1571,16 +1571,21 @@
     "dependency": "S16 identity and consent; S20 architecture baseline; S22 data flow and permission matrix",
     "owner": "lead",
     "repoPath": "platform/engines",
-    "reproduction": "Inspect platform/engines for Offboarding and record the observed behavior; no closure-32 test or evidence exists yet.",
+    "reproduction": "Code + test evidence: read/run apps/api/src/common/user-employee-cascade.deactivation.node.test.ts (node:test, fake Prisma tx — no DB) and apps/api/src/auth/kiorly-bearer.node.test.ts at kiorly-clinic main c7edd81d / #297 7cc962ed / #302 f985fd40; implementation apps/api/src/common/user-employee-cascade.ts (callers admin.service.ts, hr.service.ts), guards apps/api/src/auth/jwt.strategy.ts, auth.service.ts, kiorly-bearer.service.ts. Workspace e2e/test/46-edge-tenant.e2e.ts (Edge 46, M2) and e2e/test/21-staff-web-session-revocation.e2e.ts need the local stack. No hosted run or deployed build is claimed.",
     "acceptanceAssertion": "Offboarding a synthetic staff user revokes access to accounts and assets; a test confirms subsequent access is denied.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/common/user-employee-cascade.deactivation.node.test.ts",
+      "apps/api/src/auth/kiorly-bearer.node.test.ts",
+      "e2e/test/46-edge-tenant.e2e.ts",
+      "e2e/test/21-staff-web-session-revocation.e2e.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/PROGRESS_LEDGER_2026-12-17.md",
+    "pr": "297",
+    "sha": "7cc962ed566b080a4e0bd13daa35d783e2b135d9",
     "deployedBuild": "",
     "rollback": "Revert the security/privacy change to the prior build and re-run allowed/denied tests; no production data mutation.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify: Offboarding."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification pending; owner/security adjudication pending. Staff offboarding evidence only: tenant offboarding still records a schedule without a deletion executor and legal-hold/exported-copy gaps remain (EX-05, EX-16; D-55, D-95, D-96 open) — already-issued export download tokens are not invalidated by user deactivation (EX-03). The clinic admin deactivate/archive endpoints are covered through the cascade suite and the JWT/bearer guards, not by one clinic e2e call; HTTP-level next-request denial is recorded by workspace e2e 46 M2 (direct soft-delete) and e2e 21 (Pharmacy/Lab staff deactivation). MERGED is code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S22-R025",

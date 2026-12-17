@@ -1,8 +1,9 @@
 // KIORLY_CLOSURE_32 S31 — Enterprise Acceptance Scorecard generator checks.
 // Proves the executable scorecard over the real frozen manifest + S27 scenario catalog:
-// 32 sections, counts reconcile to the manifest's recorded row states (17 evidence-backed S22
-// rows MERGED — 12 documentation rows from the first pass plus 5 code+test-backed enforcement
-// rows from the second pass — the rest NOT_STARTED, nothing past MERGED), S31 rows all
+// 32 sections, counts reconcile to the manifest's recorded row states (18 evidence-backed S22
+// rows MERGED — 12 documentation rows from the first pass plus 6 code+test-backed enforcement
+// rows: 5 from the second pass and R024 offboarding from the fourth pass — the rest NOT_STARTED,
+// nothing past MERGED), S31 rows all
 // NOT_STARTED, pending metrics carry the 13 required fields as NOT_YET_MEASURED, zero eligible
 // denominator is INSUFFICIENT_DATA (never PASS), and invalid/missing input is rejected with a
 // non-zero CLI exit.
@@ -104,30 +105,32 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
   );
 
   // Current recorded state: the first evidence-backed pass advanced 12 S22 documentation rows to
-  // MERGED; the second conservative pass added 5 code+test-backed enforcement rows (R013-R017).
-  // The other 2,084 rows remain NOT_STARTED. Scorecard totals must equal the manifest's own counts.
+  // MERGED; the second conservative pass added 5 code+test-backed enforcement rows (R013-R017);
+  // the fourth pass added R024 offboarding (staff offboarding revokes sessions/access, denial
+  // recorded by tests). The other 2,083 rows remain NOT_STARTED. Scorecard totals must equal the
+  // manifest's own counts.
   const allRows = [...manifest.rows, ...manifest.crossCutting.rows];
   const manifestCounts: Record<string, number> = {};
   for (const state of manifest.states) manifestCounts[state] = 0;
   for (const row of allRows) manifestCounts[row.result] += 1;
   assert.deepEqual(scorecard.engineeringStatus.counts, manifestCounts);
   assert.deepEqual(scorecard.totals.counts, manifestCounts);
-  assert.equal(manifestCounts.MERGED, 17);
-  assert.equal(manifestCounts.NOT_STARTED, 2084);
-  assert.equal(scorecard.totals.sectionRowCounts.MERGED, 17);
-  assert.equal(scorecard.totals.sectionRowCounts.NOT_STARTED, 1699);
+  assert.equal(manifestCounts.MERGED, 18);
+  assert.equal(manifestCounts.NOT_STARTED, 2083);
+  assert.equal(scorecard.totals.sectionRowCounts.MERGED, 18);
+  assert.equal(scorecard.totals.sectionRowCounts.NOT_STARTED, 1698);
   assert.equal(scorecard.totals.crossCuttingRowCounts.NOT_STARTED, 385);
   assert.equal(scorecard.totals.crossCuttingRowCounts.MERGED, 0);
   assert.equal(scorecard.engineeringStatus.overall, "NON_NOT_STARTED_ROWS_PRESENT");
   assert.equal(scorecard.engineeringStatus.allRowsNotStarted, false);
-  // S22 is the single section whose manifest status is RUNNING (partial: 17 MERGED of 55 rows);
+  // S22 is the single section whose manifest status is RUNNING (partial: 18 MERGED of 55 rows);
   // the other 31 section-level statuses remain NOT_STARTED.
   assert.equal(manifest.sections.find((section: any) => section.id === "S22").status, "RUNNING");
   assert.equal(scorecard.sections.find((section: any) => section.id === "S22").manifestStatus, "RUNNING");
   assert.equal(scorecard.engineeringStatus.sectionsWithManifestStatusNotStarted, 31);
   const s22Counts = scorecard.sections.find((section: any) => section.id === "S22").counts;
-  assert.equal(s22Counts.MERGED, 17);
-  assert.equal(s22Counts.NOT_STARTED, 38);
+  assert.equal(s22Counts.MERGED, 18);
+  assert.equal(s22Counts.NOT_STARTED, 37);
 
   // Status vocabulary ordering: no row may be past MERGED (no DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED),
   // and every advanced row must carry merged evidence that resolves to a real repo-relative file.
@@ -141,7 +144,7 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
   const advanced = allRows.filter((row: any) => row.result !== "NOT_STARTED");
   assert.deepEqual(
     advanced.map((row: any) => row.id).sort(),
-    ["S22-R001", "S22-R002", "S22-R003", "S22-R004", "S22-R005", "S22-R006", "S22-R007", "S22-R008", "S22-R009", "S22-R010", "S22-R013", "S22-R014", "S22-R015", "S22-R016", "S22-R017", "S22-R042", "S22-R043"],
+    ["S22-R001", "S22-R002", "S22-R003", "S22-R004", "S22-R005", "S22-R006", "S22-R007", "S22-R008", "S22-R009", "S22-R010", "S22-R013", "S22-R014", "S22-R015", "S22-R016", "S22-R017", "S22-R024", "S22-R042", "S22-R043"],
   );
   for (const row of advanced) {
     assert.equal(row.result, "MERGED", `${row.id} advanced result`);
@@ -155,13 +158,13 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
     assert.ok(Array.isArray(row.testIds), `${row.id} testIds is an array`);
     assert.equal(row.deployedBuild, "", `${row.id} claims no deployed build`);
   }
-  // The second-pass rows carry concrete test file names from the merged clinic/workspace suites;
-  // documentation rows carry no testIds. Sibling-repo test files live outside this workspace, so
-  // only evidenceUri is checked for on-disk existence above.
+  // The code+test-backed rows (second and fourth passes) carry concrete test file names from the
+  // merged clinic/workspace suites; documentation rows carry no testIds. Sibling-repo test files
+  // live outside this workspace, so only evidenceUri is checked for on-disk existence above.
   const testsBacked = advanced.filter((row: any) => row.testIds.length > 0);
   assert.deepEqual(
     testsBacked.map((row: any) => row.id),
-    ["S22-R013", "S22-R014", "S22-R015", "S22-R016", "S22-R017"],
+    ["S22-R013", "S22-R014", "S22-R015", "S22-R016", "S22-R017", "S22-R024"],
   );
   for (const row of testsBacked) {
     assert.equal(row.evidenceUri, "_docs/closure-32/PROGRESS_LEDGER_2026-12-17.md", `${row.id} evidenceUri is the in-tree merged-evidence record`);
@@ -415,8 +418,8 @@ test("closure32 S31: CLI emits markdown by default and parseable JSON with --jso
   assert.ok(md.stdout.includes("Verification claimed:** **no**"));
   assert.ok(md.stdout.includes("NOT_YET_MEASURED"));
   assert.ok(md.stdout.includes("1,716"));
-  assert.ok(md.stdout.includes("NOT_STARTED: 2,084 · MERGED: 17"));
-  assert.ok(md.stdout.includes("| S22 | SECURITY, PRIVACY AND RECOVERY | 55 | NOT_STARTED: 38 · MERGED: 17 |"));
+  assert.ok(md.stdout.includes("NOT_STARTED: 2,083 · MERGED: 18"));
+  assert.ok(md.stdout.includes("| S22 | SECURITY, PRIVACY AND RECOVERY | 55 | NOT_STARTED: 37 · MERGED: 18 |"));
   for (const field of EXPECTED_FIELDS) assert.ok(md.stdout.includes(`\`${field}\``), `markdown lists field ${field}`);
 
   const json = spawnSync(process.execPath, [GENERATOR, "--json"], SPAWN_OPTIONS);
@@ -511,10 +514,10 @@ test("closure32 S31: committed snapshot is generator output, in sync, and claims
   assert.ok(snapshot.includes("Verification claimed:** **no**"));
   assert.ok(snapshot.includes("All 48 S31 rows remain NOT_STARTED"));
   assert.ok(snapshot.includes("All 13 fields of every metric record are pending (NOT_YET_MEASURED)"));
-  assert.ok(snapshot.includes("NOT_STARTED: 2,084 · MERGED: 17"));
-  assert.ok(snapshot.includes("| S22 | SECURITY, PRIVACY AND RECOVERY | 55 | NOT_STARTED: 38 · MERGED: 17 |"));
-  assert.ok(snapshot.includes("| **All manifest rows** | | **2,101** | NOT_STARTED: 2,084 · MERGED: 17 |"));
-  assert.ok(snapshot.includes("| **All 32 sections** | | **1,716** | NOT_STARTED: 1,699 · MERGED: 17 |"));
+  assert.ok(snapshot.includes("NOT_STARTED: 2,083 · MERGED: 18"));
+  assert.ok(snapshot.includes("| S22 | SECURITY, PRIVACY AND RECOVERY | 55 | NOT_STARTED: 37 · MERGED: 18 |"));
+  assert.ok(snapshot.includes("| **All manifest rows** | | **2,101** | NOT_STARTED: 2,083 · MERGED: 18 |"));
+  assert.ok(snapshot.includes("| **All 32 sections** | | **1,716** | NOT_STARTED: 1,698 · MERGED: 18 |"));
   assert.ok(snapshot.includes("Sections with manifest status `NOT_STARTED`: 31/32"));
   assert.ok(snapshot.includes("Overall gate status: **BLOCKED**"));
   assert.ok(snapshot.includes("Release ready (all gates PASS): **no**"));
