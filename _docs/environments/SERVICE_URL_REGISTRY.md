@@ -41,16 +41,18 @@ node _docs/registry/validate-registry.mjs --scan                        # hardco
 
 Rules of use: pilot output is the **production plane**: `--emit cors --env prod` already includes the pilot origins, and `--emit redirects` for either `pilot` or `prod` lists both (their clients share the production issuer). The legacy Clinic host appears in the `test` output only.
 
-## 5. Snapshot (generated 27 Nov 2026)
+## 5. Snapshot (generated 27 Nov 2026; refreshed 17 Dec 2026 from the YAML)
 
-Hosts for `dev` and `staging` follow the same pattern (`api.dev.kiorex.com`, `clinics.staging.kiorly.com`, ...) and are reserved, not provisioned. 83 names in total: dev 14, test 17, staging 14, pilot 17, prod 21.
+Hosts for `dev` and `staging` follow the same pattern (`api.dev.kiorex.com`, `clinics.staging.kiorly.com`, ...) and are reserved, not provisioned. 90 names in total: dev 15, test 20, staging 15, pilot 18, prod 22. Regenerate with `node _docs/registry/validate-registry.mjs --print`.
+
+**Status is not deployment state (S20 C6, 17 Dec 2026).** The Status column is registry/rollout state and lags deployment: for example `kiorly.clinics` is hosted on kx-test since 27 Nov 2026 per its YAML note yet its `status` is `planned`, and only `kiorly.app` is marked `live`. The deployment record is `infra/tofu/docs/DEPLOY_LOG.md` (entries 27 Nov–6 Dec 2026) and the 17 Dec 2026 closure discovery baselines; no live probe was made for this note.
 
 | Service id | Kind, exposure | test (kx-test) | pilot (kx-pilot) | prod (kx-pro) | Status |
 |---|---|---|---|---|---|
 | `kiorex.marketplace` | web, public | `test.kiorex.com` | `pilot.kiorex.com` | `kiorex.com` | planned |
 | `kiorex.api` | gateway, public | `api.test.kiorex.com` | `api.pilot.kiorex.com` | `api.kiorex.com` | planned |
 | `kiorex.admin` | web, public | `admin.test.kiorex.com` | `admin.pilot.kiorex.com` | `admin.kiorex.com` | planned |
-| `kiorex.passport` | idp, public | `passport.test.kiorex.com` | `passport.pilot.kiorex.com` (redirect only) | `passport.kiorex.com` | planned |
+| `kiorex.passport` | idp, public | `passport.test.kiorly.com` | `passport.pilot.kiorly.com` (redirect only) | `passport.kiorly.com` | planned |
 | `kiorex.ai` | internal, gateway-only | `ai.test.kiorex.com` (no DNS) | `ai.pilot.kiorex.com` (no DNS) | `ai.kiorex.com` (no DNS) | reserved |
 | `kiorex.webhooks` | gateway, public-signed | `webhooks.test.kiorex.com` | `webhooks.pilot.kiorex.com` | `webhooks.kiorex.com` | planned |
 | `kiorex.cdn` | assets, public | `cdn.test.kiorex.com` | `cdn.pilot.kiorex.com` | `cdn.kiorex.com` | reserved |
@@ -59,22 +61,28 @@ Hosts for `dev` and `staging` follow the same pattern (`api.dev.kiorex.com`, `cl
 | `kiorex.docs` | static, public | n/a | n/a | `docs.kiorex.com` | reserved |
 | `kiorex.status` | static, public | n/a | n/a | `status.kiorex.com` | reserved |
 | `kiorex.support` | static, public | n/a | n/a | `support.kiorex.com` | reserved |
-| `kiorly.marketing` | static, public | `test.kiorly.com` | `pilot.kiorly.com` | `kiorly.com` | reserved |
-| `kiorly.app` | web, public | `app.test.kiorly.com` | `app.pilot.kiorly.com` | `app.kiorly.com` | planned |
+| `kiorly.marketing` | static, public | `test.kiorly.com` | `pilot.kiorly.com` | `kiorly.com` | planned |
+| `kiorly.business` | static, public | `business.test.kiorly.com` | `business.pilot.kiorly.com` | `business.kiorly.com` | planned |
+| `kiorly.app` | web, public | `app.test.kiorly.com` | `app.pilot.kiorly.com` | `app.kiorly.com` | live (test only) |
 | `kiorly.clinics` | web, public | `clinics.test.kiorly.com` | `clinics.pilot.kiorly.com` | `clinics.kiorly.com` | planned |
 | `kiorly.pharmacies` | web, public | `pharmacies.test.kiorly.com` | `pharmacies.pilot.kiorly.com` | `pharmacies.kiorly.com` | planned |
 | `kiorly.labs` | web, public | `labs.test.kiorly.com` | `labs.pilot.kiorly.com` | `labs.kiorly.com` | planned |
+| `kiorly.radiology` | web, public | `radiology.test.kiorly.com` | n/a | n/a | planned |
+| `kiorly.dental` | web, public | `dental.test.kiorly.com` | n/a | n/a | planned |
 | `kiorly.admin` | web, public | `admin.test.kiorly.com` | `admin.pilot.kiorly.com` | `admin.kiorly.com` | planned (same Ops console, Kiorly edition by host) |
 | `kiorly.api` | gateway, public | `api.test.kiorly.com` | `api.pilot.kiorly.com` | `api.kiorly.com` | planned |
 | `kiorly.nurse` | alias, public | `nurse.test.kiorly.com` | `nurse.pilot.kiorly.com` | `nurse.kiorly.com` | alias |
 | `kiorly.link` | web, public | `test.kiorly.link` | `pilot.kiorly.link` | `kiorly.link` | reserved |
 
 Notes on the snapshot:
-- `kiorex.passport` in pilot is a **redirect only**; pilot clients use `https://passport.kiorex.com` as issuer.
+- `kiorex.passport` in pilot is a **redirect only**; pilot clients use `https://passport.kiorly.com` as issuer. The issuer lives on `kiorly.com` since the founder decision of 12 Dec 2026; `passport.test.kiorex.com` is retired.
 - `kiorex.ai` has no DNS record in any environment.
 - `kiorly.nurse` is an alias of `kiorly.clinics` (the Nurse edition is detected by host today).
+- `kiorly.radiology` and `kiorly.dental` exist in `test` only (kx-test; founder-approved 3 Dec 2026); they have no pilot or prod host yet.
+- `kiorly.business` is the Kiorly for Business public site (`business.test.kiorly.com` on test, noindex).
+- `kiorly.app` is live in `test` only (`live_envs: [test]`); its pilot and prod hosts are planned.
 - `kiorex.widget` and `kiorly.link` are not in the founder brief and are not marked core; they need confirmation.
-- `kiorly.admin`, `kiorly.marketing`, `kiorex.cdn` and the production-only shared hosts are reserved names with nothing behind them.
+- `kiorex.cdn` and the production-only shared hosts (`developers`, `docs`, `status`, `support`) are reserved names with nothing behind them; `kiorly.link` is reserved too.
 
 ## 6. Legacy and superseded hosts
 
