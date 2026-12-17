@@ -47,5 +47,5 @@ P2 last: WP11 scenarios across everything, Gate A evidence, final report.
 2. Own worktree, own branch `etrust/<wp>`; touch only owned paths; rebase on `main` before every push; never force-push.
 3. Run that repo's CI steps locally before pushing (workspace: `npm run typecheck`, `npm run test:unit`; Clinic: `npm run typecheck`, `npm run test:unit`, `npm run test:integration -w apps/api` on a private DB and ports 3010/5174; Pharmacy, Platform, erx-core: their own `npm test` and `npm run lint`). Fix forward without weakening tests. Merge on green.
 4. Everything new is OFF by default, additive, Kiorly-named, mock providers only, synthetic data only.
-5. Clinic changes land on **both** `main` and `kiorex`; use `[skip ci]` unless a deploy is intended.
+5. Clinic changes land on **both** `main` and `kiorex`. Clinic deploy is manual `workflow_dispatch` only since Clinic PR #286: a push to `main` does NOT deploy, `[skip ci]` is not a deploy guard, and there is no isolated TEST Clinic (a dispatch targets the live pilot).
 6. Hand-over note for the lead goes in the shared notes folder `etrust-<wp>-handover.md`, with evidence labels (BUILT, FIXTURE_TESTED, OFF, UNVERIFIED, NEEDS_HUMAN).

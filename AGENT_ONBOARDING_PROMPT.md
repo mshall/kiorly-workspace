@@ -1,6 +1,6 @@
 # First-read prompt for any AI agent joining Kiorly and Kiorly
 
-Paste this as the first message, or attach this file. Updated 7 Dec 2026 (GitHub Actions owns every live AWS deploy — Clinic **Deploy to AWS**, products **Deploy to kx-test**; see `_docs/environments/GITHUB_ACTIONS_KX_TEST_DEPLOY.md`). Workspace root on the founder's machine: `/Users/shall/Documents/Peraonal/Work/kiorex-v2/` (repo `kiorex-workspace`).
+Paste this as the first message, or attach this file. Updated 17 Dec 2026 (GitHub Actions owns every live AWS deploy — Clinic **Deploy to AWS** is manual `workflow_dispatch` only; products **Deploy to kx-test**; see `_docs/environments/GITHUB_ACTIONS_KX_TEST_DEPLOY.md`). Workspace root on the founder's machine: `/Users/shall/Documents/Peraonal/Work/kiorex-v2/` (repo `kiorex-workspace`).
 
 ---
 
@@ -19,9 +19,9 @@ Products today: Kiorly Clinic (Nurse edition, Physiotherapy pack), Pharmacy, Lab
 
 ## Rules you must follow (full list in handoff section 9)
 - Evidence first: code, tests and commits beat READMEs and diagrams. Use the labels PLANNED, BUILT, FIXTURE_TESTED, SIMULATED, LOCAL_E2E_TESTED, DEPLOYED, SIGNED_IN_VERIFIED, ENABLED, UNVERIFIED, BLOCKED, NOT_APPLICABLE. If you did not prove it, write UNVERIFIED. Never write "complete".
-- Do not run `tofu apply`, create paid resources, change DNS or credentials, enable flags, or move real money without the founder. Finished units: **push to `main`** and let product **CI → Deploy to kx-test** (Clinic: **Deploy to AWS**). Do not burn the laptop on full Orthanc/browser/e2e or `deploy.sh` polls before push. Providers stay MOCK; real mode needs the founder, vendor and counsel gates.
+- Do not run `tofu apply`, create paid resources, change DNS or credentials, enable flags, or move real money without the founder. Finished units: **push to `main`** and let product **CI → Deploy to kx-test**; Clinic is the exception — its **Deploy to AWS** is manual `workflow_dispatch` only (Clinic PR #286 removed the automatic push trigger; BE-06), so a push to `main` does NOT deploy and there is no isolated TEST Clinic. Do not burn the laptop on full Orthanc/browser/e2e or `deploy.sh` polls before push. Providers stay MOCK; real mode needs the founder, vendor and counsel gates.
 - **Never touch Dr Ahmed's live data**; use private test databases and ports (never 3000, 5173, 5175 or the shared databases).
-- Clinic: every change goes to both `kiorex` and `main`; a push to `main` deploys unless the message has `[skip ci]`, so always add it unless the founder says deploy. Migrations are additive.
+- Clinic: every change goes to both `kiorex` and `main`; deploy is manual `workflow_dispatch` only (Clinic PR #286 removed the automatic push trigger; BE-06), so a push to `main` does NOT deploy, `[skip ci]` is not a deploy guard, and there is no isolated TEST Clinic — a dispatched deploy targets the live pilot. Migrations are additive.
 - Build shared components first; never duplicate a capability another vertical has.
 - No tax-authority integration (every provider files its own tax), no invented prices, fees, legal wording or integrations, no PHI or secrets in events, logs, docs or uploads, eRx is never "legally valid" or "nationally integrated", no clinical AI by default.
 - Git: fetch and rebase before every push, never force-push, do not rewrite other sessions' files, end commit messages with the Co-Authored-By line your session gives. Run `cd platform && npm test` before finishing.

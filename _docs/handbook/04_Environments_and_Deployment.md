@@ -58,7 +58,7 @@ sequenceDiagram
   Note over H: rollback by deploy.sh test --rollback is UNPROVEN
 ```
 
-Clinic is different: **a push to `main` deploys to AWS automatically**. Clinic changes go to both `kiorex` and `main`; commits to `main` carry `[skip ci]` unless a deploy is intended, and must not change ports, CI workflows or infra files. Take an RDS snapshot before a Clinic deploy that has migrations.
+Clinic is different: **deploy is manual `workflow_dispatch` only** — Clinic PR #286 removed the automatic `push` trigger from `deploy-aws.yml`; a push to `main` does NOT deploy, `[skip ci]` is not a deploy guard, and there is no isolated TEST Clinic (a dispatch targets the live pilot). Clinic changes go to both `kiorex` and `main`, and must not change ports, CI workflows or infra files in the same push. Take an RDS snapshot before a Clinic deploy that has migrations.
 
 ## Deployed state (1 Dec 2026, as reported)
 
