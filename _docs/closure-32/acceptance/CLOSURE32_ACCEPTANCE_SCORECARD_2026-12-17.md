@@ -4,19 +4,19 @@
 
 - **Generated at:** `2026-12-17T07:47:32.686Z`
 - **Schema:** `KIORLY_CLOSURE_32_S31_ACCEPTANCE_SCORECARD` v1.0.0
-- **Manifest input:** `_docs/closure-32/CLOSURE32_MANIFEST.json` — sha256 `40e3e5b19356054efd6430b759ac3f3339403c94f5350865bd159e4196387f22`
+- **Manifest input:** `_docs/closure-32/CLOSURE32_MANIFEST.json` — sha256 `563d2fd1898e7dcb15e4fd4302543ef98db17e2672afefb39c0f4a1d02af1fc4`
 - **S27 scenario catalog input:** `platform/qualification/closure32/scenario-catalog.json` — sha256 `9eb3d5897d75b9ac8fe730540e432d2d12de7fd1b1dcaf71ef239ef55f29496e`
-- **Engineering status (recorded manifest state):** **NOT_STARTED**
+- **Engineering status (recorded manifest state):** **NON_NOT_STARTED_ROWS_PRESENT**
 - **Release candidate:** **NONE_IDENTIFIED**
 - **Verification claimed:** **no** — this scorecard reports recorded manifest states and pending-state metric records; it executes no product verification and is not acceptance evidence.
 
-> **Status: NOT_STARTED / no release candidate.** All 2,101 recorded manifest rows are NOT_STARTED (1,716 section rows across 32 sections + 385 cross-cutting S00 rows). No release safety gate is PASS, no field target has a measured value, and no verification is claimed by this scorecard.
+> **Status: recorded manifest state is not uniformly NOT_STARTED (NON_NOT_STARTED_ROWS_PRESENT).** Release candidate: NONE_IDENTIFIED. No verification is claimed by this scorecard.
 
 ## 1. Recorded engineering status and manifest counts
 
 - Manifest: `KIORLY_CLOSURE_32` revision 1, createdAt 2026-12-17, schemaVersion 1
-- Recorded row states across all 2,101 rows: NOT_STARTED: 2,101
-- Sections with manifest status `NOT_STARTED`: 32/32
+- Recorded row states across all 2,101 rows: NOT_STARTED: 2,089 · MERGED: 12
+- Sections with manifest status `NOT_STARTED`: 31/32
 - S31 (this section): 48 rows — NOT_STARTED: 48
 
 Per-section counts of the manifest row `result` state (raw, unweighted, no averaging):
@@ -44,7 +44,7 @@ Per-section counts of the manifest row `result` state (raw, unweighted, no avera
 | S19 | FEATURE FLAGS AND SAFETY | 48 | NOT_STARTED: 48 |
 | S20 | ARCHITECTURE AND UNIT COST | 70 | NOT_STARTED: 70 |
 | S21 | REGIONAL PORTABILITY | 34 | NOT_STARTED: 34 |
-| S22 | SECURITY, PRIVACY AND RECOVERY | 55 | NOT_STARTED: 55 |
+| S22 | SECURITY, PRIVACY AND RECOVERY | 55 | NOT_STARTED: 43 · MERGED: 12 |
 | S23 | PRICING, PACKAGES AND UNIT ECONOMICS | 74 | NOT_STARTED: 74 |
 | S24 | ACQUISITION THROUGH RETAINED USAGE | 64 | NOT_STARTED: 64 |
 | S25 | SCALABLE SUPPORT | 44 | NOT_STARTED: 44 |
@@ -55,9 +55,9 @@ Per-section counts of the manifest row `result` state (raw, unweighted, no avera
 | S30 | 90-DAY VALIDATION PROGRAM | 62 | NOT_STARTED: 62 |
 | S31 | ENTERPRISE ACCEPTANCE SCORECARD | 48 | NOT_STARTED: 48 |
 | S32 | FOUNDER DECISIONS AND DELIVERY CLOSURE | 34 | NOT_STARTED: 34 |
-| **All 32 sections** | | **1,716** | NOT_STARTED: 1,716 |
+| **All 32 sections** | | **1,716** | NOT_STARTED: 1,704 · MERGED: 12 |
 | S00 (cross-cutting, not one of the 32 sections) | Execution contract A–F + Mandatory final release procedure (cross-cutting) | 385 | NOT_STARTED: 385 |
-| **All manifest rows** | | **2,101** | NOT_STARTED: 2,101 |
+| **All manifest rows** | | **2,101** | NOT_STARTED: 2,089 · MERGED: 12 |
 
 Totals check: sum of section counts = 1,716 = manifest.rows.length; cross-cutting = 385 = manifest.crossCutting.rows.length; total = 2,101.
 
@@ -177,7 +177,7 @@ Self-checks passed: 9/9.
 
 - The manifest is the source of truth for row states: the scorecard counts recorded `result` values and changes no manifest row.
 - All 48 S31 rows remain NOT_STARTED; producing this scorecard does not mark any S31 requirement as met.
-- No release candidate exists in the inputs: no scenario run ID, scenario evidence or S27 budget observation is recorded. No release safety gate can pass and none is claimed.
+- Release candidate evidence in inputs: NONE_IDENTIFIED. No verification is claimed by this scorecard itself.
 - Field targets are proposed targets from section 31 of the prompt, not external benchmarks and not frozen acceptance definitions.
 - All 13 fields of every metric record are pending (NOT_YET_MEASURED); no value, definition, owner, target, timestamp, confidence, numerator or denominator is invented.
 - Missing field evidence blocks any claim of proven commercial readiness; it does not block safe fixes or controlled TEST verification.

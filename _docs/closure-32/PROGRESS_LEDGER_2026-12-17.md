@@ -476,3 +476,86 @@ The §7, §9.6 and §10.6 gaps remain as stated except where the rounds 53–56 
 ---
 
 *Addendum verification:* `node --test platform/test/closure32-manifest-integrity.test.ts` → 4 pass / 0 fail (manifest unchanged: 2,101 `NOT_STARTED`; sha256 `40e3e5b1…387f22`); `git diff --check` clean. Workspace SHAs `a8cf1bd0`, `52063d27`, `f02f5e8e`, `cdb07bf0` verified in this worktree with `git show --stat`; clinic PRs #305–#309 and their test counts per the round 53–56 handoff (sibling checkout not opened here; matrix §8/§10/§11 corroborate clinic `af3de984`, `6155ee28`, `1c6dea6b` and their recorded code/test state; round-56 `710ba0b8`/`749f9cf8` are round-handoff only). This addendum edits `_docs/closure-32/PROGRESS_LEDGER_2026-12-17.md` and appends one new open item (D-96) to `_docs/closure-32/decisions/CLOSURE32_OPEN_DECISIONS_2026-12-17.md`.
+
+---
+
+## 12. Addendum — round 57 (appended 17 Dec 2026)
+
+> **Append-only.** Sections 1–11 above are the rounds 42–56 record and are unchanged. This addendum extends the ledger with the merged work of round 57 at workspace `origin/main` `647943c8`. The "merged ≠ deployed, tested or accepted" warning still applies: **at the time of round 57 all 2,101 manifest rows were `NOT_STARTED`**, no row-state change, and no deploy or hosted verification is recorded for round 57 either. The ledger is historical: a separate closure32 manifest evidence-advance pass is in progress and is not pre-claimed, reflected or evaluated here. Discovery remains **32/32**. The open decisions register lists **96** items (D-01–D-96, all `OPEN`); this addendum adds no new decision and approves none.
+
+**Status after round 57: at the time of round 57, manifest 2,101 rows all `NOT_STARTED` (before any manifest evidence pass; a later evidence pass is tracked separately); no deploy/hosted verification; discovery 32/32; open decisions 96 listed (all OPEN, none approved); D-93 has a merged code resolution pending verification.**
+
+### 12.1 Verification basis for this addendum
+
+| Source | How it is treated in this addendum |
+|---|---|
+| Workspace commit `647943c8` (#286) | Verified in this worktree with `git show --stat`: 2 files changed — the ledger §11 addendum (rounds 53–56) and the decisions register (D-96 export token lifecycle); `647943c8` is this worktree's base/HEAD. |
+| Sibling-repo clinic PR #313 `f71b7764` (round 57) | Taken from the round 57 handoff record. The sibling checkout was **not opened** and no clinic test was run for this addendum; no in-worktree doc at `647943c8` records #313. |
+| In-worktree records | Read-only inspection of §11 above and the decisions register addenda — those remain the rounds 53–56 record. V6 [`CLOSURE_REGISTER_V6.md`](../v6-acceptance/CLOSURE_REGISTER_V6.md) checkpoint 41 is this round's entry and covers round 57 only. |
+| Manifest facts | Re-read from [`CLOSURE32_MANIFEST.json`](CLOSURE32_MANIFEST.json) at `647943c8`: **2,101 rows** (1,716 section + 385 S00), all `NOT_STARTED`; evidence fields populated on **0** rows; manifest sha256 `40e3e5b1…387f22` and prompt sha256 `fe0a494d…5f0b6` unchanged. `node --test platform/test/closure32-manifest-integrity.test.ts` → 4 pass / 0 fail. That is the state at round 57 before any evidence pass; a separate closure32 manifest evidence-advance pass is in progress and its results are not pre-claimed here. |
+| Tests | Clinic counts are the round 57 handoff's recorded results — **not re-run here**. Workspace verification re-run here: `node --test platform/test/closure32-manifest-integrity.test.ts` → 4 pass / 0 fail; `git diff --check` clean. "CI passed clean" is the round handoff's statement; no workflow run URL was inspected here. |
+| Hosted environments | **Nothing was called, deployed, probed or changed** for this addendum. No `DEPLOYED_TEST` / `VERIFIED_TEST` / `ACCEPTED` evidence exists for round 57 either. |
+
+### 12.2 Status after round 57
+
+| Item | State | Evidence |
+|---|---|---|
+| Manifest identity | Unchanged — `KIORLY_CLOSURE_32`, revision 1, frozen; prompt sha256 `fe0a494d…5f0b6`; manifest sha256 `40e3e5b1…387f22` | [`CLOSURE32_MANIFEST.json`](CLOSURE32_MANIFEST.json); integrity test 4/4 pass |
+| Results | **At the time of round 57: `NOT_STARTED` on all 2,101 / 2,101 rows** (1,716 section rows + 385 cross-cutting S00 rows), before any manifest evidence pass. Evidence fields populated on **0** rows. Round 57 changed no row, result, evidence field, `nextAction` or denominator. The ledger is historical; a later evidence-advance pass is tracked separately and is not pre-claimed here. | Manifest read at `647943c8`; integrity gate |
+| Discovery | **32/32** sections, unchanged | [`discovery/README.md`](discovery/README.md) |
+| Open decisions | **96** listed (D-01–D-96, all `OPEN`, none approved); round 57 adds no new decision. D-93 has a merged code resolution pending verification (see §12.6) | [`decisions/CLOSURE32_OPEN_DECISIONS_2026-12-17.md`](decisions/CLOSURE32_OPEN_DECISIONS_2026-12-17.md) and its D-93 note |
+| Deploy / hosted verification | **None** — no deploy, hosted probe or hosted test pass under KIORLY_CLOSURE_32; no isolated TEST Clinic stack (BE-06) | Round 57 handoff; this addendum called nothing |
+| Round 57 delta | Clinic PR #313 `f71b7764`; workspace PR #286 `647943c8` — per round handoff: owner money-position read model endpoint with role + branch scope, date/currency validation, 5 integration tests; `employee.manage` aligned to the documented primary-role-only contract (HR fallback no longer grants via `additionalRoles`, explicit per-user privilege/nav-tab grants preserved, related scope helpers aligned); workspace ledger §11 (rounds 53–56) + decisions D-96; V6 checkpoint 41 | §12.3–§12.5 |
+
+### 12.3 Round 57 merged work, by section (indicative rows only — no status change)
+
+Row references are **indicative candidate rows only** — a reading aid, not a status change. Same caveats as §4/§6/§9.3/§10.3/§11.3: a section appears because a round 57 merge plausibly bears on it; no row is closed.
+
+| Section | Round 57 merged work, with evidence | Indicative manifest rows (still `NOT_STARTED`) | Status |
+|---|---|---|---|
+| **S14 / S15** FINANCE — owner money-position read model | **Clinic #313 `f71b7764`** (round 57): W133 `GET /dashboards/money-position` endpoint routes the owner money-position read model with role + branch scope, date/currency validation; 5 new integration tests + node tests (round handoff; not re-run here). | No exact row mapped from the handoff. Finance-dashboard / owner-reporting candidates only; not claimed. | **MERGED (code + tests per round handoff)** — not hosted-verified; no row-state change. |
+| **S22** SECURITY, PRIVACY AND RECOVERY — permission contract | **Clinic #313 `f71b7764`** (round 57): W134 `employee.manage` follows the documented primary-role-only contract — HR fallback no longer grants via `additionalRoles`; explicit per-user privilege/nav-tab grants preserved; related scope helpers aligned. Recorded: gm16 node 15/15, e02 198/198, e02/related pass (round handoff; not re-run here). | S22-R006 (permissions/roles parity), S22-R011 adjacent only; relates to D-53/D-93. | **MERGED (code + tests per round handoff) — D-93 code resolution pending verification**; decision status unchanged (OPEN), no hosted verification, no row closed. |
+| **S26 / S31 / S32** governance and reporting | **Workspace #286 `647943c8`** (round 57): W135 ledger §11 addendum (rounds 53–56) + decisions D-96 (export token lifecycle); this round's V6 checkpoint 41 and ledger §12 + D-93 note. The workspace round 57 commit is docs only. | S26-R025 (detect contradictory documentation), S26-R008 (registry) adjacent only; no governance row claimed. | **MERGED (docs only)** — checkpoint 41 is a register entry, not terminal predecessor handover or acceptance. |
+
+**Other sections:** S01–S13, S16–S21, S23–S25, S27–S30 have no closure32-specific round 57 work in the record; their rows remain `NOT_STARTED` (discovery only). The round 57 workspace commit contains documentation only.
+
+### 12.4 Merged PRs / SHAs — round 57
+
+| Round | Repo (GitHub `mshall/…`) | PR | SHA | What merged | Verification basis |
+|---:|---|---|---:|---|---|
+| 57 | `kiorly-clinic` | [#313](https://github.com/mshall/kiorly-clinic/pull/313) | `f71b7764` | W133 `GET /dashboards/money-position` endpoint routes owner money-position read model with role + branch scope, date/currency validation, 5 integration tests + node tests; W134 `employee.manage` primary-role-only enforcement — HR fallback no longer grants via `additionalRoles`, explicit per-user privilege/nav-tab grants preserved, related scope helpers aligned; e02 198/198, gm16 unit 15/15, e02/related pass | **Round handoff only**; sibling repo not opened and no in-worktree doc at `647943c8` records this commit. CI passed clean per handoff. |
+| 57 | `kiorly-workspace` | #286 | [`647943c8`](https://github.com/mshall/kiorly-workspace/commit/647943c8c8d0260a31f14a9d296c808ebb67e12a) | W135 progress ledger §11 (rounds 53–56) + decisions D-96 export token lifecycle | `git show --stat 647943c8` in this worktree (2 files: ledger, decisions; base/HEAD) |
+
+### 12.5 Test evidence recorded for round 57
+
+| Worker | Repo / PR | Evidence as recorded | Treatment in this addendum |
+|---|---|---|---|
+| W133 | `kiorly-clinic` #313 | **5 new integration** tests for `GET /dashboards/money-position` (role + branch scope, date/currency validation) + **node** tests (round handoff) | Round handoff; **not re-run here** |
+| W134 | `kiorly-clinic` #313 | **15/15** gm16 node; **e02 198/198**; e02/related pass (round handoff) | Round handoff; **not re-run here** |
+| W135 | `kiorly-workspace` #286 | Docs only — ledger §11 + decisions D-96 | No test claim; integrity test re-run here 4/4 |
+| W137 | `kiorly-workspace` #286 | Docs only — this ledger §12 addendum, V6 checkpoint 41, D-93 note | No product test claim; integrity test re-run here 4/4 |
+| CI | Clinic #313 | CI passed clean (per round handoff) | Not independently checked here (no workflow run or run URL inspected) |
+
+*Note:* the clinic test counts are the round 57 handoff's recorded results, not tests this ledger ran.
+
+### 12.6 Residual gaps and caveats after round 57
+
+The §7, §9.6, §10.6 and §11.6 gaps remain as stated except where the round 57 record notes a change below (notably the D-93 `employee.manage` divergence now has a merged code resolution pending verification). The round 57 record adds the following.
+
+| Gap / open item | Why it still matters | Next safe step |
+|---|---|---|
+| **`D-93` — merged code resolution pending verification** | Clinic #313 `f71b7764` (W134, per handoff) aligns `employee.manage` with the documented primary-role-only contract: HR fallback no longer grants via `additionalRoles`; explicit per-user privilege/nav-tab grants preserved; related scope helpers aligned. Recorded tests gm16 node 15/15, e02 198/198. Sibling repo not opened here and tests not re-run; not deployed/hosted-verified. The decision itself is not ruled by a merge; D-53's broader four-capability question remains open. | Re-run the gm16/e02 suites at the merged head; confirm the HR nav-tab fallback and API agree; have the clinic product owner record the primary-role-only ruling (D-93) and settle D-53; no row-state change without governed evidence. |
+| **Owner money-position endpoint — code-level only** | Clinic #313 `f71b7764` (W133, per handoff) adds `GET /dashboards/money-position` routing the owner money-position read model with role + branch scope, date/currency validation, 5 new integration tests + node tests. Not inspected or re-run here; not hosted-verified. | Pull and inspect the #313 diff/tests; re-run the money-position integration + node tests at the merged head; verify role/branch denied cases and date/currency validation; hosted verification only on an isolated target. |
+| **Manifest evidence advance in progress separately** | At the time of round 57 all 2,101 manifest rows were `NOT_STARTED` (evidence fields empty). A separate closure32 manifest evidence-advance pass is in progress; this ledger addendum does not pre-claim its results and records no row-state change. The ledger is historical. | Let the evidence-advance workstream land its own governed row updates and evidence; keep the frozen denominator (2,101) and prompt hash; keep `node --test platform/test/closure32-manifest-integrity.test.ts` green. |
+| **Open decisions remain unapproved** | Register lists 96 decisions (D-01–D-96), all OPEN; round 57 adds no new decision. D-93's code resolution is not an approval or a decision ruling. | Take the decisions to the named deciders; record dated, signed rulings; never treat the register as approval. |
+| **No hosted/deployed verification for round 57** | Clinic #313 is repository history only; no isolated TEST Clinic stack (BE-06); no Closure32 deploy; no hosted run IDs/proofs. | Wait for predecessor terminal handover and an allowlisted isolated TEST target; verify a specific deployed build before any `DEPLOYED_TEST` / `VERIFIED_TEST`. Never dispatch a Clinic deploy against the live pilot. |
+
+### 12.7 Warning — unchanged for round 57
+
+- **MERGED** means only that a code/test/doc change is present in the named repository at the named SHA. Nothing in round 57 is deployed to any hosted environment by KIORLY_CLOSURE_32; there is no isolated TEST Clinic stack (BE-06) and this stream does not deploy the live Clinic pilot.
+- **Not tested hosted:** no hosted test run, signed-in verification, kx-test probe or production/pilot check was performed for this addendum. Recorded clinic test counts are round-handoff figures and were not re-run here. "CI passed clean" is the round handoff's statement, not independently checked.
+- **Not accepted:** no owner review, security/DPO/legal sign-off, founder decision or acceptance is implied by a merge, checkpoint 41, the D-93 note or the open decisions register. At the time of round 57 all 2,101 manifest rows were `NOT_STARTED`; all 96 listed decisions remain OPEN.
+
+---
+
+*Addendum verification:* `node --test platform/test/closure32-manifest-integrity.test.ts` → 4 pass / 0 fail (manifest unchanged: 2,101 `NOT_STARTED`; sha256 `40e3e5b1…387f22`); `git diff --check` clean. Workspace SHA `647943c8` verified in this worktree with `git show --stat`; clinic PR #313 `f71b7764` and its test counts per the round 57 handoff (sibling checkout not opened here). This addendum edits `_docs/closure-32/PROGRESS_LEDGER_2026-12-17.md`, appends V6 checkpoint 41 to `_docs/v6-acceptance/CLOSURE_REGISTER_V6.md` and appends a D-93 note to `_docs/closure-32/decisions/CLOSURE32_OPEN_DECISIONS_2026-12-17.md`.
