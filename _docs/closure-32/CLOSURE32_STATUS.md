@@ -43,7 +43,7 @@
 | S32 | FOUNDER DECISIONS AND DELIVERY CLOSURE | 34 | NOT_STARTED |
 | S00 | Execution contract A–F + mandatory final release procedure | 385 | NOT_STARTED |
 
-Discovery coverage: **28/32 sections** baselined (S01–S28). Not yet baselined: S29–S32. See `discovery/README.md`.
+Discovery coverage: **32/32 sections** baselined (S01–S32). See `discovery/README.md`.
 
 ## Discovery baselines (17 Dec 2026, verified read-only)
 - `_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md`

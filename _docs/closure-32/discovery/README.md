@@ -1,8 +1,8 @@
 # KIORLY_CLOSURE_32 discovery baselines (17 Dec 2026)
 
-Covered sections: 28/32 — S01, S02, S03, S04, S05, S06, S07, S08, S09, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S20, S21, S22, S23, S24, S25, S26, S27, S28
+Covered sections: 32/32 — S01, S02, S03, S04, S05, S06, S07, S08, S09, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S20, S21, S22, S23, S24, S25, S26, S27, S28, S29, S30, S31, S32
 
-Not yet baselined: S29, S30, S31, S32
+Not yet baselined: none — all 32 sections covered
 
 All baselines are read-only observations. They do NOT change any manifest row `result` (all remain NOT_STARTED).
 
@@ -34,3 +34,7 @@ All baselines are read-only observations. They do NOT change any manifest row `r
 - `S26_ENGINEERING_GOVERNANCE_BASELINE_2026-12-17.md`
 - `S27_QUALIFICATION_HARNESS_BASELINE_2026-12-17.md`
 - `S28_BASELINE_2026-12-17.md`
+- `S29_BASELINE_2026-12-17.md`
+- `S30_BASELINE_2026-12-17.md`
+- `S31_BASELINE_2026-12-17.md`
+- `S32_BASELINE_2026-12-17.md`
