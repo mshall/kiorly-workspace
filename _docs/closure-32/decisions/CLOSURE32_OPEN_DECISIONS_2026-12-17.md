@@ -320,3 +320,14 @@
 - **Still no approval.** All 96 listed decisions remain OPEN; no founder, product-owner, DPO/counsel or security sign-off is recorded by this addendum. Manifest unchanged: 2,101 rows `NOT_STARTED`.
 
 *Addendum compiled 17 Dec 2026 by worker W135 (zero-history) in worktree `w135-ledger-r53-56`, branch `swarm/closure32-ledger-r53-56`, base `cdb07bf0`. Only this file and `_docs/closure-32/PROGRESS_LEDGER_2026-12-17.md` were edited. Verification: `node --test platform/test/closure32-manifest-integrity.test.ts` → 4 pass / 0 fail.*
+
+---
+
+## NOTE — D-93 code resolution merged, pending verification (round 57; appended 17 Dec 2026)
+
+> **Append-only note; no new decision, no status change.** The register still lists **96** decisions (D-01–D-96), all `OPEN`; none approved. Manifest effect: none.
+
+- **D-93 (`employee.manage` additional-role divergence)** — Clinic PR #313 `f71b7764` (round 57) merged W134's code change: `employee.manage` follows the documented **primary-role-only** contract — the HR fallback no longer grants it via `additionalRoles`; explicit per-user privilege/nav-tab grants are preserved and related scope helpers were aligned. Recorded tests: gm16 node 15/15, e02 198/198, e02/related pass. This is a **code resolution merged, pending verification**: the clinic PR/SHA and test counts are per the round 57 handoff; the sibling clinic checkout was not opened here, the tests were not re-run, and there is no deploy or hosted verification. The row keeps its `NEW — OPEN` status in this register until the clinic product owner records the primary-role-only ruling and the merged change is verified at the merged head; D-53's broader four-capability question remains open.
+- **Still no approval.** All 96 listed decisions remain OPEN; no founder, product-owner, DPO/counsel or security sign-off is recorded by this note. At the time of round 57 the manifest listed 2,101 rows, all `NOT_STARTED`; a separate closure32 manifest evidence-advance pass is in progress and is not pre-claimed here.
+
+*Note compiled 17 Dec 2026 by worker W137 (zero-history) in worktree `w137-ledger-r57`, branch `swarm/closure32-ledger-r57`, base `647943c8`. This file, `_docs/closure-32/PROGRESS_LEDGER_2026-12-17.md` and `_docs/v6-acceptance/CLOSURE_REGISTER_V6.md` were edited. Verification: `node --test platform/test/closure32-manifest-integrity.test.ts` → 4 pass / 0 fail.*
