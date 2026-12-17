@@ -1,0 +1,292 @@
+{
+  "id": "KIORLY_CLOSURE_32",
+  "revision": 1,
+  "schemaVersion": 1,
+  "createdAt": "2026-12-17",
+  "prompt": {
+    "file": "_docs/closure-32/KIORLY_CLOSURE_32_PROMPT.txt",
+    "sha256": "fe0a494df3fd4d5e2f915d43f6728325d8aca1c8e198764341dd72c31e95f0b6",
+    "bytes": 55124,
+    "lines": 192
+  },
+  "denominator": {
+    "sections": 32,
+    "rows": 0,
+    "rowsFrozen": false,
+    "note": "Row count frozen once S00–S32 atomic row authoring completes; CI must fail on denominator change."
+  },
+  "rowSchema": [
+    "id",
+    "section",
+    "kind",
+    "title",
+    "requirement",
+    "predecessorIds",
+    "currentBehavior",
+    "persona",
+    "capability",
+    "channel",
+    "tenantMarket",
+    "risk",
+    "dependency",
+    "owner",
+    "repoPath",
+    "reproduction",
+    "acceptanceAssertion",
+    "testIds",
+    "evidenceUri",
+    "pr",
+    "sha",
+    "deployedBuild",
+    "rollback",
+    "result",
+    "nextAction"
+  ],
+  "states": [
+    "NOT_STARTED",
+    "PLANNED",
+    "RUNNING",
+    "BUILT",
+    "FIXTURE_TESTED",
+    "MERGED",
+    "DEPLOYED_TEST",
+    "VERIFIED_TEST",
+    "HUMAN_REVIEW_PENDING",
+    "PILOT_PENDING",
+    "ACCEPTED",
+    "BLOCKED",
+    "DEFERRED_BY_SCOPE"
+  ],
+  "sections": [
+    {
+      "id": "S01",
+      "number": "01",
+      "title": "EXECUTIVE REALITY CHECK",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S02",
+      "number": "02",
+      "title": "EXISTENTIAL RISK REGISTER",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S03",
+      "number": "03",
+      "title": "PRODUCT IDENTITY AND VALUE",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S04",
+      "number": "04",
+      "title": "UX THAT SURVIVES A BUSY SHIFT",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S05",
+      "number": "05",
+      "title": "CLINIC OPERATIONS AND PRACTITIONER COMPENSATION",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S06",
+      "number": "06",
+      "title": "PHARMACY AND HARDWARE",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S07",
+      "number": "07",
+      "title": "DENTAL AS A SPECIALTY",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S08",
+      "number": "08",
+      "title": "LABORATORY TRACEABILITY",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S09",
+      "number": "09",
+      "title": "RADIOLOGY AND COST",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S10",
+      "number": "10",
+      "title": "NURSING AND HOME CARE",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S11",
+      "number": "11",
+      "title": "MARKETPLACE LIQUIDITY, TRUST AND REPEAT USE",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S12",
+      "number": "12",
+      "title": "BUSINESS AND MARKETPLACE CONFLICT OF INTEREST",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S13",
+      "number": "13",
+      "title": "MIGRATION HUB AS A STANDALONE SHARED SERVICE",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S14",
+      "number": "14",
+      "title": "KIORLY PAY, SUBSCRIPTIONS AND TOP-UP",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S15",
+      "number": "15",
+      "title": "FINANCE THAT OWNERS CAN USE",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S16",
+      "number": "16",
+      "title": "PASSPORT, IDENTITY AND CONSENT",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S17",
+      "number": "17",
+      "title": "DIGITAL TWIN WITH MEASURABLE UTILITY",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S18",
+      "number": "18",
+      "title": "CONTROL CENTER AS OPERATIONS WORKSPACE",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S19",
+      "number": "19",
+      "title": "FEATURE FLAGS AND SAFETY",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S20",
+      "number": "20",
+      "title": "ARCHITECTURE AND UNIT COST",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S21",
+      "number": "21",
+      "title": "REGIONAL PORTABILITY",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S22",
+      "number": "22",
+      "title": "SECURITY, PRIVACY AND RECOVERY",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S23",
+      "number": "23",
+      "title": "PRICING, PACKAGES AND UNIT ECONOMICS",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S24",
+      "number": "24",
+      "title": "ACQUISITION THROUGH RETAINED USAGE",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S25",
+      "number": "25",
+      "title": "SCALABLE SUPPORT",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S26",
+      "number": "26",
+      "title": "ENGINEERING GOVERNANCE FOR MULTIPLE AGENTS",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S27",
+      "number": "27",
+      "title": "ENTERPRISE QUALIFICATION",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S28",
+      "number": "28",
+      "title": "DEFENSIBLE CONNECTED CARE",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S29",
+      "number": "29",
+      "title": "STOP AND DEFER RULES",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S30",
+      "number": "30",
+      "title": "90-DAY VALIDATION PROGRAM",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S31",
+      "number": "31",
+      "title": "ENTERPRISE ACCEPTANCE SCORECARD",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "S32",
+      "number": "32",
+      "title": "FOUNDER DECISIONS AND DELIVERY CLOSURE",
+      "rowCount": 0,
+      "status": "NOT_STARTED"
+    }
+  ],
+  "rows": [],
+  "crossCutting": {
+    "id": "S00",
+    "title": "Execution contract A–F + Mandatory final release procedure (cross-cutting)",
+    "note": "Rows for A–F and the release procedure use S00-Rnnn; not one of the 32 product sections."
+  }
+}

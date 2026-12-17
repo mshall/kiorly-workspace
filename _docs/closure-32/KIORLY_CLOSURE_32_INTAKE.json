@@ -1,0 +1,78 @@
+{
+  "id": "KIORLY_CLOSURE_32",
+  "position": 14,
+  "recordedAt": "2026-12-17",
+  "status": "QUEUED_AFTER_POST_V19",
+  "started": true,
+  "phase": "INTAKE_AND_MANIFEST_AUTHORING",
+  "promptFile": "_docs/closure-32/KIORLY_CLOSURE_32_PROMPT.txt",
+  "promptSha256": "fe0a494df3fd4d5e2f915d43f6728325d8aca1c8e198764341dd72c31e95f0b6",
+  "promptSizeBytes": 55124,
+  "promptLines": 192,
+  "predecessorIds": [
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15-V16",
+    "V17-V19",
+    "POST_V19_ENTERPRISE_CLOSURE"
+  ],
+  "externalDependencies": [
+    "MH-PARENT-2026-12-16",
+    "MH-SUP01"
+  ],
+  "workspaceQueueAtIntake": {
+    "V6": "EXECUTING (checkpoint 39, workspace ae7d0b8b)",
+    "V7": "EXECUTING",
+    "V8": "EXECUTING",
+    "V9": "QUEUED",
+    "V10": "QUEUED",
+    "V11": "QUEUED",
+    "V12": "QUEUED",
+    "V13": "QUEUED",
+    "V14": "QUEUED",
+    "V15-V16": "QUEUED",
+    "V17-V19": "QUEUED",
+    "POST_V19_ENTERPRISE_CLOSURE": "QUEUED_AFTER_V17-V19",
+    "KIORLY_I18N_FR_ES": "EXECUTING_PARALLEL"
+  },
+  "headsAtIntake": {
+    "workspace": "ae7d0b8b",
+    "clinic": "8d5c2d2c",
+    "kiorly-pharmacy": "3698d4f",
+    "kiorly-lab": "65e2c67",
+    "kiorly-radiology": "93c5d95",
+    "kiorly-dental": "bee6a68",
+    "kiorex-platform": "d5869d93",
+    "kiorex-account": "cc69e38",
+    "kiorly-business-mobile": "8269fb3"
+  },
+  "safeScope": [
+    "discovery snapshot",
+    "32-section atomic manifest authoring",
+    "independent non-mutating analysis",
+    "reversible isolated test fixtures only after predecessor gates"
+  ],
+  "notAuthorized": [
+    "production",
+    "live Clinic / Dr Ahmed data",
+    "pilot accounts",
+    "real funds",
+    "real messages",
+    "actual customer enrollment",
+    "app store release",
+    "live PSP change",
+    "paid procurement",
+    "destructive migration",
+    "DNS cutover",
+    "secret exposure"
+  ],
+  "manifest": "_docs/closure-32/CLOSURE32_MANIFEST.json",
+  "note": "Predecessors not terminal. Per the assignment ordering, only intake, discovery snapshot and manifest authoring start now; product mutation/deploy under this prompt waits for predecessor terminal handover."
+}
