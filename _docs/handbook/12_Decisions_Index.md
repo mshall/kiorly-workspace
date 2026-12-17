@@ -72,4 +72,5 @@
 | ADR-111 | Health Twin 3D is a shared engine (E51) | Accepted | [file](../adr/ADR-111-health-twin-shared-engine.md) |
 | ADR-112 | Paper tokens, primary colour and one dashboard engine in the brand kit | Proposed | [file](../adr/ADR-112-paper-tokens-and-dashboard-engine.md) |
 | ADR-113 | Canonical accounting model (management accounting) | Accepted | [file](../adr/ADR-113-canonical-accounting-model.md) |
+| ADR-114 | Health Digital Twin read foundation | Proposed | [file](../adr/ADR-114-health-digital-twin-read-foundation.md) |
 <!-- ADR-TABLE:END -->
