@@ -1,0 +1,437 @@
+// KIORLY_CLOSURE_32 S31 — Enterprise Acceptance Scorecard generator checks.
+// Proves the executable scorecard over the real frozen manifest + S27 scenario catalog:
+// 32 sections, counts reconcile to manifest rows, recorded states are all NOT_STARTED, pending
+// metrics carry the 13 required fields as NOT_YET_MEASURED, zero eligible denominator is
+// INSUFFICIENT_DATA (never PASS), and invalid/missing input is rejected with a non-zero CLI exit.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import {
+  DEFAULT_CATALOG_PATH,
+  DEFAULT_MANIFEST_PATH,
+  METRIC_RECORD_FIELDS,
+  PENDING_VALUE,
+  REPO_ROOT,
+  SMALL_GROUP_SUPPRESSION_THRESHOLD,
+  STATUSES,
+  ScorecardInputError,
+  aggregateStatus,
+  applySmallGroupSuppression,
+  buildScorecard,
+  evaluateMetric,
+  generateScorecard,
+  renderMarkdown,
+  validateInputs,
+} from "../qualification/closure32/acceptance-scorecard.mjs";
+
+const HERE = import.meta.dirname;
+const GENERATOR = join(HERE, "..", "qualification", "closure32", "acceptance-scorecard.mjs");
+const MANIFEST_FILE = join(REPO_ROOT, DEFAULT_MANIFEST_PATH);
+const CATALOG_FILE = join(REPO_ROOT, DEFAULT_CATALOG_PATH);
+const SNAPSHOT_FILE = join(REPO_ROOT, "_docs", "closure-32", "acceptance", "CLOSURE32_ACCEPTANCE_SCORECARD_2026-12-17.md");
+
+const manifest = JSON.parse(readFileSync(MANIFEST_FILE, "utf8"));
+const catalog = JSON.parse(readFileSync(CATALOG_FILE, "utf8"));
+const FIXED_NOW = "2026-12-17T00:00:00.000Z";
+const scorecard = generateScorecard({ generatedAt: FIXED_NOW });
+
+const EXPECTED_FIELDS = [
+  "definition",
+  "numerator",
+  "denominator",
+  "exclusions",
+  "source",
+  "timeZone",
+  "segmentation",
+  "observationWindow",
+  "minimumEvidence",
+  "timestamp",
+  "owner",
+  "target",
+  "confidence",
+];
+
+const SPAWN_OPTIONS = { cwd: REPO_ROOT, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 };
+
+function withTempDir(fn: (dir: string) => void) {
+  const dir = mkdtempSync(join(tmpdir(), "closure32-scorecard-"));
+  try {
+    fn(dir);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test("closure32 S31: scorecard over the real manifest reports 32 sections, counts reconcile, all states NOT_STARTED", () => {
+  assert.equal(scorecard.schema, "KIORLY_CLOSURE_32_S31_ACCEPTANCE_SCORECARD");
+  assert.equal(scorecard.sections.length, 32);
+  assert.deepEqual(
+    scorecard.sections.map((section: any) => section.id),
+    Array.from({ length: 32 }, (_, i) => `S${String(i + 1).padStart(2, "0")}`),
+  );
+
+  // Denominator: the frozen manifest has 1,716 section rows + 385 cross-cutting S00 rows.
+  assert.equal(scorecard.totals.sectionRows, manifest.rows.length);
+  assert.equal(scorecard.totals.sectionRows, 1716);
+  assert.equal(scorecard.totals.crossCuttingRows, manifest.crossCutting.rows.length);
+  assert.equal(scorecard.totals.crossCuttingRows, 385);
+  assert.equal(scorecard.totals.totalRows, manifest.rows.length + manifest.crossCutting.rows.length);
+  assert.equal(scorecard.totals.totalRows, 2101);
+
+  // Per-section counts sum to the section total and reconcile with actual manifest rows.
+  let countedTotal = 0;
+  for (const section of scorecard.sections) {
+    const actual = manifest.rows.filter((row: any) => row.section === section.id);
+    assert.equal(section.rowCount, actual.length, `${section.id} rowCount`);
+    const counted = Object.values(section.counts).reduce((sum, n: any) => sum + n, 0);
+    assert.equal(counted, section.rowCount, `${section.id} counts sum`);
+    assert.equal(section.counts.NOT_STARTED, section.rowCount, `${section.id} all NOT_STARTED`);
+    countedTotal += counted;
+  }
+  assert.equal(countedTotal, manifest.rows.length);
+  assert.equal(
+    Object.values(scorecard.totals.sectionRowCounts).reduce((sum, n: any) => sum + n, 0),
+    scorecard.totals.sectionRows,
+  );
+
+  // Current recorded state: every manifest row (sections + cross-cutting) is NOT_STARTED.
+  const allRows = [...manifest.rows, ...manifest.crossCutting.rows];
+  assert.ok(allRows.length > 0);
+  assert.ok(allRows.every((row: any) => row.result === "NOT_STARTED"));
+  assert.equal(scorecard.engineeringStatus.overall, "NOT_STARTED");
+  assert.equal(scorecard.engineeringStatus.allRowsNotStarted, true);
+  assert.equal(scorecard.engineeringStatus.counts.NOT_STARTED, 2101);
+  assert.equal(scorecard.engineeringStatus.sectionsWithManifestStatusNotStarted, 32);
+
+  // S31 itself: 48 rows, all NOT_STARTED; no verification or release candidate is claimed.
+  assert.equal(scorecard.s31.rowCount, 48);
+  assert.equal(scorecard.s31.counts.NOT_STARTED, 48);
+  assert.equal(scorecard.claims.releaseCandidate, "NONE_IDENTIFIED");
+  assert.equal(scorecard.claims.verificationClaimed, false);
+  assert.equal(scorecard.claims.acceptanceClaimed, false);
+  assert.equal(scorecard.selfChecks.allOk, true);
+  assert.equal(scorecard.selfChecks.failed, 0);
+});
+
+test("closure32 S31: metric records carry the 13 required fields as NOT_YET_MEASURED; no metric is PASS", () => {
+  assert.deepEqual([...METRIC_RECORD_FIELDS], EXPECTED_FIELDS);
+  assert.deepEqual(scorecard.scorecard.metricRecordSchema.required, EXPECTED_FIELDS);
+  assert.equal(Object.keys(scorecard.scorecard.metricRecordSchema.properties).length, 13);
+  assert.equal(scorecard.scorecard.metricRecordSchema.pendingValue, PENDING_VALUE);
+
+  const metrics = scorecard.scorecard.metrics;
+  assert.ok(metrics.length >= 20, `expected the S31 metric catalog, got ${metrics.length}`);
+  for (const metric of metrics) {
+    for (const field of EXPECTED_FIELDS) {
+      assert.ok(field in metric, `${metric.id} missing field ${field}`);
+      assert.equal(metric[field], PENDING_VALUE, `${metric.id}.${field} must be pending`);
+    }
+    assert.ok(STATUSES.includes(metric.status), `${metric.id} status ${metric.status}`);
+    assert.notEqual(metric.status, "PASS", `${metric.id} must not be PASS`);
+    assert.notEqual(metric.status, "FAIL", `${metric.id} must not be FAIL`);
+    assert.equal(metric.measured, false, `${metric.id} measured`);
+    assert.equal(metric.measurement.value, null, `${metric.id} measurement.value`);
+    assert.equal(metric.measurement.numerator, null, `${metric.id} measurement.numerator`);
+    assert.equal(metric.measurement.denominator, null, `${metric.id} measurement.denominator`);
+  }
+
+  // Every metric record maps to a real S31 requirement row; S31-R021..R043 are covered exactly once.
+  const mappedRows = [...new Set(metrics.flatMap((metric: any) => metric.requirementRows))];
+  for (const row of mappedRows) {
+    assert.ok(manifest.rows.some((r: any) => r.id === row && r.section === "S31"), `${row} is a real S31 requirement row`);
+  }
+  const expectedRows = Array.from({ length: 23 }, (_, i) => `S31-R${String(21 + i).padStart(3, "0")}`);
+  assert.deepEqual([...mappedRows].sort(), [...expectedRows].sort());
+
+  // Pending status counts add up; the vocabulary is exercised without any PASS or FAIL.
+  const counts = scorecard.scorecard.statusCounts;
+  assert.equal(counts.PASS, 0);
+  assert.equal(counts.FAIL, 0);
+  assert.ok(counts.BLOCKED > 0, "pending gates waiting on a candidate are BLOCKED");
+  assert.ok(counts.INSUFFICIENT_DATA > 0, "unmeasured metrics are INSUFFICIENT_DATA");
+  assert.ok(counts.NOT_YET_MATURE > 0, "the Day-90 cohort is NOT_YET_MATURE");
+  assert.equal(Object.values(counts).reduce((sum, n: any) => sum + n, 0), metrics.length);
+  for (const kind of Object.values(scorecard.scorecard.kindCounts) as any[]) {
+    assert.equal(Object.values(kind.countsByStatus).reduce((sum: number, n: any) => sum + n, 0), kind.total);
+  }
+});
+
+test("closure32 S31: release safety gates are pending (none PASS), a candidate gate is BLOCKED and Day-90 retention is NOT_YET_MATURE", () => {
+  const gates = scorecard.releaseSafetyGates;
+  assert.equal(gates.gates.length, 7);
+  assert.equal(gates.materialDefectBlocks.length, 3);
+  assert.ok(gates.gates.every((gate: any) => !["PASS", "FAIL"].includes(gate.status)));
+  assert.ok(gates.materialDefectBlocks.every((block: any) => !["PASS", "FAIL"].includes(block.status)));
+  assert.equal(gates.overall, "BLOCKED");
+  assert.equal(gates.releaseReady, false);
+  assert.equal(gates.countsByStatus.PASS, 0);
+  assert.equal(gates.countsByStatus.BLOCKED, 3);
+  assert.equal(gates.countsByStatus.INSUFFICIENT_DATA, 4);
+
+  const criticalWorkflows = gates.gates.find((gate: any) => gate.id === "S31-G04");
+  assert.ok(criticalWorkflows, "critical-workflows gate present");
+  assert.equal(criticalWorkflows.requirementRows[0], "S31-R024");
+  assert.equal(criticalWorkflows.status, "BLOCKED");
+
+  const retention = scorecard.scorecard.metrics.find((metric: any) => metric.requirementRows.includes("S31-R034"));
+  assert.ok(retention, "Day-90 retention metric present");
+  assert.equal(retention.status, "NOT_YET_MATURE");
+
+  // Thresholds come from the section-31 prompt as proposed targets; the 13-field record target stays pending.
+  const completion = scorecard.scorecard.metrics.find((metric: any) => metric.requirementRows.includes("S31-R031"));
+  assert.equal(completion.proposedTarget.comparator, ">=");
+  assert.equal(completion.proposedTarget.threshold, 90);
+  assert.equal(completion.proposedTarget.unit, "percent");
+  assert.equal(completion.target, PENDING_VALUE);
+  assert.equal(scorecard.claims.provenCommercialReadiness, false);
+});
+
+test("closure32 S31: zero eligible denominator is INSUFFICIENT_DATA and never PASS", () => {
+  const target = { comparator: ">=", threshold: 90, unit: "percent" };
+  for (const input of [
+    { numerator: 0, denominator: 0, target },
+    { numerator: 12, denominator: 0, target },
+    { numerator: 0, denominator: 0, target, mature: false },
+  ]) {
+    const result = evaluateMetric(input);
+    assert.equal(result.status, "INSUFFICIENT_DATA");
+    assert.notEqual(result.status, "PASS");
+  }
+  assert.equal(evaluateMetric({ numerator: null, denominator: null, target }).status, "INSUFFICIENT_DATA");
+  assert.equal(evaluateMetric({ numerator: 0, denominator: undefined, target }).status, "INSUFFICIENT_DATA");
+  // A zero numerator over an eligible denominator is a real FAIL, not hidden as "no data".
+  assert.equal(evaluateMetric({ numerator: 0, denominator: 10, target }).status, "FAIL");
+});
+
+test("closure32 S31: evaluateMetric distinguishes PASS, FAIL, BLOCKED, INSUFFICIENT_DATA and NOT_YET_MATURE", () => {
+  const target = { comparator: ">=", threshold: 90, unit: "percent" };
+  const pass = evaluateMetric({ numerator: 9, denominator: 10, target });
+  assert.equal(pass.status, "PASS");
+  assert.equal(pass.value, 90);
+
+  assert.equal(evaluateMetric({ numerator: 8, denominator: 10, target }).status, "FAIL");
+  assert.equal(evaluateMetric({ numerator: 9, denominator: 10, target, blocked: true }).status, "BLOCKED");
+  assert.equal(evaluateMetric({ numerator: 0, denominator: 0, target }).status, "INSUFFICIENT_DATA");
+  assert.equal(evaluateMetric({ numerator: 5, denominator: 10, target, mature: false }).status, "NOT_YET_MATURE");
+  assert.equal(evaluateMetric({ numerator: 1, denominator: 2, target, minimumDenominator: 5 }).status, "INSUFFICIENT_DATA");
+
+  // Comparator directions and units: ratio "< 1" (support) and count "== 0" (defects).
+  const support = { comparator: "<", threshold: 1, unit: "ratio" };
+  assert.equal(evaluateMetric({ numerator: 2, denominator: 3, target: support }).status, "PASS");
+  assert.equal(evaluateMetric({ numerator: 1, denominator: 1, target: support }).status, "FAIL");
+  const defects = { comparator: "==", threshold: 0, unit: "count" };
+  assert.equal(evaluateMetric({ numerator: 0, denominator: 1, target: defects }).status, "PASS");
+  assert.equal(evaluateMetric({ numerator: 2, denominator: 1, target: defects }).status, "FAIL");
+
+  // Invalid measurements/targets throw instead of guessing.
+  assert.throws(() => evaluateMetric({ numerator: -1, denominator: 1, target }), RangeError);
+  assert.throws(() => evaluateMetric({ numerator: 1, denominator: -1, target }), RangeError);
+  assert.throws(() => evaluateMetric({ numerator: Number.NaN, denominator: 1, target }), TypeError);
+  assert.throws(() => evaluateMetric({ numerator: 1, denominator: 1, target: { comparator: "~", threshold: 1 } }), TypeError);
+  assert.throws(() => evaluateMetric({ numerator: 1, denominator: 1, target: { comparator: ">=", threshold: Number.NaN } }), TypeError);
+  assert.throws(() => evaluateMetric({ numerator: 1, denominator: 1, target: { comparator: ">=", threshold: 1, unit: "furlongs" } }), TypeError);
+  assert.throws(() => evaluateMetric(null as any), TypeError);
+});
+
+test("closure32 S31: status vocabulary is the five S31 values and aggregate precedence never turns a blocker into PASS", () => {
+  assert.deepEqual([...STATUSES], ["PASS", "FAIL", "BLOCKED", "INSUFFICIENT_DATA", "NOT_YET_MATURE"]);
+  assert.equal(aggregateStatus(["PASS"]), "PASS");
+  assert.equal(aggregateStatus(["PASS", "PASS", "PASS"]), "PASS");
+  assert.equal(aggregateStatus([]), "INSUFFICIENT_DATA");
+  assert.equal(aggregateStatus(["PASS", "NOT_YET_MATURE"]), "NOT_YET_MATURE");
+  assert.equal(aggregateStatus(["NOT_YET_MATURE", "INSUFFICIENT_DATA"]), "INSUFFICIENT_DATA");
+  assert.equal(aggregateStatus(["INSUFFICIENT_DATA", "BLOCKED"]), "BLOCKED");
+  assert.equal(aggregateStatus(["BLOCKED", "FAIL"]), "FAIL");
+  assert.throws(() => aggregateStatus(["PASS", "GREEN"]), TypeError);
+  assert.throws(() => aggregateStatus("PASS" as any), TypeError);
+});
+
+test("closure32 S31: small sensitive groups are suppressed while non-sensitive or large groups keep raw counts", () => {
+  assert.equal(SMALL_GROUP_SUPPRESSION_THRESHOLD, 5);
+  const rows = [
+    { group: "product:a", count: 4, sensitive: true },
+    { group: "product:b", count: 5, sensitive: true },
+    { group: "public-total", count: 3, sensitive: false },
+    { group: "empty", count: null, sensitive: true },
+  ];
+  const out = applySmallGroupSuppression(rows);
+  assert.equal(out[0].count, null);
+  assert.equal(out[0].suppressed, true);
+  assert.equal(out[1].count, 5);
+  assert.equal(out[1].suppressed, false);
+  assert.equal(out[2].count, 3);
+  assert.equal(out[2].suppressed, false);
+  assert.equal(out[3].count, null);
+  // Original rows are untouched.
+  assert.equal(rows[0].count, 4);
+  // A stricter threshold suppresses more.
+  const strict = applySmallGroupSuppression(rows, { threshold: 10 });
+  assert.equal(strict[1].count, null);
+  assert.equal(strict[1].suppressed, true);
+  assert.throws(() => applySmallGroupSuppression(rows, { threshold: 0 }), RangeError);
+  assert.throws(() => applySmallGroupSuppression("nope" as any), TypeError);
+});
+
+test("closure32 S31: validateInputs accepts the real manifest/catalog and rejects broken manifests", () => {
+  assert.deepEqual(validateInputs(manifest, catalog), []);
+
+  const expectManifestError = (mutate: (copy: any) => void, pattern: RegExp) => {
+    const bad = structuredClone(manifest);
+    mutate(bad);
+    const errors = validateInputs(bad, catalog);
+    assert.ok(errors.length > 0, "expected validation errors");
+    assert.ok(errors.some((error: string) => pattern.test(error)), `expected an error matching ${pattern}, got: ${errors.join(" | ")}`);
+    assert.throws(
+      () => buildScorecard(bad, catalog),
+      (error: any) => error instanceof ScorecardInputError && Array.isArray(error.errors) && error.errors.length === errors.length,
+    );
+  };
+
+  expectManifestError((copy) => { copy.sections.pop(); }, /sections must contain 32/);
+  expectManifestError((copy) => { copy.rows[1].id = copy.rows[0].id; }, /duplicate manifest row id/);
+  expectManifestError((copy) => { copy.rows[0].result = "DONE"; }, /invalid result state "DONE"/);
+  expectManifestError((copy) => { copy.rows[0].section = "S99"; }, /unknown section "S99"/);
+  expectManifestError((copy) => { copy.sections[0].rowCount += 1; }, /declares rowCount/);
+  expectManifestError((copy) => { copy.rows.pop(); }, /differs from manifest\.rows length|declares rowCount/);
+  expectManifestError((copy) => { copy.denominator.rowsFrozen = false; }, /rowsFrozen must be true/);
+  expectManifestError((copy) => { copy.crossCutting.rows.pop(); }, /crossCuttingRows|crossCutting\.rowCount/);
+  expectManifestError((copy) => { copy.rows[0].id = "S01-X"; }, /not a well-formed section row id/);
+
+  assert.throws(() => buildScorecard(null as any, catalog), ScorecardInputError);
+  assert.throws(() => buildScorecard(manifest, null as any), ScorecardInputError);
+});
+
+test("closure32 S31: validateInputs rejects broken S27 scenario catalogs", () => {
+  const expectCatalogError = (mutate: (copy: any) => void, pattern: RegExp) => {
+    const bad = structuredClone(catalog);
+    mutate(bad);
+    const errors = validateInputs(manifest, bad);
+    assert.ok(errors.length > 0, "expected validation errors");
+    assert.ok(errors.some((error: string) => pattern.test(error)), `expected an error matching ${pattern}, got: ${errors.join(" | ")}`);
+    assert.throws(() => buildScorecard(manifest, bad), ScorecardInputError);
+  };
+
+  expectCatalogError((copy) => { copy.metadata.id = "OTHER"; }, /catalog\.metadata\.id/);
+  expectCatalogError((copy) => { copy.scenarios[1].id = copy.scenarios[0].id; }, /duplicate scenario id/);
+  expectCatalogError((copy) => { copy.scenarios[0].status = "GREEN"; }, /not listed in catalog\.statusValues/);
+  expectCatalogError((copy) => { copy.scenarios[0].evidence = null; }, /evidence must be an array/);
+  expectCatalogError((copy) => { delete copy.performanceBudgets.metrics[0].observed; }, /must carry observed/);
+  expectCatalogError((copy) => { delete copy.performanceBudgets; }, /performanceBudgets must be an object/);
+
+  const claimsPass = structuredClone(catalog);
+  claimsPass.scenarios[0].status = "PASS";
+  assert.ok(validateInputs(manifest, claimsPass).some((error: string) => error.includes("claims PASS without a runId and evidence")));
+  assert.throws(() => buildScorecard(manifest, claimsPass), ScorecardInputError);
+});
+
+test("closure32 S31: CLI emits markdown by default and parseable JSON with --json", () => {
+  const md = spawnSync(process.execPath, [GENERATOR], SPAWN_OPTIONS);
+  assert.equal(md.status, 0, md.stderr);
+  assert.match(md.stdout, /^# KIORLY_CLOSURE_32 — S31 Enterprise Acceptance Scorecard/);
+  assert.ok(md.stdout.includes("**Engineering status (recorded manifest state):** **NOT_STARTED**"));
+  assert.ok(md.stdout.includes("**Release candidate:** **NONE_IDENTIFIED**"));
+  assert.ok(md.stdout.includes("Status: NOT_STARTED / no release candidate"));
+  assert.ok(md.stdout.includes("Verification claimed:** **no**"));
+  assert.ok(md.stdout.includes("NOT_YET_MEASURED"));
+  assert.ok(md.stdout.includes("1,716"));
+  for (const field of EXPECTED_FIELDS) assert.ok(md.stdout.includes(`\`${field}\``), `markdown lists field ${field}`);
+
+  const json = spawnSync(process.execPath, [GENERATOR, "--json"], SPAWN_OPTIONS);
+  assert.equal(json.status, 0, json.stderr);
+  const parsed = JSON.parse(json.stdout);
+  assert.equal(parsed.sections.length, 32);
+  assert.deepEqual(parsed.totals.sectionRowCounts, scorecard.totals.sectionRowCounts);
+  assert.equal(parsed.claims.verificationClaimed, false);
+  assert.equal(parsed.claims.releaseCandidate, "NONE_IDENTIFIED");
+  assert.equal(parsed.scorecard.statusCounts.PASS, 0);
+  // Apart from generatedAt (which is "now" for the CLI), the JSON is the same scorecard.
+  const { generatedAt: _cliGeneratedAt, ...cliRest } = parsed;
+  const { generatedAt: _fixedGeneratedAt, ...fixedRest } = scorecard;
+  assert.deepEqual(cliRest, fixedRest);
+});
+
+test("closure32 S31: CLI --write writes the same output to a nested path", () => {
+  withTempDir((dir) => {
+    const outPath = join(dir, "nested", "deeper", "scorecard.md");
+    const run = spawnSync(process.execPath, [GENERATOR, "--write", outPath], SPAWN_OPTIONS);
+    assert.equal(run.status, 0, run.stderr);
+    assert.equal(readFileSync(outPath, "utf8"), run.stdout);
+    assert.match(run.stdout, /^# KIORLY_CLOSURE_32/);
+
+    const jsonPath = join(dir, "scorecard.json");
+    const runJson = spawnSync(process.execPath, [GENERATOR, "--json", "--write", jsonPath], SPAWN_OPTIONS);
+    assert.equal(runJson.status, 0, runJson.stderr);
+    assert.equal(readFileSync(jsonPath, "utf8"), runJson.stdout);
+    assert.equal(JSON.parse(readFileSync(jsonPath, "utf8")).sections.length, 32);
+  });
+});
+
+test("closure32 S31: CLI exits non-zero on missing, malformed or invalid input and on bad usage", () => {
+  withTempDir((dir) => {
+    const missing = spawnSync(process.execPath, [GENERATOR, "--manifest", join(dir, "does-not-exist.json")], SPAWN_OPTIONS);
+    assert.notEqual(missing.status, 0);
+    assert.match(missing.stderr, /cannot read manifest/);
+
+    const malformedPath = join(dir, "broken.json");
+    writeFileSync(malformedPath, "{ not json");
+    const malformed = spawnSync(process.execPath, [GENERATOR, "--manifest", malformedPath], SPAWN_OPTIONS);
+    assert.notEqual(malformed.status, 0);
+    assert.match(malformed.stderr, /not valid JSON/);
+
+    const invalid = structuredClone(manifest);
+    invalid.rows[0].result = "DONE";
+    const invalidPath = join(dir, "invalid-manifest.json");
+    writeFileSync(invalidPath, JSON.stringify(invalid));
+    const rejected = spawnSync(process.execPath, [GENERATOR, "--manifest", invalidPath], SPAWN_OPTIONS);
+    assert.notEqual(rejected.status, 0);
+    assert.match(rejected.stderr, /invalid input/);
+    assert.match(rejected.stderr, /invalid result state "DONE"/);
+
+    const badCatalog = structuredClone(catalog);
+    badCatalog.metadata.id = "OTHER";
+    const badCatalogPath = join(dir, "invalid-catalog.json");
+    writeFileSync(badCatalogPath, JSON.stringify(badCatalog));
+    const rejectedCatalog = spawnSync(process.execPath, [GENERATOR, "--catalog", badCatalogPath], SPAWN_OPTIONS);
+    assert.notEqual(rejectedCatalog.status, 0);
+    assert.match(rejectedCatalog.stderr, /catalog\.metadata\.id/);
+
+    const unknown = spawnSync(process.execPath, [GENERATOR, "--bogus"], SPAWN_OPTIONS);
+    assert.notEqual(unknown.status, 0);
+    assert.match(unknown.stderr, /unknown argument/);
+
+    const noValue = spawnSync(process.execPath, [GENERATOR, "--write"], SPAWN_OPTIONS);
+    assert.notEqual(noValue.status, 0);
+    assert.match(noValue.stderr, /missing value for --write/);
+
+    const badTimestamp = spawnSync(process.execPath, [GENERATOR, "--generated-at", "not-a-date"], SPAWN_OPTIONS);
+    assert.notEqual(badTimestamp.status, 0);
+    assert.match(badTimestamp.stderr, /generatedAt must be an ISO timestamp/);
+
+    const help = spawnSync(process.execPath, [GENERATOR, "--help"], SPAWN_OPTIONS);
+    assert.equal(help.status, 0, help.stderr);
+    assert.match(help.stdout, /Usage:/);
+    assert.match(help.stdout, /Exit codes/);
+  });
+});
+
+test("closure32 S31: committed snapshot is generator output, in sync, and claims no verification", () => {
+  const snapshot = readFileSync(SNAPSHOT_FILE, "utf8");
+  const match = snapshot.match(/- \*\*Generated at:\*\* `([^`]+)`/);
+  assert.ok(match, "snapshot carries the generatedAt line");
+  const generatedAt = match?.[1] ?? "";
+  const regenerated = renderMarkdown(generateScorecard({ generatedAt }));
+  assert.equal(snapshot, regenerated, "snapshot must equal current generator output (regenerate instead of editing by hand)");
+
+  assert.ok(snapshot.includes("**Engineering status (recorded manifest state):** **NOT_STARTED**"));
+  assert.ok(snapshot.includes("**Release candidate:** **NONE_IDENTIFIED**"));
+  assert.ok(snapshot.includes("Status: NOT_STARTED / no release candidate"));
+  assert.ok(snapshot.includes("Verification claimed:** **no**"));
+  assert.ok(snapshot.includes("All 48 S31 rows remain NOT_STARTED"));
+  assert.ok(snapshot.includes("All 13 fields of every metric record are pending (NOT_YET_MEASURED)"));
+  assert.ok(snapshot.includes("No release safety gate is PASS"));
+  assert.ok(snapshot.includes("no field target has a measured value"));
+  assert.ok(snapshot.includes("it executes no product verification and is not acceptance evidence"));
+});
