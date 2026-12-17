@@ -33,6 +33,7 @@ node platform/traceability/check.mjs                              # fitness chec
 cd platform && npm test                                           # includes test/traceability.test.ts
 ```
 
+`_audit.auditDate` defaults to the UTC build date; set `TRACE_AUDIT_DATE=YYYY-MM-DD` to pin it for a reproducible regeneration.
 Without `TRACE_SNAPSHOT` the scanners read the working checkouts (which may lag their remotes). Raw scan output goes to the git-ignored `evidence/`.
 Curated judgement lives in `curated/` (engine definitions, event owner map, flows, readiness, dispositions, gaps); the build fails if a flow anchor
 (repo + method + path) or event name does not resolve at the audited commit, so curated text cannot name a route or event that does not exist.
