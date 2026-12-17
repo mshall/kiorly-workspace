@@ -1221,7 +1221,7 @@
     "title": "MFA for privileged roles",
     "requirement": "Enforce appropriate MFA for privileged roles.",
     "predecessorIds": [],
-    "currentBehavior": "Unverified (NOT_STARTED): current behavior for MFA for privileged roles has not been recorded yet; inspect during S22 discovery.",
+    "currentBehavior": "MERGED (code + recorded tests; kiorly-clinic PR #317 bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac — \"fix(auth): run privileged MFA enforcement after authentication (interceptor) — R012 ordering gap\", merged 17 Dec 2026 20:46 UTC): privileged MFA is enforced globally after authentication. (1) apps/api/src/auth/privileged-mfa.interceptor.ts adds PrivilegedMfaInterceptor (APP_INTERCEPTOR): non-HTTP passes through; HTTP requests call checkPrivilegedMfa(req, prisma) before next.handle(). (2) apps/api/src/app.module.ts registers { provide: APP_INTERCEPTOR, useClass: PrivilegedMfaInterceptor } before WorkspaceGateInterceptor and removes the APP_GUARD registration of PrivilegedMfaGuard (APP_GUARD import removed), so enforcement runs after route-level guards such as JwtAuthGuard populate req.user. (3) apps/api/src/auth/privileged-mfa.guard.ts extracts the shared checkPrivilegedMfa: no req.user passes; when privilegedMfaEnforced() (staging/production-like, or PRIVILEGED_MFA_ENFORCE=true) it loads the user row (mfaEnabled, createdAt, isTenantOwner) and allows MFA-enabled users and non-privileged roles; a privileged principal (PRIVILEGED_MFA_ROLES: PLATFORM_SUPER_ADMIN, GROUP_ADMIN, GROUP_SUPERVISOR, BRANCH_MANAGER, CLINIC_ADMIN, FINANCE_OFFICER, via effectiveRoles) or tenant owner without MFA past the 7-day grace gets 401 UnauthorizedException { errorCode: \"MFA_SETUP_REQUIRED\", graceExpired: true } before the handler; the legacy PrivilegedMfaGuard.canActivate delegates to the same policy for back-compat. (4) New DB-less apps/api/src/auth/privileged-mfa.interceptor.node.test.ts (10 tests): denies a privileged owner without MFA past grace on billing with the exact payload and next.handle not called; denies a role-privileged user without MFA on non-billing routes; allows an MFA-enabled privileged user; allows a non-privileged user without MFA; respects the 7-day grace boundary (allowed at 6 and 6.9 days, denied at 7 and 8 days, billing and non-billing); skips unauthenticated requests and auth/mfa exempt paths without querying the user; no-op when enforcement is disabled; keeps the legacy guard exported and delegating; asserts AppModule wiring (APP_INTERCEPTOR PrivilegedMfaInterceptor before WorkspaceGateInterceptor; no APP_GUARD PrivilegedMfaGuard); and a NestFactory HTTP ordering probe with a route-level ProbeJwtAuthGuard that sets req.user: 401 MFA_SETUP_REQUIRED while mfaEnabled is false, then 200 { ok: true } after mfaEnabled becomes true. (5) Existing apps/api/src/auth/privileged-mfa-enforcement.node.test.ts (2 tests: env gating and grace helper) and apps/api/src/auth/sc04-mfa-policy.integration.test.ts (DB-backed; calls the legacy guard directly with a pre-populated req.user). Recorded per the W180 handoff: new 10 tests + enforcement node tests 12/12; all auth node tests 82/82; tsc touched files clean (331 pre-existing project errors); CI checks pass (CI test 26m1s + 19m36s, synth-and-build 1m4s). Clinic suites were not executed in this worktree and no hosted verification is recorded. Caveats: enforcement is a no-op outside production-like envs unless PRIVILEGED_MFA_ENFORCE=true; 7-day grace from account createdAt; auth/mfa exempt paths; the integration DB test was not run in the W180 worker; tsc has pre-existing project errors.",
     "persona": "Security and privacy lead",
     "capability": "access-control-and-privacy",
     "channel": "application",
@@ -1230,16 +1230,20 @@
     "dependency": "S16 identity and consent; S20 architecture baseline; S22 data flow and permission matrix",
     "owner": "lead",
     "repoPath": "platform/engines",
-    "reproduction": "Inspect platform/engines for MFA for privileged roles and record the observed behavior; no closure-32 test or evidence exists yet.",
+    "reproduction": "Code + test evidence at kiorly-clinic PR #317 / merge bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac (merged 17 Dec 2026 20:46 UTC): read/run apps/api/src/auth/privileged-mfa.interceptor.node.test.ts (10 DB-less node tests incl. the NestFactory HTTP 401-then-200 ordering probe after a route-level ProbeJwtAuthGuard), apps/api/src/auth/privileged-mfa-enforcement.node.test.ts (2 tests) and apps/api/src/auth/sc04-mfa-policy.integration.test.ts (needs Postgres in an isolated schema; calls the legacy guard directly and was not run in the worker). Implementation: apps/api/src/auth/privileged-mfa.interceptor.ts, apps/api/src/auth/privileged-mfa.guard.ts (checkPrivilegedMfa), apps/api/src/auth/privileged-mfa.ts (PRIVILEGED_MFA_ROLES) and apps/api/src/app.module.ts APP_INTERCEPTOR wiring (MFA before WorkspaceGateInterceptor; APP_GUARD removed). Sibling-repo files are not present in this workspace and were not executed here; no hosted run or deployed build is claimed.",
     "acceptanceAssertion": "A test confirms privileged roles require MFA and a session without MFA cannot reach privileged operations.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/auth/privileged-mfa.interceptor.node.test.ts",
+      "apps/api/src/auth/privileged-mfa-enforcement.node.test.ts",
+      "apps/api/src/auth/sc04-mfa-policy.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/PROGRESS_LEDGER_2026-12-17.md",
+    "pr": "317",
+    "sha": "bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac",
     "deployedBuild": "",
     "rollback": "Revert the security/privacy change to the prior build and re-run allowed/denied tests; no production data mutation.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify: MFA for privileged roles."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification pending; owner/security adjudication pending. Caveats: enforcement now runs as APP_INTERCEPTOR after authentication (the prior APP_GUARD ordering bug is fixed); PRIVILEGED_MFA_ENFORCE / policy stays launch-locked/unchanged (no flag values changed); enforcement is a no-op outside production-like envs unless PRIVILEGED_MFA_ENFORCE=true, with a 7-day grace from account createdAt and auth/mfa exempt paths; the DB-backed integration test was not run in the W180 worker; tsc has 331 pre-existing project errors. MERGED is code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S22-R013",
