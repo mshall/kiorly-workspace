@@ -4,7 +4,7 @@ Covered sections: 32/32 — S01, S02, S03, S04, S05, S06, S07, S08, S09, S10, S1
 
 Not yet baselined: none — all 32 sections covered
 
-All baselines are read-only observations. They do NOT change any manifest row `result`; current recorded row states are in [`CLOSURE32_STATUS.md`](../CLOSURE32_STATUS.md) and `_docs/closure-32/CLOSURE32_MANIFEST.json` (18 S22 rows MERGED — 12 documentation + 6 code/test-backed enforcement rows — all other rows NOT_STARTED as of the fourth evidence pass, which advanced S22-R024 offboarding; the third pass advanced no rows).
+All baselines are read-only observations. They do NOT change any manifest row `result`; current recorded row states are in [`CLOSURE32_STATUS.md`](../CLOSURE32_STATUS.md) and `_docs/closure-32/CLOSURE32_MANIFEST.json` (19 rows MERGED — 18 S22 rows: 12 documentation + 6 code/test-backed enforcement rows; and 1 S26 row: S26-R008 ADR registry, the generated handbook decisions index + its freshness guard — all other rows NOT_STARTED as of the fifth evidence pass, which advanced S26-R008; the fourth pass advanced S22-R024 offboarding; the third pass advanced no rows).
 
 - `S01_PRODUCT_INVENTORY_2026-12-17.md`
 - `S02_BASELINE_2026-12-17.md`
