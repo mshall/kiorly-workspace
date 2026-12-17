@@ -421,4 +421,43 @@ No `EntitlementGuard` was added by PR #314. `apps/api/src/entitlements/plans-mat
 
 ---
 
+## Appendix E — Round 64 follow-up: EX-13 public contract-surface imports (clinic #315) (appended 17 Dec 2026, append-only)
+
+> **Append-only; Appendix D (§D.1–§D.5), the round-53/54/55 addenda (§8–§11) and the `6c2c7ce1` snapshot (§1–§7) are retained unchanged.** This appendix records the round-64 clinic follow-up that changes only the **import paths** used by the EX-13 accountant-export guard; the guard behaviour, the `EntitlementGuard` decision (§D.4) and the EX-13 code-only status are unchanged. **Merged code is not hosted verification.**
+
+**Status of this appendix:** compiled from the clinic PR #315 record and the round-64 handoff record; local/CI test counts below are recorded results and were **not re-run here**; no hosted environment was called, deployed or probed. **Not hosted-verified; no manifest result changed by this appendix; owner review pending.**
+
+### E.1 Sources and follow-up basis
+
+| Source | How it is treated in this appendix |
+|---|---|
+| `kiorly-clinic` PR #315 | Follow-up clinic PR; **merged** as `c2eeed22` (`[skip ci]`, no deploy), subject `fix(exports): EX-13 imports via subscriptions public contract surfaces (arch fitness)`. |
+| Round-62 / PR #314 (`5b3fb418`, §D.2) | The EX-13 code change that introduced the workspace arch-fitness ratchet violation `reports -> subscriptions/... (not a public surface)`; #315 fixes only those import paths. |
+| Round-64 handoff record | Source for the recorded verification counts in §E.3 (guard test 5/5 after the import change; local workspace engine-architecture 10/10 with the fixed clinic worktree). Recorded, not re-run in this docs worktree. |
+| Workspace PR #292 → `69768c0e` (round 64) | Also included audited temporary naming exceptions for kiorex-platform drift — **not export-related**, included merely for CI. Not detailed here; see the workspace record. |
+| Hosted environments | **Nothing was called, deployed, probed or changed.** No `DEPLOYED_TEST` / `VERIFIED_TEST` / `ACCEPTED` evidence exists. |
+
+### E.2 Merged follow-up — clinic PR #315 `c2eeed22` (EX-13 imports only)
+
+| EX | State at `c2eeed22` | Evidence (Clinic paths at `c2eeed22`) | Still open / limits |
+|---|---|---|---|
+| **EX-13** — CM10 accountant export subscription guard | **Unchanged in behaviour; fixed in code only.** No guard, metadata, role or flag logic changed by #315 — only the import specifiers in the controller and its guard test now resolve through the subscriptions **public contract surfaces** instead of deep paths. | `apps/api/src/reports/accountant-export.controller.ts` imports from `../subscriptions/requires-subscription-access.decorator.contract`, `../subscriptions/subscription-access-policy.contract` and `../subscriptions/subscription-access.guard.contract` (public surfaces); `apps/api/src/reports/accountant-export-guard.node.test.ts` likewise imports from those three contract surfaces. `apps/api/src/reports/reports.module.ts` import of `../subscriptions/subscriptions.module` is **unchanged** (module surface allowed). Fixes the workspace fitness ratchet violation `reports -> subscriptions/... (not a public surface)` introduced by #314. | Not hosted/deployed-verified; owner review pending. Guard behaviour and the deliberately-not-added `EntitlementGuard` (§D.4) stand as recorded in Appendix D. |
+
+### E.3 Round-64 verification recorded
+
+- **Guard test:** `apps/api/src/reports/accountant-export-guard.node.test.ts` — **5/5** pass after the import change (recorded; not re-run in this docs worktree).
+- **Workspace engine architecture:** local `platform/test/engine-architecture.test.ts` — **10/10** pass with the fixed clinic worktree (recorded).
+- **Workspace PR #292 fitness:** pass **1m8s** after the #315 merge (read from the workspace PR record; not re-run here).
+- **Clinic CI on PR #315** (read from the PR/check-run record, not re-run here): `CI test` **pass** (19m32s); `CI test` **pass** (18m37s); `synth-and-build` **pass** (1m23s).
+
+### E.4 Status and manifest — unchanged
+
+- **EX-13 status after round 64:** fixed in code only (clinic `5b3fb418` + import-surface follow-up `c2eeed22`), pending hosted/deployed verification and owner review. No status advancement.
+- **Manifest state:** **no row** in `_docs/closure-32/CLOSURE32_MANIFEST.json` or `_docs/closure-32/manifest/*.json` was edited by this appendix. Counts unchanged: **17 `MERGED` / 2,084 `NOT_STARTED`** (2,101 rows); **S22-R025 (`Export controls`) still `NOT_STARTED`**; `deployedBuild` `""` on every row.
+- **Repo-merge evidence only:** `[skip ci]`, no deploy, no hosted verification, `deployedBuild` empty. This appendix does not self-close S22-R025 or any other row. The workspace round-64 PR #292 → `69768c0e` temporary naming exceptions for kiorex-platform drift are not export-related and change nothing here.
+
+**No manifest row changed:** no row in `_docs/closure-32/CLOSURE32_MANIFEST.json` or `_docs/closure-32/manifest/*.json` was edited by this appendix. Merged code is not hosted verification; this section does not self-close S22-R025 or any other row.
+
+---
+
 *End of deliverable.*
