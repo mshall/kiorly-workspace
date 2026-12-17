@@ -1,11 +1,11 @@
-# KIORLY_CLOSURE_32 — status view (17 Dec 2026, fourth evidence pass)
+# KIORLY_CLOSURE_32 — status view (17 Dec 2026, fifth evidence pass)
 
 - Section rows: **1716** (S01–S32, frozen) · cross-cutting **S00 rows: 385** · **total 2101**
 - Kinds (sections): requirement 1197, scenario 255, metric 125, prohibition 102, contract 29, procedure 8
-- Results: MERGED 18 | NOT_STARTED 2083 (S22: MERGED 18 / NOT_STARTED 37; the other 31 sections and S00 are NOT_STARTED)
+- Results: MERGED 19 | NOT_STARTED 2082 (S22: MERGED 18 / NOT_STARTED 37; S26: MERGED 1 / NOT_STARTED 55; the other 30 sections and S00 are NOT_STARTED)
 - Prompt sha256 `fe0a494df3fd4d5e2f915d43f6728325d8aca1c8e198764341dd72c31e95f0b6` · manifest 2101 rows · revision 1 · frozen
 
-> Authoring rows is NOT implementation. Eighteen S22 rows are now `MERGED`: the twelve documentation rows from the first evidence pass (current-state data-flow/permission matrix, export-control matrix and the two limits documents, workspace PRs #271 `e110bec9` and #279 `4d639cd4`), five enforcement rows backed by merged code + recorded tests from the second pass (S22-R013 session revocation, S22-R014 device revocation, S22-R015/R016/R017 scoped support access: reason / expiry / required approval), and S22-R024 offboarding from the fourth pass (staff user deactivation/archive revokes sessions and access; merged clinic code + recorded tests). `MERGED` records merged documentation or merged code+test evidence only — no row is `DEPLOYED_TEST`, `VERIFIED_TEST` or `ACCEPTED`, and the other 2,083 rows remain `NOT_STARTED`. Discovery baselines below supply current-behaviour pointers only.
+> Authoring rows is NOT implementation. Nineteen rows are now `MERGED`: eighteen S22 rows — the twelve documentation rows from the first evidence pass (current-state data-flow/permission matrix, export-control matrix and the two limits documents, workspace PRs #271 `e110bec9` and #279 `4d639cd4`), five enforcement rows backed by merged code + recorded tests from the second pass (S22-R013 session revocation, S22-R014 device revocation, S22-R015/R016/R017 scoped support access: reason / expiry / required approval), and S22-R024 offboarding from the fourth pass (staff user deactivation/archive revokes sessions and access; merged clinic code + recorded tests) — plus S26-R008 ADR registry from the fifth pass (the generated handbook decisions index links the workspace ADR files, guarded by a passing freshness test; docs + generator/test guard). `MERGED` records merged documentation, registry/generator+test guard or merged code+test evidence only — no row is `DEPLOYED_TEST`, `VERIFIED_TEST` or `ACCEPTED`, and the other 2,082 rows remain `NOT_STARTED`. Discovery baselines below supply current-behaviour pointers only.
 
 | Section | Title | Rows | Result |
 |---|---|---:|---|
@@ -34,7 +34,7 @@
 | S23 | PRICING, PACKAGES AND UNIT ECONOMICS | 74 | NOT_STARTED |
 | S24 | ACQUISITION THROUGH RETAINED USAGE | 64 | NOT_STARTED |
 | S25 | SCALABLE SUPPORT | 44 | NOT_STARTED |
-| S26 | ENGINEERING GOVERNANCE FOR MULTIPLE AGENTS | 56 | NOT_STARTED |
+| S26 | ENGINEERING GOVERNANCE FOR MULTIPLE AGENTS | 56 | MERGED 1 / NOT_STARTED 55 |
 | S27 | ENTERPRISE QUALIFICATION | 72 | NOT_STARTED |
 | S28 | DEFENSIBLE CONNECTED CARE | 45 | NOT_STARTED |
 | S29 | STOP AND DEFER RULES | 28 | NOT_STARTED |
@@ -42,7 +42,7 @@
 | S31 | ENTERPRISE ACCEPTANCE SCORECARD | 48 | NOT_STARTED |
 | S32 | FOUNDER DECISIONS AND DELIVERY CLOSURE | 34 | NOT_STARTED |
 | S00 | Execution contract A–F + mandatory final release procedure | 385 | NOT_STARTED |
-| **Total** | | **2101** | **MERGED 18 / NOT_STARTED 2083** |
+| **Total** | | **2101** | **MERGED 19 / NOT_STARTED 2082** |
 
 Discovery coverage: **32/32 sections** baselined (S01–S32). See `discovery/README.md`.
 
@@ -125,3 +125,19 @@ Fourth pass advances one S22 enforcement row — **S22-R024 Offboarding** — be
 - **Still open on this row:** hosted/pilot verification and owner/security adjudication. Residuals: staff offboarding evidence only — tenant offboarding still records a schedule with no deletion executor and legal-hold/exported-copy gaps remain (`EX-05`, `EX-16`; D-55, D-95, D-96 OPEN), and already-issued export download tokens are not invalidated by user deactivation (`EX-03`).
 
 **Manifest/snapshot integrity (fourth pass):** `CLOSURE32_MANIFEST.json` and the `manifest/rows-*.json` fragments are deep-equal (section rows 1,716 + S00 385 = 2,101); manifest sha256 is `3aba5b1910dcfdc0626126c2e8068a7e54367ae34724ba0cb2052b330df1f0f4`; the acceptance snapshot was regenerated with the same `generatedAt` (`2026-12-17T07:47:32.686Z`) at counts `MERGED` 18 / `NOT_STARTED` 2,083 (section rows `MERGED` 18 / `NOT_STARTED` 1,698; S22 `MERGED` 18 / `NOT_STARTED` 37). `node --test platform/test/closure32-manifest-integrity.test.ts platform/test/closure32-scenario-catalog.test.ts platform/test/closure32-acceptance-scorecard.test.ts` → **32 pass / 0 fail**; `git diff --check` clean.
+
+> The fourth-pass section above is retained as the round-66 historical record. S26-R008 was subsequently advanced by the fifth evidence pass below; the manifest section statuses are now S22 `RUNNING` (18 of 55 rows MERGED) and S26 `RUNNING` (1 of 56 rows MERGED).
+
+## Fifth evidence pass — MERGED row (W160, 17 Dec 2026)
+
+Fifth pass advances one S26 governance row — **S26-R008 Registry: ADRs** — because the row's acceptance assertion ("The canonical registry links architecture decision records.") is satisfied by the merged generated ADR registry and its CI freshness guard. Evidence was read and executed in this worktree at HEAD `d09cd8d5`; no hosted build was verified.
+
+| Row | Title | Result | Merged evidence | Merged via |
+|---|---|---|---|---|
+| S26-R008 | Registry: ADRs | MERGED | The workspace's ADR registry is the generated table in `_docs/handbook/12_Decisions_Index.md` (markers `<!-- ADR-TABLE:START -->` / `<!-- ADR-TABLE:END -->`), regenerated by `scripts/adr-index.mjs` from `_docs/adr/*.md` and `_docs/mobile/ADR-*.md`. It currently lists **55 ADR rows** — ADR-033 (mobile) and ADR-059–ADR-114 (067–068 unused) — each with title, status and a relative `[file](../adr/… or ../mobile/…)` link to the ADR file; the header records that the earlier ADR-001–ADR-058 live in `_docs/rev23/KX-01_Decision_Log_ADRs.md`. Freshness guard `platform/test/adr-index-freshness.test.ts` (3 tests; part of the `platform` `npm test` glob run by `.github/workflows/architecture.yml`) proves the table exists, every ADR file in `_docs/adr` and `_docs/mobile` is listed with a link to that file, and no listed link is missing, mismatched, outside those dirs or duplicated. Re-run in this worktree: `node --test platform/test/adr-index-freshness.test.ts` → **3 pass / 0 fail**; `node scripts/adr-index.mjs` → `55 ADRs indexed` with no diff to the committed index. `testIds`: `platform/test/adr-index-freshness.test.ts`; `evidenceUri`: `_docs/handbook/12_Decisions_Index.md`. | workspace PR #278 `8472807e41ef618cf4b3b95f2b46fd449427bdcc` (ADR-index freshness guard, round 50; index regeneration adding ADR-114 in PR #271 `e110bec99ff0fe7138e55901f8f6dddaa46e9a58`, round 43; generator added in the handbook consolidation `c9e97fb8`) |
+
+- **Scope of the advance:** workspace ADR registry (docs + generator + test guard) only. `platform/registry/` is the Phase 0 vertical registry (KVF manifests, permissions/flags/events snapshot) and does not link ADRs; this acceptance rests on the generated handbook decisions index, which is the only ADR index/registry in the workspace.
+- **Still open on this row:** hosted/pilot verification and owner review. Residuals: the generated table covers workspace ADRs only (ADR-001–058 are recorded only in the `rev23` KX-01 decision log named in the index header, not individually linked by the generated table); product-repo ADRs (e.g. clinic/marketplace `Docs/adr`) are not linked — no cross-repo ADR pointer/register exists; the freshness test checks presence, links and duplicates, not title/status text equality (a generator rerun produced no diff here). No row is `DEPLOYED_TEST`, `VERIFIED_TEST` or `ACCEPTED`; `deployedBuild` stays `""`.
+- **Not advanced:** S26-R001–R007 and R009–R011 (the rest of the registry family) and every row in the other 30 sections and S00 remain `NOT_STARTED`; the S26 section status in the manifest is `RUNNING` (1 of 56 rows MERGED).
+
+**Manifest/snapshot integrity (fifth pass):** `CLOSURE32_MANIFEST.json` and the `manifest/rows-*.json` fragments are deep-equal (section rows 1,716 + S00 385 = 2,101); manifest sha256 is `914beb7f8f0526b4f18c4995a1b216109f7ec91942b8c3981a72f24af32913c5`; the acceptance snapshot was regenerated with the same `generatedAt` (`2026-12-17T07:47:32.686Z`) at counts `MERGED` 19 / `NOT_STARTED` 2,082 (section rows `MERGED` 19 / `NOT_STARTED` 1,697; S22 `MERGED` 18 / `NOT_STARTED` 37; S26 `MERGED` 1 / `NOT_STARTED` 55). `node --test platform/test/closure32-manifest-integrity.test.ts platform/test/closure32-scenario-catalog.test.ts platform/test/closure32-acceptance-scorecard.test.ts` → **32 pass / 0 fail**; `node --test platform/test/adr-index-freshness.test.ts` → **3 pass / 0 fail**; `git diff --check` clean.
