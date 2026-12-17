@@ -1,0 +1,1811 @@
+{
+  "metadata": {
+    "id": "KIORLY_CLOSURE_32",
+    "version": "1.0.0",
+    "createdAt": "2026-12-17",
+    "status": "SCAFFOLD",
+    "section": "S27",
+    "sectionTitle": "ENTERPRISE QUALIFICATION",
+    "resultsClaimed": false,
+    "sourcePrompt": {
+      "path": "KIORLY_CLOSURE_32_PROMPT.txt",
+      "pathFromWorkspaceRoot": "_docs/closure-32/KIORLY_CLOSURE_32_PROMPT.txt",
+      "sha256": "fe0a494df3fd4d5e2f915d43f6728325d8aca1c8e198764341dd72c31e95f0b6",
+      "bytes": 55124,
+      "sectionLineStart": 133,
+      "sectionLineEnd": 160
+    },
+    "basis": "Scaffold generated from the prompt case sentences only. Execution design, oracles, runs and evidence are NOT present; nothing in this catalog is acceptance evidence."
+  },
+  "statusValues": [
+    "NOT_DESIGNED",
+    "DESIGNED",
+    "READY",
+    "NOT_RUN",
+    "RUNNING",
+    "PASS",
+    "FAIL",
+    "BLOCKED",
+    "SKIPPED"
+  ],
+  "fieldStatusValues": [
+    "TO_BE_DESIGNED",
+    "DERIVED_FROM_PROMPT"
+  ],
+  "fieldScaffoldRule": "Each content field is an object {status, value}. TO_BE_DESIGNED requires value null; DERIVED_FROM_PROMPT requires a non-empty value paraphrasing only the prompt case text. Exact actions, fixtures, oracles, recovery, cleanup, duration and proofs remain TO_BE_DESIGNED.",
+  "fields": [
+    {
+      "name": "fixture",
+      "group": "content",
+      "required": true,
+      "description": "Deterministic tenant/branch/actor/seed/clock data and fixture manifest required to run the scenario."
+    },
+    {
+      "name": "actor",
+      "group": "content",
+      "required": true,
+      "description": "Actor(s), role(s) and session(s) driving the scenario."
+    },
+    {
+      "name": "precondition",
+      "group": "content",
+      "required": true,
+      "description": "Persisted state that must hold before the first action."
+    },
+    {
+      "name": "exactActions",
+      "group": "content",
+      "required": true,
+      "description": "Ordered, exact actions (UI steps / API calls / commands) performed by each actor."
+    },
+    {
+      "name": "inducedTestCondition",
+      "group": "content",
+      "required": true,
+      "description": "Fault, concurrency, timing, locale, load or other condition deliberately induced."
+    },
+    {
+      "name": "expectedScreen",
+      "group": "content",
+      "required": true,
+      "description": "User-visible screen state expected for each actor and step."
+    },
+    {
+      "name": "expectedPersistedRecordsEvents",
+      "group": "content",
+      "required": true,
+      "description": "Rows, events and state expected to be persisted, including prohibited duplicates or loss."
+    },
+    {
+      "name": "independentOracle",
+      "group": "content",
+      "required": true,
+      "description": "Expected result authored independently of the implementation, with its own verify step."
+    },
+    {
+      "name": "recovery",
+      "group": "content",
+      "required": true,
+      "description": "How the system and operator recover from the induced condition, and what must remain intact."
+    },
+    {
+      "name": "cleanup",
+      "group": "content",
+      "required": true,
+      "description": "Run-ID-scoped teardown and post-run proof that no synthetic residue remains."
+    },
+    {
+      "name": "duration",
+      "group": "content",
+      "required": true,
+      "description": "Expected or measured wall-clock duration and timeout for the scenario."
+    },
+    {
+      "name": "redactedProof",
+      "group": "content",
+      "required": true,
+      "description": "Redacted artifacts (screens, logs, DB extracts) keyed by scenario and run ID; no secrets or PHI."
+    },
+    {
+      "name": "id",
+      "group": "envelope",
+      "required": true,
+      "description": "Stable S27 scenario identifier Q01–Q24."
+    },
+    {
+      "name": "requirementRow",
+      "group": "envelope",
+      "required": true,
+      "description": "S27 manifest requirement row bound to this scenario (Q01→S27-R018 … Q24→S27-R041)."
+    },
+    {
+      "name": "title",
+      "group": "envelope",
+      "required": true,
+      "description": "Short scenario title."
+    },
+    {
+      "name": "promptCase",
+      "group": "envelope",
+      "required": true,
+      "description": "Verbatim case sentence copied from the source prompt (section 27, lines 135–158)."
+    },
+    {
+      "name": "status",
+      "group": "envelope",
+      "required": true,
+      "description": "Scenario design/run status; allowed values are catalog.statusValues."
+    },
+    {
+      "name": "runId",
+      "group": "envelope",
+      "required": true,
+      "description": "Evidence run identifier. Empty in this scaffold; a non-empty value is only valid with a real run and recorded evidence."
+    },
+    {
+      "name": "evidence",
+      "group": "envelope",
+      "required": true,
+      "description": "List of redacted proof records produced by an actual run. Empty in this scaffold; never fabricated."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "Q01",
+      "requirementRow": "S27-R018",
+      "title": "Two staff compete for same slot",
+      "promptCase": "Q01 Two staff compete for the same slot. Exactly one confirmation, other gets alternatives.",
+      "fixture": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "actor": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Two staff members competing for the same slot"
+      },
+      "precondition": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "exactActions": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "inducedTestCondition": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Two staff compete concurrently for the same slot"
+      },
+      "expectedScreen": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "The staff member who does not get the slot is shown alternatives"
+      },
+      "expectedPersistedRecordsEvents": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Exactly one confirmation is recorded for the slot"
+      },
+      "independentOracle": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "recovery": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "cleanup": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "duration": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "redactedProof": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "status": "NOT_DESIGNED",
+      "runId": "",
+      "evidence": []
+    },
+    {
+      "id": "Q02",
+      "requirementRow": "S27-R019",
+      "title": "Network drop during payment",
+      "promptCase": "Q02 Network drops during payment. Pending state resolves by provider reference, one capture.",
+      "fixture": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "actor": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "precondition": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "exactActions": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "inducedTestCondition": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Network drops during payment"
+      },
+      "expectedScreen": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "expectedPersistedRecordsEvents": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Pending state resolves by provider reference; exactly one capture"
+      },
+      "independentOracle": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "recovery": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "cleanup": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "duration": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "redactedProof": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "status": "NOT_DESIGNED",
+      "runId": "",
+      "evidence": []
+    },
+    {
+      "id": "Q03",
+      "requirementRow": "S27-R020",
+      "title": "Concurrent record edits",
+      "promptCase": "Q03 Concurrent record edits. Explicit conflict, preserved data and auditable resolution.",
+      "fixture": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "actor": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "precondition": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "exactActions": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "inducedTestCondition": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Concurrent record edits"
+      },
+      "expectedScreen": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Explicit conflict presented to the editor"
+      },
+      "expectedPersistedRecordsEvents": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Preserved data and an auditable resolution"
+      },
+      "independentOracle": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "recovery": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "cleanup": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "duration": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "redactedProof": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "status": "NOT_DESIGNED",
+      "runId": "",
+      "evidence": []
+    },
+    {
+      "id": "Q04",
+      "requirementRow": "S27-R021",
+      "title": "Messaging outage",
+      "promptCase": "Q04 Messaging outage. Core task completes, status honest, bounded retry and one delivery.",
+      "fixture": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "actor": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "precondition": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "exactActions": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "inducedTestCondition": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Messaging outage"
+      },
+      "expectedScreen": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Honest status shown"
+      },
+      "expectedPersistedRecordsEvents": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Core task completes; bounded retry; exactly one delivery"
+      },
+      "independentOracle": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "recovery": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "cleanup": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "duration": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "redactedProof": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "status": "NOT_DESIGNED",
+      "runId": "",
+      "evidence": []
+    },
+    {
+      "id": "Q05",
+      "requirementRow": "S27-R022",
+      "title": "PSP unavailable",
+      "promptCase": "Q05 PSP unavailable. No fake success, safe retry or alternative after state resolution.",
+      "fixture": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "actor": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "precondition": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "exactActions": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "inducedTestCondition": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "PSP unavailable"
+      },
+      "expectedScreen": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "No fake success shown"
+      },
+      "expectedPersistedRecordsEvents": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Safe retry or alternative after payment state resolution"
+      },
+      "independentOracle": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "recovery": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "cleanup": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "duration": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "redactedProof": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "status": "NOT_DESIGNED",
+      "runId": "",
+      "evidence": []
+    },
+    {
+      "id": "Q06",
+      "requirementRow": "S27-R023",
+      "title": "Storage full",
+      "promptCase": "Q06 Storage full. Warn before loss, preserve confirmed records, recover without duplicate writes.",
+      "fixture": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "actor": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "precondition": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "exactActions": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "inducedTestCondition": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Storage full"
+      },
+      "expectedScreen": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Warning shown before loss"
+      },
+      "expectedPersistedRecordsEvents": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Confirmed records preserved; recovery without duplicate writes"
+      },
+      "independentOracle": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "recovery": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "cleanup": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "duration": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "redactedProof": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "status": "NOT_DESIGNED",
+      "runId": "",
+      "evidence": []
+    },
+    {
+      "id": "Q07",
+      "requirementRow": "S27-R024",
+      "title": "Permissions change mid-session",
+      "promptCase": "Q07 Permissions change mid-session. New access denied or granted consistently across surfaces.",
+      "fixture": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "actor": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "precondition": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "exactActions": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "inducedTestCondition": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Permissions change mid-session"
+      },
+      "expectedScreen": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "New access denied or granted consistently across surfaces"
+      },
+      "expectedPersistedRecordsEvents": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "independentOracle": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "recovery": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "cleanup": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "duration": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "redactedProof": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "status": "NOT_DESIGNED",
+      "runId": "",
+      "evidence": []
+    },
+    {
+      "id": "Q08",
+      "requirementRow": "S27-R025",
+      "title": "Partial migration",
+      "promptCase": "Q08 Partial migration. Resume or reverse with reconciled totals and protected subsequent edits.",
+      "fixture": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "actor": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "precondition": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "exactActions": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "inducedTestCondition": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Partial migration (migration interrupted partway)"
+      },
+      "expectedScreen": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "expectedPersistedRecordsEvents": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Resume or reverse with reconciled totals and protected subsequent edits"
+      },
+      "independentOracle": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "recovery": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "cleanup": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "duration": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "redactedProof": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "status": "NOT_DESIGNED",
+      "runId": "",
+      "evidence": []
+    },
+    {
+      "id": "Q09",
+      "requirementRow": "S27-R026",
+      "title": "Independent backup restore",
+      "promptCase": "Q09 Restore backup independently. Verify hashes, relationships, balances, audit and recovery objectives.",
+      "fixture": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "actor": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "precondition": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "exactActions": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "inducedTestCondition": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Backup restored independently into a separate destination"
+      },
+      "expectedScreen": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "expectedPersistedRecordsEvents": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Hashes, relationships, balances and audit verified; recovery objectives verified"
+      },
+      "independentOracle": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "recovery": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "cleanup": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "duration": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "redactedProof": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "status": "NOT_DESIGNED",
+      "runId": "",
+      "evidence": []
+    },
+    {
+      "id": "Q10",
+      "requirementRow": "S27-R027",
+      "title": "Rolling release",
+      "promptCase": "Q10 Rolling release. Compatible data, rollback and preserved in-flight operations.",
+      "fixture": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "actor": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "precondition": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "exactActions": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "inducedTestCondition": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Rolling release in progress"
+      },
+      "expectedScreen": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "expectedPersistedRecordsEvents": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Compatible data, rollback and preserved in-flight operations"
+      },
+      "independentOracle": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "recovery": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "cleanup": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "duration": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "redactedProof": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "status": "NOT_DESIGNED",
+      "runId": "",
+      "evidence": []
+    },
+    {
+      "id": "Q11",
+      "requirementRow": "S27-R028",
+      "title": "Branch time zones and Cairo DST",
+      "promptCase": "Q11 Branch time zones and Cairo DST. Correct dates, slots, period totals and receipts.",
+      "fixture": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "actor": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "precondition": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "exactActions": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "inducedTestCondition": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Branch time zones with the Cairo DST change"
+      },
+      "expectedScreen": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Correct dates and slots shown"
+      },
+      "expectedPersistedRecordsEvents": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Correct dates, slots, period totals and receipts"
+      },
+      "independentOracle": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "recovery": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "cleanup": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "duration": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "redactedProof": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "status": "NOT_DESIGNED",
+      "runId": "",
+      "evidence": []
+    },
+    {
+      "id": "Q12",
+      "requirementRow": "S27-R029",
+      "title": "Void after period close",
+      "promptCase": "Q12 Void after period close. Authorized adjusting entry, original intact.",
+      "fixture": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "actor": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "precondition": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "exactActions": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "inducedTestCondition": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Void attempted after period close"
+      },
+      "expectedScreen": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "expectedPersistedRecordsEvents": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Authorized adjusting entry recorded with the original entry intact"
+      },
+      "independentOracle": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "recovery": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "cleanup": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "duration": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "redactedProof": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "status": "NOT_DESIGNED",
+      "runId": "",
+      "evidence": []
+    },
+    {
+      "id": "Q13",
+      "requirementRow": "S27-R030",
+      "title": "Lost phone",
+      "promptCase": "Q13 Lost phone. Revoke session, test reconnect, verify protected local state.",
+      "fixture": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "actor": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "precondition": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "exactActions": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "inducedTestCondition": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Phone lost: revoke session and test reconnect"
+      },
+      "expectedScreen": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "expectedPersistedRecordsEvents": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Session revoked; protected local state verified on reconnect"
+      },
+      "independentOracle": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "recovery": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "cleanup": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "duration": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "redactedProof": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "status": "NOT_DESIGNED",
+      "runId": "",
+      "evidence": []
+    },
+    {
+      "id": "Q14",
+      "requirementRow": "S27-R031",
+      "title": "Older mobile version",
+      "promptCase": "Q14 Older mobile version. Compatible contract or safe update preserving drafts.",
+      "fixture": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "actor": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "precondition": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "exactActions": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "inducedTestCondition": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Older mobile client version used"
+      },
+      "expectedScreen": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Compatible contract upheld or safe update shown with drafts preserved"
+      },
+      "expectedPersistedRecordsEvents": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Compatible contract or safe update; drafts preserved"
+      },
+      "independentOracle": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "recovery": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "cleanup": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "duration": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "redactedProof": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "status": "NOT_DESIGNED",
+      "runId": "",
+      "evidence": []
+    },
+    {
+      "id": "Q15",
+      "requirementRow": "S27-R032",
+      "title": "Slow network",
+      "promptCase": "Q15 Slow network. Useful loading/error states, bounded retries and no duplicate action.",
+      "fixture": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "actor": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "precondition": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "exactActions": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "inducedTestCondition": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Slow network"
+      },
+      "expectedScreen": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Useful loading and error states shown"
+      },
+      "expectedPersistedRecordsEvents": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Bounded retries; no duplicate action"
+      },
+      "independentOracle": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "recovery": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "cleanup": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "duration": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "redactedProof": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "status": "NOT_DESIGNED",
+      "runId": "",
+      "evidence": []
+    },
+    {
+      "id": "Q16",
+      "requirementRow": "S27-R033",
+      "title": "Optional service down",
+      "promptCase": "Q16 Optional service down. Booking, records and other unaffected core flows remain usable.",
+      "fixture": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "actor": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "precondition": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "exactActions": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "inducedTestCondition": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Optional service down"
+      },
+      "expectedScreen": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Booking, records and other unaffected core flows remain usable"
+      },
+      "expectedPersistedRecordsEvents": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Unaffected core flows (booking, records) remain usable"
+      },
+      "independentOracle": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "recovery": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "cleanup": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "duration": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "redactedProof": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "status": "NOT_DESIGNED",
+      "runId": "",
+      "evidence": []
+    },
+    {
+      "id": "Q17",
+      "requirementRow": "S27-R034",
+      "title": "Duplicate patient",
+      "promptCase": "Q17 Duplicate patient. Review before merge and reversible correction.",
+      "fixture": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "actor": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "precondition": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "exactActions": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "inducedTestCondition": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Duplicate patient detected"
+      },
+      "expectedScreen": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Review before merge shown"
+      },
+      "expectedPersistedRecordsEvents": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Merge only after review; reversible correction"
+      },
+      "independentOracle": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "recovery": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "cleanup": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "duration": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "redactedProof": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "status": "NOT_DESIGNED",
+      "runId": "",
+      "evidence": []
+    },
+    {
+      "id": "Q18",
+      "requirementRow": "S27-R035",
+      "title": "Language switch mid-task",
+      "promptCase": "Q18 Language switch mid-task. Preserve record, validation, draft and focus.",
+      "fixture": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "actor": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "precondition": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "exactActions": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "inducedTestCondition": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Language switch mid-task"
+      },
+      "expectedScreen": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Record, validation, draft and focus preserved across the language switch"
+      },
+      "expectedPersistedRecordsEvents": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Record and draft preserved across the language switch"
+      },
+      "independentOracle": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "recovery": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "cleanup": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "duration": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "redactedProof": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "status": "NOT_DESIGNED",
+      "runId": "",
+      "evidence": []
+    },
+    {
+      "id": "Q19",
+      "requirementRow": "S27-R036",
+      "title": "Settlement mismatch",
+      "promptCase": "Q19 Settlement mismatch. Exact discrepancy, assigned exception, resolution and reconciliation.",
+      "fixture": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "actor": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "precondition": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "exactActions": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "inducedTestCondition": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Settlement mismatch"
+      },
+      "expectedScreen": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Exact discrepancy shown"
+      },
+      "expectedPersistedRecordsEvents": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Assigned exception, resolution and reconciliation"
+      },
+      "independentOracle": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "recovery": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "cleanup": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "duration": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "redactedProof": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "status": "NOT_DESIGNED",
+      "runId": "",
+      "evidence": []
+    },
+    {
+      "id": "Q20",
+      "requirementRow": "S27-R037",
+      "title": "Full provider journey",
+      "promptCase": "Q20 Full provider journey from signup and approval through migration, subscription, staffed branch, booking, service, invoice, payment, refund, close and authorized admin view.",
+      "fixture": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "actor": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Provider organisation (signup and approval)"
+      },
+      "precondition": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "exactActions": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "inducedTestCondition": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Full provider journey exercised end to end"
+      },
+      "expectedScreen": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Authorized admin view of the full provider journey"
+      },
+      "expectedPersistedRecordsEvents": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Signup and approval through migration, subscription, staffed branch, booking, service, invoice, payment, refund and close recorded"
+      },
+      "independentOracle": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "recovery": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "cleanup": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "duration": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "redactedProof": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "status": "NOT_DESIGNED",
+      "runId": "",
+      "evidence": []
+    },
+    {
+      "id": "Q21",
+      "requirementRow": "S27-R038",
+      "title": "Full patient journey",
+      "promptCase": "Q21 Full patient journey from search through direct or marketplace booking, attendance, referral, result, follow-up, billing and complaint recovery.",
+      "fixture": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "actor": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Patient"
+      },
+      "precondition": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "exactActions": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "inducedTestCondition": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Full patient journey exercised end to end"
+      },
+      "expectedScreen": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "expectedPersistedRecordsEvents": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Search through direct or marketplace booking, attendance, referral, result, follow-up, billing and complaint recovery recorded"
+      },
+      "independentOracle": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "recovery": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "cleanup": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "duration": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "redactedProof": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "status": "NOT_DESIGNED",
+      "runId": "",
+      "evidence": []
+    },
+    {
+      "id": "Q22",
+      "requirementRow": "S27-R039",
+      "title": "Each vertical standalone and reconnect",
+      "promptCase": "Q22 Each vertical works independently without Marketplace and reconnects without duplicate history.",
+      "fixture": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "actor": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "precondition": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "exactActions": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "inducedTestCondition": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Each vertical runs without Marketplace, then reconnects"
+      },
+      "expectedScreen": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "expectedPersistedRecordsEvents": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Each vertical works independently without Marketplace; reconnect without duplicate history"
+      },
+      "independentOracle": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "recovery": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "cleanup": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "duration": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "redactedProof": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "status": "NOT_DESIGNED",
+      "runId": "",
+      "evidence": []
+    },
+    {
+      "id": "Q23",
+      "requirementRow": "S27-R040",
+      "title": "Role-specific guides from context",
+      "promptCase": "Q23 Generate real role-specific guides, open from context, follow actions and check permissions after role change.",
+      "fixture": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "actor": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Role-specific user whose role changes"
+      },
+      "precondition": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "exactActions": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "inducedTestCondition": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Role change after a role-specific guide is opened from context"
+      },
+      "expectedScreen": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Real role-specific guide opened from context; actions followed; permissions checked after role change"
+      },
+      "expectedPersistedRecordsEvents": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "independentOracle": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "recovery": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "cleanup": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "duration": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "redactedProof": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "status": "NOT_DESIGNED",
+      "runId": "",
+      "evidence": []
+    },
+    {
+      "id": "Q24",
+      "requirementRow": "S27-R041",
+      "title": "Same journey in ar/en/fr/es and widths",
+      "promptCase": "Q24 Same journey in ar/en/fr/es, supported native apps and representative responsive widths. Label emulator, device and browser evidence separately.",
+      "fixture": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "actor": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "precondition": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "exactActions": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "inducedTestCondition": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Same journey exercised in ar/en/fr/es, supported native apps and representative responsive widths"
+      },
+      "expectedScreen": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Same journey rendered in ar/en/fr/es on supported native apps and representative responsive widths; emulator, device and browser evidence labelled separately"
+      },
+      "expectedPersistedRecordsEvents": {
+        "status": "DERIVED_FROM_PROMPT",
+        "value": "Same journey records produced in each locale"
+      },
+      "independentOracle": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "recovery": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "cleanup": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "duration": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "redactedProof": {
+        "status": "TO_BE_DESIGNED",
+        "value": null
+      },
+      "status": "NOT_DESIGNED",
+      "runId": "",
+      "evidence": []
+    }
+  ],
+  "performanceBudgets": {
+    "requirementRows": [
+      "S27-R042",
+      "S27-R051"
+    ],
+    "status": "NOT_RUN",
+    "note": "Numeric thresholds are the prompt's budgets. No measurement has been taken against an S27 isolated candidate; observed, evidenceUri and cost are null.",
+    "metrics": [
+      {
+        "id": "P75_LCP",
+        "requirementRow": "S27-R042",
+        "label": "P75 LCP <= 2.5 s",
+        "metric": "Largest Contentful Paint (LCP)",
+        "statistic": "P75",
+        "unit": "ms",
+        "comparator": "<=",
+        "threshold": 2500,
+        "status": "NOT_RUN",
+        "observed": null,
+        "evidenceUri": null
+      },
+      {
+        "id": "P75_INP",
+        "requirementRow": "S27-R043",
+        "label": "P75 INP <= 200 ms",
+        "metric": "Interaction to Next Paint (INP)",
+        "statistic": "P75",
+        "unit": "ms",
+        "comparator": "<=",
+        "threshold": 200,
+        "status": "NOT_RUN",
+        "observed": null,
+        "evidenceUri": null
+      },
+      {
+        "id": "P75_CLS",
+        "requirementRow": "S27-R044",
+        "label": "P75 CLS <= 0.1",
+        "metric": "Cumulative Layout Shift (CLS)",
+        "statistic": "P75",
+        "unit": "score",
+        "comparator": "<=",
+        "threshold": 0.1,
+        "status": "NOT_RUN",
+        "observed": null,
+        "evidenceUri": null
+      },
+      {
+        "id": "P95_READS",
+        "requirementRow": "S27-R045",
+        "label": "P95 common API reads <= 300 ms",
+        "metric": "common API reads",
+        "statistic": "P95",
+        "unit": "ms",
+        "comparator": "<=",
+        "threshold": 300,
+        "status": "NOT_RUN",
+        "observed": null,
+        "evidenceUri": null
+      },
+      {
+        "id": "P95_WRITES",
+        "requirementRow": "S27-R046",
+        "label": "P95 common API writes <= 700 ms",
+        "metric": "common API writes",
+        "statistic": "P95",
+        "unit": "ms",
+        "comparator": "<=",
+        "threshold": 700,
+        "status": "NOT_RUN",
+        "observed": null,
+        "evidenceUri": null
+      },
+      {
+        "id": "CRITICAL_JOURNEY_PASS_RATE",
+        "requirementRow": "S27-R047",
+        "label": "Critical candidate journeys 100% pass",
+        "metric": "critical candidate journeys pass rate",
+        "statistic": "all critical journeys",
+        "unit": "percent",
+        "comparator": ">=",
+        "threshold": 100,
+        "status": "NOT_RUN",
+        "observed": null,
+        "evidenceUri": null
+      },
+      {
+        "id": "TENANT_ISOLATION_FAILURES",
+        "requirementRow": "S27-R048",
+        "label": "Zero tenant isolation failures",
+        "metric": "tenant isolation failures",
+        "statistic": "count",
+        "unit": "count",
+        "comparator": "==",
+        "threshold": 0,
+        "status": "NOT_RUN",
+        "observed": null,
+        "evidenceUri": null
+      },
+      {
+        "id": "DUPLICATE_CHARGES",
+        "requirementRow": "S27-R049",
+        "label": "Zero duplicate charges",
+        "metric": "duplicate charges",
+        "statistic": "count",
+        "unit": "count",
+        "comparator": "==",
+        "threshold": 0,
+        "status": "NOT_RUN",
+        "observed": null,
+        "evidenceUri": null
+      },
+      {
+        "id": "CONFIRMED_RECORD_LOSS",
+        "requirementRow": "S27-R050",
+        "label": "Zero loss of confirmed records within declared recovery tests",
+        "metric": "loss of confirmed records within declared recovery tests",
+        "statistic": "count",
+        "unit": "count",
+        "comparator": "==",
+        "threshold": 0,
+        "status": "NOT_RUN",
+        "observed": null,
+        "evidenceUri": null
+      },
+      {
+        "id": "MOBILE_CRASH_FREE_SESSIONS",
+        "requirementRow": "S27-R051",
+        "label": "Mobile crash-free sessions >= 99.8%",
+        "metric": "mobile crash-free sessions (target)",
+        "statistic": "session",
+        "unit": "percent",
+        "comparator": ">=",
+        "threshold": 99.8,
+        "status": "NOT_RUN",
+        "observed": null,
+        "evidenceUri": null
+      }
+    ],
+    "loadProfiles": [
+      {
+        "id": "normal",
+        "name": "Normal",
+        "requirementRow": "S27-R061",
+        "status": "NOT_RUN",
+        "parameters": "TO_BE_DESIGNED",
+        "withinApprovedIsolatedCapacity": true,
+        "evidenceUri": null
+      },
+      {
+        "id": "peak",
+        "name": "Peak",
+        "requirementRow": "S27-R062",
+        "status": "NOT_RUN",
+        "parameters": "TO_BE_DESIGNED",
+        "withinApprovedIsolatedCapacity": true,
+        "evidenceUri": null
+      },
+      {
+        "id": "burst",
+        "name": "Burst",
+        "requirementRow": "S27-R063",
+        "status": "NOT_RUN",
+        "parameters": "TO_BE_DESIGNED",
+        "withinApprovedIsolatedCapacity": true,
+        "evidenceUri": null
+      },
+      {
+        "id": "soak",
+        "name": "Soak",
+        "requirementRow": "S27-R064",
+        "status": "NOT_RUN",
+        "parameters": "TO_BE_DESIGNED",
+        "withinApprovedIsolatedCapacity": true,
+        "evidenceUri": null
+      },
+      {
+        "id": "recovery",
+        "name": "Recovery",
+        "requirementRow": "S27-R065",
+        "status": "NOT_RUN",
+        "parameters": "TO_BE_DESIGNED",
+        "withinApprovedIsolatedCapacity": true,
+        "evidenceUri": null
+      }
+    ],
+    "loadProfileRule": "Test within approved isolated capacity only. Parameters (arrival rate, duration, dataset, concurrency) are TO_BE_DESIGNED.",
+    "requiredState": [
+      {
+        "id": "device",
+        "requirementRow": "S27-R052",
+        "value": null,
+        "status": "TO_BE_DESIGNED"
+      },
+      {
+        "id": "geography",
+        "requirementRow": "S27-R053",
+        "value": null,
+        "status": "TO_BE_DESIGNED"
+      },
+      {
+        "id": "network",
+        "requirementRow": "S27-R054",
+        "value": null,
+        "status": "TO_BE_DESIGNED"
+      },
+      {
+        "id": "cache",
+        "requirementRow": "S27-R055",
+        "value": null,
+        "status": "TO_BE_DESIGNED"
+      },
+      {
+        "id": "workload",
+        "requirementRow": "S27-R056",
+        "value": null,
+        "status": "TO_BE_DESIGNED"
+      },
+      {
+        "id": "dataset",
+        "requirementRow": "S27-R057",
+        "value": null,
+        "status": "TO_BE_DESIGNED"
+      },
+      {
+        "id": "concurrency",
+        "requirementRow": "S27-R058",
+        "value": null,
+        "status": "TO_BE_DESIGNED"
+      },
+      {
+        "id": "measurementWindow",
+        "requirementRow": "S27-R059",
+        "value": null,
+        "status": "TO_BE_DESIGNED"
+      },
+      {
+        "id": "sampleSize",
+        "requirementRow": "S27-R060",
+        "value": null,
+        "status": "TO_BE_DESIGNED"
+      }
+    ],
+    "requiredStateRule": "Each performance run must state all nine conditions; none are filled in this scaffold.",
+    "measures": [
+      {
+        "id": "errorRate",
+        "requirementRow": "S27-R066",
+        "status": "NOT_RUN",
+        "value": null
+      },
+      {
+        "id": "saturation",
+        "requirementRow": "S27-R067",
+        "status": "NOT_RUN",
+        "value": null
+      },
+      {
+        "id": "tailLatency",
+        "requirementRow": "S27-R068",
+        "status": "NOT_RUN",
+        "value": null
+      },
+      {
+        "id": "queueLag",
+        "requirementRow": "S27-R069",
+        "status": "NOT_RUN",
+        "value": null
+      },
+      {
+        "id": "cost",
+        "requirementRow": "S27-R070",
+        "status": "NOT_RUN",
+        "value": null
+      }
+    ],
+    "prohibitions": [
+      {
+        "id": "NO_LIVE_LOAD_TESTING",
+        "requirementRow": "S27-R071",
+        "rule": "No live load testing; load profiles run only within approved isolated capacity."
+      },
+      {
+        "id": "LAB_CANNOT_ESTABLISH_FIELD_METRICS",
+        "requirementRow": "S27-R072",
+        "rule": "Lab performance and simulated sessions cannot establish field metrics."
+      }
+    ]
+  }
+}

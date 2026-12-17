@@ -1,6 +1,6 @@
 # Kiorex infrastructure as code (OpenTofu), multi-cloud by one variable
 
-Written 27 Nov 2026 from the founder decisions of the same day. **Nothing here has been applied.** No AWS or Huawei resource was created, no DNS was touched, the live Clinic was not touched. Read `docs/RUNBOOK.md` before the first apply.
+Written 27 Nov 2026 from the founder decisions of the same day; the original text stated that nothing here had been applied (no AWS or Huawei resource created, no DNS touched, live Clinic untouched). **Status refresh (17 Dec 2026, S20 architecture/cost baseline §0.4 C1): kx-test has since been provisioned and deployed** — see `docs/DEPLOY_LOG.md` (entries from 27 Nov 2026, host `i-0823d9ef0bcda4a52`; newest entry 6 Dec 2026) and the 17 Dec 2026 closure baselines, which label kx-test DOCUMENTED deployed. The 27 Nov "nothing applied" statement remains the status of **pilot, prod, Huawei and public-sites** on that evidence; it is stale for kx-test only. Read `docs/RUNBOOK.md` before the first apply.
 
 ## What the founder decided (27 Nov 2026)
 
@@ -57,7 +57,7 @@ infra/tofu/
 
 Hosts, certificates and DNS records are generated from `_docs/registry/service-url-registry.yaml` (one place, `modules/registry`). To add a service to an environment you add its registry id to `services` in the tfvars; you never type a host name.
 
-## Quick start, kx-test on AWS (nothing below is done yet)
+## Quick start, kx-test on AWS (first-time procedure; kx-test was deployed from 27 Nov 2026 — see `docs/DEPLOY_LOG.md`)
 
 Prerequisites: OpenTofu >= 1.10, AWS credentials for account 990597228737 with permission to create the listed resources (the local `kiorly_clinics` user can plan; it is not an apply decision), the founder's go-ahead.
 
@@ -152,9 +152,9 @@ kx-pro on Huawei is deliberately not priced here: use the Huawei price calculato
 
 ## What is verified, and what is not
 
-Verified in this work: `tofu fmt`, `tofu init -backend=false` and `tofu validate` pass for every module on both providers, the stack, the bootstrap stack and the three roots (`scripts/validate-all.sh`). `tofu plan` for `envs/test` on AWS against the local credentials (read-only data sources only) shows 90 creates, 0 changes, 0 destroys; with `enable_custom_domains=true` 112 creates. `bootstrap` plans 6 creates. `deploy.sh` was run offline (`--dry-run`, `KX_OFFLINE=1`).
+Verified at authoring time (27 Nov 2026): `tofu fmt`, `tofu init -backend=false` and `tofu validate` pass for every module on both providers, the stack, the bootstrap stack and the three roots (`scripts/validate-all.sh`). `tofu plan` for `envs/test` on AWS against the local credentials (read-only data sources only) shows 90 creates, 0 changes, 0 destroys; with `enable_custom_domains=true` 112 creates. `bootstrap` plans 6 creates. `deploy.sh` was run offline (`--dry-run`, `KX_OFFLINE=1`).
 
-NOT verified: any apply; the host bootstrap and scripts on a real host (they were syntax-checked with `bash -n` only; install `shellcheck` and run them on a throw-away host first); anything Huawei at runtime (provider argument names validated, behaviour not; CDN, RDS, CBR, SCM, CSMS, agency role names, `hcloud` and `obsutil` commands are from documentation); GitHub workflows (YAML parsed, never run); the exact environment variable names the products expect (`DATABASE_URL` and `JOBS_ENABLED` are taken from the platform code and Dockerfile, the other products' variables must be checked against each `.env.example`).
+NOT verified at authoring time: any apply; the host bootstrap and scripts on a real host (they were syntax-checked with `bash -n` only; install `shellcheck` and run them on a throw-away host first); anything Huawei at runtime (provider argument names validated, behaviour not; CDN, RDS, CBR, SCM, CSMS, agency role names, `hcloud` and `obsutil` commands are from documentation); GitHub workflows (YAML parsed, never run); the exact environment variable names the products expect (`DATABASE_URL` and `JOBS_ENABLED` are taken from the platform code and Dockerfile, the other products' variables must be checked against each `.env.example`). **Status refresh (17 Dec 2026, S20 §0.4 C1):** kx-test has since been applied and deployed — the record is `docs/DEPLOY_LOG.md` (27 Nov–6 Dec 2026 entries; host `i-0823d9ef0bcda4a52`) and the 17 Dec 2026 S20 baseline §1.1, which labels it DOCUMENTED deployed. That later record does not verify pilot, prod, Huawei or public-sites applies; the authoring-time caveats above remain the only verification statement for those and for the host/Huawei runtime details.
 
 ## Risks and open items
 
@@ -170,4 +170,3 @@ NOT verified: any apply; the host bootstrap and scripts on a real host (they wer
 10. **Pilot and prod account IDs** are placeholders on purpose; the account lock refuses to run until they are filled.
 11. **File storage.** The platform's local vault (`STORAGE_MODE=local`) is mapped to `/srv/kx/vault`. In host database mode that is the encrypted data volume (snapshotted); in managed mode it is the root disk (not durable, not snapshotted by the policy). Use the product's object storage mode for real documents in pilot and prod, and add a bucket module for it (not built, no product variable names verified).
 12. **Rollback promotes `releases/previous` to `releases/current`** in object storage (needed so pull-mode hosts do not flip back); migrations are not reversed.
-

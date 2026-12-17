@@ -47,7 +47,7 @@ pie showData
   "CloudFront, S3, ECR, Route 53, other" : 5
 ```
 
-The live Clinic account adds its own costs (RDS, App Runner, three interface endpoints at about 44, a NAT instance for egress). The right-sizing plan (30 Nov 2026) proposes, **not applied**: Step A, RDS Multi-AZ off (about 13 saved) after a snapshot and restore check; Step B, endpoints cut to one subnet (about 22) or removed after giving the database subnets a NAT route. Each step needs the founder's go-ahead. For Huawei Egypt none of this applies.
+The live Clinic account adds its own costs (RDS, App Runner, three interface endpoints, a NAT instance for egress). **Updated 17 Dec 2026 (S20 architecture/cost baseline §0.4 C4/C8):** the 30 Nov 2026 right-sizing plan is PLAN ONLY for Step B (endpoints) and the remaining items. For Step A (RDS Multi-AZ off, about 13 saved) a 1 Dec 2026 comment in the live Clinic CDK source records that the instance was switched to single-AZ out of band via `ModifyDBInstance` under Step A (founder-approved), while the CDK template keeps `multiAz: true`; the live RDS Multi-AZ state is **conflicting/UNKNOWN — verify in RDS, do not assume HA**. The interface-endpoint figure is a **modelled estimate only**: the plan says about $44/month, `infra/tofu/docs/COSTS.md:23` says about $50/month for the same three endpoints — conflicting; verify; neither is actual. The plan's endpoint steps remain not applied (no later evidence). Each step needs the founder's go-ahead. For Huawei Egypt none of this applies.
 
 ## Service health and SLOs
 

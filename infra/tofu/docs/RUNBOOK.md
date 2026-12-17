@@ -1,6 +1,6 @@
 # Runbook (kx-test, kx-pilot, kx-pro)
 
-Everything below is a procedure to be executed by the founder or an agent the founder instructs. Nothing has been executed. AWS commands use `--profile` of the account of the environment; replace `<env>` with `test`, `pilot` or `prod` and `<tag>` with `kx-test`, `kx-pilot` or `kx-pro`.
+Everything below is a procedure to be executed by the founder or an agent the founder instructs. The original 27 Nov 2026 text stated that nothing had been executed. **Status refresh (17 Dec 2026, S20 architecture/cost baseline §0.4 C2): kx-test has since been provisioned and deployed** — see `docs/DEPLOY_LOG.md` (entries from 27 Nov 2026; newest entry 6 Dec 2026) and the 17 Dec 2026 baselines, which label kx-test DOCUMENTED deployed. The procedures below remain the first-time reference; they do not evidence that pilot, prod, Huawei or public-sites have been applied. AWS commands use `--profile` of the account of the environment; replace `<env>` with `test`, `pilot` or `prod` and `<tag>` with `kx-test`, `kx-pilot` or `kx-pro`.
 
 ## 1. First time, in order
 
