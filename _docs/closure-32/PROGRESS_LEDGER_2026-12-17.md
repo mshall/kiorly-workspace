@@ -559,3 +559,92 @@ The §7, §9.6, §10.6 and §11.6 gaps remain as stated except where the round 5
 ---
 
 *Addendum verification:* `node --test platform/test/closure32-manifest-integrity.test.ts` → 4 pass / 0 fail (manifest unchanged: 2,101 `NOT_STARTED`; sha256 `40e3e5b1…387f22`); `git diff --check` clean. Workspace SHA `647943c8` verified in this worktree with `git show --stat`; clinic PR #313 `f71b7764` and its test counts per the round 57 handoff (sibling checkout not opened here). This addendum edits `_docs/closure-32/PROGRESS_LEDGER_2026-12-17.md`, appends V6 checkpoint 41 to `_docs/v6-acceptance/CLOSURE_REGISTER_V6.md` and appends a D-93 note to `_docs/closure-32/decisions/CLOSURE32_OPEN_DECISIONS_2026-12-17.md`.
+
+---
+
+## 13. Addendum — round 58 (appended 17 Dec 2026)
+
+> **Append-only.** Sections 1–12 above are the rounds 42–57 record and are unchanged. This addendum extends the ledger with the merged work of round 58 at workspace `origin/main` `3e460a17`. The "merged ≠ deployed, tested or accepted" warning still applies, and round 58 adds a state change that needs that warning most: **at round 58 the manifest records 12 rows `MERGED` (all S22 documentation rows) and 2,089 rows `NOT_STARTED` (2,101 total; S00 385 `NOT_STARTED`)** — the first manifest evidence advance in the ledger. `MERGED` here is merged documentation evidence only: no row is `DEPLOYED_TEST`, `VERIFIED_TEST` or `ACCEPTED`, and no deploy or hosted verification is recorded for round 58. The ledger is historical: a second manifest evidence pass in round 59 is tracked separately and is not pre-claimed, reflected or evaluated here. Discovery remains **32/32**. The open decisions register lists **96** items (D-01–D-96, all `OPEN`); this addendum adds no new decision and approves none.
+
+**Status after round 58: manifest 12 `MERGED` / 2,089 `NOT_STARTED` (2,101 total; S00 385 `NOT_STARTED`); section S22 `RUNNING` (12 of 55 rows `MERGED`, 43 `NOT_STARTED`), the other 31 sections `NOT_STARTED`; no deploy/hosted verification; discovery 32/32; open decisions 96 listed (all OPEN, none approved); D-93 has a merged code resolution pending verification (round 57 record).**
+
+### 13.1 Verification basis for this addendum
+
+| Source | How it is treated in this addendum |
+|---|---|
+| Workspace commit `3332d131` (#287) | Verified in this worktree with `git show --stat`: 9 files changed — S22 manifest rows (`manifest/rows-21-24.json`), manifest, status view, acceptance scorecard snapshot, decisions register (D-93 note), discovery README, progress ledger §12, V6 checkpoint 41, closure32 acceptance-scorecard test. |
+| Workspace commit `3e460a17` (#288) | Verified in this worktree with `git show --stat`: 1 file changed — `platform/registry/snapshot.json` +3 lines (`clinic.enterprise_org [locked]`, `clinic.passport_identity_v1 [locked]`, `clinic.passport_portal_v1 [locked]`); snapshot drift from clinic `a1f385ac`. `3e460a17` is this worktree's base/HEAD and `origin/main`. |
+| Manifest facts | Re-read from [`CLOSURE32_MANIFEST.json`](CLOSURE32_MANIFEST.json) at `3e460a17`: **2,101 rows** (1,716 section + 385 S00); **`MERGED` 12 / `NOT_STARTED` 2,089**. All 12 `MERGED` rows are S22 documentation rows with `testIds` empty: S22-R001–R007, R009, R010 → permission matrix; S22-R008 → export-control matrix; S22-R042/R043 → limits documents. S22 section status `RUNNING`; the other 31 section statuses `NOT_STARTED`. Prompt sha256 `fe0a494d…5f0b6` unchanged; manifest sha256 is now `563d2fd1…af1fc4` (was `40e3e5b1…387f22` at round 57) because the 12 row evidence fields changed; revision 1, denominator frozen at 2,101. `node --test platform/test/closure32-manifest-integrity.test.ts` → 4 pass / 0 fail. |
+| Acceptance snapshot | Regenerated in #287: [`CLOSURE32_ACCEPTANCE_SCORECARD_2026-12-17.md`](acceptance/CLOSURE32_ACCEPTANCE_SCORECARD_2026-12-17.md) — input manifest sha256 `563d2fd1…af1fc4`, engineering status `NON_NOT_STARTED_ROWS_PRESENT`, release candidate `NONE_IDENTIFIED`, counts `NOT_STARTED` 2,089 · `MERGED` 12, sections with manifest status `NOT_STARTED` 31/32. The snapshot reports recorded manifest states only and claims no verification. |
+| Tests | closure32 **32/32** re-run here at `3e460a17`: manifest 4/4, scenario catalog 15/15, acceptance scorecard 13/13. Registry **7/7** and feature-gates **1/1** are the round 58 recorded results; in this isolated worktree those two files fail at import resolution (`kiorly-radiology/packages/vertical-framework/src/index.ts` — sibling checkout not present beside the worktree), so they were not re-run here. |
+| CI | Main `architecture` CI failed after #287 due to registry snapshot drift from clinic `a1f385ac`; restored green by #288 `3e460a17` (per round handoff; no workflow run URL or log was inspected here). |
+| Hosted environments | **Nothing was called, deployed, probed or changed** for this addendum. No `DEPLOYED_TEST` / `VERIFIED_TEST` / `ACCEPTED` evidence exists for round 58 either. |
+
+### 13.2 Status after round 58
+
+| Item | State | Evidence |
+|---|---|---|
+| Manifest identity | `KIORLY_CLOSURE_32`, revision 1, frozen; denominator 2,101; prompt sha256 `fe0a494d…5f0b6` unchanged; manifest sha256 now `563d2fd1…af1fc4` | [`CLOSURE32_MANIFEST.json`](CLOSURE32_MANIFEST.json); integrity test 4/4 pass |
+| Results | **`MERGED` 12 / `NOT_STARTED` 2,089** across 2,101 rows (1,716 section rows: 12 `MERGED`, 1,704 `NOT_STARTED`; 385 S00 rows: all `NOT_STARTED`). The 12 `MERGED` are S22-R001–R007, R009, R010 (permission matrix), S22-R008 (export-control matrix), S22-R042/R043 (limits documents) — **docs-only evidence**, `testIds` empty; none is `DEPLOYED_TEST`, `VERIFIED_TEST` or `ACCEPTED`. Round 58 is the first evidence pass; a second evidence pass in round 59 is tracked separately and is not pre-claimed here. | Manifest read at `3e460a17`; [`CLOSURE32_STATUS.md`](CLOSURE32_STATUS.md); regenerated acceptance snapshot; integrity gate |
+| Section status | **S22 `RUNNING`** (12 of 55 rows `MERGED`, 43 `NOT_STARTED`); the other 31 sections `NOT_STARTED` | Manifest read at `3e460a17`; status view |
+| Discovery | **32/32** sections, unchanged; discovery README now points to current recorded row states | [`discovery/README.md`](discovery/README.md) |
+| Open decisions | **96** listed (D-01–D-96, all `OPEN`, none approved); round 58 adds no new decision. D-93 has a merged code resolution pending verification (round 57 record; note in register) | [`decisions/CLOSURE32_OPEN_DECISIONS_2026-12-17.md`](decisions/CLOSURE32_OPEN_DECISIONS_2026-12-17.md) and its D-93 note |
+| Registry | Snapshot refreshed for 3 clinic flags added by clinic `a1f385ac` — `clinic.enterprise_org`, `clinic.passport_identity_v1`, `clinic.passport_portal_v1` (all `[locked]`); registry 7/7 recorded; main `architecture` CI restored green (per round handoff) | `git show 3e460a17`; [`platform/registry/snapshot.json`](../../platform/registry/snapshot.json) |
+| Deploy / hosted verification | **None** — no deploy, hosted probe or hosted test pass under KIORLY_CLOSURE_32; no isolated TEST Clinic stack (BE-06) | Round 58 handoff; this addendum called nothing |
+| Round 58 delta | Workspace PR #287 `3332d131` (W136 first manifest evidence pass + W137 ledger §12 / V6 checkpoint 41 / D-93 note); workspace PR #288 `3e460a17` (registry snapshot refresh) | §13.3–§13.5 |
+
+### 13.3 Round 58 merged work, by section
+
+Round 58 is the first round in this ledger where manifest rows changed state. The 12 `MERGED` rows record **already-merged documentation deliverables** (workspace PR #271 `e110bec9` and PR #279 `4d639cd4`) as row evidence; the evidence pass itself is docs/manifest bookkeeping, not new product code.
+
+| Section | Round 58 merged work, with evidence | Manifest rows advanced | Status |
+|---|---|---|---|
+| **S22** SECURITY, PRIVACY AND RECOVERY — first manifest evidence pass | **Workspace #287 `3332d131`** (W136): S22-R001–R007, R009, R010 → `deliverables/S22_PERMISSION_MATRIX_2026-12-17.md` (current-state data-flow and permission matrix: tenant / branch / record / field / purpose / role / service-account / support / mobile dimensions; merged via workspace PR #271 `e110bec9`); S22-R008 → `deliverables/S22_EXPORT_CONTROL_MATRIX_2026-12-17.md` (current-state export-control matrix E-01–E-19, gaps EX-01…; remediation addenda in workspace PRs #283/#284/#285; merged via PR #279 `4d639cd4`); S22-R042 → `deliverables/S22_OFFLINE_REVOCATION_LIMITS_2026-12-17.md`; S22-R043 → `deliverables/S22_EXPORTED_COPY_LIMITS_2026-12-17.md` (both merged via PR #271 `e110bec9`). | **`MERGED` (docs-only evidence): S22-R001–R010, R042, R043 — 12 rows**; `testIds` empty. S22-R011–R041 and R044–R055 (43 rows) remain `NOT_STARTED`. | **MERGED (documentation evidence)** — current-state, unadjudicated, not hosted-verified; not `DEPLOYED_TEST` / `VERIFIED_TEST` / `ACCEPTED`. S22 section status `RUNNING`. |
+| **S19 / S20 / S22** — registry snapshot | **Workspace #288 `3e460a17`**: refresh `platform/registry/snapshot.json` for three clinic flags added by clinic `a1f385ac` — `clinic.enterprise_org [locked]`, `clinic.passport_identity_v1 [locked]`, `clinic.passport_portal_v1 [locked]`; snapshot drift from clinic `a1f385ac`; restores main `architecture` CI after #287 (per round handoff). Registry 7/7 recorded. | No manifest row mapped; the registry snapshot is not a manifest row-state change. | **MERGED (registry snapshot refresh)** — main CI green per round handoff; no deploy or hosted verification. |
+| **S26 / S31 / S32** — governance and reporting | **Workspace #287 `3332d131`**: W137 ledger §12 addendum (round 57) + V6 checkpoint 41 + D-93 note (decisions register); acceptance snapshot regenerated from manifest `563d2fd1…af1fc4`; closure32 tests updated (32/32). This round's ledger §13 addendum + V6 checkpoint 42 are docs-only addenda appended on top of #288. | No governance row advanced; S26/S31/S32 rows remain `NOT_STARTED`. | **MERGED (docs/tests only)** — checkpoint 42 is a register entry, not terminal predecessor handover or acceptance. |
+
+**Other sections:** S01–S21, S23–S25, S27–S30 have no round 58 manifest row-state change in the record; their rows remain `NOT_STARTED` (discovery only). The 12 `MERGED` rows are the only non-`NOT_STARTED` rows in the manifest at `3e460a17`.
+
+### 13.4 Merged PRs / SHAs — round 58
+
+| Round | Repo (GitHub `mshall/…`) | PR | SHA | What merged | Verification basis |
+|---:|---|---|---:|---|---|
+| 58 | `kiorly-workspace` | #287 | [`3332d131`](https://github.com/mshall/kiorly-workspace/commit/3332d131a60748a4de8c0fc7a0294f5a66db7c68) | W136 first manifest evidence pass: 12 S22 documentation rows `MERGED` — S22-R001–R007, R009, R010 permission matrix; S22-R008 export-control matrix; S22-R042/R043 limits documents; counts `MERGED` 12 / `NOT_STARTED` 2,089; S22 status `RUNNING`; acceptance snapshot regenerated; closure32 tests updated. W137 ledger §12 (round 57) + V6 checkpoint 41 + D-93 note. | `git show --stat 3332d131` in this worktree (9 files); manifest and snapshot read at `3e460a17`; closure32 tests re-run here 32/32 |
+| 58 | `kiorly-workspace` | #288 | [`3e460a17`](https://github.com/mshall/kiorly-workspace/commit/3e460a171b3ba21528a6aff9d3e73002980a9c52) | Registry snapshot refresh for 3 clinic flags added by clinic `a1f385ac`: `clinic.enterprise_org`, `clinic.passport_identity_v1`, `clinic.passport_portal_v1` (all `[locked]`); drift restored; registry 7/7 | `git show --stat 3e460a17` in this worktree (1 file, +3 lines; base/HEAD and `origin/main`); registry 7/7 per round handoff |
+
+The clinic commit `a1f385ac` is the source of the flag drift recorded in #288, not a round 58 workspace merge; it was not opened here.
+
+### 13.5 Test evidence recorded for round 58
+
+| Worker / source | Repo / PR | Evidence as recorded | Treatment in this addendum |
+|---|---|---|---|
+| W136 | `kiorly-workspace` #287 | First manifest evidence pass — 12 S22 rows `MERGED`; closure32 **32/32** (manifest 4, catalog 15, scorecard 13) | Manifest read at `3e460a17`; closure32 re-run here **32/32** (manifest 4/4, catalog 15/15, scorecard 13/13) |
+| W137 | `kiorly-workspace` #287 | Docs only — ledger §12 (round 57), V6 checkpoint 41, D-93 note | No product test claim; closure32 re-run here 32/32 |
+| Registry / feature-gates | main `architecture` (#288 restoration) | Registry **7/7**; feature-gates **1/1** (round handoff) | Round handoff results; **not re-run here** — in this isolated worktree both files fail at import resolution for missing sibling `kiorly-radiology` checkout (`kiorly-radiology/packages/vertical-framework/src/index.ts`), not at a product assertion |
+| W142 | `kiorly-workspace` (this addendum) | Docs only — ledger §13, V6 checkpoint 42 | No product test claim; closure32 re-run here 32/32; `git diff --check` clean |
+| CI | main `architecture` | Failed after #287 on registry snapshot drift from clinic `a1f385ac`; restored green by #288 `3e460a17` | Per round handoff; not independently checked here (no workflow run or run URL inspected) |
+
+*Note:* closure32 counts were re-run in this worktree at `3e460a17`; registry and feature-gates counts are the round 58 handoff's recorded results and were not re-run here (sibling checkout unavailable beside the worktree).
+
+### 13.6 Residual gaps and caveats after round 58
+
+The §7, §9.6, §10.6, §11.6 and §12.6 gaps remain as stated except where the round 58 record notes a change below. The round 58 record adds the following.
+
+| Gap / open item | Why it still matters | Next safe step |
+|---|---|---|
+| **12 `MERGED` rows are docs-only, not verified or accepted** | All 12 are S22 documentation deliverables already merged via PR #271/#279; the first evidence pass records the merged docs against rows. `testIds` empty; the matrices are current-state (as-is) and unadjudicated; the limits documents are engineering statements, not legal/DPO approval. No row is `DEPLOYED_TEST`, `VERIFIED_TEST` or `ACCEPTED`. | Security-owner review/adjudication of the applicable open decisions; link the two limits documents from the security documentation index (S22-R042/R043 acceptance wording); hosted/pilot verification before any higher state. |
+| **S22 enforcement rows not advanced** | S22-R011–R041 and R044–R055 (43 rows) remain `NOT_STARTED`; S22 is `RUNNING` only because 12 of 55 rows are docs-`MERGED`. | Take the remaining enforcement rows through governed evidence; do not read 12/55 docs-`MERGED` as enforcement coverage. |
+| **Registry snapshot drift from clinic `a1f385ac` broke main `architecture` CI** | Clinic `a1f385ac` added three clinic flags without the workspace snapshot; main `architecture` CI failed after #287 and #288 `3e460a17` refreshed `platform/registry/snapshot.json` to restore green (per round handoff). Flags added `[locked]`: `clinic.enterprise_org`, `clinic.passport_identity_v1`, `clinic.passport_portal_v1`. | Keep clinic flag changes and workspace snapshot refresh in the same integration step; run registry tests and the snapshot check before merge. |
+| **Second evidence pass in round 59 tracked separately** | Round 59 work is outside this addendum; its numbers are not pre-claimed, reflected or evaluated here. This addendum records only the round 58 state (12 `MERGED` / 2,089 `NOT_STARTED`). | Let round 59's governed pass land its own record; keep denominator (2,101) and prompt hash frozen; keep the integrity gate green. |
+| **Open decisions remain unapproved** | Register lists 96 decisions (D-01–D-96), all OPEN; round 58 adds no new decision. D-93's merged code resolution (round 57) is still pending verification and is not an approval or a decision ruling. | Take the decisions to the named deciders; record dated, signed rulings; never treat the register as approval. |
+| **No hosted/deployed verification for round 58** | #287/#288 are repository history only; no isolated TEST Clinic stack (BE-06); no Closure32 deploy; no hosted run IDs or proofs. | Wait for predecessor terminal handover and an allowlisted isolated TEST target; verify a specific deployed build before any `DEPLOYED_TEST` / `VERIFIED_TEST`. Never dispatch a Clinic deploy against the live pilot. |
+
+### 13.7 Warning — unchanged for round 58
+
+- **MERGED** means only that a code/test/doc change is present in the named repository at the named SHA (or, for the 12 S22 rows, that the named merged documentation is recorded as the row's evidence). Nothing in round 58 is deployed to any hosted environment by KIORLY_CLOSURE_32; there is no isolated TEST Clinic stack (BE-06) and this stream does not deploy the live Clinic pilot.
+- **Not tested hosted:** no hosted test run, signed-in verification, kx-test probe or production/pilot check was performed for this addendum. Registry 7/7 and feature-gates 1/1 are round-handoff results; closure32 32/32 was re-run in this worktree. "CI restored green by #288" is the round handoff's statement, not independently checked.
+- **Not accepted:** no owner review, security/DPO/legal sign-off, founder decision or acceptance is implied by a merge, the first evidence pass, checkpoint 42 or the open decisions register. The 12 `MERGED` rows are documentation evidence only; all 96 listed decisions remain OPEN.
+
+---
+
+*Addendum verification:* `node --test platform/test/closure32-manifest-integrity.test.ts` → 4 pass / 0 fail; `node --test platform/test/closure32-acceptance-scorecard.test.ts platform/test/closure32-scenario-catalog.test.ts` → 28 pass / 0 fail (13 + 15); closure32 total **32/32** at `3e460a17` (manifest 2,101 rows; sha256 `563d2fd1…af1fc4`; 12 `MERGED` / 2,089 `NOT_STARTED`); `git diff --check` clean. Workspace #287 `3332d131` (9 files changed) and #288 `3e460a17` (1 file, +3 lines) verified in this worktree with `git show --stat`; registry 7/7 and feature-gates 1/1 per round 58 handoff (not re-run in this isolated worktree — missing sibling `kiorly-radiology` checkout); main `architecture` CI restored green by #288 per round handoff. This addendum edits `_docs/closure-32/PROGRESS_LEDGER_2026-12-17.md` and appends V6 checkpoint 42 to `_docs/v6-acceptance/CLOSURE_REGISTER_V6.md`.
