@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 1,
+  "product": "clinic",
+  "records": [
+    {
+      "screenshotId": "ss.clinic.appointment-reschedule.s01.web.en.desktop",
+      "product": "clinic",
+      "taskId": "CLN.APPOINTMENT-BOOKING:reschedule",
+      "stepId": "s01",
+      "locale": "en",
+      "platform": {
+        "device": "web",
+        "captureKind": "web-browser"
+      },
+      "layout": "desktop",
+      "visibilitySignature": "vs:0123456789abcdef",
+      "build": {
+        "appVersion": "1.0.0",
+        "gitSha": "0123456789abcdef0123456789abcdef01234567"
+      },
+      "scenario": "sc.training-clinic.reschedule",
+      "sourceView": "AppointmentDetail",
+      "targetLocator": {
+        "elementId": "appointment.reschedule-button"
+      },
+      "dimensions": {
+        "width": 1280,
+        "height": 800,
+        "deviceScaleFactor": 2
+      },
+      "altText": "Appointment detail with the Reschedule button highlighted.",
+      "annotations": [
+        {
+          "n": 1,
+          "elementId": "appointment.reschedule-button",
+          "caption": "Reschedule button",
+          "bbox": [
+            10,
+            10,
+            100,
+            40
+          ]
+        }
+      ],
+      "file": "screenshots/en/s01.web.png",
+      "checksum": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "lastVerification": {
+        "result": "PASS",
+        "evidenceLabel": "FIXTURE_TESTED",
+        "verifiedAt": "2026-12-17",
+        "checks": {
+          "noConsoleErrors": "pass",
+          "targetPresent": "pass",
+          "privacyScan": "pass"
+        }
+      }
+    },
+    {
+      "screenshotId": "ss.clinic.appointment-reschedule.s02.web.en.desktop",
+      "product": "clinic",
+      "taskId": "CLN.APPOINTMENT-BOOKING:reschedule",
+      "stepId": "s02",
+      "locale": "en",
+      "platform": {
+        "device": "web",
+        "captureKind": "web-browser"
+      },
+      "layout": "desktop",
+      "visibilitySignature": "vs:0123456789abcdef",
+      "build": {
+        "appVersion": "1.0.0",
+        "gitSha": "0123456789abcdef0123456789abcdef01234567"
+      },
+      "scenario": "sc.training-clinic.reschedule",
+      "sourceView": "AppointmentDetail",
+      "targetLocator": {
+        "elementId": "appointment.reschedule-button"
+      },
+      "dimensions": {
+        "width": 1280,
+        "height": 800,
+        "deviceScaleFactor": 2
+      },
+      "altText": "Appointment detail with the Reschedule button highlighted.",
+      "annotations": [
+        {
+          "n": 1,
+          "elementId": "appointment.reschedule-button",
+          "caption": "Reschedule button",
+          "bbox": [
+            10,
+            10,
+            100,
+            40
+          ]
+        }
+      ],
+      "file": "screenshots/en/s02.web.png",
+      "checksum": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "lastVerification": {
+        "result": "PASS",
+        "evidenceLabel": "FIXTURE_TESTED",
+        "verifiedAt": "2026-12-17",
+        "checks": {
+          "noConsoleErrors": "pass",
+          "targetPresent": "pass",
+          "privacyScan": "pass"
+        }
+      }
+    },
+    {
+      "screenshotId": "ss.clinic.appointment-reschedule.s03.web.en.desktop",
+      "product": "clinic",
+      "taskId": "CLN.APPOINTMENT-BOOKING:reschedule",
+      "stepId": "s03",
+      "locale": "en",
+      "platform": {
+        "device": "web",
+        "captureKind": "web-browser"
+      },
+      "layout": "desktop",
+      "visibilitySignature": "vs:0123456789abcdef",
+      "build": {
+        "appVersion": "1.0.0",
+        "gitSha": "0123456789abcdef0123456789abcdef01234567"
+      },
+      "scenario": "sc.training-clinic.reschedule",
+      "sourceView": "AppointmentDetail",
+      "targetLocator": {
+        "elementId": "appointment.reschedule-button"
+      },
+      "dimensions": {
+        "width": 1280,
+        "height": 800,
+        "deviceScaleFactor": 2
+      },
+      "altText": "Appointment detail with the Reschedule button highlighted.",
+      "annotations": [
+        {
+          "n": 1,
+          "elementId": "appointment.reschedule-button",
+          "caption": "Reschedule button",
+          "bbox": [
+            10,
+            10,
+            100,
+            40
+          ]
+        }
+      ],
+      "file": "screenshots/en/s03.web.png",
+      "checksum": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "lastVerification": {
+        "result": "PASS",
+        "evidenceLabel": "FIXTURE_TESTED",
+        "verifiedAt": "2026-12-17",
+        "checks": {
+          "noConsoleErrors": "pass",
+          "targetPresent": "pass",
+          "privacyScan": "pass"
+        }
+      }
+    },
+    {
+      "screenshotId": "ss.clinic.appointment-reschedule.s01.ios.en.phone",
+      "product": "clinic",
+      "taskId": "CLN.APPOINTMENT-BOOKING:reschedule",
+      "stepId": "s01",
+      "locale": "en",
+      "platform": {
+        "device": "ios",
+        "captureKind": "native-simulator",
+        "os": "iOS 19"
+      },
+      "layout": "phone",
+      "visibilitySignature": "vs:0123456789abcdef",
+      "build": {
+        "appVersion": "1.0.0",
+        "gitSha": "0123456789abcdef0123456789abcdef01234567"
+      },
+      "scenario": "sc.training-clinic.reschedule",
+      "sourceView": "AppointmentDetail",
+      "targetLocator": {
+        "elementId": "appointment.reschedule-button"
+      },
+      "dimensions": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 3
+      },
+      "altText": "Appointment detail with the Reschedule button highlighted.",
+      "annotations": [
+        {
+          "n": 1,
+          "elementId": "appointment.reschedule-button",
+          "caption": "Reschedule button",
+          "bbox": [
+            10,
+            10,
+            100,
+            40
+          ]
+        }
+      ],
+      "file": "screenshots/en/s01.ios.png",
+      "checksum": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "lastVerification": {
+        "result": "PASS",
+        "evidenceLabel": "FIXTURE_TESTED",
+        "verifiedAt": "2026-12-17",
+        "checks": {
+          "noConsoleErrors": "pass",
+          "targetPresent": "pass",
+          "privacyScan": "pass"
+        }
+      }
+    },
+    {
+      "screenshotId": "ss.clinic.appointment-reschedule.s02.ios.en.phone",
+      "product": "clinic",
+      "taskId": "CLN.APPOINTMENT-BOOKING:reschedule",
+      "stepId": "s02",
+      "locale": "en",
+      "platform": {
+        "device": "ios",
+        "captureKind": "native-simulator",
+        "os": "iOS 19"
+      },
+      "layout": "phone",
+      "visibilitySignature": "vs:0123456789abcdef",
+      "build": {
+        "appVersion": "1.0.0",
+        "gitSha": "0123456789abcdef0123456789abcdef01234567"
+      },
+      "scenario": "sc.training-clinic.reschedule",
+      "sourceView": "AppointmentDetail",
+      "targetLocator": {
+        "elementId": "appointment.reschedule-button"
+      },
+      "dimensions": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 3
+      },
+      "altText": "Appointment detail with the Reschedule button highlighted.",
+      "annotations": [
+        {
+          "n": 1,
+          "elementId": "appointment.reschedule-button",
+          "caption": "Reschedule button",
+          "bbox": [
+            10,
+            10,
+            100,
+            40
+          ]
+        }
+      ],
+      "file": "screenshots/en/s02.ios.png",
+      "checksum": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "lastVerification": {
+        "result": "PASS",
+        "evidenceLabel": "FIXTURE_TESTED",
+        "verifiedAt": "2026-12-17",
+        "checks": {
+          "noConsoleErrors": "pass",
+          "targetPresent": "pass",
+          "privacyScan": "pass"
+        }
+      }
+    },
+    {
+      "screenshotId": "ss.clinic.appointment-reschedule.s01.web.ar.desktop-rtl",
+      "product": "clinic",
+      "taskId": "CLN.APPOINTMENT-BOOKING:reschedule",
+      "stepId": "s01",
+      "locale": "ar",
+      "platform": {
+        "device": "web",
+        "captureKind": "web-browser"
+      },
+      "layout": "desktop-rtl",
+      "visibilitySignature": "vs:0123456789abcdef",
+      "build": {
+        "appVersion": "1.0.0",
+        "gitSha": "0123456789abcdef0123456789abcdef01234567"
+      },
+      "scenario": "sc.training-clinic.reschedule",
+      "sourceView": "AppointmentDetail",
+      "targetLocator": {
+        "elementId": "appointment.reschedule-button"
+      },
+      "dimensions": {
+        "width": 1280,
+        "height": 800,
+        "deviceScaleFactor": 2
+      },
+      "altText": "شاشة تفاصيل الموعد مع تمييز زر نقل الموعد.",
+      "annotations": [
+        {
+          "n": 1,
+          "elementId": "appointment.reschedule-button",
+          "caption": "زر نقل الموعد",
+          "bbox": [
+            10,
+            10,
+            100,
+            40
+          ]
+        }
+      ],
+      "file": "screenshots/ar/s01.web.png",
+      "checksum": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "lastVerification": {
+        "result": "PASS",
+        "evidenceLabel": "FIXTURE_TESTED",
+        "verifiedAt": "2026-12-17",
+        "checks": {
+          "noConsoleErrors": "pass",
+          "targetPresent": "pass",
+          "privacyScan": "pass"
+        }
+      }
+    },
+    {
+      "screenshotId": "ss.clinic.appointment-reschedule.s02.web.ar.desktop-rtl",
+      "product": "clinic",
+      "taskId": "CLN.APPOINTMENT-BOOKING:reschedule",
+      "stepId": "s02",
+      "locale": "ar",
+      "platform": {
+        "device": "web",
+        "captureKind": "web-browser"
+      },
+      "layout": "desktop-rtl",
+      "visibilitySignature": "vs:0123456789abcdef",
+      "build": {
+        "appVersion": "1.0.0",
+        "gitSha": "0123456789abcdef0123456789abcdef01234567"
+      },
+      "scenario": "sc.training-clinic.reschedule",
+      "sourceView": "AppointmentDetail",
+      "targetLocator": {
+        "elementId": "appointment.reschedule-button"
+      },
+      "dimensions": {
+        "width": 1280,
+        "height": 800,
+        "deviceScaleFactor": 2
+      },
+      "altText": "شاشة تفاصيل الموعد مع تمييز زر نقل الموعد.",
+      "annotations": [
+        {
+          "n": 1,
+          "elementId": "appointment.reschedule-button",
+          "caption": "زر نقل الموعد",
+          "bbox": [
+            10,
+            10,
+            100,
+            40
+          ]
+        }
+      ],
+      "file": "screenshots/ar/s02.web.png",
+      "checksum": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "lastVerification": {
+        "result": "PASS",
+        "evidenceLabel": "FIXTURE_TESTED",
+        "verifiedAt": "2026-12-17",
+        "checks": {
+          "noConsoleErrors": "pass",
+          "targetPresent": "pass",
+          "privacyScan": "pass"
+        }
+      }
+    },
+    {
+      "screenshotId": "ss.clinic.appointment-reschedule.s03.web.ar.desktop-rtl",
+      "product": "clinic",
+      "taskId": "CLN.APPOINTMENT-BOOKING:reschedule",
+      "stepId": "s03",
+      "locale": "ar",
+      "platform": {
+        "device": "web",
+        "captureKind": "web-browser"
+      },
+      "layout": "desktop-rtl",
+      "visibilitySignature": "vs:0123456789abcdef",
+      "build": {
+        "appVersion": "1.0.0",
+        "gitSha": "0123456789abcdef0123456789abcdef01234567"
+      },
+      "scenario": "sc.training-clinic.reschedule",
+      "sourceView": "AppointmentDetail",
+      "targetLocator": {
+        "elementId": "appointment.reschedule-button"
+      },
+      "dimensions": {
+        "width": 1280,
+        "height": 800,
+        "deviceScaleFactor": 2
+      },
+      "altText": "شاشة تفاصيل الموعد مع تمييز زر نقل الموعد.",
+      "annotations": [
+        {
+          "n": 1,
+          "elementId": "appointment.reschedule-button",
+          "caption": "زر نقل الموعد",
+          "bbox": [
+            10,
+            10,
+            100,
+            40
+          ]
+        }
+      ],
+      "file": "screenshots/ar/s03.web.png",
+      "checksum": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "lastVerification": {
+        "result": "PASS",
+        "evidenceLabel": "FIXTURE_TESTED",
+        "verifiedAt": "2026-12-17",
+        "checks": {
+          "noConsoleErrors": "pass",
+          "targetPresent": "pass",
+          "privacyScan": "pass"
+        }
+      }
+    },
+    {
+      "screenshotId": "ss.clinic.appointment-reschedule.s01.ios.ar.phone-rtl",
+      "product": "clinic",
+      "taskId": "CLN.APPOINTMENT-BOOKING:reschedule",
+      "stepId": "s01",
+      "locale": "ar",
+      "platform": {
+        "device": "ios",
+        "captureKind": "native-simulator",
+        "os": "iOS 19"
+      },
+      "layout": "phone-rtl",
+      "visibilitySignature": "vs:0123456789abcdef",
+      "build": {
+        "appVersion": "1.0.0",
+        "gitSha": "0123456789abcdef0123456789abcdef01234567"
+      },
+      "scenario": "sc.training-clinic.reschedule",
+      "sourceView": "AppointmentDetail",
+      "targetLocator": {
+        "elementId": "appointment.reschedule-button"
+      },
+      "dimensions": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 3
+      },
+      "altText": "شاشة تفاصيل الموعد مع تمييز زر نقل الموعد.",
+      "annotations": [
+        {
+          "n": 1,
+          "elementId": "appointment.reschedule-button",
+          "caption": "زر نقل الموعد",
+          "bbox": [
+            10,
+            10,
+            100,
+            40
+          ]
+        }
+      ],
+      "file": "screenshots/ar/s01.ios.png",
+      "checksum": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "lastVerification": {
+        "result": "PASS",
+        "evidenceLabel": "FIXTURE_TESTED",
+        "verifiedAt": "2026-12-17",
+        "checks": {
+          "noConsoleErrors": "pass",
+          "targetPresent": "pass",
+          "privacyScan": "pass"
+        }
+      }
+    },
+    {
+      "screenshotId": "ss.clinic.appointment-reschedule.s02.ios.ar.phone-rtl",
+      "product": "clinic",
+      "taskId": "CLN.APPOINTMENT-BOOKING:reschedule",
+      "stepId": "s02",
+      "locale": "ar",
+      "platform": {
+        "device": "ios",
+        "captureKind": "native-simulator",
+        "os": "iOS 19"
+      },
+      "layout": "phone-rtl",
+      "visibilitySignature": "vs:0123456789abcdef",
+      "build": {
+        "appVersion": "1.0.0",
+        "gitSha": "0123456789abcdef0123456789abcdef01234567"
+      },
+      "scenario": "sc.training-clinic.reschedule",
+      "sourceView": "AppointmentDetail",
+      "targetLocator": {
+        "elementId": "appointment.reschedule-button"
+      },
+      "dimensions": {
+        "width": 390,
+        "height": 844,
+        "deviceScaleFactor": 3
+      },
+      "altText": "شاشة تفاصيل الموعد مع تمييز زر نقل الموعد.",
+      "annotations": [
+        {
+          "n": 1,
+          "elementId": "appointment.reschedule-button",
+          "caption": "زر نقل الموعد",
+          "bbox": [
+            10,
+            10,
+            100,
+            40
+          ]
+        }
+      ],
+      "file": "screenshots/ar/s02.ios.png",
+      "checksum": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "lastVerification": {
+        "result": "PASS",
+        "evidenceLabel": "FIXTURE_TESTED",
+        "verifiedAt": "2026-12-17",
+        "checks": {
+          "noConsoleErrors": "pass",
+          "targetPresent": "pass",
+          "privacyScan": "pass"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "guideId": "g.clinic.appointment-booking.reschedule",
+  "taskId": "CLN.APPOINTMENT-BOOKING:reschedule",
+  "featureId": "CLN.APPOINTMENT-BOOKING",
+  "product": "clinic",
+  "locale": "en",
+  "devices": [
+    "web",
+    "ios"
+  ],
+  "reviewStatus": "MACHINE_DRAFT",
+  "outcome": {
+    "title": "Move a patient's appointment to a new time",
+    "purpose": "Use this when a patient asks for another slot.",
+    "who": "Front desk staff who manage the schedule.",
+    "canDo": [
+      "Pick a new date and time",
+      "Save the change"
+    ],
+    "expectedResult": "The appointment shows the new time."
+  },
+  "start": {
+    "breadcrumb": [
+      "Appointments",
+      "Calendar"
+    ],
+    "openShortcut": {
+      "deepLink": "/appointments/{appointmentId}",
+      "requires": "perm:appointments.write"
+    },
+    "mobileAlternative": "Continue on a computer for bulk changes.",
+    "desktopOnlyHandoff": "Continue on a computer for bulk changes."
+  },
+  "prerequisites": [
+    {
+      "id": "pc-appointment-open",
+      "text": "Nothing changes yet.",
+      "unmetState": "The slot is held until you save."
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "s01",
+      "action": "Open the appointment from the calendar.",
+      "exactLabel": "Open",
+      "imageRefs": [
+        {
+          "screenshotId": "ss.clinic.appointment-reschedule.s01.web.en.desktop",
+          "device": "web",
+          "calloutIds": [
+            1
+          ]
+        },
+        {
+          "screenshotId": "ss.clinic.appointment-reschedule.s01.ios.en.phone",
+          "device": "ios",
+          "calloutIds": [
+            1
+          ]
+        }
+      ],
+      "requirement": "mandatory",
+      "whatChanges": "Nothing changes yet.",
+      "recognise": "A side panel opens."
+    },
+    {
+      "stepId": "s02",
+      "action": "Choose the new time.",
+      "exactLabel": "New time",
+      "imageRefs": [
+        {
+          "screenshotId": "ss.clinic.appointment-reschedule.s02.web.en.desktop",
+          "device": "web",
+          "calloutIds": [
+            1
+          ]
+        },
+        {
+          "screenshotId": "ss.clinic.appointment-reschedule.s02.ios.en.phone",
+          "device": "ios",
+          "calloutIds": [
+            1
+          ]
+        }
+      ],
+      "enter": "Choose the new time.",
+      "requirement": "mandatory",
+      "example": "10:30",
+      "whatChanges": "The slot is held until you save.",
+      "recognise": "The new time is highlighted.",
+      "shortcut": {
+        "keyboard": "Enter"
+      }
+    },
+    {
+      "stepId": "s03",
+      "visibleWhen": "device:web && perm:appointments.bulk",
+      "action": "Open the appointment from the calendar.",
+      "exactLabel": "Open",
+      "imageRefs": [
+        {
+          "screenshotId": "ss.clinic.appointment-reschedule.s03.web.en.desktop",
+          "device": "web",
+          "calloutIds": [
+            1
+          ]
+        }
+      ],
+      "requirement": "optional",
+      "whatChanges": "Nothing changes yet.",
+      "recognise": "A side panel opens."
+    }
+  ],
+  "branches": [
+    {
+      "branchId": "b-read-only",
+      "kind": "readOnly",
+      "visibleWhen": "!perm:appointments.write",
+      "title": "Open",
+      "body": "Nothing changes yet.",
+      "stepIds": [
+        "s01"
+      ]
+    }
+  ],
+  "confirmation": {
+    "text": "The calendar shows the appointment at the new time.",
+    "verifyAt": {
+      "breadcrumb": [
+        "Appointments",
+        "Calendar"
+      ]
+    }
+  },
+  "recovery": {
+    "actions": [
+      {
+        "kind": "cancel",
+        "text": "Cancel the appointment instead.",
+        "supportedTaskId": "CLN.APPOINTMENT-BOOKING:cancel"
+      },
+      {
+        "kind": "escalate",
+        "text": "Nothing changes yet.",
+        "escalateTo": "Appointments"
+      }
+    ]
+  },
+  "errors": [
+    {
+      "errorId": "e-slot-taken",
+      "whatYouSee": "The slot is no longer free",
+      "likelyReason": "Someone booked it first.",
+      "safeNextStep": "Pick another time."
+    }
+  ],
+  "closing": {
+    "related": [],
+    "faq": [
+      {
+        "q": "Is the patient notified?",
+        "a": "Only if messaging is enabled for your clinic."
+      }
+    ],
+    "accessibilityAlternative": "Use Tab to reach the time list and Enter to select.",
+    "lastVerifiedVersion": "1.0.0",
+    "feedback": {
+      "enabled": true,
+      "channelKey": "guides.feedback"
+    }
+  }
+}

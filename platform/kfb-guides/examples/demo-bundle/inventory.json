@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "product": "clinic",
+  "appVersion": "1.0.0",
+  "derivedFrom": [
+    {
+      "kind": "route-table",
+      "path": "apps/web/src/routes.tsx"
+    },
+    {
+      "kind": "permission-registry",
+      "path": "apps/api/src/auth/permissions.ts"
+    }
+  ],
+  "tasks": [
+    {
+      "taskId": "CLN.APPOINTMENT-BOOKING:reschedule",
+      "featureId": "CLN.APPOINTMENT-BOOKING",
+      "module": "Appointments",
+      "status": "AVAILABLE",
+      "devices": [
+        "web",
+        "ios"
+      ]
+    },
+    {
+      "taskId": "CLN.APPOINTMENT-BOOKING:cancel",
+      "featureId": "CLN.APPOINTMENT-BOOKING",
+      "module": "Appointments",
+      "status": "AVAILABLE",
+      "devices": [
+        "web"
+      ],
+      "notApplicable": []
+    }
+  ]
+}

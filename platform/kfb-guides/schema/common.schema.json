@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kfb-guides/common",
+  "title": "KFB shared definitions",
+  "$defs": {
+    "locale": { "enum": ["ar", "en", "fr", "es"] },
+    "device": { "enum": ["web", "ios", "android"] },
+    "evidenceLabel": { "enum": ["BUILT", "FIXTURE_TESTED", "LOCAL_VERIFIED", "UNVERIFIED", "BLOCKED", "NEEDS_FOUNDER", "MACHINE_DRAFT", "NEEDS_NATIVE_REVIEW"] },
+    "product": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,30}$", "description": "Must also be listed in products.json (checked semantically)." },
+    "featureId": { "type": "string", "pattern": "^[A-Z][A-Z0-9]{1,5}\\.[A-Z0-9][A-Z0-9-]*$", "description": "Stable, never reused. Example CLN.APPOINTMENT-BOOKING." },
+    "taskId": { "type": "string", "pattern": "^[A-Z][A-Z0-9]{1,5}\\.[A-Z0-9][A-Z0-9-]*:[a-z0-9][a-z0-9-]*$", "description": "featureId + ':' + kebab verb phrase. Example CLN.APPOINTMENT-BOOKING:reschedule." },
+    "guideId": { "type": "string", "pattern": "^g\\.[a-z][a-z0-9-]{1,30}\\.[a-z0-9][a-z0-9-]*\\.[a-z0-9][a-z0-9-]*$", "description": "g.<product>.<feature-slug>.<task-slug>" },
+    "stepId": { "type": "string", "pattern": "^s[0-9]{2,3}[a-z]?$", "description": "Stable id, NOT the displayed number. Displayed numbers are computed at render time so they are gapless." },
+    "screenshotId": { "type": "string", "pattern": "^ss\\.[a-z][a-z0-9-]{1,30}\\.[a-z0-9.-]+\\.(web|ios|android)\\.(ar|en|fr|es)\\.[a-z0-9-]+$", "description": "ss.<product>.<task-slug path>.<device>.<locale>.<layout>" },
+    "elementId": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)*$", "description": "Stable UI element id: data-kfb-id on web, accessibilityIdentifier / testTag / resource-id on native." },
+    "teamId": { "type": "string", "pattern": "^team:[a-z0-9-]{2,40}$", "description": "A team, never a person." },
+    "isoDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}Z)?$" },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "gitSha": { "type": "string", "pattern": "^[a-f0-9]{7,40}$" },
+    "predicate": {
+      "type": "string", "minLength": 1, "maxLength": 400, "x-kfb-predicate": true,
+      "description": "Boolean expression over atoms ns:key joined by && || ! and parentheses. Namespaces: perm, ent, flag, plan, device, state, market, dep. Role names are NEVER allowed. '*' means always true."
+    },
+    "text": { "type": "string", "minLength": 1, "maxLength": 2000, "x-kfb-no-placeholder": true },
+    "shortText": { "type": "string", "minLength": 1, "maxLength": 200, "x-kfb-no-placeholder": true },
+    "deepLink": {
+      "type": "string", "maxLength": 300, "x-kfb-deeplink": true,
+      "pattern": "^((kiorly-business|kiorly)://|/)[A-Za-z0-9/_\\-{}.?=&]*$",
+      "description": "Path template. Identifiers only as {placeholders}; never a concrete id, token, email, phone or name."
+    }
+  }
+}

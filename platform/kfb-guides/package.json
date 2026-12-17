@@ -1,0 +1,11 @@
+{
+  "name": "kfb-guides",
+  "private": true,
+  "type": "module",
+  "description": "KFB visual guides: shared schemas, validator, authorization-filtered delivery reference filter, capture harness, glossary and acceptance runner. Node >= 24 (type stripping). Capture needs @playwright/test (workspace devDependency).",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\" \"delivery/*.test.ts\" \"capture/test/*.test.mjs\"",
+    "validate": "node src/cli.mjs",
+    "acceptance": "node acceptance/run.mjs"
+  }
+}
