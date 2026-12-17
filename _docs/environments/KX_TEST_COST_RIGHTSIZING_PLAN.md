@@ -2,9 +2,11 @@
 
 Status: PLAN ONLY. Nothing applied. Needs the founder's explicit go-ahead per step. Dr Ahmed's live Clinic data must stay intact.
 
+> **Status note (17 Dec 2026, S20 architecture/cost baseline §0.4 C4/C8) — conflicting evidence; verify.** This plan is the 30 Nov 2026 record and is PLAN ONLY as written. A 1 Dec 2026 comment in the live Clinic CDK source (`infra/src/kiorly-clinics-management-stack.ts:185-193`, clinic repo read-only here) records that the live RDS instance was switched to single-AZ out of band via `ModifyDBInstance` under Step A, founder-approved; the CDK template keeps `multiAz: true` deliberately so a deploy never touches the DB. The two records conflict and the live Multi-AZ state has not been re-verified — treat it as **UNKNOWN; do not assume HA** and check RDS in account 990597228737, `eu-central-1`, before relying on either. No later evidence records Steps B or C as applied. Endpoint cost is a modelled estimate only: this plan says about $44 a month for the three Clinic interface endpoints, while `infra/tofu/docs/COSTS.md:23` says about $50 for the same three — both **MODELED**, conflicting; neither is an actual charge.
+
 ## Facts found (read-only, account 990597228737, eu-central-1)
 - kx-test platform host: one t4g.medium, Postgres in a container on its own encrypted volume, no WAF, CloudFront PriceClass_100, $60 budget. Already minimal. No change proposed.
-- Clinic stack (live): RDS db.t4g.micro, Multi-AZ ON (1a primary, 1b standby), 20 GB, encrypted, deletion protection ON, 35-day automated backups (daily snapshots exist, latest 29 Nov 23:15 UTC), no performance insights.
+- Clinic stack (live): RDS db.t4g.micro, Multi-AZ ON (1a primary, 1b standby), 20 GB, encrypted, deletion protection ON, 35-day automated backups (daily snapshots exist, latest 29 Nov 23:15 UTC), no performance insights. *(Observation of 30 Nov 2026; the Multi-AZ line is conflicted by the 1 Dec 2026 clinic source comment — see the 17 Dec status note above; live state UNKNOWN.)*
 - Clinic VPC: three interface endpoints (KMS, STS, Secrets Manager), each in 2 subnets (about $44 a month by estimate), plus an S3 gateway endpoint (free). A t4g.nano NAT instance carries internet egress for some subnets.
 - The seed Lambda runs in the two Database subnets, whose route tables have NO default route (no NAT). Those subnets reach KMS, Secrets Manager and STS only through the interface endpoints. App Runner uses a VPC connector in the Public subnets.
 
@@ -19,7 +21,7 @@ AFTER: health check `/api/v1/health/ready`, the same row counts, a login and a r
 Rollback: set Multi-AZ true again (RDS rebuilds the standby; no data loss).
 Trade-off: no standby, so an AZ failure means restore-from-backup downtime. Acceptable for test; re-enable for the Egypt launch.
 
-## Step B: interface VPC endpoints (est. up to $44 a month, NOT safe to remove yet)
+## Step B: interface VPC endpoints (est. up to $44 a month as modelled 30 Nov 2026; `COSTS.md:23` models about $50 — conflicting, both MODELED; NOT safe to remove yet)
 Finding: the seed Lambda sits in subnets with no NAT route, so removing the endpoints would break it, and anything else in those subnets that calls KMS, Secrets Manager or STS.
 Safe options, in order:
 1. Cheapest and safe: keep the endpoints but cut each to ONE subnet (about half the cost, about $22 saved). Pin the Lambda to the single remaining zone.
