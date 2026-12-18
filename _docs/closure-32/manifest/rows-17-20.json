@@ -5028,17 +5028,17 @@
     "risk": "medium",
     "dependency": "S20-R001; runtime/infra discovery",
     "owner": "lead",
-    "repoPath": "TBD — locate infrastructure and architecture sources during discovery",
+    "repoPath": "mshall/kiorly-clinic",
     "reproduction": "Not yet reproduced (NOT_STARTED). Ground the artifact in runtime/repository evidence and verify against the acceptance assertion.",
     "acceptanceAssertion": "The inventory records the cost source and cost figure per item where available, with source and period or explicitly 'unknown'.",
     "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "evidenceUri": "_docs/closure-32/discovery/wave43-s20.md",
+    "pr": "336",
+    "sha": "c307b55177836d5729d3c7ebf980583f1eb03f11",
     "deployedBuild": "",
     "rollback": "Revert documentation or infra-config change; runtime changes stay behind flags with compatible migrations; no destructive rollback.",
-    "result": "NOT_STARTED",
-    "nextAction": "Collect runtime/repository evidence and produce the architecture/unit-cost artifact for review."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged Clinic PR #336 (c307b55177836d5729d3c7ebf980583f1eb03f11, 18 Dec 2026, [skip ci]) adds the provider-sites cost sheet plus versioned price file and generator: _docs/provider-domains/COST_SHEET.md section 1 separates 12 cost lines, each with a cost basis/figure and status (VERIFIED official vendor page read 2026-12-18, ASSUMPTION, UNKNOWN or not allocated); _docs/provider-domains/cost-model/prices.v1.json declares version v1 and asOf 2026-12-18 and gives a source URL for each VERIFIED price; UNKNOWN is explicitly listed and modelled as 0, never hidden; _docs/provider-domains/cost-model/SCENARIOS.generated.md is reproducible with node cost-model/model.mjs. This supplies per-item cost source, figure and period/as-of (or explicit UNKNOWN) alongside the estate cost-artifact inventory in the merged S20 baseline section 5.1-5.2. Residuals: scoped to provider-site edge/TLS cost lines (CloudFront/ACM/Route53/renderer/logs/support/registration), no invoice-backed actuals and no cloud billing ingestion (Marketplace LIVE_INGESTION remains BLOCKED_EXTERNAL), other estate cost lines remain MODELLED in _docs/closure-32/discovery/S20_ARCHITECTURE_COST_BASELINE_2026-12-17.md section 5.2, the PR was merged [skip ci] so there is no recorded CI run, and tofu tests were fixture/mock only (not re-run here). MERGED is merged documentation plus fixture-consistent generator evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S20-R023",
@@ -6249,17 +6249,21 @@
     "risk": "medium",
     "dependency": "S20-R054..R064",
     "owner": "lead",
-    "repoPath": "TBD — locate infrastructure and architecture sources during discovery",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Not yet reproduced (NOT_STARTED). Ground the artifact in runtime/repository evidence and verify against the acceptance assertion.",
     "acceptanceAssertion": "Every cost figure is labelled as modeled estimate or invoice-backed; modeled estimates are never presented as invoiced amounts.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/ops/control-center-cost-lines.unit.spec.ts",
+      "apps/api/src/ops/control-center-contribution.unit.spec.ts",
+      "apps/api/src/ops/control-center-cost-records.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave43-s20.md",
+    "pr": "304",
+    "sha": "5c2cbf337ed17306345e72bafb99e2d2ec131dfb",
     "deployedBuild": "",
     "rollback": "Revert documentation or infra-config change; runtime changes stay behind flags with compatible migrations; no destructive rollback.",
-    "result": "NOT_STARTED",
-    "nextAction": "Collect runtime/repository evidence and produce the architecture/unit-cost artifact for review."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged Marketplace PR #304 (5c2cbf337ed17306345e72bafb99e2d2ec131dfb; recorded green CI run 49714534762, all 13 jobs success; wired to the flag-OFF Control Center unit-economics routes by PR #307 3750568ec490bc6fc3bf01f845e6b4cc10c025d9, run 49778635075 all 13 jobs success) makes every cost line carry a source class: ACTUAL_INVOICED, ACTUAL_ACCRUED, ALLOCATED, ESTIMATED, FORECAST or UNAVAILABLE (control-center-cost-lines.ts:9); validateCostLine refuses unknown classes and requires an invoice/import sourceRef for ACTUAL_INVOICED (INVOICE_REFERENCE_REQUIRED, line 82), UNAVAILABLE carries no amount (line 75); the contribution view excludes FORECAST (FORECAST_NOT_ACTUAL, control-center-contribution.ts:104), downgrades basis to ESTIMATED when any counted cost is ALLOCATED or ESTIMATED (lines 100-111), never labels the margin net profit, and treats missing cost as UNAVAILABLE; normalized CSV records preserve sourceClass (control-center-cost-records.ts:23,99-115). Unit tests assert SOURCE_CLASS_INVALID and INVOICE_REFERENCE_REQUIRED (control-center-cost-lines.unit.spec.ts:19,23), 'labelled estimated and not net profit' and FORECAST_NOT_ACTUAL (control-center-contribution.unit.spec.ts:48,56), and ACTUAL vs ESTIMATED basis (line 81-84). Residuals: the labelling discipline applies to manual/normalized cost lines inside the CONTROL_CENTER_UNIT_ECONOMICS_ENABLED flag-OFF Console module; there is no live cloud billing ingestion (LIVE_INGESTION BLOCKED_EXTERNAL), no hosted run and no real invoice-backed figure; the clinic provider-sites COST_SHEET uses a separate VERIFIED/ASSUMPTION/UNKNOWN taxonomy; older docs outside these modules were not re-audited for labels. MERGED is merged code plus unit-test evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S20-R066",
