@@ -89,7 +89,7 @@ This register is the single versioned decision register for S29. It lists each e
 
 - **Item:** standalone Pay company (enumerated item 5; manifest `S29-R006`).
 - **Decision:** DEFERRED — frozen; not started, not funded, not shipped. Reopening status: **NOT REOPENED**.
-- **Observed basis (17 Dec 2026):** Pay is an in-product module `kiorex-platform/apps/api/src/pay/` plus the `kiorly-pay-contract` package; the PSP-neutral core exists in code, labelled SIMULATED/FIXTURE_TESTED; Gate D is open; NearPay is absent; no separate company, entity or standalone Pay service exists (S29 baseline §3; S14:28-30; S01:77).
+- **Observed basis (17 Dec 2026):** Pay is an in-product module the platform Pay module (`apps/api/src/pay/`) plus the `kiorly-pay-contract` package; the PSP-neutral core exists in code, labelled SIMULATED/FIXTURE_TESTED; Gate D is open; NearPay is absent; no separate company, entity or standalone Pay service exists (S29 baseline §3; S14:28-30; S01:77).
 - **Evidence needed to reconsider:** the Gate D / PSP sandbox outcome and counsel/licensing outcome; transaction volume and cost evidence; founder approval.
 - **Owner:** Mohamed Shall (@mshall), founder — accountable owner and decision maker. Evidence steward: Finance + Counsel.
 - **Estimated cost:** `UNKNOWN` — explicit unknown status; basis: entity formation and licensing cost is not estimated in the repo, and Gate D is 0/3 (E4). No figure is quoted.
