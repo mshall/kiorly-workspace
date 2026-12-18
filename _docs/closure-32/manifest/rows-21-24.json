@@ -4378,17 +4378,20 @@
     "risk": "medium",
     "dependency": "S14 subscriptions and credits; S15 finance; S20 unit cost",
     "owner": "lead",
-    "repoPath": "e2e",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Run the stacked discounts scenario with synthetic data in an isolated environment and record current behavior.",
     "acceptanceAssertion": "A test stacks multiple discounts and asserts the correct combined treatment and no unintended compounding beyond the stated rule.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/ops/control-center-commercial-lifecycle.unit.spec.ts",
+      "apps/api/src/site-plans/offers.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave41-s23.md",
+    "pr": "364",
+    "sha": "903ace4d1fa41e285c318ed403e231b2d7c21542",
     "deployedBuild": "",
     "rollback": "Revert the pricing model/rule diff; existing customer prices stay unchanged unless authorized preview/rollback is applied.",
-    "result": "NOT_STARTED",
-    "nextAction": "Add the synthetic scenario test for stacked discounts and attach evidence."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Residuals: merged Marketplace API unit tests cover offer eligibility/preview only — evaluateEligibility returns stacking 'NONE' and applies the single largest reduction among multiple live offers (offers.unit.spec.ts asserts saving 15,000 on 100,000, not compounded); no e2e scenario test (manifest repoPath e2e), no cohort-model or invoice-level stacked-discount test, offer caps stay RESIDUAL and offers apply to NEW_SUBSCRIPTIONS only; Control Center lifecycle routes are behind CONTROL_CENTER_COMMERCIAL_MANAGEMENT_ENABLED (default OFF) and deployed state is unverified. Evidence specs passed in recorded Marketplace main CI run 50363339939 job 'api' 155371158985 at d3167503 (run overall failed only in unrelated integration shards on growth-w8a2-schema migration prefix). Next: add an e2e stacked-discount/invoice scenario against a synthetic checkout and record deployed evidence. MERGED is merged code+test evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S23-R071",
@@ -5142,17 +5145,23 @@
     "risk": "medium",
     "dependency": "S03 product identity; S14 subscriptions; S23 pricing model",
     "owner": "lead",
-    "repoPath": "_docs/growth",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Inspect _docs/growth for Follow-up and record the observed behavior; no closure-32 test or evidence exists yet.",
     "acceptanceAssertion": "A follow-up task or reminder is created for a pending signup, can be completed and is audited.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/control-center-r11-09-followup-scheduler.int.spec.ts",
+      "apps/api/src/ops/provider-followup-scheduler.unit.spec.ts",
+      "apps/api/test/control-center-r11-05-followup-facts.int.spec.ts",
+      "apps/api/test/control-center-customer-success.int.spec.ts",
+      "apps/api/src/ops/control-center-customer-success.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave41-s24.md",
+    "pr": "360",
+    "sha": "70fbe86dd661c728a2c0e4ae0e3c7c7b7847f314",
     "deployedBuild": "",
     "rollback": "Revert the instrumentation/definition change; stored events are retained so metrics can be recomputed.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify: Follow-up."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged marketplace PR #360 R11-09 durable provider follow-up scheduler at 70fbe86d: for a LIVE organisation with no ACTIVATED provider application (SoR registrationComplete=false, i.e. registration/onboarding incomplete), an enabled REGISTRATION_INCOMPLETE INTERNAL_TASK rule evaluates via loadAuthoritativeFollowupFacts and creates exactly one persisted customerSuccessTask (run EXECUTED, taskId set; double-run idempotent; cooldown blocks a second fire; flag OFF creates no run/task; unavailable facts create no task). The task is a standard customerSuccessTask that the CS task PATCH can complete (OPEN -> IN_PROGRESS -> DONE with closedAt) and that path writes customer_success.task_updated audit rows (CS int test asserts the audit count); executeRunInternal writes provider_followup.run_executed audit on creation. Recorded CI: PR #360 head 10553ba0 run 50334849287 log shows PASS integration test/control-center-r11-09-followup-scheduler.int.spec.ts (776 passed / 1 unrelated passport-v2-g4 failure in that shard), PASS integration test/control-center-r11-05-followup-facts.int.spec.ts (green shard 155272075478), PASS integration test/control-center-customer-success.int.spec.ts (green shard 155272075507), and api unit job 155272074913 PASS provider-followup-scheduler.unit.spec.ts, provider-followup.unit.spec.ts, control-center-customer-success.unit.spec.ts; marketplace main run 50371434734 at e6616794 api unit job 155399420642 passed provider-followup-scheduler.unit.spec.ts and provider-followup.unit.spec.ts (api-integration still in progress at report time). Residuals: flags CONTROL_CENTER_PROVIDER_FOLLOWUP_AUTOMATION_ENABLED and JOBS_ENABLED default OFF; no hosted run, no live external messaging, no financial mutation, not deployed; no single end-to-end test completes the scheduler-created task and asserts provider_followup.run_executed plus customer_success.task_updated audit rows; scheduler test target is a LIVE connection with no activated application, not a signup-form draft. Next: add that end-to-end completion+audit test and exercise under the normal flag gate on a deployed TEST build. MERGED is merged code+recorded-test evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S24-R025",
