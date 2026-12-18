@@ -7377,7 +7377,7 @@
     "title": "Validate account linking",
     "requirement": "Validate account linking using synthetic identities.",
     "predecessorIds": [],
-    "currentBehavior": "UNVERIFIED — not yet inspected; authored from KIORLY_CLOSURE_32 prompt only.",
+    "currentBehavior": "MERGED (merged clinic code + recorded tests; kiorly-clinic PR #317 merge `bee12e70`, recorded green CI run 50147894065; the passport-identity tests (PR #301 + fix `2e038d88`) and the KCV-201 OIDC test were all present at that merge). Account/profile linking is verified on synthetic identities: `apps/api/src/passport-identity/passport-identity.integration.test.ts` — masked confirmation only for the claimant (another claimant gets NotFound); only an affirmative answer links (`linked: true, status: LINKED`), declining → WITHDRAWN; wrong identity REJECTED, phone-only REJECTED, IA1 NEEDS_ASSURANCE; competing claims both UNDER_REVIEW (`COMPETING_CLAIM`) and only two distinct reviewers decide; unlink → UNLINKED with revocation orders (`claimHistory` has two REVOCATION_ORDER events); raw factors absent from stored claim/event rows. `apps/api/src/auth/kcv201-kiorly-oidc.integration.test.ts` — link requires password re-auth, binds the Kiorly sid to the correct userId, transaction single-use; a Kiorly subject can't be linked to two users nor a user to two subjects; unlinked subject is never auto-merged or auto-created; `subject.deleted` removes the link. Clinic DB suites were read at the merged SHA and not executed in this worktree; not hosted-verified.",
     "persona": "Patient/person, guardian, clinician, staff and identity administrator",
     "capability": "passport_identity.validate_account_linking",
     "channel": "Passport identity, consent and access services (web/mobile/API)",
@@ -7388,14 +7388,17 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "The account linking flow is verified with synthetic identities: link, unlink and conflict handling produce correct attribution and no wrong-person linkage.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/passport-identity/passport-identity.integration.test.ts",
+      "apps/api/src/auth/kcv201-kiorly-oidc.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "317",
+    "sha": "bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: linking is verified at service/integration level on synthetic identities (clinic DB suites read at PR #317 merge, not executed here); the staff Kiorly OIDC link/unlink HTTP/UI flow is not browser-tested and the `unlink` service method itself is not directly asserted (the cited unlink test is the passport claim unlink); `clinic.passport_identity_v1` is launch-locked OFF and OIDC sign-in is enabled only when configured. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S16-R006",
@@ -7404,7 +7407,7 @@
     "title": "Validate recovery",
     "requirement": "Validate recovery using synthetic identities.",
     "predecessorIds": [],
-    "currentBehavior": "UNVERIFIED — not yet inspected; authored from KIORLY_CLOSURE_32 prompt only.",
+    "currentBehavior": "MERGED (merged clinic code + recorded tests; kiorly-clinic PR #317 merge `bee12e70`, recorded green CI run 50147894065; passport-identity PR #301 + `2e038d88` present at that merge). Recovery is verified with synthetic identities in `apps/api/src/passport-identity/passport-identity.integration.test.ts`: authorized CHANGED_PHONE with evidenceAssurance IA3 and independentOfContact → COOLING for 72 h, old contact notified, sharing blocked during cooling, early `finishCooling` rejected, `cancelCooling` → DENIED, finish after 73 h → COMPLETED; weak REASSIGNED_SIM (IA1) DENIED and same-contact (independentOfContact false) DENIED; frozen account refuses sharing and unfreezing requires a completed case; DECEASED_REQUEST escalated and two-reviewer resolution → DENIED with `closed_without_transfer`. Evidence is persisted in `passportRecoveryCase` / `passportAccountSecurity` rows (status, notes, reviewVoters, coolingEndsAt, openedAt) and only a keyed hash of the new contact is stored (test asserts the raw new contact is absent from stored rows). Clinic DB suites were not executed in this worktree; not hosted-verified.",
     "persona": "Patient/person, guardian, clinician, staff and identity administrator",
     "capability": "passport_identity.validate_recovery",
     "channel": "Passport identity, consent and access services (web/mobile/API)",
@@ -7415,14 +7418,16 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Account recovery is verified with synthetic identities: authorized recovery works, unauthorized recovery is denied, and evidence/audit is recorded.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/passport-identity/passport-identity.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "317",
+    "sha": "bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner/security review pending. Residuals: recovery is the Passport identity claim/recovery module behind launch-locked `clinic.passport_identity_v1` (OFF); case evidence is persisted recovery-case/security rows (notes, voters, timestamps), not a general audit-log trail; no hosted or real-channel contact-verification run (cases tested with synthetic IA levels); clinic DB suites not executed here. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S16-R007",
@@ -7431,7 +7436,7 @@
     "title": "Validate session revocation",
     "requirement": "Validate session revocation using synthetic identities.",
     "predecessorIds": [],
-    "currentBehavior": "UNVERIFIED — not yet inspected; authored from KIORLY_CLOSURE_32 prompt only.",
+    "currentBehavior": "MERGED (merged clinic code + recorded tests; kiorly-clinic PR #317 merge `bee12e70`, recorded green CI run 50147894065; the round-46/47/51 auth and mobile tests are ancestors of that merge). Session revocation is verified on synthetic identities across surfaces: `e01-refresh-rotation.integration.test.ts` — replay of a rotated refresh token refused 401, revoke-all kills every refresh token (another user's sessions untouched), revoke-all also removes that user's push subscriptions; `kcv201-kiorly-oidc.integration.test.ts` — back-channel logout by sid revokes the session, sub-only and subject.deleted revoke all sessions and delete push subscriptions, bad aud/signature/replay rejected; `kiorly-bearer.node.test.ts` — revoke-all refuses the bound Passport bearer token, only the revoked Passport login is refused, sid revocation refuses tokens bound to the revoked sid; `auth-session.revoke-push.node.test.ts` — revokeAllSessions removes push subscriptions in one transaction and propagates cleanup failure; `mobile-revocation.integration.test.ts` — after remote revoke the same bearer/device token is refused 401 and a replayed queued write is refused. Clinic DB suites were not executed in this worktree; not hosted-verified.",
     "persona": "Patient/person, guardian, clinician, staff and identity administrator",
     "capability": "passport_identity.validate_session_revocation",
     "channel": "Passport identity, consent and access services (web/mobile/API)",
@@ -7442,14 +7447,20 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Session revocation is verified with synthetic identities: revoked sessions/tokens are denied across surfaces.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/auth/e01-refresh-rotation.integration.test.ts",
+      "apps/api/src/auth/kcv201-kiorly-oidc.integration.test.ts",
+      "apps/api/src/auth/kiorly-bearer.node.test.ts",
+      "apps/api/src/auth/auth-session.revoke-push.node.test.ts",
+      "apps/api/src/mobile/mobile-revocation.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "317",
+    "sha": "bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: revocation is verified at service/integration level (clinic DB suites read at PR #317, not executed here); hosted, browser and cross-product revocation were not run; documented gap — a session-less synthetic bearer omitting device headers survives revokeDevice (normal login tokens carry sid and are killed by session revocation); push subscription cleanup is per-user session revoke-all, not per single session. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S16-R008",
@@ -7512,7 +7523,7 @@
     "title": "Implement master patient index",
     "requirement": "Implement master patient index.",
     "predecessorIds": [],
-    "currentBehavior": "UNVERIFIED — not yet inspected; authored from KIORLY_CLOSURE_32 prompt only.",
+    "currentBehavior": "MERGED (merged clinic code + tests; kiorly-clinic PR #319 squash `05143e17`, `_docs/kiorly-passport-scale/v2/PROGRESS_g2.md` records real CI green on PR head `a1976ce5`; earlier MPI/identity tests were present at PR #317 merge `bee12e70`). A master patient index is in-tree in two tested layers: (1) g2 `PersonGraph` (`apps/api/src/passport-v2-g2/relationships.core.ts`) assigns an opaque person identity to source local records (`registerLocalRecord(orgId, namespace, number, personRef)`; same number in two orgs is two records, second writer in the same namespace loses) and its node test merges/merges-back 50 records across 5 orgs (`recordsOf(P1)=50`, `records.size=50`); (2) real Postgres `patientMergeLineage` rows are written by `Patient360Service.mergePatients` (`mergedPatientId`, `mergedMrn`, `mergeAuditId`, `clinicalMoveCounts`), `PatientIdentityMerged` event carries survivor/merged ids + mergeId (a real `patient.merge` audit row), and `passport-v2-g2.integration.test.ts` drives `reconcileMpi` over the persisted lineage (merge → relationship repointed, grants fail closed; unmerge → restored; replay idempotent). KUPID opaque master ids link claims to patient records in `passport-identity.integration.test.ts`; `mpi-unmerge.node.test.ts` gates unmerge. Query surfaces: `EnterpriseMpiService.reviewQueue/resolveHistoricalId/listHistoricalIds`, `MpiLineageService.resolvePatientId/listHistoricalIds`, `identity-match.search`. Clinic DB/pure suites were not executed in this worktree; not hosted-verified.",
     "persona": "Patient/person, guardian, clinician, staff and identity administrator",
     "capability": "passport_identity.master_patient_index",
     "channel": "Passport identity, consent and access services (web/mobile/API)",
@@ -7523,14 +7534,20 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "A master patient index assigns stable master identities and links source patient records; it is queryable and tested.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/passport-v2-g2/passport-v2-g2.node.test.ts",
+      "apps/api/src/passport-v2-g2/passport-v2-g2.integration.test.ts",
+      "apps/api/src/patient-identity/patient-identity.integration.test.ts",
+      "apps/api/src/passport-identity/passport-identity.integration.test.ts",
+      "apps/api/src/patients/mpi-unmerge.node.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "319",
+    "sha": "05143e170955937c7c546760b7af0de5e7cc451f",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: in-clinic persisted MPI/person graph plus KUPID claim links only — not a single cross-product hosted MPI datastore; g2 `reconcileMpi` is pull-based (endpoint), not pushed by mergePatients, and was not run after a full `mergePatients` call; `resolveHistoricalId`/`listHistoricalIds` are code-merged but not directly asserted by a test; `controlledUnmerge` is gated on zero moved clinical rows; clinic suites were read, not executed here. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S16-R011",
@@ -7539,7 +7556,7 @@
     "title": "Implement multiple attributes",
     "requirement": "Implement multiple attributes.",
     "predecessorIds": [],
-    "currentBehavior": "UNVERIFIED — not yet inspected; authored from KIORLY_CLOSURE_32 prompt only.",
+    "currentBehavior": "MERGED (merged clinic code + recorded tests; kiorly-clinic PR #317 merge `bee12e70`, recorded green CI run 50147894065). Patient identity supports multiple attributes, not a single phone key: the clinic `Patient` schema carries EN/AR names, phone, dob, gender, nationalId, email, home branch; `apps/api/src/patient-identity/identity-core.node.test.ts` maps a record with both names, phone, national ID and DOB (absent DOB is left undefined — never invented), masks identifiers and canonicalises phone; `patient-identity.integration.test.ts` searches by nationalId / phone / nameEn / nameAr / DOB / MRN with tenant isolation, masked identifiers, a shared-phone hint, `INSUFFICIENT_INFO` for a single field, and the national-ID guard on create/update (DOB/sex mismatches); `passport-identity.integration.test.ts` matches combinations of nationalId + dob + mobile/localNumber and rejects phone-only claims with `IA3`. Clinic DB/pure suites were not executed in this worktree; not hosted-verified.",
     "persona": "Patient/person, guardian, clinician, staff and identity administrator",
     "capability": "passport_identity.multiple_attributes",
     "channel": "Passport identity, consent and access services (web/mobile/API)",
@@ -7550,14 +7567,18 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Patient identity records support multiple attributes (for example names, phone, date of birth, national ID, address) rather than a single phone key; schema and tests cover this.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/patient-identity/identity-core.node.test.ts",
+      "apps/api/src/patient-identity/patient-identity.integration.test.ts",
+      "apps/api/src/passport-identity/passport-identity.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "317",
+    "sha": "bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: attribute coverage is the clinic Patient schema and clinic identity/claim tests; per-market identifier sets differ (EG national ID, SA/AE scaffolds in the shared engine, not inspected here); clinic suites were read, not executed here. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S16-R012",
@@ -7647,7 +7668,7 @@
     "title": "No phone-only automatic merge",
     "requirement": "No phone-only automatic merge.",
     "predecessorIds": [],
-    "currentBehavior": "UNVERIFIED — not yet inspected; authored from KIORLY_CLOSURE_32 prompt only.",
+    "currentBehavior": "MERGED (merged clinic code + recorded tests; kiorly-clinic PR #317 merge `bee12e70`, recorded green CI run 50147894065). No phone-only automatic merge: `apps/api/src/patients/double-linked-patients.node.test.ts` rejects a phone cluster of different people sharing a number (`isSafeAutoMergeCluster` false), rejects a phone cluster sharing only a common first name, and never clusters placeholder phones; `patient-identity.integration.test.ts` — 'name, date of birth and phone alone are never VERIFIED_EXISTING; a shared phone with another name is only a hint', and 'mother then child on one phone = two patients; the same person again = one' with a `PATIENT_DUPLICATE_REVIEW_FLAGGED` audit (`KIOREX_INTAKE_SHARED_PHONE`); `patient-onboarding.integration.test.ts` — 'a shared household phone never merges identities and never grants access' (a different person on a shared phone is planned CREATE, both charts survive, the phone grants no authority). Clinic DB/pure suites were not executed in this worktree; not hosted-verified.",
     "persona": "Patient/person, guardian, clinician, staff and identity administrator",
     "capability": "passport_identity.no_phone_only_auto_merge",
     "channel": "Passport identity, consent and access services (web/mobile/API)",
@@ -7658,14 +7679,18 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "A record sharing only a phone number is never auto-merged; a synthetic same-phone test routes to review and remains unmerged without a human decision.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/patients/double-linked-patients.node.test.ts",
+      "apps/api/src/patient-identity/patient-identity.integration.test.ts",
+      "apps/api/src/patient-identity/patient-onboarding.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "317",
+    "sha": "bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Audit code paths for violations; add guard and regression test; attach evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: the legacy `mergeSafeDuplicatePatients` path may auto-merge a phone cluster when names are likely the same (phone + name, not phone-only) and national-ID/name+DOB clusters auto-merge; review queue exposure is via `EnterpriseMpiService.reviewQueue` (item summary only); clinic suites were read, not executed here; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S16-R016",
@@ -7674,7 +7699,7 @@
     "title": "Preserve source links",
     "requirement": "Preserve source links.",
     "predecessorIds": [],
-    "currentBehavior": "UNVERIFIED — not yet inspected; authored from KIORLY_CLOSURE_32 prompt only.",
+    "currentBehavior": "MERGED (merged clinic code + tests; kiorly-clinic PR #319 squash `05143e17`, `PROGRESS_g2.md` records real CI green on `a1976ce5` and local 34 node + 7 integration tests passing). Source links are retained through merge/unmerge in the g2 person graph (`apps/api/src/passport-v2-g2/relationships.core.ts`): `registerLocalRecord(orgId, namespace, number, personRef)` keeps each local record in its own organisation/namespace and `merge` only moves the person pointer (`movedRecords {key, previousPerson}` and `movedRelationships`), never copying/deleting a record; node test 'one patient with 50 records merges and unmerges without copies or losses' asserts `recordsOf(P1)=50`, `records.size=50`, and after unmerge the full `key:personRef` map deep-equals the pre-merge snapshot; relationships and grants are moved back and grants minted during the merge are revoked while pre-existing grants stay. `passport-v2-g2.integration.test.ts` uses a real `patientMergeLineage` row (survivor Q, merged S) and its `reconcileMpi` run repoints the S relationship to Q on merge and restores it to S on unmerge; the clinic merge flow persists `patientMergeLineage` (`mergedPatientId`, `mergedMrn`, `mergeAuditId`, `clinicalMoveCounts`) and `patient-identity.integration.test.ts` asserts the `PatientIdentityMerged` event's survivor/merged ids and real `patient.merge` audit row; `g-p0-02-patient-removal.integration.test.ts` asserts the merged-away chart's consents are withdrawn while the survivor's stay. Clinic suites were not executed in this worktree; not hosted-verified.",
     "persona": "Patient/person, guardian, clinician, staff and identity administrator",
     "capability": "passport_identity.preserve_source_links",
     "channel": "Passport identity, consent and access services (web/mobile/API)",
@@ -7685,14 +7710,18 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Master and surviving patient records retain links to all source records and original identifiers through merge and unmerge.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/passport-v2-g2/passport-v2-g2.node.test.ts",
+      "apps/api/src/passport-v2-g2/passport-v2-g2.integration.test.ts",
+      "apps/api/src/patient-identity/patient-identity.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "319",
+    "sha": "05143e170955937c7c546760b7af0de5e7cc451f",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: g2 `reconcileMpi` is pull-based (endpoint), caches/search indexes are only listed not rebuilt, and the integration test uses a lineage row shaped as `recordMerge` writes rather than a full `mergePatients` run; real clinic `controlledUnmerge` is conditional on zero moved clinical rows; per-row historical identifier resolution (`resolvePatientId`/`listHistoricalIds`) is code-merged but not directly asserted; clinic suites were read, not executed here. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S16-R017",
@@ -7701,7 +7730,7 @@
     "title": "Preserve reversible merge/unmerge",
     "requirement": "Preserve reversible merge/unmerge.",
     "predecessorIds": [],
-    "currentBehavior": "UNVERIFIED — not yet inspected; authored from KIORLY_CLOSURE_32 prompt only.",
+    "currentBehavior": "MERGED (merged clinic code + tests; kiorly-clinic PR #319 squash `05143e17`, real CI green on `a1976ce5` per `PROGRESS_g2.md`; `mpi-unmerge.node.test.ts` present at PR #317 merge `bee12e70`). Reversible merge/unmerge is tested: `passport-v2-g2.node.test.ts` — merge of P2 into P1 moves 50 records/relationships to the survivor, lists grants held by/about the merged-away person for revalidation (never silently widened), and `unmerge` restores the pre-merge records/relationships exactly (the `key:personRef` map deep-equals `before`), revokes grants minted during the merge (`new` REVOKED, `old` ACTIVE), sets the operation REVERSED, and a second unmerge throws `ALREADY_REVERSED`; 'a later merge blocks unmerging an earlier one' throws `NEWER_MERGE_DEPENDS`, self-merge refused; `passport-v2-g2.integration.test.ts` runs the real `patientMergeLineage` reconcile merge→unmerge idempotently and revokes a grant minted while merged. Clinic `MpiLineageService.controlledUnmerge` restores the merged chart (clears deletedAt, restores phone), writes a `patient.unmerge` audit row and sets `unmergedAt`/`unmergeAuditId`, but is gated by `mpiUnmergeEligibility` refusing `CLINICAL_ROWS_MOVED` / `ALREADY_UNMERGED` (`mpi-unmerge.node.test.ts`). Clinic suites were not executed in this worktree; not hosted-verified.",
     "persona": "Patient/person, guardian, clinician, staff and identity administrator",
     "capability": "passport_identity.reversible_merge_unmerge",
     "channel": "Passport identity, consent and access services (web/mobile/API)",
@@ -7712,14 +7741,18 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "A merge can be undone/unmerged, restoring the pre-merge records and links exactly; tested.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/passport-v2-g2/passport-v2-g2.node.test.ts",
+      "apps/api/src/passport-v2-g2/passport-v2-g2.integration.test.ts",
+      "apps/api/src/patients/mpi-unmerge.node.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "319",
+    "sha": "05143e170955937c7c546760b7af0de5e7cc451f",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: the exact-restore proof is the g2 person-graph node test; the real clinic `controlledUnmerge` refuses once clinical rows moved (or already unmerged) and is not exercised end-to-end; g2 reconcile is pull-based; clinic suites were read, not executed here; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S16-R018",
@@ -7782,7 +7815,7 @@
     "title": "Handle guardian/dependent authority",
     "requirement": "Handle guardian/dependent authority.",
     "predecessorIds": [],
-    "currentBehavior": "UNVERIFIED — not yet inspected; authored from KIORLY_CLOSURE_32 prompt only.",
+    "currentBehavior": "MERGED (merged clinic code + recorded tests; kiorly-clinic PR #317 merge `bee12e70`, recorded green CI run 50147894065; passport-consent PR #310 `5c3443b9` present at that merge). Guardian/dependent authority is modelled with scopes and limits and verified: `passport-consent.node.test.ts` family workspace — relationship alone grants nothing and unverified authority is refused, book/pay/view/upload/share/manage are separate permissions, payer-only sees payments only, sibling isolation (`WRONG_SUBJECT`/`HOLDER_MISMATCH`), suspended/revoked/withdrawn never allow, age transition stops authority at majority (`REVERIFY_REQUIRED`), explicit context switch and stale-tab refusal; `passport-consent.integration.test.ts` — nothing granted by an unverified request or by the person who recorded it (verifyAuthority is a different admin), permissions enforced (not-granted BOOK denied), multiple guardians coexist, a dispute suspends every guardian and resolution keeps only the named one who must be re-verified; `patient-onboarding.integration.test.ts` — a minor's LEGAL_GUARDIAN gets scoped grants with expiry/revocation, guardian role requires a minor, age 18 flags the grant for review; `family-delegation.node.test.ts` — purpose-limited access, private notes never exposed, revoke/expiry stop future reads. Clinic DB/pure suites were not executed in this worktree; not hosted-verified.",
     "persona": "Patient/person, guardian, clinician, staff and identity administrator",
     "capability": "passport_identity.guardian_dependent_authority",
     "channel": "Passport identity, consent and access services (web/mobile/API)",
@@ -7793,14 +7826,19 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Guardian/dependent authority relationships are modeled with scopes and limits; guardian access to dependent records is authorized and verified, including authority changes.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/passport-consent/passport-consent.integration.test.ts",
+      "apps/api/src/passport-consent/passport-consent.node.test.ts",
+      "apps/api/src/patient-identity/patient-onboarding.integration.test.ts",
+      "apps/api/src/patient-identity/family-delegation.node.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "317",
+    "sha": "bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: passport-consent is behind launch-locked `clinic.passport_consent_v1` (OFF) and both modules are launch-locked; the new guardian after a `changeGuardian` stays PENDING_VERIFICATION and scoped access after change is not asserted (see R036); verification is at service/DB-test level, not hosted or browser-tested; clinic suites were read, not executed here. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S16-R021",
@@ -7809,7 +7847,7 @@
     "title": "Handle time-limited delegation",
     "requirement": "Handle time-limited delegation.",
     "predecessorIds": [],
-    "currentBehavior": "UNVERIFIED — not yet inspected; authored from KIORLY_CLOSURE_32 prompt only.",
+    "currentBehavior": "MERGED (merged clinic code + recorded tests; kiorly-clinic PR #317 merge `bee12e70`, recorded green CI run 50147894065; passport-consent PR #310 `5c3443b9` present at that merge). Time-limited delegation is verified: `passport-consent.node.test.ts` — `resolveExpiry` for H1/H24/D7/ONE_TIME/VISIT_BOUND/ONGOING (visit-bound ends with the visit; ongoing only where authorized) and 'an expired proxy is refused at the next check (also mid-download)'; `passport-consent.integration.test.ts` reference journey — a report grant for H1 allows at +59 min and is denied `GRANT_EXPIRED` at +61 min, revoke from a second session makes every channel `GRANT_REVOKED`; a temporary REPRESENTATIVE proxy expires mid-download (the stream serves only some chunks then ForbiddenException) and revokeDelegation resets context so the next download is refused; queued exports are CANCELLED when the delegation is revoked (`DELEGATION_ENDED`) or the proxy expires (`AUTHORITY_ENDED`); `patient-onboarding.integration.test.ts` — COLLECT_PRESCRIPTION expires (`SCOPE_EXPIRED`) and revocation is refused; `family-delegation.node.test.ts` revoke and expiry stop future reads. Clinic DB/pure suites were not executed in this worktree; not hosted-verified.",
     "persona": "Patient/person, guardian, clinician, staff and identity administrator",
     "capability": "passport_identity.time_limited_delegation",
     "channel": "Passport identity, consent and access services (web/mobile/API)",
@@ -7820,14 +7858,19 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Delegated access can be granted with an expiry; access works before expiry and is denied after expiry.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/passport-consent/passport-consent.integration.test.ts",
+      "apps/api/src/passport-consent/passport-consent.node.test.ts",
+      "apps/api/src/patient-identity/family-delegation.node.test.ts",
+      "apps/api/src/patient-identity/patient-onboarding.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "317",
+    "sha": "bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: passport-consent is behind launch-locked `clinic.passport_consent_v1` (OFF); expiry is verified in node + DB integration tests with synthetic clocks, not hosted or browser-tested; clinic suites were read, not executed here. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S16-R022",
@@ -7836,7 +7879,7 @@
     "title": "Handle purpose/field/document scopes",
     "requirement": "Handle purpose/field/document scopes.",
     "predecessorIds": [],
-    "currentBehavior": "UNVERIFIED — not yet inspected; authored from KIORLY_CLOSURE_32 prompt only.",
+    "currentBehavior": "MERGED (merged clinic code + recorded tests; kiorly-clinic PR #317 merge `bee12e70`, recorded green CI run 50147894065; passport-consent PR #310 `5c3443b9` present at that merge). Purpose/field/document scopes are bound and enforced: `passport-consent.node.test.ts` consent engine — 'allows exactly the granted resource, action, purpose, facility and role' (RESOURCE_NOT_GRANTED, ACTION_NOT_GRANTED, PURPOSE_MISMATCH, FACILITY_MISMATCH, ROLE_CHANGED), 'view, download, import and sync are separate actions', DEMOGRAPHICS grants require an explicit field list (name+phone allowed, dob FIELD_NOT_GRANTED, no whole-record grant), optional purposes never reach clinical/financial data; `passport-consent.integration.test.ts` — partial approval grants only the approved item/fields/actions, widening actions/fields/durations rejected, reception can never request a clinical report, a grant on `VAULT_ITEM:p2` does not cover `REPORT:p1`, a staff read of a vault item requires a grant on `VAULT_ITEM:<id>` and DOWNLOAD is denied when only VIEW was granted, and a QR challenge cannot grant a role's excluded data. Resource keys are specific (`REPORT:r1`, `VAULT_ITEM:<id>`, `DOCUMENT`/`IMAGE` kinds), fields are per-DEMOGRAPHICS-field and purpose is checked on every channel. Clinic DB/pure suites were not executed in this worktree; not hosted-verified.",
     "persona": "Patient/person, guardian, clinician, staff and identity administrator",
     "capability": "passport_identity.purpose_field_document_scopes",
     "channel": "Passport identity, consent and access services (web/mobile/API)",
@@ -7847,14 +7890,17 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Access grants bind to purpose, field and document scopes; requests outside scope are denied and tested.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/passport-consent/passport-consent.node.test.ts",
+      "apps/api/src/passport-consent/passport-consent.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "317",
+    "sha": "bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: document/field granularity is resource-key binding plus explicit DEMOGRAPHICS field lists (no independent per-document ACL beyond the resource key); passport-consent is behind launch-locked `clinic.passport_consent_v1` (OFF); verification is at node/DB-test level, not hosted or browser-tested; clinic suites were read, not executed here. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S16-R023",
@@ -7863,7 +7909,7 @@
     "title": "Handle consent receipts",
     "requirement": "Handle consent receipts.",
     "predecessorIds": [],
-    "currentBehavior": "UNVERIFIED — not yet inspected; authored from KIORLY_CLOSURE_32 prompt only.",
+    "currentBehavior": "MERGED (merged clinic code + recorded tests; kiorly-clinic PR #317 merge `bee12e70`, recorded green CI run 50147894065; passport-consent PR #310 `5c3443b9` present at that merge). Every consent grant produces a retrievable receipt: `PassportConsentService.createGrant` builds `receipt` = { receiptId, receiptHash (sha256 over canonical subject/grantee/role/facility/purpose/items/duration/visit/expiry/time), grantee, purpose, items (resource/fields/actions = scope), duration, expiresAt, issuedAt, limits } and stores a `RECEIPT` event in the same grant path; `receipts()` returns the stored receipts for the subject to an authorised consenter (SHARE_RECORD authority), enriched with current grant status and revokedAt. `passport-consent.integration.test.ts` reference journey asserts the approved decision returns a receipt with the retained-copy limits in EN/AR ('cannot recall') and that `consent.receipts(...)` returns both the ACTIVE and the later REVOKED receipt. Clinic DB suites were not executed in this worktree; not hosted-verified.",
     "persona": "Patient/person, guardian, clinician, staff and identity administrator",
     "capability": "passport_identity.consent_receipts",
     "channel": "Passport identity, consent and access services (web/mobile/API)",
@@ -7874,14 +7920,16 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Each consent grant produces a receipt (what, who, when, purpose, scope) retrievable by the consenter.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/passport-consent/passport-consent.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "317",
+    "sha": "bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: receipts are API objects + stored RECEIPT events (no patient-facing downloadable receipt document or UI); passport-consent is behind launch-locked `clinic.passport_consent_v1` (OFF); clinic DB suite was read, not executed here; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S16-R024",
@@ -7890,7 +7938,7 @@
     "title": "Handle withdrawal",
     "requirement": "Handle withdrawal.",
     "predecessorIds": [],
-    "currentBehavior": "UNVERIFIED — not yet inspected; authored from KIORLY_CLOSURE_32 prompt only.",
+    "currentBehavior": "MERGED (merged clinic code + recorded tests; kiorly-clinic PR #317 merge `bee12e70`, recorded green CI run 50147894065; passport-consent PR #310 `5c3443b9` present at that merge). Withdrawal takes effect on the next request and is recorded/reflected by the API: `passport-consent.integration.test.ts` reference journey — patient revokes from their second session; API, IMAGE and EXPORT channels deny `GRANT_REVOKED`, `enforceForJob` throws ForbiddenException, the pending QR challenge is REVOKED, the queued export is CANCELLED, the consent epoch increases, `accessHistory` shows the ALLOW then DENY + REVOCATION_ORDER and `receipts` shows the grant REVOKED while the untouched demographics grant stays; `withdrawAll` wipes an existing export bundle (`bundle: null`) and `downloadExport` refuses `CONSENT_WITHDRAWN`; node tests revoked/expired/consumed grants deny and a frozen/paused subject blocks every channel; `patient-onboarding.integration.test.ts` withdrawal by holder ends guardian authority. The controller exposes revoke / withdraw-all and reflects state through evaluate, receipts and history. Clinic DB/pure suites were not executed in this worktree; not hosted-verified.",
     "persona": "Patient/person, guardian, clinician, staff and identity administrator",
     "capability": "passport_identity.withdrawal",
     "channel": "Passport identity, consent and access services (web/mobile/API)",
@@ -7901,14 +7949,18 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Consent withdrawal takes effect for future access and is recorded; UI/API reflects the withdrawal.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/passport-consent/passport-consent.integration.test.ts",
+      "apps/api/src/passport-consent/passport-consent.node.test.ts",
+      "apps/api/src/patient-identity/patient-onboarding.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "317",
+    "sha": "bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: withdrawal is verified at API/service/DB-test level; web UI consumers are not browser-tested; already-exported retained copies cannot be recalled (documented limits); passport-consent is behind launch-locked `clinic.passport_consent_v1` (OFF); clinic suites were read, not executed here. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S16-R025",
@@ -7944,7 +7996,7 @@
     "title": "Handle device/session controls",
     "requirement": "Handle device/session controls.",
     "predecessorIds": [],
-    "currentBehavior": "UNVERIFIED — not yet inspected; authored from KIORLY_CLOSURE_32 prompt only.",
+    "currentBehavior": "MERGED (merged clinic code + recorded tests; kiorly-clinic PR #317 merge `bee12e70`, recorded green CI run 50147894065; round-46/47/51 auth and mobile tests are ancestors of that merge). Users can view and manage sessions/devices and the controls are enforced: the auth controller exposes `GET /auth/sessions`, `DELETE /auth/sessions/:id`, `POST /auth/sessions/revoke-all`; the access JWT carries `sid` so revoked sessions invalidate access tokens; refresh rotation is single-use; `profile-sessions-panel.tsx` is the web sessions UI. Tests: `e01-refresh-rotation.integration.test.ts` (24 parallel uses → one succeeds; replay refused 401; revoke-all kills every token and push subscriptions; another user untouched); `auth-session.revoke-push.node.test.ts` (revokeAllSessions removes push subscriptions in one transaction, failure propagated; single-session revoke leaves push alone); `kcv201-kiorly-oidc.integration.test.ts` (back-channel logout by sid / subject-wide / subject.deleted revokes sessions, replay cache shared across instances, bad tokens rejected); `kiorly-bearer.node.test.ts` (revoke-all refuses the bound Passport bearer, only the revoked login is refused, sid revocation honoured); `mobile.integration.test.ts` (register/rotate/list devices, push token, remote sign-out by org admin revokes device AND refresh session, non-admin refused); `mobile-revocation.integration.test.ts` (after revoke same token + replayed queued write 401; fresh login re-registers the same install with a rotated token, old token refused DEVICE_REVOKED; role change takes effect next request; device bound to one staff member refused for another). Clinic DB/pure suites were not executed in this worktree; not hosted-verified.",
     "persona": "Patient/person, guardian, clinician, staff and identity administrator",
     "capability": "passport_identity.device_session_controls",
     "channel": "Passport identity, consent and access services (web/mobile/API)",
@@ -7955,14 +8007,21 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Users can view and manage devices and sessions (revoke sessions, configure limits); the controls are enforced.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/auth/e01-refresh-rotation.integration.test.ts",
+      "apps/api/src/auth/kcv201-kiorly-oidc.integration.test.ts",
+      "apps/api/src/auth/kiorly-bearer.node.test.ts",
+      "apps/api/src/auth/auth-session.revoke-push.node.test.ts",
+      "apps/api/src/mobile/mobile.integration.test.ts",
+      "apps/api/src/mobile/mobile-revocation.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "317",
+    "sha": "bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: no user-configurable active-session count/lifetime limit was located (the 'configure limits' example is not evidenced); documented gap — a session-less synthetic bearer that omits device headers survives revokeDevice (normal login tokens carry sid and are closed by session revocation); the web sessions panel is not browser-tested; clinic suites were read, not executed here. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S16-R027",
@@ -7998,7 +8057,7 @@
     "title": "Test shared household phone",
     "requirement": "Test shared household phone.",
     "predecessorIds": [],
-    "currentBehavior": "UNVERIFIED — not yet inspected; authored from KIORLY_CLOSURE_32 prompt only.",
+    "currentBehavior": "MERGED (merged clinic code + recorded tests; kiorly-clinic PR #317 merge `bee12e70`, recorded green CI run 50147894065). Shared household phone is handled as distinct identities and routes ambiguity to review: `patient-identity.integration.test.ts` — 'name, date of birth and phone alone are never VERIFIED_EXISTING; a shared phone with another name is only a hint' (a candidate with another name is never VERIFIED_EXISTING) and 'Kiorly intake on a real database: a phone is not an identity — mother then child on one phone = two patients; the same person again = one', with a `PATIENT_DUPLICATE_REVIEW_FLAGGED` audit carrying `KIOREX_INTAKE_SHARED_PHONE`; `patient-onboarding.integration.test.ts` — 'a shared household phone never merges identities and never grants access' (import plans CREATE for a different person on a shared phone, both charts survive, the same phone grants no authority); `double-linked-patients.node.test.ts` rejects phone clusters of different people sharing a number (no auto-merge) and rejects a lone common first name; `identity-core.node.test.ts` — same person on a shared phone needs names AND no sex conflict. Clinic DB/pure suites were not executed in this worktree; not hosted-verified.",
     "persona": "Patient/person, guardian, clinician, staff and identity administrator",
     "capability": "passport_identity.test_shared_household_phone",
     "channel": "Passport identity, consent and access services (web/mobile/API)",
@@ -8009,14 +8068,19 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Two patients sharing a household phone are handled as distinct identities; search and matching do not merge them and route ambiguity to review; the expected result is verified.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/patient-identity/patient-identity.integration.test.ts",
+      "apps/api/src/patient-identity/patient-onboarding.integration.test.ts",
+      "apps/api/src/patients/double-linked-patients.node.test.ts",
+      "apps/api/src/patient-identity/identity-core.node.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "317",
+    "sha": "bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Create reproducible synthetic fixture and independent expected result; execute and attach evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: shared-phone handling is verified in clinic pure + DB integration tests; the legacy duplicate list still surfaces phone clusters for review, and intake keeps the phone+name reuse rule for the same person; no hosted or browser run; clinic suites were read, not executed here. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S16-R029",
@@ -8268,7 +8332,7 @@
     "title": "Test revoked delegation while viewing",
     "requirement": "Test revoked delegation while viewing.",
     "predecessorIds": [],
-    "currentBehavior": "UNVERIFIED — not yet inspected; authored from KIORLY_CLOSURE_32 prompt only.",
+    "currentBehavior": "MERGED (merged clinic code + recorded tests; kiorly-clinic PR #317 merge `bee12e70`, recorded green CI run 50147894065; passport-consent PR #310 `5c3443b9` present at that merge). Revoking a delegation while the delegatee is viewing/downloading removes access on the next request/chunk and is denied: `passport-consent.integration.test.ts` 'expired proxy during a file download stops the stream at the next chunk; revoke resets every tab' — the vault stream re-reads `requireAuthority` before every chunk, so an expired proxy receives only some chunks and the stream then rejects ForbiddenException; `revokeDelegation` resets the holder's context session (`activeSubjectPatientId: null`) and the next `vault.read(..., 'download')` is refused ConflictException; the reference journey revokes a grant from the second session and the next API/IMAGE/EXPORT request is denied `GRANT_REVOKED`; a queued export whose delegation is revoked before the runner starts is CANCELLED `DELEGATION_ENDED`; `passport-consent.node.test.ts` — 'an expired proxy is refused at the next check (also mid-download)' and 'suspended, revoked and withdrawn delegations never allow'. Clinic DB/pure suites were not executed in this worktree; not hosted-verified.",
     "persona": "Patient/person, guardian, clinician, staff and identity administrator",
     "capability": "passport_identity.test_revoked_delegation_while_viewing",
     "channel": "Passport identity, consent and access services (web/mobile/API)",
@@ -8279,14 +8343,17 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Revoking a delegation while the delegatee is actively viewing removes access on the next request/refresh and is denied; verified.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/passport-consent/passport-consent.integration.test.ts",
+      "apps/api/src/passport-consent/passport-consent.node.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "317",
+    "sha": "bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Create reproducible synthetic fixture and independent expected result; execute and attach evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: next-request/mid-stream denial is verified at service + DB-test level with a synthetic clock; browser/UI refresh of an open view is not exercised; passport-consent is behind launch-locked `clinic.passport_consent_v1` (OFF); clinic suites were read, not executed here. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S16-R039",
@@ -8349,7 +8416,7 @@
     "title": "Verify downloads",
     "requirement": "Verify search, images, downloads and downstream services.",
     "predecessorIds": [],
-    "currentBehavior": "UNVERIFIED — not yet inspected; authored from KIORLY_CLOSURE_32 prompt only.",
+    "currentBehavior": "MERGED (merged clinic code + recorded tests; kiorly-clinic PR #317 merge `bee12e70`, recorded green CI run 50147894065; passport-consent PR #310 `5c3443b9` present at that merge). Downloads and exports obey the same authorisation/consent as viewing and are audited: `passport-consent.node.test.ts` makes view/download/import/sync separate actions; `passport-consent.integration.test.ts` — a VIEW-only grant on `REPORT:r1` denies DOWNLOAD `ACTION_NOT_GRANTED`; vault staffRead with action DOWNLOAD is refused when only VIEW was granted; the reference journey revoke denies API/IMAGE/EXPORT and cancels the export job; export tests — revoked delegation cancels a queued job (`DELEGATION_ENDED`), expired delegation `AUTHORITY_ENDED`, `withdrawAll` wipes the bundle and download refuses `CONSENT_WITHDRAWN`; `downloadExport` refuses an unauthorised admin/account ForbiddenException, allows the named recipient, refuses stale (`STALE_REPORT`) and expired (`EXPIRED`) bundles, cleans up expired bundles, and resumes interrupted downloads with a matching sha256; successful/partial export downloads emit `EXPORT_DOWNLOADED`/`EXPORT_PARTIAL_DOWNLOAD`, vault reads emit ACCESS, and the consent decision point logs ACCESS ALLOW/DENY (incl. download action denials); `clinical-photo-audit.integration.test.ts` writes exactly one `VIEW_CLINICAL_PHOTO` audit row per successful photo download and returns 404 with no bytes for out-of-scope fetch. Clinic DB/pure suites were not executed in this worktree; not hosted-verified.",
     "persona": "Patient/person, guardian, clinician, staff and identity administrator",
     "capability": "passport_identity.verify_downloads",
     "channel": "Passport identity, consent and access services (web/mobile/API)",
@@ -8360,14 +8427,18 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Downloads and exports obey the same authorization and consent as viewing; revoked or unauthorized downloads are denied and audited.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/passport-consent/passport-consent.integration.test.ts",
+      "apps/api/src/passport-consent/passport-consent.node.test.ts",
+      "apps/api/src/patients/clinical-photo-audit.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "317",
+    "sha": "bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: audit coverage is the consent decision log (ACCESS ALLOW/DENY for consent-gated download channels) plus successful export/photo download events — export pre-check rejections (wrong requester, stale, expired, withdrawn bundle) throw before emitting an event; the clinical-photo route is clinic-scope + audit, not consent-gated; passport-consent is behind launch-locked `clinic.passport_consent_v1` (OFF); clinic suites were read, not executed here. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S16-R042",
@@ -8403,7 +8474,7 @@
     "title": "A common identity confers no blanket clinical access",
     "requirement": "A common identity confers no blanket clinical access.",
     "predecessorIds": [],
-    "currentBehavior": "UNVERIFIED — not yet inspected; authored from KIORLY_CLOSURE_32 prompt only.",
+    "currentBehavior": "MERGED (merged clinic code + recorded tests; kiorly-clinic PR #317 merge `bee12e70`, recorded green CI run 50147894065; passport-consent PR #310 `5c3443b9` present at that merge). Possessing a common identity never grants clinical record access: `passport-consent.node.test.ts` — the consent engine denies by default and allows only a matching explicit grant (other organisation/tenant, revoked, expired, consumed, wrong purpose, wrong field, wrong action, facility mismatch, role change, role ceiling all deny; reception can never be granted a clinical report even if a grant names it; a frozen/paused subject blocks every channel; relationship alone is not consent); `passport-consent.integration.test.ts` — a receptionist's request for a clinical report is refused `ROLE_CEILING`; a staff read of a vault item without a grant is ForbiddenException and only a patient-approved `VAULT_ITEM:<id>` VIEW grant allows channel IMAGE, with DOWNLOAD still denied; revoke denies `GRANT_REVOKED`; `patient-identity.integration.test.ts` — identity match responses always carry `clinicalAccessGranted: false` and `mayAutoLink: false`, and name/DOB/phone alone never yield VERIFIED_EXISTING; `patient-onboarding.integration.test.ts` — a shared household phone never grants authority; `passport-identity.integration.test.ts` — phone alone never links and only affirmative confirmation links a record. Clinic DB/pure suites were not executed in this worktree; not hosted-verified.",
     "persona": "Patient/person, guardian, clinician, staff and identity administrator",
     "capability": "passport_identity.common_identity_no_blanket_access",
     "channel": "Passport identity, consent and access services (web/mobile/API)",
@@ -8414,13 +8485,18 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Possessing the same/common identity alone never grants clinical record access; a synthetic identity with no clinical relationship or purpose is denied, and access requires relationship plus purpose plus consent.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/passport-consent/passport-consent.node.test.ts",
+      "apps/api/src/passport-consent/passport-consent.integration.test.ts",
+      "apps/api/src/patient-identity/patient-identity.integration.test.ts",
+      "apps/api/src/patient-identity/patient-onboarding.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "317",
+    "sha": "bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Audit code paths for violations; add guard and regression test; attach evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: relationship (delegation/grantee), purpose and consent are separate checks across the shared consent engine and clinic modules, verified at service/DB-test level; no single hosted end-to-end journey and no browser test; clinic suites were read, not executed here; several identity/consent modules are launch-locked OFF. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   }
 ]
