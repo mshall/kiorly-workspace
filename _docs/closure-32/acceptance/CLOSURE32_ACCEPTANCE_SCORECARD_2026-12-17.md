@@ -4,7 +4,7 @@
 
 - **Generated at:** `2026-12-17T07:47:32.686Z`
 - **Schema:** `KIORLY_CLOSURE_32_S31_ACCEPTANCE_SCORECARD` v1.0.0
-- **Manifest input:** `_docs/closure-32/CLOSURE32_MANIFEST.json` — sha256 `e541ff1f8326012a0be47382a283b8e0f2c51af921928e57cb3a4bdf47b218ed`
+- **Manifest input:** `_docs/closure-32/CLOSURE32_MANIFEST.json` — sha256 `10397912fe82dcf5d47ff19b99e14f052388158cb628bf88412a40c7d18e8a21`
 - **S27 scenario catalog input:** `platform/qualification/closure32/scenario-catalog.json` — sha256 `9eb3d5897d75b9ac8fe730540e432d2d12de7fd1b1dcaf71ef239ef55f29496e`
 - **Engineering status (recorded manifest state):** **NON_NOT_STARTED_ROWS_PRESENT**
 - **Release candidate:** **NONE_IDENTIFIED**
@@ -15,8 +15,8 @@
 ## 1. Recorded engineering status and manifest counts
 
 - Manifest: `KIORLY_CLOSURE_32` revision 1, createdAt 2026-12-17, schemaVersion 1
-- Recorded row states across all 2,101 rows: NOT_STARTED: 2,040 · MERGED: 61
-- Sections with manifest status `NOT_STARTED`: 28/32
+- Recorded row states across all 2,101 rows: NOT_STARTED: 2,037 · MERGED: 64
+- Sections with manifest status `NOT_STARTED`: 27/32
 - S31 (this section): 48 rows — NOT_STARTED: 48
 
 Per-section counts of the manifest row `result` state (raw, unweighted, no averaging):
@@ -43,7 +43,7 @@ Per-section counts of the manifest row `result` state (raw, unweighted, no avera
 | S18 | CONTROL CENTER AS OPERATIONS WORKSPACE | 79 | NOT_STARTED: 79 |
 | S19 | FEATURE FLAGS AND SAFETY | 48 | NOT_STARTED: 42 · MERGED: 6 |
 | S20 | ARCHITECTURE AND UNIT COST | 70 | NOT_STARTED: 70 |
-| S21 | REGIONAL PORTABILITY | 34 | NOT_STARTED: 34 |
+| S21 | REGIONAL PORTABILITY | 34 | NOT_STARTED: 31 · MERGED: 3 |
 | S22 | SECURITY, PRIVACY AND RECOVERY | 55 | NOT_STARTED: 33 · MERGED: 22 |
 | S23 | PRICING, PACKAGES AND UNIT ECONOMICS | 74 | NOT_STARTED: 74 |
 | S24 | ACQUISITION THROUGH RETAINED USAGE | 64 | NOT_STARTED: 64 |
@@ -55,9 +55,9 @@ Per-section counts of the manifest row `result` state (raw, unweighted, no avera
 | S30 | 90-DAY VALIDATION PROGRAM | 62 | NOT_STARTED: 62 |
 | S31 | ENTERPRISE ACCEPTANCE SCORECARD | 48 | NOT_STARTED: 48 |
 | S32 | FOUNDER DECISIONS AND DELIVERY CLOSURE | 34 | NOT_STARTED: 34 |
-| **All 32 sections** | | **1,716** | NOT_STARTED: 1,655 · MERGED: 61 |
+| **All 32 sections** | | **1,716** | NOT_STARTED: 1,652 · MERGED: 64 |
 | S00 (cross-cutting, not one of the 32 sections) | Execution contract A–F + Mandatory final release procedure (cross-cutting) | 385 | NOT_STARTED: 385 |
-| **All manifest rows** | | **2,101** | NOT_STARTED: 2,040 · MERGED: 61 |
+| **All manifest rows** | | **2,101** | NOT_STARTED: 2,037 · MERGED: 64 |
 
 Totals check: sum of section counts = 1,716 = manifest.rows.length; cross-cutting = 385 = manifest.crossCutting.rows.length; total = 2,101.
 
