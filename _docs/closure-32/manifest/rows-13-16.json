@@ -2933,14 +2933,19 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "A fake PSP adapter exists implementing the PSP-neutral contracts and is used for simulator/test flows.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "test/contract-reference.test.ts",
+      "test/reference-scenarios.test.ts",
+      "test/contract-negative.test.ts",
+      "apps/api/test/pay-scenarios.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "1",
+    "sha": "050dca2c7ec0f6b81fc11604c75a382c83e84457",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: the fake is the SIMULATED-only synthetic reference provider `kxref` implementing every capability port (no network, moves no money, refuses SANDBOX/LIVE), plus the marketplace's SIMULATED `SyntheticPspAdapter`/`FakePspAdapter`; kiorly-pay-contract CI run 49001398125 (main `050dca2c`) and kiorly-marketplace `ci` main run 50243330400 (PR #351 `5a01c2c5`) are recorded green, not executed in this workspace; no real PSP sandbox run exists. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S14-R008",
@@ -3257,14 +3262,18 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Every financial event posts balanced double-entry journal lines (debits equal credits); the invariant test holds across all fixtures.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/pay/ledger.unit.spec.ts",
+      "apps/api/test/pay-ledger-immutable.int.spec.ts",
+      "apps/api/test/pay.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "351",
+    "sha": "5a01c2c532ee71f53401cbbbccd4adc4def78f9f",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: balanced double-entry is proven at pure-ledger property-test level (300 runs: every transaction balances, identity holds, conservation), by DB triggers refusing unbalanced and mixed-currency transactions, and in recorded marketplace `ci` main run 50243330400 (PR #351 `5a01c2c5`) and recorded xp-28 private-stack run xp-2026-12-08T08-13-30-488Z (222/222 passed); tests were not executed in this workspace; real provider settlement remains SIMULATED/FIXTURE_TESTED. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S14-R020",
@@ -3284,14 +3293,18 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Monetary amounts are stored and computed as integer minor units with explicit currency; no floating point; tests cover each supported currency precision.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "test/money-1.0.test.ts",
+      "apps/api/src/pay/ledger.unit.spec.ts",
+      "apps/api/test/pay-ledger-immutable.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "351",
+    "sha": "5a01c2c532ee71f53401cbbbccd4adc4def78f9f",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: integer minor units with explicit currency and per-currency precision (JPY 0 / EGP 2 / KWD 3 / CLF 4) are proven in pay-contract `money-1.0.test.ts` (PR #1 `050dca2c`, ci run 49001398125) and in the marketplace ledger (integer-only `assertValid`, Int debitMinor/creditMinor columns, per-currency DB trigger; PR #351 `5a01c2c5`, ci run 50243330400); tests were not executed in this workspace; Clinic finance Decimal fields are outside this row (S15). MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S14-R021",
@@ -3311,14 +3324,16 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Journal postings are append-only and immutable: update/delete attempts are rejected; corrections create new entries.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/pay-ledger-immutable.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "351",
+    "sha": "5a01c2c532ee71f53401cbbbccd4adc4def78f9f",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: append-only is enforced by DB triggers in migration 20270506091500 (`ledger_tx_append_only`, `ledger_entry_append_only`); the test refuses UPDATE/DELETE of LedgerTx/LedgerEntry (including raw SQL) and only permits the demo-keyed purge inside its own transaction; recorded green marketplace `ci` main run 50243330400 (PR #351 `5a01c2c5`) and documented G16/recorded xp-28 run; not executed in this workspace; no deployed DB probe. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S14-R022",
@@ -3338,14 +3353,17 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Reversals and adjustments are recorded as compensating entries linked to the original; the original posting remains intact.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/pay-ledger-immutable.int.spec.ts",
+      "apps/api/src/pay/ledger.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "351",
+    "sha": "5a01c2c532ee71f53401cbbbccd4adc4def78f9f",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: corrections are a new `REVERSAL:<kind>` transaction keyed `reversal:<original>` with debit/credit swapped and copied payment/booking/clinic; `pay-ledger-immutable.int.spec.ts` asserts the original stays (2 rows), the second reversal returns false and accounts net to zero; refunds/chargebacks post separate balanced entries; recorded green marketplace `ci` main run 50243330400 (PR #351 `5a01c2c5`); not executed in this workspace. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S14-R023",
@@ -3392,14 +3410,20 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Duplicate requests with the same idempotency key produce exactly one journal/ledger effect; the retry test confirms.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/pay/ledger.unit.spec.ts",
+      "apps/api/test/pay.int.spec.ts",
+      "apps/api/test/pay-edge.int.spec.ts",
+      "apps/api/test/pay-webhook-inbox.int.spec.ts",
+      "apps/api/src/pay/psp-vendors.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "351",
+    "sha": "5a01c2c532ee71f53401cbbbccd4adc4def78f9f",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: idempotency is enforced by unique keys and the `postLedgerTx` key check plus webhook receipt/inbox claims; tests cover same-key deposit/refund, concurrent capture/refund/checkout, parallel webhook deliveries and retry with the same key; recorded green marketplace `ci` main run 50243330400 (PR #351 `5a01c2c5`); not executed in this workspace; real-provider idempotency is unverified (no sandbox run). MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S14-R025",
@@ -3419,14 +3443,19 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Payment lifecycle states and allowed transitions are modeled and enforced; invalid transitions are rejected and tested.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "test/manifest-domain.test.ts",
+      "apps/api/test/pay-webhook-inbox.int.spec.ts",
+      "apps/api/test/pay-edge.int.spec.ts",
+      "apps/api/test/pay-real-psp.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "1",
+    "sha": "050dca2c7ec0f6b81fc11604c75a382c83e84457",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: state machines are modelled in pay-contract `src/domain.ts` (`PAYMENT_INTENT_MACHINE`, `PAYMENT_ATTEMPT_MACHINE`, `PAYOUT_MACHINE`) with `canTransition`/`assertTransition` throwing `InvalidTransitionError` and tested in `manifest-domain.test.ts` (PR #1 `050dca2c`, ci run 49001398125); marketplace enforces conditional status updates (AUTHORIZED only from CREATED; VOIDED from CREATED/AUTHORIZED; capture/refund guards) with integration tests in PR #351 `5a01c2c5` ci run 50243330400; the marketplace orchestration statuses PROCESSING/UNKNOWN are not wired to the pay-contract machine object; not executed in this workspace. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S14-R026",
@@ -3446,14 +3475,20 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Incoming provider events are authenticity-verified (signature/secret/source) before processing; forged or unsigned events are rejected with a test.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/pay.int.spec.ts",
+      "apps/api/test/pay-real-psp.int.spec.ts",
+      "apps/api/test/pay-edge.int.spec.ts",
+      "apps/api/src/pay/psp-vendors.unit.spec.ts",
+      "test/contract-negative.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "351",
+    "sha": "5a01c2c532ee71f53401cbbbccd4adc4def78f9f",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: signature/secret verification happens before processing (Paymob HMAC-SHA512, Fawry sha256, card-gateway HMAC+timestamp, synthetic HMAC); forged, tampered, unsigned, wrong-secret and stale events are rejected 400 and change nothing; fixtures are documentation-derived only; no real PSP callback tested; recorded green marketplace `ci` main run 50243330400 (PR #351 `5a01c2c5`) and pay-contract ci run 49001398125; not executed in this workspace. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S14-R027",
@@ -3500,14 +3535,16 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Replay is authorized, idempotent and audited; replay tests produce no duplicate postings and record actor and reason.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/pay-webhook-inbox.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "351",
+    "sha": "5a01c2c532ee71f53401cbbbccd4adc4def78f9f",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: `PayWebhookInboxService.replay` sits on `PayOpsController` (`@OpsOnly()`), requires a written reason of at least 10 chars, accepts only FAILED/DEAD rows, records lastReplayBy/At and writes `pay.webhook_replay` audit with actor + reason; replay goes through the idempotent state machine (tested: dead row applied once with one capture ledger tx, processed row 409, short reason 400, non-ops list 403); recorded green marketplace `ci` main run 50243330400 (PR #351 `5a01c2c5`); not executed here; single-ops action (no second-person approval). MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S14-R029",
@@ -3527,14 +3564,19 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "A reconciliation job compares internal payment/journal state with provider/settlement data and reports matched and unmatched differences with amounts.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/pay.int.spec.ts",
+      "apps/api/test/pay-real-psp.int.spec.ts",
+      "apps/api/test/pay-corporate.int.spec.ts",
+      "apps/api/test/growth-sponsored-pay.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "351",
+    "sha": "5a01c2c532ee71f53401cbbbccd4adc4def78f9f",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: `PayReconcileService.reconcileDaily` compares captured PaymentIntents with `PspSettlementLine` (plus refunds, chargebacks, fees and internal ledger invariants) and records typed discrepancies (MISSING_AT_PSP, AMOUNT_MISMATCH with ours/psp, FEE_MISMATCH, UNKNOWN_AT_PSP with amountMinor, CAPTURE_WITHOUT_LEDGER, corporate/sponsored drift); tests assert clean OK and typed mismatch lists; real provider settlement layouts are BLOCKED_EXTERNAL (D11), so data is fixtures/SIMULATED; recorded green marketplace `ci` main run 50243330400 (PR #351 `5a01c2c5`); not executed here. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S14-R030",
@@ -3581,14 +3623,17 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Unmatched or unknown amounts are parked in suspense accounts/queues with reason, not misposted; clearing suspense requires an audited action.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/pay-unified.int.spec.ts",
+      "apps/api/test/pay-webhook-inbox.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "351",
+    "sha": "5a01c2c532ee71f53401cbbbccd4adc4def78f9f",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: there is no dedicated ledger SUSPENSE account; unmatched/ambiguous/reversal bank-IPN amounts are parked as OPEN `PayMatchSignal` rows with reasons, amount and currency (never auto-posted), cleared only by finance-only `confirm` (re-validates payment amount/currency, audited `pay.match_confirmed`) or `reject` (audited `pay.match_rejected`); unknown/unprocessable provider events go to the FAILED/DEAD webhook inbox with reason and audited replay; settlement-line mismatches are reported in reconciliation runs but not parked in a suspense account; recorded green marketplace `ci` main run 50243330400 (PR #351 `5a01c2c5`); not executed here. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S14-R032",
@@ -3608,14 +3653,17 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Disputes are first-class records linked to payments with state, amounts, deadlines and outcome.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/pay-payouts-disputes.int.spec.ts",
+      "apps/api/test/pay-real-psp.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "351",
+    "sha": "5a01c2c532ee71f53401cbbbccd4adc4def78f9f",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: `PaymentDispute` rows are linked to PaymentIntent with state OPEN/WON/LOST, amountMinor/currency, evidenceDueAt/deadline list, evidenceSubmittedAt once, liability, source and resolvedAt; tests G8 and chargeback accounting cover intake/deadline/evidence/liability and OPEN freeze/WON release/LOST ledger; automatic PSP dispute notices are BLOCKED_EXTERNAL (D10) and intake is manual/settlement/webhook fixture; recorded green marketplace `ci` main run 50243330400 (PR #351 `5a01c2c5`); not executed here. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S14-R033",
@@ -3770,14 +3818,18 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Payment records track the refunded amount separately from other lifecycle amounts; totals tie to journal and provider data.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/pay.int.spec.ts",
+      "apps/api/test/pay-scenarios.int.spec.ts",
+      "apps/api/test/pay-real-psp.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "351",
+    "sha": "5a01c2c532ee71f53401cbbbccd4adc4def78f9f",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: `PaymentIntent.refundedMinor` plus `Refund` rows (`amountMinor`, status) track refunds separately from `amountMinor`; tests assert exact refundedMinor (15,000; 20,000 under concurrent refunds), over-refund refusal, the HELD ledger balance tie and refund callbacks settling once; SIMULATED/fixture PSP only, no real refund; recorded green marketplace `ci` main run 50243330400 (PR #351 `5a01c2c5`); not executed here. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S14-R039",
@@ -3797,14 +3849,17 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Payment records track the disputed amount separately from other lifecycle amounts; totals tie to journal and provider data.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/pay-payouts-disputes.int.spec.ts",
+      "apps/api/test/pay-real-psp.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "351",
+    "sha": "5a01c2c532ee71f53401cbbbccd4adc4def78f9f",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: the disputed amount is tracked on the linked `PaymentDispute` (amountMinor/currency/state, audited `pay.dispute_*` with amountMinor) while `PaymentIntent` carries `disputeState` (no per-payment disputedMinor aggregate); a LOST chargeback posts `CHARGEBACK_FROM_HELD`/`FROM_PAYABLE`/`CHARGEBACK_LOSS` for the disputed amount and tests assert the ledger balances and identity; an open dispute freezes payout/refund; recorded green marketplace `ci` main run 50243330400 (PR #351 `5a01c2c5`); not executed here. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S14-R040",
@@ -3851,14 +3906,17 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Paid status is set only from a verified provider event or journal state; a spoofed/client-return-only flow leaves the payment unpaid in test.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/billing-platform/ws5-kiorly-pay.integration.test.ts",
+      "apps/api/test/pay-real-psp.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "317",
+    "sha": "bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Audit code paths for violations; add guard and regression test; attach evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: clinic WS5 test 'flag ON: a kiorly_pay payment confirmed only by the signed SUCCEEDED callback, exactly once' asserts the redirect return proves nothing (UNKNOWN/PROCESSING/AUTHORIZED/REQUIRES_ACTION ignored, payment stays PENDING), unsigned/tampered callbacks are refused, the generic provider route cannot confirm, and only the signed SUCCEEDED callback marks the invoice paid once; pay-side capture happens only from a verified `payment.captured` and forged callbacks are rejected and change nothing; recorded green clinic PR #317 `bee12e70` run 50147894065 and marketplace `ci` main run 50243330400; not executed here; no browser return-URL spoof test. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S14-R042",
@@ -3959,14 +4017,17 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "The payer can cancel recurring payments via an explicit flow; cancellation is recorded, acknowledged and stops future charges.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/subscriptions/sub01-renewal.integration.test.ts",
+      "apps/web/e2e/sub01-plan-billing.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "317",
+    "sha": "bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: `POST /billing/subscription/auto-renew` (`setAutoRenew`, owner/admin only) requires `confirmDowngrade:true` with the downgrade impact and endsOn, records autoRenew/cancelAtPeriodEnd/changedAt/By, appends a `subscription.auto_renew_off` event and notifies the owner; `POST /billing/subscription/cancel` (`requestCancelAtPeriodEnd`) records `subscription.cancel_scheduled`; the test shows the paid plan until period end then Lite with data kept; the browser e2e spec is present but not part of the recorded CI run; cancellation is end-of-period only (no immediate cancel) and auto-renew defaults ON (R044 NOT_STARTED); recorded green clinic PR #317 `bee12e70` run 50147894065; not executed here. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S14-R046",
@@ -4094,14 +4155,18 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "Credit balance is shown and derived from ledger/credit entries; it matches the independent expected balance.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/credits/cr05-credit-wallet.integration.test.ts",
+      "apps/api/src/credits/cr05c-credit-guards.integration.test.ts",
+      "apps/api/src/credits/cr05-credit-wallet.node.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "317",
+    "sha": "bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: the shown balance is the provider credit wallet (grant/promotion/referral/adjustment credit, not a purchasable top-up; R047-R049 and R051 remain NOT_STARTED); `CreditWalletPage` at `/credit` renders `credit-balance`, `credit-reserved` and lots from `getWalletView`; `cr05-credit-wallet.integration.test.ts` asserts balance = ledger sum = 110, `cr05c-credit-guards.integration.test.ts` W-7 asserts balance = ledger sum = remaining lots, `cr05-credit-wallet.node.test.ts` property-tests the same; recorded green clinic PR #317 `bee12e70` run 50147894065; not executed here; UI e2e `credits-wallet.spec.ts` is not in the recorded CI run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S14-R051",
@@ -4148,14 +4213,16 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "The credit/charge flow reserves funds at initiation, commits on verified success and releases on failure; tests cover each transition and no double commit.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/credits/cr05b-credit-fee-drawdown.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "317",
+    "sha": "bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: provider promotional credit holds only (`CreditPromotionHoldService`, flag `clinic.provider_credit_v2`), not card funds: reserve at booking (idempotent, PROMOTION_CREDIT_INSUFFICIENT, audited), debit at completion (one SPONSORED_PROMOTION consume, shortfall recorded, double debit idempotent), release on cancel, reverse after refund; the test covers each transition and no double commit; recorded green clinic PR #317 `bee12e70` run 50147894065; not executed here. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S14-R053",
@@ -4337,14 +4404,18 @@
     "repoPath": "",
     "reproduction": "",
     "acceptanceAssertion": "A refund reduces balance and posts a compensating journal entry; the refund is tied to the original payment and never exceeds captured.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/pay.int.spec.ts",
+      "apps/api/test/pay-scenarios.int.spec.ts",
+      "apps/api/test/pay-real-psp.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "351",
+    "sha": "5a01c2c532ee71f53401cbbbccd4adc4def78f9f",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: `PayService.refund` is tied to paymentId, rejects over-capture REFUND_EXCEEDS_CAPTURE, already-released ALREADY_RELEASED and dispute-open DISPUTE_OPEN, reduces refundedMinor and posts REFUND_REQUEST (HELD -> REFUND_PAYABLE) in the refund transaction; the verified refund callback posts REFUND_SETTLED (REFUND_PAYABLE -> clearing) or CREDITED; tests cover partial/rest, concurrent cap, wrong refund amount refused and auto refund on booking failure; SIMULATED/fixture PSP only; recorded green marketplace `ci` main run 50243330400 (PR #351 `5a01c2c5`); not executed here. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S14-R060",
