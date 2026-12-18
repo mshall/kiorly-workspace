@@ -4,7 +4,7 @@
 
 - **Generated at:** `2026-12-17T07:47:32.686Z`
 - **Schema:** `KIORLY_CLOSURE_32_S31_ACCEPTANCE_SCORECARD` v1.0.0
-- **Manifest input:** `_docs/closure-32/CLOSURE32_MANIFEST.json` — sha256 `d77515e693f2d20264839dbacbc96afcbb42a4baf71a747a8a28f7384ed87bbe`
+- **Manifest input:** `_docs/closure-32/CLOSURE32_MANIFEST.json` — sha256 `9020959bbc713ae493646ce7f510cf36710bb7d864e2c6b1e59f6e3e81b4f21e`
 - **S27 scenario catalog input:** `platform/qualification/closure32/scenario-catalog.json` — sha256 `9eb3d5897d75b9ac8fe730540e432d2d12de7fd1b1dcaf71ef239ef55f29496e`
 - **Engineering status (recorded manifest state):** **NON_NOT_STARTED_ROWS_PRESENT**
 - **Release candidate:** **NONE_IDENTIFIED**
@@ -15,8 +15,8 @@
 ## 1. Recorded engineering status and manifest counts
 
 - Manifest: `KIORLY_CLOSURE_32` revision 1, createdAt 2026-12-17, schemaVersion 1
-- Recorded row states across all 2,101 rows: NOT_STARTED: 1,974 · MERGED: 127
-- Sections with manifest status `NOT_STARTED`: 22/32
+- Recorded row states across all 2,101 rows: NOT_STARTED: 1,958 · MERGED: 143
+- Sections with manifest status `NOT_STARTED`: 21/32
 - S31 (this section): 48 rows — NOT_STARTED: 43 · MERGED: 5
 
 Per-section counts of the manifest row `result` state (raw, unweighted, no averaging):
@@ -45,7 +45,7 @@ Per-section counts of the manifest row `result` state (raw, unweighted, no avera
 | S20 | ARCHITECTURE AND UNIT COST | 70 | NOT_STARTED: 41 · MERGED: 29 |
 | S21 | REGIONAL PORTABILITY | 34 | NOT_STARTED: 31 · MERGED: 3 |
 | S22 | SECURITY, PRIVACY AND RECOVERY | 55 | NOT_STARTED: 33 · MERGED: 22 |
-| S23 | PRICING, PACKAGES AND UNIT ECONOMICS | 74 | NOT_STARTED: 74 |
+| S23 | PRICING, PACKAGES AND UNIT ECONOMICS | 74 | NOT_STARTED: 58 · MERGED: 16 |
 | S24 | ACQUISITION THROUGH RETAINED USAGE | 64 | NOT_STARTED: 61 · MERGED: 3 |
 | S25 | SCALABLE SUPPORT | 44 | NOT_STARTED: 38 · MERGED: 6 |
 | S26 | ENGINEERING GOVERNANCE FOR MULTIPLE AGENTS | 56 | NOT_STARTED: 42 · MERGED: 14 |
@@ -55,9 +55,9 @@ Per-section counts of the manifest row `result` state (raw, unweighted, no avera
 | S30 | 90-DAY VALIDATION PROGRAM | 62 | NOT_STARTED: 62 |
 | S31 | ENTERPRISE ACCEPTANCE SCORECARD | 48 | NOT_STARTED: 43 · MERGED: 5 |
 | S32 | FOUNDER DECISIONS AND DELIVERY CLOSURE | 34 | NOT_STARTED: 34 |
-| **All 32 sections** | | **1,716** | NOT_STARTED: 1,589 · MERGED: 127 |
+| **All 32 sections** | | **1,716** | NOT_STARTED: 1,573 · MERGED: 143 |
 | S00 (cross-cutting, not one of the 32 sections) | Execution contract A–F + Mandatory final release procedure (cross-cutting) | 385 | NOT_STARTED: 385 |
-| **All manifest rows** | | **2,101** | NOT_STARTED: 1,974 · MERGED: 127 |
+| **All manifest rows** | | **2,101** | NOT_STARTED: 1,958 · MERGED: 143 |
 
 Totals check: sum of section counts = 1,716 = manifest.rows.length; cross-cutting = 385 = manifest.crossCutting.rows.length; total = 2,101.
 
