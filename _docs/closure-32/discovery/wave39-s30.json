@@ -1,0 +1,256 @@
+{
+  "section": "S30",
+  "worker": "W269",
+  "sectionTitle": "90-DAY VALIDATION PROGRAM",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S30-R001",
+      "gap": "No S30 phase plan or charter labels the four Day windows as planning windows; only the prompt, manifest and S30 baseline use the terms, and no artefact carries the universal labelling."
+    },
+    {
+      "id": "S30-R002",
+      "gap": "No approval-by-date is recorded (held by absence), but no rule or guard artefact enforces explicit evidence and authorization; all S30 rows remain NOT_STARTED."
+    },
+    {
+      "id": "S30-R003",
+      "gap": "No S30 programme engineering is executed or merged; only closure32 manifest, discovery baselines and scorecard tooling exist, with S30 repoPath still TBD."
+    },
+    {
+      "id": "S30-R004",
+      "gap": "Generic measurement hypotheses exist (`_docs/depth-master/measurement/`, V5 pilot plan) but no S30 cohort instruments, definitions or templates for WTP, usage, abandonment, support effort, friction, pricing, interviews or decisions."
+    },
+    {
+      "id": "S30-R005",
+      "gap": "No S30 observation, retention or conversion metric or dated cohort report exists; no start/observation dates are evidenced."
+    },
+    {
+      "id": "S30-R006",
+      "gap": "S01/S19/S20 discovery baselines cover products, capabilities and costs partially, but not a complete scoped inventory of products, capabilities, routes, integrations and costs with sources and date."
+    },
+    {
+      "id": "S30-R007",
+      "gap": "S01 section 2 lists duplicate capabilities and drift but assigns no canonical owner per capability; S26 finds no canonical cross-repo owner registry."
+    },
+    {
+      "id": "S30-R008",
+      "gap": "S04 section 2.6 role-workspace survey is partial (cashier absent, presets missing); no completed role-workspace record with linked evidence."
+    },
+    {
+      "id": "S30-R009",
+      "gap": "No top-20 task list exists for any product; S04 finds none (only guides and help content, unranked)."
+    },
+    {
+      "id": "S30-R010",
+      "gap": "No human baseline task timings with explicit start/end, source and date; S04 finds no timing study and the benchmark says device task timing is unknown."
+    },
+    {
+      "id": "S30-R011",
+      "gap": "No verified per-institution cost baseline (no invoices, CUR or export, no allocation rule); S20 finds only modelled environment estimates (~USD 45/month for kx-test)."
+    },
+    {
+      "id": "S30-R012",
+      "gap": "No Days 1-15 exit record states measurable scope, top friction points and named owners; manifest owner is only `lead`."
+    },
+    {
+      "id": "S30-R013",
+      "gap": "Domain reconciliation code exists (e.g. `platform/engines/reconcile.ts`) but no S30 scoped data reconciliation record with counts/sums/hashes and discrepancy disposition."
+    },
+    {
+      "id": "S30-R014",
+      "gap": "S01/S17/S28 list integration surfaces, mostly simulated or NOT_VALIDATED; no integration reconciliation record with tested state, mismatches and owner."
+    },
+    {
+      "id": "S30-R015",
+      "gap": "Pay core is SIMULATED/FIXTURE_TESTED with `pay/pay-reconcile.service.ts` in marketplace, but S14 finds no independent expected-vs-ledger/sandbox reconciliation record and Gate D is open with no real charges."
+    },
+    {
+      "id": "S30-R016",
+      "gap": "Migration Hub is not AUTHORIZED_LIVE; Clinic CSV preview/dry-run/commit/rollback exists behind a flag with known gaps, but no source-vs-target counts/sums/exceptions reconciliation record exists."
+    },
+    {
+      "id": "S30-R017",
+      "gap": "S22 section 3 records kx-test/local restore drills and explicit RPO/RTO gaps, but no S30 backup/restore reconciliation record; Clinic restore was never run and objectives conflict/unapproved."
+    },
+    {
+      "id": "S30-R018",
+      "gap": "S22 permission-matrix deliverable documents partial allowed/denied evidence across roles, branches, tenants and service accounts, but is not a reconciliation record with mismatch disposition."
+    },
+    {
+      "id": "S30-R019",
+      "gap": "S06 finds pharmacy POS/barcode inspection and a pure Clinic POS device-picker only; no reconciled hardware inventory separating simulated from hardware-tested compatibility states."
+    },
+    {
+      "id": "S30-R020",
+      "gap": "Partial offline/loading states exist (Clinic offline drafts, PWA offline page, Pharmacy/Lab `lib/offline.ts`) but no recorded slow-connectivity exercise covering loading, error, offline and recovery."
+    },
+    {
+      "id": "S30-R021",
+      "gap": "S22 section 3 records recovery drills and gaps, but no S30 recovery reconciliation with tested paths, outcomes, missing records and integrity against approved objectives."
+    },
+    {
+      "id": "S30-R022",
+      "gap": "No Days 16-30 exit record or linked safety-gate evidence pack; Gate D and Gate G are open and there is no isolated Clinic TEST stack (BE-06)."
+    },
+    {
+      "id": "S30-R023",
+      "gap": "No S30 defect register or critical-defect count exists, so zero unresolved critical defects cannot be claimed."
+    },
+    {
+      "id": "S30-R024",
+      "gap": "No S30 controlled pilot plan exists; the closest V5 plan targets 18 providers (3 per vertical), is not activated, and lacks the 28-provider cohort and 12 required components."
+    },
+    {
+      "id": "S30-R025",
+      "gap": "No pilot plan declares 10 clinics and no 28-tenant simulation exists; the V5 plan targets 3 Clinic providers within an 18-provider plan."
+    },
+    {
+      "id": "S30-R026",
+      "gap": "No pilot plan declares 5 dental practices and no 28-tenant simulation exists; the V5 plan targets 3 Dental providers."
+    },
+    {
+      "id": "S30-R027",
+      "gap": "No pilot plan declares 5 pharmacies and no 28-tenant simulation exists; the V5 plan targets 3 Pharmacy providers."
+    },
+    {
+      "id": "S30-R028",
+      "gap": "No pilot plan declares 3 labs and no 28-tenant simulation exists; the V5 plan targets 3 Laboratory providers."
+    },
+    {
+      "id": "S30-R029",
+      "gap": "No pilot plan declares 2 radiology centers and no 28-tenant simulation exists; the V5 plan targets 3 Radiology providers."
+    },
+    {
+      "id": "S30-R030",
+      "gap": "No pilot plan declares 3 nursing providers and no 28-tenant simulation exists; the V5 plan targets 3 nurse providers."
+    },
+    {
+      "id": "S30-R031",
+      "gap": "No declared 28-provider cohort sums to 28; the existing V5 plan totals 18 providers."
+    },
+    {
+      "id": "S30-R032",
+      "gap": "No controlled pilot plan; participating-provider eligibility criteria are undocumented (S24 surveys applicant portal and Clinic onboarding only)."
+    },
+    {
+      "id": "S30-R033",
+      "gap": "No controlled pilot plan; informed-participation approach and materials are missing (V5 plan lists consent conversations as undone founder actions; E9/E10 open)."
+    },
+    {
+      "id": "S30-R034",
+      "gap": "No controlled pilot plan; nearest are Clinic onboarding mechanics (S24: resumable checklist, invitations, assisted onboarding), not a pilot onboarding process and materials."
+    },
+    {
+      "id": "S30-R035",
+      "gap": "No controlled pilot plan roles; only the partial S04 role landing survey exists and role presets are missing."
+    },
+    {
+      "id": "S30-R036",
+      "gap": "No pilot training plan and materials; Clinic `/guide` role guidebook and kfb-guides tooling are product help and authoring tools, not pilot training."
+    },
+    {
+      "id": "S30-R037",
+      "gap": "No pilot task scripts; `platform/kfb-guides` is authoring/capture tooling and the S04 top-20 task list is missing."
+    },
+    {
+      "id": "S30-R038",
+      "gap": "No pilot escalation path and contacts; S25 support/help assets are partial and S20 records no support system or cost source."
+    },
+    {
+      "id": "S30-R039",
+      "gap": "No controlled pilot stop conditions; S02 risk registers and release checks are not a pilot stop-condition document (the S29 register covers speculative expansion)."
+    },
+    {
+      "id": "S30-R040",
+      "gap": "No pilot data controls; S22 privacy, consent, retention and revocation baselines/deliverables are partial product controls, not an S30 data-control plan."
+    },
+    {
+      "id": "S30-R041",
+      "gap": "No pilot fallback procedure; closest are product offline/sync states (S04 R058 partial, Clinic offline drafts)."
+    },
+    {
+      "id": "S30-R042",
+      "gap": "No pilot exit/export procedure; S22 offboarding/export controls and exported-copy limits deliverable are product controls only."
+    },
+    {
+      "id": "S30-R043",
+      "gap": "No pilot weekly-review cadence and agenda; S25 support health and repeat-issue patterns are product help, not a pilot review plan."
+    },
+    {
+      "id": "S30-R044",
+      "gap": "No 28-fictional-tenant simulation (10/5/5/3/2/3), run ID or output exists; marketplace synthetic generator `c58a70a9` (18 Dec) builds 96/1,000/10,000 generic orgs across six verticals (`Docs/CONTROL_CENTER_SYNTHETIC.md`), not an S30 28-tenant cohort, and the S27 scenario catalog is S27-only SCAFFOLD."
+    },
+    {
+      "id": "S30-R045",
+      "gap": "No real enrollment found (held by absence), but no separately recorded authorization or fictional-only enforcement artefact exists for a pilot plan."
+    },
+    {
+      "id": "S30-R046",
+      "gap": "No live pilot operation found (held by absence), and no separately recorded authorization exists for a live pilot."
+    },
+    {
+      "id": "S30-R047",
+      "gap": "No authorized observation sessions or session evidence exist; nothing was run."
+    },
+    {
+      "id": "S30-R048",
+      "gap": "No intervention log (task, time, intervener, reason, outcome) exists, and there are no observed sessions to intervene in."
+    },
+    {
+      "id": "S30-R049",
+      "gap": "No prepared Days 61-90 willingness-to-pay measurement record; WTP appears only as open external decision E10, a V5 consent-only plan statement and KX-13's modelled 55% trial-to-paid assumption."
+    },
+    {
+      "id": "S30-R050",
+      "gap": "No prepared Days 61-90 usage measurement record with definition, cohort and window; S24 finds no provider WAU or funnel and only partial adjacent instruments."
+    },
+    {
+      "id": "S30-R051",
+      "gap": "No prepared Days 61-90 abandonment measurement record, cohort or observation window; `_docs/depth-master/measurement/NORTH_STARS_AND_FUNNEL.md` gives generic stage definitions only."
+    },
+    {
+      "id": "S30-R052",
+      "gap": "No prepared Days 61-90 support-effort measurement record; S20 section 5.3 records no support system/cost source and S25 surveys help assets only."
+    },
+    {
+      "id": "S30-R053",
+      "gap": "No prepared Days 61-90 friction measurement record; S04 has no task baseline to compare against."
+    },
+    {
+      "id": "S30-R054",
+      "gap": "No prepared Days 61-90 pricing-experiment design or records; S23 finds no editable cohort scenario engine or configured offers, and the growth experiment framework covers product A/B tests, not pilot pricing experiments."
+    },
+    {
+      "id": "S30-R055",
+      "gap": "No recorded provider permission or S30 case study; `_docs/depth-master/L_CASE_STUDY_PROTOCOL.md` is a protocol only (no clinic agreed, no data collected) and is not a Days 61-90 measurement record."
+    },
+    {
+      "id": "S30-R056",
+      "gap": "No interview guides or question sets are stored; only a needs-human note asking for >=15 willingness-to-pay interviews per vertical exists, with no guide."
+    },
+    {
+      "id": "S30-R057",
+      "gap": "No Days 61-90 decision templates; nearest are `EXTERNAL_DECISION_LIST.md` (external decisions only) and the KX-01 ADR log, not pilot decision templates."
+    },
+    {
+      "id": "S30-R058",
+      "gap": "No outbound customer contact artefact was found (held by absence), and no preparation artefacts exist to show no customer contact."
+    },
+    {
+      "id": "S30-R059",
+      "gap": "No Days 61-90 report or cohort-maturity view for S30; adjacent patient cohort age/k>=10 logic and the V5 measurement protocol are not an S30 report."
+    },
+    {
+      "id": "S30-R060",
+      "gap": "No provider day-90 retention reporting or metric; marketplace patient cohort code (`cohorts/retention.ts`, `ltv-policy.ts`) checks patient-month age and k>=10 only, with no provider day-31 exclusion or immature label."
+    },
+    {
+      "id": "S30-R061",
+      "gap": "No matured three-month-trial-to-paid cohort logic; S24 finds only Clinic same-month `paidRate` and KX-13's modelled 55% assumption."
+    },
+    {
+      "id": "S30-R062",
+      "gap": "No declared observation window, extension rationale or new end date exists for any cohort."
+    }
+  ]
+}

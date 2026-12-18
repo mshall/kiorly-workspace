@@ -1,0 +1,396 @@
+{
+  "section": "S01",
+  "worker": "W266",
+  "sectionTitle": "EXECUTIVE REALITY CHECK",
+  "advances": [
+    {
+      "id": "S01-R001",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner/lead review pending. Residuals: the entry is a point-in-time 2026-12-17 discovery record (clone SHAs lag remote main); it cites BUILT code and a doc-recorded DEPLOYED_TEST only, live access and regular use are UNKNOWN, no hosted check was re-run. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R002",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner/lead review pending. Residuals: Business web is recorded as a set of five provider web SPAs (Clinic/Pharmacy/Lab/Radiology/Dental), no single unified Business web SPA exists in the evidence; live access and regular use are UNKNOWN; clone SHAs lag remote main. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R003",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner/lead review pending. Residuals: recorded as channel C on kiorly-business-mobile (kiorly, @kiorly/app); evidence is FIXTURE_TESTED simulator/emulator sign-in on 11 Dec, no store record or signing identity; live access and regular use UNKNOWN; clone SHA lags remote main. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R004",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner/lead review pending. Residuals: recorded as channel C on kiorex-platform/apps/web (@kiorly/marketplace-web); only a 28 Nov hosted page-load review (synthetic signed-in patient, no writes) is cited; live access and regular use UNKNOWN; clone SHA lags remote main. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R005",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner/lead review pending. Residuals: recorded as channel C on kiorex-platform/apps/mobile (com.kiorly.app); evidence is simulator/emulator FIXTURE_TESTED sign-in only, not published; live access and regular use UNKNOWN; clone SHA lags remote main. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R006",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner/lead review pending. Residuals: recorded as product P on kiorly-clinic (clinics-management), API + web (+ docs portal); the live-pilot org is a doc claim, hosted journeys are NOT_STARTED, live access and regular use UNKNOWN; clone SHA lags remote main. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R007",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner/lead review pending. Residuals: recorded as product P on kiorly-dental, API + staff web; README 'Status GA' conflicts with flags OFF / FA-11 prices BLOCKED_FOUNDER; live access and regular use UNKNOWN; clone SHA lags remote main. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R008",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner/lead review pending. Residuals: recorded as product P on kiorly-pharmacy, API + web; DEPLOYED_TEST is doc-recorded only, live access and regular use UNKNOWN; clone SHA lags remote main. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R009",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner/lead review pending. Residuals: recorded as product P on kiorly-lab, API + analyzer gateway + web; analyzer hardware UNVERIFIED, live access and regular use UNKNOWN; clone SHA lags remote main. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R010",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner/lead review pending. Residuals: recorded as product P on kiorly-radiology, API + static staff web; integrations NOT_VALIDATED and default PACS/Pay/notification adapters are simulators; live access and regular use UNKNOWN; clone SHA lags remote main. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R011",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner/lead review pending. Residuals: recorded as discovered edition inside kiorly-clinic (same Clinic API/web, registry alias kiorly.nurse), not a separate repo or host; live access and regular use UNKNOWN; clone SHA lags remote main. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R012",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner/lead review pending. Residuals: recorded as Kiorly Pay (kiorex-platform apps/api/src/pay/ + kiorly-pay-contract); blocked from live money by Gate D, contract is FIXTURE_TESTED/simulated and no vendor was called; live access and regular use UNKNOWN; clone SHA lags remote main. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R013",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner/lead review pending. Residuals: recorded as Passport (kiorly-account/kiorex-account: passport-ui, kiorly-home, kiorly-site, dev-idp); live access and regular use UNKNOWN; clone SHA lags remote main. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R014",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner/lead review pending. Residuals: Migration Hub is inventoried from gh api README/root listing only (not cloned), independent repo kiorly-migration-hub; not AUTHORIZED_LIVE and not deployed as a Hub service; live access UNKNOWN. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R015",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner/lead review pending. Residuals: recorded as internal tool T on kiorex-platform apps/ops + control-plane (admin.test.kiorly.com / kiorly.admin host); 15 Dec register says 0 hosted PASS; live access and regular use UNKNOWN; clone SHA lags remote main. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R016",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner/lead review pending. Residuals: recorded as Kiorly MessagingHub shared engine inside kiorex-platform apps/api (messaging/ + comms/, @kiorex/engines commsClient); ADR-101 flags launch-locked OFF and no real provider is connected; live access and regular use UNKNOWN; clone SHA lags remote main. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R017",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner/lead review pending. Residuals: recorded as Digital Twin shared engine (@kiorex/health-twin private repo) consumed by platform web + Clinic web; BUILT/FIXTURE_TESTED only, not deployed/enabled/clinically reviewed; live access and regular use UNKNOWN. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R022",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner/lead review pending. Residuals: the 12 listed unsupported/contradicted promises are a point-in-time discovery list (some conflicts later corrected or annotated; no owner sign-off per promise, no automated exhaustiveness check); evidence gaps rely on cloned SHAs and doc claims not re-verified live. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R023",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Founder/owner decision on the provisional wedge pending. Residuals: named provisional Egyptian wedge is Clinic (rank 1, section 4.2) and the record is a PROPOSAL, not a measured recommendation; observed demand, retention, migration effort, margin and sales cycle are explicit ABSENT/UNKNOWN, reliability is pipeline-only PARTIAL, and rating must be re-scored against measured inputs. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R025",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner review pending. Residuals: score breadth 4/5 is a point-in-time discovery re-score (evidence as of 2026-12-17 at cited clone SHAs that lag remote main), not independently re-verified or hosted-tested; real user value remains unknown. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R026",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner review pending. Residuals: score depth 3/5 is a point-in-time discovery re-score (evidence as of 2026-12-17), not independently re-verified; real per-vertical depth and parity vs incumbents remain unknown; clone SHAs lag remote main. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R027",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner review pending. Residuals: score architecture 4/5 is a point-in-time discovery re-score (evidence as of 2026-12-17) based on docs + code, no tests run and no live topology check; actual runtime topology/cost remain unknown; clone SHAs lag remote main. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R028",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner review pending. Residuals: score integration 2/5 is a point-in-time discovery re-score (evidence as of 2026-12-17), not re-verified against any live sandbox/PSP; real integration readiness remains unknown; clone SHAs lag remote main. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R029",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner review pending. Residuals: usability is explicitly marked UNSCORED with its evidence basis (no human task timing, comprehension or trained-user P50/P90 evidence; hosted journey rows NOT_STARTED); no score assigned; human usability measurement pending. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R030",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner review pending. Residuals: clarity is explicitly marked UNSCORED with its evidence basis (no Arabic comprehension or onboarding comprehension evidence); no score assigned; comprehension measurement pending. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R031",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner review pending. Residuals: score operational simplicity 2/5 is a point-in-time discovery re-score (evidence as of 2026-12-17, incl. repo count, dispatch-only Clinic deploy and no isolated TEST stack); support cost per activation remains unknown; clone SHAs lag remote main. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R032",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner review pending. Residuals: score defensibility 2/5 is a point-in-time discovery re-score (evidence as of 2026-12-17; structural differentiators only, no realised moat/network data; competitor claims self-published); clone SHAs lag remote main. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R033",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner review pending. Residuals: score monetization 1/5 is a point-in-time discovery re-score (evidence as of 2026-12-17: Gate D open, no real charges, FA-11 prices blocked); willingness to pay and pricing remain unknown; clone SHAs lag remote main. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R034",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner review pending. Residuals: acquisition is explicitly marked UNSCORED with its evidence basis (growth code exists but flags OFF; no leads, funnel, CAC or referral data; no organisation recruited); no score assigned; acquisition measurement pending. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R035",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner review pending. Residuals: score small-team manageability 2/5 is a point-in-time discovery re-score (evidence as of 2026-12-17); real staffing/on-call and cost remain unknown; clone SHAs lag remote main. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R036",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner review pending. Residuals: product-market fit is explicitly marked UNSCORED with its evidence basis (no real customers recruited, no pilot started, no retention/usage/revenue data; regular use of the one claimed pilot org unverified); no score assigned; PMF entirely unknown. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R037",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner review pending. Residuals: every scored row in the re-score table carries a Basis/sources citation and a Confidence level, with the evidence date stated table-level as 2026-12-17 (a few Basis cells add their own source dates); evidence is a point-in-time discovery pass not re-verified live, and some cited docs are date-stamped only in the source list. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S01-R038",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S01_PRODUCT_INVENTORY_2026-12-17.md",
+      "testIds": [],
+      "pr": "269",
+      "sha": "cb7e739823794eeb87b3ba35a2939b30701d114b",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner review pending. Residuals: the four dimensions without human/market evidence (usability, clarity, acquisition, product-market fit) are marked UNSCORED, not zero, and scored dimensions list residual unknowns without scoring them; this is a manual discovery audit with no automated enforcement. MERGED is merged documentation evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    }
+  ],
+  "negatives": [
+    {
+      "id": "S01-R018",
+      "gap": "§1.2/§7 gap 5: the discovered-edition inventory is self-declared incomplete (no authoritative edition registry; OrganizationEdition covers only Clinic) and §1.2 rows carry only Evidence+Status with no per-entry owner column (owner given only by a blanket statement)."
+    },
+    {
+      "id": "S01-R019",
+      "gap": "§1.1 Class column uses ED for Nursing and composite labels (e.g. 'P + shared contract', 'P (+ owns KVF shared package)', 'P + shared identity', 'P (standalone shared service)') outside the four required classes and gives no one-line rationale per entry; §7 gap 9 says the mapping is not yet recorded in the manifest."
+    },
+    {
+      "id": "S01-R020",
+      "gap": "Nine attributes are mapped for the 17 named entries in §1.1 only; the §1.2 discovered-edition entries carry only Evidence+Status (no customer/job/user/buyer/outcome/cost/alternatives/owner), and several named-entry cells only cross-reference other rows ('Per product, see rows 6–10', 'Same as row 1')."
+    },
+    {
+      "id": "S01-R021",
+      "gap": "§2 lists duplications (messaging senders, E46 outbox copies, Health Twin glue, shared-package version skew, registry drift) but names no canonical implementation candidate for each; §7 next action 6 still asks to confirm E46 outbox/sender cut-over and record one canonical owner per capability."
+    },
+    {
+      "id": "S01-R024",
+      "gap": "§4.2 ranks candidates 1–6 but §4.3 states falsifiers only for ranks 1 Clinic, 2 Pharmacy and 3 Dental (plus pre-conditions); ranks 4 Lab, 5 Radiology and 6 Nursing have rationale only — no falsifiable hypothesis, success signal and disconfirming outcome per rank."
+    },
+    {
+      "id": "S01-R039",
+      "gap": "§6 gives one traced code-presence example per entry but marks live access and regular use UNKNOWN for all 17 entries; no traced example evidence exists for live access or regular use (hosted behaviour UNVERIFIED, no usage data)."
+    }
+  ]
+}
