@@ -1,0 +1,284 @@
+{
+  "section": "S14",
+  "worker": "W283",
+  "sectionTitle": "KIORLY PAY, SUBSCRIPTIONS AND TOP-UP",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S14-R001",
+      "gap": "Pay tree is unchanged since the recorded green snapshot (diff 223e7b68..e6616794 for apps/api/src/pay is empty); only the synthetic reference/Fake adapters exist and no second real/alternate adapter implements the same domain contracts without domain changes in contract tests. New marketplace merges (#354/#355/#360/#361/#362/#364/#365/#375) touch no pay adapter or Pay contract test."
+    },
+    {
+      "id": "S14-R002",
+      "gap": "No NearPay/SoftPOS source or config in marketplace e6616794, pay-contract 050dca2c (prior snapshot) or clinic origin/main (0 matches); no verified contracted default."
+    },
+    {
+      "id": "S14-R003",
+      "gap": "No approved NearPay SDK documentation (version/source/date) recorded anywhere; new merges add none."
+    },
+    {
+      "id": "S14-R004",
+      "gap": "Only Paymob/Fawry/Stripe/Kashier adapter versions are pinned; no NearPay SDK/adapter version pin or approval record."
+    },
+    {
+      "id": "S14-R005",
+      "gap": "CountryPaymentProfile exists but no NearPay/SoftPOS device/market matrix for Egyptian target devices is recorded."
+    },
+    {
+      "id": "S14-R006",
+      "gap": "No NearPay licensing terms/approval recorded; PAY_EXTERNAL_DEPENDENCIES D17 Gate D remains OPEN and D-89 remains OPEN."
+    },
+    {
+      "id": "S14-R008",
+      "gap": "No contract test asserts ledger postings and invoices are unchanged when swapping adapters with a fake plus one alternate adapter passing; pay tree and pay-contract unchanged."
+    },
+    {
+      "id": "S14-R009",
+      "gap": "ENVIRONMENTS/lifecycle labels exist but no distinct certified-hardware or contracted-live-readiness states with per-state evidence requirements; new commercial-lifecycle 'simulate' marks SIMULATED only, not a PSP readiness model."
+    },
+    {
+      "id": "S14-R010",
+      "gap": "Manifest/docs label guards exist but no automated audit/guard over status, documentation and UI that no live claim derives from SDK presence alone; the new launch-gate registry (#377) is flag/gate-based, not a live-readiness-from-SDK claim guard."
+    },
+    {
+      "id": "S14-R011",
+      "gap": "Fixture/spec signature and parse tests exist but no recorded recheck compares generated Paymob/Fawry callbacks against canonical Kiorly callback fixtures/spec; unchanged."
+    },
+    {
+      "id": "S14-R012",
+      "gap": "No recorded TEST (sandbox) routing exercise against allowlisted TEST endpoints; no provider accounts (D02-D04)."
+    },
+    {
+      "id": "S14-R013",
+      "gap": "No actual TEST PSP endpoint/merchant/webhook configuration rechecked and recorded against the allowlist with redacted secrets; only env/fixture config."
+    },
+    {
+      "id": "S14-R014",
+      "gap": "No sandbox receipt from an actual TEST PSP sandbox exists or is verified (D02-D04, D17)."
+    },
+    {
+      "id": "S14-R015",
+      "gap": "Legacy inventories (workspace E_LEGACY_NAME_INVENTORY.json; marketplace Docs/recovery/naming-inventory.json regenerated in new commits) remain token/class counts with no per-item owner assignment, and legacy identifiers remain in active pay code."
+    },
+    {
+      "id": "S14-R016",
+      "gap": "Active legacy pay dependencies remain (PAY_FINAL_STATUS_REPORT section 2); no verified migration/rollback evidence and the inventory does not report zero active legacy dependencies."
+    },
+    {
+      "id": "S14-R017",
+      "gap": "No review/test shows substantive changes without evasive encoding; prior contrary signals (escaped tokens, runtime-built regex) stand and the escape-aware scanner remains report-only; new naming-inventory regenerations add no evasive-encoding guard."
+    },
+    {
+      "id": "S14-R018",
+      "gap": "Pay ledger separates several accounts and clinic credit is a separate ledger, but no consolidated accounts model shows business subscription credits, provider payables, patient collections, promotions and refunds cannot commingle and each reconciles; new commercial lifecycle adds no ledger accounts."
+    },
+    {
+      "id": "S14-R023",
+      "gap": "No correlationId column on PaymentIntent/Attempt/LedgerTx/LedgerEntry/PayWebhookInbox/OutboxEvent and no correlation reference in apps/api/src/pay; correlation is only the pay-contract SDK header helper."
+    },
+    {
+      "id": "S14-R027",
+      "gap": "Durable inbox/outbox exist but no restart test shows no lost/duplicated processing and the drain() stale-PROCESSING recovery is unexercised; unchanged since prior pass."
+    },
+    {
+      "id": "S14-R030",
+      "gap": "No settlement batch entity with provider, period, totals and status and no batch-to-payments reconciliation; PspSettlementFile has no period/status and payout batches are payout rails only."
+    },
+    {
+      "id": "S14-R033",
+      "gap": "feeStatement() aggregates MARKETPLACE_FEES per partner without opening/closing balances or line detail; the commissions statement is accrual/commission-based; the new clinic billing projection (#332) is a subscription MRR read snapshot, not a ledger-period merchant statement."
+    },
+    {
+      "id": "S14-R034",
+      "gap": "platform prepareClose is a pure pre-close check only; no Pay-ledger period lock, controlled late adjustments or recorded close."
+    },
+    {
+      "id": "S14-R035",
+      "gap": "Tested flow is provider-account lifecycle, not merchant-level suspension/offboarding; new marketplace #364 plan pause/hide/retire only sets isPublic false to stop new plan sales, has no merchant funds settlement/refund/audit, and explicitly does not touch subscription rows."
+    },
+    {
+      "id": "S14-R036",
+      "gap": "No separate authorised-amount field/record with totals tie-out to journal and provider data; only status/authorizedAt plus amountMinor."
+    },
+    {
+      "id": "S14-R037",
+      "gap": "Captured amount is inferred from amountMinor plus status and the CAPTURE ledger posting; no separate captured-amount record or per-bucket totals tie-out tested."
+    },
+    {
+      "id": "S14-R040",
+      "gap": "No per-payment settled-amount track or totals tie-out to provider settlement data; Payout rows/lifecycle are not settled-amount tracking on payments, and the new billing read snapshot represents subscription MRR, not settled amounts."
+    },
+    {
+      "id": "S14-R042",
+      "gap": "Redaction helpers and targeted unit tests exist, but no application log scan (static or runtime) confirms card secrets never appear in logs across Pay/Clinic surfaces."
+    },
+    {
+      "id": "S14-R043",
+      "gap": "Schema/code review shows only cardBrand/last4/threeDsStatus/hashed fingerprint, but no test inspects application storage after a payment and finds no PAN/CVV/track data."
+    },
+    {
+      "id": "S14-R044",
+      "gap": "Subscription.autoRenew defaults ON and market autoRenewDefault is true; no recorded payer opt-in for recurring billing (saved-method MIT consent is a different control); clinic code unchanged since prior pass."
+    },
+    {
+      "id": "S14-R046",
+      "gap": "clinic /plan shows next renewal/end date, plan and auto-renew but no upcoming recurring schedule of amounts; RenewalState carries no amounts and the browser e2e is outside recorded CI; clinic code unchanged."
+    },
+    {
+      "id": "S14-R047",
+      "gap": "No credit top-up purchase path distinct from card auto-charge/recurring and selectable by payer; new marketplace and clinic commits add no top-up (clinic 0 matches; marketplace only no-top-up guards)."
+    },
+    {
+      "id": "S14-R048",
+      "gap": "No top-up eligibility concept or rejection of ineligible plan selection."
+    },
+    {
+      "id": "S14-R049",
+      "gap": "No top-up price/tax computed before confirmation; H-25 VAT on credit purchases remains NEEDS_HUMAN and D-89 remains OPEN (new founder approvals D-24/D-25/D-26 concern invoice co-branding/VOID/sign-off, not H-25 top-up pricing)."
+    },
+    {
+      "id": "S14-R051",
+      "gap": "No customer-facing top-up shortfall; shortfall exists only for promotion hold expense lines."
+    },
+    {
+      "id": "S14-R053",
+      "gap": "Explicit refusal messages and dunning exist for some flows, but no offered/logged top-up path and no dedicated insufficient-funds state/message across credit/charge flows."
+    },
+    {
+      "id": "S14-R054",
+      "gap": "Grace is defined/applied/tested but failed-renewal dunning GRACE surfaces only a generic banner with no visible grace end date/limit; the dated grace shown is post-downgrade Lite read-only grace; clinic unchanged."
+    },
+    {
+      "id": "S14-R055",
+      "gap": "Retry policy is configured/bounded/observable in code but no test shows the retry loop stops at the cap and never duplicates a charge across the cap."
+    },
+    {
+      "id": "S14-R056",
+      "gap": "changePlan updates plan/price/interval/seats and records event/proration but adjusts no credit balance or ledger entries; new #332/#364 catalogue doors are admin plan/price lifecycle, not subscriber plan switch (subscriptionMutation marked RESIDUAL)."
+    },
+    {
+      "id": "S14-R057",
+      "gap": "No subscription pause/resume with schedule/charge suppression and recorded state; new marketplace #364 pauseNewSales/offer pause explicitly stops only new sales and does not interrupt existing subscribers, so it is not subscription pause."
+    },
+    {
+      "id": "S14-R058",
+      "gap": "Proration unit tests derive expectations from the same implementation with tolerances, not an independent minor-unit fixture; pause proration does not exist; unchanged."
+    },
+    {
+      "id": "S14-R060",
+      "gap": "No receipt for a credit top-up (absent) or subscription payment with exact amounts/tax/reference retrievable as a receipt; existing items are invoices and patient-payment thermal receipts."
+    },
+    {
+      "id": "S14-R061",
+      "gap": "Pieces are individually idempotent/serialised, but no race fixture exercises concurrent manual renewal vs available credit consumption vs card auto-charge asserting exactly one charge/consumption."
+    },
+    {
+      "id": "S14-R062",
+      "gap": "No test/guard covers automatic switching between credit, top-up, card or other tender requiring explicit authorization and logging; Kiorly Pay renewal 4xx still falls back to the legacy Clinic card path."
+    },
+    {
+      "id": "S14-R063",
+      "gap": "D-89 (consolidated reviewer decision register) remains OPEN; no per-topic custody reviewer status/evidence; new founder approvals D-24..D-26 do not record custody review; Gate D open."
+    },
+    {
+      "id": "S14-R064",
+      "gap": "D-89 remains OPEN; no per-topic transfer reviewer routing/status/evidence register; D13 and Gate D open."
+    },
+    {
+      "id": "S14-R065",
+      "gap": "D-89 remains OPEN; wallet classification review is not recorded in a reviewer register; wallet support remains config-only/BLOCKED_EXTERNAL."
+    },
+    {
+      "id": "S14-R066",
+      "gap": "D-89 remains OPEN; new founder approvals D-24 (co-branding/legal-identity block), D-25 (obtain qualified-reviewer sign-off on seller identity/local invoice requirements) and D-26 (invoice VOID status) are recorded decisions but not qualified-reviewer sign-off evidence and leave Gate D open."
+    },
+    {
+      "id": "S14-R067",
+      "gap": "D-89 remains OPEN; no consolidated local-PSP reviewer register with recorded status/evidence; no real PSP has been called (D02-D04, D07, D17 open)."
+    },
+    {
+      "id": "S14-R068",
+      "gap": "Duplicate-event tests exist, but no independently expected state, balance and invoice for the replay scenario; no published oracle (R083-R087)."
+    },
+    {
+      "id": "S14-R069",
+      "gap": "Out-of-order tests exist only with same-suite checks; no independently expected journal, state, balance, invoice and reconciliation."
+    },
+    {
+      "id": "S14-R070",
+      "gap": "Late-event tests exist without independently expected journal, state, balance, invoice and reconciliation."
+    },
+    {
+      "id": "S14-R071",
+      "gap": "Recorded xp-26 and tests assert state/balance/one capture/no failover, but there is no independent expected journal, invoice and reconciliation result; real network loss after a real debit is unverified."
+    },
+    {
+      "id": "S14-R072",
+      "gap": "No test exercises a delayed balance update reconciling with honest pending intermediate state and an independent final balance oracle; the new billing snapshot completeness flags are subscription reads, not delayed balance replay."
+    },
+    {
+      "id": "S14-R073",
+      "gap": "No invoice-generation failure/retry test with exactly-once invoice side effect or explicit failure state plus expected journal, state and invoice outcomes."
+    },
+    {
+      "id": "S14-R074",
+      "gap": "Concurrency tests assert one roll/one charge, but no independently expected journal, state, balance, invoice and reconciliation for the double-renewal replay."
+    },
+    {
+      "id": "S14-R075",
+      "gap": "Same-suite partial-refund expected balances exist, but no independent compensating-entry/balance/invoice/reconciliation oracle; no published expected journal."
+    },
+    {
+      "id": "S14-R076",
+      "gap": "Refund after payout is refused (ALREADY_RELEASED) and chargeback-after-payout posts a loss, but no refund-after-payout receivable-recovery journal, reconciliation or oracle is evidenced."
+    },
+    {
+      "id": "S14-R077",
+      "gap": "Chargeback OPEN/WON/LOST ledger/state assertions exist, but no independent expected journal/reconciliation oracle; no per-payment disputedMinor aggregate."
+    },
+    {
+      "id": "S14-R078",
+      "gap": "Bank/settlement mismatches are detected/reported, but there is no independent expected discrepancy-amount/accounts oracle and no suspense-account posting for the mismatch."
+    },
+    {
+      "id": "S14-R079",
+      "gap": "Provider-switch tests only assert routing/history; no test shows swapping the PSP adapter yields identical ledger and invoice effects against an independent expected journal/state/balance/reconciliation."
+    },
+    {
+      "id": "S14-R080",
+      "gap": "Split-tender allocations and balanced journals are tested, but there is no single independent expected journal/state/balance/invoice/reconciliation oracle and no invoice-level tie-out."
+    },
+    {
+      "id": "S14-R081",
+      "gap": "No branch/cost-centre dimension in the Pay ledger and no cross-branch allocation scenario/test or oracle."
+    },
+    {
+      "id": "S14-R082",
+      "gap": "No scenario settles/refunds a suspended provider with funds due (payouts/settlement obligations) with expected entries and reconciliation; scenario I only blocks retirement on openRefunds."
+    },
+    {
+      "id": "S14-R083",
+      "gap": "No independently derived expected-journal file per S14 replay scenario compared with actual; mismatch reporting not evidenced."
+    },
+    {
+      "id": "S14-R084",
+      "gap": "No independent expected-state result published per S14 replay scenario."
+    },
+    {
+      "id": "S14-R085",
+      "gap": "No independent expected-balance result published per S14 replay scenario."
+    },
+    {
+      "id": "S14-R086",
+      "gap": "No independent expected-invoice result published per S14 replay scenario; most replay scenarios lack an invoice dimension."
+    },
+    {
+      "id": "S14-R087",
+      "gap": "No independent expected-reconciliation result published per S14 replay scenario."
+    },
+    {
+      "id": "S14-R088",
+      "gap": "Drift/duplicate-block-release rule is documented and invariants tested, but no CI/release gate FAILs/BLOCKs on a seeded drift/duplicate fixture and permits release only at zero unexplained drift and zero duplicated charge."
+    }
+  ]
+}
