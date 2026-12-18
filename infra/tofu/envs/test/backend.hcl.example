@@ -1,7 +1,7 @@
 # tofu init -backend-config=backend.hcl   (copy this file to backend.hcl; backend.hcl is git-ignored)
 # State bucket comes from ../../bootstrap (output state_bucket). The lock is an S3 lock file next to the state (no DynamoDB, no cost).
 bucket       = "REPLACE_WITH_BOOTSTRAP_OUTPUT_state_bucket"
-key          = "kiorex/test/terraform.tfstate"
+key          = "kiorly/test/terraform.tfstate"
 region       = "eu-central-1"
 encrypt      = true
 use_lockfile = true
