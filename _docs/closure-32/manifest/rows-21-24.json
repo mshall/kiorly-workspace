@@ -5002,7 +5002,7 @@
     "title": "Delegated setup by authorized staff",
     "requirement": "Support delegated setup by authorized staff.",
     "predecessorIds": [],
-    "currentBehavior": "Unverified (NOT_STARTED): current behavior for Delegated setup by authorized staff has not been recorded yet; inspect during S24 discovery.",
+    "currentBehavior": "MERGED (merged clinic code + recorded tests; kiorly-clinic PR #317 merge `bee12e70`, recorded green CI run 50147894065; ON-07 introduced by clinic PR #75 merge `b4a880e1` at head `7c736482`, run 44462996405). `apps/api/src/sales-reps/on07-sales-reps.integration.test.ts` (ON-07 field-sales assisted onboarding, real Postgres): a non-rep GROUP_ADMIN owner calling `reps.portfolio(owner)` is refused with ForbiddenException; a SALES_REP creates a tenant that stays `PENDING_OWNER` until the owner confirms by OTP (`reps.createTenant` -> status PENDING_OWNER, `ownerConfirmedAt` null, `salesRepCode` set on tenant and subscription; owner login refused `TENANT_PENDING_OWNER`; the rep cannot `importActor` before confirmation; a wrong OTP and another rep's `confirmOwner` are rejected), then `reps.confirmOwner(repUser, tenantId, { code, legalAcceptances })` -> tenant `ACTIVE` with `ownerConfirmedAt`, the owner's legal acceptances recorded, a `rep.owner_welcome` outbox event and one password-reset token; `reps.importActor(repUser, tenantId)` returns `actingRepUserId === repUser.userId`, and the tenant audit log contains `REP_TENANT_CREATED` and `REP_TENANT_OWNER_CONFIRMED` — the delegation audit trail.",
     "persona": "Growth and retention owner",
     "capability": "onboarding",
     "channel": "growth",
@@ -5011,16 +5011,18 @@
     "dependency": "S03 product identity; S14 subscriptions; S23 pricing model",
     "owner": "lead",
     "repoPath": "_docs/growth",
-    "reproduction": "Inspect _docs/growth for Delegated setup by authorized staff and record the observed behavior; no closure-32 test or evidence exists yet.",
+    "reproduction": "Read/run `apps/api/src/sales-reps/on07-sales-reps.integration.test.ts` (node:test against Postgres with the seeded EG market; the test sets `SIGNUP_OTP_DEV_CODE` and `PDPC_EGYPT_LAUNCH_GATE_BYPASS`) in the `kiorly-clinic` repo; source `apps/api/src/sales-reps/sales-reps.service.ts`. Recorded green at clinic PR #317 run 50147894065 (log: `ON-07 field-sales assisted onboarding` -> `AC: rep-created tenant stays PENDING_OWNER until the owner confirms by OTP` pass) and earlier at clinic PR #75 run 44462996405; not executed in this workspace.",
     "acceptanceAssertion": "Authorized staff can complete setup for a provider while unauthorized staff is denied; the test shows the delegation audit trail.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/sales-reps/on07-sales-reps.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "317",
+    "sha": "bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac",
     "deployedBuild": "",
     "rollback": "Revert the instrumentation/definition change; stored events are retained so metrics can be recomputed.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify: Delegated setup by authorized staff."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: proof is a clinic service/DB integration test read from recorded CI (not executed in this workspace; no browser/HTTP route test); the delegated flow is the clinic sales-rep console (`SALES_REP`, owner OTP confirmation), not the marketplace applicant-portal assist-code route (flag `kiorly.provider_applicant_portal` launch-locked); delivery by the INTERNAL outbox sender for `rep.owner_welcome` remains a follow-up (ON-07). MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S24-R022",
@@ -5029,7 +5031,7 @@
     "title": "Invitation",
     "requirement": "Support invitation.",
     "predecessorIds": [],
-    "currentBehavior": "Unverified (NOT_STARTED): current behavior for Invitation has not been recorded yet; inspect during S24 discovery.",
+    "currentBehavior": "MERGED (merged clinic code + recorded tests; kiorly-clinic PR #317 merge `bee12e70`, recorded green CI run 50147894065; ON-06 introduced by clinic PR #75 merge `b4a880e1` at head `7c736482`, run 44462996405). `apps/api/src/users/invitations/on06-invitations.integration.test.ts` (ON-06 staff invitations, real Postgres): `invitations.create(...)` for a phone produces a PENDING invitation with channel WHATSAPP and an `https://app.test/invite/<token>` acceptUrl and queues the bilingual `staff.invitation` INTERNAL outbox event (target phone, Arabic text, acceptUrl); `invitations.publicView(token)` returns roles `[RECEPTIONIST]`; `invitations.accept(token, { password, email })` returns `{ok:true}`, creates the user with role RECEPTIONIST and a bcrypt password hash, and a second accept of the same token is rejected; the suite also covers seat-limit 402, resend token rotation, revoke, expiry, pending invites consuming seats and owner/admin-only invite RBAC.",
     "persona": "Growth and retention owner",
     "capability": "onboarding",
     "channel": "growth",
@@ -5038,16 +5040,18 @@
     "dependency": "S03 product identity; S14 subscriptions; S23 pricing model",
     "owner": "lead",
     "repoPath": "_docs/growth",
-    "reproduction": "Inspect _docs/growth for Invitation and record the observed behavior; no closure-32 test or evidence exists yet.",
+    "reproduction": "Read/run `apps/api/src/users/invitations/on06-invitations.integration.test.ts` (node:test against Postgres) in the `kiorly-clinic` repo; source `apps/api/src/users/invitations/invitations.service.ts`. Recorded green at clinic PR #317 run 50147894065 (log: `ON-06 staff invitations` -> `WhatsApp invite -> outbox message, accept sets password and creates the user with roles` pass) and earlier at clinic PR #75 run 44462996405; not executed in this workspace.",
     "acceptanceAssertion": "An invited staff member can receive and accept an invitation to join the organization; a test verifies the flow.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/users/invitations/on06-invitations.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "317",
+    "sha": "bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac",
     "deployedBuild": "",
     "rollback": "Revert the instrumentation/definition change; stored events are retained so metrics can be recomputed.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify: Invitation."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: proof is a clinic service/DB integration test read from recorded CI (not executed here; no browser/HTTP accept-page test); 'receive' is verified as the queued INTERNAL outbox `staff.invitation` message (bilingual template + acceptUrl), not a live WhatsApp/email provider delivery (ON-06 follow-up NH-005); clinic-only evidence, not cross-product parity. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S24-R023",
@@ -5164,7 +5168,7 @@
     "title": "Activation checklist",
     "requirement": "Support an activation checklist.",
     "predecessorIds": [],
-    "currentBehavior": "Unverified (NOT_STARTED): current behavior for Activation checklist has not been recorded yet; inspect during S24 discovery.",
+    "currentBehavior": "MERGED (merged clinic code + recorded tests; kiorly-clinic PR #317 merge `bee12e70`, recorded green CI run 50147894065; ON-04 quick-setup checklist introduced by commit `97905d32`, merged into main in `b92b741e`/`46ab70cb`). `apps/api/src/onboarding/onboarding-plan.node.test.ts` (quick setup plan): a fresh organisation starts at 0% with `nextKey` `clinic_profile`; step status is computed from data (`clinic_profile` flips `pending` -> `done` when the licence number exists; working hours, per-clinic aggregates and role/plan/edition rules are tested); the synthetic test `all done once every unit is done or skipped` fills every required and optional unit in the snapshot and asserts `p.allDone === true`, `p.progressPercent === 100` and `p.nextKey === null`. `apps/api/src/onboarding/on04-onboarding.integration.test.ts` (real Postgres/API service) asserts `GET progress` returns required steps (`steps.length >= 6`) with `completedAt` null and blocks skipping a required step, then creates a checked-in appointment and asserts CR-01 activation (`dto.activatedAt` set, `first_check_in` status `done`); `on04-onboarding.node.test.ts` asserts CR-01 activation requires both first appointment and first check-in.",
     "persona": "Growth and retention owner",
     "capability": "onboarding",
     "channel": "growth",
@@ -5173,16 +5177,20 @@
     "dependency": "S03 product identity; S14 subscriptions; S23 pricing model",
     "owner": "lead",
     "repoPath": "_docs/growth",
-    "reproduction": "Inspect _docs/growth for Activation checklist and record the observed behavior; no closure-32 test or evidence exists yet.",
+    "reproduction": "Read/run `apps/api/src/onboarding/onboarding-plan.node.test.ts`, `apps/api/src/onboarding/on04-onboarding.node.test.ts` and `apps/api/src/onboarding/on04-onboarding.integration.test.ts` in the `kiorly-clinic` repo; source `apps/api/src/onboarding/onboarding-plan.ts`, `onboarding-steps.ts`, `onboarding.service.ts`. Recorded green at clinic PR #317 run 50147894065 (log: `quick setup plan` -> `all done once every unit is done or skipped` pass; `ON-04 onboarding` and `ON-04 onboarding API service` suites pass); not executed in this workspace.",
     "acceptanceAssertion": "An activation checklist shows required steps with states and reaches complete when all steps are done in a synthetic test.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/onboarding/onboarding-plan.node.test.ts",
+      "apps/api/src/onboarding/on04-onboarding.integration.test.ts",
+      "apps/api/src/onboarding/on04-onboarding.node.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "317",
+    "sha": "bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac",
     "deployedBuild": "",
     "rollback": "Revert the instrumentation/definition change; stored events are retained so metrics can be recomputed.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify: Activation checklist."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: proof is clinic node/DB integration tests read from recorded CI (not executed here; no browser/UI completion test); `allDone`/100% is asserted on the pure checklist plan over a synthetic snapshot, while the API integration test asserts required-step states, skip refusal and CR-01 activation rather than the persisted `completedAt` at 100%; clinic-only evidence. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S24-R028",
