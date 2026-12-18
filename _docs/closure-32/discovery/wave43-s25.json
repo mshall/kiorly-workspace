@@ -1,0 +1,192 @@
+{
+  "section": "S25",
+  "worker": "W298",
+  "sectionTitle": "SCALABLE SUPPORT",
+  "advances": [
+    {
+      "id": "S25-R003",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave43-s25.md",
+      "testIds": [
+        "apps/web/src/__tests__/depth-j.test.tsx",
+        "apps/api/src/status/status-core.unit.spec.ts",
+        "apps/api/test/status-support.int.spec.ts"
+      ],
+      "pr": "118",
+      "sha": "7c49dcfa8e4cb140fab3cd66f0c803a3dae33262",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Public user-visible /status board (apps/web/src/App.tsx:270 -> InfoPage slug=status -> apps/web/src/info/TrustExtras.tsx StatusBoard lines 59-114) shows the overall status + asOf, six components with state, freshness and sampled availability (UNKNOWN when unmeasured, fresh/stale), and published incident/maintenance history with startsAt, ongoing/resolved and localized title/body. Tests: apps/web/src/__tests__/depth-j.test.tsx 'service status board (T20)' (lines 71-116; 13 tests in file), apps/api/src/status/status-core.unit.spec.ts and apps/api/test/status-support.int.spec.ts. Code merged via PR #118 7c49dcfa8e4cb140fab3cd66f0c803a3dae33262; recorded green on Marketplace main ci run 50371434734 at e6616794e393ca5ff666e30e4f237ce9f2b4a5b6 (web/ops job 155399420867: depth-j.test.tsx 13 tests passed; api job 155399420642 PASS status-core.unit.spec.ts; api-integration job 155399420783 PASS status-support.int.spec.ts). Residuals: public status API/board only, no hosted/pilot verification; incident history carries one startsAt per event rather than a timestamped update timeline (R010 remains open); no clinic/provider-facing status surface. MERGED = merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S25-R011",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave43-s25.md",
+      "testIds": [
+        "apps/api/src/ops/control-center-exception-map.unit.spec.ts",
+        "apps/api/src/ops/control-center-exception-feed.unit.spec.ts"
+      ],
+      "pr": "303",
+      "sha": "3513ed593221ea0f9bdebcd93ae3609833018464",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Marketplace Control Center exception lifecycle (apps/api/src/ops/control-center-exception-map.ts) finds the existing non-final record per dedupeKey (lines 265-269), dedupes repeat observations of the same queue issue into one record and increments occurrences/reopenCount (observe lines 274-305, occurrences++ line 290), and groups related open exceptions by correlation group (correlate lines 408-415; view exposes occurrences/groupId/reopenCount lines 426-432). Tests: apps/api/src/ops/control-center-exception-map.unit.spec.ts 'one record per queue; repeat observations are counted; an identical observation is idempotent; an older one is ignored' (lines 133-141, expects occurrences: 2) and 'correlates open exceptions from two or more queues of one group, and not a single one' (lines 149-158); apps/api/src/ops/control-center-exception-feed.unit.spec.ts. Merged via PR #303 3513ed593221ea0f9bdebcd93ae3609833018464 (lifecycle extended by PRs #307/#317); recorded green on Marketplace main ci run 50371434734 at e6616794e393ca5ff666e30e4f237ce9f2b4a5b6 (api job 155399420642 PASS control-center-exception-map.unit.spec.ts and control-center-exception-feed.unit.spec.ts). Residuals: flag control_center.exception_feed_v1 default OFF (no flag change made); ops-side Control Center exception records/role feeds only, not user support tickets and no user-facing occurrence display; hosted/flag-on verification pending. MERGED = merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S25-R014",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave43-s25.md",
+      "testIds": [
+        "apps/ops/src/__tests__/customer-success.test.tsx",
+        "apps/api/src/ops/control-center-customer-success.unit.spec.ts"
+      ],
+      "pr": "378",
+      "sha": "e6616794e393ca5ff666e30e4f237ce9f2b4a5b6",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Control Center Customer Success org profile (apps/ops/src/pages/ControlCenterCustomerSuccessOrgPage.tsx lines 143-180) displays the overall health status (cc-cs-org-overall) together with each contributing indicator's status badge, value, source (system of record) and formula; the API org() response returns indicatorsFor(f, now) + overallHealth(indicators) (apps/api/src/ops/control-center-customer-success.service.ts ~lines 1229-1246) and the documented catalogue carries source/formula/thresholds per indicator (apps/api/src/ops/control-center-customer-success.ts lines 107-126, 216-258, 279-286; overall = worst known status, no weighted score). Tests: apps/ops/src/__tests__/customer-success.test.tsx 'renders org profile with indicator explanations' (lines 187-201, asserts overall Red and indicator source ProviderApplication.record); apps/api/src/ops/control-center-customer-success.unit.spec.ts 'every indicator is documented with a source, a formula and thresholds; indicators carry the same source and formula' (line 48) and 'overall health is the worst known status (no weights); UNKNOWN / NOT_APPLICABLE never count' (line 130). Evidence is present on merged Marketplace main at e6616794e393ca5ff666e30e4f237ce9f2b4a5b6 (PR #378): the CS UI/test files trace to the squashed base commit ca526a30838105ad926ed74ea0960305909ad676 (PR #229) and are unchanged by the 18 Dec merges, while the CS service was extended by merged PRs #361/#367/#358; recorded green on main ci run 50371434734 (web/ops job 155399420867: customer-success.test.tsx 7 tests passed; api job 155399420642 PASS control-center-customer-success.unit.spec.ts plus the final012/sec03/close004 CS specs). Residuals: flag CONTROL_CENTER_CUSTOMER_SUCCESS_ENABLED default OFF (no flag change made); internal customer-success/support-operations console only, not provider-facing; explanation is deterministic per-indicator source/formula text, not narrative causal analysis; hosted/flag-on verification pending. MERGED = merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    }
+  ],
+  "negatives": [
+    {
+      "id": "S25-R001",
+      "gap": "Marketplace Control Center ops console has route-keyed, capability-filtered, localized contextual help (OpsLayout.tsx:249 HelpLink route=pathname -> /admin/internal/help/context; help.service.ts context() lines 166-177; help-center.test.tsx:97-110 and the 'contextual help link' tests PASS in run 50371434734), but it serves internal console seats only, not the provider end user persona; clinic provider help/guide is role-guide sections plus searchable articles without screen/task context. Conservative no-advance; owner decision if ops-console coverage suffices."
+    },
+    {
+      "id": "S25-R002",
+      "gap": "Marketplace help walkthroughs are numbered steps with start/next/skip/resume that only read and never act (help-center.test.tsx:71-79) and clinic has static per-audit-action hints; no diagnosis flow launchable from help with recorded branches and outcome."
+    },
+    {
+      "id": "S25-R004",
+      "gap": "No support device diagnostics: clinic telehealth pre-call DeviceCheck/WebRTC reconnect is call UX, POS device picker/receipt template are not diagnostics; marketplace has no printer/POS/reconnect self-test or diagnostic report of device and connection state."
+    },
+    {
+      "id": "S25-R005",
+      "gap": "Closest is the internal Marketplace Integrations Control Center (apps/ops/src/pages/IntegrationsCenterPage.tsx:83-87 shows mode, config ready/not-ready, circuit OPEN/HALF_OPEN/CLOSED, last config check ok/failed + timestamp) — a founder/super-admin ops configuration-readiness surface, not a provider-admin per-integration healthy/degraded/down health state with last-check failure reason; clinic integration-failure logs are admin failure rows, no health state."
+    },
+    {
+      "id": "S25-R006",
+      "gap": "No user-completable recovery action restoring the expected state; workspace platform/engines/self-healing.ts remains an unwired ops rule table and clinic telehealth ICE restart/reconnecting is call UX."
+    },
+    {
+      "id": "S25-R008",
+      "gap": "Marketplace ops Help Center is searchable/capability-filtered/localized (help.unit.spec.ts PASS in run 50371434734) and clinic /help is searchable, but no automated or manual WCAG 2.2 AA check covers help pages: ops e2e ux/responsive-a11y.spec.ts ROUTES exclude /help, help-center.test.tsx checks function/RTL only, and no manual audit result was found."
+    },
+    {
+      "id": "S25-R010",
+      "gap": "Marketplace /status board lists published incidents/maintenance with startsAt and ongoing/resolved plus title/body (TrustExtras.tsx:99-110) and publicHistory exposes startsAt/endsAt/resolvedAt only; updates mutate one body/status row without timestamped update entries, so no timestamped update timeline for an active incident."
+    },
+    {
+      "id": "S25-R012",
+      "gap": "No defined root-cause taxonomy persisted on issues/defects: only free-text rootCause (marketplace schema.prisma:8653) and workspace quality-capa free-text rootCause; grep for rootCauseCategory/rootCauseCode/ROOT_CAUSE_TAXONOMY finds none in workspace, clinic or marketplace product code."
+    },
+    {
+      "id": "S25-R015",
+      "gap": "No support diagnostics collection exists to gate; consent patterns (guest ticket consent, OB-36 opt-in, lifecycle/passport/messaging consent) are unrelated, and there is no recorded opt-in-before-collection diagnostics test or opt-out path."
+    },
+    {
+      "id": "S25-R016",
+      "gap": "No support diagnostic capture or declared scope; Marketplace diagnostics module is laboratory reports/wallet (Docs/DIAGNOSTICS_AND_WALLET.md), not support diagnostics, and no test shows out-of-scope data is not captured."
+    },
+    {
+      "id": "S25-R017",
+      "gap": "No support diagnostic payload or redaction pipeline; help feedback sensitive-text refusal and guest-ticket contact encryption are adjacent only, with no seeded synthetic run showing PHI/credential/secret redaction."
+    },
+    {
+      "id": "S25-R018",
+      "gap": "No submitted diagnostic context carrying a permitted product identifier; clinic ticket module/clinicId/patientId, CC ticket productScope and guest ticket carry no product field in a diagnostic submission."
+    },
+    {
+      "id": "S25-R019",
+      "gap": "No product or client version field on clinic SupportTicket/DTO, marketplace guest/CC ticket or any diagnostic-context submission."
+    },
+    {
+      "id": "S25-R020",
+      "gap": "No workflow-step field in submitted diagnostic context; clinic resourceType/resourceId/linkedAuditLogId record/audit linkage is not the workflow step where the issue occurred."
+    },
+    {
+      "id": "S25-R021",
+      "gap": "No user locale in submitted diagnostic context; marketplace guest-ticket locale (ar/en) is a contact preference and clinic/CC tickets carry no locale."
+    },
+    {
+      "id": "S25-R022",
+      "gap": "No correlation ID on tickets or diagnostic context traceable to the underlying request; clinic integration-failure logs store correlationId but SupportTicket/DTO/events do not."
+    },
+    {
+      "id": "S25-R023",
+      "gap": "No captured diagnostic/ticket payload or test demonstrates zero automatic patient screenshots; static absence of screenshot fields and static demo SVGs are not captured-payload/code-path test proof."
+    },
+    {
+      "id": "S25-R025",
+      "gap": "Marketplace guest support lookup shows only the owner role/team (ownerRole mapped in TrustExtras.tsx lookup-result 'owner' row, never an unassigned state); clinic ticket detail renders neither assignee nor an explicit unassigned state; no UI test."
+    },
+    {
+      "id": "S25-R028",
+      "gap": "No resolution confirmation control for the submitter and no confirm/reopen action: clinic patchTicket can set RESOLVED/CLOSED with resolutionNotes and guest ops sets RESOLVED/CLOSED only; no ticket confirm/reopen endpoint or UI found."
+    },
+    {
+      "id": "S25-R029",
+      "gap": "No seeded broken-printer end-to-end support case observing diagnostic/recovery/fallback without hardware; clinic gt04-support-ops.integration.test.ts only uses printer wording as ticket text."
+    },
+    {
+      "id": "S25-R030",
+      "gap": "No seeded pending-payment support case showing honest pending state with no false success and a verified status/recovery path; adjacent product payment/subscription tests are not an S25 support journey."
+    },
+    {
+      "id": "S25-R031",
+      "gap": "No seeded migration-exception support case showing guidance/route and recording the exception for support; import validation/quota/e2e import tests are adjacent only."
+    },
+    {
+      "id": "S25-R032",
+      "gap": "No S25 synthetic missing-permission support-guidance case: broad authorization/isolation/support-access denial tests exist (clinic pa04-support-access etc.) but none assert clear denial plus support guidance with no unauthorized data exposure."
+    },
+    {
+      "id": "S25-R033",
+      "gap": "No recurring synthetic failure support scenario reporting frequency and linking occurrences; the exception map now has occurrence/correlation unit tests (advanced under R011), but no S25 scenario exercises a recurring failure and its support guidance."
+    },
+    {
+      "id": "S25-R034",
+      "gap": "No audit/log-verified test across all help/troubleshooting actions that no real payment/booking/message/data mutation occurs; Marketplace help walkthrough test only asserts read-only steps/no submit button (help-center.test.tsx:71-79), help feedback POST deliberately creates a CC support ticket, and clinic sample-data revenue/commission exclusion covers sample patients only."
+    },
+    {
+      "id": "S25-R035",
+      "gap": "No product-defect entity or persisted bidirectional ticket-defect link in workspace, clinic or marketplace (grep ProductDefect/defectId none; workspace quality-capa is clinical CAPA; marketplace Docs/recovery/defects is programme prose)."
+    },
+    {
+      "id": "S25-R036",
+      "gap": "No linked product defect displaying frequency; exception-map occurrence counters and ticket counts are not defect frequency."
+    },
+    {
+      "id": "S25-R037",
+      "gap": "No avoidable-minutes field or aggregation attributable to a defect; ticket/SLA responseMinutes are not defect avoidable minutes."
+    },
+    {
+      "id": "S25-R038",
+      "gap": "No support workload model or fixture computing 1,000 institutions x 2 tickets x 15 minutes = 500 hours/month; prompt arithmetic only and workspace fi-twin-multi is financial."
+    },
+    {
+      "id": "S25-R039",
+      "gap": "No support staffing model computing required support staffing from ticket volume and handle time; clinic SLA hours and fi-twin-multi STAFFING capacity delta are not support staffing."
+    },
+    {
+      "id": "S25-R040",
+      "gap": "No support seasonality model or fixture; workspace fi-twin-multi seasonalityBps is financial multi-period demand, not support demand by period."
+    },
+    {
+      "id": "S25-R041",
+      "gap": "No deflection model or metric in workspace, clinic or marketplace product code; no assumptions showing effect on ticket volume and workload."
+    },
+    {
+      "id": "S25-R042",
+      "gap": "No support reopen-rate guardrail with a declared threshold or deterioration flag; exception-map reopenCount is per-record ops state, not a support model/dashboard guardrail."
+    },
+    {
+      "id": "S25-R043",
+      "gap": "No support satisfaction guardrail with a declared threshold or deterioration flag; workspace feedback csatBps/NPS and clinic SatisfactionSurveyResponse/customer-health inputs are not a support model/dashboard guardrail."
+    },
+    {
+      "id": "S25-R044",
+      "gap": "No review/tests confirming ticket reduction is not achieved by making support hard to access and no enforced reopen/satisfaction guardrails; clinic support intake is authenticated and limited to support-view roles, marketplace guest intake rate-limited — access friction not reviewed against this acceptance."
+    }
+  ]
+}
