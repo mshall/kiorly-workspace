@@ -3,7 +3,7 @@
 **Date:** 17 Dec 2026 (Asia/Dubai) · **Status of this register:** compiled; 29 of 92 approved (founder, 2026-12-18, via Action Items)
 **Scope:** every human / founder / product-owner / DPO / security-lead / clinical / finance decision that blocks a KIORLY_CLOSURE_32 manifest row or a risk, extracted from the 32 discovery baselines, the five round 42–48 deliverables and `PROGRESS_LEDGER_2026-12-17.md`.
 **29 decisions are APPROVED (founder, 2026-12-18, via the Action Items tab; see §0.1 for the log and notes).** The remaining 63 rows are `OPEN`. No owner, founder, DPO or reviewer has signed any option; "Proposed" only quotes a recommendation the source document itself makes. Where the source states no options or recommendation, the row says so rather than inventing one.
-**Manifest effect:** none. All 2,101 manifest rows remain `NOT_STARTED`; no row, result, evidence field or denominator was changed by compiling this register.
+**Manifest effect:** none from compiling this register. (Current manifest state, 18 Dec 2026: 351 MERGED / 1,750 NOT_STARTED — see the manifest; compiling this register changes no row state.)
 
 ## 0.1 Founder decision log (newest first)
 
@@ -298,7 +298,7 @@
 
 ## 3. Notes, caveats and what this register is not
 
-- **Not an approval record.** No decision is approved, adopted or signed. "Proposed (source)" reproduces a recommendation made by the source document, not a recommendation of this register or of any owner. The S02 approval block (`S02 risk register:76-85`) is PENDING on every line.
+- **Not an approval record.** No decision is approved, adopted or signed. "Proposed (source)" reproduces a recommendation made by the source document, not a recommendation of this register or of any owner. The S02 approval block (`S02 risk register:76-85`) was PENDING when this register was compiled; **updated 18 Dec 2026: 29 decisions are APPROVED by the founder via Action Items — see §0.1 (63 remain OPEN; D-93–D-96 OPEN).**
 - **Not an appointment.** Decider roles are copied from the sources; S02 owners are `TO BE APPOINTED`, S26 engine owners are `NEEDS_HUMAN`, S12 cells are `NEEDS_HUMAN`, S29 manifest owner is `lead` only.
 - **Compiler-assigned urgency.** Urgency is classified from the gate the source states (see §0); it is not an owner-approved priority. "blocks release" includes owner sign-off/adjudication rows that code cannot close.
 - **Baselines are pre-fix; the ledger records later merges.** S07 `PHOTO_USE` (Dental #41, ledger:65), S19 i18n flags (`08e71bda` launch-locked default OFF), S22 KX-PT-L4 code redaction and the round 47–48 revocation/push code are merged per handoff only and are not verified here; none closes a row or a decision.
@@ -357,7 +357,7 @@
 
 ## NOTE — D-93 code resolution merged, pending verification (round 57; appended 17 Dec 2026)
 
-> **Append-only note; no new decision, no status change.** The register still lists **96** decisions (D-01–D-96), all `OPEN`; none approved. Manifest effect: none.
+> **Append-only note; no new decision, no status change.** As compiled the register listed **96** decisions (D-01–D-96), all `OPEN`. **18 Dec 2026 update: 29 of D-01–D-92 are APPROVED (see §0.1); 63 OPEN; D-93–D-96 OPEN.** Manifest effect: none from this addendum.
 
 - **D-93 (`employee.manage` additional-role divergence)** — Clinic PR #313 `f71b7764` (round 57) merged W134's code change: `employee.manage` follows the documented **primary-role-only** contract — the HR fallback no longer grants it via `additionalRoles`; explicit per-user privilege/nav-tab grants are preserved and related scope helpers were aligned. Recorded tests: gm16 node 15/15, e02 198/198, e02/related pass. This is a **code resolution merged, pending verification**: the clinic PR/SHA and test counts are per the round 57 handoff; the sibling clinic checkout was not opened here, the tests were not re-run, and there is no deploy or hosted verification. The row keeps its `NEW — OPEN` status in this register until the clinic product owner records the primary-role-only ruling and the merged change is verified at the merged head; D-53's broader four-capability question remains open.
 - **Still no approval.** All 96 listed decisions remain OPEN; no founder, product-owner, DPO/counsel or security sign-off is recorded by this note. At the time of round 57 the manifest listed 2,101 rows, all `NOT_STARTED`; a separate closure32 manifest evidence-advance pass is in progress and is not pre-claimed here.
