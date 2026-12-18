@@ -27,7 +27,7 @@ services = {
 
 # R1 (Control Center recovery): api.test.kiorly.com is the canonical API host; same backend as kiorex.api (X-Kx-Service stays kiorex.api).
 # The legacy API host stays as a temporary compatibility host on its existing distribution.
-api_host_aliases = { "kiorly.api" = "kiorex.api" }
+api_host_aliases = { for id in ["kiorly.api", "kiorly.widget"] : id => "kiorex.api" } # one backend (the platform API); kiorly.widget is the booking widget host book.test.kiorly.com, needs the WIDGET_HOST release
 
 # D-admin-single-origin: marketplace.admin.test.kiorly.com and business.admin.test.kiorly.com answer 302 to the fixed entry routes on admin.test.kiorly.com (one edge function, no app).
 admin_alias_redirect = {
