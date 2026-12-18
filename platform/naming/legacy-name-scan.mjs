@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const WORKSPACE = resolve(HERE, "..", "..");
-export const REPOS = [".", "kiorex-platform", "clinics-management", "kiorly-pharmacy", "kiorly-lab", "kiorly-radiology", "kiorly-dental", "kiorex-account", "kiorly", "kiorex-patient-identity", "kiorex-erx-core", "kiorex-health-twin", "kiorex-contracts", "kiorex-pay-contract"];
+export const REPOS = [".", "kiorex-platform", "clinics-management", "kiorly-pharmacy", "kiorly-lab", "kiorly-radiology", "kiorly-dental", "kiorex-account", "kiorly", "kiorex-patient-identity", "kiorex-erx-core", "kiorex-health-twin", "kiorex-contracts", "kiorex-pay-contract", "kiorly-migration-hub", "kiorex-premium-components"];
 export const CLASSES = ["package", "env", "header", "domain", "db", "flag-or-contract-id", "bundle-id", "infra-name", "repo-ref", "code-identifier", "brand-text", "lockfile", "historical", "doc", "other"];
 const TOKEN_RE = "[@A-Za-z0-9_./-]*[Kk][Ii][Oo][Rr][Ee][Xx][A-Za-z0-9_./-]*";
 
@@ -96,5 +96,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const result = scanAll(resolve(root));
   if (mode === "inventory") { writeFileSync(resolve(out), `${JSON.stringify({ evidence: "BUILT: static `git grep` at HEAD of each checkout; counts are token hits, not files. Runtime and deployed-state usage is UNVERIFIED.", generated: new Date().toISOString().slice(0, 10), repos: result }, null, 2)}\n`); console.log(`wrote ${out}`); }
   else if (mode === "ceilings") { const c = {}; for (const [r, v] of Object.entries(result)) if (!v.state) c[r] = Object.fromEntries(Object.entries(v.classes).filter(([k]) => !REPORT_ONLY.has(k))); writeFileSync(join(HERE, "ceilings.json"), `${JSON.stringify(c, null, 2)}\n`); }
+  else if (mode === "zero") { // founder order 18 Dec 2026: target state is zero hits in every class (reported, opt-in, not wired into CI until the waves land and the founder decides the D-1/D-2 path exclusions)
+    let total = 0; for (const [r, v] of Object.entries(result)) { if (v.state) { console.log(`${r}: ${v.state}`); continue; } const n = Object.values(v.classes).reduce((a, b) => a + b, 0); total += n; console.log(`${r}: ${n}`); }
+    console.log(`zero-gate: ${total} hits remain`); if (total) process.exit(1); }
   else { const p = evaluate(result); if (p.length) { console.error(p.join("\n")); process.exit(1); } console.log("legacy-name check: no regression"); }
 }

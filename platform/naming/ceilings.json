@@ -125,5 +125,14 @@
     "env": 1,
     "infra-name": 0,
     "flag-or-contract-id": 5
+  },
+  "kiorly-migration-hub": {
+    "brand-text": 1,
+    "infra-name": 1
+  },
+  "kiorex-premium-components": {
+    "brand-text": 25,
+    "domain": 7,
+    "package": 2
   }
 }
