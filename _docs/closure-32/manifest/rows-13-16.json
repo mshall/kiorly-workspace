@@ -5275,7 +5275,7 @@
     "testIds": [
       "apps/api/src/dashboard/money-position.integration.test.ts"
     ],
-    "evidenceUri": "apps/api/src/dashboard/money-position.integration.test.ts",
+    "evidenceUri": "_docs/closure-32/discovery/wave39-s15.md",
     "pr": "313",
     "sha": "f71b776442b35a42d6b7c9de3374570e9391305e",
     "deployedBuild": "",
@@ -5682,7 +5682,7 @@
     "testIds": [
       "apps/api/src/dashboard/money-position.integration.test.ts"
     ],
-    "evidenceUri": "apps/api/src/dashboard/money-position.integration.test.ts",
+    "evidenceUri": "_docs/closure-32/discovery/wave39-s15.md",
     "pr": "313",
     "sha": "f71b776442b35a42d6b7c9de3374570e9391305e",
     "deployedBuild": "",
@@ -5711,7 +5711,7 @@
     "testIds": [
       "apps/api/src/dashboard/money-position.integration.test.ts"
     ],
-    "evidenceUri": "apps/api/src/dashboard/money-position.integration.test.ts",
+    "evidenceUri": "_docs/closure-32/discovery/wave39-s15.md",
     "pr": "313",
     "sha": "f71b776442b35a42d6b7c9de3374570e9391305e",
     "deployedBuild": "",
@@ -5795,7 +5795,7 @@
       "apps/api/src/financial-intelligence/command-center.integration.test.ts",
       "platform/test/fi-metrics-detectors.test.ts"
     ],
-    "evidenceUri": "apps/api/src/financial-intelligence/command-center.integration.test.ts",
+    "evidenceUri": "_docs/closure-32/discovery/wave39-s15.md",
     "pr": "97",
     "sha": "e6ff3dc542fc6dcbea61dd31fd9ac2bdc8e4f29e",
     "deployedBuild": "",
@@ -6067,7 +6067,7 @@
     "testIds": [
       "apps/api/src/invoices/e29-invoice-engine.integration.test.ts"
     ],
-    "evidenceUri": "apps/api/src/invoices/e29-invoice-engine.integration.test.ts",
+    "evidenceUri": "_docs/closure-32/discovery/wave39-s15.md",
     "pr": "97",
     "sha": "e6ff3dc542fc6dcbea61dd31fd9ac2bdc8e4f29e",
     "deployedBuild": "",
@@ -6287,7 +6287,7 @@
       "apps/api/src/expenses/expenses-proof-storage-quota.node.test.ts",
       "apps/api/src/financial-intelligence/v43-clinic-integrity.integration.test.ts"
     ],
-    "evidenceUri": "apps/api/src/reports/branch-scope.integration.test.ts",
+    "evidenceUri": "_docs/closure-32/discovery/wave39-s15.md",
     "pr": "302",
     "sha": "f985fd40c80f2e8736c8e70ced7ea804e62875bb",
     "deployedBuild": "",
@@ -6345,7 +6345,7 @@
       "apps/api/src/reports/rp04-ar-aging.integration.test.ts",
       "apps/api/src/financial-intelligence/v43-clinic-integrity.integration.test.ts"
     ],
-    "evidenceUri": "apps/api/src/reports/e49-reporting-integrity.integration.test.ts",
+    "evidenceUri": "_docs/closure-32/discovery/wave39-s15.md",
     "pr": "97",
     "sha": "e6ff3dc542fc6dcbea61dd31fd9ac2bdc8e4f29e",
     "deployedBuild": "",
@@ -6779,7 +6779,7 @@
     "testIds": [
       "platform/test/fi-metrics-detectors.test.ts"
     ],
-    "evidenceUri": "platform/test/fi-metrics-detectors.test.ts",
+    "evidenceUri": "_docs/closure-32/discovery/wave39-s15.md",
     "pr": "69",
     "sha": "2d73df501f0d4d39c579e74fb41e279a660ccfee",
     "deployedBuild": "",
@@ -6998,7 +6998,7 @@
       "platform/test/fi-action-center.test.ts",
       "platform/test/v51-automation-governance.test.ts"
     ],
-    "evidenceUri": "platform/test/fi-action-center.test.ts",
+    "evidenceUri": "_docs/closure-32/discovery/wave39-s15.md",
     "pr": "69",
     "sha": "2d73df501f0d4d39c579e74fb41e279a660ccfee",
     "deployedBuild": "",
@@ -7028,7 +7028,7 @@
       "platform/test/v51-automation-governance.test.ts",
       "platform/test/fi-action-center.test.ts"
     ],
-    "evidenceUri": "platform/test/v51-automation-governance.test.ts",
+    "evidenceUri": "_docs/closure-32/discovery/wave39-s15.md",
     "pr": "69",
     "sha": "2d73df501f0d4d39c579e74fb41e279a660ccfee",
     "deployedBuild": "",
@@ -7058,7 +7058,7 @@
       "platform/test/fi-action-center.test.ts",
       "apps/api/src/financial-intelligence/command-center.integration.test.ts"
     ],
-    "evidenceUri": "platform/test/fi-action-center.test.ts",
+    "evidenceUri": "_docs/closure-32/discovery/wave39-s15.md",
     "pr": "69",
     "sha": "2d73df501f0d4d39c579e74fb41e279a660ccfee",
     "deployedBuild": "",
@@ -7089,7 +7089,7 @@
       "platform/test/fi-metrics-detectors.test.ts",
       "platform/test/fi-action-center.test.ts"
     ],
-    "evidenceUri": "apps/api/src/financial-intelligence/command-center.integration.test.ts",
+    "evidenceUri": "_docs/closure-32/discovery/wave39-s15.md",
     "pr": "97",
     "sha": "e6ff3dc542fc6dcbea61dd31fd9ac2bdc8e4f29e",
     "deployedBuild": "",
@@ -7120,7 +7120,7 @@
       "platform/test/v51-automation-governance.test.ts",
       "apps/api/src/financial-intelligence/command-center.integration.test.ts"
     ],
-    "evidenceUri": "platform/test/fi-action-center.test.ts",
+    "evidenceUri": "_docs/closure-32/discovery/wave39-s15.md",
     "pr": "69",
     "sha": "2d73df501f0d4d39c579e74fb41e279a660ccfee",
     "deployedBuild": "",
@@ -7150,7 +7150,7 @@
       "platform/test/fi-action-center.test.ts",
       "platform/test/v51-automation-governance.test.ts"
     ],
-    "evidenceUri": "platform/test/fi-action-center.test.ts",
+    "evidenceUri": "_docs/closure-32/discovery/wave39-s15.md",
     "pr": "69",
     "sha": "2d73df501f0d4d39c579e74fb41e279a660ccfee",
     "deployedBuild": "",

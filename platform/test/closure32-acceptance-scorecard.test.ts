@@ -433,16 +433,7 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
     assert.equal(row.section, row.id.slice(0, 3), `${row.id} advanced section`);
     assert.ok(typeof row.evidenceUri === "string" && row.evidenceUri.trim().length > 0, `${row.id} evidenceUri`);
     assert.ok(!row.evidenceUri.startsWith("/") && !row.evidenceUri.includes(".."), `${row.id} evidenceUri is repo-relative`);
-    // S15 rows backed by clinic code name the merged sibling-repo test file as evidenceUri
-    // (the wave-39 JSON provided it). That file lives in mshall/kiorly-clinic, which is not
-    // checked out in this workspace; accept it only when it is one of the row's recorded testIds.
-    // Every other advanced row's evidenceUri must resolve to an in-tree file.
-    if (!existsSync(join(REPO_ROOT, row.evidenceUri))) {
-      assert.ok(
-        row.section === "S15" && row.repoPath.includes("mshall/kiorly-clinic") && row.testIds.includes(row.evidenceUri),
-        `${row.id} evidence file exists in-tree or is a recorded sibling-clinic testId: ${row.evidenceUri}`,
-      );
-    }
+    assert.ok(existsSync(join(REPO_ROOT, row.evidenceUri)), `${row.id} evidence file exists: ${row.evidenceUri}`);
     if (row.section === "S29") {
       // S29 is documentation-only evidence authored on the swarm branch in this evidence pass.
       // No integration PR / merge SHA exists yet; the integrator records them at merge. Fabricating
@@ -468,8 +459,7 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
   // R038, R042, R044 and R045 list the real test files their recorded CI runs executed (the pure
   // CI-step rows R033/R034/R035/R039/R040/R041 carry no testIds); documentation rows carry no testIds.
   // Sibling-repo testIds live outside this workspace, so only evidenceUri is checked for on-disk
-  // existence above (S15's clinic-backed evidenceUri names one of its own recorded sibling testIds);
-  // the S26 test file and the workspace E19 reference-engine test are in-tree.
+  // existence above; the S26 test file and the workspace E19 reference-engine test are in-tree.
   const testsBacked = advanced.filter((row: any) => row.testIds.length > 0);
   assert.deepEqual(
     testsBacked.map((row: any) => row.id),
@@ -479,25 +469,7 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
     let expectedEvidenceUri = "_docs/closure-32/PROGRESS_LEDGER_2026-12-17.md";
     if (row.section === "S14") expectedEvidenceUri = "_docs/closure-32/CLOSURE32_STATUS.md";
     else if (row.section === "S05") expectedEvidenceUri = "_docs/closure-32/discovery/wave39-s05.md";
-    else if (row.section === "S15") {
-      const s15Evidence: Record<string, string> = {
-        "S15-R003": "apps/api/src/dashboard/money-position.integration.test.ts",
-        "S15-R018": "apps/api/src/dashboard/money-position.integration.test.ts",
-        "S15-R019": "apps/api/src/dashboard/money-position.integration.test.ts",
-        "S15-R022": "apps/api/src/financial-intelligence/command-center.integration.test.ts",
-        "S15-R032": "apps/api/src/invoices/e29-invoice-engine.integration.test.ts",
-        "S15-R040": "apps/api/src/reports/branch-scope.integration.test.ts",
-        "S15-R042": "apps/api/src/reports/e49-reporting-integrity.integration.test.ts",
-        "S15-R058": "platform/test/fi-metrics-detectors.test.ts",
-        "S15-R066": "platform/test/fi-action-center.test.ts",
-        "S15-R067": "platform/test/v51-automation-governance.test.ts",
-        "S15-R068": "platform/test/fi-action-center.test.ts",
-        "S15-R069": "apps/api/src/financial-intelligence/command-center.integration.test.ts",
-        "S15-R070": "platform/test/fi-action-center.test.ts",
-        "S15-R071": "platform/test/fi-action-center.test.ts",
-      };
-      expectedEvidenceUri = s15Evidence[row.id];
-    }
+    else if (row.section === "S15") expectedEvidenceUri = "_docs/closure-32/discovery/wave39-s15.md";
     else if (row.section === "S16") expectedEvidenceUri = "_docs/closure-32/CLOSURE32_STATUS.md";
     else if (row.id === "S26-R008") expectedEvidenceUri = "_docs/handbook/12_Decisions_Index.md";
     else if (row.id === "S26-R020") expectedEvidenceUri = "platform/traceability/engine-product-map.json";
