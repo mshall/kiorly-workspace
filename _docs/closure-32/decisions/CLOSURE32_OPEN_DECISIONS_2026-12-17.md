@@ -1,16 +1,20 @@
 # KIORLY_CLOSURE_32 — Consolidated Open Decisions Register
 
-**Date:** 17 Dec 2026 (Asia/Dubai) · **Status of this register:** compiled, not approved
+**Date:** 17 Dec 2026 (Asia/Dubai) · **Status of this register:** compiled; 1 of 92 approved (D-01)
 **Scope:** every human / founder / product-owner / DPO / security-lead / clinical / finance decision that blocks a KIORLY_CLOSURE_32 manifest row or a risk, extracted from the 32 discovery baselines, the five round 42–48 deliverables and `PROGRESS_LEDGER_2026-12-17.md`.
-**None of the decisions below is approved.** Every row is `OPEN`. No owner, founder, DPO or reviewer has signed any option; "Proposed" only quotes a recommendation the source document itself makes. Where the source states no options or recommendation, the row says so rather than inventing one.
+**One decision is approved: D-01 — adopted by the founder on 2026-12-18 via the Action Items tab (approved 17:09:25Z).** The remaining 91 rows are `OPEN`. No owner, founder, DPO or reviewer has signed any option; "Proposed" only quotes a recommendation the source document itself makes. Where the source states no options or recommendation, the row says so rather than inventing one.
 **Manifest effect:** none. All 2,101 manifest rows remain `NOT_STARTED`; no row, result, evidence field or denominator was changed by compiling this register.
+
+## 0.1 Founder decision log (newest first)
+
+- **2026-12-18 — D-01 APPROVED (founder, via the Action Items tab at 17:09:25Z).** Adopt the PROPOSED S02 existential risk register as the baseline risk record (approve v0.1 then v1.0). No note was attached. This is the first recorded decision; the manifest row states are unchanged (S02 rows remain NOT_STARTED until evidence is independently verified).
 
 ## 0. How to read this register
 
 - **Source key:** paths are relative to `_docs/closure-32/`. `Sxx baseline:N` = `discovery/Sxx_*_2026-12-17.md` line N; `S02 risk register:N` = `deliverables/S02_EXISTENTIAL_RISK_REGISTER_2026-12-17.md`; `S12 data-use matrix:N` / `S22 permission matrix:N` = the matching deliverable; `ledger:N` = `PROGRESS_LEDGER_2026-12-17.md`; `S01:N` = `discovery/S01_PRODUCT_INVENTORY_2026-12-17.md`. Baseline line numbers are from the frozen worktree base `2cbca7d2`.
 - **What belongs here:** decisions only a human role can make (founder, product owner, DPO/counsel, security lead, clinical/finance lead, second super admin). Engineering implementation tasks are excluded. Where a source only says an owner ruling/decision is needed, the row records that and its source; no answer is invented.
 - **Accountable decider:** the role the source proposes or names. A proposed role is not an appointment (S02: "TO BE APPOINTED").
-- **Status:** `OPEN` on every row. This register makes no decision itself.
+- **Status:** `OPEN` except **D-01 (APPROVED 2026-12-18, founder, via Action Items)**. This register makes no decision itself.
 - **Recommendation / options:** only shown where the source states them; source recommendations are prefixed **Proposed (source)**. `No options/recommendation stated in source` means exactly that.
 - **Urgency** is the compiler's classification from the gate the source states, not an owner-approved priority: **blocks release** = needed before the related manifest rows can pass / a closure or release claim can be made (owner sign-off, adjudication, register adoption, policy code cannot supply); **blocks pilot** = needed before the 90-day controlled pilot, real enrollment, live operations or real-data processing; **later** = can wait until after those gates (cleanup, retirement, secondary policy).
 - **Merged ≠ verified:** where the ledger records a merged fix that post-dates a baseline (e.g. S07 `PHOTO_USE` enforcement at ledger:65; S19 i18n flags default OFF per ledger §4; S22 KX-PT-L4 redaction), the row notes it; a merged fix is not a decision, is not deployed/tested evidence and closes no row.
@@ -25,7 +29,7 @@
 | blocks release | 76 | Gate on manifest rows passing / a closure or release claim |
 | blocks pilot | 11 | Gate on the controlled pilot, real enrollment, live operations or real-data processing |
 | later | 5 | Can wait until after the release/pilot gates |
-| **Total** | **92** | **All OPEN; none approved** |
+| **Total** | **92** | **91 OPEN; 1 APPROVED (D-01)** |
 
 ### 1.2 Counts by section
 
@@ -90,13 +94,13 @@
 - **D-84** Define 'paying customer' (first-100 checkpoint) and 'active paying institution' (later 300 checkpoint) + maturity window, and author the executive decision-memo template; never present 100/300 as achieved unless evidenced — *Founder, blocks release*
 - **D-86** Approve the capability verdict register: exactly one of KEEP/SIMPLIFY/FIX/TEST/DEFER/RETIRE_WITH_REVIEW per capability, with four separate verdict columns (engineering ready / AWS TEST verified / controlled pilot eligible / commercial launch proven); a green engineering result cannot imply the latter two — *Founder / product owner, blocks release*
 
-## 2. The register (all rows OPEN — none approved)
+## 2. The register (91 OPEN; D-01 APPROVED 2026-12-18)
 
 ### S02 — Existential risk register (owner, thresholds, test sink) (8 decisions)
 
 | ID | Decision (question) | Why it is needed / manifest rows | Options / trade-off → proposed recommendation | Accountable decider | Urgency | Status | Source |
 |---|---|---|---|---|---|---|---|
-| **D-01** | Adopt the PROPOSED S02 existential risk register as the baseline risk record (approve v0.1 then v1.0) | S02-R001–R027 all NOT_STARTED; register is PROPOSED and unreconciled with the manifest (G-12). | No alternative stated. **Proposed (source):** owner review + founder sign-off; update manifest currentBehavior/evidence only after independent verification. | Founder / CEO | blocks release | OPEN | S02 risk register:76-85, 504, 573; ledger:249 |
+| **D-01** | Adopt the PROPOSED S02 existential risk register as the baseline risk record (approve v0.1 then v1.0) | S02-R001–R027 all NOT_STARTED; register is PROPOSED and unreconciled with the manifest (G-12). | No alternative stated. **Proposed (source):** owner review + founder sign-off; update manifest currentBehavior/evidence only after independent verification. | Founder / CEO | blocks release | APPROVED 2026-12-18 (founder, via Action Items) | S02 risk register:76-85, 504, 573; ledger:249 |
 | **D-02** | Appoint a named accountable owner for each of XR-01…XR-10 | 0/10 owners appointed (every row TO BE APPOINTED); S02-R001 owned-risks requirement not met (G-01, NA-01). | No alternative stated. **Proposed (source):** founder appoints one named human per XR; each accepts in a signed revision. | Founder / CEO | blocks release | OPEN | S02 risk register:81, 493, 514 |
 | **D-03** | Ratify or replace the proposed probability, impact and trigger thresholds (with minimum samples) for XR-01…XR-10 | S02-R002–R012, R014–R023; all thresholds are proposed goals, uncalibrated (G-11; Summary matrix B). | Ratify or replace; **Proposed (source):** each risk owner + founder record rationale and approve register v0.1. | Each appointed risk owner + Founder | blocks release | OPEN | S02 risk register:82, 190-205, 503, 515 |
 | **D-04** | Confirm internal test-sink ownership and the no-real-paging rule for S02 drills | S02-R024–R027; no S02 alert route/sink exists (G-03); the only alerting precedent (Pay SNS topic) has 0 subscribers. | No alternative stated. **Proposed (source):** repo-local/CI JSONL test sink only; explicitly do not enable the dormant SNS topic; zero outbound to any real destination. | Founder + Engineering lead | blocks release | OPEN | S02 risk register:83, 495 |
