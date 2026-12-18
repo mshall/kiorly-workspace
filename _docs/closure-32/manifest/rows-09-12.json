@@ -33,7 +33,7 @@
     "title": "Radiology scope: standalone center",
     "requirement": "Cover department and standalone center — standalone center scope.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged mshall/kiorly-radiology main `5be89e08ea96a3c1053814be1802572511bfe212`, PR #39; code and tests tree identical to `0d91719f` PR #38 apart from `AGENTS.md` links. Recorded green CI push run 50191164517 at that sha, job 154788580214 `test` (Orthanc, ClamAV and browser required): vertical-framework 71/71, radiology-domain 47/47, edge-gateway 7/7, interop-fhir 6/6, radiology-adapters 39/39, test:arch 35 pass / 3 skipped of 38, radiology-api 479 tests / 477 pass / 0 fail / 2 skipped (pg_dump backup/restore, Arabic TrueType PDF font); `npm run e2e:stack` 25/25 checks passed. These tests are in that run's log and were not executed in this workspace). `packages/radiology-domain/src/manifest.ts:14` declares `INDEPENDENT_ORGANIZATION` (standalone centre) alongside `INTEGRATED_DEPARTMENT`; `apps/api/src/setup.ts:36` provisions the organisation structure. `apps/api/test/depth-k2-scope-downtime-amend.e2e.test.ts:22` builds an `INDEPENDENT_ORGANIZATION` centre and an `INTEGRATED_DEPARTMENT` department side by side, runs the same `fullFlow` (claims referral, books, creates exam, screens, schedules on equipment, starts, acquires, ingests a study, QC, reports, signs) on both, then reads back `listExams` for each and asserts each sees only its own exam and that the other organisation cannot read/share the report or issue image access. `apps/api/test/modes.e2e.test.ts:17` runs the full clinical flow in all four operating modes (standalone and integrated, connected and disconnected); `apps/api/test/ris.e2e.test.ts:291` asserts tenant and department read-model scope (another tenant sees zero exams; a user restricted to another department is refused DEPARTMENT_FORBIDDEN). No hospital-only dependency is needed for the standalone tenant: the same API, tables, permission checks and workflow run without a parent hospital.",
     "persona": "Radiology department manager, radiographer, reporting radiologist, patient and finance owner",
     "capability": "Radiology workflow, study management and imaging cost transparency",
     "channel": "Provider web (radiology worklist/reporting), patient share link, finance cost view",
@@ -44,14 +44,18 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic radiology data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Radiology scope: standalone center\" and record observed behavior.",
     "acceptanceAssertion": "A synthetic standalone imaging-center tenant with no parent hospital can create and read back the same radiology workflow record without a hospital-only dependency.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/depth-k2-scope-downtime-amend.e2e.test.ts",
+      "apps/api/test/modes.e2e.test.ts",
+      "apps/api/test/ris.e2e.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "39",
+    "sha": "5be89e08ea96a3c1053814be1802572511bfe212",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve signed studies and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Radiology scope: standalone center\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: the standalone and integrated flows are synthetic local-PostgreSQL tests, not hosted; the 'no parent hospital' property is shown by independent-organization provisioning and the same flow rather than by a negative parent-link assertion; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S09-R003",
@@ -60,7 +64,7 @@
     "title": "Integrate existing RIS/PACS contracts",
     "requirement": "Integrate existing RIS/PACS contracts where supported.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged mshall/kiorly-radiology main `5be89e08ea96a3c1053814be1802572511bfe212`, PR #39; code and tests tree identical to `0d91719f` PR #38 apart from `AGENTS.md` links. Recorded green CI push run 50191164517 at that sha, job 154788580214 `test` (Orthanc, ClamAV and browser required): vertical-framework 71/71, radiology-domain 47/47, edge-gateway 7/7, interop-fhir 6/6, radiology-adapters 39/39, test:arch 35 pass / 3 skipped of 38, radiology-api 479 tests / 477 pass / 0 fail / 2 skipped (pg_dump backup/restore, Arabic TrueType PDF font); `npm run e2e:stack` 25/25 checks passed. These tests are in that run's log and were not executed in this workspace). The vendor-neutral PACS port `packages/radiology-domain/src/pacs.ts` declares the capability list (`supports`; absence means NOT supported, never assumed) and a DICOMweb (PS3.18) adapter implements it in `packages/adapters/src/dicomweb.ts` (`DicomWebClient`/`DicomWebPacsAdapter`, QIDO-RS/WADO-RS/STOW-RS). `packages/adapters/test/dicomweb-orthanc.test.ts` runs the adapter against a real local Orthanc container (CI ran with `KX_REQUIRE_ORTHANC=1`): connect/auth (:38), STOW-RS store/duplicate/QIDO-RS by accession/WADO-RS byte-identical with MATCHED and PATIENT_MISMATCH reconcile (:44), SR/PDF attach-back (:68), PACS_AUTH (:101), PACS_UNAVAILABLE/PACS_TIMEOUT hard deadline (:109), 503/400/non-DICOM-JSON mapping (:129), TLS/mTLS (:141), config/SSRF (:169); `packages/adapters/test/adapters.test.ts` covers the simulator/Orthanc adapter; `apps/api/test/pacs-managed-archive.e2e.test.ts` and `apps/api/test/pacs-drive.e2e.test.ts` configure tenant DICOMweb PACS on real Orthanc containers and link studies. Unsupported/unavailable paths are explicit, never invented success: `unmatchedStudies` returns `{supported:false, studies:[]}` for a shared archive or an adapter without `findStudiesByDate` (`pacs-integration.ts:250`; `study-reconciliation.e2e.test.ts:75`), `studyLink.live` returns `{ok:false, code:'PACS_NOT_IN_ARCHIVE'|'PACS_UNAVAILABLE'}` (`pacs-integration.ts:147`), PACS errors are PACS_CONFIG/PACS_UNAVAILABLE/PACS_TIMEOUT/PACS_AUTH/PACS_TLS/PACS_REJECTED, unsupported SOP classes and unknown AE titles are refused per association context (`packages/adapters/test/dicom-listener.test.ts:42`), and provider E45 failure returns stable PROVIDER_ERROR rather than an empty success (`provider-wiring.e2e.test.ts:48`).",
     "persona": "Radiology department manager, radiographer, reporting radiologist, patient and finance owner",
     "capability": "Radiology workflow, study management and imaging cost transparency",
     "channel": "Provider web (radiology worklist/reporting), patient share link, finance cost view",
@@ -71,14 +75,21 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic radiology data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Integrate existing RIS/PACS contracts\" and record observed behavior.",
     "acceptanceAssertion": "For a supported existing RIS/PACS contract, an adapter with contract tests runs against a sandbox/simulator; an unsupported contract returns an explicit unavailable state and never an invented success.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "packages/adapters/test/dicomweb-orthanc.test.ts",
+      "packages/adapters/test/adapters.test.ts",
+      "apps/api/test/pacs-managed-archive.e2e.test.ts",
+      "apps/api/test/pacs-drive.e2e.test.ts",
+      "apps/api/test/study-reconciliation.e2e.test.ts",
+      "apps/api/test/provider-wiring.e2e.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "39",
+    "sha": "5be89e08ea96a3c1053814be1802572511bfe212",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve signed studies and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Integrate existing RIS/PACS contracts\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification, vendor interoperability validation and owner review pending. Residuals: Orthanc is the only real archive contacted (local sandbox containers), no commercial/vendor RIS/PACS is validated and every integration is recorded NOT_VALIDATED; 'contract tests' means the adapter tests against real Orthanc and the simulator, not a vendor-signed contract suite; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S09-R004",
@@ -87,7 +98,7 @@
     "title": "Integrate DICOM",
     "requirement": "Integrate DICOM where supported.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged mshall/kiorly-radiology main `5be89e08ea96a3c1053814be1802572511bfe212`, PR #39; code and tests tree identical to `0d91719f` PR #38 apart from `AGENTS.md` links. Recorded green CI push run 50191164517 at that sha, job 154788580214 `test` (Orthanc, ClamAV and browser required): vertical-framework 71/71, radiology-domain 47/47, edge-gateway 7/7, interop-fhir 6/6, radiology-adapters 39/39, test:arch 35 pass / 3 skipped of 38, radiology-api 479 tests / 477 pass / 0 fail / 2 skipped (pg_dump backup/restore, Arabic TrueType PDF font); `npm run e2e:stack` 25/25 checks passed. These tests are in that run's log and were not executed in this workspace). DICOM objects are encoded/decoded in `packages/adapters/src/dicom.ts`, sent/received over DICOMweb (`dicomweb.ts`, QIDO/WADO/STOW), a C-STORE listener (`dicom-listener.ts`), MWL/MPPS (`mwl-mpps.ts`) and RDSR (`rdsr.ts`). Synthetic DICOM from a sandbox is received and matched to the order: `apps/api/test/pacs-managed-archive.e2e.test.ts:70` (real Orthanc archive + S3 managed containers in CI) sends synthetic CT instances by a real DICOM C-STORE from the modality Orthanc, runs `pacsIndexTick`, asserts one exam linked (`study_refs` UID/accession, state IMAGES_RECEIVED), viewer/proxy metadata retrieval and encrypted bucket ciphertext; :110 manual upload of a real DICOM file links the exam under the file's own UIDs and a repeat is a duplicate; :124 a duplicate study is linked once/counted once and emits one event; :136 a study with another Patient ID is held STUDY_HOLD, never linked or viewable, audited; :170 SR attach-back. `apps/api/test/pacs-drive.e2e.test.ts:209` exercises STOW-RS/QIDO/WADO/SR attach-back against real Orthanc; `packages/adapters/test/dicomweb-orthanc.test.ts:44,68` assert byte-identical WADO-RS retrieval and reconcile MATCHED/PATIENT_MISMATCH. Unsupported DICOM operations return explicit unavailable state: `pacs.ts` capability absence is reported as unsupported (`unmatchedStudies` `{supported:false}`, `study-reconciliation.e2e.test.ts:75`), `studyLink.live` returns explicit codes, and `packages/adapters/test/dicom-listener.test.ts:42` refuses unknown calling AE, wrong called AE and unsupported SOP classes per presentation context; `dicom-mwl.test.ts` refuses invalid AE/modality.",
     "persona": "Radiology department manager, radiographer, reporting radiologist, patient and finance owner",
     "capability": "Radiology workflow, study management and imaging cost transparency",
     "channel": "Provider web (radiology worklist/reporting), patient share link, finance cost view",
@@ -98,14 +109,21 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic radiology data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Integrate DICOM\" and record observed behavior.",
     "acceptanceAssertion": "Synthetic DICOM study/series objects from a sandbox are received and matched to the correct order; unsupported DICOM operations return explicit unavailable state.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/pacs-managed-archive.e2e.test.ts",
+      "apps/api/test/pacs-drive.e2e.test.ts",
+      "apps/api/test/study-reconciliation.e2e.test.ts",
+      "packages/adapters/test/dicomweb-orthanc.test.ts",
+      "packages/adapters/test/dicom-listener.test.ts",
+      "packages/adapters/test/dicom-mwl.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "39",
+    "sha": "5be89e08ea96a3c1053814be1802572511bfe212",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve signed studies and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Integrate DICOM\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification, vendor modality/PACS validation and owner review pending. Residuals: synthetic DICOM and local Orthanc containers only; no real modality or commercial PACS/PACS vendor contract is tested; the codec is Explicit-VR Little-Endian only and unsupported transfer syntaxes/SOP classes are refused (unavailable) rather than supported; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S09-R005",
@@ -114,7 +132,7 @@
     "title": "Integrate modality worklists",
     "requirement": "Integrate modality worklists where supported.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged mshall/kiorly-radiology main `5be89e08ea96a3c1053814be1802572511bfe212`, PR #39; code and tests tree identical to `0d91719f` PR #38 apart from `AGENTS.md` links. Recorded green CI push run 50191164517 at that sha, job 154788580214 `test` (Orthanc, ClamAV and browser required): vertical-framework 71/71, radiology-domain 47/47, edge-gateway 7/7, interop-fhir 6/6, radiology-adapters 39/39, test:arch 35 pass / 3 skipped of 38, radiology-api 479 tests / 477 pass / 0 fail / 2 skipped (pg_dump backup/restore, Arabic TrueType PDF font); `npm run e2e:stack` 25/25 checks passed. These tests are in that run's log and were not executed in this workspace). `apps/api/src/ris.ts:344 modalityWorklist` returns the scheduled procedure steps (accession, modality, scheduled start, patient, procedure, deterministic Study UID, DICOM Part-10 worklist item bytes) for examinations in state SCHEDULED_ON_EQUIPMENT on a machine for a date; `apps/api/test/ris.e2e.test.ts:169` schedules a synthetic order on the CT, asserts AE title is required (AE_TITLE_REQUIRED), sets the AE title, queries the worklist and gets one item with the scheduled accession and a stable Study UID, then exercises MPPS N-CREATE/N-SET (NEEDS_HUMAN_START, REPLAYED, APPLIED, IGNORED_STATE, MPPS_INVALID, NOT_FOUND) and asserts MPPS never starts an examination. `packages/adapters/test/dicom-mwl.test.ts` asserts the worklist item carries scheduled step (SCHEDULED), station AE, accession, Study UID and refuses bad AE title/modality; `packages/adapters/test/dicom-listener.test.ts:48` C-FIND returns one pending item then success, :75 real DICOM over TCP from Orthanc C-FIND reaches the gateway; `packages/adapters/test/dicomweb-orthanc.test.ts:219` a real C-FIND (Orthanc SCU to Orthanc worklist SCP) returns the generated item and an unscheduled accession returns nothing. Unsupported/disabled worklist support is explicit: `gatewayBridge` refuses to start while `radiology.edge_gateway` is off (EDGE_GATEWAY_OFF, `dicom-listener.test.ts:90`; the flag is launch-locked OFF by default in the manifest), unknown calling AE / unsupported SOP classes are refused per context (:42), an unmapped machine gets no items, and the API refuses reception FORBIDDEN.",
     "persona": "Radiology department manager, radiographer, reporting radiologist, patient and finance owner",
     "capability": "Radiology workflow, study management and imaging cost transparency",
     "channel": "Provider web (radiology worklist/reporting), patient share link, finance cost view",
@@ -125,14 +143,19 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic radiology data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Integrate modality worklists\" and record observed behavior.",
     "acceptanceAssertion": "A sandbox modality worklist query returns scheduled procedure steps for a synthetic order; unsupported worklist support shows explicit unavailable state.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/ris.e2e.test.ts",
+      "packages/adapters/test/dicom-mwl.test.ts",
+      "packages/adapters/test/dicom-listener.test.ts",
+      "packages/adapters/test/dicomweb-orthanc.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "39",
+    "sha": "5be89e08ea96a3c1053814be1802572511bfe212",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve signed studies and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Integrate modality worklists\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification, real modality hardware validation and owner review pending. Residuals: synthetic order and local Orthanc/simulated SCU only; the edge gateway listener is launch-locked OFF (`radiology.edge_gateway`, needs a modality validation record); 'unsupported worklist support' is shown by the gateway refusing to start when off, association refusal of unknown AEs/SOP classes and an unmapped machine receiving no items, not by one dedicated error code; no real modality is connected; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S09-R006",
@@ -141,7 +164,7 @@
     "title": "Trace referral",
     "requirement": "Trace referral.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged mshall/kiorly-radiology main `5be89e08ea96a3c1053814be1802572511bfe212`, PR #39; code and tests tree identical to `0d91719f` PR #38 apart from `AGENTS.md` links. Recorded green CI push run 50191164517 at that sha, job 154788580214 `test` (Orthanc, ClamAV and browser required): vertical-framework 71/71, radiology-domain 47/47, edge-gateway 7/7, interop-fhir 6/6, radiology-adapters 39/39, test:arch 35 pass / 3 skipped of 38, radiology-api 479 tests / 477 pass / 0 fail / 2 skipped (pg_dump backup/restore, Arabic TrueType PDF font); `npm run e2e:stack` 25/25 checks passed. These tests are in that run's log and were not executed in this workspace). Referral identity is carried through the chain: `bookings.referral_id`/`referral_item_id` and `exams.referral_id`/`referral_item_id` are written by `apps/api/src/clinical.ts:192,269`, reports join exams and carry `referral_id` (`apps/api/src/ris.ts:57`), and the whole referral record persists `status.history`/audit entries with actor (`by`) and `at` (`packages/radiology-domain/src/referral.ts`, `packages/radiology-domain/src/state-machine.ts`). `apps/api/src/referrer.ts derive()` rebuilds a referral timeline from the referral record, the booking (SCHEDULED at `starts_at`), the examination (SEEN) and each released report version (releaseResult with signedAt); `apps/api/test/referrer-portal.e2e.test.ts:12` issues a referrer portal link for the referral id after consent, opens it before release and asserts state SEEN, `scheduledFor` set and no results, then releases the report and asserts state RESULT_RELEASED with `results[0].resultRef` equal to the report id and the released document opens; `apps/api/test/web-referrer.e2e.test.ts` opens a referrer link in a browser and opens the released report; `apps/api/test/referral-intake-flow.e2e.test.ts` covers accepted intake referral with local referral id, booking and exam creation and late cancellation; `apps/api/test/depth-k2-scope-downtime-amend.e2e.test.ts:22` runs the referral-to-report flow end to end. `referrerView` returns the current state and timeline entries with timestamps (`packages/vertical-framework/src/referrals.ts:61`).",
     "persona": "Radiology department manager, radiographer, reporting radiologist, patient and finance owner",
     "capability": "Radiology workflow, study management and imaging cost transparency",
     "channel": "Provider web (radiology worklist/reporting), patient share link, finance cost view",
@@ -152,14 +175,19 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic radiology data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Trace referral\" and record observed behavior.",
     "acceptanceAssertion": "A synthetic referral is traceable by identifier through referral, scheduling, examination and report, with actor/timestamps persisted and current state visible.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/referrer-portal.e2e.test.ts",
+      "apps/api/test/referral-intake-flow.e2e.test.ts",
+      "apps/api/test/web-referrer.e2e.test.ts",
+      "apps/api/test/depth-k2-scope-downtime-amend.e2e.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "39",
+    "sha": "5be89e08ea96a3c1053814be1802572511bfe212",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve signed studies and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Trace referral\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: the referrer-facing timeline projection carries state and timestamp only (it hides the actor and staff note); actors are persisted on the referral record/audit, booking/exam history and report seal, and the derived KVF timeline labels transitions 'by: radiology' (system), with no single aggregate trace endpoint by referral id returning all four stages' actors; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S09-R007",
@@ -168,7 +196,7 @@
     "title": "Trace machine/resource scheduling",
     "requirement": "Trace machine/resource scheduling.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged mshall/kiorly-radiology main `5be89e08ea96a3c1053814be1802572511bfe212`, PR #39; code and tests tree identical to `0d91719f` PR #38 apart from `AGENTS.md` links. Recorded green CI push run 50191164517 at that sha, job 154788580214 `test` (Orthanc, ClamAV and browser required): vertical-framework 71/71, radiology-domain 47/47, edge-gateway 7/7, interop-fhir 6/6, radiology-adapters 39/39, test:arch 35 pass / 3 skipped of 38, radiology-api 479 tests / 477 pass / 0 fail / 2 skipped (pg_dump backup/restore, Arabic TrueType PDF font); `npm run e2e:stack` 25/25 checks passed. These tests are in that run's log and were not executed in this workspace). A scheduled examination is persisted against a machine: `scheduleOnEquipment` writes `exams.equipment_id` and an active `equipment_slots` row; the database exclusion constraint and turnaround buffer enforce conflicts. `apps/api/test/scheduling-invariants.e2e.test.ts:24` fires eight parallel requests for one machine/time and asserts exactly one wins and the rest are SLOT_UNAVAILABLE; :30 turnaround gap enforced before/after and under race; :39 seeded random load on two machines (150 attempts) never double-uses a machine or violates turnaround; `apps/api/test/room-conflict.e2e.test.ts:22` two machines in one room conflict (ROOM_UNAVAILABLE/ROOM_CONFLICT), :39 parallel room race one winner, stored room slots never overlap; `apps/api/test/schedule.e2e.test.ts:20` reads the day schedule over HTTP `/v1/schedule` with a second authorised session (reception token of the same tenant), sees the seeded bookings ordered by start, no patient identifier, other day empty and another organisation sees none; `apps/api/test/web-schedule.e2e.test.ts:38` opens the browser Schedule tab for an integrated department tenant and sees the seeded bookings in the day grid; `apps/api/test/depth-k2-scope-downtime-amend.e2e.test.ts:37` covers equipment breakdown and moving the booking to a second machine; `apps/api/test/resilience.e2e.test.ts:18,53,70` cover concurrency, breakdown and exam return to RESCHEDULE_REQUIRED. `apps/api/test/modes.e2e.test.ts:73` shows department-scoped scheduling under one hospital organisation.",
     "persona": "Radiology department manager, radiographer, reporting radiologist, patient and finance owner",
     "capability": "Radiology workflow, study management and imaging cost transparency",
     "channel": "Provider web (radiology worklist/reporting), patient share link, finance cost view",
@@ -179,14 +207,20 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic radiology data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Trace machine/resource scheduling\" and record observed behavior.",
     "acceptanceAssertion": "A synthetic examination scheduled to a room/machine resource is persisted with conflict detection and visible from a second authorized session.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/scheduling-invariants.e2e.test.ts",
+      "apps/api/test/room-conflict.e2e.test.ts",
+      "apps/api/test/schedule.e2e.test.ts",
+      "apps/api/test/web-schedule.e2e.test.ts",
+      "apps/api/test/depth-k2-scope-downtime-amend.e2e.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "39",
+    "sha": "5be89e08ea96a3c1053814be1802572511bfe212",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve signed studies and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Trace machine/resource scheduling\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: 'visible from a second authorised session' is proven by a separate authorised HTTP request/token reading `/v1/schedule` (and a browser Schedule-tab test), not by two concurrent live browser sessions; the schedule intentionally shows no patient details; synthetic local Postgres/browser only, no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S09-R008",
@@ -195,7 +229,7 @@
     "title": "Trace examination",
     "requirement": "Trace examination.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged mshall/kiorly-radiology main `5be89e08ea96a3c1053814be1802572511bfe212`, PR #39; code and tests tree identical to `0d91719f` PR #38 apart from `AGENTS.md` links. Recorded green CI push run 50191164517 at that sha, job 154788580214 `test` (Orthanc, ClamAV and browser required): vertical-framework 71/71, radiology-domain 47/47, edge-gateway 7/7, interop-fhir 6/6, radiology-adapters 39/39, test:arch 35 pass / 3 skipped of 38, radiology-api 479 tests / 477 pass / 0 fail / 2 skipped (pg_dump backup/restore, Arabic TrueType PDF font); `npm run e2e:stack` 25/25 checks passed. These tests are in that run's log and were not executed in this workspace). `apps/api/src/clinical.ts createExam` creates an examination against its booking/referral order and asserts the patient matches; `exams` stores state, state_version, applied_keys and history (`apps/api/migrations/001_init.sql:73-79`), and every transition persists state plus history (event, actor, at) through `transitionRow` (`apps/api/src/db.ts:67-76`) using the exam state machine (`packages/radiology-domain/src/machines.ts`). Read-back: `apps/api/src/ris.ts:501 examDetail` returns state, identityConfirmed, screening, equipmentId, patient, booking (referralId/start/end), report state/version, study, charge and payment; `apps/api/test/ris.e2e.test.ts:169` reads `examDetail` state ACQUIRED after MPPS completes an examination; `apps/api/test/worklist-ux.e2e.test.ts:21` reads the technician worklist (INCOMPLETE, TRANSFER_FAILED, STUDY_HOLD) over HTTP and asserts patient name, booked time and status; `apps/api/test/depth-k2-scope-downtime-amend.e2e.test.ts:22` reads back the created exams; `apps/api/test/web-ris.e2e.test.ts:98` runs the pre-exam browser flow (ID checked, radiologist safety screening, placed on booked machine, started) and `web-schedule.e2e.test.ts:38` the Radiologist tab after a draft flow; `apps/api/src/analytics.ts:68-69` reads `exams.history` timestamps.",
     "persona": "Radiology department manager, radiographer, reporting radiologist, patient and finance owner",
     "capability": "Radiology workflow, study management and imaging cost transparency",
     "channel": "Provider web (radiology worklist/reporting), patient share link, finance cost view",
@@ -206,14 +240,19 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic radiology data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Trace examination\" and record observed behavior.",
     "acceptanceAssertion": "A synthetic examination record is created against its order, persisted with status/history, and read back after refresh.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/ris.e2e.test.ts",
+      "apps/api/test/worklist-ux.e2e.test.ts",
+      "apps/api/test/web-ris.e2e.test.ts",
+      "apps/api/test/depth-k2-scope-downtime-amend.e2e.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "39",
+    "sha": "5be89e08ea96a3c1053814be1802572511bfe212",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve signed studies and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Trace examination\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: `exams.history` is persisted with actor/timestamp and consumed by analytics, but `examDetail` does not return the history array (read-back is status/current fields via fresh API reads, worklists and browser workspaces); no literal browser page-reload test; synthetic only, no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S09-R009",
@@ -222,7 +261,7 @@
     "title": "Trace study matching",
     "requirement": "Trace study matching.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged mshall/kiorly-radiology main `5be89e08ea96a3c1053814be1802572511bfe212`, PR #39; code and tests tree identical to `0d91719f` PR #38 apart from `AGENTS.md` links. Recorded green CI push run 50191164517 at that sha, job 154788580214 `test` (Orthanc, ClamAV and browser required): vertical-framework 71/71, radiology-domain 47/47, edge-gateway 7/7, interop-fhir 6/6, radiology-adapters 39/39, test:arch 35 pass / 3 skipped of 38, radiology-api 479 tests / 477 pass / 0 fail / 2 skipped (pg_dump backup/restore, Arabic TrueType PDF font); `npm run e2e:stack` 25/25 checks passed. These tests are in that run's log and were not executed in this workspace). Incoming studies are matched by identifier: `apps/api/src/clinical.ts ingestStudy` for the simulated PACS, and `apps/api/src/pacs-integration.ts:162 syncStudy` / `syncCore` pulls by accession (`findStudiesByAccession`), reconciles accession+patient (`reconcileStudy` -> MATCHED/PATIENT_MISMATCH/ACCESSION_UNKNOWN/DUPLICATE_STUDY), persists a `study_refs` row (org_id, exam_id, study_instance_uid, accession, instance_count, reconciliation) and moves the exam to IMAGES_RECEIVED on MATCHED (or STUDY_HOLD otherwise). `apps/api/test/pacs-managed-archive.e2e.test.ts:70` (real Orthanc+S3 containers in CI) receives a synthetic CT by C-STORE, runs the background index and asserts the exam linked, `study_refs` persisted and `studyLink` returns the Study UID, reconciliation MATCHED and live instance count 2; `apps/api/test/study-reconciliation.e2e.test.ts:29` shows a PATIENT_MISMATCH hold listed as PATIENT_MISMATCH with candidates patientMatches=false and, after the archive is corrected, syncStudy -> MATCHED/IMAGES_RECEIVED; `apps/api/test/pacs-drive.e2e.test.ts:209` syncStudy MATCHED on real Orthanc and `studyLink` live read-back; `apps/api/test/pacs-managed-archive.e2e.test.ts:124` duplicate linked once. The matched link is shown by `studyLink` (`pacs-integration.ts:147`) and `examDetail.study` (`ris.ts:508,514` returns instanceCount/reconciliation); `apps/web/public/integrations.js:90-96` renders the `/study` and `/pacs/sync` responses in the study panel.",
     "persona": "Radiology department manager, radiographer, reporting radiologist, patient and finance owner",
     "capability": "Radiology workflow, study management and imaging cost transparency",
     "channel": "Provider web (radiology worklist/reporting), patient share link, finance cost view",
@@ -233,14 +272,19 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic radiology data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Trace study matching\" and record observed behavior.",
     "acceptanceAssertion": "An incoming synthetic study is matched to the correct order/patient by identifier; the matched link is persisted and shown.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/pacs-managed-archive.e2e.test.ts",
+      "apps/api/test/study-reconciliation.e2e.test.ts",
+      "apps/api/test/pacs-drive.e2e.test.ts",
+      "apps/api/test/ris.e2e.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "39",
+    "sha": "5be89e08ea96a3c1053814be1802572511bfe212",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve signed studies and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Trace study matching\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification, vendor archive validation and owner review pending. Residuals: matching relies on accession + the centre-local patient key as DICOM PatientID; real archive contact is only the local Orthanc containers; 'shown' is the API study-link/exam-detail fields and the integrations study panel (no browser assertion of the study JSON); no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S09-R010",
@@ -276,7 +320,7 @@
     "title": "Trace interpretation",
     "requirement": "Trace interpretation.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged mshall/kiorly-radiology main `5be89e08ea96a3c1053814be1802572511bfe212`, PR #39; code and tests tree identical to `0d91719f` PR #38 apart from `AGENTS.md` links. Recorded green CI push run 50191164517 at that sha, job 154788580214 `test` (Orthanc, ClamAV and browser required): vertical-framework 71/71, radiology-domain 47/47, edge-gateway 7/7, interop-fhir 6/6, radiology-adapters 39/39, test:arch 35 pass / 3 skipped of 38, radiology-api 479 tests / 477 pass / 0 fail / 2 skipped (pg_dump backup/restore, Arabic TrueType PDF font); `npm run e2e:stack` 25/25 checks passed. These tests are in that run's log and were not executed in this workspace). The radiologist's interpretation is the report version: `packages/radiology-domain/src/reporting.ts` (createReport, saveDraft, submitForReview, signReport with a verified human radiologist, revision) and `apps/api/src/clinical.ts:506 assignReport`, `:521 saveReportDraft`, `:541 submitReportForReview`, `:545 signReportApi`, `:623 getReport`. `apps/api/test/structured-reporting.e2e.test.ts:23` saves a draft with the radiographic content and a coded assessment, signs it, reads `report_versions.data` back and asserts the saved content/structured assessment and the seal hash; `apps/api/test/depth-k2-scope-downtime-amend.e2e.test.ts:67` saves a draft, signs, releases and calls `getReport` asserting versions [[1,SUPERSEDED],[2,RELEASED]] with findable content; `apps/api/test/ris.e2e.test.ts:74` seals the released report and reads the sealed document; `apps/api/test/web-ris.e2e.test.ts:73` records the interpretation through the browser report editor (template, save, sign, release, sealed document). It is linked to the study/report: `reports.exam_id` and `exams.patient_key`/study refs; `getReport` returns examId, modality, currentVersion and versions with state and seal; `examDetail.report` shows the report state/version; status persists in `report_versions.state`.",
     "persona": "Radiology department manager, radiographer, reporting radiologist, patient and finance owner",
     "capability": "Radiology workflow, study management and imaging cost transparency",
     "channel": "Provider web (radiology worklist/reporting), patient share link, finance cost view",
@@ -287,14 +331,19 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic radiology data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Trace interpretation\" and record observed behavior.",
     "acceptanceAssertion": "A radiologist can record interpretation for a synthetic study, read it back, and see it linked to the study/report with status persisted.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/structured-reporting.e2e.test.ts",
+      "apps/api/test/depth-k2-scope-downtime-amend.e2e.test.ts",
+      "apps/api/test/web-ris.e2e.test.ts",
+      "apps/api/test/ris.e2e.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "39",
+    "sha": "5be89e08ea96a3c1053814be1802572511bfe212",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve signed studies and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Trace interpretation\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: there is no separate 'interpretation' entity — the interpretation is the report draft/signed version linked by exam_id; signing uses synthetic verified credentials in local tests; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S09-R012",
@@ -303,7 +352,7 @@
     "title": "Trace report templates",
     "requirement": "Trace templates.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged mshall/kiorly-radiology main `5be89e08ea96a3c1053814be1802572511bfe212`, PR #39; code and tests tree identical to `0d91719f` PR #38 apart from `AGENTS.md` links. Recorded green CI push run 50191164517 at that sha, job 154788580214 `test` (Orthanc, ClamAV and browser required): vertical-framework 71/71, radiology-domain 47/47, edge-gateway 7/7, interop-fhir 6/6, radiology-adapters 39/39, test:arch 35 pass / 3 skipped of 38, radiology-api 479 tests / 477 pass / 0 fail / 2 skipped (pg_dump backup/restore, Arabic TrueType PDF font); `npm run e2e:stack` 25/25 checks passed. These tests are in that run's log and were not executed in this workspace). `apps/api/src/ris.ts:70 createTemplate` stores per-centre, versioned radiology report templates (modality, language, technique/findings/impression, active flag); `:90 applyTemplate` checks the report is an open DRAFT, the template is active and the modality matches, copies the template content into the report version and persists it via `saveVersion` (with TEMPLATE_APPLIED audit); `:85 listTemplates` lists active templates for the tenant. `apps/api/test/ris.e2e.test.ts:19` creates a CT template, rejects reception FORBIDDEN and invalid modality, builds a draft, calls `applyTemplate` and asserts the returned content is the template's findings ('Normal.'), rejects a wrong-modality template (TEMPLATE_MODALITY_MISMATCH), a different radiologist (NOT_ASSIGNED_RADIOLOGIST), an inactive template (NOT_FOUND), and asserts tenant isolation; it then signs the report — signReport's non-empty-content check reads the persisted applied content, proving it persisted. `apps/api/test/web-ris.e2e.test.ts:73` selects the server template in the browser Reporting tab, asserts the editor is filled with the template text, saves, signs and releases; `:163` creates a template through the admin screen; `apps/api/test/web-schedule.e2e.test.ts:38` selects `tplGeneral` and reads the layout text back.",
     "persona": "Radiology department manager, radiographer, reporting radiologist, patient and finance owner",
     "capability": "Radiology workflow, study management and imaging cost transparency",
     "channel": "Provider web (radiology worklist/reporting), patient share link, finance cost view",
@@ -314,14 +363,18 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic radiology data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Trace report templates\" and record observed behavior.",
     "acceptanceAssertion": "A radiology report template can be selected and applied to a synthetic interpretation; applied template/content persists and is readable.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/ris.e2e.test.ts",
+      "apps/api/test/web-ris.e2e.test.ts",
+      "apps/api/test/web-schedule.e2e.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "39",
+    "sha": "5be89e08ea96a3c1053814be1802572511bfe212",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve signed studies and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Trace report templates\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: the applied content is read back through the apply response, the persisted draft that signReport/getReport read, and the browser editor — no dedicated read-back assertion immediately after applyTemplate; template content is the centre's own synthetic text; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S09-R013",
@@ -357,7 +410,7 @@
     "title": "Trace second review",
     "requirement": "Trace second review.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged mshall/kiorly-radiology main `5be89e08ea96a3c1053814be1802572511bfe212`, PR #39; code and tests tree identical to `0d91719f` PR #38 apart from `AGENTS.md` links. Recorded green CI push run 50191164517 at that sha, job 154788580214 `test` (Orthanc, ClamAV and browser required): vertical-framework 71/71, radiology-domain 47/47, edge-gateway 7/7, interop-fhir 6/6, radiology-adapters 39/39, test:arch 35 pass / 3 skipped of 38, radiology-api 479 tests / 477 pass / 0 fail / 2 skipped (pg_dump backup/restore, Arabic TrueType PDF font); `npm run e2e:stack` 25/25 checks passed. These tests are in that run's log and were not executed in this workspace). Second review is the peer-review flow in `apps/api/src/ris.ts:119 reviewReport`: it requires the `radiology.sign` permission and a RADIOLOGIST, refuses self review (SELF_REVIEW_FORBIDDEN), requires a comment on RETURNED (REASON_REQUIRED), inserts a `report_peer_reviews` row (report_id, version_no, reviewer, decision, comment) and on RETURNED moves the report version back to DRAFT via the state machine; `:136 peerReviewQueue` lists IN_REVIEW reports of other radiologists. `apps/api/test/ris.e2e.test.ts:43` sets `peerReviewRequired`, drafts and submits, asserts sign blocked PEER_REVIEW_REQUIRED, the other radiologist's queue has the report and the author's queue is empty, self-review SELF_REVIEW_FORBIDDEN, reception FORBIDDEN, RETURNED without comment REASON_REQUIRED, RETURNED with a comment ('measure the lesion') leaves state DRAFT while the content stays, a second submit and APPROVED leave IN_REVIEW, and sign then succeeds; `apps/api/src/clinical.ts:554` sign gate reads the persisted APPROVED review by another reviewer; `packages/radiology-domain/test/domain.test.ts:265` covers peer-review policy enforcement in the report machine. The original report version remains in `report_versions` with its content (returned goes back to draft for editing, never deleted).",
     "persona": "Radiology department manager, radiographer, reporting radiologist, patient and finance owner",
     "capability": "Radiology workflow, study management and imaging cost transparency",
     "channel": "Provider web (radiology worklist/reporting), patient share link, finance cost view",
@@ -368,14 +421,17 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic radiology data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Trace second review\" and record observed behavior.",
     "acceptanceAssertion": "A synthetic study can be sent for second review; reviewer, decision/comment and status persist while the original report remains visible.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/ris.e2e.test.ts",
+      "packages/radiology-domain/test/domain.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "39",
+    "sha": "5be89e08ea96a3c1053814be1802572511bfe212",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve signed studies and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Trace second review\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: reviewer/decision/comment are persisted in `report_peer_reviews` and the APPROVED row gates signing, but no API/UI read model returns the stored reviewer/decision/comment (the test asserts the state transitions, queue, 403s and validation, not a read-back of the comment); the original report content stays in report_versions and getReport but is not re-asserted in the peer-review test; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S09-R015",
@@ -384,7 +440,7 @@
     "title": "Trace addendum",
     "requirement": "Trace addendum.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged mshall/kiorly-radiology main `5be89e08ea96a3c1053814be1802572511bfe212`, PR #39; code and tests tree identical to `0d91719f` PR #38 apart from `AGENTS.md` links. Recorded green CI push run 50191164517 at that sha, job 154788580214 `test` (Orthanc, ClamAV and browser required): vertical-framework 71/71, radiology-domain 47/47, edge-gateway 7/7, interop-fhir 6/6, radiology-adapters 39/39, test:arch 35 pass / 3 skipped of 38, radiology-api 479 tests / 477 pass / 0 fail / 2 skipped (pg_dump backup/restore, Arabic TrueType PDF font); `npm run e2e:stack` 25/25 checks passed. These tests are in that run's log and were not executed in this workspace). Addenda are stored as new report versions in `packages/radiology-domain/src/reporting.ts:75-88 startRevision`: only SIGNED/RELEASED reports may be revised, a reason is required, and `next` gets versionNo+1, kind ADDENDUM, supersedesVersionNo=previous, the copied content and a cleared seal while the original object is returned unchanged; `applySignedRevision` only supersedes AMENDMENT versions, so an addendum leaves the prior signed/released version in force and sealed. `apps/api/src/clinical.ts:612 amendReportApi(kind)` accepts 'ADDENDUM' and persists the new version in `report_versions` via `saveVersion` (route `POST /v1/reports/:id/amend`, `apps/api/src/http.ts:152`). `packages/radiology-domain/test/domain.test.ts:275` ('report amendment creates a new version, preserves the original, supersedes only when the amendment is signed; addendum keeps the original') creates a released v1, starts an ADDENDUM and asserts the new version is created and `applySignedRevision` leaves the original RELEASED. The HTTP amendment path is exercised end to end in `apps/api/test/resilience.e2e.test.ts:187` (v1 kept as SUPERSEDED with original content, v2 RELEASED) and `apps/api/test/ris.e2e.test.ts:74` (sealed document, original verification code SUPERSEDED, v2 versionNo 2); `getReport` returns every version with content/state/seal.",
     "persona": "Radiology department manager, radiographer, reporting radiologist, patient and finance owner",
     "capability": "Radiology workflow, study management and imaging cost transparency",
     "channel": "Provider web (radiology worklist/reporting), patient share link, finance cost view",
@@ -395,14 +451,18 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic radiology data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Trace addendum\" and record observed behavior.",
     "acceptanceAssertion": "An addendum to a signed synthetic report is stored as a new version while the prior signed version remains retrievable and unchanged.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "packages/radiology-domain/test/domain.test.ts",
+      "apps/api/test/resilience.e2e.test.ts",
+      "apps/api/test/ris.e2e.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "39",
+    "sha": "5be89e08ea96a3c1053814be1802572511bfe212",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve signed studies and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Trace addendum\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: ADDENDUM is covered by the domain test while the HTTP/browser end-to-end revision tests exercise AMENDMENT (same `amendReportApi`/`startRevision` path); no dedicated HTTP addendum test; the prior signed version stays retrievable via `getReport` with its seal; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S09-R016",
@@ -438,7 +498,7 @@
     "title": "Trace controlled sharing",
     "requirement": "Trace controlled sharing.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged mshall/kiorly-radiology main `5be89e08ea96a3c1053814be1802572511bfe212`, PR #39; code and tests tree identical to `0d91719f` PR #38 apart from `AGENTS.md` links. Recorded green CI push run 50191164517 at that sha, job 154788580214 `test` (Orthanc, ClamAV and browser required): vertical-framework 71/71, radiology-domain 47/47, edge-gateway 7/7, interop-fhir 6/6, radiology-adapters 39/39, test:arch 35 pass / 3 skipped of 38, radiology-api 479 tests / 477 pass / 0 fail / 2 skipped (pg_dump backup/restore, Arabic TrueType PDF font); `npm run e2e:stack` 25/25 checks passed. These tests are in that run's log and were not executed in this workspace). Controlled sharing is implemented in `apps/api/src/ris.ts:196-245`: `createShare`/`patientShare` require a released report, a recognised audience and consent basis (third party limited to patient request/portal/legal requirement), record who consented and an expiry of 1–168 hours; only a SHA-256 token hash is stored; `openShare` denies unknown, revoked or expired links with the same NOT_FOUND and, when valid, increments `access_count`/`last_access_at` and writes a `SHARE_OPENED` audit row; `revokeShare` sets `revoked_at` and audits `SHARE_REVOKED`; `listShares` never returns the token; `createShare` writes `REPORT_SHARED`. `apps/api/test/ris.e2e.test.ts:109` asserts unreleased share refused, consent basis/consentBy required, THIRD_PARTY limited, expiry 999 INVALID_EXPIRY, reception FORBIDDEN, REFERRER share opens JSON and HTML, `listShares` shows access_count 2 and no token, unknown token NOT_FOUND, revoke then open NOT_FOUND, an expired token NOT_FOUND, audit contains SHARE_OPENED and REPORT_SHARED, patient self-service only for own report and another patient NOT_FOUND/radiologist FORBIDDEN. `apps/api/test/depth-k2-scope-downtime-amend.e2e.test.ts:67` covers expiry and patient revocation with uniform NOT_FOUND and version-following; `:112` asserts image access is short-lived (300 s), bound to one study and one user, expired refused and audited; `apps/api/test/web-ris.e2e.test.ts:73` creates and withdraws a share in the browser and the public shared page stops serving; `apps/api/test/referral-intake-flow.e2e.test.ts` covers consent-revocation revocation of shares to others.",
     "persona": "Radiology department manager, radiographer, reporting radiologist, patient and finance owner",
     "capability": "Radiology workflow, study management and imaging cost transparency",
     "channel": "Provider web (radiology worklist/reporting), patient share link, finance cost view",
@@ -449,14 +509,18 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic radiology data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Trace controlled sharing\" and record observed behavior.",
     "acceptanceAssertion": "Sharing a synthetic study/report issues a scoped, expiring, revocable access grant; unauthorized or expired access is denied and logged.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/ris.e2e.test.ts",
+      "apps/api/test/depth-k2-scope-downtime-amend.e2e.test.ts",
+      "apps/api/test/web-ris.e2e.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "39",
+    "sha": "5be89e08ea96a3c1053814be1802572511bfe212",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve signed studies and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Trace controlled sharing\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: a denied/expired/revoked open returns uniform NOT_FOUND and is not itself written as an audit row (the access trail is access_count/last_access_at plus SHARE_OPENED for served opens and REPORT_SHARED/SHARE_REVOKED for lifecycle); expiry bounds fixed at 1–168 h; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S09-R018",
@@ -465,7 +529,7 @@
     "title": "Hold mismatches for authorized resolution",
     "requirement": "Hold mismatches for authorized resolution.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged mshall/kiorly-radiology main `5be89e08ea96a3c1053814be1802572511bfe212`, PR #39; code and tests tree identical to `0d91719f` PR #38 apart from `AGENTS.md` links. Recorded green CI push run 50191164517 at that sha, job 154788580214 `test` (Orthanc, ClamAV and browser required): vertical-framework 71/71, radiology-domain 47/47, edge-gateway 7/7, interop-fhir 6/6, radiology-adapters 39/39, test:arch 35 pass / 3 skipped of 38, radiology-api 479 tests / 477 pass / 0 fail / 2 skipped (pg_dump backup/restore, Arabic TrueType PDF font); `npm run e2e:stack` 25/25 checks passed. These tests are in that run's log and were not executed in this workspace). Mismatched studies are held for authorised resolution: `apps/api/src/pacs-integration.ts:210 heldStudies` lists examinations in STUDY_HOLD with the recorded outcome/reason, `:216 studyCandidates` shows each archive study's patient match/rejected flag, `:230 rejectStudy` requires `radiology.acquire` and a reason (>=3 chars), marks the study REJECTED in `study_refs` (never matched again), releases the hold and audits `STUDY_REJECTED` with actor and reason; `syncCore` sets STUDY_HOLD on mismatch and only a fresh MATCHED reconciliation releases it, never a manual force-accept. `apps/api/test/study-reconciliation.e2e.test.ts:29` shows a held study listed with outcome PATIENT_MISMATCH and candidates patientMatches=false, sync with the unchanged archive stays STUDY_HOLD, then after the archive patient is corrected syncStudy returns MATCHED/IMAGES_RECEIVED; :42 asserts rejectStudy requires a reason, reception is FORBIDDEN, the technician's set-aside returns NO_STUDY_YET/state ACQUIRED, re-ingesting the rejected study is STUDY_REJECTED_FOR_EXAM, it can never be set aside twice, a second mismatch holds again, and two `STUDY_REJECTED` audit rows exist; :63 three parallel set-asides leave exactly one winner; `apps/api/test/pacs-managed-archive.e2e.test.ts:136` a wrong-Patient-ID study is held, never linked or viewable, and audited STUDY_RECONCILIATION_FAILED.",
     "persona": "Radiology department manager, radiographer, reporting radiologist, patient and finance owner",
     "capability": "Radiology workflow, study management and imaging cost transparency",
     "channel": "Provider web (radiology worklist/reporting), patient share link, finance cost view",
@@ -476,14 +540,17 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic radiology data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Hold mismatches for authorized resolution\" and record observed behavior.",
     "acceptanceAssertion": "A synthetic mismatched study is held, cannot be auto-released, and only an authorized role can resolve it with persisted actor and reason.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/study-reconciliation.e2e.test.ts",
+      "apps/api/test/pacs-managed-archive.e2e.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "39",
+    "sha": "5be89e08ea96a3c1053814be1802572511bfe212",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve signed studies and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Hold mismatches for authorized resolution\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: release from hold happens only by re-sync when the archive matches (or set-aside with reason), not by manual accept; the authorised role is `radiology.acquire` (reception denied); the reason/actor are persisted in the `STUDY_REJECTED` audit detail (hashed study UID), not on `study_refs`; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S09-R019",
@@ -573,7 +640,7 @@
     "title": "Test revoked sharing",
     "requirement": "Test revoked sharing.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged mshall/kiorly-radiology main `5be89e08ea96a3c1053814be1802572511bfe212`, PR #39; code and tests tree identical to `0d91719f` PR #38 apart from `AGENTS.md` links. Recorded green CI push run 50191164517 at that sha, job 154788580214 `test` (Orthanc, ClamAV and browser required): vertical-framework 71/71, radiology-domain 47/47, edge-gateway 7/7, interop-fhir 6/6, radiology-adapters 39/39, test:arch 35 pass / 3 skipped of 38, radiology-api 479 tests / 477 pass / 0 fail / 2 skipped (pg_dump backup/restore, Arabic TrueType PDF font); `npm run e2e:stack` 25/25 checks passed. These tests are in that run's log and were not executed in this workspace). Revocation: `apps/api/src/ris.ts:224 revokeShare` sets `revoked_at` on the share and writes a `SHARE_REVOKED` audit row (patient may revoke only their own share; staff need `radiology.release`); `openShare` (`:236-245`) refuses a revoked, expired or unknown link with the same NOT_FOUND and never serves content. `apps/api/test/ris.e2e.test.ts:109` revokes a share and asserts the previously issued token is NOT_FOUND, that a different patient cannot revoke another patient's share, and that access audit rows exist; `apps/api/test/depth-k2-scope-downtime-amend.e2e.test.ts:67` creates a share, revokes it as the patient, asserts openShare NOT_FOUND, and asserts another patient cannot revoke it; `apps/api/test/web-ris.e2e.test.ts:73` withdraws the share in the browser and asserts the public shared page then shows an error, not the report; `apps/api/test/referral-intake-flow.e2e.test.ts:67` delivers a PatientConsentRevoked event and asserts shares to others (REFERRER, THIRD_PARTY) get `revoked_at` while the patient's own access stays, plus referrer portal links revoked; `apps/api/test/ris.e2e.test.ts:109` also covers expired links and the access trail.",
     "persona": "Radiology department manager, radiographer, reporting radiologist, patient and finance owner",
     "capability": "Radiology workflow, study management and imaging cost transparency",
     "channel": "Provider web (radiology worklist/reporting), patient share link, finance cost view",
@@ -584,14 +651,19 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic radiology data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Test revoked sharing\" and record observed behavior.",
     "acceptanceAssertion": "After revoking a synthetic share, the previously issued link and all supported surfaces deny access; the revocation is audited.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/ris.e2e.test.ts",
+      "apps/api/test/depth-k2-scope-downtime-amend.e2e.test.ts",
+      "apps/api/test/web-ris.e2e.test.ts",
+      "apps/api/test/referral-intake-flow.e2e.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "39",
+    "sha": "5be89e08ea96a3c1053814be1802572511bfe212",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve signed studies and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Test revoked sharing\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: the `SHARE_REVOKED` audit row is written by `revokeShare` but no test asserts it (tests assert denial of the revoked link, access_count and SHARE_OPENED/REPORT_SHARED); 'all supported surfaces' covers the public share API + shared page and consent-revocation share rows, while the patient's own access deliberately remains; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S09-R023",
@@ -627,7 +699,7 @@
     "title": "Preserve prior signed versions",
     "requirement": "Preserve prior signed versions.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged mshall/kiorly-radiology main `5be89e08ea96a3c1053814be1802572511bfe212`, PR #39; code and tests tree identical to `0d91719f` PR #38 apart from `AGENTS.md` links. Recorded green CI push run 50191164517 at that sha, job 154788580214 `test` (Orthanc, ClamAV and browser required): vertical-framework 71/71, radiology-domain 47/47, edge-gateway 7/7, interop-fhir 6/6, radiology-adapters 39/39, test:arch 35 pass / 3 skipped of 38, radiology-api 479 tests / 477 pass / 0 fail / 2 skipped (pg_dump backup/restore, Arabic TrueType PDF font); `npm run e2e:stack` 25/25 checks passed. These tests are in that run's log and were not executed in this workspace). Signed report versions are immutable and preserved: `packages/radiology-domain/src/reporting.ts` seals each signed version with `{contentHash, signedBy, signedAt}` and `verifySeal`; `startRevision` creates versionNo+1 without mutating the original, and `applySignedRevision` only flips an AMENDMENT's original to SUPERSEDED while keeping its data/seal; `saveDraft` refuses any non-DRAFT version (SIGNED_IMMUTABLE); `report_versions` rows are stored per version (`apps/api/src/clinical.ts saveVersion`) and `getReport` returns every version with content, state and seal. `apps/api/test/resilience.e2e.test.ts:187` signs and releases v1, amends and releases v2, and asserts patientReports moves to v2 only after release and `getReport` versions are [[1,SUPERSEDED],[2,RELEASED]] with v1 content still the original wording; `apps/api/test/deep-k2...:67` asserts [1,SUPERSEDED],[2,RELEASED] with original content kept and the old link serving v2 only after release; `apps/api/test/ris.e2e.test.ts:74` verifies the old public verification code becomes SUPERSEDED, v2 is versionNo 2 AMENDMENT and the stored v1 remains; `packages/radiology-domain/test/v5-amend-report.test.ts` asserts `verifySeal(v1after)` is true after the amendment and share serves v2; `packages/radiology-domain/test/v5-enterprise-radiology-depth.test.ts` asserts the approved original seal is preserved. `apps/api/test/depth-k2-scope-downtime-amend.e2e.test.ts:67` also asserts `SHARE_OPENED` audit rows name the version served.",
     "persona": "Radiology department manager, radiographer, reporting radiologist, patient and finance owner",
     "capability": "Radiology workflow, study management and imaging cost transparency",
     "channel": "Provider web (radiology worklist/reporting), patient share link, finance cost view",
@@ -638,14 +710,20 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic radiology data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Preserve prior signed versions\" and record observed behavior.",
     "acceptanceAssertion": "After signing and later amending a synthetic report, the prior signed version remains retrievable with its signature/author/timestamp and only a new version is added.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/resilience.e2e.test.ts",
+      "apps/api/test/ris.e2e.test.ts",
+      "apps/api/test/depth-k2-scope-downtime-amend.e2e.test.ts",
+      "packages/radiology-domain/test/v5-amend-report.test.ts",
+      "packages/radiology-domain/test/v5-enterprise-radiology-depth.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "39",
+    "sha": "5be89e08ea96a3c1053814be1802572511bfe212",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve signed studies and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Preserve prior signed versions\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: getReport returns the seal (contentHash/signedBy/signedAt) for v1, but the e2e tests assert v1 state/content and verifySeal rather than printing signedBy/signedAt on v1 directly; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S09-R025",
@@ -681,7 +759,7 @@
     "title": "Separate reporting costs",
     "requirement": "Separate reporting cost from management, storage, archive retrieval, egress and external PACS costs.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged mshall/kiorly-radiology main `5be89e08ea96a3c1053814be1802572511bfe212`, PR #39; code and tests tree identical to `0d91719f` PR #38 apart from `AGENTS.md` links. Recorded green CI push run 50191164517 at that sha, job 154788580214 `test` (Orthanc, ClamAV and browser required): vertical-framework 71/71, radiology-domain 47/47, edge-gateway 7/7, interop-fhir 6/6, radiology-adapters 39/39, test:arch 35 pass / 3 skipped of 38, radiology-api 479 tests / 477 pass / 0 fail / 2 skipped (pg_dump backup/restore, Arabic TrueType PDF font); `npm run e2e:stack` 25/25 checks passed. These tests are in that run's log and were not executed in this workspace). Reporting cost is exposed as its own labelled cost field: `apps/api/src/cost-inputs.ts:1-21` validates the centre's own per-modality `readingFeeMinor` (plus equipment/downtime rates; no built-in values, unset = unknown never zero); `apps/api/src/finance-intelligence.ts:129 financeProfitability` returns per-group (examination/branch/payer) rows with `revenueMinor`, `consumableCostMinor`, `marginMinor`, `readingFeeMinor` (fee per examination counted once per examination, `:144-151`), `equipmentCostMinor` and `contributionMinor`, together with `from`/`to` period, `currency`, `basis` and `truncated`; reading fees are left null until the centre sets a rate. `apps/api/test/finance-intelligence.e2e.test.ts:86` asserts readingFeeMinor/equipmentCostMinor/contributionMinor are null before configuration, then sets `cost_inputs {readingFeeMinor:{default:500}, equipmentCostMinor:{default:700}}` and asserts every profitability row has `readingFeeMinor === 500 × examinations` and `equipmentCostMinor === 700 × examinations`. The finance UI (`apps/web/public/ris-ui.js profitCard`, labels `plReading` 'reading fees') shows the reading fee as its own line beside consumables/equipment/contribution and has a rates form; `apps/api/test/fi-integrity.e2e.test.ts:70` confirms the FI direct-cost metric stays partial because reading fees/equipment are not recorded there (separate from consumables).",
     "persona": "Radiology department manager, radiographer, reporting radiologist, patient and finance owner",
     "capability": "Radiology workflow, study management and imaging cost transparency",
     "channel": "Provider web (radiology worklist/reporting), patient share link, finance cost view",
@@ -692,14 +770,17 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic radiology data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Separate reporting costs\" and record observed behavior.",
     "acceptanceAssertion": "Radiology cost reporting shows reporting cost as its own category, separate from the other five categories, with source and period.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/finance-intelligence.e2e.test.ts",
+      "apps/api/test/fi-integrity.e2e.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "39",
+    "sha": "5be89e08ea96a3c1053814be1802572511bfe212",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve signed studies and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Separate reporting costs\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: 'reporting cost' here is only the centre-set per-examination reading fee (no fuller staff/reporting cost breakdown); management, storage, archive retrieval, egress and external PACS categories do not exist (R025/R027–R030), so separation is proven from consumables/equipment and from the FI direct-cost metric, not from five present sibling categories; period/source are returned by the API and shown in the finance UI but the e2e asserts the fee arithmetic/null; no browser assertion of profitCard; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S09-R027",
@@ -816,7 +897,7 @@
     "title": "Support approved existing PACS",
     "requirement": "Support approved existing PACS.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged mshall/kiorly-radiology main `5be89e08ea96a3c1053814be1802572511bfe212`, PR #39; code and tests tree identical to `0d91719f` PR #38 apart from `AGENTS.md` links. Recorded green CI push run 50191164517 at that sha, job 154788580214 `test` (Orthanc, ClamAV and browser required): vertical-framework 71/71, radiology-domain 47/47, edge-gateway 7/7, interop-fhir 6/6, radiology-adapters 39/39, test:arch 35 pass / 3 skipped of 38, radiology-api 479 tests / 477 pass / 0 fail / 2 skipped (pg_dump backup/restore, Arabic TrueType PDF font); `npm run e2e:stack` 25/25 checks passed. These tests are in that run's log and were not executed in this workspace). Existing PACS support is per-tenant DICOMweb, gated by an operator allow-list: `apps/api/src/main.ts:43` builds the PACS policy with `allowedHosts` from `RM_PACS_ALLOWED_HOSTS` (plus `managedArchives` binding); `packages/adapters/src/dicomweb.ts:56 validatePacsConfig` rejects a host not on the deployment allow-list with PACS_CONFIG (`:67`), enforces HTTPS/TLS, SSRF address rules, secret-reference auth and managed-archive tenancy. `packages/adapters/test/dicomweb-orthanc.test.ts:169` asserts config validation and SSRF guard including `allowedHosts:['pacs.example']` rejecting `https://pacs.other/` (allow-list); `:188` and `apps/api/test/pacs-managed-archive.e2e.test.ts:163` assert the deployment's managed archive can be used only by its bound organisation and another organisation is refused. A synthetic tenant configures an existing PACS and gets health + read-back: `apps/api/test/pacs-drive.e2e.test.ts:209` (real Orthanc container in CI) stores secrets by reference, `setPacsConnection` enabled, reads `getPacsConnection` (write-only secrets, lastTest), `testPacsConnection` returns `{ok:true}`, links a modality-sent study (`syncStudy` MATCHED) and `studyLink` returns the live read-back `{ok:true, instanceCount:2}`, then viewer launch/proxy; `apps/api/test/pacs-managed-archive.e2e.test.ts:70` does the same on the managed archive; `apps/api/src/pacs-integration.ts:147 studyLink` exposes `live` and `viewerConfigured`, `:288 viewerLaunch` fails closed with VIEWER_NOT_CONFIGURED.",
     "persona": "Radiology department manager, radiographer, reporting radiologist, patient and finance owner",
     "capability": "Radiology workflow, study management and imaging cost transparency",
     "channel": "Provider web (radiology worklist/reporting), patient share link, finance cost view",
@@ -827,14 +908,18 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic radiology data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Support approved existing PACS\" and record observed behavior.",
     "acceptanceAssertion": "An allowlisted approved existing PACS can be configured for a synthetic tenant with health/read-back shown; a non-approved PACS is rejected or explicitly unavailable.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "packages/adapters/test/dicomweb-orthanc.test.ts",
+      "apps/api/test/pacs-drive.e2e.test.ts",
+      "apps/api/test/pacs-managed-archive.e2e.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "39",
+    "sha": "5be89e08ea96a3c1053814be1802572511bfe212",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve signed studies and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Support approved existing PACS\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification, vendor approval/interoperability validation and owner review pending. Residuals: 'approved' is the deployment's host allow-list (`RM_PACS_ALLOWED_HOSTS`) and managed-archive binding, not a vendor-approved PACS register or recorded vendor validation (README/manifest say every integration is NOT_VALIDATED); the real-Orthanc configure/health/read-back e2e runs on loopback without `allowedHosts` set, so the exact allowlist+configure combination is covered by validation code + unit rejection test + e2e pieces rather than one test; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S09-R032",
@@ -897,7 +982,7 @@
     "title": "Support legal holds",
     "requirement": "Support legal holds.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged mshall/kiorly-radiology main `5be89e08ea96a3c1053814be1802572511bfe212`, PR #39; code and tests tree identical to `0d91719f` PR #38 apart from `AGENTS.md` links. Recorded green CI push run 50191164517 at that sha, job 154788580214 `test` (Orthanc, ClamAV and browser required): vertical-framework 71/71, radiology-domain 47/47, edge-gateway 7/7, interop-fhir 6/6, radiology-adapters 39/39, test:arch 35 pass / 3 skipped of 38, radiology-api 479 tests / 477 pass / 0 fail / 2 skipped (pg_dump backup/restore, Arabic TrueType PDF font); `npm run e2e:stack` 25/25 checks passed. These tests are in that run's log and were not executed in this workspace). Legal holds are implemented in `apps/api/src/data-protection.ts:125 placeLegalHold` (radiology.admin only; a reason of at least 3 characters and a patientKey and/or recordType are required; inserts `legal_holds` with patient_key, record_type, reason, placed_by, placed_at and audits `LEGAL_HOLD_PLACED` with actor/time) and `:136 releaseLegalHold` (sets released_at/released_by and audits `LEGAL_HOLD_RELEASED`); `retentionInputs` feeds every hold into the shared engine's `erasurePlan`/`disposalRun`, where a LEGAL_HOLD decision keeps the record regardless of retention. `apps/api/test/data-protection.e2e.test.ts:28` sets a 12-month counsel-approved retention rule for BOOKING, places a hold on the synthetic patient with reason, advances the clock 400 days, and asserts the erasure plan has `erase.length === 0` ('the legal hold wins') with the hold still open; after `releaseLegalHold` the plan allows at least one booking to be erased (retention elapsed) while reports are kept; a short reason is REASON_REQUIRED; `retentionReview` returns automaticDeletion false. Hold state/actor/timestamp are persisted columns in `legal_holds` (`placed_by`, `placed_at`, `released_at`, `released_by`) and in audit rows.",
     "persona": "Radiology department manager, radiographer, reporting radiologist, patient and finance owner",
     "capability": "Radiology workflow, study management and imaging cost transparency",
     "channel": "Provider web (radiology worklist/reporting), patient share link, finance cost view",
@@ -908,14 +993,16 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic radiology data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Support legal holds\" and record observed behavior.",
     "acceptanceAssertion": "A legal hold on a synthetic study blocks deletion/expiry after retention elapses; hold state, actor and timestamp persist and are audited.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/data-protection.e2e.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "39",
+    "sha": "5be89e08ea96a3c1053814be1802572511bfe212",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve signed studies and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Support legal holds\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification, counsel approval of retention rules and owner review pending. Residuals: the hold names a patient and/or record type (PATIENT/BOOKING/REPORT/FORM), not an exam/study table, and blocks erasure-plan expiry; there is no read API listing hold state (the DB row carries placed_by/placed_at/released_at/released_by) and the test asserts the plan behaviour rather than the audit rows; deletion is never automatic anywhere (see R033/R040); no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S09-R035",
@@ -924,7 +1011,7 @@
     "title": "Show utilization",
     "requirement": "Show utilization.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged mshall/kiorly-radiology main `5be89e08ea96a3c1053814be1802572511bfe212`, PR #39; code and tests tree identical to `0d91719f` PR #38 apart from `AGENTS.md` links. Recorded green CI push run 50191164517 at that sha, job 154788580214 `test` (Orthanc, ClamAV and browser required): vertical-framework 71/71, radiology-domain 47/47, edge-gateway 7/7, interop-fhir 6/6, radiology-adapters 39/39, test:arch 35 pass / 3 skipped of 38, radiology-api 479 tests / 477 pass / 0 fail / 2 skipped (pg_dump backup/restore, Arabic TrueType PDF font); `npm run e2e:stack` 25/25 checks passed. These tests are in that run's log and were not executed in this workspace). Machine utilisation is shown from seeded synthetic data and matches an independently computed fixture: `apps/api/src/ris.ts:392 kpis` returns per-machine utilisation rows from active `equipment_slots`; `apps/api/test/ris.e2e.test.ts:211` runs a synthetic flow and asserts the CT row's `booked_minutes === 40` ('30 minute slot plus the 10 minute machine turnaround'). `apps/api/src/analytics.ts:74 analyticsKpis` returns a utilisation KPI per branch/resource from the shared KVF reporting definitions with numerator/denominator (`analytics.e2e.test.ts:13`: no data until the centre sets `capacity`, then for CT denominator 480 × 31 and numerator ≥ 0; CSV export); `apps/api/src/finance-intelligence.ts:76 utilisation` returns per-machine `booked_minutes`, `downtime_minutes`, `downtime_cost_minor`, `available_minutes`, `utilisation_bps` and an `equipment.utilisation` metric carrying formula/source/period/kind (`finance-intelligence.e2e.test.ts:27` asserts UNKNOWN without opening hours; `ris.e2e.test.ts:211` exact booked-minutes fixture). In the UI, the admin Overview analytics table renders the `utilisation` KPI (`apps/web/public/quality-ui.js loadAnalytics`, label `kpi_utilisation` in `app.js`), and the FI drilldown `equipment.utilisation` is a listed drilldown in `ris-ui.js`.",
     "persona": "Radiology department manager, radiographer, reporting radiologist, patient and finance owner",
     "capability": "Radiology workflow, study management and imaging cost transparency",
     "channel": "Provider web (radiology worklist/reporting), patient share link, finance cost view",
@@ -935,14 +1022,18 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic radiology data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Show utilization\" and record observed behavior.",
     "acceptanceAssertion": "The radiology view shows machine/utilization for a seeded synthetic dataset and matches an independently computed fixture value.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/ris.e2e.test.ts",
+      "apps/api/test/analytics.e2e.test.ts",
+      "apps/api/test/finance-intelligence.e2e.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "39",
+    "sha": "5be89e08ea96a3c1053814be1802572511bfe212",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve signed studies and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Show utilization\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: the exact independently computed fixture assertion is `booked_minutes === 40` in the KPI test; the analytics utilisation-ratio test asserts the configured denominator (480 × 31) and numerator ≥ 0 rather than an exact percentage; no browser assertion of the analytics table/FI drilldown; equipment utilisation only (no storage/archive utilisation); no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S09-R036",
@@ -951,7 +1042,7 @@
     "title": "Show forecasts",
     "requirement": "Show forecasts.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged mshall/kiorly-radiology main `5be89e08ea96a3c1053814be1802572511bfe212`, PR #39; code and tests tree identical to `0d91719f` PR #38 apart from `AGENTS.md` links. Recorded green CI push run 50191164517 at that sha, job 154788580214 `test` (Orthanc, ClamAV and browser required): vertical-framework 71/71, radiology-domain 47/47, edge-gateway 7/7, interop-fhir 6/6, radiology-adapters 39/39, test:arch 35 pass / 3 skipped of 38, radiology-api 479 tests / 477 pass / 0 fail / 2 skipped (pg_dump backup/restore, Arabic TrueType PDF font); `npm run e2e:stack` 25/25 checks passed. These tests are in that run's log and were not executed in this workspace). A forward projection exists in Radiology's Financial Intelligence: `apps/api/src/fi.ts:191 fiSimulate` (route `POST /v1/fi/simulate`, `apps/api/src/http.ts:296`) builds baseline/scenario margins from records with `simulateFromRecords` and, when `periods` is supplied, `apps/api/src/fi-planning.ts:80 projectMonths` projects 1–12 future months from recent complete months (demand level = recent complete-month average, seasonality LAST_YEAR only when 12 complete months are on record else NOT_ENOUGH_HISTORY, backtest mean absolute error when ≥3 months) and returns per-month `{month, demandUnits, baselineMarginMinor, scenarioMarginMinor}`. The shared engine's estimate is labelled: `fiTwin.simulate` sets `label: 'ESTIMATE'`, `executes:false`, assumptions and limitations (including 'Results are only as good as the baseline records; they are not a forecast or a commitment'); the response also carries `baselineSources` (RECORDS/ASSUMPTION/UNKNOWN), `missing` and per-change assumptions. `apps/api/test/fi-integrity.e2e.test.ts:86` seeds four synthetic 100.00 sales on 2026-03-10, calls `fiSimulate` with `periods: 2`, and asserts the projection months are ['2026-03','2026-04'] and the hand-computed margin values (4 × 100.00 − 50.00 = 350.00 baseline; 4 × 120.00 − 50.00 = 430.00 scenario; delta 80.00), plus missing-driver and invalid-input behaviour. The finance UI's `whatIfCard` (`apps/web/public/ris-ui.js:436`, in the finance tab `sharedFinance`) is headed 'What if (an estimate; nothing changes)', offers a 'Months ahead' selector, renders each projected month with demand and baseline→scenario margin, the seasonality method label (`pls_LAST_YEAR`/`pls_NOT_ENOUGH_HISTORY`), backtest accuracy and the assumptions/limitations notes.",
     "persona": "Radiology department manager, radiographer, reporting radiologist, patient and finance owner",
     "capability": "Radiology workflow, study management and imaging cost transparency",
     "channel": "Provider web (radiology worklist/reporting), patient share link, finance cost view",
@@ -962,14 +1053,17 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic radiology data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Show forecasts\" and record observed behavior.",
     "acceptanceAssertion": "The view shows a forecast for a seeded synthetic dataset labeled with method and period and clearly marked as a modeled estimate, not observed fact.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/fi-integrity.e2e.test.ts",
+      "apps/api/test/fi.e2e.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "39",
+    "sha": "5be89e08ea96a3c1053814be1802572511bfe212",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve signed studies and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Show forecasts\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: the projection lives in the Financial Intelligence what-if card behind launch-locked `radiology.financial_intelligence` (OFF by default; tests enable it with gate evidence) and is explicitly labelled an estimate whose engine limitation says it is not a forecast or commitment; the demand method is a simple recent-average/seasonality projection, not a calibrated forecasting model; no browser test asserts the projection rendering, and the e2e asserts two months and hand-computed margins rather than the method/period labels; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S09-R037",
@@ -1005,7 +1099,7 @@
     "title": "Show alerts",
     "requirement": "Show alerts.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged mshall/kiorly-radiology main `5be89e08ea96a3c1053814be1802572511bfe212`, PR #39; code and tests tree identical to `0d91719f` PR #38 apart from `AGENTS.md` links. Recorded green CI push run 50191164517 at that sha, job 154788580214 `test` (Orthanc, ClamAV and browser required): vertical-framework 71/71, radiology-domain 47/47, edge-gateway 7/7, interop-fhir 6/6, radiology-adapters 39/39, test:arch 35 pass / 3 skipped of 38, radiology-api 479 tests / 477 pass / 0 fail / 2 skipped (pg_dump backup/restore, Arabic TrueType PDF font); `npm run e2e:stack` 25/25 checks passed. These tests are in that run's log and were not executed in this workspace). An in-app threshold alert exists for staff credential expiry: `apps/api/src/credentials.ts:111 credentialAlerts` requires `radiology.admin` (owner-scoped, tenant-scoped), is behind `radiology.credential_alerts` (ON by default, switchable off -> FEATURE_DISABLED), computes alerts at 90/60/30/7 days and EXPIRED from the verified credential register, and `POST /v1/credentials/alerts/raise` (`apps/api/src/http.ts:86`) persists each fresh alert once in `credential_alerts_sent(org_id, dedupe_key, credential_id, level)` with a `CREDENTIAL_ALERT` audit row. `apps/api/test/credentials.e2e.test.ts:51` seeds a RADIATION_SAFETY credential expiring in 20 days (the 30-day threshold is breached), asserts the alert has level WARNING, threshold 30 and raised false; raising gives newlyRaised ≥ 1, a second raise 0 ('raised once'); another tenant sees none of the alerts/credentials; switching the flag off gives FEATURE_DISABLED. `apps/api/test/credential-events.e2e.test.ts` also exercises raising at the expiry threshold and again after expiry. The alert is visible in the UI: `apps/web/public/quality-ui.js:87 loadCredentials` calls `GET /v1/credentials/alerts` and renders each alert (staff ref, credential kind, level, expiry date) into `#credalerts` in the administration screen (`apps/web/public/index.html:316`), and `loadCredentials` is invoked on the admin tab (`app.js`).",
     "persona": "Radiology department manager, radiographer, reporting radiologist, patient and finance owner",
     "capability": "Radiology workflow, study management and imaging cost transparency",
     "channel": "Provider web (radiology worklist/reporting), patient share link, finance cost view",
@@ -1016,14 +1110,17 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic radiology data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Show alerts\" and record observed behavior.",
     "acceptanceAssertion": "A seeded threshold breach raises an in-app alert scoped to the correct tenant/owner, persisted and visible in the UI.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/credentials.e2e.test.ts",
+      "apps/api/test/credential-events.e2e.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "39",
+    "sha": "5be89e08ea96a3c1053814be1802572511bfe212",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve signed studies and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Show alerts\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: the available in-app threshold alert is the credential-expiry alert (not an imaging storage/quota/cost alert); only the raised state/dedupe key/level are persisted in `credential_alerts_sent` and the alert text is computed on read; raising is via the explicit `POST /v1/credentials/alerts/raise` endpoint (not automatic in the UI), while the admin screen only lists alerts; no browser test asserts `#credalerts`; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S09-R039",
@@ -1140,7 +1237,7 @@
     "title": "Simulate retrieval failure",
     "requirement": "Simulate retrieval failure.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged mshall/kiorly-radiology main `5be89e08ea96a3c1053814be1802572511bfe212`, PR #39; code and tests tree identical to `0d91719f` PR #38 apart from `AGENTS.md` links. Recorded green CI push run 50191164517 at that sha, job 154788580214 `test` (Orthanc, ClamAV and browser required): vertical-framework 71/71, radiology-domain 47/47, edge-gateway 7/7, interop-fhir 6/6, radiology-adapters 39/39, test:arch 35 pass / 3 skipped of 38, radiology-api 479 tests / 477 pass / 0 fail / 2 skipped (pg_dump backup/restore, Arabic TrueType PDF font); `npm run e2e:stack` 25/25 checks passed. These tests are in that run's log and were not executed in this workspace). Archive retrieval failure is seeded and recovered: `apps/api/src/pacs-integration.ts syncCore` (staff sync) marks the examination TRANSFER_FAILED on PACS_UNAVAILABLE/PACS_TIMEOUT and audits it, while the background `pacsIndexTick` counts the outage (`errors`) and never writes an outage onto the exam; `retryTransfer` (HTTP `/v1/exams/:id/retry-transfer`, technician only) is the recovery path. `apps/api/test/pacs-managed-archive.e2e.test.ts:148` gives a synthetic tenant an unreachable archive: `pacsIndexTick` returns errors 1 and the exam stays ACQUIRED (no false success/state damage), `syncStudy` rejects PACS_UNAVAILABLE and records state TRANSFER_FAILED, then `retryTransfer` leaves it not TRANSFER_FAILED; `apps/api/test/pacs-drive.e2e.test.ts:257` uses a hung archive (TCP accepted, never answers) so `syncStudy` rejects PACS_TIMEOUT and moves the exam to TRANSFER_FAILED with a `TRANSFER_FAILED` audit row, and wrong credentials dead-letter the report attach-back (FAILED/DEAD) with a fixed secret plus requeue recovering to DONE; `apps/api/test/archive-priors.e2e.test.ts:21` asserts a PACS outage is reported (`archive.error: 'PACS_UNAVAILABLE'`) while earlier studies still answer; `apps/api/test/worklist-ux.e2e.test.ts:29` retries a failed transfer over HTTP, technician only; `apps/api/test/provider-wiring.e2e.test.ts:48` a down PACS is a stable PROVIDER_ERROR (retried, never an empty success).",
     "persona": "Radiology department manager, radiographer, reporting radiologist, patient and finance owner",
     "capability": "Radiology workflow, study management and imaging cost transparency",
     "channel": "Provider web (radiology worklist/reporting), patient share link, finance cost view",
@@ -1151,14 +1248,20 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic radiology data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Simulate retrieval failure\" and record observed behavior.",
     "acceptanceAssertion": "A seeded archive retrieval failure produces an explicit failure/pending state and recovery path; no false success and no data loss.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/pacs-managed-archive.e2e.test.ts",
+      "apps/api/test/pacs-drive.e2e.test.ts",
+      "apps/api/test/archive-priors.e2e.test.ts",
+      "apps/api/test/provider-wiring.e2e.test.ts",
+      "apps/api/test/worklist-ux.e2e.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "39",
+    "sha": "5be89e08ea96a3c1053814be1802572511bfe212",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve signed studies and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Simulate retrieval failure\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: the failure is injected by an unreachable/hung/misconfigured archive endpoint (real local Orthanc containers and a TCP black hole), not a lifecycle archive tier; no cost consequence is simulated; 'no data loss' rests on exam state preservation and successful retry/requeue, not a byte-level integrity audit of the failed request; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S09-R044",
