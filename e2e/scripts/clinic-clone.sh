@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Creates or refreshes the THROW-AWAY Clinic clone the isolated stacks (sec-stack.sh, nurse-lab-stack.sh) build from, so nothing is ever built, generated or written in the
-# founder's checkout (clinics-management). It is a local `git clone` (read-only on the source: it only reads objects) of branch `kiorly` into .e2e/clinic-clone, with its own node_modules.
+# founder's checkout (clinics-management). It is a local `git clone` (read-only on the source: it only reads objects) of branch `main` into .e2e/clinic-clone, with its own node_modules.
 #   scripts/clinic-clone.sh            create, or fast-forward to the source's main tip and re-install only when the lockfile changed
 # The clone has no remote and is git-ignored (.e2e/). Remove it with:  rm -rf .e2e/clinic-clone
 set -euo pipefail
