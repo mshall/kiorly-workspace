@@ -1,0 +1,252 @@
+{
+  "section": "S19",
+  "worker": "W292",
+  "sectionTitle": "FEATURE FLAGS AND SAFETY",
+  "advances": [
+    {
+      "id": "S19-R015",
+      "result": "MERGED",
+      "evidenceUri": "apps/api/test/flag-off.contract.int.spec.ts",
+      "testIds": [
+        "apps/api/test/flag-off.contract.int.spec.ts",
+        "apps/api/test/growth-flags.int.spec.ts",
+        "apps/api/test/control-plane.int.spec.ts"
+      ],
+      "pr": "307",
+      "sha": "3750568ec490bc6fc3bf01f845e6b4cc10c025d9",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Residuals: default-ON is asserted in the isolated Jest/Postgres test stack with synthetic fixtures for Kiorly-owned non-launch-locked flags (flag-off contract before-action assertion for every guarded flag, growth-flags direct evaluator default, public effective endpoint kiorly.marketplace ON), not in the hosted TEST deployment where admin/org value rows remain unverified; Clinic-only flags rely on their own suites. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S19-R016",
+      "result": "MERGED",
+      "evidenceUri": "apps/api/test/flag-off.contract.int.spec.ts",
+      "testIds": [
+        "apps/api/test/flag-off.contract.int.spec.ts"
+      ],
+      "pr": "307",
+      "sha": "3750568ec490bc6fc3bf01f845e6b4cc10c025d9",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Residuals: reporting capabilities covered are the Kiorly reporting/dashboard flags kiorly.onboarding_kpis (onboarding funnel dashboard) and kiorly.provider_success (evaluation and dashboard), both MODULE and non-launch-locked, asserted ON with no override and OFF->403 FEATURE_DISABLED->ON reversible in the isolated test stack; product-specific analytics flags are not covered by this suite and hosted TEST state is unverified. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S19-R034",
+      "result": "MERGED",
+      "evidenceUri": "apps/api/test/flag-definition-sync.int.spec.ts",
+      "testIds": [
+        "apps/api/test/flag-definition-sync.int.spec.ts",
+        "apps/api/src/control-plane/flag-definition-sync.unit.spec.ts"
+      ],
+      "pr": "346",
+      "sha": "8041a1c6780c2e7b0d175bc2d2d1bf4a29e584d3",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Residuals: the drift guard compares the code catalogue FLAG_CATALOGUE with the FlagDefinition rows the evaluator loads and repairs definitions only - never FlagValue or gate evidence; runtime orphan rows are reported, not deleted; boot sync is disabled under NODE_ENV=test (specs call syncNow()); hosted GET /admin/flags/definition-drift and /health/ready flagDefinitions not run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S19-R038",
+      "result": "MERGED",
+      "evidenceUri": "apps/api/test/diagnostics-wallet.int.spec.ts",
+      "testIds": [
+        "apps/api/test/diagnostics-wallet.int.spec.ts"
+      ],
+      "pr": "298",
+      "sha": "bc4d7815af72ff3086149a3e463827d1be009f38",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Residuals: the fixture records the kiorly.diagnostic_wallet gate directly in the database and covers LAB_RESULTS record consent for this one flag-gated capability, not every flag; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S19-R039",
+      "result": "MERGED",
+      "evidenceUri": "apps/api/test/passport-finance-write.int.spec.ts",
+      "testIds": [
+        "apps/api/test/passport-finance-write.int.spec.ts"
+      ],
+      "pr": "334",
+      "sha": "80fae59ab78f6306c9615e4feae60e0e39b87e97",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Residuals: the ON switch is the env feature flag KX_PAY_ORCHESTRATION (the spec's 'flag off/on'); the blocked paid capability is a Passport instalment pay-link for a seller without an active Kiorly Pay merchant (409 SELLER_NOT_ENABLED_FOR_PAY, zero payment intents) - seller-merchant readiness only, not every paid capability or registry flag; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S19-R047",
+      "result": "MERGED",
+      "evidenceUri": "apps/api/test/passport-v3-g2.int.spec.ts",
+      "testIds": [
+        "apps/api/test/passport-v3-g2.int.spec.ts",
+        "apps/api/src/passport-v3-g2/stage-core.unit.spec.ts",
+        "apps/mobile/src/__tests__/stage-nav.test.ts"
+      ],
+      "pr": "355",
+      "sha": "8ada23d1d112c90eb8b1956d6994266173ff46e7",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Residuals: the old client is an old/missing app build (build=0 or absent) requesting the Passport V3 stage-navigation route behind PASSPORT_V3_NAVIGATION_ENABLED / PASSPORT_V3_COMING_SOON_ENABLED env switches (code default OFF, kx-test template true); it is not a previous version of the core REST API/contract, and the mobile cached-nav fallback covers stale/corrupt/older-contract answers; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S19-R048",
+      "result": "MERGED",
+      "evidenceUri": "apps/mobile/src/__tests__/stage-nav.test.ts",
+      "testIds": [
+        "apps/mobile/src/__tests__/stage-nav.test.ts",
+        "apps/api/src/passport-v3-g2/stage-core.unit.spec.ts",
+        "apps/api/test/passport-v3-g2.int.spec.ts",
+        "apps/web/src/__tests__/components.test.tsx",
+        "apps/mobile/src/__tests__/components.test.tsx",
+        "apps/mobile/src/__tests__/features.test.tsx",
+        "apps/web/src/__tests__/referral.test.tsx",
+        "apps/api/test/flag-off.contract.int.spec.ts"
+      ],
+      "pr": "355",
+      "sha": "8ada23d1d112c90eb8b1956d6994266173ff46e7",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Residuals: flag-OFF UI states are covered by marketplace web/mobile tests for the 403 FEATURE_DISABLED contract (temporarily unavailable / launch-approval copy, never a broken page) and the new PR #355 stage-navigation tests cover PAUSED/unavailable safe states and in-flight preservation; the Passport V3 routes sit behind env switches (code default OFF) and the flag-OFF contract is API + client-unit evidence, not a hosted end-to-end run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    }
+  ],
+  "negatives": [
+    {
+      "id": "S19-R001",
+      "gap": "No single complete de-duplicated inventory reconciling to a full source scan: marketplace Docs/recovery/D_FLAG_INVENTORY.md + tools/flag-inventory/generate.mjs now compute 331 catalogue flags and 67 env flags and #346 tests prove catalogue keys unique and covering @kiorly/contracts + rename baseline, but the catalogue is only marketplace FLAG_CATALOGUE plus its vendored contracts; Clinic ff01 PENDING_CONTRACT_FLAG_KEYS entries such as clinic.overpayment_policy_v1, clinic.terminal_dispatch_guard_v1, clinic.queue_display_v2 and clinic.prearrival_checkin are not reconciled by any cross-repo test, the workspace _docs/flags inventory is stale/duplicated (329 rows, 318 unique) and the full CSV/JSON rows were dropped as regenerable."
+    },
+    {
+      "id": "S19-R002",
+      "gap": "No actual evaluated values per environment: marketplace D inventory explicitly says the real effective value in kx-test / pilot / prod is UNVERIFIED and only computes code-default and local-dev-seed scenarios from the catalogue; tests read one isolated TEST stack, not dev/test/stage/prod."
+    },
+    {
+      "id": "S19-R003",
+      "gap": "No recorded per-market evaluated value for every inventoried flag: control-plane.int.spec checks effective state/source for sample flags at EG vs SA and flag-gate-parity.int.spec compares evaluator outputs, but D inventory only labels market scope ('per-market value (EG seeded live; other markets need market.<cc>.live)') and records no evaluated value per market for each flag."
+    },
+    {
+      "id": "S19-R004",
+      "gap": "No per-plan evaluated values inventory: plan entitlement lives in Clinic (ff02/pl03 plan rule) and the marketplace evaluator has no plan context in its recorded outputs; D inventory scenario columns are code-default/local-dev only."
+    },
+    {
+      "id": "S19-R005",
+      "gap": "Evaluators have no user or role scope: marketplace EvalContext is market/orgId/cohort and Clinic resolveFlag has no role input; no evaluated values by role exist to record."
+    },
+    {
+      "id": "S19-R006",
+      "gap": "Named individual owner absent for every flag: marketplace D inventory owner is the console/role label (e.g. marketplace console (marketplace_super_admin / platform_owner)), the marketplace catalogue and Clinic registry carry no owner field, and flags without an owner are not listed as gaps."
+    },
+    {
+      "id": "S19-R007",
+      "gap": "No per-flag purpose record for every flag: marketplace catalogue description defaults to the key itself (g() sets description: key), Clinic registry has AR/EN description copy for Clinic flags only, env-var flag rows carry no purpose, and D inventory has whenOff/risk/activation fields but no purpose column."
+    },
+    {
+      "id": "S19-R008",
+      "gap": "No per-flag expiry/removal date or explicit 'no expiry' with reason: FlagValue.expiresAt is only an optional expiry on an OFF override (control-plane.int.spec auto-revert sweep), not a flag-row expiry; catalogue, Clinic registry and D inventory carry no expiry field."
+    },
+    {
+      "id": "S19-R009",
+      "gap": "Dependencies are recorded for catalogue/contract flags (FLAG_CATALOGUE dependsOn synced to FlagDefinition, in D inventory dependsOn, asserted for kiorly.* by flag-rename.int.spec and for Clinic entries by ff01-registry), but there is no single per-flag record reconciled across the marketplace catalogue, Clinic registry and env-var flags (env-flag rows in D_ENV_FLAGS.csv have no dependency field) and service dependencies are not modelled, so the complete metadata record is not met."
+    },
+    {
+      "id": "S19-R010",
+      "gap": "No per-flag override-precedence order recorded: the evaluator is any-OFF-wins global->market->org (+cohort) and D inventory carries scopes/market labels, not an explicit precedence order per row; Clinic ff02 precedence is implementation rules, not a recorded metadata field."
+    },
+    {
+      "id": "S19-R011",
+      "gap": "No per-flag kill-switch mechanism/how-to recorded: the help article says flag OFF is itself a kill switch and global emergency switches are env vars; D inventory has whenOff/user-visible behaviour and requiredApproval but no per-flag kill-switch field."
+    },
+    {
+      "id": "S19-R012",
+      "gap": "No exposure data (tenants/users/percentage) per flag from evaluated data: evaluator output has effective/reason/scope only, Control Center shows state/overrides, and no usage/exposure telemetry per flag was found."
+    },
+    {
+      "id": "S19-R013",
+      "gap": "No per-flag telemetry/observability record: flagAudit history, snapshot propagation status and the D inventory qualification (test-reference count) exist, but no per-flag exposure/effect telemetry or observability field is recorded."
+    },
+    {
+      "id": "S19-R014",
+      "gap": "No cleanup date/plan per flag: no removal/cleanup field in marketplace catalogue, Clinic registry or D inventory; FlagValue expiry is override expiry, not flag cleanup."
+    },
+    {
+      "id": "S19-R017",
+      "gap": "No test shows an explicit administrator override persisted across a process restart and evaluated as set: control-plane.int.spec and flag-off.contract read DB-backed values and ORG scope within one process, flag-rename.int.spec copies GLOBAL/MARKET values through migration and evaluates after invalidate (not a restart), ff-admin-toggle only records the service call; no user/role scope."
+    },
+    {
+      "id": "S19-R018",
+      "gap": "No per-flag runtime proof that all external-service integrations reachable from flag-gated flows are sandbox/simulator in TEST: locked-flags.int.spec shows assistant turns stay mock while growth.assistant_real_model is locked and pay product flags are launch-locked, but no test asserts every flag-gated external integration (money/messaging/AI) is sandboxed or that a synthetic call never hits a live provider."
+    },
+    {
+      "id": "S19-R019",
+      "gap": "No flag-evaluation fixture-dataset scan evidencing no real PHI/credentials/live contacts: tests use synthetic fixtures and the R11 synthetic guard (tools/synthetic/guard.ts, c58a70a9) refuses non-test load targets for Control Center synthetic fixtures, but that is not a flag-evaluation fixture dataset scan and no automated check exists."
+    },
+    {
+      "id": "S19-R020",
+      "gap": "No TEST flag-scoped bulk-deletion restriction or synthetic default-block/explicit-authorization test: marketplace flag machinery deleteMany calls are gate-evidence/test cleanup only and Clinic patients softDeleteMany has no TEST flag scope or authorization test found."
+    },
+    {
+      "id": "S19-R021",
+      "gap": "Launch-lock + gate evidence + PR #377 launch-gate registry now guarantee every launch-locked flag has a defined gate and growth.experiments is blocked by growth.analytics_visitor, but unfinished experiment flags are not confined to isolated TEST scope/tenants (gates are recorded per flag/organisation in any environment) and no test proves a non-TEST tenant/market cannot evaluate such a flag ON."
+    },
+    {
+      "id": "S19-R022",
+      "gap": "No unclassified-high-impact fail-closed control or test: evaluateFlag returns effective:true reason UNKNOWN_FLAG for an unknown key (growth-fraud comment 'unknown flag is ON by design'); fail-closed exists only for launch-locked keys missing a DB row (onboarding-safety) and the gate registry requires a gate id for every launch-locked flag; no classification field or synthetic unclassified-high-impact denial on every channel."
+    },
+    {
+      "id": "S19-R026",
+      "gap": "No separate region layer: evaluator scopes are GLOBAL/MARKET/ORG (+COHORT) and any-OFF-wins means a lower-scope ON never overrides a higher OFF; control-plane.int.spec and flag-gate-parity.int.spec show any-OFF-wins, not region-overrides-global precedence."
+    },
+    {
+      "id": "S19-R027",
+      "gap": "Tenant/ORG OFF wins only (org_7 false, org_8 true) and a tenant ON cannot re-enable against a global OFF (control-plane.int.spec); no user-level layer above tenant exists, so the acceptance hierarchy region->tenant->user is not met."
+    },
+    {
+      "id": "S19-R028",
+      "gap": "No user-level or role scope in the marketplace evaluator (EvalContext market/orgId/cohort) or Clinic resolveFlag; user-level precedence cannot be asserted."
+    },
+    {
+      "id": "S19-R029",
+      "gap": "No declared propagation bound or synthetic stale-cache scenario: flag-approval-tickets.int.spec shows gate evidence visible on the very next read (no stale cache) and control-plane.int.spec shows expiry/scheduled transitions after invalidate plus OP-11 versionsBehind/IN_SYNC, but no test returns the correct current value within a declared bound or proves no wrong-tenant value under a stale cache."
+    },
+    {
+      "id": "S19-R030",
+      "gap": "control-plane.int.spec OP-11 proves a flag.changed HMAC webhook push and propagation status for the single test-registered product kiorly-clinic (NEVER_FETCHED->IN_SYNC, versionsBehind 1 after change), but no test shows all consumer services/nodes receiving and reporting the new effective value within a declared bound."
+    },
+    {
+      "id": "S19-R032",
+      "gap": "Fail-static last-known snapshot (Clinic ff03) can keep high-impact flags ON, and no marketplace/control-plane synthetic provider-outage test asserts high-impact-OFF safe defaults with the app still working."
+    },
+    {
+      "id": "S19-R033",
+      "gap": "flag-off.contract.int.spec and growth-flags.int.spec toggle OFF then ON and restore the evaluated value in the same isolated process, and control-plane.int.spec covers expiry sweep/ON; no rollback test restores prior values everywhere within a declared bound with no stale value across services/nodes (passport-v3-g3 rollback is app-control visibility config, not feature flags)."
+    },
+    {
+      "id": "S19-R037",
+      "gap": "availability.int.spec shows a PUBLIC_PRELAUNCH availability policy keeps booking closed and a non-approved district stays closed while the market flag is live, but no test forces a capability flag ON and asserts an unapproved market still cannot access the capability; marketplace-access is not linked to flag evaluation."
+    },
+    {
+      "id": "S19-R040",
+      "gap": "No delivery-status to evaluated-flag reconciliation: the PR #377 launch-gate registry, D inventory awsTestRecommendation and the flag-OFF help copy are gating/inventory docs; no report or mechanism marks an OFF flag's feature as not delivered to end users or joins delivery claims to evaluated flag state."
+    },
+    {
+      "id": "S19-R041",
+      "gap": "D inventory's i18n section lists platform.i18n_fr/es effective OFF in both code-level scenarios (reason AWAITING_GATE) and i18n-flags-effective / security-regression tests evaluate them OFF, but the real TEST value is explicitly UNVERIFIED (no admin/pilot read; public effective endpoint lacks the i18n flags), so no report whose values match actual TEST evaluation exists."
+    },
+    {
+      "id": "S19-R042",
+      "gap": "D inventory gives the code-scenario reason AWAITING_GATE for platform.i18n_fr/es and gate registry PLATFORM-LANGUAGE-ROLLOUT gives the gate/native-review condition, but no written locale/capability report states the reason for each French/Spanish capability's actual effective value in TEST (real value unverified)."
+    },
+    {
+      "id": "S19-R043",
+      "gap": "D inventory lists enabling requirements (founder-recorded gate plus a value; gate registry: founder enables per environment TEST first, text a machine draft until native review) but no locale/capability blocker report per unavailable French/Spanish capability tied to actual TEST state exists."
+    },
+    {
+      "id": "S19-R044",
+      "gap": "No structured report of effective values for earlier requested capabilities with evidence: D inventory gives code-default/local-dev-seed scenarios for 331 catalogue flags and explicitly marks kx-test/pilot/prod UNVERIFIED; the S19 discovery mismatch/unlisted list is not a capability report."
+    },
+    {
+      "id": "S19-R045",
+      "gap": "No per-capability reason report for earlier requested capabilities tied to actual evaluation; D inventory has only code-scenario reasons for catalogue flags."
+    },
+    {
+      "id": "S19-R046",
+      "gap": "No per-capability blocker list for earlier requested capabilities that are not delivered; D inventory awsTestRecommendation is a recommendation, not a delivery blocker report."
+    }
+  ]
+}
