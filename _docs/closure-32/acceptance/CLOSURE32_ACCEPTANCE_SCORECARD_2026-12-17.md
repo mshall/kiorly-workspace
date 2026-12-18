@@ -4,7 +4,7 @@
 
 - **Generated at:** `2026-12-17T07:47:32.686Z`
 - **Schema:** `KIORLY_CLOSURE_32_S31_ACCEPTANCE_SCORECARD` v1.0.0
-- **Manifest input:** `_docs/closure-32/CLOSURE32_MANIFEST.json` — sha256 `aa05dbbf9dd3a9cbcacdb7fc832e4937c127afb109246110fa382a98f108ba76`
+- **Manifest input:** `_docs/closure-32/CLOSURE32_MANIFEST.json` — sha256 `12f11e3569708ca63565a52442387b350a7c526110f7b224ff97f868f7312fca`
 - **S27 scenario catalog input:** `platform/qualification/closure32/scenario-catalog.json` — sha256 `9eb3d5897d75b9ac8fe730540e432d2d12de7fd1b1dcaf71ef239ef55f29496e`
 - **Engineering status (recorded manifest state):** **NON_NOT_STARTED_ROWS_PRESENT**
 - **Release candidate:** **NONE_IDENTIFIED**
@@ -15,9 +15,9 @@
 ## 1. Recorded engineering status and manifest counts
 
 - Manifest: `KIORLY_CLOSURE_32` revision 1, createdAt 2026-12-17, schemaVersion 1
-- Recorded row states across all 2,101 rows: NOT_STARTED: 1,988 · MERGED: 113
-- Sections with manifest status `NOT_STARTED`: 25/32
-- S31 (this section): 48 rows — NOT_STARTED: 48
+- Recorded row states across all 2,101 rows: NOT_STARTED: 1,983 · MERGED: 118
+- Sections with manifest status `NOT_STARTED`: 24/32
+- S31 (this section): 48 rows — NOT_STARTED: 43 · MERGED: 5
 
 Per-section counts of the manifest row `result` state (raw, unweighted, no averaging):
 
@@ -53,11 +53,11 @@ Per-section counts of the manifest row `result` state (raw, unweighted, no avera
 | S28 | DEFENSIBLE CONNECTED CARE | 45 | NOT_STARTED: 45 |
 | S29 | STOP AND DEFER RULES | 28 | NOT_STARTED: 7 · MERGED: 21 |
 | S30 | 90-DAY VALIDATION PROGRAM | 62 | NOT_STARTED: 62 |
-| S31 | ENTERPRISE ACCEPTANCE SCORECARD | 48 | NOT_STARTED: 48 |
+| S31 | ENTERPRISE ACCEPTANCE SCORECARD | 48 | NOT_STARTED: 43 · MERGED: 5 |
 | S32 | FOUNDER DECISIONS AND DELIVERY CLOSURE | 34 | NOT_STARTED: 34 |
-| **All 32 sections** | | **1,716** | NOT_STARTED: 1,603 · MERGED: 113 |
+| **All 32 sections** | | **1,716** | NOT_STARTED: 1,598 · MERGED: 118 |
 | S00 (cross-cutting, not one of the 32 sections) | Execution contract A–F + Mandatory final release procedure (cross-cutting) | 385 | NOT_STARTED: 385 |
-| **All manifest rows** | | **2,101** | NOT_STARTED: 1,988 · MERGED: 113 |
+| **All manifest rows** | | **2,101** | NOT_STARTED: 1,983 · MERGED: 118 |
 
 Totals check: sum of section counts = 1,716 = manifest.rows.length; cross-cutting = 385 = manifest.crossCutting.rows.length; total = 2,101.
 
@@ -176,7 +176,7 @@ Self-checks passed: 9/9.
 ## 9. What this snapshot does and does not mean
 
 - The manifest is the source of truth for row states: the scorecard counts recorded `result` values and changes no manifest row.
-- All 48 S31 rows remain NOT_STARTED; producing this scorecard does not mark any S31 requirement as met.
+- S31 row states as recorded: NOT_STARTED: 43, MERGED: 5. The scorecard changes no manifest row.
 - Release candidate evidence in inputs: NONE_IDENTIFIED. No verification is claimed by this scorecard itself.
 - Field targets are proposed targets from section 31 of the prompt, not external benchmarks and not frozen acceptance definitions.
 - All 13 fields of every metric record are pending (NOT_YET_MEASURED); no value, definition, owner, target, timestamp, confidence, numerator or denominator is invented.
