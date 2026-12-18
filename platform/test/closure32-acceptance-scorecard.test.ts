@@ -1,6 +1,6 @@
 // KIORLY_CLOSURE_32 S31 — Enterprise Acceptance Scorecard generator checks.
 // Proves the executable scorecard over the real frozen manifest + S27 scenario catalog:
-// 32 sections, counts reconcile to the manifest's recorded row states (64 evidence-backed rows
+// 32 sections, counts reconcile to the manifest's recorded row states (93 evidence-backed rows
 // MERGED — 22 S22 rows: 12 documentation rows from the first pass, 9 code+test-backed enforcement
 // rows (5 from the second pass, R024 offboarding from the fourth pass, R026 consent from the
 // seventh pass, R028 support-view masking from the ninth pass, R012 privileged-role MFA from the
@@ -19,7 +19,12 @@
 // regional-portability rows advanced by the eighteenth evidence pass — S21-R002 regional provider
 // adapters, S21-R009 market configuration and S21-R027 local validation of portable interfaces —
 // in-tree code/tests passing in the recorded green workspace PR #313 run 50164605859
-// (`3f17bd26`). The rest are
+// (`3f17bd26`). The nineteenth pass added 29 S20 architecture/cost rows: 17 documentary rows
+// from the merged S20 discovery baseline (inventories, risk analyses, proposed boundaries,
+// extraction criteria and the options comparison) and 12 code+recorded-test backed reliability
+// rows (contracts, outbox atomicity, idempotent consumers, bounded retries with jitter,
+// dead-letter replay, backpressure, graceful degradation, delayed/duplicate events, queue
+// saturation, dependency outage and recovery). The rest are
 // NOT_STARTED, nothing past MERGED), S31 rows all
 // NOT_STARTED, pending metrics carry the 13 required fields as NOT_YET_MEASURED, zero eligible
 // denominator is INSUFFICIENT_DATA (never PASS), and invalid/missing input is rejected with a
@@ -157,8 +162,10 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
   // CSMS adapters and the S3-compatible object-store adapter with fake-transport contract tests),
   // S21-R009 market configuration (versioned country-policy document; tests change regulatory
   // configuration and observe the decided effect), and S21-R027 local validation of portable
-  // interfaces (attached scenario-J run output: command, date, PASS — J1–J6). The other 2,037
-  // rows remain NOT_STARTED.
+  // interfaces (attached scenario-J run output: command, date, PASS — J1–J6). The nineteenth
+  // pass added 29 S20 architecture/cost rows — 17 documentary rows from the merged S20 discovery
+  // baseline and 12 code+recorded-test backed reliability rows (workspace PR #313 run
+  // 50164605859 and/or clinic PR #317 run 50147894065). The other 2,008 rows remain NOT_STARTED.
   // Scorecard totals must equal the manifest's own counts.
   const allRows = [...manifest.rows, ...manifest.crossCutting.rows];
   const manifestCounts: Record<string, number> = {};
@@ -166,19 +173,21 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
   for (const row of allRows) manifestCounts[row.result] += 1;
   assert.deepEqual(scorecard.engineeringStatus.counts, manifestCounts);
   assert.deepEqual(scorecard.totals.counts, manifestCounts);
-  assert.equal(manifestCounts.MERGED, 64);
-  assert.equal(manifestCounts.NOT_STARTED, 2037);
-  assert.equal(scorecard.totals.sectionRowCounts.MERGED, 64);
-  assert.equal(scorecard.totals.sectionRowCounts.NOT_STARTED, 1652);
+  assert.equal(manifestCounts.MERGED, 93);
+  assert.equal(manifestCounts.NOT_STARTED, 2008);
+  assert.equal(scorecard.totals.sectionRowCounts.MERGED, 93);
+  assert.equal(scorecard.totals.sectionRowCounts.NOT_STARTED, 1623);
   assert.equal(scorecard.totals.crossCuttingRowCounts.NOT_STARTED, 385);
   assert.equal(scorecard.totals.crossCuttingRowCounts.MERGED, 0);
   assert.equal(scorecard.engineeringStatus.overall, "NON_NOT_STARTED_ROWS_PRESENT");
   assert.equal(scorecard.engineeringStatus.allRowsNotStarted, false);
-  // S19, S21, S22, S26 and S29 are the sections whose manifest status is RUNNING (partial: 6 MERGED of
-  // 48 rows, 3 MERGED of 34 rows, 22 MERGED of 55 rows, 12 MERGED of 56 rows, and 21 MERGED of 28 rows); the other 27
+  // S19, S20, S21, S22, S26 and S29 are the sections whose manifest status is RUNNING (partial: 6 MERGED of
+  // 48 rows, 29 MERGED of 70 rows, 3 MERGED of 34 rows, 22 MERGED of 55 rows, 12 MERGED of 56 rows, and 21 MERGED of 28 rows); the other 26
   // section-level statuses remain NOT_STARTED.
   assert.equal(manifest.sections.find((section: any) => section.id === "S19").status, "RUNNING");
   assert.equal(scorecard.sections.find((section: any) => section.id === "S19").manifestStatus, "RUNNING");
+  assert.equal(manifest.sections.find((section: any) => section.id === "S20").status, "RUNNING");
+  assert.equal(scorecard.sections.find((section: any) => section.id === "S20").manifestStatus, "RUNNING");
   assert.equal(manifest.sections.find((section: any) => section.id === "S21").status, "RUNNING");
   assert.equal(scorecard.sections.find((section: any) => section.id === "S21").manifestStatus, "RUNNING");
   assert.equal(manifest.sections.find((section: any) => section.id === "S22").status, "RUNNING");
@@ -187,10 +196,13 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
   assert.equal(scorecard.sections.find((section: any) => section.id === "S26").manifestStatus, "RUNNING");
   assert.equal(manifest.sections.find((section: any) => section.id === "S29").status, "RUNNING");
   assert.equal(scorecard.sections.find((section: any) => section.id === "S29").manifestStatus, "RUNNING");
-  assert.equal(scorecard.engineeringStatus.sectionsWithManifestStatusNotStarted, 27);
+  assert.equal(scorecard.engineeringStatus.sectionsWithManifestStatusNotStarted, 26);
   const s19Counts = scorecard.sections.find((section: any) => section.id === "S19").counts;
   assert.equal(s19Counts.MERGED, 6);
   assert.equal(s19Counts.NOT_STARTED, 42);
+  const s20Counts = scorecard.sections.find((section: any) => section.id === "S20").counts;
+  assert.equal(s20Counts.MERGED, 29);
+  assert.equal(s20Counts.NOT_STARTED, 41);
   const s21Counts = scorecard.sections.find((section: any) => section.id === "S21").counts;
   assert.equal(s21Counts.MERGED, 3);
   assert.equal(s21Counts.NOT_STARTED, 31);
@@ -216,11 +228,11 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
   const advanced = allRows.filter((row: any) => row.result !== "NOT_STARTED");
   assert.deepEqual(
     advanced.map((row: any) => row.id).sort(),
-    ["S19-R023", "S19-R024", "S19-R025", "S19-R031", "S19-R035", "S19-R036", "S21-R002", "S21-R009", "S21-R027", "S22-R001", "S22-R002", "S22-R003", "S22-R004", "S22-R005", "S22-R006", "S22-R007", "S22-R008", "S22-R009", "S22-R010", "S22-R012", "S22-R013", "S22-R014", "S22-R015", "S22-R016", "S22-R017", "S22-R024", "S22-R026", "S22-R028", "S22-R042", "S22-R043", "S22-R050", "S26-R008", "S26-R033", "S26-R034", "S26-R035", "S26-R037", "S26-R038", "S26-R039", "S26-R040", "S26-R041", "S26-R042", "S26-R044", "S26-R045", "S29-R001", "S29-R002", "S29-R003", "S29-R004", "S29-R005", "S29-R006", "S29-R007", "S29-R008", "S29-R009", "S29-R010", "S29-R011", "S29-R012", "S29-R013", "S29-R014", "S29-R019", "S29-R020", "S29-R021", "S29-R022", "S29-R023", "S29-R024", "S29-R025"],
+    ["S19-R023", "S19-R024", "S19-R025", "S19-R031", "S19-R035", "S19-R036", "S20-R015", "S20-R017", "S20-R024", "S20-R026", "S20-R027", "S20-R028", "S20-R029", "S20-R030", "S20-R031", "S20-R032", "S20-R033", "S20-R034", "S20-R035", "S20-R037", "S20-R039", "S20-R040", "S20-R041", "S20-R042", "S20-R043", "S20-R045", "S20-R046", "S20-R047", "S20-R048", "S20-R049", "S20-R050", "S20-R066", "S20-R067", "S20-R068", "S20-R070", "S21-R002", "S21-R009", "S21-R027", "S22-R001", "S22-R002", "S22-R003", "S22-R004", "S22-R005", "S22-R006", "S22-R007", "S22-R008", "S22-R009", "S22-R010", "S22-R012", "S22-R013", "S22-R014", "S22-R015", "S22-R016", "S22-R017", "S22-R024", "S22-R026", "S22-R028", "S22-R042", "S22-R043", "S22-R050", "S26-R008", "S26-R033", "S26-R034", "S26-R035", "S26-R037", "S26-R038", "S26-R039", "S26-R040", "S26-R041", "S26-R042", "S26-R044", "S26-R045", "S29-R001", "S29-R002", "S29-R003", "S29-R004", "S29-R005", "S29-R006", "S29-R007", "S29-R008", "S29-R009", "S29-R010", "S29-R011", "S29-R012", "S29-R013", "S29-R014", "S29-R019", "S29-R020", "S29-R021", "S29-R022", "S29-R023", "S29-R024", "S29-R025"],
   );
   for (const row of advanced) {
     assert.equal(row.result, "MERGED", `${row.id} advanced result`);
-    assert.equal(row.section, row.id.startsWith("S26-") ? "S26" : row.id.startsWith("S29-") ? "S29" : row.id.startsWith("S19-") ? "S19" : row.id.startsWith("S21-") ? "S21" : "S22", `${row.id} advanced section`);
+    assert.equal(row.section, row.id.slice(0, 3), `${row.id} advanced section`);
     assert.ok(typeof row.evidenceUri === "string" && row.evidenceUri.trim().length > 0, `${row.id} evidenceUri`);
     assert.ok(!row.evidenceUri.startsWith("/") && !row.evidenceUri.includes(".."), `${row.id} evidenceUri is repo-relative`);
     assert.ok(existsSync(join(REPO_ROOT, row.evidenceUri)), `${row.id} evidence file exists: ${row.evidenceUri}`);
@@ -248,7 +260,7 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
   const testsBacked = advanced.filter((row: any) => row.testIds.length > 0);
   assert.deepEqual(
     testsBacked.map((row: any) => row.id),
-    ["S19-R025", "S19-R031", "S19-R035", "S19-R036", "S21-R002", "S21-R009", "S21-R027", "S22-R012", "S22-R013", "S22-R014", "S22-R015", "S22-R016", "S22-R017", "S22-R024", "S22-R026", "S22-R028", "S22-R050", "S26-R008", "S26-R037", "S26-R038", "S26-R042", "S26-R044", "S26-R045"],
+    ["S19-R025", "S19-R031", "S19-R035", "S19-R036", "S20-R037", "S20-R039", "S20-R040", "S20-R041", "S20-R042", "S20-R043", "S20-R045", "S20-R046", "S20-R047", "S20-R048", "S20-R049", "S20-R050", "S21-R002", "S21-R009", "S21-R027", "S22-R012", "S22-R013", "S22-R014", "S22-R015", "S22-R016", "S22-R017", "S22-R024", "S22-R026", "S22-R028", "S22-R050", "S26-R008", "S26-R037", "S26-R038", "S26-R042", "S26-R044", "S26-R045"],
   );
   for (const row of testsBacked) {
     let expectedEvidenceUri = "_docs/closure-32/PROGRESS_LEDGER_2026-12-17.md";
@@ -259,6 +271,17 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
     else if (row.id === "S21-R002") expectedEvidenceUri = "platform/test/secret-store.test.ts";
     else if (row.id === "S21-R009") expectedEvidenceUri = "platform/test/country-policy.test.ts";
     else if (row.id === "S21-R027") expectedEvidenceUri = "_docs/payments/PAY_SCENARIO_J_EVIDENCE.md";
+    else if (row.section === "S20") {
+      const s20Evidence: Record<string, string> = {
+        "S20-R037": "platform/test/contracts-compat.test.ts",
+        "S20-R039": "platform/test/outbox-runner.test.ts",
+        "S20-R040": "platform/test/event-inbox.test.ts",
+        "S20-R041": "platform/test/event-inbox.test.ts",
+        "S20-R042": "platform/test/event-inbox.test.ts",
+        "S20-R047": "platform/test/event-inbox.test.ts",
+      };
+      expectedEvidenceUri = s20Evidence[row.id] ?? "_docs/closure-32/CLOSURE32_STATUS.md";
+    }
     assert.equal(row.evidenceUri, expectedEvidenceUri, `${row.id} evidenceUri is the in-tree merged-evidence record`);
     for (const testId of row.testIds) {
       assert.ok(typeof testId === "string" && testId.trim().length > 0, `${row.id} testId is non-empty`);
@@ -312,7 +335,7 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
   assert.equal(s22IntegrationRecoveryRow.evidenceUri, "_docs/closure-32/CLOSURE32_STATUS.md");
   assert.deepEqual(
     advanced.filter((row: any) => row.testIds.length === 0).map((row: any) => row.id),
-    ["S19-R023", "S19-R024", "S22-R001", "S22-R002", "S22-R003", "S22-R004", "S22-R005", "S22-R006", "S22-R007", "S22-R008", "S22-R009", "S22-R010", "S22-R042", "S22-R043", "S26-R033", "S26-R034", "S26-R035", "S26-R039", "S26-R040", "S26-R041", "S29-R001", "S29-R002", "S29-R003", "S29-R004", "S29-R005", "S29-R006", "S29-R007", "S29-R008", "S29-R009", "S29-R010", "S29-R011", "S29-R012", "S29-R013", "S29-R014", "S29-R019", "S29-R020", "S29-R021", "S29-R022", "S29-R023", "S29-R024", "S29-R025"],
+    ["S19-R023", "S19-R024", "S20-R015", "S20-R017", "S20-R024", "S20-R026", "S20-R027", "S20-R028", "S20-R029", "S20-R030", "S20-R031", "S20-R032", "S20-R033", "S20-R034", "S20-R035", "S20-R066", "S20-R067", "S20-R068", "S20-R070", "S22-R001", "S22-R002", "S22-R003", "S22-R004", "S22-R005", "S22-R006", "S22-R007", "S22-R008", "S22-R009", "S22-R010", "S22-R042", "S22-R043", "S26-R033", "S26-R034", "S26-R035", "S26-R039", "S26-R040", "S26-R041", "S29-R001", "S29-R002", "S29-R003", "S29-R004", "S29-R005", "S29-R006", "S29-R007", "S29-R008", "S29-R009", "S29-R010", "S29-R011", "S29-R012", "S29-R013", "S29-R014", "S29-R019", "S29-R020", "S29-R021", "S29-R022", "S29-R023", "S29-R024", "S29-R025"],
   );
   for (const row of allRows.filter((r: any) => r.result === "NOT_STARTED")) {
     assert.equal(row.evidenceUri, "", `${row.id} NOT_STARTED carries no evidenceUri`);
@@ -555,7 +578,8 @@ test("closure32 S31: CLI emits markdown by default and parseable JSON with --jso
   assert.ok(md.stdout.includes("Verification claimed:** **no**"));
   assert.ok(md.stdout.includes("NOT_YET_MEASURED"));
   assert.ok(md.stdout.includes("1,716"));
-  assert.ok(md.stdout.includes("NOT_STARTED: 2,037 · MERGED: 64"));
+  assert.ok(md.stdout.includes("NOT_STARTED: 2,008 · MERGED: 93"));
+  assert.ok(md.stdout.includes("| S20 | ARCHITECTURE AND UNIT COST | 70 | NOT_STARTED: 41 · MERGED: 29 |"));
   assert.ok(md.stdout.includes("| S21 | REGIONAL PORTABILITY | 34 | NOT_STARTED: 31 · MERGED: 3 |"));
   assert.ok(md.stdout.includes("| S19 | FEATURE FLAGS AND SAFETY | 48 | NOT_STARTED: 42 · MERGED: 6 |"));
   assert.ok(md.stdout.includes("| S22 | SECURITY, PRIVACY AND RECOVERY | 55 | NOT_STARTED: 33 · MERGED: 22 |"));
@@ -655,15 +679,16 @@ test("closure32 S31: committed snapshot is generator output, in sync, and claims
   assert.ok(snapshot.includes("Verification claimed:** **no**"));
   assert.ok(snapshot.includes("All 48 S31 rows remain NOT_STARTED"));
   assert.ok(snapshot.includes("All 13 fields of every metric record are pending (NOT_YET_MEASURED)"));
-  assert.ok(snapshot.includes("NOT_STARTED: 2,037 · MERGED: 64"));
+  assert.ok(snapshot.includes("NOT_STARTED: 2,008 · MERGED: 93"));
+  assert.ok(snapshot.includes("| S20 | ARCHITECTURE AND UNIT COST | 70 | NOT_STARTED: 41 · MERGED: 29 |"));
   assert.ok(snapshot.includes("| S21 | REGIONAL PORTABILITY | 34 | NOT_STARTED: 31 · MERGED: 3 |"));
   assert.ok(snapshot.includes("| S19 | FEATURE FLAGS AND SAFETY | 48 | NOT_STARTED: 42 · MERGED: 6 |"));
   assert.ok(snapshot.includes("| S22 | SECURITY, PRIVACY AND RECOVERY | 55 | NOT_STARTED: 33 · MERGED: 22 |"));
   assert.ok(snapshot.includes("| S26 | ENGINEERING GOVERNANCE FOR MULTIPLE AGENTS | 56 | NOT_STARTED: 44 · MERGED: 12 |"));
   assert.ok(snapshot.includes("| S29 | STOP AND DEFER RULES | 28 | NOT_STARTED: 7 · MERGED: 21 |"));
-  assert.ok(snapshot.includes("| **All manifest rows** | | **2,101** | NOT_STARTED: 2,037 · MERGED: 64 |"));
-  assert.ok(snapshot.includes("| **All 32 sections** | | **1,716** | NOT_STARTED: 1,652 · MERGED: 64 |"));
-  assert.ok(snapshot.includes("Sections with manifest status `NOT_STARTED`: 27/32"));
+  assert.ok(snapshot.includes("| **All manifest rows** | | **2,101** | NOT_STARTED: 2,008 · MERGED: 93 |"));
+  assert.ok(snapshot.includes("| **All 32 sections** | | **1,716** | NOT_STARTED: 1,623 · MERGED: 93 |"));
+  assert.ok(snapshot.includes("Sections with manifest status `NOT_STARTED`: 26/32"));
   assert.ok(snapshot.includes("Overall gate status: **BLOCKED**"));
   assert.ok(snapshot.includes("Release ready (all gates PASS): **no**"));
   assert.ok(snapshot.includes("No field target has a measured value."));
