@@ -1,0 +1,482 @@
+{
+  "section": "S13",
+  "worker": "W277",
+  "sectionTitle": "MIGRATION HUB AS A STANDALONE SHARED SERVICE",
+  "advances": [
+    {
+      "id": "S13-R008",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S13_BASELINE_2026-12-17.md",
+      "testIds": [],
+      "pr": "272",
+      "sha": "ca502c7b424e74267c975b75d23d8d1d5ed55ab2",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner review pending. Residuals: the discovery record is a static read-only inspection dated 17 Dec 2026 of Hub working tree 506cd46 / origin/main 1632d38 (nothing executed/re-run); the parent stream's recorded health is unit 202/202 + architecture 2/2 with 138 typecheck errors and no typecheck in CI (F10), memory job store (F01) and no deployment; owner is recorded as the independent Migration Hub service (ADR-211), not a named person. Next: rerun typecheck on current Hub main 3b7e4740 (R013) and replace baseline health with fresh run evidence. MERGED is merged documentation-report evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S13-R009",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S13_BASELINE_2026-12-17.md",
+      "testIds": [],
+      "pr": "272",
+      "sha": "ca502c7b424e74267c975b75d23d8d1d5ed55ab2",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner review pending. Residuals: the supplement is recorded as the queued prompt MH-SUP01 (QUEUED_AFTER_MH_PARENT, started:false) in Hub _docs/WORK_QUEUE.json with _docs/supplements/MH_SUPPLEMENT_01.md, read at Hub working tree 506cd46 / origin/main 1632d38; no named human owner (owned by the Hub parent stream) and nothing implemented. Next: resume/execute supplement work in the Hub under its own wave and record fresh evidence. MERGED is merged documentation-report evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S13-R010",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S13_BASELINE_2026-12-17.md",
+      "testIds": [],
+      "pr": "272",
+      "sha": "ca502c7b424e74267c975b75d23d8d1d5ed55ab2",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner review pending. Residuals: routing behavior and health are recorded from static read plus recorded F04 tests (11, corrected) at Hub 506cd46 / 1632d38: legacy planExecution is exploration-only; execution-policy.core.ts requires server-derived checks, residency, fresh bounded metrics, digest-bound approval, NEEDS_ASSESSMENT/ASSESSMENT_ONLY. Pure policy only - no live routing/dispatch and no executable connector; tests not re-run here. Next: bind decideExecution to a real job/connector and record run evidence. MERGED is merged documentation-report evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S13-R011",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S13_BASELINE_2026-12-17.md",
+      "testIds": [],
+      "pr": "272",
+      "sha": "ca502c7b424e74267c975b75d23d8d1d5ed55ab2",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner review pending. Residuals: dry-run tools are recorded with paths, capabilities, gaps and evidence: pure previewTransform + assertNoInventedValues, reconciliation-pack draft/verify, cutover-checklist core, and HTTP POST .../cutover/rehearse and .../rollback/rehearse (http-app.ts:214-265, FIXTURE_TESTED). Recorded gaps: no operator mapping-preview route/UI; F05 rehearsal still accepts stageOverride + caller evidence; not a complete rehearsal; tests not re-run here. Next: reject caller evidence (F05) and persist rehearsal evidence. MERGED is merged documentation-report evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S13-R012",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/S13_BASELINE_2026-12-17.md",
+      "testIds": [],
+      "pr": "272",
+      "sha": "ca502c7b424e74267c975b75d23d8d1d5ed55ab2",
+      "repoPath": "_docs/closure-32/discovery",
+      "nextAction": "Owner review pending. Residuals: coverage is mapped per prompt source category from the 17 Dec baseline (connector-catalog.core.ts entries, file adapters CSV/JSON/XLSX-basic EXTRACTION_READY fixtures only, DB/backup plan stubs, OCR/desktop/browser/EG IN_DEVELOPMENT/ASSESSMENT_REQUIRED/UNTESTED); many rows cite abbreviated paths under the HUB repo; nothing executed; no published truthful capability matrix exists yet (R015-R025 stay NOT_STARTED). Next: publish the matrix and certify adapters. MERGED is merged documentation-report evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S13-R035",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave40-s13.md",
+      "testIds": [
+        "packages/migration-core/src/i18n/i18n.node.test.ts",
+        "packages/i18n-catalogue/src/mixed-language.node.test.ts"
+      ],
+      "pr": "7",
+      "sha": "1632d3820c0f47c50c9de2d1de7f9d7155831d7a",
+      "repoPath": "mshall/kiorly-migration-hub",
+      "nextAction": "Owner review pending. Residuals: pure import front end only (importSourceFile/decodeSourceBytes; no import writer, HTTP route or UI consumes it; no persisted assessment record); detects/reports encoding per file (utf-8 +/- BOM, utf-16le/be with BOM or zero-shape, windows-1252, windows-1256) with encodingConfidence certain/declared/assumed and surfaces decoding failures as blocker codes ENCODING_UNKNOWN/INVALID/REPLACEMENT/UNSUPPORTED; ENCODING_ASSUMED is returned as confidence rather than an issue code; Hub not deployed. Recorded Hub CI run 49858545802 success on PR #7 merge 1632d382 (unit check success). Next: wire the front end into a Hub job/pipeline and persist the per-file encoding report. MERGED is merged code+test evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S13-R040",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave40-s13.md",
+      "testIds": [
+        "packages/migration-core/src/i18n/i18n.node.test.ts",
+        "packages/i18n-catalogue/src/mixed-language.node.test.ts"
+      ],
+      "pr": "7",
+      "sha": "1632d3820c0f47c50c9de2d1de7f9d7155831d7a",
+      "repoPath": "mshall/kiorly-migration-hub",
+      "nextAction": "Owner review pending. Residuals: only the dateOfBirth target field is parsed as a date (DATE_FIELDS); parseDate accepts ISO, or DMY/MDY when declared or unambiguous, rejects DATE_AMBIGUOUS / DATE_INVALID / DATE_TWO_DIGIT_YEAR as blocker issues and excludes the row from typed output (no silent wrong-date import); Arabic-Indic digits/BIDI handled; pure front end only, not wired to a job/persisted run; Hub not deployed. Recorded Hub CI run 49858545802 success on PR #7 merge 1632d382. Next: apply date parsing to all date columns in a wired import run and persist issues. MERGED is merged code+test evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S13-R041",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave40-s13.md",
+      "testIds": [
+        "packages/migration-core/src/i18n/i18n.node.test.ts",
+        "packages/i18n-catalogue/src/mixed-language.node.test.ts"
+      ],
+      "pr": "7",
+      "sha": "1632d3820c0f47c50c9de2d1de7f9d7155831d7a",
+      "repoPath": "mshall/kiorly-migration-hub",
+      "nextAction": "Owner review pending. Residuals: parseDelimited keeps every cell a string and parseIdentifier keeps raw/stored identifiers untouched (matchKey only folds digits/marks for comparison); when expectedLength is supplied a too-short all-digit identifier raises blocker ID_LEADING_ZERO_LOST (detects suspected lost leading zeros); tests confirm 00123/0100123456/0007/00987654 survive parse and localized-export round trip. No target-record writer yet, so retention on target records depends on a receiver storing the string value; pure front end only; Hub not deployed. Recorded Hub CI run 49858545802 success on PR #7 merge 1632d382. Next: store identifiers as strings in a target receiver and add an end-to-end round trip. MERGED is merged code+test evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    }
+  ],
+  "negatives": [
+    {
+      "id": "S13-R001",
+      "gap": "Not deployed or operated: Hub deployment profiles dev/kx-test/pilot are SCAFFOLD and prod EXTERNAL_BLOCKED/live_idp; main.ts still binds 127.0.0.1:3040 with createMemoryJobStore; Marketplace CONTROL_CENTER.md says Hub is not deployed on kx-test."
+    },
+    {
+      "id": "S13-R002",
+      "gap": "Jobs are created/tracked via the v1 HTTP job routes (Marketplace PR #370 now requests synthetic jobs) but the Hub API uses createMemoryJobStore (no durable job/run IDs, no lease or execution worker); F01 open."
+    },
+    {
+      "id": "S13-R003",
+      "gap": "Hub stage events are caller-evidence records in the in-memory store only; no Hub-owned queryable/retained audit trail (Marketplace provider_360.migration_* audit rows are Marketplace-owned)."
+    },
+    {
+      "id": "S13-R004",
+      "gap": "Connector catalogue enumerates vendors/methods but connectors are not all implemented: CSV/JSON/XLSX adapters are fixture EXTRACTION_READY only; DB/backup are plan stubs; OCR/desktop/browser/EG entries are IN_DEVELOPMENT/ASSESSMENT_REQUIRED/UNTESTED."
+    },
+    {
+      "id": "S13-R005",
+      "gap": "Marketplace now consumes the Hub v1 job routes (GET/POST /api/v1/migration/jobs, GET /jobs/:id) via PR #370, but no versioned contract artefact under Hub ownership exists (no OpenAPI/schema version; kiorly-contracts main has only the PatientMigrationCompleted event + migration.* flags) and only one business product consumes it."
+    },
+    {
+      "id": "S13-R006",
+      "gap": "Hub exposes /health/live and /api/v1/migration/ready only; ops-analytics is an event-name registry with live sinks EXTERNAL_BLOCKED; no job-status lag/failure or throughput monitoring and nothing deployed."
+    },
+    {
+      "id": "S13-R007",
+      "gap": "Only Marketplace Control Center (PR #370) is a real Hub consumer via v1 job routes; Clinic still uses its own TEMPORARY_FACADE (/api/v1/migration-hub/*, not the Hub API) and Dental/Lab/Pharmacy/Radiology have no Hub calls; no declared-version contract test suite beyond Marketplace stub tests."
+    },
+    {
+      "id": "S13-R013",
+      "gap": "Not rerun against current head: Hub main 3b7e4740 has no typecheck in CI (ci.yml runs test:architecture + test:unit only); only the recorded 138-error count at cc2affd exists; no per-issue pass/fail list or log evidence."
+    },
+    {
+      "id": "S13-R014",
+      "gap": "No Hub fix commit/PR for the attributable typecheck defects (F10) or regression test located; main history since baseline only adds i18n (#7), historical-import guard (#8), queue docs (#6/#9)."
+    },
+    {
+      "id": "S13-R015",
+      "gap": "No published truthful source capability matrix: Hub main has connector-catalog.core.ts only (vendor/method entries, many ASSESSMENT_REQUIRED/IN_DEVELOPMENT/UNTESTED) and the workspace has no Migration Hub matrix."
+    },
+    {
+      "id": "S13-R016",
+      "gap": "No matrix entry for paper/handwriting; nearest is catalogue mh-report-pdf-ocr printed-report OCR IN_DEVELOPMENT with no handwriting/OCR engine code."
+    },
+    {
+      "id": "S13-R017",
+      "gap": "No matrix entry for spreadsheets; catalogue has fixture CSV/JSON/XLSX-basic EXTRACTION_READY (first sheet, formulas not evaluated) but no published category row and no ODS/legacy XLS adapter."
+    },
+    {
+      "id": "S13-R018",
+      "gap": "No matrix entry for scanned PDFs and no PDF text/scan adapter; only mh-report-pdf-ocr printed-report OCR IN_DEVELOPMENT."
+    },
+    {
+      "id": "S13-R019",
+      "gap": "No matrix entry for attachments; catalogue lists ATTACHMENTS capability on DICOM metadata only; historical-import guard only accounts caller-supplied orphan/kept counts, no attachment extraction adapter."
+    },
+    {
+      "id": "S13-R020",
+      "gap": "No matrix entry or capability for damaged/corrupt files; no corrupt-file handling or test in Hub."
+    },
+    {
+      "id": "S13-R021",
+      "gap": "No matrix entry for undocumented exports; only mh-report-tabular ASSESSMENT_REQUIRED and generic mh-eg-* UNTESTED placeholders."
+    },
+    {
+      "id": "S13-R022",
+      "gap": "No matrix entry for desktop/web applications; desktop/browser RPA connectors are IN_DEVELOPMENT contract-only, browser worker is mock_record_only, Cloud Browser RPA is a mock executor."
+    },
+    {
+      "id": "S13-R023",
+      "gap": "No matrix entry for approved databases/APIs; DB/backup connectors are plan stubs with no live DB, and FHIR/HL7/DICOM/API catalogue entries are ASSESSMENT_REQUIRED/IN_DEVELOPMENT."
+    },
+    {
+      "id": "S13-R024",
+      "gap": "No matrix entry for authorized browser-assisted workflows; browser worker uses MockBrowserExecutor/InMemoryBrowserSessionStore (playwright not_launched) and the extension is a scaffold."
+    },
+    {
+      "id": "S13-R025",
+      "gap": "No matrix entry for approved Windows agent; apps/windows-migration-agent is SCAFFOLD with signing EXTERNAL_BLOCKED and no signed binary or live enrollment."
+    },
+    {
+      "id": "S13-R026",
+      "gap": "execution-policy decideExecution ranks eligible candidates but has no supported-native-export preference rule and no deviation record of why a supported export was unavailable or which fallback was used."
+    },
+    {
+      "id": "S13-R027",
+      "gap": "prohibited-ops core rejects PASSWORD_CRACK/MFA_BYPASS/CREDENTIAL_THEFT/UNAUTHORIZED_ACCESS etc. only as a pure predicate (unit-tested, called by no connector/operator flow); no denied-source-access fail-closed test on a real connector path."
+    },
+    {
+      "id": "S13-R028",
+      "gap": "Licensing is caller-fed pure checks only (migration-readiness authorizedAccessConfirmed/hasLawfulExportPath; execution-policy LEGAL_AUTHORIZATION check status/authority); no licensing register or recorded licensing evidence before source access."
+    },
+    {
+      "id": "S13-R029",
+      "gap": "VENDOR_RESTRICTION is a required check for automated browser/agent methods in pure semantics only; no capability matrix records vendor restrictions and no executed connector enforces them."
+    },
+    {
+      "id": "S13-R030",
+      "gap": "No manual assisted entry/validation workflow or synthetic unreliable-source test; header-alias only reports unrecognized captions 'so the operator maps it by hand' (comment, no route/UI/test)."
+    },
+    {
+      "id": "S13-R031",
+      "gap": "Hub README/docs state not AUTHORIZED_LIVE and no universal guarantee, but no capability matrix exists to state supported/unsupported source limits consistently (R015-R025 not met); migration-web is journey copy only."
+    },
+    {
+      "id": "S13-R032",
+      "gap": "No pre-import quality assessment batch record gating import; structural/clinical validation and transform preview are pure cores only, not wired to HTTP/worker or persisted/visible to a reviewer."
+    },
+    {
+      "id": "S13-R033",
+      "gap": "No per-batch volume record (record/row/file counts and sizes); importSourceFile returns row objects without a recorded volume assessment and no workload/estimate use."
+    },
+    {
+      "id": "S13-R034",
+      "gap": "No duplicate-candidate detection/count/listing in Hub; only an exception severity code DUPLICATE_CANDIDATE and a caller-supplied quarantined count in historical-import guard (no matcher)."
+    },
+    {
+      "id": "S13-R036",
+      "gap": "No required-identifier detection/count/listing in the import pipeline (empty cells are skipped; no required field); historical-import guard only accounts receiver-supplied rejected counts."
+    },
+    {
+      "id": "S13-R037",
+      "gap": "No household-phone reuse detection or shared-contact candidate reporting in Hub; i18n only treats phone as an identifier to preserve."
+    },
+    {
+      "id": "S13-R038",
+      "gap": "No local/non-standard service-code detection or unmapped-code listing; vertical adapters only declare requiredEntities/sampleMappingHints."
+    },
+    {
+      "id": "S13-R039",
+      "gap": "Multilingual header detection/mapping is merged and tested (matchHeaders ar/en/fr/es returns mapped fields, HEADER_UNRECOGNIZED and duplicate flags; ImportOutcome.headers), but no operator mapping preview route/UI shows the resulting fields (migration-web is journey copy only; previewTransform is a separate pure core)."
+    },
+    {
+      "id": "S13-R042",
+      "gap": "No pre-import conflicting-balance detection/listing between sources or records; financial-reconciliation only compares source-vs-target invoice/payment totals after the fact (pure)."
+    },
+    {
+      "id": "S13-R043",
+      "gap": "No orphan-attachment detector; historical-import guard only reconciles caller-supplied orphanAttachments/attachmentsKept against attachmentsInSource (ATTACHMENTS_DO_NOT_RECONCILE) and counts reported orphans, it does not detect them."
+    },
+    {
+      "id": "S13-R044",
+      "gap": "No per-record/per-field extraction and matching confidence; only per-file encoding confidence (certain/declared/assumed) in the i18n decoder; transform preview warnings are not confidence scores."
+    },
+    {
+      "id": "S13-R045",
+      "gap": "No per-batch risk assessment recorded with factors/thresholds surfaced before approval; migration-readiness is a caller-fed 0-100 pure score."
+    },
+    {
+      "id": "S13-R046",
+      "gap": "No estimates recorded per batch and no estimate-vs-actual comparison after a run; switch-quotation/compatibility-cost are pure stubs."
+    },
+    {
+      "id": "S13-R047",
+      "gap": "No unsupported-content assessment/detector/listing or routing to manual fallback in Hub; the import pipeline only rejects per-field blockers (unknown header, bad date/encoding/delimiter)."
+    },
+    {
+      "id": "S13-R048",
+      "gap": "No reviewer workload estimate (items/hours by review type) computed or shown for a batch."
+    },
+    {
+      "id": "S13-R049",
+      "gap": "decideExecution assigns EXECUTABLE only to eligible/approved/measured candidates and cites CHECK_*/METRIC_* reasons, but routing is a pure policy with no live dispatch and no executable connector; it cites required checks, not a matched capability, and is not wired to jobs/batches."
+    },
+    {
+      "id": "S13-R050",
+      "gap": "PolicyScope carries role/purpose and required checks include SOURCE_ACCESS/CREDENTIALS/TENANT_ISOLATION, but these are caller-supplied statuses in a pure decision; no source/target permission check against a shared authz service (fixture bearer tokens only, no real IdP)."
+    },
+    {
+      "id": "S13-R051",
+      "gap": "decideExecution returns per-candidate outcomes/reasons/score/digest in-process only; no persisted selection record or UI/API display of which path/connector was selected and why."
+    },
+    {
+      "id": "S13-R052",
+      "gap": "decideExecution lists alternatives and ASSESSMENT_ONLY reasons but records no chosen fallback or why no fallback exists; there is no fallback/manual path."
+    },
+    {
+      "id": "S13-R053",
+      "gap": "record-envelope type carries provenance fields and ImportedRow keeps source row/raw cells in memory, but no pipeline persists a canonical envelope or queryable provenance after import/reversal."
+    },
+    {
+      "id": "S13-R054",
+      "gap": "No batch stores the applied mapping version; envelope has mappingVersion/transformationVersion strings but no importer writes records or traces them to a version."
+    },
+    {
+      "id": "S13-R055",
+      "gap": "parseIdentifier preserves raw/stored source identifiers as strings (leading zeros) in the pure import front end, but no target-record writer exists that retains them alongside new IDs."
+    },
+    {
+      "id": "S13-R056",
+      "gap": "Decision digest/digest-bound approval and reconciliation-pack checksum are pure; stage events carry unvalidated caller evidence in memory; no evidence store retains source files/hashes linked to records."
+    },
+    {
+      "id": "S13-R057",
+      "gap": "Exception queue is pure in-memory (no state/queue writer); historical-import guard only reports a caller-supplied quarantined count in its accounting; no quarantine state excludes ambiguous matches from automatic linking until human resolution."
+    },
+    {
+      "id": "S13-R058",
+      "gap": "i18n normalizes digits/bidi/header captions by fixed code rules, but there is no explicit versioned rule registry, no rule reference per transformation and no test that unruled normalization is rejected."
+    },
+    {
+      "id": "S13-R059",
+      "gap": "REFERENTIAL_BROKEN exception code and pure vertical validators exist, but no commit path calls them to validate target relationships before commit; product receivers/commit remain SCAFFOLD."
+    },
+    {
+      "id": "S13-R060",
+      "gap": "Job-level tenant binding (resolveMhJobTenantId/assertMhJobAccess) and Marketplace job-projection org filtering exist, but migrated records are not validated against an intended target tenant binding and cross-tenant/unbound records are not rejected/logged."
+    },
+    {
+      "id": "S13-R061",
+      "gap": "previewTransform is a pure dry-run preview core (no invented values, warnings) and ImportOutcome.headers maps fields, but no operator route/UI opens a mapping preview with sample values; no target-write count test."
+    },
+    {
+      "id": "S13-R062",
+      "gap": "No sampled source-vs-target comparison with per-field match/difference before commit (maxSamples=5 column profiling is not a comparison)."
+    },
+    {
+      "id": "S13-R063",
+      "gap": "No complete rehearsal against isolated staging using the full source set producing certificate/reconciliation evidence; cutover/rehearse is FIXTURE_TESTED, accepts stageOverride + caller flags and returns liveCutover:false."
+    },
+    {
+      "id": "S13-R064",
+      "gap": "No delta capture implementation (only the DELTA_EXTRACTION stage name); no source-timestamp/ID delta or apply/reconcile."
+    },
+    {
+      "id": "S13-R065",
+      "gap": "No source-of-truth assignment model/record for parallel operation; rollback plan only mentions source-system-intact input."
+    },
+    {
+      "id": "S13-R066",
+      "gap": "cutover-checklist requires freezeWindowActive === true in pure logic only; no freeze-window definition/enforcement/record and no delta capture for source edits during a window."
+    },
+    {
+      "id": "S13-R067",
+      "gap": "No checkpoint/resume implementation; only a MigrationCheckpoint Prisma model and checkpointId field, the memory store loses state and there is no synthetic crash/resume test."
+    },
+    {
+      "id": "S13-R068",
+      "gap": "No idempotent batch/replay implementation or exactly-once target-record test; Marketplace job-request idempotencyKey -> deterministic mhjob_cc_<hash> id (PR #370 test repeats POST and gets the same job id) is job-request dedupe only, not batch effects."
+    },
+    {
+      "id": "S13-R069",
+      "gap": "No isolated staging target/store or allowlisted TEST resource evidence; SECURE_STAGING is a stage name and backup restore-to-staging is a stub."
+    },
+    {
+      "id": "S13-R070",
+      "gap": "transitionJob validates only validateTransition + access and never calls evaluateCutoverChecklist/evaluateCompletenessGate; POST transition can reach GO_LIVE/COMPLETED with caller evidence; no recorded authorised cutover procedure or before/after evidence."
+    },
+    {
+      "id": "S13-R071",
+      "gap": "exception-queue core is pure (no owner field, no persistence/API/UI/surfacing); synthetic-failure surfacing test absent; historical-import guard returns findings but is not an exception queue."
+    },
+    {
+      "id": "S13-R072",
+      "gap": "rehearseRollback is FIXTURE_TESTED and accepts stageOverride/caller-supplied postCutoverActivity/sourceSystemIntact flags; no rehearsal on synthetic data with recorded evidence that the target is restored to its pre-migration state (liveRollback:false)."
+    },
+    {
+      "id": "S13-R073",
+      "gap": "No automatic post-cutover reconciliation run/worker; reconciliation-pack/completeness-gate are pure cores not called by transitions or any scheduled job."
+    },
+    {
+      "id": "S13-R074",
+      "gap": "rollback-plan core inventories PRESERVE_POST_CUTOVER_ACTIVITY and forbids hard delete (pure) with caller-supplied counts in the rehearse endpoint; no actual reversal/target record store or synthetic survival+linkage test."
+    },
+    {
+      "id": "S13-R075",
+      "gap": "No patient-balance reconciliation; financial-reconciliation covers invoice/payment totals by currency only."
+    },
+    {
+      "id": "S13-R076",
+      "gap": "No supplier-balance reconciliation in any Hub core."
+    },
+    {
+      "id": "S13-R077",
+      "gap": "inventory-reconciliation compares productSku+batchId quantities only (no costs or hashes), a pharmacy-specific pure core with no post-migration run."
+    },
+    {
+      "id": "S13-R078",
+      "gap": "No pending-payments reconciliation bucket or ID list; financial-reconciliation has payments totals only."
+    },
+    {
+      "id": "S13-R079",
+      "gap": "financial-reconciliation compares invoice/payment totals by currency only; no per-invoice counts/IDs/hashes or old-invoice open-balance reconciliation."
+    },
+    {
+      "id": "S13-R080",
+      "gap": "No appointment reconciliation in Hub validation cores."
+    },
+    {
+      "id": "S13-R081",
+      "gap": "No attachments reconciliation; historical-import guard only checks caller-supplied attachment count accounting, not source-vs-target attachment reconciliation."
+    },
+    {
+      "id": "S13-R082",
+      "gap": "No signed-off status or audited authorized-reviewer action in Hub; reviewerUserId is a plain string in pure reconciliation-pack; transitionJob ignores completeness-gate/reconciliation-pack."
+    },
+    {
+      "id": "S13-R083",
+      "gap": "No read-only searchable permission-limited historical archive; only the ARCHIVED stage name and queued supplement mention."
+    },
+    {
+      "id": "S13-R084",
+      "gap": "No archive or archive export controls/audit history; portability export-manifest is a pure tenant export manifest, not an archive."
+    },
+    {
+      "id": "S13-R085",
+      "gap": "No archive retention controls (period/hold/expiry/deletion/config/enforcement/audit); country-policy legal sign-off is unrelated."
+    },
+    {
+      "id": "S13-R086",
+      "gap": "No corrupt-file fixture/test in Hub; connectors-backup quarantine/checksum tests are for backup artefacts, not a corrupt source-file job outcome."
+    },
+    {
+      "id": "S13-R087",
+      "gap": "No crash-mid-batch injection test; memory store loses state on process exit (F01) and no checkpoint/resume exists."
+    },
+    {
+      "id": "S13-R088",
+      "gap": "No duplicate replay test asserting no duplicate target records against an oracle; synthetic-job-path is a happy-path component test and Marketplace idempotent job request is not a replay test."
+    },
+    {
+      "id": "S13-R089",
+      "gap": "No unavailable-source outage test; no blocked/retry state behaviour for source outage."
+    },
+    {
+      "id": "S13-R090",
+      "gap": "No concurrent source/target edit detection/resolution or test."
+    },
+    {
+      "id": "S13-R091",
+      "gap": "No unsupported proprietary format classification or manual/excluded fallback test; catalogue EG placeholders are UNTESTED only."
+    },
+    {
+      "id": "S13-R092",
+      "gap": "No migration restoration test from pre-migration backup/snapshot with integrity checks; connectors-backup restore stub is FIXTURE_TESTED only and is not Hub migration restoration."
+    },
+    {
+      "id": "S13-R093",
+      "gap": "No migration certificate generator/type/template/test; grep certificate hits only the Windows agent code-signing certificate."
+    },
+    {
+      "id": "S13-R094",
+      "gap": "No certificate imported section tying to target counts."
+    },
+    {
+      "id": "S13-R095",
+      "gap": "No certificate excluded section with reason tied to exclusion dispositions."
+    },
+    {
+      "id": "S13-R096",
+      "gap": "No certificate failed section tied to job failure records."
+    },
+    {
+      "id": "S13-R097",
+      "gap": "No certificate pending section tied to job state."
+    },
+    {
+      "id": "S13-R098",
+      "gap": "No certificate discrepancies section with amounts/IDs or explicit zero."
+    },
+    {
+      "id": "S13-R099",
+      "gap": "No certificate reviewer-decisions section with actor/timestamp."
+    },
+    {
+      "id": "S13-R100",
+      "gap": "No certificate rollback-window section (start/end/expiry/conditions)."
+    },
+    {
+      "id": "S13-R101",
+      "gap": "No certificate remaining-risks section with owner/severity."
+    },
+    {
+      "id": "S13-R102",
+      "gap": "Transition path still ignores completeness-gate/reconciliation (no job is marked FAILED on unexplained differences); completeness-gate/reconciliation-pack are pure and historical-import guard (PR #8) returns ok:false + BLOCKER findings on count/attachment differences but does not mark a job FAILED/signed-off."
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "section": "S03",
+  "worker": "W276",
+  "sectionTitle": "PRODUCT IDENTITY AND VALUE",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S03-R001",
+      "gap": "No coverage list names every entry point and its proposition; propositions remain scattered across login/marketing strings (Nursing/Dental/Migration weak or partial) and no fresh-reader restatement evidence exists (S03 baseline sections 2 and 6.1)."
+    },
+    {
+      "id": "S03-R002",
+      "gap": "Clinic /marketing hero (clinic origin/main c72457d6, apps/web/src/locales/en.json:5112-5113) leads 'Clinic software that pays for itself with Kiorly' with body 'Book, chart, and collect', but /login still shows only tagline 'Clinic Management', the Kiorly connect landing leads 'Reach more patients with Kiorly', and no single booking-through-collection proposition or comprehension evidence exists; baseline PARTIAL."
+    },
+    {
+      "id": "S03-R003",
+      "gap": "Pharmacy hero covers dispensing, stock and Kiorly orders but not margin; the offline-at-counter claim is not capability-verified here and no pharmacy clone was re-checked; baseline PARTIAL."
+    },
+    {
+      "id": "S03-R004",
+      "gap": "Dental login lead 'Charts, plans, schedule and billing for your practice, in one place.' does not state plan installments; no dedicated value landing was found; baseline PARTIAL."
+    },
+    {
+      "id": "S03-R005",
+      "gap": "Lab login headline 'Fast, safe results from the bench to the patient.' plus QC/consent/custody notes does not state an explicit specimen-through-result-delivery traceability proposition and the capability claims were not cross-checked; baseline PARTIAL."
+    },
+    {
+      "id": "S03-R006",
+      "gap": "Radiology lead 'Bookings, worklists, reporting and billing for your imaging centre, in one place.' does not name examination-to-report coordination; PACS/integrations are NOT_VALIDATED; baseline PARTIAL."
+    },
+    {
+      "id": "S03-R007",
+      "gap": "Nursing exists only as a Clinic edition plus the 'Optional home visits' option and kiorly-landing nurse option; no standalone proposition for visits, staff and collections was found; baseline WEAK/PARTIAL."
+    },
+    {
+      "id": "S03-R008",
+      "gap": "Marketplace origin/main lp.en.json hero 'Your entire healthcare journey. Connected.' and subtitle 'Find verified doctors, see real clinic times and the fee before you book...' communicate finding care, but scope is broader than available care (preview/demo chapters), live reachability is unverified, capability match is not independently evidenced, and no comprehension check exists; baseline EXISTS(copy)/UNVERIFIED(live)."
+    },
+    {
+      "id": "S03-R009",
+      "gap": "Kiorly Switch headline 'Switch your system. Keep your business running.' and body claim migration/training/control with honest trust-FAQ disclaimers, but Migration Hub is planning-only with clinic.migration_hub_v1 off and not AUTHORIZED_LIVE, so the reduced-disruption outcome is not matched by observed live capability; baseline PARTIAL."
+    },
+    {
+      "id": "S03-R010",
+      "gap": "No per-claim capability review; product logins/marketing make claims that need per-release verification (Pharmacy offline-at-counter, Radiology scheduling/reporting, Dental billing, Lab QC, Marketplace 'entire healthcare journey'), and some capabilities are flag-OFF or blocked; baseline PARTIAL."
+    },
+    {
+      "id": "S03-R011",
+      "gap": "Every landing/onboarding page is not verified to show one primary action: Clinic /marketing renders four primary-style CTAs (Create clinic, See pricing, Book a demo, Switch) and the Marketplace landing carries header sign-in/join, hero search, provider link and closing CTAs; baseline PARTIAL with open L001/L002/L004."
+    },
+    {
+      "id": "S03-R012",
+      "gap": "Time/effort expectation is absent from the active Marketplace lp copy (no duration) and from Clinic marketing/switch/migration pages; only legacy Marketplace copy said 'under two minutes' (itself unevidenced); baseline MOSTLY MISSING."
+    },
+    {
+      "id": "S03-R013",
+      "gap": "Limitations appear only on some pages (Marketplace FAQ f3/f7 and Coming-soon/preview labels, Clinic Switch trust FAQ/disclaimers, kiorly-site previews); Clinic /marketing has no limitations block, TODO_NEEDS_HUMAN draft markers remain open (L010), and no per-page coverage exists; baseline PARTIAL."
+    },
+    {
+      "id": "S03-R014",
+      "gap": "Marketplace landing shows proof chips (Verified providers only, Live clinic schedules, Fee before you book) and Switch has a trust FAQ, but no per-page contextual proof exists for every landing/onboarding entry point and claims are not live-verified; baseline WEAK/UNKNOWN."
+    },
+    {
+      "id": "S03-R015",
+      "gap": "Progressive disclosure is partial only (Marketplace FAQ uses details elements and ecosystem partner buttons; kiorly-site discloses standalone/connected conditionally); long-page findings L006/L012 were open and no page-by-page re-measurement exists; baseline PARTIAL."
+    },
+    {
+      "id": "S03-R016",
+      "gap": "No systematic cross-product gate or dated source traceability for every statistic; baseline says largely honoured in inspected copy but flags the unevidenced 'under two minutes' claim and draft markers; the Marketplace e2e regex test covers only the Marketplace landing page, not all landing/onboarding pages or products."
+    },
+    {
+      "id": "S03-R017",
+      "gap": "No exhaustive audit or automated gate across all product pages; Marketplace landing comment/copy forbids testimonials and restricts reviews to attended patients, and its e2e regex scans only that landing, so no invented-testimonial absence is evidenced for every page; baseline largely honoured, no gate."
+    },
+    {
+      "id": "S03-R018",
+      "gap": "Baseline says not systematically checked: copy reads factual in samples, no superlative linter/gate exists, and a full copy audit was not done; no evidence that every superlative has comparison evidence."
+    },
+    {
+      "id": "S03-R019",
+      "gap": "No feature-to-outcome or mandatory-purpose traceability map; adjacent registries (platform/traceability/engine-registry.json, engine-product-map.json, user-flow-registry.json; _docs/risk-mitigation-2026-12-07/VERTICAL_CAPABILITY_MANIFESTS.json) map engines/products/flows/release independence, not each feature to an outcome; baseline MISSING."
+    },
+    {
+      "id": "S03-R020",
+      "gap": "No orphan-feature register or feature-outcome map exists; S26 governance findings name dormant/stale flags/components but do not classify orphans or give merge/hide/downgrade/remove proposals; baseline MISSING."
+    },
+    {
+      "id": "S03-R021",
+      "gap": "No recorded usage measurement over a stated period exists for any orphan feature, and there is no orphan register to measure; baseline MISSING."
+    },
+    {
+      "id": "S03-R022",
+      "gap": "No Arabic comprehension test protocol/script/scoring/consent exists; landing-v3 qualification lists native Arabic speaker review under notRun and premium SCORECARD still asks to run five task-based Arabic and English sessions; baseline MISSING."
+    },
+    {
+      "id": "S03-R023",
+      "gap": "No human comprehension testing results are recorded; only automated axe/Playwright/Lighthouse qualification exists, and the SCORECARD task-based sessions were not run, so there is no separate human-test record; baseline MISSING."
+    }
+  ]
+}

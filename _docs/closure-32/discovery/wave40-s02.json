@@ -1,0 +1,116 @@
+{
+  "section": "S02",
+  "worker": "W275",
+  "sectionTitle": "EXISTENTIAL RISK REGISTER",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S02-R001",
+      "gap": "Proposed S02 register defines exactly ten risks XR-01..XR-10 with every field as a proposal, but all ten accountable owners are 'TO BE APPOINTED' (0/10 named); founder D-01/D-02 approvals (18 Dec) live only in the decisions register, the register is still headed PROPOSED with pending approval block, and no named-owner revision exists."
+    },
+    {
+      "id": "S02-R002",
+      "gap": "XR-01 premature expansion entry records owner 'TO BE APPOINTED' (proposed Founder/CEO role only) and all fields/threshold/validation test are PROPOSED, NOT RUN; no named owner and no executed measurable signal."
+    },
+    {
+      "id": "S02-R003",
+      "gap": "XR-02 feature complexity entry records owner 'TO BE APPOINTED' (proposed Product lead role only) and all fields/threshold/validation test are PROPOSED, NOT RUN; no named owner and no executed measurable signal."
+    },
+    {
+      "id": "S02-R004",
+      "gap": "XR-03 weak monetization entry records owner 'TO BE APPOINTED' (proposed Founder/CEO with CFO/Finance role only) and all fields/threshold/validation test are PROPOSED, NOT RUN; no named owner and no executed measurable signal."
+    },
+    {
+      "id": "S02-R005",
+      "gap": "XR-04 high cost-to-serve entry records owner 'TO BE APPOINTED' (proposed CFO/Finance with Ops lead role only) and all fields/threshold/validation test are PROPOSED, NOT RUN; no named owner and no executed measurable signal."
+    },
+    {
+      "id": "S02-R006",
+      "gap": "XR-05 low daily dependence entry records owner 'TO BE APPOINTED' (proposed Product lead with Growth role only) and all fields/threshold/validation test are PROPOSED, NOT RUN; no named owner and no executed measurable signal."
+    },
+    {
+      "id": "S02-R007",
+      "gap": "XR-06 switching friction entry records owner 'TO BE APPOINTED' (proposed Provider Success / Migration Hub lead role only) and all fields/threshold/validation test are PROPOSED, NOT RUN; no named owner and no executed measurable signal."
+    },
+    {
+      "id": "S02-R008",
+      "gap": "XR-07 inconsistent quality entry records owner 'TO BE APPOINTED' (proposed Engineering lead (Quality) role only) and all fields/threshold/validation test are PROPOSED, NOT RUN; no named owner and no executed measurable signal."
+    },
+    {
+      "id": "S02-R009",
+      "gap": "XR-08 medical/financial harm entry records owner 'TO BE APPOINTED' (proposed Clinical Safety Officer with CFO role only) and all fields/threshold/validation test are PROPOSED, NOT RUN; no named owner and no executed measurable signal."
+    },
+    {
+      "id": "S02-R010",
+      "gap": "XR-09 easy imitation entry records owner 'TO BE APPOINTED' (proposed Founder/CEO with Growth/Partnerships role only) and all fields/threshold/validation test are PROPOSED, NOT RUN; no named owner and no executed measurable signal."
+    },
+    {
+      "id": "S02-R011",
+      "gap": "XR-10 excessive agent dependence entry records owner 'TO BE APPOINTED' (proposed Engineering Governance owner / CTO role only) and all fields/threshold/validation test are PROPOSED, NOT RUN; no named owner and no executed measurable signal."
+    },
+    {
+      "id": "S02-R012",
+      "gap": "Summary matrix B and each XR entry propose one signal and a proposed data source per risk, but all sources are explicitly not wired/not found/not built; no instrumented measurable signal ties any risk to a live or testable data source and the register itself records R012 as NOT_STARTED (no instrumentation)."
+    },
+    {
+      "id": "S02-R013",
+      "gap": "Missing-not-zero is a written rule only: the empty-source test S02-MVZ-01 is explicitly 'not built, NOT RUN' and no S02 register/reporting code exists; unrelated tests (clinical safety-rules-unified UNKNOWN outcome, business-metrics revenueDecline) do not report S02 risk signals."
+    },
+    {
+      "id": "S02-R014",
+      "gap": "Drill S02-DRILL-01 (premature expansion) is a specification only, status NOT RUN; suggested fixture platform/test/s02-risk/premature-expansion.fixture.json does not exist and no seeded run, transition or runId is recorded."
+    },
+    {
+      "id": "S02-R015",
+      "gap": "Drill S02-DRILL-02 (feature complexity) is a specification only, status NOT RUN; suggested fixture platform/test/s02-risk/feature-complexity.fixture.json does not exist and no seeded run, transition or runId is recorded."
+    },
+    {
+      "id": "S02-R016",
+      "gap": "Drill S02-DRILL-03 (weak monetization) is a specification only, status NOT RUN; suggested fixture platform/test/s02-risk/weak-monetization.fixture.json does not exist and no seeded run, transition or runId is recorded."
+    },
+    {
+      "id": "S02-R017",
+      "gap": "Drill S02-DRILL-04 (high cost-to-serve) is a specification only, status NOT RUN; suggested fixture platform/test/s02-risk/cost-to-serve.fixture.json does not exist and no seeded run, transition or runId is recorded."
+    },
+    {
+      "id": "S02-R018",
+      "gap": "Drill S02-DRILL-05 (low daily dependence) is a specification only, status NOT RUN; suggested fixture platform/test/s02-risk/low-daily-dependence.fixture.json does not exist and no seeded run, transition or runId is recorded."
+    },
+    {
+      "id": "S02-R019",
+      "gap": "Drill S02-DRILL-06 (switching friction) is a specification only, status NOT RUN; suggested fixture platform/test/s02-risk/switching-friction.fixture.json does not exist and no seeded run, transition or runId is recorded."
+    },
+    {
+      "id": "S02-R020",
+      "gap": "Drill S02-DRILL-07 (inconsistent quality) is a specification only, status NOT RUN; suggested fixture platform/test/s02-risk/inconsistent-quality.fixture.json does not exist and no seeded run, transition or runId is recorded."
+    },
+    {
+      "id": "S02-R021",
+      "gap": "Drill S02-DRILL-08 (medical/financial harm) is a specification only, status NOT RUN; suggested fixture platform/test/s02-risk/harm-incident.fixture.json does not exist and no seeded run, transition or runId is recorded."
+    },
+    {
+      "id": "S02-R022",
+      "gap": "Drill S02-DRILL-09 (easy imitation) is a specification only, status NOT RUN; suggested fixture platform/test/s02-risk/easy-imitation.fixture.json does not exist and no seeded run, transition or runId is recorded."
+    },
+    {
+      "id": "S02-R023",
+      "gap": "Drill S02-DRILL-10 (excessive agent dependence) is a specification only, status NOT RUN; suggested fixture platform/test/s02-risk/agent-dependence.fixture.json does not exist and no seeded run, transition or runId is recorded."
+    },
+    {
+      "id": "S02-R024",
+      "gap": "No simulated breach ran or recorded anything; drill blocks and §3.4 name only proposed 'to be appointed' role recipients and an unwired s02-test-sink.log label role:s02-risk-owner@test.invalid, and no S02 test-alert route or sink exists (G-03)."
+    },
+    {
+      "id": "S02-R025",
+      "gap": "No simulated breach executed; the XR status OK->BREACHED transitions, gate holds and evidence records are proposed paper states only inside NOT RUN drill blocks (G-04, G-06)."
+    },
+    {
+      "id": "S02-R026",
+      "gap": "No clearing run, clear condition execution or cleared-state evidence exists; recovery fixtures s02-*-recovery and RESOLVED transitions are proposed specifications only in NOT RUN drills (G-04, G-07)."
+    },
+    {
+      "id": "S02-R027",
+      "gap": "No breach simulation exists or was exercised, so no run demonstrates internal-test-only alerts and zero real outbound; the no-real-paging rule is a design/policy statement (D-04 approved as context only) and no S02 route or zero-outbound assertion is built or tested (G-03)."
+    }
+  ]
+}

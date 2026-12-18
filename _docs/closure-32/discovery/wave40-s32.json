@@ -1,0 +1,144 @@
+{
+  "section": "S32",
+  "worker": "W278",
+  "sectionTitle": "FOUNDER DECISIONS AND DELIVERY CLOSURE",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S32-R001",
+      "gap": "No S32 register of time-boxed experiments with a stated time box and output artifact exists; only the generic growth experiment framework (`_docs/depth-master/measurement/MEASUREMENT_AND_EXPERIMENTS.md` §4) and pilot plans, and open decision D-83 (time-boxed experiment template) remains OPEN."
+    },
+    {
+      "id": "S32-R002",
+      "gap": "No S32 time-boxed experiment carries pre-declared exit criteria; only generic experiment stopping rules and the V5 pilot scope freeze exist (`_docs/v5/PILOT_QUALIFICATION_AND_MEASUREMENT_PLAN.md:60`), and D-83 remains OPEN."
+    },
+    {
+      "id": "S32-R003",
+      "gap": "No outcome evidence exists to cite: no pilot, no live usage/revenue/retention, paying counts UNKNOWN (S01/S24 baselines); decisions cannot cite usage or outcome metrics over feature counts."
+    },
+    {
+      "id": "S32-R004",
+      "gap": "Independent-verification rules exist (qualification rubric, `_docs/qualification-2026-12-11/README.md`, V6 register), but no S32 record of independently verified agent-delivered workflows or speed claims with assertions separate from the implementation; no closure-level independent run."
+    },
+    {
+      "id": "S32-R005",
+      "gap": "No closure plan names exactly one primary launch segment; S01 only proposes the Clinic branch loop as a LOW-confidence hypothesis and D-82 remains OPEN."
+    },
+    {
+      "id": "S32-R006",
+      "gap": "No published short list of active bets with an explicit bounded count, owner and stop criteria; the S29 register defers 13 speculative-expansion items, which is not an active-bets list, and D-83 remains OPEN."
+    },
+    {
+      "id": "S32-R007",
+      "gap": "No pre-declared stop criteria per active bet; only S29 speculative-expansion deferrals, experiment guardrails and pilot scope freeze exist, and D-83 remains OPEN."
+    },
+    {
+      "id": "S32-R008",
+      "gap": "No executive decision memo for the first-100-paying-customers and later-300-active-paying-institutions checkpoints exists; the open decisions register records D-84 as APPROVED to define the terms and author the memo template, but no definitions or template are in-tree."
+    },
+    {
+      "id": "S32-R009",
+      "gap": "No memo defines the first checkpoint as 100 paying customers or counts evidenced paying accounts; the paid count is UNKNOWN and the D-84 definitions are not authored."
+    },
+    {
+      "id": "S32-R010",
+      "gap": "No memo defines the later checkpoint as 300 active paying institutions (with maturity window) or counts evidenced active paying institutions; the count is UNKNOWN."
+    },
+    {
+      "id": "S32-R011",
+      "gap": "No executive decision memo reports actual usage with value, source, period and evidence timestamp; only partial adjacent instruments exist (S24 baseline) and the memo is not authored."
+    },
+    {
+      "id": "S32-R012",
+      "gap": "No executive decision memo reports actual margin with value, COGS calculation basis, period and timestamp; only the BUILT_DRAFT/UNVERIFIED `FI.MARGIN.GROSS` and `FI.MARGIN.CONTRIBUTION` definitions exist."
+    },
+    {
+      "id": "S32-R013",
+      "gap": "No executive decision memo reports actual retention with cohort definition, observation window, value and timestamp; no provider 30/60/90-day retention metric exists (S24 baseline)."
+    },
+    {
+      "id": "S32-R014",
+      "gap": "No executive decision memo reports referral share with numerator, denominator, period and timestamp; no referral-share definition or value is recorded."
+    },
+    {
+      "id": "S32-R015",
+      "gap": "No executive decision memo reports support load with definition, period, value and timestamp; no unified support stack or per-institution ticket rate exists (S25 baseline)."
+    },
+    {
+      "id": "S32-R016",
+      "gap": "No executive decision memo reports current risks with severity, owner and status or links to a top-ten list; existing risk registers are other-scope inputs only."
+    },
+    {
+      "id": "S32-R017",
+      "gap": "No S32 memo explicitly marks every unproven assumption with evidence status and validation path; the unproven-proposal convention exists only in other documents (`MEASUREMENT_AND_EXPERIMENTS.md:3`, V5 pilot plan:3)."
+    },
+    {
+      "id": "S32-R018",
+      "gap": "No S32 memo or report exists to hold the prohibition; no workspace document outside the prompt/manifest presents 100 paying customers or 300 active paying institutions as achieved, so the assertion is satisfied only by absence with no artefact enforcing it."
+    },
+    {
+      "id": "S32-R019",
+      "gap": "No prioritized closure top-ten list with ten ranked items and an accountable owner exists; existing registers (RISK_REGISTER R01–R12, residual registers, S02 XR-01–XR-10) are programme/category registers with role or TO BE APPOINTED owners, not a ranked closure top ten, and D-87 remains OPEN."
+    },
+    {
+      "id": "S32-R020",
+      "gap": "No prioritized top-ten list records a severity rating on a stated scale; existing registers use differing scales (P0–P2, Sev, Level, CRITICAL/HIGH) for other scopes."
+    },
+    {
+      "id": "S32-R021",
+      "gap": "No prioritized top-ten list records the affected customer group per risk; existing registers carry only product/area fields."
+    },
+    {
+      "id": "S32-R022",
+      "gap": "No prioritized top-ten list records an estimated frequency or occurrence rate; existing registers carry only qualitative likelihood or analyst priors."
+    },
+    {
+      "id": "S32-R023",
+      "gap": "No prioritized top-ten list records financial and/or safety impact per risk; existing registers carry combined severity prose only."
+    },
+    {
+      "id": "S32-R024",
+      "gap": "No prioritized top-ten list records a remedy per risk; mitigations exist only in other registers without a ranked closure row."
+    },
+    {
+      "id": "S32-R025",
+      "gap": "No prioritized top-ten list records a dependency per risk; only external decision prerequisites and workstream fields exist elsewhere."
+    },
+    {
+      "id": "S32-R026",
+      "gap": "No prioritized top-ten list records an accountable owner per risk; existing owners are role strings or TO BE APPOINTED (S02 register), and the D-02 approval note lives only in the open decisions register."
+    },
+    {
+      "id": "S32-R027",
+      "gap": "No prioritized top-ten list records the next verification step per risk; only testMeasurement/nextAction fields exist in other registers."
+    },
+    {
+      "id": "S32-R028",
+      "gap": "No closure capability verdict register assigns exactly one of KEEP/SIMPLIFY/FIX/TEST/DEFER/RETIRE_WITH_REVIEW per capability; prior vocabularies differ (CONDITIONAL_GO, L0–L5, manifest states) and D-86 remains OPEN."
+    },
+    {
+      "id": "S32-R029",
+      "gap": "No capability verdict register reports a separate engineering-ready status distinct from hosted, pilot and commercial status; the S31 scorecard engineeringStatus counts manifest rows, not capability verdicts."
+    },
+    {
+      "id": "S32-R030",
+      "gap": "No capability verdict register reports an AWS TEST verified status backed by hosted isolated TEST evidence; no capability is recorded as AWS TEST verified at closure level."
+    },
+    {
+      "id": "S32-R031",
+      "gap": "No capability verdict register reports a controlled pilot eligible status backed by its own evidence and authorization; no pilot has started and no pilot authorization exists."
+    },
+    {
+      "id": "S32-R032",
+      "gap": "No capability verdict register reports a commercial launch proven status backed by field or commercial evidence; no field or commercial evidence exists."
+    },
+    {
+      "id": "S32-R033",
+      "gap": "No S32 capability verdict register exists to mark pilot eligibility; the rubric L5 principle and V6 register are generic principles, and the S31 scorecard has no per-capability controlled-pilot-eligible rule."
+    },
+    {
+      "id": "S32-R034",
+      "gap": "No S32 capability verdict register exists to enforce the separation; the closest merged artefact is the S31 scorecard generator whose `claims.provenCommercialReadiness` is derived from field-target statuses, not per-capability verdicts or separate field evidence."
+    }
+  ]
+}
