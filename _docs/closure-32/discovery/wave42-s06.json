@@ -1,0 +1,212 @@
+{
+  "section": "S06",
+  "worker": "W290",
+  "sectionTitle": "PHARMACY AND HARDWARE",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S06-R002",
+      "gap": "Pharmacy still has one active cart (`Pos.tsx:36`) and only serial hold/resume (`held-carts.service.ts`, `pos-suite.e2e.test.ts:79`); pharmacy main unchanged at 9dbad573 and no new workspace/clinic/marketplace code adds two live baskets."
+    },
+    {
+      "id": "S06-R004",
+      "gap": "Reservations remain dispensing side effects with no expiry/TTL and no POS/customer reserve flow (`dispensing.service.ts`, `e26-inventory-closure.e2e.test.ts`); pharmacy unchanged; marketplace booking slots are appointment capacity, not pharmacy stock."
+    },
+    {
+      "id": "S06-R007",
+      "gap": "`Pos.tsx:59-69 add()` still silently increments the same line on a second scan; no duplicate-scan window, accept/undo recovery choice or decision audit; pharmacy main unchanged."
+    },
+    {
+      "id": "S06-R008",
+      "gap": "`sales.service.ts:201-243` mock-PSP charge still captures or declines synchronously (`PAYMENT_DECLINED`, no stock moved) and offline forbids PSP; no persisted pending-payment sale or exactly-once later resolution; unchanged."
+    },
+    {
+      "id": "S06-R012",
+      "gap": "`shifts.service.ts` still records expected/counted/variance without a variance reason field; owner visibility remains optional WhatsApp alert plus cash-close report; unchanged."
+    },
+    {
+      "id": "S06-R013",
+      "gap": "Allowed offline actions remain hard-coded (CASH/CUSTOMER_CREDIT in `Pos.tsx`, server tender refusal, offline bundle) with no explicit configurable per-action offline-safe policy/flag or policy fixture; unchanged."
+    },
+    {
+      "id": "S06-R015",
+      "gap": "POS still shows only a queued count / `Sync (N)` button and removes a key after any sync response; no list of queued operations with per-item state until server acknowledgement; unchanged."
+    },
+    {
+      "id": "S06-R018",
+      "gap": "`StockMovement` still stores lotId/branchId/qtyDelta only (no product or unit-cost snapshot) and the movements journal has no lotId filter; pharmacy unchanged."
+    },
+    {
+      "id": "S06-R020",
+      "gap": "Explicit `lotId` on `CartLineDto`/`CheckoutInput` still bypasses FEFO with no authorised override record; FEFO code/tests unchanged at 9dbad573."
+    },
+    {
+      "id": "S06-R022",
+      "gap": "No bonus/free-goods field or flow in receiving/GoodsReceiptLine/StockLot; D-11 (18 Dec approval of costing method) is a decision only with no bonus-quantity implementation or test; pharmacy unchanged."
+    },
+    {
+      "id": "S06-R023",
+      "gap": "Rebates remain only a quote-comparison input (`profit-center.core.ts` `rebatePct` with `rebateConfirmed`); no supplier rebate record, earned/accrued reporting, period reconciliation or historical-cost treatment; unchanged."
+    },
+    {
+      "id": "S06-R024",
+      "gap": "Recorded supplier credit-note document still is not posted/reduced itself (`purchasing.service.ts` keeps creditDifference for a person) and has no direct purchase/PO link; pharmacy unchanged."
+    },
+    {
+      "id": "S06-R025",
+      "gap": "`StockLot` still has no consignment owner/flag; stock valuation sums all qtyOnHand x unitCost and there is no owner-liability settlement flow; D-11 approval records no implementation."
+    },
+    {
+      "id": "S06-R027",
+      "gap": "`qtyReserved` still has no expiry/TTL path (only dispensing cancel/repick/complete releases it); no reservation-expiry restore-availability path or test; unchanged."
+    },
+    {
+      "id": "S06-R029",
+      "gap": "Still no dedicated expiry-return workflow/endpoint/UI (batch selection, expired-lot eligibility, credit/refund document) or expired-stock return test; only generic `returnToSupplier`; unchanged."
+    },
+    {
+      "id": "S06-R030",
+      "gap": "Recalls still mark lots RECALLED, block selling/dispensing and audit, but identify no affected sales/customers and create no follow-up tasks/notifications; unchanged at 9dbad573."
+    },
+    {
+      "id": "S06-R032",
+      "gap": "GoodsReceiptLine/StockLot still carry purchase unitCost only with no attributable freight/duties/fees allocated on receipt; D-11 approval records no landed-cost code/tests; pharmacy unchanged."
+    },
+    {
+      "id": "S06-R033",
+      "gap": "Valuation/COGS still uses per-lot `StockLot.unitCost`; no weighted-average field/calculation or hand-calculation fixture; D-11 approval chooses a costing method in principle only, with no code/test."
+    },
+    {
+      "id": "S06-R034",
+      "gap": "`reports.service.ts stockValuation` still is current-time per-product SUM(qtyOnHand x unitCost) with no stated as-of point, per-batch/branch breakdown, reconciliation to the ledger or numeric valuation assertion; unchanged."
+    },
+    {
+      "id": "S06-R035",
+      "gap": "Dead-stock report still uses the report period/request days as window with no stored configured age threshold, config-source display or drill-down; pharmacy unchanged; D-11 approval records no implementation."
+    },
+    {
+      "id": "S06-R037",
+      "gap": "Supplier comparison still uses RFQ quotes / stateless `compareQuotes` and cost-variance, not receipts with purchase price, date and quantity per supplier; unchanged."
+    },
+    {
+      "id": "S06-R040",
+      "gap": "Counts still snapshot `qtyExpected` at start with no reconciliation of movements during an open count and no during-trading count test; unchanged."
+    },
+    {
+      "id": "S06-R042",
+      "gap": "Still no shrinkage view classifying unexplained loss (count variance, write-off/expiry, classified loss) with value and reconciliation to adjustments; only the generic stock-adjustments journal; unchanged."
+    },
+    {
+      "id": "S06-R045",
+      "gap": "Return still restocks the original lot and refunds net unit price, but no fixture asserts the numeric COGS reversal at original cost and no weighted-average costing exists; unchanged."
+    },
+    {
+      "id": "S06-R046",
+      "gap": "Concurrency tests still exercise 8-vs-5 rather than two checkouts of the last unit, and refused `INSUFFICIENT_STOCK` throws before any write with no audit record; unchanged."
+    },
+    {
+      "id": "S06-R049",
+      "gap": "Still no interrupted/crash/restart in-transit transfer scenario, no resume/reverse of a stale IN_TRANSIT transfer (cancel only from REQUESTED) and no reconciliation oracle; pharmacy unchanged."
+    },
+    {
+      "id": "S06-R050",
+      "gap": "Still no mid-shift cashier handover/change flow or reconciliation test; only per-sale/per-movement actor fields and one OPEN branch shift; unchanged."
+    },
+    {
+      "id": "S06-R051",
+      "gap": "Still no reprint audit action/marker and no dedicated test asserting charge count stays one after reprint; GET receipt is read-only by code inspection only; pharmacy unchanged."
+    },
+    {
+      "id": "S06-R052",
+      "gap": "Pharmacy still has no device/adapter compatibility registry keyed on OS/model/driver/SDK/firmware; D-10 (18 Dec approval of hardware scope/matrix) is a decision only with no matrix/registry built. Clinic pos-device-picker and marketplace DeviceModel are pre-existing other-product cores, not a pharmacy OS/driver/SDK compatibility lookup."
+    },
+    {
+      "id": "S06-R053",
+      "gap": "No OS dimension/table/endpoint, supported-OS values or unsupported-OS rejection in pharmacy; D-10 approval records no matrix/code; unchanged."
+    },
+    {
+      "id": "S06-R054",
+      "gap": "No pharmacy device-model compatibility registry or matching; marketplace DeviceModel stores manufacturer/model/firmware rows but has no compatibility matcher and is not pharmacy hardware evidence; D-10 approves scope only."
+    },
+    {
+      "id": "S06-R055",
+      "gap": "No driver/version-range data or out-of-range rejection in pharmacy; unchanged; D-10 approval adds no driver dimension."
+    },
+    {
+      "id": "S06-R056",
+      "gap": "No SDK/version compatibility data or matcher used in supported status in pharmacy; unchanged; D-10 approval adds no SDK dimension."
+    },
+    {
+      "id": "S06-R057",
+      "gap": "No firmware-range matching/rejection; pharmacy grep for firmware is 0. Marketplace qualification DeviceModel stores a free-text firmware string with a uniqueness constraint only, not a firmware-range matcher; unchanged."
+    },
+    {
+      "id": "S06-R058",
+      "gap": "Pharmacy still has only browser print (`apps/web/src/lib/print.ts`) and server HTML/A4 receipts; no approved-adapter registry/selection or fail-closed unapproved-adapter refusal/report; unchanged."
+    },
+    {
+      "id": "S06-R059",
+      "gap": "No paired local bridge, explicit pairing or device/action/branch-scoped bridge credential in pharmacy; Clinic POS cores are pure authorisation guards, not a bridge; unchanged."
+    },
+    {
+      "id": "S06-R060",
+      "gap": "Pharmacy settings printer list is still manual free-text tenant names (`SettingsMore.tsx:62-87`) with no discovered-device picker/per-device status. Clinic pos-device-picker is a pre-existing pure core not wired to any pharmacy UI or picker."
+    },
+    {
+      "id": "S06-R061",
+      "gap": "Printers/receipt settings remain tenant-level with no branch-scoped default device storage or no-silent-fallback behaviour/test; unchanged."
+    },
+    {
+      "id": "S06-R062",
+      "gap": "No device connection/session object or reconnect action in pharmacy; unchanged."
+    },
+    {
+      "id": "S06-R063",
+      "gap": "No device test-print action in pharmacy; only a static Settings receipt preview and browser print window; unchanged."
+    },
+    {
+      "id": "S06-R064",
+      "gap": "No device connection-check or diagnostic endpoint in pharmacy; unchanged."
+    },
+    {
+      "id": "S06-R065",
+      "gap": "Receipt templates remain tenant-level only (not selectable per branch/device) with no template-change immutability test; thermal 80mm/A4 rendering unchanged; pharmacy unchanged."
+    },
+    {
+      "id": "S06-R066",
+      "gap": "No device diagnostics surface/endpoint in pharmacy (device status, last error, compatibility match, bridge status, redacted logs); unchanged."
+    },
+    {
+      "id": "S06-R067",
+      "gap": "No pharmacy device print job/queue/failure state or documented/tested safe fallback (queue/retry/alternate path) preserving the sale once; browser print remains after-sale; unchanged."
+    },
+    {
+      "id": "S06-R068",
+      "gap": "No pharmacy device discovery or registry-match concept, so no explicit not-discovered/unsupported UI state and no registry-gated supported claim; unchanged."
+    },
+    {
+      "id": "S06-R069",
+      "gap": "No pharmacy device/adapter support records with simulated/hardware-tested/certified evidence levels; D-10 is scope approval only. Clinic `SIMULATED` health and marketplace qualification FIXTURE/REAL_DEVICE/CERTIFIED are pre-existing other-product cores, not pharmacy device support records."
+    },
+    {
+      "id": "S06-R070",
+      "gap": "Pharmacy receipts remain 80mm (`receipt-template.ts` @page 80mm/74mm body) or A4, with no 58mm option or printable-width fixture; unchanged. Workspace `platform/engines/thermal-width.ts` column helper is unchanged since the prior pass and is not pharmacy receipt rendering."
+    },
+    {
+      "id": "S06-R071",
+      "gap": "API tests still assert `dir=rtl`/Arabic HTML only; no printer-supported RTL output verification (printer/hardware or printable-width fixture) and no clipped/reversed-text check; unchanged."
+    },
+    {
+      "id": "S06-R072",
+      "gap": "Browser-print only; no print-job state, printer connection, unplug-mid-print scenario or print-failure recovery state; pharmacy unchanged."
+    },
+    {
+      "id": "S06-R073",
+      "gap": "Pharmacy mock PSP still returns CAPTURED or 402 `PAYMENT_DECLINED` synchronously; no uncertain terminal response, pending payment state or reconciliation by provider reference wired into pharmacy sales. Clinic `terminal-retry-guard.core.ts` is a pre-existing pure core not used by pharmacy."
+    },
+    {
+      "id": "S06-R075",
+      "gap": "Pharmacy `dashboard-sales-trend-cairo-day.e2e.test.ts` still uses the current day (`marketDay(new Date())`) only and does not span a DST transition or assert old/new chart agreement across DST; unchanged at 9dbad573."
+    }
+  ]
+}

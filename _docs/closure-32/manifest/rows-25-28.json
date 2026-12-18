@@ -2054,17 +2054,23 @@
     "risk": "Inconsistent multi-agent changes cause drift, regressions or unsafe deletion.",
     "dependency": "Existing repositories, CI runners, ADRs and docs; S20 architecture; S22 security.",
     "owner": "lead",
-    "repoPath": "",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "In a clean checkout or worktree, run the applicable governance check for Migration conflict checks and record the command, exit code and output.",
     "acceptanceAssertion": "Migration conflict checks run in CI and fail on overlapping or conflicting migrations.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/growth-w8a2-schema.int.spec.ts",
+      "apps/api/test/growth-p3-schema.int.spec.ts",
+      "apps/api/test/growth-p3e-schema.int.spec.ts",
+      "apps/api/test/growth-p4-schema.int.spec.ts",
+      "apps/api/test/growth-p4-loyalty-schema.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave42-s26.md",
+    "pr": "378",
+    "sha": "e6616794e393ca5ff666e30e4f237ce9f2b4a5b6",
     "deployedBuild": "",
     "rollback": "Revert the governance or tooling commit; no production or destructive action.",
-    "result": "NOT_STARTED",
-    "nextAction": "Add or verify this governance control in an isolated worktree, run the applicable checks and attach evidence, then update result."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Migration conflict checks run in Marketplace CI and demonstrably fail on conflicting migrations. Merged Marketplace PR #378 (e6616794e393ca5ff666e30e4f237ce9f2b4a5b6) renamed the colliding Passport V3 g4 migration from 20271219400000_passport_v3_g4_links_notifications to 20271220610000_passport_v3_g4_links_notifications. The check is merged in apps/api/test/growth-w8a2-schema.int.spec.ts:40-45 ('the wave 8 migration is idempotent when replayed, sorts after every earlier one and shares no prefix'), growth-p3-schema.int.spec.ts:164-168, growth-p3e-schema.int.spec.ts:35-40, growth-p4-schema.int.spec.ts:111-113 and growth-p4-loyalty-schema.int.spec.ts:98-100: each reads every 14-digit migration directory, sorts the names and asserts new Set(prefixes).length === names.length (plus replay-twice idempotency/sort-after-earlier for the wave 7/8/9 migrations), running under the api-integration job (npm run test:integration -w apps/api -- --shard=N/4). Recorded failure: Marketplace main push ci run 50363339939 at d3167503171bc302514429138c2145830e52cdb6 (merge of PR #365), conclusion failure, api-integration (1) job 155371159106 and api-integration (3) job 155371159108 failed growth-w8a2-schema ('Expected: 198' prefix set size vs 197), growth-p3-schema, growth-p4-schema, growth-p4-loyalty-schema and growth-p3e-schema because 20271219400000_passport_v3_g4_links_notifications collided with main's 20271219400000_provider_registry_index (#361). Recorded fix/green: main push ci run 50371434734 at e6616794e393ca5ff666e30e4f237ce9f2b4a5b6, conclusion success; logs show PASS integration test/growth-w8a2-schema.int.spec.ts (job 155399420770, 764 passed/767 total incl. 3 skipped) and PASS growth-p3-schema, growth-p4-loyalty-schema, growth-p4-schema, growth-p3e-schema (job 155399420783, 711 passed/711). Residuals: the check is a Marketplace-repo prefix-collision and sort-order guard only (no equivalent in clinic/other repos, no semantic overlap analysis of migration SQL, no cross-repo migration ledger); the underlying migration was additive-only and never applied to a deployed environment; owner/lead review pending. MERGED is merged code+recorded-test/CI evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S26-R033",
