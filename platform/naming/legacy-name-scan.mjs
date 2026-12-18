@@ -12,11 +12,15 @@ import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const WORKSPACE = resolve(HERE, "..", "..");
 export const REPOS = [".", "kiorex-platform", "clinics-management", "kiorly-pharmacy", "kiorly-lab", "kiorly-radiology", "kiorly-dental", "kiorex-account", "kiorly", "kiorex-patient-identity", "kiorex-erx-core", "kiorex-health-twin", "kiorex-contracts", "kiorex-pay-contract", "kiorly-migration-hub", "kiorex-premium-components"];
-export const CLASSES = ["package", "env", "header", "domain", "db", "flag-or-contract-id", "bundle-id", "infra-name", "repo-ref", "code-identifier", "brand-text", "lockfile", "historical", "doc", "other"];
+export const CLASSES = ["package", "env", "header", "domain", "db", "flag-or-contract-id", "bundle-id", "infra-name", "repo-ref", "code-identifier", "brand-text", "lockfile", "historical", "doc", "other", "escaped"];
+// escape-aware forms the plain token scan cannot see (founder order 18 Dec 2026): unicode/hex/URL/HTML escapes of the last letter, split strings, hex of the whole word
+const ESCAPED_RE = "[@A-Za-z0-9_./-]*([Kk][Ii][Oo][Rr][Ee]([\\\\]u0*78|[\\\\]x78|%78|&#x?0*(78|120);)|[Kk][Ii][Oo]['\"`] *[+.] *['\"`][Rr][Ee][Xx]|[Kk][Ii][Oo][Rr]['\"`] *[+.] *['\"`][Ee][Xx]|6[bB]696[fF]726578)[A-Za-z0-9_./-]*";
+// D-1 (founder, 18 Dec 2026): applied Prisma migration folders are immutable (checksum), the one permanent path exclusion; live objects rename by forward additive migrations
+const EXCLUDE = [":!*.tgz", ":!*.min.js", ":!*.map", ":!**/prisma/migrations/**"];
 const TOKEN_RE = "[@A-Za-z0-9_./-]*[Kk][Ii][Oo][Rr][Ee][Xx][A-Za-z0-9_./-]*";
 
 // repo-ref = sibling folder/repository names (renamed only with the GitHub repo renames, a founder-approved infra step); doc = prose
-export const REPORT_ONLY = new Set(["historical", "lockfile", "doc", "repo-ref", "other"]);
+export const REPORT_ONLY = new Set(["historical", "lockfile", "doc", "repo-ref", "other", "escaped"]);
 // path classes are decided first: they say whether the line is a record of the past or a living dependency
 const pathClass = (p) => {
   if (/(^|\/)package-lock\.json$|(^|\/)(yarn\.lock|pnpm-lock\.yaml)$/.test(p)) return "lockfile";
@@ -48,13 +52,16 @@ const git = (dir, ...a) => execFileSync("git", ["-C", dir, ...a], { encoding: "u
 const refFor = (repo) => (process.env.NAMING_REF === "origin" && repo !== "." ? (repo === "clinics-management" ? "origin/kiorex" : "origin/main") : "HEAD");
 export function scanRepo(dir, repo = ".") {
   const ref = refFor(repo);
-  let out = "";
-  try { out = git(dir, "grep", "-I", "-i", "-o", "-n", "-E", TOKEN_RE, ref, "--", ".", ":!*.tgz", ":!*.min.js", ":!*.map"); } catch (e) { if (e.status !== 1) throw e; }
+  let out = ""; let esc = "";
+  try { out = git(dir, "grep", "-I", "-i", "-o", "-n", "-E", TOKEN_RE, ref, "--", ".", ...EXCLUDE); } catch (e) { if (e.status !== 1) throw e; }
+  // escaped forms get their own report-only class "escaped" (counted by the zero gate; a hit nobody can find with a plain search is still a hit)
+  try { esc = git(dir, "grep", "-I", "-i", "-o", "-n", "-E", ESCAPED_RE, ref, "--", ".", ...EXCLUDE); } catch (e) { if (e.status !== 1) throw e; }
   const classes = {}; const tokens = {}; const files = {};
-  for (const line of out.split("\n")) {
+  for (const line of `${out}\n\u0000${esc.split("\n").join("\n\u0000")}`.split("\n")) {
     if (!line) continue;
-    const m = /^[^:]+:(.+?):(\d+):(.*)$/.exec(line); if (!m) continue;
-    const [, path, , token] = m; const cls = classify(path, token);
+    const isEsc = line.startsWith("\u0000"); if (isEsc && line.length === 1) continue;
+    const m = /^\u0000?[^:]+:(.+?):(\d+):(.*)$/.exec(line); if (!m) continue;
+    const [, path, , raw] = m; const token = raw.replace(/\\u0*78|\\x78|%78|&#x?0*(78|120);/gi, "x").replace(/['"`] *[+.] *['"`]/g, "").replace(/6b696f726578/i, "kiorex"); const cls = isEsc ? "escaped" : classify(path, token);
     classes[cls] = (classes[cls] ?? 0) + 1;
     const k = `${cls}\t${token}`; tokens[k] = (tokens[k] ?? 0) + 1;
     (files[cls] ??= new Set()).add(path);
