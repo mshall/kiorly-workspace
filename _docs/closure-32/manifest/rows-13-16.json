@@ -5269,17 +5269,19 @@
     "risk": "Financial reporting integrity and owner decision quality",
     "dependency": "S14 payments/ledger; S05 practitioner compensation; S07 dental billing; S22 audit/security; S19 flags",
     "owner": "lead",
-    "repoPath": "",
+    "repoPath": "mshall/kiorly-clinic",
     "reproduction": "",
     "acceptanceAssertion": "Owner summary displays the collections total (payments actually collected) for the selected branch and period, distinct from sales.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/dashboard/money-position.integration.test.ts"
+    ],
+    "evidenceUri": "apps/api/src/dashboard/money-position.integration.test.ts",
+    "pr": "313",
+    "sha": "f71b776442b35a42d6b7c9de3374570e9391305e",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: API-only owner money-position read model (GET /dashboards/money-position; no web consumer yet); collected = RevenueEntry POSTED non-negative rows excluding rejected transfers and is asserted distinct from billed (billed = collected + outstanding); no bank-cash reconciliation or UI drill-down; deployedBuild empty."
   },
   {
     "id": "S15-R004",
@@ -5674,17 +5676,19 @@
     "risk": "Financial reporting integrity and owner decision quality",
     "dependency": "S14 payments/ledger; S05 practitioner compensation; S07 dental billing; S22 audit/security; S19 flags",
     "owner": "lead",
-    "repoPath": "",
+    "repoPath": "mshall/kiorly-clinic",
     "reproduction": "",
     "acceptanceAssertion": "The summary is branch-scoped/selectable and every displayed figure identifies its branch scope.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/dashboard/money-position.integration.test.ts"
+    ],
+    "evidenceUri": "apps/api/src/dashboard/money-position.integration.test.ts",
+    "pr": "313",
+    "sha": "f71b776442b35a42d6b7c9de3374570e9391305e",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: the summary is branch-selectable via clinicId, scoped users aggregate only assigned clinics, out-of-scope clinicId is 403 and the response carries clinicId; branch scope lives in the API (no web consumer); command-center view is organisation-wide only; deployedBuild empty."
   },
   {
     "id": "S15-R019",
@@ -5701,17 +5705,19 @@
     "risk": "Financial reporting integrity and owner decision quality",
     "dependency": "S14 payments/ledger; S05 practitioner compensation; S07 dental billing; S22 audit/security; S19 flags",
     "owner": "lead",
-    "repoPath": "",
+    "repoPath": "mshall/kiorly-clinic",
     "reproduction": "",
     "acceptanceAssertion": "The summary states the reporting period and its boundaries; figures correspond to the selected period.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/dashboard/money-position.integration.test.ts"
+    ],
+    "evidenceUri": "apps/api/src/dashboard/money-position.integration.test.ts",
+    "pr": "313",
+    "sha": "f71b776442b35a42d6b7c9de3374570e9391305e",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: response states from/to/timeZone (inclusive calendar days in the clinic zone, default current month), figures change with the period and malformed/partial/reversed dates are 400; API-only (no web consumer); deployedBuild empty."
   },
   {
     "id": "S15-R020",
@@ -5782,17 +5788,20 @@
     "risk": "Financial reporting integrity and owner decision quality",
     "dependency": "S14 payments/ledger; S05 practitioner compensation; S07 dental billing; S22 audit/security; S19 flags",
     "owner": "lead",
-    "repoPath": "",
+    "repoPath": "mshall/kiorly-clinic / mshall/kiorly-workspace",
     "reproduction": "",
     "acceptanceAssertion": "When a data source is missing or unavailable, UI/API shows an unavailable/unknown indicator (not 0); a fixture with a missing feed demonstrates this.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/financial-intelligence/command-center.integration.test.ts",
+      "platform/test/fi-metrics-detectors.test.ts"
+    ],
+    "evidenceUri": "apps/api/src/financial-intelligence/command-center.integration.test.ts",
+    "pr": "97",
+    "sha": "e6ff3dc542fc6dcbea61dd31fd9ac2bdc8e4f29e",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Audit code paths for violations; add guard and regression test; attach evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: clinic FI command center shows a missing source as UNSUPPORTED/null and the web card renders 'Not available' (FI.MARGIN.GROSS with no DIRECT_COST feed asserted null; engine test asserts missing source is UNSUPPORTED, never zero); money-position still returns fail-closed zeros for an empty scope and does not use null; deployedBuild empty."
   },
   {
     "id": "S15-R023",
@@ -6052,17 +6061,19 @@
     "risk": "Financial reporting integrity and owner decision quality",
     "dependency": "S14 payments/ledger; S05 practitioner compensation; S07 dental billing; S22 audit/security; S19 flags",
     "owner": "lead",
-    "repoPath": "",
+    "repoPath": "mshall/kiorly-clinic",
     "reproduction": "",
     "acceptanceAssertion": "Invoice shows a unique invoice reference/number usable for lookup and reconciliation.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/invoices/e29-invoice-engine.integration.test.ts"
+    ],
+    "evidenceUri": "apps/api/src/invoices/e29-invoice-engine.integration.test.ts",
+    "pr": "97",
+    "sha": "e6ff3dc542fc6dcbea61dd31fd9ac2bdc8e4f29e",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: invoiceNumber is unique and gap-free per clinic/year (concurrent generation test) and shown on the invoice preview, used as docNo/relatedDocNo and claim externalRef; the invoice list has no invoice-number filter, so lookup by reference is not exposed; deployedBuild empty."
   },
   {
     "id": "S15-R033",
@@ -6268,17 +6279,21 @@
     "risk": "Financial reporting integrity and owner decision quality",
     "dependency": "S14 payments/ledger; S05 practitioner compensation; S07 dental billing; S22 audit/security; S19 flags",
     "owner": "lead",
-    "repoPath": "",
+    "repoPath": "mshall/kiorly-clinic",
     "reproduction": "",
     "acceptanceAssertion": "Expenses can be recorded and categorized and reported with totals by branch and period.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/reports/branch-scope.integration.test.ts",
+      "apps/api/src/expenses/expenses-proof-storage-quota.node.test.ts",
+      "apps/api/src/financial-intelligence/v43-clinic-integrity.integration.test.ts"
+    ],
+    "evidenceUri": "apps/api/src/reports/branch-scope.integration.test.ts",
+    "pr": "302",
+    "sha": "f985fd40c80f2e8736c8e70ced7ea804e62875bb",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: ExpensesService POST /expenses records category/clinic/amount/incurredAt (transaction path node-tested) and reports profit-loss/branch P&L sum APPROVED+PENDING expenses per branch and period (test asserts 50 scoped / 110 total and per-currency expenses); no expense-by-category aggregate or dedicated expense UI test; deployedBuild empty."
   },
   {
     "id": "S15-R041",
@@ -6322,17 +6337,21 @@
     "risk": "Financial reporting integrity and owner decision quality",
     "dependency": "S14 payments/ledger; S05 practitioner compensation; S07 dental billing; S22 audit/security; S19 flags",
     "owner": "lead",
-    "repoPath": "",
+    "repoPath": "mshall/kiorly-clinic",
     "reproduction": "",
     "acceptanceAssertion": "Profit and loss per branch is computed from revenue minus costs/expenses for the period and reconciles to the ledger.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/reports/e49-reporting-integrity.integration.test.ts",
+      "apps/api/src/reports/rp04-ar-aging.integration.test.ts",
+      "apps/api/src/financial-intelligence/v43-clinic-integrity.integration.test.ts"
+    ],
+    "evidenceUri": "apps/api/src/reports/e49-reporting-integrity.integration.test.ts",
+    "pr": "97",
+    "sha": "e6ff3dc542fc6dcbea61dd31fd9ac2bdc8e4f29e",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: branchPl computes revenue - expenses per branch/currency and reports reconcilesWithBilling; tests assert branch P&L sums to the organisation total, expenses per branch/currency, and reconciliation true; reconciliation compares the same revenue/expense tables (not an independent double-entry ledger), includes PENDING expenses and is organisation-wide or branch-scoped via reports API; deployedBuild empty."
   },
   {
     "id": "S15-R043",
@@ -6754,17 +6773,19 @@
     "risk": "Financial reporting integrity and owner decision quality",
     "dependency": "S14 payments/ledger; S05 practitioner compensation; S07 dental billing; S22 audit/security; S19 flags",
     "owner": "lead",
-    "repoPath": "",
+    "repoPath": "mshall/kiorly-workspace",
     "reproduction": "",
     "acceptanceAssertion": "A fixture with a delivered service having no bill deterministically raises a leakage exception with the expected amount and record; repeated runs yield identical results.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "platform/test/fi-metrics-detectors.test.ts"
+    ],
+    "evidenceUri": "platform/test/fi-metrics-detectors.test.ts",
+    "pr": "69",
+    "sha": "2d73df501f0d4d39c579e74fb41e279a660ccfee",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Create reproducible synthetic fixture and independent expected result; execute and attach evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: engine fixture performedServices svc1 with no invoiceRef and expectedPriceMinor 30_000 raises UNBILLED_SERVICE with evidence ref and impact 30_000 (asserted); detectors are pure/deterministic (idempotence test asserts identical dedupe keys for a payments fixture); clinic wiring supplies finalized encounters without invoices but no expected amount, so its finding impact is null; deployedBuild empty."
   },
   {
     "id": "S15-R059",
@@ -6970,17 +6991,20 @@
     "risk": "Financial reporting integrity and owner decision quality",
     "dependency": "S14 payments/ledger; S05 practitioner compensation; S07 dental billing; S22 audit/security; S19 flags",
     "owner": "lead",
-    "repoPath": "",
+    "repoPath": "mshall/kiorly-workspace",
     "reproduction": "",
     "acceptanceAssertion": "Repeated detection of the same leakage condition produces one deduplicated exception per key (no duplicates); a test triggers it twice and observes one exception.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "platform/test/fi-action-center.test.ts",
+      "platform/test/v51-automation-governance.test.ts"
+    ],
+    "evidenceUri": "platform/test/fi-action-center.test.ts",
+    "pr": "69",
+    "sha": "2d73df501f0d4d39c579e74fb41e279a660ccfee",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: action store detect twice for the same finding returns the same id with created=false ('one item per finding'; list length 1), ExceptionCenter raise twice on one key returns the same record with deduped=true/suppressedRepeats 1; clinic command-center detect twice asserts second created=0 (PR #97); no scheduler, detection is button-triggered; deployedBuild empty."
   },
   {
     "id": "S15-R067",
@@ -6997,17 +7021,20 @@
     "risk": "Financial reporting integrity and owner decision quality",
     "dependency": "S14 payments/ledger; S05 practitioner compensation; S07 dental billing; S22 audit/security; S19 flags",
     "owner": "lead",
-    "repoPath": "",
+    "repoPath": "mshall/kiorly-workspace",
     "reproduction": "",
     "acceptanceAssertion": "Each exception has an assigned owner (person or role) that is visible and preserved through resolution.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "platform/test/v51-automation-governance.test.ts",
+      "platform/test/fi-action-center.test.ts"
+    ],
+    "evidenceUri": "platform/test/v51-automation-governance.test.ts",
+    "pr": "69",
+    "sha": "2d73df501f0d4d39c579e74fb41e279a660ccfee",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: ExceptionCenter routes FINANCIAL to responsibleRole accountant, shows it to accountant/owner roles and accepts assignment only to a qualified role/assignee (unqualified refused, state ASSIGNED); FI ActionItem carries ownerRole and assigneeId on the record/API; the clinic web action card does not render ownerRole/assigneeId yet; deployedBuild empty."
   },
   {
     "id": "S15-R068",
@@ -7024,17 +7051,20 @@
     "risk": "Financial reporting integrity and owner decision quality",
     "dependency": "S14 payments/ledger; S05 practitioner compensation; S07 dental billing; S22 audit/security; S19 flags",
     "owner": "lead",
-    "repoPath": "",
+    "repoPath": "mshall/kiorly-workspace / mshall/kiorly-clinic",
     "reproduction": "",
     "acceptanceAssertion": "Each exception carries linked evidence (source records/transactions/attachments) supporting the finding.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "platform/test/fi-action-center.test.ts",
+      "apps/api/src/financial-intelligence/command-center.integration.test.ts"
+    ],
+    "evidenceUri": "platform/test/fi-action-center.test.ts",
+    "pr": "69",
+    "sha": "2d73df501f0d4d39c579e74fb41e279a660ccfee",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: every finding carries evidence SourceRefs (detector test asserts non-empty evidence), openAction copies evidence, completion/measurement need evidence and clinic rejects made-up/foreign/mistyped evidence while accepting the tenant's own invoice (PR #97); evidence is the record id reference, no attachment blobs; web card does not list evidence; deployedBuild empty."
   },
   {
     "id": "S15-R069",
@@ -7051,17 +7081,21 @@
     "risk": "Financial reporting integrity and owner decision quality",
     "dependency": "S14 payments/ledger; S05 practitioner compensation; S07 dental billing; S22 audit/security; S19 flags",
     "owner": "lead",
-    "repoPath": "",
+    "repoPath": "mshall/kiorly-clinic / mshall/kiorly-workspace",
     "reproduction": "",
     "acceptanceAssertion": "Each exception records the threshold or rule that triggered it.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/financial-intelligence/command-center.integration.test.ts",
+      "platform/test/fi-metrics-detectors.test.ts",
+      "platform/test/fi-action-center.test.ts"
+    ],
+    "evidenceUri": "apps/api/src/financial-intelligence/command-center.integration.test.ts",
+    "pr": "97",
+    "sha": "e6ff3dc542fc6dcbea61dd31fd9ac2bdc8e4f29e",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: each finding carries ruleId/ruleVersion and facts; the ActionItem records ruleId and copies facts (clinic test selects the PRICE_MISMATCH action and asserts status; DISCOUNT_EXCESS facts state discount % vs limit %); thresholds for most rules remain call parameters, not a separate persisted threshold field; deployedBuild empty."
   },
   {
     "id": "S15-R070",
@@ -7078,17 +7112,21 @@
     "risk": "Financial reporting integrity and owner decision quality",
     "dependency": "S14 payments/ledger; S05 practitioner compensation; S07 dental billing; S22 audit/security; S19 flags",
     "owner": "lead",
-    "repoPath": "",
+    "repoPath": "mshall/kiorly-workspace / mshall/kiorly-clinic",
     "reproduction": "",
     "acceptanceAssertion": "Each exception supports resolution with actor, action, notes and timestamp; resolved exceptions close with evidence.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "platform/test/fi-action-center.test.ts",
+      "platform/test/v51-automation-governance.test.ts",
+      "apps/api/src/financial-intelligence/command-center.integration.test.ts"
+    ],
+    "evidenceUri": "platform/test/fi-action-center.test.ts",
+    "pr": "69",
+    "sha": "2d73df501f0d4d39c579e74fb41e279a660ccfee",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: full ActionItem lifecycle DETECTED->...->VERIFIED with actor/timestamp events, maker-checker approval, completion/measurement requiring evidence and independent verify (asserted); ExceptionCenter RESOLVED->VERIFIED by a different person and CLOSED only after verification; web action card supports the next step only (no reopen/dismiss-after-assign UI); deployedBuild empty."
   },
   {
     "id": "S15-R071",
@@ -7105,17 +7143,20 @@
     "risk": "Financial reporting integrity and owner decision quality",
     "dependency": "S14 payments/ledger; S05 practitioner compensation; S07 dental billing; S22 audit/security; S19 flags",
     "owner": "lead",
-    "repoPath": "",
+    "repoPath": "mshall/kiorly-workspace",
     "reproduction": "",
     "acceptanceAssertion": "Reopening an exception appends to a preserved reopen history (actor, reason, timestamp); prior history is not lost.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "platform/test/fi-action-center.test.ts",
+      "platform/test/v51-automation-governance.test.ts"
+    ],
+    "evidenceUri": "platform/test/fi-action-center.test.ts",
+    "pr": "69",
+    "sha": "2d73df501f0d4d39c579e74fb41e279a660ccfee",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: reopen appends an actor/timestamp event with reason, increments reopenCount and withdraws realised value; events are append-only (store sequence test; DB append-only trigger test is skipped without PG_TEST_URL); ExceptionCenter CLOSED->INVESTIGATING increments reopenCount with history preserved; clinic web has no reopen button; deployedBuild empty."
   },
   {
     "id": "S15-R072",

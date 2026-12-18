@@ -4,7 +4,7 @@
 
 - **Generated at:** `2026-12-17T07:47:32.686Z`
 - **Schema:** `KIORLY_CLOSURE_32_S31_ACCEPTANCE_SCORECARD` v1.0.0
-- **Manifest input:** `_docs/closure-32/CLOSURE32_MANIFEST.json` — sha256 `d9738405f507b9328a850d1bcaf0e647cca59c7adeb9d10d3c4db28d3107d0dd`
+- **Manifest input:** `_docs/closure-32/CLOSURE32_MANIFEST.json` — sha256 `8215ad92105b713d98606949dba39734c04965e6e22e2698dbac59755880e512`
 - **S27 scenario catalog input:** `platform/qualification/closure32/scenario-catalog.json` — sha256 `9eb3d5897d75b9ac8fe730540e432d2d12de7fd1b1dcaf71ef239ef55f29496e`
 - **Engineering status (recorded manifest state):** **NON_NOT_STARTED_ROWS_PRESENT**
 - **Release candidate:** **NONE_IDENTIFIED**
@@ -15,19 +15,19 @@
 ## 1. Recorded engineering status and manifest counts
 
 - Manifest: `KIORLY_CLOSURE_32` revision 1, createdAt 2026-12-17, schemaVersion 1
-- Recorded row states across all 2,101 rows: NOT_STARTED: 1,813 · MERGED: 288
-- Sections with manifest status `NOT_STARTED`: 11/32
+- Recorded row states across all 2,101 rows: NOT_STARTED: 1,758 · MERGED: 343
+- Sections with manifest status `NOT_STARTED`: 8/32
 - S31 (this section): 48 rows — NOT_STARTED: 43 · MERGED: 5
 
 Per-section counts of the manifest row `result` state (raw, unweighted, no averaging):
 
 | Section | Title | Rows | Counts by result state (non-zero) |
 |---|---|---:|---|
-| S01 | EXECUTIVE REALITY CHECK | 39 | NOT_STARTED: 39 |
+| S01 | EXECUTIVE REALITY CHECK | 39 | NOT_STARTED: 6 · MERGED: 33 |
 | S02 | EXISTENTIAL RISK REGISTER | 27 | NOT_STARTED: 27 |
 | S03 | PRODUCT IDENTITY AND VALUE | 23 | NOT_STARTED: 23 |
 | S04 | UX THAT SURVIVES A BUSY SHIFT | 77 | NOT_STARTED: 77 |
-| S05 | CLINIC OPERATIONS AND PRACTITIONER COMPENSATION | 59 | NOT_STARTED: 59 |
+| S05 | CLINIC OPERATIONS AND PRACTITIONER COMPENSATION | 59 | NOT_STARTED: 51 · MERGED: 8 |
 | S06 | PHARMACY AND HARDWARE | 75 | NOT_STARTED: 51 · MERGED: 24 |
 | S07 | DENTAL AS A SPECIALTY | 41 | NOT_STARTED: 30 · MERGED: 11 |
 | S08 | LABORATORY TRACEABILITY | 49 | NOT_STARTED: 28 · MERGED: 21 |
@@ -37,7 +37,7 @@ Per-section counts of the manifest row `result` state (raw, unweighted, no avera
 | S12 | BUSINESS AND MARKETPLACE CONFLICT OF INTEREST | 30 | NOT_STARTED: 24 · MERGED: 6 |
 | S13 | MIGRATION HUB AS A STANDALONE SHARED SERVICE | 102 | NOT_STARTED: 102 |
 | S14 | KIORLY PAY, SUBSCRIPTIONS AND TOP-UP | 88 | NOT_STARTED: 69 · MERGED: 19 |
-| S15 | FINANCE THAT OWNERS CAN USE | 79 | NOT_STARTED: 79 |
+| S15 | FINANCE THAT OWNERS CAN USE | 79 | NOT_STARTED: 65 · MERGED: 14 |
 | S16 | PASSPORT, IDENTITY AND CONSENT | 43 | NOT_STARTED: 25 · MERGED: 18 |
 | S17 | DIGITAL TWIN WITH MEASURABLE UTILITY | 36 | NOT_STARTED: 36 |
 | S18 | CONTROL CENTER AS OPERATIONS WORKSPACE | 79 | NOT_STARTED: 76 · MERGED: 3 |
@@ -55,9 +55,9 @@ Per-section counts of the manifest row `result` state (raw, unweighted, no avera
 | S30 | 90-DAY VALIDATION PROGRAM | 62 | NOT_STARTED: 62 |
 | S31 | ENTERPRISE ACCEPTANCE SCORECARD | 48 | NOT_STARTED: 43 · MERGED: 5 |
 | S32 | FOUNDER DECISIONS AND DELIVERY CLOSURE | 34 | NOT_STARTED: 34 |
-| **All 32 sections** | | **1,716** | NOT_STARTED: 1,428 · MERGED: 288 |
+| **All 32 sections** | | **1,716** | NOT_STARTED: 1,373 · MERGED: 343 |
 | S00 (cross-cutting, not one of the 32 sections) | Execution contract A–F + Mandatory final release procedure (cross-cutting) | 385 | NOT_STARTED: 385 |
-| **All manifest rows** | | **2,101** | NOT_STARTED: 1,813 · MERGED: 288 |
+| **All manifest rows** | | **2,101** | NOT_STARTED: 1,758 · MERGED: 343 |
 
 Totals check: sum of section counts = 1,716 = manifest.rows.length; cross-cutting = 385 = manifest.crossCutting.rows.length; total = 2,101.
 

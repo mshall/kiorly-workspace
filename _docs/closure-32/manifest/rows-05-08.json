@@ -419,17 +419,23 @@
     "risk": "High — clinic operations continuity and financial accuracy",
     "dependency": "Clinic deposits + S15 ledger",
     "owner": "lead",
-    "repoPath": "kiorly-clinic (external repo; exact path discovery pending)",
+    "repoPath": "mshall/kiorly-clinic",
     "reproduction": "Seeded synthetic fixture for \"Scenario: deposit cancellation\": exercise through the normal application interface with a fixed clock and isolated synthetic data, clean teardown by run ID, and compare against an independently expected result.",
     "acceptanceAssertion": "Cancelling a booking with a deposit applies the configured deposit policy and records a ledger entry (refund/forfeit/credit) with actor and reason; the deposit balance is never silently dropped.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/appointments/fs04-deposit-links.integration.test.ts",
+      "apps/api/src/billing/kx07-kiorly-deposits.integration.test.ts",
+      "apps/api/src/marketplace/kx06-cancellation-policy.integration.test.ts",
+      "apps/api/src/marketplace/edge-policy-boundaries.node.test.ts",
+      "apps/api/src/marketplace/kx06-booking-policy.node.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave39-s05.md",
+    "pr": "333",
+    "sha": "ffd0075545fa6167bcc1406fe6f5daa2b2aef4f2",
     "deployedBuild": "",
     "rollback": "Disable the relevant feature flag and revert the implementing commit; additive schema retained; no destructive data rollback.",
-    "result": "NOT_STARTED",
-    "nextAction": "Add executable seeded scenario test through the normal interface with an independent expected result; attach evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: the cancellation outcome is driven by Appointment.depositRefundable set by the marketplace/WhatsApp cancel policy (depositRefundMinHours, boundary-tested) and settled by DepositSettlementService (cancelByPatient or settleDue); RELEASED writes CashMovement OUT (DEPOSIT_RELEASE) and FORFEITED posts RevenueEntry DEPOSIT_FORFEIT, with actor+reason on the linked immutable audit rows DEPOSIT_RELEASED/DEPOSIT_FORFEITED (the ledger row itself carries only description/cashier). Recorded green clinic CI run 50279152451 (CI test, PR #333 head 7799491440fbf9a73f1375977a3af6ac97b3de5a, merge ffd0075545fa6167bcc1406fe6f5daa2b2aef4f2; tree identical to origin/main 3a363f3f for apps/api/src, apps/api/prisma and apps/web/src): API unit 3427 tests / 3425 pass / 2 skipped / 0 fail, integration 1832 / 1831 pass / 1 skipped / 0 fail, money-path 417/417. Not hosted."
   },
   {
     "id": "S05-R017",
@@ -527,17 +533,19 @@
     "risk": "High — clinic operations continuity and financial accuracy",
     "dependency": "Clinic encounter services + invoicing",
     "owner": "lead",
-    "repoPath": "kiorly-clinic (external repo; exact path discovery pending)",
+    "repoPath": "mshall/kiorly-clinic",
     "reproduction": "Seeded synthetic fixture for \"Scenario: multi-service visits\": exercise through the normal application interface with a fixed clock and isolated synthetic data, clean teardown by run ID, and compare against an independently expected result.",
     "acceptanceAssertion": "A single visit can contain multiple services, each priced and attributed separately on the invoice, with the visit total equal to the sum of service lines.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/invoices/e29-invoice-engine.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave39-s05.md",
+    "pr": "333",
+    "sha": "ffd0075545fa6167bcc1406fe6f5daa2b2aef4f2",
     "deployedBuild": "",
     "rollback": "Disable the relevant feature flag and revert the implementing commit; additive schema retained; no destructive data rollback.",
-    "result": "NOT_STARTED",
-    "nextAction": "Add executable seeded scenario test through the normal interface with an independent expected result; attach evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: the invoice is a printout under ADR-011 and posts no revenue; lines are persisted separately as InvoiceLine(purpose, amountPaid, sortOrder) created through the free-text CreateInvoiceLineDto (no serviceCatalogItemId or catalogue price applied at invoice creation) and e29 asserts one encounter-linked invoice with three separately priced lines totals exactly the sum to the cent with order kept. Recorded green clinic CI run 50279152451 (CI test, PR #333 head 7799491440fbf9a73f1375977a3af6ac97b3de5a, merge ffd0075545fa6167bcc1406fe6f5daa2b2aef4f2; tree identical to origin/main 3a363f3f for apps/api/src, apps/api/prisma and apps/web/src): API unit 3427 tests / 3425 pass / 2 skipped / 0 fail, integration 1832 / 1831 pass / 1 skipped / 0 fail, money-path 417/417. Not hosted."
   },
   {
     "id": "S05-R021",
@@ -662,17 +670,20 @@
     "risk": "High — clinic operations continuity and financial accuracy",
     "dependency": "MPI + duplicate review (S16)",
     "owner": "lead",
-    "repoPath": "kiorly-clinic (external repo; exact path discovery pending)",
+    "repoPath": "mshall/kiorly-clinic",
     "reproduction": "Seeded synthetic fixture for \"Scenario: duplicate identities\": exercise through the normal application interface with a fixed clock and isolated synthetic data, clean teardown by run ID, and compare against an independently expected result.",
     "acceptanceAssertion": "Registering a patient whose identity fields match an existing patient surfaces a duplicate candidate for authorized review; no automatic merge occurs and the user may choose the existing record.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/patient-onboarding/patient-onboarding.integration.test.ts",
+      "apps/api/src/patient-identity/patient-identity.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave39-s05.md",
+    "pr": "333",
+    "sha": "ffd0075545fa6167bcc1406fe6f5daa2b2aef4f2",
     "deployedBuild": "",
     "rollback": "Disable the relevant feature flag and revert the implementing commit; additive schema retained; no destructive data rollback.",
-    "result": "NOT_STARTED",
-    "nextAction": "Add executable seeded scenario test through the normal interface with an independent expected result; attach evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: identity-field duplicate candidates are surfaced by OfflineDraftsService.sync (NEEDS_REVIEW with masked candidates, nothing created/merged/linked, key not consumed) and by the staff-only registration-submission matcher/review (accept mode=link attaches to the existing patient picked, never merges; shared-phone override is refused for the same person); the plain staff POST /patients path still checks phone/nationalId conflicts only (PHONE_IN_USE returns existingPatient for phone). Recorded green clinic CI run 50279152451 (CI test, PR #333 head 7799491440fbf9a73f1375977a3af6ac97b3de5a, merge ffd0075545fa6167bcc1406fe6f5daa2b2aef4f2; tree identical to origin/main 3a363f3f for apps/api/src, apps/api/prisma and apps/web/src): API unit 3427 tests / 3425 pass / 2 skipped / 0 fail, integration 1832 / 1831 pass / 1 skipped / 0 fail, money-path 417/417. Not hosted."
   },
   {
     "id": "S05-R026",
@@ -986,17 +997,20 @@
     "risk": "High — clinic operations continuity and financial accuracy",
     "dependency": "Clinic practitioner compensation rules",
     "owner": "lead",
-    "repoPath": "kiorly-clinic (external repo; exact path discovery pending)",
+    "repoPath": "mshall/kiorly-clinic",
     "reproduction": "Seeded synthetic fixture for \"Compensation rule: percentage by consultation/procedure\": exercise through the normal application interface with a fixed clock and isolated synthetic data, clean teardown by run ID, and compare against an independently expected result.",
     "acceptanceAssertion": "A percentage rule can be defined for consultations and separately for procedures; computed share equals basis × configured percentage and matches the fixture.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/revenue-share/mn02-revenue-share-engine.node.test.ts",
+      "apps/api/src/revenue-share/mn02-revenue-share.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave39-s05.md",
+    "pr": "333",
+    "sha": "ffd0075545fa6167bcc1406fe6f5daa2b2aef4f2",
     "deployedBuild": "",
     "rollback": "Disable the relevant feature flag and revert the implementing commit; additive schema retained; no destructive data rollback.",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover current implementation/tests and map repoPath; implement or repair the atomic slice; add synthetic acceptance test; attach evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: percentage rules are persisted CommissionRule rows (PERCENT 0-100) matched on clinician/clinic/appointmentType/revenueCategory/payerKey; mn02 defines 40% base and 50% on the appointment type 'Procedure' and asserts 660 = 40% of 400 + 50% of 1000, while the node fixture asserts 280 = 40% of 700 collected net. Consultations vs procedures are keyed on appointmentTypeId/revenueCategory, not service-catalog item; rules are not versioned/effective-dated (R034) and the basis is collected only. Recorded green clinic CI run 50279152451 (CI test, PR #333 head 7799491440fbf9a73f1375977a3af6ac97b3de5a, merge ffd0075545fa6167bcc1406fe6f5daa2b2aef4f2; tree identical to origin/main 3a363f3f for apps/api/src, apps/api/prisma and apps/web/src): API unit 3427 tests / 3425 pass / 2 skipped / 0 fail, integration 1832 / 1831 pass / 1 skipped / 0 fail, money-path 417/417. Not hosted."
   },
   {
     "id": "S05-R038",
@@ -1094,17 +1108,21 @@
     "risk": "High — clinic operations continuity and financial accuracy",
     "dependency": "Clinic practitioner compensation rules; payments",
     "owner": "lead",
-    "repoPath": "kiorly-clinic (external repo; exact path discovery pending)",
+    "repoPath": "mshall/kiorly-clinic",
     "reproduction": "Seeded synthetic fixture for \"Compensation rule: collection basis\": exercise through the normal application interface with a fixed clock and isolated synthetic data, clean teardown by run ID, and compare against an independently expected result.",
     "acceptanceAssertion": "When collection basis is configured, practitioner compensation is computed on collected amounts (not billed/expected); partial collection pays proportionally per rule and the fixture reconciles.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/revenue-share/mn02-revenue-share-engine.node.test.ts",
+      "apps/api/src/revenue-share/mn02-revenue-share.integration.test.ts",
+      "apps/api/src/k1-clinic-day.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave39-s05.md",
+    "pr": "333",
+    "sha": "ffd0075545fa6167bcc1406fe6f5daa2b2aef4f2",
     "deployedBuild": "",
     "rollback": "Disable the relevant feature flag and revert the implementing commit; additive schema retained; no destructive data rollback.",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover current implementation/tests and map repoPath; implement or repair the atomic slice; add synthetic acceptance test; attach evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: collection basis is the only implemented basis (no alternative billed/expected basis toggle to configure); collectedLines reads POSTED RevenueEntry rows net of negative refund rows and excludes RECEIVABLE/rejected transfers/out-of-period rows. mn02 asserts collectedNet 1400 and doctorShare 660; K1 partially collects 400.75 of a 500 visit plus 500 fully collected, asserts 40% of 900.75 = 360.30 and reconciliation balanced with unattributed 0. Recorded green clinic CI run 50279152451 (CI test, PR #333 head 7799491440fbf9a73f1375977a3af6ac97b3de5a, merge ffd0075545fa6167bcc1406fe6f5daa2b2aef4f2; tree identical to origin/main 3a363f3f for apps/api/src, apps/api/prisma and apps/web/src): API unit 3427 tests / 3425 pass / 2 skipped / 0 fail, integration 1832 / 1831 pass / 1 skipped / 0 fail, money-path 417/417. Not hosted."
   },
   {
     "id": "S05-R042",
@@ -1175,17 +1193,21 @@
     "risk": "High — clinic operations continuity and financial accuracy",
     "dependency": "Clinic practitioner compensation rules",
     "owner": "lead",
-    "repoPath": "kiorly-clinic (external repo; exact path discovery pending)",
+    "repoPath": "mshall/kiorly-clinic",
     "reproduction": "Seeded synthetic fixture for \"Compensation rule: period review\": exercise through the normal application interface with a fixed clock and isolated synthetic data, clean teardown by run ID, and compare against an independently expected result.",
     "acceptanceAssertion": "A compensation period can be reviewed showing per-practitioner lines, totals and exceptions in a defined pre-approval status; the review state is persisted.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/revenue-share/mn02-revenue-share-engine.node.test.ts",
+      "apps/api/src/revenue-share/mn02-revenue-share.integration.test.ts",
+      "apps/api/src/e31-ledger-invariants.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave39-s05.md",
+    "pr": "333",
+    "sha": "ffd0075545fa6167bcc1406fe6f5daa2b2aef4f2",
     "deployedBuild": "",
     "rollback": "Disable the relevant feature flag and revert the implementing commit; additive schema retained; no destructive data rollback.",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover current implementation/tests and map repoPath; implement or repair the atomic slice; add synthetic acceptance test; attach evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: the review is GET /revenue-share/statements?period= returning a persisted DoctorStatement per practitioner-period in defined pre-approval status DRAFT with totals, byService/byPayer breakdown lines, adjustments/payouts and unmatchedNet exception, plus reconciliation (unattributedNet/unattributedCount/balanced) and the owner DoctorStatementsCard; mn02 asserts status DRAFT and E31 asserts draft recompute stability and balanced reconciliation. There is no separate review/approval workflow state beyond DRAFT and no raw transaction-line listing. Recorded green clinic CI run 50279152451 (CI test, PR #333 head 7799491440fbf9a73f1375977a3af6ac97b3de5a, merge ffd0075545fa6167bcc1406fe6f5daa2b2aef4f2; tree identical to origin/main 3a363f3f for apps/api/src, apps/api/prisma and apps/web/src): API unit 3427 tests / 3425 pass / 2 skipped / 0 fail, integration 1832 / 1831 pass / 1 skipped / 0 fail, money-path 417/417. Not hosted."
   },
   {
     "id": "S05-R045",
@@ -1202,17 +1224,20 @@
     "risk": "High — clinic operations continuity and financial accuracy",
     "dependency": "Clinic practitioner compensation rules; approval roles",
     "owner": "lead",
-    "repoPath": "kiorly-clinic (external repo; exact path discovery pending)",
+    "repoPath": "mshall/kiorly-clinic",
     "reproduction": "Seeded synthetic fixture for \"Compensation rule: approval\": exercise through the normal application interface with a fixed clock and isolated synthetic data, clean teardown by run ID, and compare against an independently expected result.",
     "acceptanceAssertion": "A compensation period requires authorized approval recorded with approver and time; unapproved periods cannot be paid or closed.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/revenue-share/mn02-revenue-share.integration.test.ts",
+      "apps/api/src/revenue-share/e35-statement-adjustments.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave39-s05.md",
+    "pr": "333",
+    "sha": "ffd0075545fa6167bcc1406fe6f5daa2b2aef4f2",
     "deployedBuild": "",
     "rollback": "Disable the relevant feature flag and revert the implementing commit; additive schema retained; no destructive data rollback.",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover current implementation/tests and map repoPath; implement or repair the atomic slice; add synthetic acceptance test; attach evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: approval is per practitioner-period DoctorStatement (not a period-wide batch approval): approve() is manager-gated (owners/admins/finance; a physician is rejected by mn02), only from DRAFT, sets approvedBy=user id and approvedAt=time and writes DOCTOR_STATEMENT_APPROVED; markPaid refuses anything not APPROVED (STATEMENT_NOT_APPROVED, mn02 order test) and e35 shows one of two parallel payouts fulfils. 'Closed' maps to the APPROVED/PAID lock; no separate close action. Recorded green clinic CI run 50279152451 (CI test, PR #333 head 7799491440fbf9a73f1375977a3af6ac97b3de5a, merge ffd0075545fa6167bcc1406fe6f5daa2b2aef4f2; tree identical to origin/main 3a363f3f for apps/api/src, apps/api/prisma and apps/web/src): API unit 3427 tests / 3425 pass / 2 skipped / 0 fail, integration 1832 / 1831 pass / 1 skipped / 0 fail, money-path 417/417. Not hosted."
   },
   {
     "id": "S05-R046",
@@ -1580,17 +1605,20 @@
     "risk": "High — clinic operations continuity and financial accuracy",
     "dependency": "Compensation period close + audit",
     "owner": "lead",
-    "repoPath": "kiorly-clinic (external repo; exact path discovery pending)",
+    "repoPath": "mshall/kiorly-clinic",
     "reproduction": "Seeded synthetic fixture for \"Prevent silent rewriting of closed periods\": exercise through the normal application interface with a fixed clock and isolated synthetic data, clean teardown by run ID, and compare against an independently expected result.",
     "acceptanceAssertion": "Once a compensation period is closed, changes are rejected or require an explicit reopening/adjustment entry with reason and actor; original closed values remain preserved and auditable.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/revenue-share/mn02-revenue-share.integration.test.ts",
+      "apps/api/src/revenue-share/e35-statement-adjustments.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave39-s05.md",
+    "pr": "333",
+    "sha": "ffd0075545fa6167bcc1406fe6f5daa2b2aef4f2",
     "deployedBuild": "",
     "rollback": "Disable the relevant feature flag and revert the implementing commit; additive schema retained; no destructive data rollback.",
-    "result": "NOT_STARTED",
-    "nextAction": "Add a negative test proving enforcement at server/authz level; attach evidence."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: closure maps to statement status APPROVED/PAID (owner web copy: 'Approve to lock a month'); approved/paid statements are returned stored and never recomputed (mn02: new revenue after approval leaves collectedNet 1400; addAdjustment rejects STATEMENT_LOCKED), the concurrency test proves a racing adjustment never lands on an approved statement, and audit rows preserve adjuster/approver/payer with reason/note. There is no separate period-level close or reopening record; changes are rejected rather than reopened. Recorded green clinic CI run 50279152451 (CI test, PR #333 head 7799491440fbf9a73f1375977a3af6ac97b3de5a, merge ffd0075545fa6167bcc1406fe6f5daa2b2aef4f2; tree identical to origin/main 3a363f3f for apps/api/src, apps/api/prisma and apps/web/src): API unit 3427 tests / 3425 pass / 2 skipped / 0 fail, integration 1832 / 1831 pass / 1 skipped / 0 fail, money-path 417/417. Not hosted."
   },
   {
     "id": "S06-R001",
