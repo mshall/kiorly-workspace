@@ -5136,14 +5136,17 @@
     "repoPath": "",
     "reproduction": "Execute the synthetic Referral stage: patient choice of provider check in an isolated TEST tenant using seeded referral fixtures and record observed records and events.",
     "acceptanceAssertion": "The patient or authorized proxy can choose the receiving provider, and the choice is persisted with provenance.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/passport-v2-g5/referral-core.unit.spec.ts",
+      "apps/api/test/passport-v2-g5.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "343",
+    "sha": "b29484a8cc7af3ab49757d1fcc9668bb8a30574d",
     "deployedBuild": "",
     "rollback": "Revert the implementing commit or disable the referral TEST flag; preserve records and audit trail; no live disclosure.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement or verify this capability in an isolated worktree with synthetic referral fixtures, attach evidence and independent reconciliation, then update result."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: Passport V2 g5 referrals are behind PASSPORT_V2_G5_REFERRALS_ENABLED (default OFF; flag-off returns 403 FEATURE_DISABLED); the persisted provenance (PassportV2Referral.selection: selectedBy PATIENT|ISSUER_ON_PATIENT_BEHALF, patientConfirmed, financialInterest, disclosed) is written by patientShare/issuerShare and guarded by unit tests but is not returned by the patient/issuer view APIs and no test reads the stored selection back; no UI; Clinic generic OpsClinicalReferral preferred centre remains free text. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S28-R018",
@@ -5190,14 +5193,17 @@
     "repoPath": "",
     "reproduction": "Execute the synthetic Referral stage: receiving worklist check in an isolated TEST tenant using seeded referral fixtures and record observed records and events.",
     "acceptanceAssertion": "The receiving provider sees the referral on its authorized worklist only for its own organization.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/lab-network.e2e.test.ts",
+      "apps/web/e2e/lx-network.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "36",
+    "sha": "9f04b71c78967cbd1d6d19daa49171ce905e4b38",
     "deployedBuild": "",
     "rollback": "Revert the implementing commit or disable the referral TEST flag; preserve records and audit trail; no live disclosure.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement or verify this capability in an isolated worktree with synthetic referral fixtures, attach evidence and independent reconciliation, then update result."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: lab-network API suite proves the performing lab sees only its own side, a draft is invisible and a third lab gets 404; GET /network/referrals filters to the caller's from/to organisation and the browser lx-network spec opens the performing lab's Referrals worklist, but the recorded main CI run 50191176815 covered the API suite only (web Playwright job ran other suites); B2B switch and partnership are per-lab; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S28-R020",
@@ -5217,14 +5223,16 @@
     "repoPath": "",
     "reproduction": "Execute the synthetic Referral stage: acceptance check in an isolated TEST tenant using seeded referral fixtures and record observed records and events.",
     "acceptanceAssertion": "The receiving provider can accept or decline, and the decision is persisted and visible to the sender.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/lab-network.e2e.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "36",
+    "sha": "9f04b71c78967cbd1d6d19daa49171ce905e4b38",
     "deployedBuild": "",
     "rollback": "Revert the implementing commit or disable the referral TEST flag; preserve records and audit trail; no live disclosure.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement or verify this capability in an isolated worktree with synthetic referral fixtures, attach evidence and independent reconciliation, then update result."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: lab-network accept and reject are performer-only (sender/third party refused) and persist ACCEPTED/REJECTED; the sender's view returns status and the returned timeline contains ACCEPTED; the test does not read the sender view after a decline specifically; radiology intake still has no decline endpoint and the Clinic generic loop is same-tenant; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S28-R021",
@@ -5244,14 +5252,17 @@
     "repoPath": "",
     "reproduction": "Execute the synthetic Referral stage: fulfillment check in an isolated TEST tenant using seeded referral fixtures and record observed records and events.",
     "acceptanceAssertion": "An accepted referral is fulfilled with its status transitions persisted.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/passport-v2-g5/referral-core.unit.spec.ts",
+      "apps/api/test/passport-v2-g5.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "343",
+    "sha": "b29484a8cc7af3ab49757d1fcc9668bb8a30574d",
     "deployedBuild": "",
     "rollback": "Revert the implementing commit or disable the referral TEST flag; preserve records and audit trail; no live disclosure.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement or verify this capability in an isolated worktree with synthetic referral fixtures, attach evidence and independent reconciliation, then update result."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: Passport V2 g5 persists accept -> schedule -> start -> complete -> publish-result as state plus per-move PassportV2ReferralEvent rows (issuerGet event-history assertion checks a subset of states; exhaustive transition table is unit-tested); default-OFF env switch; no UI; result is a revision state, not the clinical fulfilment payload; lab-network also shows an accepted referral reaching RECEIVED and RETURNED with a timeline, not executed here. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S28-R022",
@@ -5271,14 +5282,17 @@
     "repoPath": "",
     "reproduction": "Execute the synthetic Referral stage: authorized result release check in an isolated TEST tenant using seeded referral fixtures and record observed records and events.",
     "acceptanceAssertion": "The result is released only to an authorized recipient after authorization, and unauthorized access is denied.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/lab-network.e2e.test.ts",
+      "apps/api/test/consent.e2e.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "36",
+    "sha": "9f04b71c78967cbd1d6d19daa49171ce905e4b38",
     "deployedBuild": "",
     "rollback": "Revert the implementing commit or disable the referral TEST flag; preserve records and audit trail; no live disclosure.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement or verify this capability in an isolated worktree with synthetic referral fixtures, attach evidence and independent reconciliation, then update result."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: lab-network result return requires explicit LAB_NETWORK release, is read-only and fetched only by the sender; the performing lab and a patient release without consent are refused; the consent-gated variant holds results until the patient grants the results scope; this is the lab-to-lab vertical, not the Clinic generic loop, and radiology/Clinic return paths remain partial; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S28-R023",
@@ -5298,14 +5312,17 @@
     "repoPath": "",
     "reproduction": "Execute the synthetic Referral stage: receipt check in an isolated TEST tenant using seeded referral fixtures and record observed records and events.",
     "acceptanceAssertion": "Referral receipt or acknowledgement is recorded and visible to sender and receiver.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/passport-v2-g5/referral-core.unit.spec.ts",
+      "apps/api/test/passport-v2-g5.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "343",
+    "sha": "b29484a8cc7af3ab49757d1fcc9668bb8a30574d",
     "deployedBuild": "",
     "rollback": "Revert the implementing commit or disable the referral TEST flag; preserve records and audit trail; no live disclosure.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement or verify this capability in an isolated worktree with synthetic referral fixtures, attach evidence and independent reconciliation, then update result."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: Passport V2 g5 records a transport DELIVERED receipt separately from a named issuer-clinician ACKNOWLEDGED, persists both as state and events, and the sender event history includes both; receiver visibility is via recipientInbox state (the filter includes DELIVERED/ACKNOWLEDGED) but is not directly asserted after acknowledgement; transport is the test sink, default-OFF env switch, no UI. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S28-R024",
@@ -5487,14 +5504,17 @@
     "repoPath": "",
     "reproduction": "Seed a synthetic referral, change the destination provider, and verify rerouting, access cut-off to the prior destination and audit.",
     "acceptanceAssertion": "Changing the destination provider within the allowed window reroutes the referral correctly without disclosing it to the prior destination.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/passport-v2-g5/referral-core.unit.spec.ts",
+      "apps/api/test/passport-v2-g5.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "343",
+    "sha": "b29484a8cc7af3ab49757d1fcc9668bb8a30574d",
     "deployedBuild": "",
     "rollback": "Revert the implementing commit or disable the referral TEST flag; preserve records and audit trail; no live disclosure.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement or verify this capability in an isolated worktree with synthetic referral fixtures, attach evidence and independent reconciliation, then update result."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: Passport V2 g5 REASSIGNED reroutes before work starts, refuses re-routing after start, blocks a refused/prior recipient from being chosen again and clears currentRecipientOrgId; recipientMayRead org mismatch is unit-tested, but no integration test reads the prior recipient after the reroute to a new provider; default-OFF env switch; no UI. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S28-R031",
@@ -5514,14 +5534,16 @@
     "repoPath": "",
     "reproduction": "Seed a referral with consent, withdraw consent at a controlled point, and verify further disclosure stops and the withdrawal is audited.",
     "acceptanceAssertion": "Patient consent withdrawal stops further disclosure and is recorded in the audit trail.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/referral-intake-flow.e2e.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "36",
+    "sha": "1d60caa223cfdb593abc43a0628f0dc9f2dede6b",
     "deployedBuild": "",
     "rollback": "Revert the implementing commit or disable the referral TEST flag; preserve records and audit trail; no live disclosure.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement or verify this capability in an isolated worktree with synthetic referral fixtures, attach evidence and independent reconciliation, then update result."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: radiology PatientConsentRevoked stops announced referrals (CONSENT_REVOKED, accept refused, redelivered issue never revives), revokes REFERRER/THIRD_PARTY shares and referrer portal links, and audits CONSENT_REVOKED_APPLIED with counts; marketing revocations do not affect clinical access; this covers radiology intake/shares/portal links, not every cross-product notification/sync/export surface (S28-R040 stays NOT_STARTED); lab consent ledger and Passport V2 withdrawal tests corroborate the same property elsewhere; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S28-R032",
@@ -5595,14 +5617,17 @@
     "repoPath": "",
     "reproduction": "Seed a released report, issue a corrected report, and verify version linkage, recipient visibility and preservation of the original.",
     "acceptanceAssertion": "A corrected report version is delivered and linked to the original, and recipients see correction status without losing the original.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/clinical/g-p0-01-lab-correction.integration.test.ts",
+      "apps/api/src/clinical/lab-orders.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "317",
+    "sha": "bee12e70cce43ca8bd8d6e0a9d2584d7ac5bcbac",
     "deployedBuild": "",
     "rollback": "Revert the implementing commit or disable the referral TEST flag; preserve records and audit trail; no live disclosure.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement or verify this capability in an isolated worktree with synthetic referral fixtures, attach evidence and independent reconciliation, then update result."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: clinic lab correction is proven at service/DB integration level (recorded green clinic PR #317 run 50147894065; not executed in this workspace): corrected v2 delivered and linked to the same order/report chain, v1 kept as SUPERSEDED with values withdrawn, corrected value used in trends, ordering clinician notified once with LAB_REPORT_CORRECTED and audited; recipient notification is clinician mobile push, not a patient/referrer portal display, and Clinic radiology inbound correction remains absent; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S28-R035",
@@ -5649,14 +5674,17 @@
     "repoPath": "",
     "reproduction": "Submit the same synthetic referral twice and verify deduplication, one record and fulfillment result, and no double charge.",
     "acceptanceAssertion": "Duplicate referral submission is handled idempotently so only one referral record and fulfillment result is produced, with no duplicate billing.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/passport-v2-g5/referral-core.unit.spec.ts",
+      "apps/api/test/passport-v2-g5.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "343",
+    "sha": "b29484a8cc7af3ab49757d1fcc9668bb8a30574d",
     "deployedBuild": "",
     "rollback": "Revert the implementing commit or disable the referral TEST flag; preserve records and audit trail; no live disclosure.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement or verify this capability in an isolated worktree with synthetic referral fixtures, attach evidence and independent reconciliation, then update result."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: Passport V2 g5 duplicate issue returns the original referral (three concurrent issues -> one row), concurrent accept/reject has exactly one winner, and planBilling/recordBillable allow one active billable, refuse a second and correction adds none while reassignment voids the previous claim; this is a single receiver-side billable marker, not independently reconciled two-sided bills (S28-R025/R038 stay NOT_STARTED); default-OFF env switch; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S28-R037",
