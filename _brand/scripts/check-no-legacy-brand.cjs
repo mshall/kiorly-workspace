@@ -23,6 +23,13 @@ function scan(dir, ref) {
   const hits = [];
   for (const f of files) if (!allowed(f) && R_FILE.some((r) => r.test(f))) hits.push({ rule: "R2-file", path: f });
   // content: one git grep (fast, works on a ref or the worktree); binary files are skipped (-I)
+  // R3 pixels: tracked images whose sha256 matches a retired launch/icon/og image (legacy-image-hashes.json)
+  const BAD = new Set(JSON.parse(fs.readFileSync(path.join(__dirname, "legacy-image-hashes.json"), "utf8")).sha256);
+  const imgs = files.filter((f) => /\.(png|ico|jpe?g|webp)$/i.test(f) && !allowed(f));
+  for (const f of imgs) {
+    let buf; try { buf = ref ? cp.execFileSync("git", ["-C", dir, "show", ref + ":" + f], { maxBuffer: 1 << 28 }) : fs.readFileSync(path.join(dir, f)); } catch { continue; }
+    if (BAD.has(require("crypto").createHash("sha256").update(buf).digest("hex"))) hits.push({ rule: "R3-legacy-image", path: f });
+  }
   const pat = OLD + "|54[[:space:]]*,[[:space:]]*47[[:space:]]*,[[:space:]]*162([^0-9]|$)";
   const out = git(["grep", "-nIiE", pat, ...(ref ? [ref] : []), "--", "."], true).split("\n").filter(Boolean);
   const seen = new Set(hits.map((h) => h.path));
