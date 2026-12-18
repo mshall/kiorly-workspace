@@ -3921,7 +3921,7 @@
     "title": "Preserve standalone operation",
     "requirement": "Preserve standalone operation.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged kiorly-marketplace Passport Care code + tests, PR #335 `7ec23ec36c610ad87a8410e6b742816b41f0c206`; tests present and green at main `5a01c2c532ee71f53401cbbbccd4adc4def78f9f` in recorded green `ci` main run 50243330400 — job 154961176960 api-integration(4) `PASS integration test/passport-care.int.spec.ts`, job 154961176683 api `PASS unit src/passport-care/passport-care-booking.unit.spec.ts`). `apps/api/test/passport-care.int.spec.ts` 'listing pause: new marketplace bookings stop, direct and every existing booking continue' publishes a synthetic provider's capacity, pauses its listing, refuses a new MARKETPLACE reserve with LISTING_PAUSED, then creates a PROVIDER_DIRECT booking as CONFIRMED with commission `{original:{basis:'DIRECT_ZERO',bps:0}}`, reschedules and completes the earlier existing booking, and cancels the direct booking; `passport-care-booking.unit.spec.ts` 'listing pause stops NEW marketplace bookings only' asserts `newBookingAllowed` allows PROVIDER_DIRECT/WALK_IN/PORTAL/WHATSAPP/REFERRAL/FOLLOW_UP while PAUSED and blocks MARKETPLACE. The same integration suite's 'opted-out patient: marketplace routing and comparison stop, patient-carried options remain, local data untouched' and 'activation: declined and outdated terms stop marketplace use, never local booking' keep local booking unaffected. Corroborated by clinic `apps/api/src/ops-depth/standalone-resilience.node.test.ts` 'marketplace down: staff local book still works; marketplace book refused' and `apps/api/src/marketplace/kiorly-disconnect.node.test.ts` 'nothing open: clean, records kept, exports still listed' (both PASS in recorded green clinic PR #316 `CI test` run 50136713056). Not hosted-verified.",
     "persona": "Provider owner, marketplace operator, patient and auditor",
     "capability": "Business/marketplace conflict-of-interest and data-use governance",
     "channel": "Business web, Marketplace, provider portal, support, export and analytics/campaign tooling",
@@ -3932,14 +3932,17 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on seeded synthetic two-provider data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Preserve standalone operation\" and record observed behavior.",
     "acceptanceAssertion": "A synthetic provider can create records and complete core workflows with its marketplace listing disabled; no marketplace dependency blocks private operations.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/passport-care.int.spec.ts",
+      "apps/api/src/passport-care/passport-care-booking.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "335",
+    "sha": "7ec23ec36c610ad87a8410e6b742816b41f0c206",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve existing data and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Preserve standalone operation\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: primary evidence is marketplace Passport Care integration/unit tests on a synthetic provider with its listing PAUSED (new marketplace bookings stop; direct and existing bookings continue); the legacy `clinic.kiorex_listing` flag/workspace e2e path is still outside recorded green CI; clinic standalone evidence is pure-node tests, not an end-to-end clinic workflow; no hosted run. MERGED is code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S12-R012",
@@ -4029,7 +4032,7 @@
     "title": "Preserve provider control of published availability",
     "requirement": "Preserve provider control of published prices, services, inventory and availability — availability.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged kiorly-marketplace Passport Care code + tests, PR #335 `7ec23ec36c610ad87a8410e6b742816b41f0c206`; tests present and green at main `5a01c2c532ee71f53401cbbbccd4adc4def78f9f` in recorded green `ci` main run 50243330400 — job 154961176960 api-integration(4) `PASS integration test/passport-care.int.spec.ts`, job 154961176683 api `PASS unit src/passport-care/passport-care-booking.unit.spec.ts`). Provider controls published availability/schedule: `PassportBookingService.publishCapacity(orgId, {resourceId, resourceKind, zone, date, windows, durationMin, capacity})` generates slots from the provider's own windows (`generateSlots`, wall-clock local time in `booking-core.ts`); `GET /me/passport-care/slots` returns open capacity of one provider organisation as 'the one authoritative availability source'; `booking.service.ts` resolves only provider-published `PassportCapacitySlot` rows and throws `SLOT_NOT_FOUND` for an unknown slot. `passport-care.int.spec.ts` 'DST: slots are published on wall-clock time; the New York spring-forward day has no 02:xx slot and the stored instants are correct UTC' asserts exactly the provider window's `['00:00','01:00','03:00']` slots (no invented 02:xx) and rejects an invalid zone; 'last-slot race: ten concurrent requests for one slot, exactly one wins, capacity never exceeds 1, the losers get alternates'; 'capacity 3 admits exactly three of eight concurrent requests across different channels'; 'stale external calendar: new bookings are honest PENDING; a fresh sync blocks free slots ... an older snapshot never overwrites a newer one' (a blocked slot cannot be booked, `SLOT_TAKEN`); 'listing pause: new marketplace bookings stop, direct and every existing booking continue'. `passport-care-booking.unit.spec.ts` s10 DST tests (no 02:30 slot; fall-back first occurrence; Cairo DST; prep/travel/holidays/window end respected) and 'listing pause stops NEW marketplace bookings only'. Not hosted-verified.",
     "persona": "Provider owner, marketplace operator, patient and auditor",
     "capability": "Business/marketplace conflict-of-interest and data-use governance",
     "channel": "Business web, Marketplace, provider portal, support, export and analytics/campaign tooling",
@@ -4040,14 +4043,17 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on seeded synthetic two-provider data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Preserve provider control of published availability\" and record observed behavior.",
     "acceptanceAssertion": "Provider controls published availability/schedule; marketplace shows only provider-set slots and cannot invent or modify availability.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/passport-care.int.spec.ts",
+      "apps/api/src/passport-care/passport-care-booking.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "335",
+    "sha": "7ec23ec36c610ad87a8410e6b742816b41f0c206",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve existing data and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Preserve provider control of published availability\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: evidence is the Passport Care provider-capacity/slots model (new source alongside the legacy Clinic->marketplace slot sync covered by earlier unit/integration tests); the unknown-slot `SLOT_NOT_FOUND` guard is code/unit-covered rather than a named test assertion; no hosted run. MERGED is code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S12-R016",
@@ -4056,7 +4062,7 @@
     "title": "Persist acquisition origin",
     "requirement": "Persist acquisition origin.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged kiorly-marketplace growth attribution code + tests; `growth-booking.int.spec.ts` and `growth-attribution.int.spec.ts` last changed by PR #119 `2e421d453a2a65cf980089ef13004145e7bdac94` and identical/green at main `5a01c2c532ee71f53401cbbbccd4adc4def78f9f` in recorded green `ci` main run 50243330400 — job 154961176683 api `PASS integration test/growth-booking.int.spec.ts`, job 154961176843 api-integration(2) `PASS integration test/growth-attribution.int.spec.ts`). `growth-booking.int.spec.ts` 'a verified provider-link lt: decision persisted at hold, PROVIDER_LED, the signed acquisition block and the lt reach the Clinic, evidence is readable' asserts `BookingIntent.acquisitionOrigin='PROVIDER_LED'` and `attributionDecisionId` persisted at hold before any Clinic call, the confirmed booking carries a validated `acquisition` block ({origin, reason, decisionId, evidenceHash, touch}) and `growthAttributionDecision.inputsHash === evidenceHash`; 'a Kiorly search booking with no evidence is UNATTRIBUTED ... a marketplace touch makes it MARKETPLACE' asserts MARKETPLACE value; 'idempotent and immutable: confirm twice, retry after an uncertain call, reschedule and cancel keep ONE decision with the same id'. `growth-attribution.int.spec.ts` asserts the append-only `GrowthAttributionDecision` (winningTouchId, evidenceTouchIds, inputsHash, bookingSnapshot; UPDATE rejected `/append-only/`), `AttributionAssigned` and `PatientAcquisitionRecorded` outbox payloads carrying origin/sourceKind/market/decidedAt (time, no patient identifiers), and the `growth.attribution.correct` audit row with actor/note while the old row stays. `attribution.service.ts` `persist()` writes decision, BookingIntent origin and events in one transaction; `decideForBooking`/`acquisitionBlock` read it back. Audited = append-only decision/outbox evidence + correction audit; no AuditLog row is written on normal assignment. Not hosted-verified.",
     "persona": "Provider owner, marketplace operator, patient and auditor",
     "capability": "Business/marketplace conflict-of-interest and data-use governance",
     "channel": "Business web, Marketplace, provider portal, support, export and analytics/campaign tooling",
@@ -4067,14 +4073,17 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on seeded synthetic two-provider data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Persist acquisition origin\" and record observed behavior.",
     "acceptanceAssertion": "A synthetic patient/account acquired via marketplace stores acquisition origin with value, source and time, readable back and audited.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/growth-booking.int.spec.ts",
+      "apps/api/test/growth-attribution.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "119",
+    "sha": "2e421d453a2a65cf980089ef13004145e7bdac94",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve existing data and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Persist acquisition origin\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: normal attribution assignment writes the append-only `GrowthAttributionDecision` + `AttributionAssigned`/`PatientAcquisitionRecorded` outbox events (an AuditLog row is written only for a manual `growth.attribution.correct`); no persisted-data audit/hosted read-back; origin is recorded on BookingIntent at hold while the signed acquisition block travels to the Clinic on confirm; `growth.attribution` flag OFF leaves the origin null. MERGED is code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S12-R017",
@@ -4218,7 +4227,7 @@
     "title": "Confirm exports enforce boundaries",
     "requirement": "Confirm exports enforce boundaries.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged kiorly-clinic export integrity code + tests at PR #308 merge `710ba0b812c36f70e15a18e2f734d14308056ebe`, recorded green `CI test` run 50071407933 at PR head `806a7f6fe511268e475968acfc2bdd1287adb3c2`; the export test files are identical at main `9a48d8b6f7b467dd7cda3bfe74e42de1e0c74b7f` and re-ran green in clinic PR #316 run 50136713056). `apps/api/src/exports/tenant-export-integrity.node.test.ts` EX-01 seeds tenant A rows plus a second tenant's patients/encounters/invoices and a soft-deleted patient of tenant A, runs `TenantExportService.requestTenantExport(tenantId, ownerOf(tenantId))` as the tenant-A owner, asserts exact `rowCounts` ({patients:5001,encounters:2000,invoices:5001}), every own row up to the last page present, `!artifact.includes('zz-other-')` (zero other-tenant rows) and the soft-deleted row excluded; patient-scope export stays scoped to the selected patient. The export is audited: `runJob` writes `tenant.export.ready` (tenantId, actorId=requestedBy, resource TenantExportJob) and `tenant-export-integrity.integration.test.ts` 'EX-03/EX-15 export token scope isolation + download audit' asserts each successful TENANT download writes `tenant_export.downloaded` with tenantId/actorId/metadata `{scope:'TENANT'}`, another scope family's token 404s with no audit row, and the token hash is verified (`sha256(token)`); `rp02-report-export.integration.test.ts`/`rp02-report-export-audit.node.test.ts` assert `reports.export_downloaded` (actor, tenant, envelope metadata only; denied/unknown exports write none). Recorded CI PASS lines in run 50071407933: `✔ EX-01 tenant export pagination`, `✔ EX-01 patient-scope export stays scoped`, `✔ EX-03/EX-15 export token scope isolation + download audit`, `✔ RP-02 report export audit (S12 G9)`, `✔ RP-02 report export integration`. Not hosted-verified.",
     "persona": "Provider owner, marketplace operator, patient and auditor",
     "capability": "Business/marketplace conflict-of-interest and data-use governance",
     "channel": "Business web, Marketplace, provider portal, support, export and analytics/campaign tooling",
@@ -4229,14 +4238,19 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on seeded synthetic two-provider data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Confirm exports enforce boundaries\" and record observed behavior.",
     "acceptanceAssertion": "A synthetic export run as a provider-A user contains zero provider-B or out-of-scope records; the export is audited.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/exports/tenant-export-integrity.node.test.ts",
+      "apps/api/src/exports/tenant-export-integrity.integration.test.ts",
+      "apps/api/src/reports/rp02-report-export.integration.test.ts",
+      "apps/api/src/reports/rp02-report-export-audit.node.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "308",
+    "sha": "710ba0b812c36f70e15a18e2f734d14308056ebe",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve existing data and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Confirm exports enforce boundaries\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: evidence is clinic owner/tenant export + RP-02 report export tests on synthetic fake-Prisma/local-DB fixtures; exported copies remain non-revocable after download (S22-EXP); the `tenant.export.ready` request-time audit row is written in the service and `tenant_export.downloaded` is asserted, but no single test drives request→download→audit end-to-end; no hosted run. MERGED is code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S12-R023",
@@ -4245,7 +4259,7 @@
     "title": "Confirm support tools enforce boundaries",
     "requirement": "Confirm support tools enforce boundaries.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged kiorly-clinic support access code + tests at PR #316 merge `e77a758d903d2a92bb96c4c6d7fb6f649bcf3fc7`, recorded green `CI test` run 50136713056 at PR head `6ad676f381a4eba799cc07338adc23f1fe0779ce`; `pa04-support-access.integration.test.ts` identical at main `9a48d8b6f7b467dd7cda3bfe74e42de1e0c74b7f`). `apps/api/src/support/pa04-support-access.integration.test.ts` seeds tenant A + patient Sara and another tenant B + patient Omar. 'allows masked chart only after owner approval and audits the read' — no chart without an approved session (`SUPPORT_ACCESS_REQUIRED`); the default approved chart returns id null, names `S***`/`H***`, MRN last-4, null gender/DOB/email and a scan of the rendered JSON finds no raw synthetic identifiers; writes `supportAccessReadLog` (masked true) and `support.patient_chart_read` audit. 'returns raw PHI only when the request asked to unmask and the owner allows it' plus 'does not unmask when ... not asked' bound identifiable data to approved scope. 'refuses chart access for non-platform users and across tenant boundaries' — an approved session for tenant A cannot open tenant B (SUPPORT_ACCESS_REQUIRED), a tenant-B patient is NotFound under tenant A's session, refused calls write no read log. 'owner denial marks a pending request DENIED and refuses the chart' writes `support.access_denied` audit; non-owners/other tenants cannot approve or revoke; expiry/revoke ends access. Recorded CI PASS lines in run 50136713056: `✔ allows masked chart only after owner approval and audits the read`, `✔ owner denial marks a pending request DENIED and refuses the chart`, `✔ refuses chart access for non-platform users and across tenant boundaries`, `✔ PA-04 support access with consent & audit`. Not hosted-verified.",
     "persona": "Provider owner, marketplace operator, patient and auditor",
     "capability": "Business/marketplace conflict-of-interest and data-use governance",
     "channel": "Business web, Marketplace, provider portal, support, export and analytics/campaign tooling",
@@ -4256,14 +4270,16 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on seeded synthetic two-provider data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Confirm support tools enforce boundaries\" and record observed behavior.",
     "acceptanceAssertion": "Support-tool lookup for a synthetic provider-A case cannot reveal provider-B records or identifiable patient data beyond approved scope; denied access is logged.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/support/pa04-support-access.integration.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "316",
+    "sha": "e77a758d903d2a92bb96c4c6d7fb6f649bcf3fc7",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve existing data and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Confirm support tools enforce boundaries\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: evidence is clinic platform-support session tests on synthetic tenants/patients; refused cross-tenant lookups write no read log and do not create a separate denial audit row (the denied-request `support.access_denied` audit and allowed `support.patient_chart_read` audit are asserted); control-center/marketplace support surfaces are separate; no hosted run. MERGED is code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S12-R024",
@@ -4326,7 +4342,7 @@
     "title": "Confirm analytics enforce boundaries",
     "requirement": "Confirm analytics enforce boundaries.",
     "predecessorIds": [],
-    "currentBehavior": "NOT_YET_INSPECTED — baseline current behavior not verified by this authoring pass; record from actual sources and hosted TEST before any progress claim.",
+    "currentBehavior": "MERGED (merged kiorly-marketplace growth analytics code + tests; `growth-analytics.int.spec.ts` last changed by PR #119 `2e421d453a2a65cf980089ef13004145e7bdac94`, identical/green at main `5a01c2c532ee71f53401cbbbccd4adc4def78f9f` in recorded green `ci` main run 50243330400 job 154961176814 api-integration(1) `PASS integration test/growth-analytics.int.spec.ts`). `apps/api/test/growth-analytics.int.spec.ts` 'role based reporting and tenant isolation' seeds two providers org_A (Cairo, 14 bookings) and org_B (Giza, 25 bookings), rolls up facts and asserts: ops overview requires an ops role; provider analytics requires a signed Clinic request locked to `X-Kiorly-Org-Ref` (unsigned 401, nonce replay 401, missing org 401); org_A's overview returns `bookings: 14` (not the 39 total) and omits Kiorly money/spend/CAC/GrossBookingValue/MER; org_A's funnel counts only its own 14 BookingConfirmed and omits visitor stages; org_A's city breakdown is only `['Cairo']` (no org_B/Giza rows). 'k-anonymity (k >= 10) in every read' seeds org_A/org_B/org_C and masks `<10` cells with sibling suppression in overview/breakdown/CSV; 'the visitor stream never carries specialty, provider, doctor, branch, city or district, even when the same day has booking facts'. Code: `growth/analytics/growth-analytics.controller.ts` + `partner-auth.ts`, `kanon.ts`, `rollup.service.ts` per-provider facts. Not hosted-verified.",
     "persona": "Provider owner, marketplace operator, patient and auditor",
     "capability": "Business/marketplace conflict-of-interest and data-use governance",
     "channel": "Business web, Marketplace, provider portal, support, export and analytics/campaign tooling",
@@ -4337,14 +4353,16 @@
     "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
     "reproduction": "NOT_YET_RUN — planned: on seeded synthetic two-provider data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Confirm analytics enforce boundaries\" and record observed behavior.",
     "acceptanceAssertion": "Analytics queries on seeded two-provider data return only permitted/aggregated data; provider A sees no provider-B patient-level rows.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/growth-analytics.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/CLOSURE32_STATUS.md",
+    "pr": "119",
+    "sha": "2e421d453a2a65cf980089ef13004145e7bdac94",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve existing data and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Confirm analytics enforce boundaries\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Hosted/pilot verification and owner review pending. Residuals: evidence is marketplace growth analytics on seeded synthetic providers (aggregate rolls, k-anonymity, signed own-org provider scope); provider identity relies on the shared Clinic partner secret in that path (documented G12); whether Clinic private patient lists can feed analytics is a separate data-flow question (S12-R006/R008–R010 remain NOT_STARTED); no hosted run. MERGED is code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S12-R027",
