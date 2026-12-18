@@ -1,0 +1,191 @@
+{
+  "section": "S20",
+  "worker": "W297",
+  "sectionTitle": "ARCHITECTURE AND UNIT COST",
+  "advances": [
+    {
+      "id": "S20-R022",
+      "result": "MERGED",
+      "evidenceUri": "_docs/provider-domains/COST_SHEET.md",
+      "testIds": [],
+      "pr": "336",
+      "sha": "c307b55177836d5729d3c7ebf980583f1eb03f11",
+      "repoPath": "mshall/kiorly-clinic",
+      "nextAction": "Owner review pending. Merged Clinic PR #336 (c307b55177836d5729d3c7ebf980583f1eb03f11, 18 Dec 2026, [skip ci]) adds the provider-sites cost sheet plus versioned price file and generator: _docs/provider-domains/COST_SHEET.md section 1 separates 12 cost lines, each with a cost basis/figure and status (VERIFIED official vendor page read 2026-12-18, ASSUMPTION, UNKNOWN or not allocated); _docs/provider-domains/cost-model/prices.v1.json declares version v1 and asOf 2026-12-18 and gives a source URL for each VERIFIED price; UNKNOWN is explicitly listed and modelled as 0, never hidden; _docs/provider-domains/cost-model/SCENARIOS.generated.md is reproducible with node cost-model/model.mjs. This supplies per-item cost source, figure and period/as-of (or explicit UNKNOWN) alongside the estate cost-artifact inventory in the merged S20 baseline section 5.1-5.2. Residuals: scoped to provider-site edge/TLS cost lines (CloudFront/ACM/Route53/renderer/logs/support/registration), no invoice-backed actuals and no cloud billing ingestion (Marketplace LIVE_INGESTION remains BLOCKED_EXTERNAL), other estate cost lines remain MODELLED in _docs/closure-32/discovery/S20_ARCHITECTURE_COST_BASELINE_2026-12-17.md section 5.2, the PR was merged [skip ci] so there is no recorded CI run, and tofu tests were fixture/mock only (not re-run here). MERGED is merged documentation plus fixture-consistent generator evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S20-R065",
+      "result": "MERGED",
+      "evidenceUri": "apps/api/src/ops/control-center-cost-lines.ts",
+      "testIds": [
+        "apps/api/src/ops/control-center-cost-lines.unit.spec.ts",
+        "apps/api/src/ops/control-center-contribution.unit.spec.ts",
+        "apps/api/src/ops/control-center-cost-records.unit.spec.ts"
+      ],
+      "pr": "304",
+      "sha": "5c2cbf337ed17306345e72bafb99e2d2ec131dfb",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Merged Marketplace PR #304 (5c2cbf337ed17306345e72bafb99e2d2ec131dfb; recorded green CI run 49714534762, all 13 jobs success; wired to the flag-OFF Control Center unit-economics routes by PR #307 3750568ec490bc6fc3bf01f845e6b4cc10c025d9, run 49778635075 all 13 jobs success) makes every cost line carry a source class: ACTUAL_INVOICED, ACTUAL_ACCRUED, ALLOCATED, ESTIMATED, FORECAST or UNAVAILABLE (control-center-cost-lines.ts:9); validateCostLine refuses unknown classes and requires an invoice/import sourceRef for ACTUAL_INVOICED (INVOICE_REFERENCE_REQUIRED, line 82), UNAVAILABLE carries no amount (line 75); the contribution view excludes FORECAST (FORECAST_NOT_ACTUAL, control-center-contribution.ts:104), downgrades basis to ESTIMATED when any counted cost is ALLOCATED or ESTIMATED (lines 100-111), never labels the margin net profit, and treats missing cost as UNAVAILABLE; normalized CSV records preserve sourceClass (control-center-cost-records.ts:23,99-115). Unit tests assert SOURCE_CLASS_INVALID and INVOICE_REFERENCE_REQUIRED (control-center-cost-lines.unit.spec.ts:19,23), 'labelled estimated and not net profit' and FORECAST_NOT_ACTUAL (control-center-contribution.unit.spec.ts:48,56), and ACTUAL vs ESTIMATED basis (line 81-84). Residuals: the labelling discipline applies to manual/normalized cost lines inside the CONTROL_CENTER_UNIT_ECONOMICS_ENABLED flag-OFF Console module; there is no live cloud billing ingestion (LIVE_INGESTION BLOCKED_EXTERNAL), no hosted run and no real invoice-backed figure; the clinic provider-sites COST_SHEET uses a separate VERIFIED/ASSUMPTION/UNKNOWN taxonomy; older docs outside these modules were not re-audited for labels. MERGED is merged code plus unit-test evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    }
+  ],
+  "negatives": [
+    {
+      "id": "S20-R001",
+      "gap": "No current-state architecture diagram drawn from runtime evidence: baseline section 1.12/2 mermaid is OBSERVED-CONFIG/DOCUMENTED; new mobile/geography/TLS/V6A/V7 docs are partial design or static code-read slices, not an estate diagram whose every node/edge is traceable to runtime sources."
+    },
+    {
+      "id": "S20-R002",
+      "gap": "Proposed-state diagram remains PROPOSED from config/docs (baseline section 3.1); new MOBILE_ARCHITECTURE_V3, GEOGRAPHY_AND_ROLLOUT and TLS_EDGE_CONTRACT are design/contract slices only, with no runtime-evidence current baseline or owner adoption."
+    },
+    {
+      "id": "S20-R003",
+      "gap": "Marketplace entry surface has no runtime-verified diagram: Marketplace PRs #354/#355/#365 and MOBILE_ARCHITECTURE_V3 are code/design/static-baseline evidence, the patient mobile app is not store-built and its path through shared APIs is not runtime-verified."
+    },
+    {
+      "id": "S20-R004",
+      "gap": "Business entry-surface path through shared APIs is not diagrammed from runtime evidence; the new V6A provider-websites audit (18 Dec) is a static code read, flags are launch-locked OFF and hosted state is UNVERIFIED."
+    },
+    {
+      "id": "S20-R005",
+      "gap": "Mobile entry surface still lacks a runtime-verified diagram: MOBILE_ARCHITECTURE_V3 is DESIGN + static Hermes-byte baseline, 'Unreleased', with device/native/hosted layers UNVERIFIED and no signed store build."
+    },
+    {
+      "id": "S20-R006",
+      "gap": "Admin/Control Center entry-surface diagram absent; Marketplace launch-gate registry (#377), route inventory updates and commercial/calendar PRs are feature or registry changes, not a runtime-verified architecture diagram."
+    },
+    {
+      "id": "S20-R007",
+      "gap": "Shared APIs layer diagram matching the runtime route inventory absent: the regenerated CONTROL_CENTER_ADMIN_ROUTE_INVENTORY.json/OpenAPI are code-derived admin routes only, the runtime route inventory was not read and no diagram maps entry surfaces through shared APIs."
+    },
+    {
+      "id": "S20-R008",
+      "gap": "Identity/access diagram still config/code-derived (baseline, PLATFORM_MAP); new Passport V3/V4 and mobile identity docs are design audits, production IdP remains undecided and no runtime-verified relationship diagram exists."
+    },
+    {
+      "id": "S20-R009",
+      "gap": "Business modules layer diagram not runtime-verified; V6A and V7-A audits list code paths and gaps but are static reads with no runtime topology diagram and marketplace-to-Clinic usage remains unverified."
+    },
+    {
+      "id": "S20-R010",
+      "gap": "Marketplace domain diagram not runtime-verified; provider-domains registry contract (#375), unified business calendar (#362) and commercial lifecycle (#364) are contracts/feature code, not a runtime topology diagram."
+    },
+    {
+      "id": "S20-R011",
+      "gap": "Financial domains diagram not runtime-verified; no new merged financial-topology artifact maps Pay/finance relationships to shared APIs; Pay remains a flag-gated platform module and Gate D is open."
+    },
+    {
+      "id": "S20-R012",
+      "gap": "Shared capabilities layer diagram not runtime-verified; V3 thin-shell/shared-engines docs are design only, shared engines are partly adopted and no new runtime-hop evidence exists."
+    },
+    {
+      "id": "S20-R013",
+      "gap": "Persistence/events layer diagram not runtime-verified; new durable follow-up scheduler (#360), outbox code and migrations add persistence artifacts but no diagram of datastores/queues/outbox relationships and no runtime broker probe."
+    },
+    {
+      "id": "S20-R014",
+      "gap": "Regional deployment topology diagram absent: TLS_EDGE_CONTRACT section 4 is a status matrix (AWS TEST fixture-tested/unapplied, Egypt contract-only, UAE configurable, Saudi undecided) and GEOGRAPHY_AND_ROLLOUT is a market ladder where hosting is a label, not a deployed multi-region topology."
+    },
+    {
+      "id": "S20-R016",
+      "gap": "Repositories/packages inventory with accountable owner still missing: baseline section 1.10 lists repos/roles but real owners are UNKNOWN (manifest owner placeholder lead); new Marketplace/Clinic PRs add no named owner registry."
+    },
+    {
+      "id": "S20-R018",
+      "gap": "Every cache with purpose and owner not inventoried: baseline section 1.6 records no dedicated cache; the new TLS edge doc describes CloudFront cache-key purpose but names no owner, and application-level in-memory caches remain uninventoried."
+    },
+    {
+      "id": "S20-R019",
+      "gap": "Every queue/topic with purpose and owner still missing: baseline section 1.7 plus Marketplace #360 durable provider follow-up scheduler (JOBS_ENABLED, DB lease/idempotencyKey) add a queue-like job but no owner per queue/topic and retry configs are not all verified."
+    },
+    {
+      "id": "S20-R020",
+      "gap": "Secret stores/keys inventory with owner still missing: TLS edge doc and CONTROL_PLANE_ADOPTION runbook name secrets (edge secret from Secrets Manager; /kx/test/clinic keys) but no owner is recorded per key/store and live secret names were not read."
+    },
+    {
+      "id": "S20-R021",
+      "gap": "Backups/snapshots inventory still lacks an owner per backup/snapshot; schedules/retention remain baseline docs and restore evidence is local synthetic (ps-08 drill, 378 tables) with no hosted restore or new backup artifact."
+    },
+    {
+      "id": "S20-R023",
+      "gap": "No on-call rota or named owner per service/item: new docs mention on-call only as an unallocated cost or owner decision, manifest owner is placeholder lead, and the payment SNS topic still has 0 subscribers."
+    },
+    {
+      "id": "S20-R025",
+      "gap": "No measured chatty-call analysis: MOBILE_ARCHITECTURE_V3 network-on-cold-start is explicitly UNVERIFIED/not measured, no OTel/tracing/proxy measured call counts or traces exist, and baseline S1-S6 remain HYPOTHESIS."
+    },
+    {
+      "id": "S20-R036",
+      "gap": "No scope-review/diff record verifying an incremental-compatible plan: V7-A reuse gap audit (static code read) and V3 thin-shell design endorse reuse/additive change but are not a diff/scope review against compatibility; baseline has only a plan-level statement."
+    },
+    {
+      "id": "S20-R038",
+      "gap": "No previous-version schema compatibility test across closure scope: Marketplace PR #378 renames a colliding migration and growth schema tests check prefix uniqueness/sort/replay only; the clinic ps-08 drill proves N-1 expand/rollback for 3 Passport migrations only on synthetic private Postgres, with no destructive-migration audit for all products."
+    },
+    {
+      "id": "S20-R044",
+      "gap": "No synthetic request-to-any-replica or replica-restart test/measurement; baseline records host-local vault state, single Postgres and platform-jobs replica 1, and new docs add no stateless-replica evidence."
+    },
+    {
+      "id": "S20-R051",
+      "gap": "No baseline/after latency pair for a defined workload with stated conditions: the new V3 perf baseline measures only static Hermes bundle/asset/module bytes with cold/warm start, memory and network UNVERIFIED; local lab results are not a baseline+after pair."
+    },
+    {
+      "id": "S20-R052",
+      "gap": "No baseline/after error-rate measurement on the same workload/conditions; the new V3 perf baseline contains no error-rate values and local lab 0%/31.4% failure results are not an after pair."
+    },
+    {
+      "id": "S20-R053",
+      "gap": "No baseline/after cost pair with source and period labelled invoice vs model: COST_SHEET scenarios vary provider count/adoption (0/20/100%) and tag VERIFIED/ASSUMPTION/UNKNOWN rather than invoice vs model, so they are sensitivity scenarios, not a baseline/after cost measurement."
+    },
+    {
+      "id": "S20-R054",
+      "gap": "No compute cost allocated per active and paying institution from available cost sources: the pure basis-point allocate()/allocateMany() helper exists (Marketplace PR #304) but is unwired, its tests use synthetic product targets and amounts, and no compute cost-source totals exist."
+    },
+    {
+      "id": "S20-R055",
+      "gap": "No database cost allocated per active/paying institution or source total: allocation helper is generic and unwired and no DB invoice or cost-source total exists."
+    },
+    {
+      "id": "S20-R056",
+      "gap": "No storage cost allocated per active/paying institution or source total: COST_SHEET marks storage 'not allocated' and the allocation helper is synthetic-only and unwired."
+    },
+    {
+      "id": "S20-R057",
+      "gap": "No message cost allocated per active/paying institution or source total: baseline records messaging mock/no invoices and the allocation helper is synthetic-only and unwired."
+    },
+    {
+      "id": "S20-R058",
+      "gap": "No support cost allocated per active/paying institution or source total: COST_SHEET support time is an ASSUMPTION and states shared overhead/on-call is not allocated; no source total."
+    },
+    {
+      "id": "S20-R059",
+      "gap": "No backup cost allocated per active/paying institution or source total: baseline records no backup actuals and only a formula/allocation helper with synthetic inputs."
+    },
+    {
+      "id": "S20-R060",
+      "gap": "No shared-overhead allocation rule/driver applied or source total: COST_SHEET states 'Shared overhead: Platform team, on-call: not allocated here, finance to add'; the allocation helper is generic and unwired."
+    },
+    {
+      "id": "S20-R061",
+      "gap": "No per-booking cost derived from allocated costs: Marketplace acquisition unit costs (passport-scale computeCosts 100000/4=25000; passport-v2-g7 cost_per_first_booking) divide direct attributable messaging/support/opex cost lines by first completed Marketplace bookings with documented denominator, but explicitly exclude shared-overhead allocation and no actual cost source exists."
+    },
+    {
+      "id": "S20-R062",
+      "gap": "No per-transaction unit cost derived from allocated costs with documented formula/denominator: no live payments (Gate D) and no cost source or transaction unit-cost artifact exists."
+    },
+    {
+      "id": "S20-R063",
+      "gap": "No per-migration unit cost: Migration Hub is not deployed and no merged artifact derives migration cost from allocated costs with denominator data."
+    },
+    {
+      "id": "S20-R064",
+      "gap": "No cost-total reconciliation to actual available cost sources: pure allocate()/reconcile()/allocateMany() (Marketplace PR #304) asserts allocated+unallocated===source on synthetic inputs and shows the remainder, but is unwired, uses exact zero tolerance, reports problem codes rather than discrepancy amounts, and no actual source totals exist."
+    },
+    {
+      "id": "S20-R069",
+      "gap": "Migration costs are still not estimated in the option comparison: baseline section 5.5 records 'Not estimated', COST_SHEET covers only provider-site edge lines and no merged artifact adds migration-cost assumptions/labels to the options comparison."
+    }
+  ]
+}
