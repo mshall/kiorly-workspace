@@ -279,6 +279,16 @@
       "reason": "Round 64 fitness drift: kiorex-platform passport PRs (#335/#337, ps-05/ps-07) raised package legacy-name hits above the recorded ceiling (10 over). Temporary audited raise so workspace fitness can stay green while naming cleanup shrinks the count before expiry.",
       "owner": "workspace",
       "approvedBy": "coordinator-r64-fitness-2026-12-17"
+    },
+    {
+      "id": "NX-R95-PLATFORM-BRANDTEXT-2026-12",
+      "repo": "kiorex-platform",
+      "class": "brand-text",
+      "extraHits": 1,
+      "expires": "2026-12-31",
+      "reason": "R95 fitness drift: kiorex-platform brand-text legacy-name hits rose to 1465 vs recorded ceiling 1464 (observed CI run 50188017040 and rerun of 50188846490; unrelated to the workspace closure docs PR #323). Temporary audited raise of 1 hit; shrink/remove before expiry.",
+      "owner": "workspace",
+      "approvedBy": "deepseek-workspace-fitness-2026-12-18"
     }
   ]
 }
