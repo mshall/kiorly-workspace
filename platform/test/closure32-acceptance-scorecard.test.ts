@@ -1,6 +1,6 @@
 // KIORLY_CLOSURE_32 S31 — Enterprise Acceptance Scorecard generator checks.
 // Proves the executable scorecard over the real frozen manifest + S27 scenario catalog:
-// 32 sections, counts reconcile to the manifest's recorded row states (181 evidence-backed rows
+// 32 sections, counts reconcile to the manifest's recorded row states (192 evidence-backed rows
 // MERGED — 22 S22 rows: 12 documentation rows from the first pass, 9 code+test-backed enforcement
 // rows (5 from the second pass, R024 offboarding from the fourth pass, R026 consent from the
 // seventh pass, R028 support-view masking from the ninth pass, R012 privileged-role MFA from the
@@ -47,7 +47,16 @@
 // renewal, R020 cancellation, R021 invoices, R022 feature eligibility, R023 grandfathering, R025
 // authorized preview, R026 future effective date and R073 rounding. The twenty-eighth
 // pass added 3 S18 Control Center rows — R029 permission-aware admin search, R055 no unapproved
-// spend (documentary) and R072 permission-filtered guide exports. Pending
+// spend (documentary) and R072 permission-filtered guide exports.
+// The thirty-second pass added 11 S07 DENTAL AS A SPECIALTY rows on merged mshall/kiorly-dental
+// code + recorded tests (main 05f826af82db546ff537fd4e449f7994420a2b4b, PR #44, recorded green
+// `ci` push run 50190777880; photo-consent gate merged in PR #41
+// f7e83e07f7bf02a5b74b8a2fcbb1a431e9335489): R001 accessible odontogram, R004 consistent FDI
+// notation, R005 treatment alternatives, R009 chair scheduling, R010 clinician scheduling,
+// R011 external lab tracking, R012 prosthesis tracking, R013 material consumption, R014
+// material cost, R020 permitted before/after media and R023 preserve the accepted version when
+// a proposal changes; the other 30 S07 rows and the other 1,909 rows remain NOT_STARTED.
+// Pending
 // metrics carry the 13 required fields as NOT_YET_MEASURED, zero eligible
 // denominator is INSUFFICIENT_DATA (never PASS), and invalid/missing input is rejected with a
 // non-zero CLI exit.
@@ -203,17 +212,21 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
   for (const row of allRows) manifestCounts[row.result] += 1;
   assert.deepEqual(scorecard.engineeringStatus.counts, manifestCounts);
   assert.deepEqual(scorecard.totals.counts, manifestCounts);
-  assert.equal(manifestCounts.MERGED, 181);
-  assert.equal(manifestCounts.NOT_STARTED, 1920);
-  assert.equal(scorecard.totals.sectionRowCounts.MERGED, 181);
-  assert.equal(scorecard.totals.sectionRowCounts.NOT_STARTED, 1535);
+  assert.equal(manifestCounts.MERGED, 192);
+  assert.equal(manifestCounts.NOT_STARTED, 1909);
+  assert.equal(scorecard.totals.sectionRowCounts.MERGED, 192);
+  assert.equal(scorecard.totals.sectionRowCounts.NOT_STARTED, 1524);
   assert.equal(scorecard.totals.crossCuttingRowCounts.NOT_STARTED, 385);
   assert.equal(scorecard.totals.crossCuttingRowCounts.MERGED, 0);
   assert.equal(scorecard.engineeringStatus.overall, "NON_NOT_STARTED_ROWS_PRESENT");
   assert.equal(scorecard.engineeringStatus.allRowsNotStarted, false);
-  // S14, S16, S18, S19, S20, S21, S22, S23, S24, S25, S26, S29 and S31 are the sections whose manifest status is RUNNING (partial: 19 MERGED of
-  // 88 S14 rows, 18 MERGED of 43 S16 rows, 3 MERGED of 79 S18 rows, 6 MERGED of 48 rows, 29 MERGED of 70 rows, 3 MERGED of 34 rows, 22 MERGED of 55 rows, 16 MERGED of 74 S23 rows, 3 MERGED of 64 S24 rows, 6 MERGED of 44 S25 rows, 14 MERGED of 56 rows, 21 MERGED of 28 rows, and 5 MERGED of 48 S31 rows); the other 19
-  // section-level statuses remain NOT_STARTED.
+  // S07, S12, S14, S16, S18, S19, S20, S21, S22, S23, S24, S25, S26, S28, S29 and S31 are the sections whose manifest status is RUNNING (partial:
+  // 11 MERGED of 41 S07 rows, 6 MERGED of 30 S12 rows, 19 MERGED of 88 S14 rows, 18 MERGED of 43 S16 rows, 3 MERGED of 79 S18 rows,
+  // 6 MERGED of 48 S19 rows, 29 MERGED of 70 S20 rows, 3 MERGED of 34 S21 rows, 22 MERGED of 55 S22 rows, 16 MERGED of 74 S23 rows,
+  // 3 MERGED of 64 S24 rows, 6 MERGED of 44 S25 rows, 14 MERGED of 56 S26 rows, 10 MERGED of 45 S28 rows, 21 MERGED of 28 S29 rows and
+  // 5 MERGED of 48 S31 rows); the other 16 section-level statuses remain NOT_STARTED.
+  assert.equal(manifest.sections.find((section: any) => section.id === "S07").status, "RUNNING");
+  assert.equal(scorecard.sections.find((section: any) => section.id === "S07").manifestStatus, "RUNNING");
   assert.equal(manifest.sections.find((section: any) => section.id === "S14").status, "RUNNING");
   assert.equal(scorecard.sections.find((section: any) => section.id === "S14").manifestStatus, "RUNNING");
   assert.equal(manifest.sections.find((section: any) => section.id === "S16").status, "RUNNING");
@@ -244,7 +257,10 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
   assert.equal(scorecard.sections.find((section: any) => section.id === "S28").manifestStatus, "RUNNING");
   assert.equal(manifest.sections.find((section: any) => section.id === "S12").status, "RUNNING");
   assert.equal(scorecard.sections.find((section: any) => section.id === "S12").manifestStatus, "RUNNING");
-  assert.equal(scorecard.engineeringStatus.sectionsWithManifestStatusNotStarted, 17);
+  assert.equal(scorecard.engineeringStatus.sectionsWithManifestStatusNotStarted, 16);
+  const s07Counts = scorecard.sections.find((section: any) => section.id === "S07").counts;
+  assert.equal(s07Counts.MERGED, 11);
+  assert.equal(s07Counts.NOT_STARTED, 30);
   const s12Counts = scorecard.sections.find((section: any) => section.id === "S12").counts;
   assert.equal(s12Counts.MERGED, 6);
   assert.equal(s12Counts.NOT_STARTED, 24);
@@ -303,7 +319,7 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
   const advanced = allRows.filter((row: any) => row.result !== "NOT_STARTED");
   assert.deepEqual(
     advanced.map((row: any) => row.id).sort(),
-    ["S12-R011", "S12-R015", "S12-R016", "S12-R022", "S12-R023", "S12-R026", "S14-R007", "S14-R019", "S14-R020", "S14-R021", "S14-R022", "S14-R024", "S14-R025", "S14-R026", "S14-R028", "S14-R029", "S14-R031", "S14-R032", "S14-R038", "S14-R039", "S14-R041", "S14-R045", "S14-R050", "S14-R052", "S14-R059", "S16-R005", "S16-R006", "S16-R007", "S16-R010", "S16-R011", "S16-R015", "S16-R016", "S16-R017", "S16-R020", "S16-R021", "S16-R022", "S16-R023", "S16-R024", "S16-R026", "S16-R028", "S16-R038", "S16-R041", "S16-R043", "S18-R029", "S18-R055", "S18-R072", "S19-R023", "S19-R024", "S19-R025", "S19-R031", "S19-R035", "S19-R036", "S20-R015", "S20-R017", "S20-R024", "S20-R026", "S20-R027", "S20-R028", "S20-R029", "S20-R030", "S20-R031", "S20-R032", "S20-R033", "S20-R034", "S20-R035", "S20-R037", "S20-R039", "S20-R040", "S20-R041", "S20-R042", "S20-R043", "S20-R045", "S20-R046", "S20-R047", "S20-R048", "S20-R049", "S20-R050", "S20-R066", "S20-R067", "S20-R068", "S20-R070", "S21-R002", "S21-R009", "S21-R027", "S22-R001", "S22-R002", "S22-R003", "S22-R004", "S22-R005", "S22-R006", "S22-R007", "S22-R008", "S22-R009", "S22-R010", "S22-R012", "S22-R013", "S22-R014", "S22-R015", "S22-R016", "S22-R017", "S22-R024", "S22-R026", "S22-R028", "S22-R042", "S22-R043", "S22-R050", "S23-R001", "S23-R002", "S23-R003", "S23-R004", "S23-R005", "S23-R006", "S23-R016", "S23-R017", "S23-R019", "S23-R020", "S23-R021", "S23-R022", "S23-R023", "S23-R025", "S23-R026", "S23-R073", "S24-R021", "S24-R022", "S24-R027", "S25-R007", "S25-R009", "S25-R013", "S25-R024", "S25-R026", "S25-R027", "S26-R008", "S26-R020", "S26-R025", "S26-R033", "S26-R034", "S26-R035", "S26-R037", "S26-R038", "S26-R039", "S26-R040", "S26-R041", "S26-R042", "S26-R044", "S26-R045", "S28-R017", "S28-R019", "S28-R020", "S28-R021", "S28-R022", "S28-R023", "S28-R030", "S28-R031", "S28-R034", "S28-R036", "S29-R001", "S29-R002", "S29-R003", "S29-R004", "S29-R005", "S29-R006", "S29-R007", "S29-R008", "S29-R009", "S29-R010", "S29-R011", "S29-R012", "S29-R013", "S29-R014", "S29-R019", "S29-R020", "S29-R021", "S29-R022", "S29-R023", "S29-R024", "S29-R025", "S31-R001", "S31-R016", "S31-R017", "S31-R045", "S31-R046"],
+    ["S07-R001", "S07-R004", "S07-R005", "S07-R009", "S07-R010", "S07-R011", "S07-R012", "S07-R013", "S07-R014", "S07-R020", "S07-R023", "S12-R011", "S12-R015", "S12-R016", "S12-R022", "S12-R023", "S12-R026", "S14-R007", "S14-R019", "S14-R020", "S14-R021", "S14-R022", "S14-R024", "S14-R025", "S14-R026", "S14-R028", "S14-R029", "S14-R031", "S14-R032", "S14-R038", "S14-R039", "S14-R041", "S14-R045", "S14-R050", "S14-R052", "S14-R059", "S16-R005", "S16-R006", "S16-R007", "S16-R010", "S16-R011", "S16-R015", "S16-R016", "S16-R017", "S16-R020", "S16-R021", "S16-R022", "S16-R023", "S16-R024", "S16-R026", "S16-R028", "S16-R038", "S16-R041", "S16-R043", "S18-R029", "S18-R055", "S18-R072", "S19-R023", "S19-R024", "S19-R025", "S19-R031", "S19-R035", "S19-R036", "S20-R015", "S20-R017", "S20-R024", "S20-R026", "S20-R027", "S20-R028", "S20-R029", "S20-R030", "S20-R031", "S20-R032", "S20-R033", "S20-R034", "S20-R035", "S20-R037", "S20-R039", "S20-R040", "S20-R041", "S20-R042", "S20-R043", "S20-R045", "S20-R046", "S20-R047", "S20-R048", "S20-R049", "S20-R050", "S20-R066", "S20-R067", "S20-R068", "S20-R070", "S21-R002", "S21-R009", "S21-R027", "S22-R001", "S22-R002", "S22-R003", "S22-R004", "S22-R005", "S22-R006", "S22-R007", "S22-R008", "S22-R009", "S22-R010", "S22-R012", "S22-R013", "S22-R014", "S22-R015", "S22-R016", "S22-R017", "S22-R024", "S22-R026", "S22-R028", "S22-R042", "S22-R043", "S22-R050", "S23-R001", "S23-R002", "S23-R003", "S23-R004", "S23-R005", "S23-R006", "S23-R016", "S23-R017", "S23-R019", "S23-R020", "S23-R021", "S23-R022", "S23-R023", "S23-R025", "S23-R026", "S23-R073", "S24-R021", "S24-R022", "S24-R027", "S25-R007", "S25-R009", "S25-R013", "S25-R024", "S25-R026", "S25-R027", "S26-R008", "S26-R020", "S26-R025", "S26-R033", "S26-R034", "S26-R035", "S26-R037", "S26-R038", "S26-R039", "S26-R040", "S26-R041", "S26-R042", "S26-R044", "S26-R045", "S28-R017", "S28-R019", "S28-R020", "S28-R021", "S28-R022", "S28-R023", "S28-R030", "S28-R031", "S28-R034", "S28-R036", "S29-R001", "S29-R002", "S29-R003", "S29-R004", "S29-R005", "S29-R006", "S29-R007", "S29-R008", "S29-R009", "S29-R010", "S29-R011", "S29-R012", "S29-R013", "S29-R014", "S29-R019", "S29-R020", "S29-R021", "S29-R022", "S29-R023", "S29-R024", "S29-R025", "S31-R001", "S31-R016", "S31-R017", "S31-R045", "S31-R046"],
   );
   for (const row of advanced) {
     assert.equal(row.result, "MERGED", `${row.id} advanced result`);
@@ -335,7 +351,7 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
   const testsBacked = advanced.filter((row: any) => row.testIds.length > 0);
   assert.deepEqual(
     testsBacked.map((row: any) => row.id),
-    ["S12-R011", "S12-R015", "S12-R016", "S12-R022", "S12-R023", "S12-R026", "S14-R007", "S14-R019", "S14-R020", "S14-R021", "S14-R022", "S14-R024", "S14-R025", "S14-R026", "S14-R028", "S14-R029", "S14-R031", "S14-R032", "S14-R038", "S14-R039", "S14-R041", "S14-R045", "S14-R050", "S14-R052", "S14-R059", "S16-R005", "S16-R006", "S16-R007", "S16-R010", "S16-R011", "S16-R015", "S16-R016", "S16-R017", "S16-R020", "S16-R021", "S16-R022", "S16-R023", "S16-R024", "S16-R026", "S16-R028", "S16-R038", "S16-R041", "S16-R043", "S18-R029", "S18-R072", "S19-R025", "S19-R031", "S19-R035", "S19-R036", "S20-R037", "S20-R039", "S20-R040", "S20-R041", "S20-R042", "S20-R043", "S20-R045", "S20-R046", "S20-R047", "S20-R048", "S20-R049", "S20-R050", "S21-R002", "S21-R009", "S21-R027", "S22-R012", "S22-R013", "S22-R014", "S22-R015", "S22-R016", "S22-R017", "S22-R024", "S22-R026", "S22-R028", "S22-R050", "S23-R016", "S23-R017", "S23-R019", "S23-R020", "S23-R021", "S23-R022", "S23-R023", "S23-R025", "S23-R026", "S23-R073", "S24-R021", "S24-R022", "S24-R027", "S25-R007", "S25-R013", "S25-R026", "S25-R027", "S26-R008", "S26-R020", "S26-R037", "S26-R038", "S26-R042", "S26-R044", "S26-R045", "S28-R017", "S28-R019", "S28-R020", "S28-R021", "S28-R022", "S28-R023", "S28-R030", "S28-R031", "S28-R034", "S28-R036", "S31-R001", "S31-R016", "S31-R017", "S31-R045", "S31-R046"],
+    ["S07-R001", "S07-R004", "S07-R005", "S07-R009", "S07-R010", "S07-R011", "S07-R012", "S07-R013", "S07-R014", "S07-R020", "S07-R023", "S12-R011", "S12-R015", "S12-R016", "S12-R022", "S12-R023", "S12-R026", "S14-R007", "S14-R019", "S14-R020", "S14-R021", "S14-R022", "S14-R024", "S14-R025", "S14-R026", "S14-R028", "S14-R029", "S14-R031", "S14-R032", "S14-R038", "S14-R039", "S14-R041", "S14-R045", "S14-R050", "S14-R052", "S14-R059", "S16-R005", "S16-R006", "S16-R007", "S16-R010", "S16-R011", "S16-R015", "S16-R016", "S16-R017", "S16-R020", "S16-R021", "S16-R022", "S16-R023", "S16-R024", "S16-R026", "S16-R028", "S16-R038", "S16-R041", "S16-R043", "S18-R029", "S18-R072", "S19-R025", "S19-R031", "S19-R035", "S19-R036", "S20-R037", "S20-R039", "S20-R040", "S20-R041", "S20-R042", "S20-R043", "S20-R045", "S20-R046", "S20-R047", "S20-R048", "S20-R049", "S20-R050", "S21-R002", "S21-R009", "S21-R027", "S22-R012", "S22-R013", "S22-R014", "S22-R015", "S22-R016", "S22-R017", "S22-R024", "S22-R026", "S22-R028", "S22-R050", "S23-R016", "S23-R017", "S23-R019", "S23-R020", "S23-R021", "S23-R022", "S23-R023", "S23-R025", "S23-R026", "S23-R073", "S24-R021", "S24-R022", "S24-R027", "S25-R007", "S25-R013", "S25-R026", "S25-R027", "S26-R008", "S26-R020", "S26-R037", "S26-R038", "S26-R042", "S26-R044", "S26-R045", "S28-R017", "S28-R019", "S28-R020", "S28-R021", "S28-R022", "S28-R023", "S28-R030", "S28-R031", "S28-R034", "S28-R036", "S31-R001", "S31-R016", "S31-R017", "S31-R045", "S31-R046"],
   );
   for (const row of testsBacked) {
     let expectedEvidenceUri = "_docs/closure-32/PROGRESS_LEDGER_2026-12-17.md";
@@ -367,6 +383,7 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
       };
       expectedEvidenceUri = s23Evidence[row.id];
     }
+    else if (row.section === "S07") expectedEvidenceUri = "_docs/closure-32/CLOSURE32_STATUS.md";
     else if (row.section === "S12") expectedEvidenceUri = "_docs/closure-32/CLOSURE32_STATUS.md";
     else if (row.section === "S31") {
       const s31Evidence: Record<string, string> = {
@@ -409,6 +426,26 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
     "S12-R026": { pr: "119", sha: "2e421d453a2a65cf980089ef13004145e7bdac94", testIds: ["apps/api/test/growth-analytics.int.spec.ts"] },
   };
   for (const [id, expected] of Object.entries(s12Expected)) {
+    const row = advanced.find((candidate: any) => candidate.id === id);
+    assert.ok(row, `${id} advanced`);
+    assert.equal(row.pr, expected.pr, `${id} pr`);
+    assert.equal(row.sha, expected.sha, `${id} sha`);
+    assert.deepEqual(row.testIds, expected.testIds, `${id} testIds`);
+  }
+  const s07Expected: Record<string, { pr: string; sha: string; testIds: string[] }> = {
+    "S07-R001": { pr: "44", sha: "05f826af82db546ff537fd4e449f7994420a2b4b", testIds: ["apps/dental-api/test/web.e2e.test.ts", "packages/dental-domain/test/domain.test.ts"] },
+    "S07-R004": { pr: "44", sha: "05f826af82db546ff537fd4e449f7994420a2b4b", testIds: ["packages/dental-domain/test/domain.test.ts"] },
+    "S07-R005": { pr: "44", sha: "05f826af82db546ff537fd4e449f7994420a2b4b", testIds: ["apps/dental-api/test/world-class-2.e2e.test.ts"] },
+    "S07-R009": { pr: "44", sha: "05f826af82db546ff537fd4e449f7994420a2b4b", testIds: ["apps/dental-api/test/scheduling-invariants.e2e.test.ts", "apps/dental-api/test/practice.e2e.test.ts", "apps/dental-api/test/web.e2e.test.ts"] },
+    "S07-R010": { pr: "44", sha: "05f826af82db546ff537fd4e449f7994420a2b4b", testIds: ["apps/dental-api/test/scheduling-invariants.e2e.test.ts", "apps/dental-api/test/practice.e2e.test.ts"] },
+    "S07-R011": { pr: "44", sha: "05f826af82db546ff537fd4e449f7994420a2b4b", testIds: ["apps/dental-api/test/http.e2e.test.ts", "packages/dental-domain/test/domain.test.ts", "packages/dental-domain/test/world-class.test.ts"] },
+    "S07-R012": { pr: "44", sha: "05f826af82db546ff537fd4e449f7994420a2b4b", testIds: ["apps/dental-api/test/http.e2e.test.ts", "packages/dental-domain/test/domain.test.ts"] },
+    "S07-R013": { pr: "44", sha: "05f826af82db546ff537fd4e449f7994420a2b4b", testIds: ["apps/dental-api/test/v42-commercial.e2e.test.ts"] },
+    "S07-R014": { pr: "44", sha: "05f826af82db546ff537fd4e449f7994420a2b4b", testIds: ["apps/dental-api/test/v42-commercial.e2e.test.ts", "apps/dental-api/test/fi.e2e.test.ts"] },
+    "S07-R020": { pr: "41", sha: "f7e83e07f7bf02a5b74b8a2fcbb1a431e9335489", testIds: ["apps/dental-api/test/photo-consent.e2e.test.ts"] },
+    "S07-R023": { pr: "44", sha: "05f826af82db546ff537fd4e449f7994420a2b4b", testIds: ["apps/dental-api/test/k1-staged-quotation.e2e.test.ts", "packages/dental-domain/test/v5-staged-plan.test.ts", "packages/dental-domain/test/enterprise-staged-quotation.domain.test.ts"] },
+  };
+  for (const [id, expected] of Object.entries(s07Expected)) {
     const row = advanced.find((candidate: any) => candidate.id === id);
     assert.ok(row, `${id} advanced`);
     assert.equal(row.pr, expected.pr, `${id} pr`);
@@ -752,7 +789,8 @@ test("closure32 S31: CLI emits markdown by default and parseable JSON with --jso
   assert.ok(md.stdout.includes("Verification claimed:** **no**"));
   assert.ok(md.stdout.includes("NOT_YET_MEASURED"));
   assert.ok(md.stdout.includes("1,716"));
-  assert.ok(md.stdout.includes("NOT_STARTED: 1,920 · MERGED: 181"));
+  assert.ok(md.stdout.includes("NOT_STARTED: 1,909 · MERGED: 192"));
+  assert.ok(md.stdout.includes("| S07 | DENTAL AS A SPECIALTY | 41 | NOT_STARTED: 30 · MERGED: 11 |"));
   assert.ok(md.stdout.includes("| S14 | KIORLY PAY, SUBSCRIPTIONS AND TOP-UP | 88 | NOT_STARTED: 69 · MERGED: 19 |"));
   assert.ok(md.stdout.includes("| S28 | DEFENSIBLE CONNECTED CARE | 45 | NOT_STARTED: 35 · MERGED: 10 |"));
   assert.ok(md.stdout.includes("| S23 | PRICING, PACKAGES AND UNIT ECONOMICS | 74 | NOT_STARTED: 58 · MERGED: 16 |"));
@@ -861,7 +899,8 @@ test("closure32 S31: committed snapshot is generator output, in sync, and claims
   assert.ok(snapshot.includes("Verification claimed:** **no**"));
   assert.ok(snapshot.includes("S31 row states as recorded: NOT_STARTED: 43, MERGED: 5. The scorecard changes no manifest row."));
   assert.ok(snapshot.includes("All 13 fields of every metric record are pending (NOT_YET_MEASURED)"));
-  assert.ok(snapshot.includes("NOT_STARTED: 1,920 · MERGED: 181"));
+  assert.ok(snapshot.includes("NOT_STARTED: 1,909 · MERGED: 192"));
+  assert.ok(snapshot.includes("| S07 | DENTAL AS A SPECIALTY | 41 | NOT_STARTED: 30 · MERGED: 11 |"));
   assert.ok(snapshot.includes("| S14 | KIORLY PAY, SUBSCRIPTIONS AND TOP-UP | 88 | NOT_STARTED: 69 · MERGED: 19 |"));
   assert.ok(snapshot.includes("| S28 | DEFENSIBLE CONNECTED CARE | 45 | NOT_STARTED: 35 · MERGED: 10 |"));
   assert.ok(snapshot.includes("| S23 | PRICING, PACKAGES AND UNIT ECONOMICS | 74 | NOT_STARTED: 58 · MERGED: 16 |"));
@@ -876,9 +915,9 @@ test("closure32 S31: committed snapshot is generator output, in sync, and claims
   assert.ok(snapshot.includes("| S22 | SECURITY, PRIVACY AND RECOVERY | 55 | NOT_STARTED: 33 · MERGED: 22 |"));
   assert.ok(snapshot.includes("| S26 | ENGINEERING GOVERNANCE FOR MULTIPLE AGENTS | 56 | NOT_STARTED: 42 · MERGED: 14 |"));
   assert.ok(snapshot.includes("| S29 | STOP AND DEFER RULES | 28 | NOT_STARTED: 7 · MERGED: 21 |"));
-  assert.ok(snapshot.includes("| **All manifest rows** | | **2,101** | NOT_STARTED: 1,920 · MERGED: 181 |"));
-  assert.ok(snapshot.includes("| **All 32 sections** | | **1,716** | NOT_STARTED: 1,535 · MERGED: 181 |"));
-  assert.ok(snapshot.includes("Sections with manifest status `NOT_STARTED`: 17/32"));
+  assert.ok(snapshot.includes("| **All manifest rows** | | **2,101** | NOT_STARTED: 1,909 · MERGED: 192 |"));
+  assert.ok(snapshot.includes("| **All 32 sections** | | **1,716** | NOT_STARTED: 1,524 · MERGED: 192 |"));
+  assert.ok(snapshot.includes("Sections with manifest status `NOT_STARTED`: 16/32"));
   assert.ok(snapshot.includes("Overall gate status: **BLOCKED**"));
   assert.ok(snapshot.includes("Release ready (all gates PASS): **no**"));
   assert.ok(snapshot.includes("No field target has a measured value."));
