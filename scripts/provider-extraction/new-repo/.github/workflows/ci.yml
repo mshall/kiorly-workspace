@@ -1,0 +1,98 @@
+# kiorly-provider-services CI. FREE-ONLY design: ubuntu-latest runners only (macOS/Windows multipliers are paid-minute traps), no larger runners, no paid actions.
+# Private repo on GitHub Free: included Actions minutes are a shared monthly pool (published limit 2,000 min/month for the personal account across ALL its private repos;
+# UNVERIFIED for this account: the billing API needs the `user` scope which the CLI token does not carry). Budget rule: a PR run must stay under ~8 runner minutes.
+# Required check name: ci-required (fail closed). Free plan private repos cannot enforce it server-side (no branch protection/rulesets): it is a coordinator-checked gate, see RUNBOOK 3.
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}   # same PR + same workflow only; main runs are never cancelled
+permissions: { contents: read }
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs: { scope: "${{ steps.sel.outputs.scope }}", integration: "${{ steps.sel.outputs.integration }}", widget: "${{ steps.sel.outputs.widget }}" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { fetch-depth: 0 }
+      - id: sel
+        run: |
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            git diff --name-only "origin/${{ github.base_ref }}...HEAD" | node .github/ci/changed-areas.mjs --github-output "$GITHUB_OUTPUT"
+          else echo -e "scope=full\nintegration=true\nwidget=true" >> "$GITHUB_OUTPUT"; fi
+  static:                       # always on: boundary ratchet, cross-repo manifest check, naming, lockfile pins
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with: { node-version: 26, cache: npm }
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run lint:boundaries -w apps/api            # R1-R6 on this repo
+      - run: node scripts/cross-repo-check.mjs --self-test  # rule fixtures must fail as designed
+      - run: node scripts/cross-repo-check.mjs --marketplace "$MARKETPLACE_CHECKOUT" --provider . --manifest extraction-manifest.json
+        if: ${{ vars.MARKETPLACE_CHECKOUT_ENABLED == 'true' }}   # needs a read-only checkout of the marketplace repo (public); see RUNBOOK 4
+      - run: node -e "const l=require('./package-lock.json');const bad=Object.entries(l.packages).filter(([k,v])=>v.resolved&&/^git\\+|github:|\\.\\.\\//.test(v.resolved));if(bad.length){console.error('unpinned/sibling deps',bad.slice(0,5));process.exit(1)}"
+  api:                          # always on: typecheck + unit (no database)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with: { node-version: 26, cache: npm }
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run typecheck -w apps/api
+      - run: npm run test:unit -w apps/api
+  integration:                  # selected on PRs, always on main; one shard on PRs, two on main
+    needs: [changes]
+    if: ${{ needs.changes.outputs.integration == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy: { fail-fast: false, matrix: { shard: [1, 2] } }
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: postgres }
+        ports: ["5433:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env: { DATABASE_URL: "postgresql://postgres:postgres@127.0.0.1:5433/provider_test?schema=public" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with: { node-version: 26, cache: npm }
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run test:integration -w apps/api -- --shard=${{ matrix.shard }}/2
+        if: ${{ github.event_name != 'pull_request' || matrix.shard == 1 }}   # PR: shard 1 of the SELECTED scope only; full scope on main (budget rule)
+  widget:
+    needs: [changes]
+    if: ${{ needs.changes.outputs.widget == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with: { node-version: 26, cache: npm }
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run typecheck -w apps/widget --if-present && npm test -w apps/widget --if-present
+  ci-required:                  # the ONE aggregate. Always evaluated. A skipped job is acceptable only when `changes` did not select it.
+    needs: [changes, static, api, integration, widget]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      NEEDS: ${{ toJSON(needs) }}
+      SEL_INTEGRATION: ${{ needs.changes.outputs.integration }}
+      SEL_WIDGET: ${{ needs.changes.outputs.widget }}
+      EVENT: ${{ github.event_name }}
+    steps:
+      - run: |
+          set -uo pipefail; bad=0
+          res() { printf '%s' "$NEEDS" | jq -r --arg j "$1" '.[$j].result'; }
+          for j in changes static api; do r="$(res $j)"; echo "$j: $r"; [ "$r" = success ] || { echo "::error::$j is $r"; bad=1; }; done
+          sel() { r="$(res $1)"; echo "$1: $r (selected=$2)"; if [ "$2" = true ]; then [ "$r" = success ] || { echo "::error::$1 selected but $r"; bad=1; }; else [ "$r" = skipped ] || { echo "::error::$1 not selected but $r"; bad=1; }; fi; }
+          sel integration "$SEL_INTEGRATION"; sel widget "$SEL_WIDGET"
+          if [ "$EVENT" != pull_request ] && { [ "$SEL_INTEGRATION" != true ] || [ "$SEL_WIDGET" != true ]; }; then echo "::error::main must select everything"; bad=1; fi
+          exit $bad
