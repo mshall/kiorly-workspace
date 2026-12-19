@@ -1,0 +1,124 @@
+{
+  "section": "S10",
+  "worker": "W350",
+  "sectionTitle": "NURSING AND HOME CARE",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S10-R001",
+      "gap": "Unchanged: availability is a stored ClinicianAvailabilityTemplate.weekJson written/read only as a versioned row (fs01-scheduling.integration.test.ts:37-42; visit-plans reads a seeded template; quick-setup-nurse e2e is not in the recorded golden flow); no recorded test displays the stored window set on the scheduling calendar or reads it back after refresh and from a second authorized session, and none of the 177 new clinic commits touches the nurse/scheduling/web-nurse trees."
+    },
+    {
+      "id": "S10-R002",
+      "gap": "Unchanged: territory remains per-nurse district string lists (ClinicianHomeSettings.coverageDistrictIds, ShiftOffer.zone, agency roster zones); there is no service-territory record assigned to a branch, and no test defines, persists and reads back a territory filtering both scheduling and search (only OUT_OF_COVERAGE/zone filtering and slot listing exist)."
+    },
+    {
+      "id": "S10-R004",
+      "gap": "Unchanged: NurseRosterProfile.skills/languages are stored and listed but informational; no approved-skill registry and no assignment/replacement/scheduling logic accepts only a nurse whose approved list contains the required skill (dispatch guard is profession + VERIFIED credential + coverage; replacement-suggest uses fixed qualifications); no skill-based refusal test. Marketplace nurse.replacement_suggestions is only a new flag-catalogue key."
+    },
+    {
+      "id": "S10-R005",
+      "gap": "Unchanged: dailyVisitCap (1..50) on ClinicianHomeSettings is a per-day cap used by HOME_VISIT_DAILY_CAP_REACHED, filterHomeSlots and suggest; no per-shift capacity, no usage field/surface displayed to coordinators, and no recorded test refuses or warns an assignment over the cap with usage shown."
+    },
+    {
+      "id": "S10-R006",
+      "gap": "Unchanged: HOME appointment types store bufferBeforeMin/bufferAfterMin (default 30/30) and appointment conflict rules use buffers, but home-visit capacity still passes defaultBuffers {0,0}; the route returns travelMinutesFromPrevious asserted only as a number; no recorded test applies a configured travel buffer between consecutive synthetic visits at different locations and shows it in the itinerary."
+    },
+    {
+      "id": "S10-R008",
+      "gap": "Unchanged: PatientServicePackage/consumePackage is still reachable only through the manual billing route/tests, with no automatic consumption or reconciliation when a delivered care-plan visit is completed or signed and no patient-view package-balance test tied to delivered visits. New clinic Passport v2 g3 packages ledger (PR #320 142fa2af, flag clinic.passport_v2_commerce_v1 launch-locked OFF) has only explicit staff hold/redeem/refund endpoints and no hook in home-visits/nurse, so it is not a home-care delivery package."
+    },
+    {
+      "id": "S10-R009",
+      "gap": "Unchanged: only a read-only route proposal (cheapest insertion, ESTIMATED travel, explicitly nothing is moved) and the read-only route view exist; ShiftBooking binds one patient; no persisted multi-stop shift/route with ordered stops, times and locations and no overlap test for a multi-stop shift."
+    },
+    {
+      "id": "S10-R010",
+      "gap": "Unchanged: ShiftBooking stores one patient and ShiftService books/checks in and out/handover; a shift has no assigned-visit collection, no recorded test reads a shift back with assigned visits, and ShiftService.list remains untested."
+    },
+    {
+      "id": "S10-R012",
+      "gap": "Unchanged: decline exists only for an agency declining a Kiorly care-plan request, and shift offers can only expire/cancel; there is no nurse-side rejection of an offered or assigned visit with a persisted reason returning the visit to scheduling for another eligible nurse, and no test."
+    },
+    {
+      "id": "S10-R013",
+      "gap": "Unchanged: CANCELLED/NO_SHOW states, appointment-cancel sync and care-plan pause/end cancellation exist plus read-only replacement proposals; there is no defined recovery state or workflow (automatic reassign/notify/refund as applicable) and no recorded test of persisted recovery history with no orphaned assignment."
+    },
+    {
+      "id": "S10-R014",
+      "gap": "Unchanged: atomic assign transfers to an eligible replacement and the former nurse is refused, with home_visit.assigned audit rows; no handoff record (tasks, notes, acknowledgement or handover to the replacement) is written on replacement and no test asserts one, so the acceptance handoff element is unmet. Marketplace nurse.replacement_suggestions is a catalogue key only."
+    },
+    {
+      "id": "S10-R016",
+      "gap": "Unchanged: VisitVerification stores CODE/SIGNATURE proof with coarse positions and a purge, but the model carries no consent/retention metadata attached to proof records and no recorded test asserts a completed visit collects no continuous tracking data (absence-of-code only; no native client audit)."
+    },
+    {
+      "id": "S10-R017",
+      "gap": "Unchanged: VisitRecord save/draft/sign/amend and replay are tested, but getOrCreate/update/sign remain restricted to the assigned nurse and no recorded test reads the saved draft back from a second authorized session (manager-visible amend.history covers signed amendments only). New D-47 VISIT_SUMMARY record-share outbox and D-51 report export do not expose nurse drafts."
+    },
+    {
+      "id": "S10-R018",
+      "gap": "Unchanged: shift checkOut stores free-text handoverNote plus handoverToNurseId and handoverFor reads them; handover carries no tasks, has no recipient-only visibility/authorization test and no acknowledgement."
+    },
+    {
+      "id": "S10-R019",
+      "gap": "Unchanged: HomeSafetyAlert has kind/status/timestamps (deliveredAt, acknowledgedAt, resolvedAt, escalatedAt) but no severity or owner/assignee column; recorded tests only exercise delivery/escalation (hv01) and never call acknowledge or resolve, so persisted acknowledgement/closure with severity and owner is unproven. HomeSafetyAlert is unchanged since bee12e70."
+    },
+    {
+      "id": "S10-R020",
+      "gap": "Unchanged: only the generic Clinic Expense model exists; grep of apps/api/src/nurse, home-visits and enterprise finds no expense capture, visit-linked travel expense or receipt field, and no persistence/reconciliation test. New marketplace patient-expenses (PR #392 1f64d4d1) is a private patient-entered ledger explicitly never visible to a provider, not a visit-linked provider expense."
+    },
+    {
+      "id": "S10-R021",
+      "gap": "Unchanged: buildCompletedVisitBill/reconcileTravelCost/assertSingleBillPerAppointment (nursing-visit-billing.core.ts) is imported only by its two enterprise tests; there is no production route/service/persistence of transport amounts, the mandatory-scenario calls the flat branch that echoes the surcharge (cannot fail) and posts revenue manually, and no independent fixture total or ledger exists."
+    },
+    {
+      "id": "S10-R022",
+      "gap": "Unchanged: visit feedback (patient/staff NPS, no reviewer) and ClinicalIncident (reviewer/notes, no score) remain separate records; there is no single visit quality-review record carrying reviewer, score and notes and no recorded test asserting a quality review leaves the visit payable event unchanged."
+    },
+    {
+      "id": "S10-R025",
+      "gap": "Unchanged absence-of-code only: geostamps are created only on lifecycle transitions/SOS and the route planner is read-only, but no recorded test runs an off-duty synthetic nurse mobile session emitting no location events or a location audit showing no off-duty capture; the clinic repo has no native mobile app and none of the new commits adds mobile client code."
+    },
+    {
+      "id": "S10-R026",
+      "gap": "Unchanged: expired/missing credentials are excluded from replacement proposals and nightly expiry transitions exist, but no recorded test sets an EXPIRED nurse credential and asserts assignment is blocked with a clear reason and cannot be bypassed; effectiveVerificationStatus checks status/profession, not nextReverifyAt at request time. New marketplace credential-expiry triggers concern provider application follow-up, not clinic nurse assignment."
+    },
+    {
+      "id": "S10-R028",
+      "gap": "Unchanged: nurse-operations flags late visits and a dispatcher can manually reassign; the route planner only estimates travel; no simulated travel-delay test updates/flags downstream visits or notifies per rule, and none of the new marketplace/clinic additions adds delayed-travel propagation."
+    },
+    {
+      "id": "S10-R030",
+      "gap": "Unchanged: NO_SHOW exists only as appointment-status sync into the visit and report/operations buckets; no dedicated nurse no-show scenario test transitions a visit to a defined recovery state with notification/reassignment options and persisted history."
+    },
+    {
+      "id": "S10-R031",
+      "gap": "Unchanged: HomeVisitState and services have no PATIENT_UNAVAILABLE or attempt-outcome disposition; the nearest are NO_ANSWER safety escalation, unsafe abort and geostamped lifecycle; no explicit nurse-recorded unavailable-patient outcome, status/payability rule or history test exists."
+    },
+    {
+      "id": "S10-R032",
+      "gap": "Unchanged: offline replay idempotency is tested for field events/records, but no recorded test simulates connection loss and verifies the nurse queue shows sync state honestly in the UI; the web offline-today page is a read-only cached view, the clinic repo has no native mobile app, and no new client sync-state work was merged."
+    },
+    {
+      "id": "S10-R034",
+      "gap": "Unchanged: unsafe abort/SOS/undeliverable alerts, offline replay and draft amendments exist, but no generic mid-visit interruption test shows resume across check-in/out and documentation with no duplicate payable event and no data loss; unsafe abort ends the visit. The new clinic INTERRUPTED outcome (Passport v2 g3) is a receipt print-job state, not a visit."
+    },
+    {
+      "id": "S10-R035",
+      "gap": "Unchanged: k1/e28 duplicate field-event tests do not assert the original result is returned (callers ignore it) and do not assert exactly one payable event for the duplicate visit event; replayed:true is asserted only for visit-record/vitals/sign writes and no independent oracle exists."
+    },
+    {
+      "id": "S10-R037",
+      "gap": "Unchanged: shift handoff stores only free-text handoverNote plus handoverToNurseId; it records no tasks or acknowledgement, is not a dedicated audited handoff record and has no negative-authorization or audit-history test."
+    },
+    {
+      "id": "S10-R038",
+      "gap": "Unchanged: atomic consumePackage is manual billing only; no automatic decrement/reconciliation ties a completed delivered care-plan visit to the package balance, and no test compares opening minus consumed plus adjustments shown in patient view and statement for a home-care package. Passport v2 g3 units are manually redeemed via staff API (flag OFF), not consumed by a delivered visit."
+    },
+    {
+      "id": "S10-R039",
+      "gap": "Unchanged: buildCompletedVisitBill/assertSingleBillPerAppointment is test-only; the mandatory scenario posts its single revenue row directly by test; no persisted production path calls the core and no test covers duplicate syncs, retries, reassignment or interruption yielding exactly one payable event reconciled to an independent oracle. New marketplace D-61/D-62 billing kernels and commission pricing operate on subscription/marketplace COMPLETED_PAID events, not the clinic home-visit payable path."
+    }
+  ]
+}

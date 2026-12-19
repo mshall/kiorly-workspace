@@ -1,0 +1,128 @@
+{
+  "section": "S07",
+  "worker": "W349",
+  "sectionTitle": "DENTAL AS A SPECIALTY",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S07-R002",
+      "gap": "Unchanged at dental main 05f826af: perio grid exists with aria/keyboard table but no executed test shows the populated grid is axe-clean or keyboard/screen-reader operable, and there is no separate text/table alternative beyond the grid itself."
+    },
+    {
+      "id": "S07-R003",
+      "gap": "Unchanged: chart.js loads only the latest exam and compares the last two; selecting a tooth does not show its state history across prior exams/dates."
+    },
+    {
+      "id": "S07-R006",
+      "gap": "Unchanged: draftPlan({supersedes}) yields version+1 and supersedesPlanId, but versions carry no author/timestamp, no DB immutability trigger, and no test asserts an immutable version with number+author+timestamp."
+    },
+    {
+      "id": "S07-R007",
+      "gap": "Unchanged: TreatmentItem.phase gives ordered phases and subtotals but no stage dates on phases or items; phase progress is only derived from item status/sessionsDone."
+    },
+    {
+      "id": "S07-R008",
+      "gap": "Unchanged: completeSession/recordSession only increments per-item counters; no per-session record (date/actor/appointment/service) and no test of performed services recorded per session."
+    },
+    {
+      "id": "S07-R015",
+      "gap": "Unchanged: no persisted plan-level deposit or linked posted ledger entry; the accrual deposit is a derived read mapping only; no deposit-reduces-plan-balance test."
+    },
+    {
+      "id": "S07-R016",
+      "gap": "Unchanged: instalment plan exists only on an ISSUED invoice; no plan-linked schedule test with amounts/due dates/paid-outstanding and partial payments; marketplace V7-E patient-expenses splitInstalments is a manual expense ledger, not dental plan installments."
+    },
+    {
+      "id": "S07-R017",
+      "gap": "Unchanged in dental (no household/responsible-payer plan billing); marketplace Family Health Hub PR #394 adds a marketplace PAYER relation for general care payments only, not billing for a member's dental plan/installments, and it references no plan."
+    },
+    {
+      "id": "S07-R018",
+      "gap": "No dental linked-family-billing privacy model; marketplace Family Health Hub PR #394 tests a marketplace PAYER sees only PAYMENT items and never appointment/document/reminder/insurance (unit + integration), but it covers no dental plan clinical record or media, is flag launch-locked OFF, and dental family billing does not exist."
+    },
+    {
+      "id": "S07-R019",
+      "gap": "Unchanged: only consent template v1 is exercised; no v2/retired retrieval, ConsentRecord has no withdrawnBy actor asserted, and current-valid-version enforcement against a replaced v2 is untested; clinic D-47/passport-consent changes cover record-share/passport grants, not dental treatment-consent versions."
+    },
+    {
+      "id": "S07-R021",
+      "gap": "Unchanged: recalls carry no tooth field; the cancel transition exists but no test marks a recall cancelled."
+    },
+    {
+      "id": "S07-R022",
+      "gap": "Unchanged: caseAcceptance returns accepted/presented/rate only; no rejected-alternative metric, no explicit numerator/denominator/cohort fields, and no drill-down rows/endpoint test."
+    },
+    {
+      "id": "S07-R024",
+      "gap": "Unchanged: separation is established by code reading only (findings in exams vs proposed work in plans; separate export recordTypes); no negative/acceptance or export test asserts proposed work cannot overwrite recorded findings."
+    },
+    {
+      "id": "S07-R025",
+      "gap": "Unchanged: no single versioned patient-facing Passport proposal rendering all listed elements; both dental flags are launch-locked OFF; the new clinic passport-portal staff draft preview is a branded practice page, not a dental plan proposal."
+    },
+    {
+      "id": "S07-R026",
+      "gap": "Unchanged: no Passport proposal render; only plan-item ids/codes/teeth without explicit provenance to the clinician's selection, and no test that only selected services appear."
+    },
+    {
+      "id": "S07-R027",
+      "gap": "Unchanged: no Passport proposal; only the shared patientPlanView groups items by phase ascending."
+    },
+    {
+      "id": "S07-R028",
+      "gap": "Unchanged: no expected-date model on plan items or stages in clinic time zone; patient-home appointments are scheduled appointments, not expected dates."
+    },
+    {
+      "id": "S07-R029",
+      "gap": "Unchanged: patientPlanView/presentation price breakdown exists, but it is not a Passport proposal render and there is no proposal-to-invoice-basis consistency test."
+    },
+    {
+      "id": "S07-R030",
+      "gap": "Unchanged: no inclusion fields on plan, quotation or presentation; only free-text explanation per code."
+    },
+    {
+      "id": "S07-R031",
+      "gap": "Unchanged: remainingMinor exists only in the patient-home plan account summed from invoices; it is not derived from an accept-time proposal or deposit schedule and statement reconciliation is untested; requires dental.patient_app."
+    },
+    {
+      "id": "S07-R032",
+      "gap": "Unchanged: patient-home/proposal returns no installment schedule; instalment plans exist only on issued invoices."
+    },
+    {
+      "id": "S07-R033",
+      "gap": "Unchanged: patient-home returns no consent text/version; patient-accept-plan creates a consent then acceptPlan, but no single proposal presents versioned text and records accept/decline with timestamp+version; clinic passport-consent is grant sharing."
+    },
+    {
+      "id": "S07-R034",
+      "gap": "Unchanged: patient-home returns appointments {id,start,end,state,reason} without branch or clinician and with no explicit not-scheduled state or link to the plan."
+    },
+    {
+      "id": "S07-R035",
+      "gap": "Unchanged: no test asserts a rejected alternative is recorded with rejected status and retained in plan history while the selected option and totals are unaffected."
+    },
+    {
+      "id": "S07-R036",
+      "gap": "Unchanged: no deposit entity linked to a plan/quotation/revision; no test revises a plan after a deposit and checks deposit applied, prior accepted version preserved, remaining amounts/instalments recomputed."
+    },
+    {
+      "id": "S07-R037",
+      "gap": "Unchanged at dental main 05f826af since PR #41: withdrawal audit is only the generic write-op row, no attachment retention rule/test, no photo export path, list/annotate not gated; no new dental commits after #44."
+    },
+    {
+      "id": "S07-R038",
+      "gap": "Unchanged: dueAt is set at draft with no update path; no scenario test asserts a delayed order does not mark the plan item completed while patient and plan views remain consistent."
+    },
+    {
+      "id": "S07-R039",
+      "gap": "Unchanged: linesFromPlan accepts PLANNED items and recorded tests invoice unperformed work; no performed-only invoicing test; sessions are counters only."
+    },
+    {
+      "id": "S07-R040",
+      "gap": "Unchanged: no single end-to-end cancellation test with reason+actor checking scheduling release and deposit/instalment/refund reconciliation without phantom balances; plan cancel takes no reason."
+    },
+    {
+      "id": "S07-R041",
+      "gap": "Unchanged: no cross-surface reconciliation check/test comparing chart history, material inventory/consumption, remaining plan, patient Passport view and statement; reconcile.e2e is payout/bank reconciliation."
+    }
+  ]
+}

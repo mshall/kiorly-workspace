@@ -1,0 +1,152 @@
+{
+  "section": "S17",
+  "worker": "W344",
+  "sectionTitle": "DIGITAL TWIN WITH MEASURABLE UTILITY",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S17-R001",
+      "gap": "No written justification naming verified job/persona/baseline task outcome with evidence; new founder backlog maps S17 only to D-66 (TEST-only synthetic Passport activity, no code unlocked); S29 SE-03 still a proposed freeze listing the missing utility study; no S17 deliverable."
+    },
+    {
+      "id": "S17-R002",
+      "gap": "Clinic snapshot still marks labs/imaging/procedures/dental/nursing/appointments unavailable and links:[]; only clinician-confirmed problem/operation marks link to a structure; engine region-records.ts remains unwired; clinic production twin files unchanged (f3f934d1 is a test-fixture seed only)."
+    },
+    {
+      "id": "S17-R003",
+      "gap": "Operations appear in the flat timeline and can be confirmed to an anatomy, but procedures capability is unavailable and no product test shows selecting a linked region resolving prior procedures traceable to source; engine region-records unwired."
+    },
+    {
+      "id": "S17-R004",
+      "gap": "No reports capability in the Twin snapshot; DOCUMENT timeline entries are text-only and not CONFIRMABLE; studies:[]; no region-to-report resolution or test merged."
+    },
+    {
+      "id": "S17-R005",
+      "gap": "imaging unavailable, studies:[]; record list renders no image; controller exposes only GET marks, POST confirmations, DELETE confirmations/:id; no image fetch test or Twin media path."
+    },
+    {
+      "id": "S17-R006",
+      "gap": "Timeline is a flat text list (VISIT/OPERATION/DOCUMENT) in the record list, not linked to any body/dental region; no region-selected filtered timeline test."
+    },
+    {
+      "id": "S17-R007",
+      "gap": "No follow-up capability in the Twin snapshot; service reads only active problems and operations; CONFIRMABLE only active-problem/operation; follow-ups appear only in the patient workspace care tab, not linked to a region."
+    },
+    {
+      "id": "S17-R008",
+      "gap": "appointments unavailable in the snapshot; service reads no appointment; timeline types exclude appointments; no test."
+    },
+    {
+      "id": "S17-R009",
+      "gap": "Record list renders date + source, but no rendered test covers every displayed item; undated items are not explicitly marked unknown; D-66 candidate mapping produced no merged code."
+    },
+    {
+      "id": "S17-R010",
+      "gap": "sourceSystem is always stamped Kiorly Clinic; no unsourced-item state or test covering all item kinds; D-66 candidate mapping produced no merged code."
+    },
+    {
+      "id": "S17-R011",
+      "gap": "No uncertainty indicator in wired product surfaces; verification/origin exist only in unwired engine types/region-records; status values are not a confidence indicator; no synthetic uncertain-item test."
+    },
+    {
+      "id": "S17-R012",
+      "gap": "Only partial missing-source text (Some records could not be loaded.); no declared freshness threshold or stale state rendered in any Twin view and no synthetic stale-item test; engine staleEvidence unwired."
+    },
+    {
+      "id": "S17-R013",
+      "gap": "Only anatomy Confirm/Withdraw location (overlay, not record correction); engine Correction history unwired; no displayed item exposes a correction link/action to a correction workflow and no test."
+    },
+    {
+      "id": "S17-R014",
+      "gap": "Controls exist (notDiagnostic:true, clinic snapshot never invents anatomy, narrator refusal) but no merged product-level test exercises a synthetic ambiguous region producing no diagnostic label; engine checks are library/demo-level and clinic snapshot tests skip without the private engine; no twin test changed."
+    },
+    {
+      "id": "S17-R015",
+      "gap": "Engine demo-fixture check and clinic snapshot unit tests only; no product-view synthetic patient with no verified data rendering explicit missing/unknown rather than healthy; clinic list can show No records. without an unknown state."
+    },
+    {
+      "id": "S17-R016",
+      "gap": "No Twin media endpoint or fetch path exists (controller only marks/confirmations); engine consent composition unwired; new D-51 export-control and D-69 diagnostics work concern exports/wallet sharing, not Twin media; allowed-vs-revoked media assertion remains unproven."
+    },
+    {
+      "id": "S17-R017",
+      "gap": "Engine browser-demo keyboard camera/list checks and native clinic controls only; no keyboard-only walkthrough of every Twin control and linked region with visible focus; READINESS gate 4 / matrix 12.10 still record no manual keyboard review."
+    },
+    {
+      "id": "S17-R018",
+      "gap": "Only automated axe rules on the engine demo (HT_AXE, not a conformance claim) and a few role attributes; no accessibility-tree snapshot for a synthetic record and no manual screen-reader review."
+    },
+    {
+      "id": "S17-R019",
+      "gap": "Text record-list fallback exists, but no throttled low-bandwidth synthetic profile run/test shows it loads and presents the data; clinic page still statically imports engine CSS/GLB; no mid-range phone measurement."
+    },
+    {
+      "id": "S17-R020",
+      "gap": "Engine browser suite opens contexts with reducedMotion:reduce and demo checks only; no product-level synthetic capture asserting Twin transitions/animations are disabled or reduced while content stays usable."
+    },
+    {
+      "id": "S17-R021",
+      "gap": "Clinic page still defaults to 3D whenever WebGL2 is available (list: !webGl) and statically imports the engine + GLB; no test shows the initial route downloads no 3D assets and content stays complete if 3D is never requested."
+    },
+    {
+      "id": "S17-R022",
+      "gap": "Engine demo stubs getContext(webgl2) to null on the layer explorer only; no synthetic product-view run with GPU unavailable showing text fallback completing content viewing with no uncaught exception/blank state; CI still runs Chromium with GPU flags."
+    },
+    {
+      "id": "S17-R023",
+      "gap": "Engine demo checks context-loss recovery and asset-load error/Retry only; no product-route test showing fallback to the text view after creation failure or context loss with a clear error state."
+    },
+    {
+      "id": "S17-R024",
+      "gap": "Only the desktop Chromium 20-remount heap benchmark (10-12 MB, Apple M5 Pro); no simulated memory-pressure device profile showing Twin skipping/abandoning 3D while text stays usable."
+    },
+    {
+      "id": "S17-R025",
+      "gap": "Engine context-holder unit tests and clinic marksFor dropping mismatched tenant/patient responses only; no product test of session expiry mid-view showing stale data/permissions stop, re-auth or safe error, and no protected data without refresh."
+    },
+    {
+      "id": "S17-R026",
+      "gap": "Clinic integration test covers per-call consent check and withdrawal between calls; f3f934d1 only updates its Employee fixture seed. Still no mid-view UI/refresh synthetic test showing withdrawn consent removes displayed protected content and denies subsequent data and media fetches; GOVERNANCE on-screen residual stands; no media path."
+    },
+    {
+      "id": "S17-R027",
+      "gap": "Engine demo failed-asset-load error + Retry check only; no synthetic product run for a missing 3D/media asset with clear missing-asset state while rest stays usable; no media rendering exists."
+    },
+    {
+      "id": "S17-R028",
+      "gap": "Engine Arabic RTL demo check and clinic dir=rtl for ar only; no verified synthetic Arabic capture for the product Twin and no full RTL review of controls/text/layout; READINESS Arabic wording unreviewed."
+    },
+    {
+      "id": "S17-R029",
+      "gap": "Twin route remains build-gated and stub returns null/empty, but no synthetic test runs search-select-slot-confirm with the Twin viewer disabled or failed; new marketplace fee/credit/booking work does not exercise the Twin viewer."
+    },
+    {
+      "id": "S17-R030",
+      "gap": "Results routes exist independently of the viewer, but no synthetic test shows core result retrieval/viewing completes with the Twin viewer disabled or failed; READINESS gate 5 still lists the product loop as not wired/tested."
+    },
+    {
+      "id": "S17-R031",
+      "gap": "No Twin-vs-text-baseline task-completion measurement with matching script, population and denominator; engine onMetric still not forwarded; new D-65 active-usage and D-71 customer-health definitions are generic adoption/customer-success metrics with no Twin arm or report."
+    },
+    {
+      "id": "S17-R032",
+      "gap": "No repeat-use comparison with declared definition/window for Twin vs text baseline; D-65 defines per-vertical active usage (7/30/90-day windows) for adoption/customer-success only, mentions no Twin arm and produces no comparison report or labelled INSUFFICIENT_DATA."
+    },
+    {
+      "id": "S17-R033",
+      "gap": "Only engine demo desktop-Chromium benchmarks (60 fps, pick p50 3.4 ms, heap 10-12 MB, Apple M5 Pro), explicitly no mid-range phone measurement/no real network; no baseline arm or product load-impact comparison; D-65/D-71 add no load measurement."
+    },
+    {
+      "id": "S17-R034",
+      "gap": "No Twin infrastructure/operational cost figure or comparison with source and period (not even a labelled estimate) in workspace/sibling docs; D-65/D-71/backlog add none; S29 SE-03 still lists cost comparison as missing."
+    },
+    {
+      "id": "S17-R035",
+      "gap": "No measured utility comparison exists to support continuation; READINESS verdict not production ready, gate 4 not passed / gate 5 not started, GOVERNANCE sign-off none; S29 SE-03 still only a proposed freeze; D-66 TEST-only lane adds no measurement and no formal defer/stop decision record exists."
+    },
+    {
+      "id": "S17-R036",
+      "gap": "No new decorative Twin rendering merged in this window (engine tip rename-only d99057af, Marketplace twin files last changed 15 Dec, clinic production twin files last changed 12 Dec, hub commit unrelated), but no closure-scope diff/compliance record proves no new decorative rendering and pre-baseline specialty/layer-explorer/brain/fr-es expansion without utility justification still contradicts Twin work limited to utility-justified items; a proposed freeze is not evidence."
+    }
+  ]
+}

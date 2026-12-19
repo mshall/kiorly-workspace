@@ -1,0 +1,120 @@
+{
+  "section": "S08",
+  "worker": "W351",
+  "sectionTitle": "LABORATORY TRACEABILITY",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S08-R003",
+      "gap": "No new lab code/tests since prior pass (lab main 25f941b: only ci.yml). Specimen (schema.prisma:907) still has no condition field; collection where is only optional free-text CustodyEvent.location and no test asserts who/when/where/condition/status on one specimen."
+    },
+    {
+      "id": "S08-R005",
+      "gap": "Unchanged: TransportManifest/CourierEvent (schema.prisma:1958-2022) carry no arrival-expectation/ETA/expected-delivery field and transport events attach to the manifest rather than directly to an aliquot."
+    },
+    {
+      "id": "S08-R009",
+      "gap": "Unchanged: no per-report quality-review record with reviewer, decision, timestamp and notes before authorization; QcRun/QcBlock are analytical QC and Result stores only tech/medical validators+times; ManagementReview is a management meeting record, not a release-gating review."
+    },
+    {
+      "id": "S08-R012",
+      "gap": "Unchanged: ReportDelivery (schema.prisma:2790) has only SENT/FAILED attempts, no recipient read receipt or acknowledgement timestamp; only CriticalAlert has acknowledgement."
+    },
+    {
+      "id": "S08-R015",
+      "gap": "Unchanged: POST /specimens/:id/label/print (specimens.controller.ts:36, specimens.service.ts:179) takes no body/reason and records only labelsPrinted increment + specimen.label_print audit; the reason-bearing path is the separate relabel exception, not a reprint."
+    },
+    {
+      "id": "S08-R018",
+      "gap": "Unchanged: HomeCollection (schema.prisma:822) has no visit consent field; only NurseCollection stores consentTokenHash for nurse handoff and optional order-level consent channels are not asserted on home booking/confirmation."
+    },
+    {
+      "id": "S08-R019",
+      "gap": "Unchanged: manifests controller (preanalytics.controller.ts:48-55) exposes JSON create/list/get/dispatch/events/receive/cancel/track only; no printable manifest output/template or test, and scanned-item matching is only checked at receipt."
+    },
+    {
+      "id": "S08-R020",
+      "gap": "Unchanged: CustodyEvent (schema.prisma:948) stores one actorId per row plus type/time/location/temperature/note — no from-handler/to-handler transfer pair and no gap detection."
+    },
+    {
+      "id": "S08-R021",
+      "gap": "Unchanged: StockMovement (schema.prisma:2616) lotId links only via refType/refId item:<orderItemId> or rerun:<rerunId> (results.service.ts:179), not to Result/instrument run; no lot-to-affected-results recall query or test."
+    },
+    {
+      "id": "S08-R022",
+      "gap": "Unchanged: ReferralOrder (schema.prisma:3982) has sentAt/acceptedAt/receivedAt/returnedAt/closedAt only — no expected-return date — and no test asserts expected vs actual return."
+    },
+    {
+      "id": "S08-R023",
+      "gap": "Unchanged: classifyTat (modules/business/tat.ts:4) computes elapsed per order item only; no per-stage turnaround clocks and no market-time-zone handling or test."
+    },
+    {
+      "id": "S08-R027",
+      "gap": "Unchanged: PolicyRule/SafetyRuleVersion exist but safety-rule approval flag LAB_SAFETY_RULE_APPROVAL defaults OFF (app-config.ts:74, README:61); no approved-interface/adapter registry and no runtime policy-version recording rejecting unapproved config/interfaces."
+    },
+    {
+      "id": "S08-R028",
+      "gap": "Unchanged: CriticalRule/TAT targets not all governed by approved versioned policy (safety-rule approval OFF) and critical.service.ts:49,137 still falls back to a 30-minute acknowledgement window when no rule exists instead of an explicit needs-configuration state."
+    },
+    {
+      "id": "S08-R029",
+      "gap": "Unchanged: trace data is spread across specimens/custody/labels/reports/amendments/deliveries endpoints (specimens.controller.ts:25-47; release.controller.ts:53-77); no single accession-keyed lookup returns location, handlers, timestamps, delay reason, reprints, versions, signatory and delivery status."
+    },
+    {
+      "id": "S08-R030",
+      "gap": "Unchanged: /storage/locate (preanalytics.controller.ts:34, storage.service.ts) returns only the active storage slot by specimenId/barcode; no current-location read model derived from latest custody/process event with timestamp for in-transit/processing specimens."
+    },
+    {
+      "id": "S08-R033",
+      "gap": "Unchanged: no delayReason field or closed delay-reason record exists in lab schema/src; delayed visits/manifest notes/SLA alerts are not a lookup delay reason or explicit not-recorded state."
+    },
+    {
+      "id": "S08-R034",
+      "gap": "Unchanged: lookup exposes only labelsPrinted counter (Specimen.labelsPrinted) and per-print audit rows without reason; no reason-bearing reprint list with actor/time/reason by accession."
+    },
+    {
+      "id": "S08-R035",
+      "gap": "Unchanged: report versions are read by order id/verification ref (GET /orders/:orderId/reports, release.controller.ts:68) not by permitted accession; no test calls versions-by-accession lookup."
+    },
+    {
+      "id": "S08-R036",
+      "gap": "Unchanged: signatory is stored as ReportVersion.signedBy staff id + signedAt; order reports/amendments listing does not join signer name/role and public verification hides signer; no accession-scoped signatory response test."
+    },
+    {
+      "id": "S08-R037",
+      "gap": "Unchanged: DeliveryStatus enum has only SENT/FAILED with no ACKNOWLEDGED state or acknowledgement timestamp and no amended delivery status; lookup is by report id, not accession."
+    },
+    {
+      "id": "S08-R039",
+      "gap": "Unchanged: no custody handoff-gap detector or not-fully-traceable flag/audit state; manifest MISSING items and delayed visits are not chain-gap flags and no test asserts such a state."
+    },
+    {
+      "id": "S08-R041",
+      "gap": "Unchanged: no late-referral flag/reason on ReferralOrder/ReceivedResult or lab-network tests asserting arrival after expected turnaround still passes review/authorization; no expected-return date exists (R022)."
+    },
+    {
+      "id": "S08-R043",
+      "gap": "Unchanged: corrected-report flow produces amended versions but records neither affected recipients nor correction status (R046/R047 gaps); no explicit amended current-version status test."
+    },
+    {
+      "id": "S08-R044",
+      "gap": "Unchanged: TECHNOLOGIST 403 is thrown by AuthGuard before AuditInterceptor runs, so the denied approval attempt is not audited and no test asserts an audit row for it (release remains blocked)."
+    },
+    {
+      "id": "S08-R046",
+      "gap": "Unchanged: no affected-recipient read model tying v1 recipients to a correction; ReportDelivery rows exist only for channels that used the delivery path (no PRINTED/secure-link recipient rows) and carry no acknowledgement state."
+    },
+    {
+      "id": "S08-R047",
+      "gap": "Unchanged: no explicit correction status (pending/notified/acknowledged/closed) with per-recipient timestamps exists or is queryable from trace lookup; only version supersession and delivery attempt rows exist."
+    },
+    {
+      "id": "S08-R048",
+      "gap": "Unchanged: no seeded synthetic peak-load harness or measured throughput/error-rate artefact; scripts contain no load test and README E50 notes targets are proposals not validated by a load test."
+    },
+    {
+      "id": "S08-R049",
+      "gap": "Unchanged: no chain-wide count oracle reconciling orders/accessions/specimens/aliquots/results/authorizations/releases/deliveries after a throughput run; existing reporting-integrity checks cover revenue/volume totals only."
+    }
+  ]
+}
