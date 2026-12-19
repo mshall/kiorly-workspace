@@ -1,0 +1,41 @@
+{
+  "section": "S22",
+  "worker": "W364",
+  "sectionTitle": "D-55 targeted discovery",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S22-R036",
+      "gap": "No common link-revocation matrix. Merged pieces at clinic origin/main 6562f5bb and marketplace origin/main 8cc80bbc: SC-05 tenant/patient export link revoke clears downloadTokenHash so the previously issued link is 404 (tenant-export.service.ts:133-158; tenant-export-revoke.integration.test.ts; tenant-export-integrity.node.test.ts:397+); marketplace D-69 wallet share links 404 after LAB_RESULTS withdrawal and after DELETE revokeShare (978e3715; apps/api/test/diagnostics-wallet.int.spec.ts:150-200); Passport consent revoke stops evaluated IMAGE/API/EXPORT channels (passport-consent.integration.test.ts:74-118). Still open: ORG_SQL/ORG_DOCUMENTS/ORG_FULL/ORG_IMPORT links are outside POST /exports/:id/revoke (404, token keeps working; tenant-export-revoke.integration.test.ts:159-170; no org revoke path in org-backup.service.ts); SC-05 and org-backup tokens are 72 h reusable bearer capabilities not bound to user/session (tenant-export.service.ts:20,160-170; org-backup.service.ts:29,299-305; both download endpoints are unauthenticated token-only); no test shows an issued export link failing after user/session/password/role revocation; telehealth, registration/invitation and referral link types have no shared revocation test set."
+    },
+    {
+      "id": "S22-R040",
+      "gap": "No thumbnail revocation test. Thumbnails exist only as stored clinic derivatives (apps/api/src/storage/processing/image-processor.ts:23,285-302; document-processing.service.ts:147-150,214-215 write -t256.webp/-t1024.webp; deleted with the parent record at patients.service.ts:996-1000 and operations.service.ts:1538); no thumbnail-serving route or UI field was found (patient mapDoc at patients.service.ts:145-168 omits thumb paths; git grep thumbnail in marketplace apps finds nothing). Passport Vault preview on the consent IMAGE channel is record-level and consent-revoke tested, but it is a vault preview, not a thumbnail pipeline, and no test asserts that a previously accessible thumbnail fails to load after revocation."
+    },
+    {
+      "id": "S22-R025",
+      "gap": "Export controls remain partial. Merged: D-51 export-control register for 7 surfaces and RP-02 field-level auth/default-deny principal+format/audit (75a0f5d5; apps/api/src/reports/export-control-matrix.ts, export-control-matrix.node.test.ts, rp02-report-export-field-auth.node.test.ts), SC-05 owner-only gate and per-download audit (af3de984/710ba0b8; tenant-export.service.ts:35-48,133-196; tenant-export-revoke.integration.test.ts; tenant-export-integrity.node.test.ts), org-backup per-download audit (org-backup.service.ts:287,320), expired-artifact cleanup (EX-09). Open: register is descriptive for the six non-RP-02 surfaces; AuditService.record swallows write errors so export audit is fail-open (audit.service.ts:315-349, warn at 347-348; EX-07); no consent/purpose/legal-hold gate on any export path (EX-10; tenant-export.service.ts legalHold only schedules offboarding; D-15 f6e28791 is wired only at patients/acquisition-invite.controller.ts:45); SC-05 and ORG_* tokens are 72 h reusable, non-session-bound bearers with ORG_* outside revoke (EX-03/EX-15/D-95/D-96); no export watermark (grep finds only highWaterMark and a brand backdrop); no deletion executor (EX-05); EX-12/EX-17 open. A watermark/per-download-audit D-55 change has not merged."
+    },
+    {
+      "id": "S22-R021",
+      "gap": "Audit tamper evidence exists but protected append-only audit is not met. Merged E48 hash chain and daily external digest store (apps/api/src/audit/audit-integrity.ts, audit-integrity.service.ts, audit-integrity.controller.ts, audit-digest.service.ts; e48-audit-integrity.node/integration tests, e48-audit-digest.integration.test.ts) only DETECT edited, deleted or back-dated rows after the fact (verdict TAMPERING_SUSPECTED) and verify is read-only. audit_logs remain ordinary mutable rows with no append-only enforcement or test where a tampering attempt fails; AuditService.record still fails open (audit.service.ts:315-349); export-artifact-cleanup still clears the DB row when the audit write fails (export-artifact-cleanup.node.test.ts:406). Admin-only audit reads exist (admin.controller.ts:70,77; audit-integrity controller admin gate), but no test proves tamper attempts fail or full restricted audit-read protection for append-only events."
+    }
+  ],
+  "alsoChecked": [
+    {
+      "id": "S16-R040",
+      "verdict": "negative",
+      "gap": "Only the Passport consent Vault preview/fetch path is record-level consent/purpose gated: consent-engine.core.ts is deny-by-default across API/IMAGE/JOB/EXPORT/CHALLENGE, passport-vault.service.ts:122-127 staffRead enforces consent for VAULT_ITEM:<id> with channel IMAGE, and passport-consent.integration.test.ts:74-118,389 revokes across IMAGE. But clinic clinical comparison photos (GET /patients/:id/clinical-photos/:photoId/file, patients.controller.ts:462-478 -> getClinicalPhotoMeta) gate only on patient visibility + tenant/branch scope and write VIEW_CLINICAL_PHOTO audit, with no record-level consent/purpose/relationship check (clinical-photo-audit.integration.test.ts); patient/encounter/operation document streams are scope-gated only. Marketplace radiology adapter 02dc3ce3 is service-only, flags OFF, only hands off a 15-min opaque viewer URL to the radiology product viewer (report sharing is never images). D-15 f6e28791 is wired only to AcquisitionInviteController. No test shows a denied identity failing to fetch a clinic clinical image under record-level consent/purpose checks."
+    },
+    {
+      "id": "S28-R040",
+      "verdict": "negative",
+      "gap": "No all-surface negative test proves no future disclosure through API, notifications, sync, links or any other surface after referral consent revocation. Merged pieces: clinic D-47 revoking SHARE_WITH_OTHER_CLINICS cancels queued outbox claims for that patient and publishes revocation, and wired-scope revoked claims are cancelled (apps/api/src/compliance/d47-record-share-default-deny.integration.test.ts:98,116); marketplace D-69 wallet share links 404 after LAB_RESULTS withdrawal (apps/api/test/diagnostics-wallet.int.spec.ts:150-180); clinic Passport consent revoke stops evaluated channels and wipes an export bundle (passport-consent.integration.test.ts:74,444); radiology provider-site report share revoke follows revisions but is report-only, service-only and flags OFF. The outbox is not user notifications, push subscriptions survive a single-session revoke, and no referral-consent revocation matrix across notifications, sync, API and links is merged."
+    },
+    {
+      "id": "S12-R029",
+      "verdict": "negative",
+      "gap": "No verifiable content hash binds an approved provider-A export to its expected own records. Merged SC-05 tenant export is tenant-scoped and the node test asserts other-tenant rows are never exported (apps/api/src/exports/tenant-export-integrity.node.test.ts:136-181), with audit rows tenant.export.ready and per-download tenant_export.downloaded; but only sha256 of the download token is stored (tenant-export.service.ts:289-291) and audit metadata carries job/tenant/actor/scope/patientId with no artifact digest. sc05-tenant-export.integration.test.ts asserts only READY + a string token for an existing tenant, with no two-organization synthetic fixture or hash verification; export audit is fail-open. No approved provider-A vs provider-B export test with a content hash exists."
+    }
+  ]
+}
