@@ -1,0 +1,80 @@
+# Wave 46 — S18 Control Center as Operations Workspace: evidence findings (W331)
+
+- **Worker:** W331 (swarm worker, zero-history), worktree `deepseek-round179-s18`, branch `swarm/closure32-s18-wave46`, base `origin/main` `2c6734a4` (workspace).
+- **Scope:** all 79 S18 rows (`S18-R001`…`S18-R079`) in `_docs/closure-32/CLOSURE32_MANIFEST.json` (sha256 `4a9a9e200f671fd065254ec540018668b4e34aa3492f7ba658b55f3c583b5f64` at base). 3 rows are already `MERGED` at the manifest (S18-R029, S18-R055, S18-R072) and were not re-evaluated and are not listed; the other **76 `NOT_STARTED` rows** are each an advance or a negative below (76 negatives, 0 advances).
+- **Verdict:** **0 advances, 76 negatives.** No S18 acceptance assertion is newly met by merged in-tree artifacts or recorded tests since wave 41. Only this report and `wave46-s18.json` are new; no shared closure32 file was edited, nothing was deployed or enabled, no hosted service/DB/device/live data was touched, no flag was changed.
+- **Labels:** no `RUNNING`, `DEPLOYED_TEST`, `VERIFIED_TEST` or `ACCEPTED` claimed; `deployedBuild` is `""` on every row (no advances).
+
+## 1. Prior negatives re-read
+
+- `_docs/closure-32/discovery/wave41-s18.md` / `.json` (W284, 41st pass): 0 advances / 76 negatives, with per-row closest artifacts and gaps at marketplace `e6616794`, clinic `f98d3103`.
+- `_docs/closure-32/CLOSURE32_STATUS.md` twenty-eighth pass (W235) per-row table for S18 and the forty-first pass summary; S18 section status `RUNNING` (3 `MERGED` / 76 `NOT_STARTED`).
+
+## 2. Read-only snapshots examined
+
+| Repo (read-only clone) | Prior wave-41 head | This pass `origin/main` | Notes |
+|---|---|---|---|
+| `mshall/kiorly-workspace` | base `2c6734a4` | `2c6734a4` | `git diff d87396fd..HEAD -- platform/kfb-guides _docs/kfb-guides platform/traceability` is empty — no KFB guide/coverage/export tooling change since wave 41. |
+| `mshall/kiorly-marketplace` | `e6616794` | `31b3c9e647ee017000dca5c50b33f1569af190ed` | `git diff --name-only e6616794 origin/main` = 353 files, +125,230 / −66,129. All reads via `git show origin/main:<path>` / `git diff` / `git grep`; nothing executed in the clone. |
+| `mshall/kiorly-clinic` | `f98d3103` (wave 41) | `5a9cefa2e1185fe56ec72636be7db85bf762519d` | Prompt named `c4b82b02`, which is an ancestor on main (docs handoff commit); main has since moved through docs-only `[skip ci]` handoff commits to `5a9cefa2`. Code commits in range: `89799128` (D-48), `75a0f5d5` (D-51), `de2bf4df` (D-52), `87823f9d` (D-53). |
+
+**Recorded CI:** at evaluation time `gh run list -R mshall/kiorly-marketplace --commit 31b3c9e6…` returned main `ci` run `50488318871` **`in_progress` with no conclusion** (and `Deploy to kx-test` run `50488682280` in progress); only `drain-superseded-ci` run `50488318878` had concluded `success`. No recorded-green claim is made for the new head; the new tests cited below are read in the merged tree only and were not executed here. The last recorded-green marketplace main run cited by wave 41 (`50371434734` at `e6616794`) predates these merges.
+
+## 3. New merged evidence since wave 41 and its S18 relevance
+
+| New merged change (marketplace unless stated) | What it contains | S18 rows it could touch | Outcome |
+|---|---|---|---|
+| `31b3c9e6` D-73 support workload/reopen/resolution quality (PR #407) | `apps/api/src/ops/support-workload.ts`, `enterprise-ops.service.ts` queues board adds `workload`; `control-center-p12.service.ts` PATCH persists cumulative `ControlCenterSupportTicket.reopenCount` on RESOLVED/CLOSED → OPEN/IN_PROGRESS and audits `{reopened, reopenCount}`; unit tests `support-workload.unit.spec.ts`, `control-center-p12-support-workload.unit.spec.ts`, `support-queues-workload.unit.spec.ts`. Docs/CONTROL_CENTER.md: "BUILT / FIXTURE_TESTED; no new route", no ops UI renders it; CSAT UNAVAILABLE; capacity/seasonality/deflection frozen UNPROVEN. | R004, R017, R018, R026, R016, R013 | **No advance.** Existing support-ticket PATCH / read-only OPS-06 board only, not the one operations inbox; reopen is status-only (no reason input), not a unified-inbox case reopened with actor+reason while preserving resolution history; no new route or unified case schema. |
+| `68685317` D-72 central root-cause taxonomy + recurring support issue → product defect link | `apps/api/src/ops/support-root-cause.ts` (20 codes, 9 categories, version `2026-12-19.v1`), `ControlCenterProductDefect`/`ControlCenterSupportDefectLink` + additive migration; wired into existing ticket PATCH `rootCauseCode` and threshold-3/30-day defect upsert; unit tests `support-root-cause.unit.spec.ts`, `control-center-p12-support-root-cause.unit.spec.ts`. Docs: "no new route"; no ops UI for choosing a code or viewing defects; defect register minimal, no owner/SLA/severity. | R004, R011, R014, R018, R020, R021 | **No advance.** Support-ticket classification and a minimal defect register only; the `INTEGRATION_DEPENDENCY` category is a root-cause label, not an integration-health case in one inbox; defect register has no owner/SLA/severity, so it is not the unified case schema/attributes. |
+| `d146f351` D-34 flag governance register (`d146f35190dc13cfd22179db01df29d2c849d88b`) and `d8a18fdb` D-37 progressive hierarchical availability | `apps/api/src/control-plane/flag-governance.ts`, `flag-hierarchy.ts` + unit tests, `Docs/FLAG_REGISTRY.md`. | R045, R051 sensitive-config approval/audit | **No advance.** Flag-register metadata (owner/purpose/layers) and OFF-only hierarchy layers; not a generic sensitive-configuration change review with old/new, impact, reversal plan or rollback audit. |
+| `ad475b6e` D-62 configurable acquisition-fee / processing-fee / tax-config kernel | `apps/api/src/commissions/acquisition-fee-config.ts` + `acquisition-fee-config.unit.spec.ts`, `Docs/ACQUISITION_FEE_CONFIGURATION.md`: pure `CONFIG_ONLY` kernel, "no migration, no HTTP route, no UI, no wiring into a live money path", no persistence/audit/schedule; `assessRealMoneyActivation` always returns `realMoneyEnabled:false`. | R040–R051 sensitive configuration | **No advance.** Pure quote/validation kernel for one money domain; no review screen, no old/new read-back from stored configuration, no effective date, affected institutions, impact display, approval record, reversal plan, preview/schedule/conflict/rollback scenario or end-to-end audit. |
+| `077afb86` D-61 downgrade credit kernel, `978e3715` D-69 diagnostics wallet share, `6012d2e3` D-65 active-usage definitions, `047873bc` D-71 customer health, `3a48cb00` D-67 applicant rejection reasons | Subscription credit ledger; wallet-share opt-in/redaction; versioned active-usage definition wired into product adoption; canonical customer-health score with severe override; applicant-facing rejection/unmet requirements. | R005, R008, R009, R010, R015, R021, R027 | **No advance.** Each is a domain feature (billing credit, diagnostics sharing, usage/health metrics, applicant portal) outside the one operations inbox; D-71/D-65 failed/dead inbound counts are health/adoption indicators, not an inbox dependency-outage scenario. |
+| `4994ade7` provider-sites My Website workspace (V6-C), site booking/SEO/subdomain lifecycle/entitlements/early-access/family-hub/organizer/expenses/patient-trust changes | Provider-facing website/domain/booking/entitlement work, patient web/mobile features; plus `2f3cc2c1` merge #406. | R001–R003, R075–R079 | **No advance.** No Control Center admin path hostname test (new hostname assertions are provider-site plan billing and subdomain 421/404 routing); no guide/help content; no recovery-workstream reconciliation. |
+| New `/control-center/passport-shadow` ops page/route (`apps/ops/src/App.tsx`, `OpsLayout.tsx`, `ControlCenterPassportShadowPage.tsx`, `passport-shadow.test.tsx`) | Super-admin-only Passport V2 shadow check with MFA step-up; adds `['/control-center/passport-shadow','global']` and `SUPERS` role rule in `roleAccess.ts`; sidebar nav item `ccPassportShadow` under System. | R002, R004, R075, R076 | **No advance.** One added route/role rule is not a role×route entry reconciliation; the page is not an operations inbox; it has no guide article or sidebar Help/User Guide test. |
+| `6012d2e3`/`ad475b6e` etc. regenerated inventories | `Docs/CONTROL_CENTER_ADMIN_ROUTE_INVENTORY.json` (schema v2, **1,155 operations**: GLOBAL 285 / MARKETPLACE 339 / BUSINESS 283 / SHARED 138 / PUBLIC 17; wave 41 noted 1,145) and `Docs/recovery/feature-inventory.json` (160 features / 164 routesRaw / 27 roles). | R001, R002, R057 | **No advance.** Counts regenerated only; `grep -c -i workstream` and `not.running|not_running` are 0 in both files; no capability→running-route reconciliation, no role×route confirmation against server permissions; `Docs/help/COVERAGE.md` unchanged. |
+| Clinic `89799128` D-48 support tickets masked + audited time-boxed unmasking; `75a0f5d5` D-51 export-control/RP-02; `de2bf4df` D-52 synthetic-admin TEST MFA pilot; `87823f9d` D-53 capability matrix | Clinic support ticket masking, report export authorization, MFA pilot, clinic RBAC capability matrix (`Docs/RBAC_MULTI_ROLE.md`) + tests. | R022, R074, R003, R045 | **No advance.** Clinic-side support masking is not unified-inbox case evidence; clinic RBAC/MFA is S22/export territory, not Control Center sensitive-configuration review or role-specific admin entry reconciliation; S18-R072 is already MERGED and untouched. |
+
+## 4. Advances (0)
+
+| Row | Requirement | Result | Evidence |
+|---|---|---|---|
+| — | None | — | No S18 row advances in wave 46. |
+
+## 5. Negatives (76) — summary by cluster
+
+| Cluster | Rows | Why still `NOT_STARTED` (new evidence considered) |
+|---|---|---|
+| Recovery reconciliation, role entries, hostname | R001–R003 | Route inventory (1,155 operations) and feature inventory (160 features) regenerated with no workstream mapping; one new passport-shadow role rule is not a role×route entry reconciliation; no Host-header admin permission probe added. |
+| One operations inbox & nine case types | R004–R013 | No unified inbox route or case schema. Only new ops route is `/control-center/passport-shadow`; D-72/D-73 add no route and stay on existing support-ticket PATCH / OPS-06 board; D-67 is applicant-facing; Pay/complaints/migration/renewals/integrations/reviews/SLA remain per-domain. |
+| Case attributes & inbox scenarios | R014–R028 | Provider-ops Case, WS-C exception record, D-72 minimal defect register (no owner/SLA/severity) and D-73 support-ticket reopenCount remain per-subsystem; no unified case covering nine types and no unified-inbox race/reassign/pause/reopen/outage/durability scenario. D-73 reopen is status-only with no reason input. |
+| Global search categories & leak probes | R030–R039 | `control-center-admin-search.ts` and `internal-dashboards.service.ts` tests unchanged since `e6616794`; `ADMIN_SEARCH_CATEGORIES` still `reference/partners/staff/tickets/leads`; no suggestion/count/preview surface. |
+| Sensitive configuration workflow | R040–R051 | D-62 is a pure `CONFIG_ONLY` fee/tax kernel with no route/UI/persistence/audit/schedule; D-34/D-37 are flag metadata/layers; R11-14..17 commercial lifecycle remains package/price/offer only; no generic review (old/new, effective date, affected institutions, impact, validation, approval, reversal plan) or preview/schedule/conflict/rollback/audit scenario. |
+| Revenue reconciliation & volume labels | R052–R054, R056 | `tools/synthetic`, oracle spec and `Docs/CONTROL_CENTER_SYNTHETIC.md` untouched since wave 41; oracle still 96 only; no `GENERATED`/`ACTUALLY LOADED` labels on any volume figure; no 1,000/10,000 reconciliation or unsafe-capacity approval block. |
+| Guide denominators, coverage & features | R057–R068 | `tools/help`, `Docs/help`, `apps/api/src/help` and workspace `platform/kfb-guides` unchanged; `COVERAGE.md` still 153 routes / 78 features / 12 covered (15.4%), 66 planned gaps; no new articles, captures, role-step tests, error-recovery validation, search tests or in-app links. |
+| Draft/native/mobile/review verification | R069–R071, R073–R074 | No new verification artifacts, guide media/native images, actual mobile build evidence, reviewer records or `HUMAN_REVIEW_PENDING` specialist sign-off. |
+| Help/User Guide navigation & denial scenarios | R075–R079 | No new sidebar-driven navigation tests; new passport-shadow sidebar entry has no guide article; branch/tenant/role-change denial tests still absent; KFB filter remains fixture-only and admin Help has no branch dimension. |
+
+Per-row one-line gaps for all 76 rows are in `_docs/closure-32/discovery/wave46-s18.json` (`negatives`).
+
+## 6. Checks performed at marketplace `origin/main` `31b3c9e6`
+
+- `git grep -n -i "operations inbox|unified inbox|one inbox|OpsInbox|OperationsInbox|control-center/inbox" origin/main -- apps Docs`: only pre-existing hits — the provider-ops marketing copy ("Every onboarding exception in one inbox") in `Docs/recovery/evidence/**`, the approvals-inbox help article and the leads inbox line in `PRODUCT_AREAS.md`; no unified operations inbox route or schema.
+- `git grep -n -i "sensitive.config|sensitiveConfig" origin/main -- apps Docs`: none.
+- `git diff --name-only e6616794 origin/main | grep -iE 'unified|case-|inbox'`: empty; `grep -iE 'synthetic|oracle'`: empty.
+- `git diff --name-only e6616794 origin/main -- Docs/help tools/help apps/api/src/help`: empty (the `apps/ops/src` hits in the broader diff are only Passport-shadow, i18n, customerSuccess, roleAccess, workspaces files). `COVERAGE.md` header still "Console routes: 153. User-facing features: 78. With an article: 12. Coverage: 15.4%. Known gaps (planned): 66."
+- `git show origin/main:apps/api/src/ops/control-center-admin-search.ts`: `ADMIN_SEARCH_CATEGORIES = ['reference','partners','staff','tickets','leads']` unchanged.
+- `Docs/CONTROL_CENTER.md` diff: only D-72, D-73, D-71, D-65 additions (all "BUILT / FIXTURE_TESTED", D-72/D-73 "no new route", explicit residuals) plus the customer-health/active-usage text; no inbox, sensitive-configuration review or guide coverage claims.
+- New integration/unit tests in the diff: `control-center-customer-success.int.spec.ts` and new ops unit specs (`support-root-cause`, `support-workload`, `control-center-p12-support-root-cause`, `control-center-p12-support-workload`, `support-queues-workload`, `customer-health`, `active-usage`, `renewal-retention-contracts`, `control-center-product-adoption`, `control-center-customer-success`, etc.); no new Host-header admin-permission test and no unified-inbox test.
+- `git show origin/main:apps/api/src/ops/control-center-p12.service.ts` `patchTicket`: reopen is `isSupportTicketReopen(row.status, status)` on `body.status` only; audit metadata is `{reopened:true, reopenCount}` with no reason field.
+
+## 7. Why zero advances (conservative rule)
+
+- Every new merged change is adjacent capability work: support-ticket taxonomy/workload (D-72/D-73), flag metadata/layers (D-34/D-37), a pure fee/tax configuration kernel (D-62), billing/diagnostics/usage/health/applicant/provider-website/clinic-RBAC features, and one super-admin Passport shadow ops page. Each improves a neighbouring capability but none satisfies the exact S18 acceptance assertion of any `NOT_STARTED` row.
+- The three S18 rows with merged evidence remain S18-R029, S18-R055 and S18-R072; they were not touched and no other row is promoted on narrative documentation, partial domain pieces or unrecorded CI.
+- No row is promoted without a citable in-tree acceptance-meeting artifact/test and (where code-backed) recorded green CI; the new head's `ci` run had no conclusion at evaluation time.
+
+## 8. Verification performed in this worktree
+
+- `node --test platform/test/closure32-manifest-integrity.test.ts` → 4 pass / 0 fail.
+- `git diff --check` → clean.
+- Only `_docs/closure-32/discovery/wave46-s18.json` and `_docs/closure-32/discovery/wave46-s18.md` added; no shared closure32 file, manifest, ledger or handoff file modified; nothing pushed, merged or PR'd.
