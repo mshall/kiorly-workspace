@@ -1,0 +1,256 @@
+{
+  "section": "S30",
+  "worker": "W335",
+  "sectionTitle": "90-DAY VALIDATION PROGRAM",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S30-R001",
+      "gap": "No S30 validation-programme plan or charter labels the four Day windows as planning windows; only the prompt, manifest, S30 baseline and founder directive D-79 (a decision record, not evidence, with days 1-14 wording) mention them."
+    },
+    {
+      "id": "S30-R002",
+      "gap": "No approval-by-date is recorded (held by absence) and no rule or guard artefact enforces evidence-based approval; D-78/D-79 are founder directive records, not evidence, and their never-grant-automatic-approval wording is a pending task, not an implemented guard."
+    },
+    {
+      "id": "S30-R003",
+      "gap": "No S30 programme engineering is merged: workspace main 2c6734a4 adds only closure32 evidence and founder-directive docs; S30 repoPath is still TBD; new marketplace D-65/D-71/D-72/D-73/V7-J commits are product work, not S30 programme execution."
+    },
+    {
+      "id": "S30-R004",
+      "gap": "No S30 cohort measurement instruments, definitions or templates exist. New D-65 active-usage (6012d2e3), D-71 customer health (047873bc) and V7-J patient growth METRIC_DEFINITIONS/maturity (430d56d4, merged PR #389 138fe88f) are product/ops metric definitions, not prepared S30 cohort instruments or templates."
+    },
+    {
+      "id": "S30-R005",
+      "gap": "No S30 observation, retention or conversion metric with evidenced cohort start and observation dates exists; D-65 trailing windows and V7-J patient maturation report no S30 cohort elapsed time and there is no enforcement artefact."
+    },
+    {
+      "id": "S30-R006",
+      "gap": "S01/S19/S20 baselines remain partial; D-65 adds per-vertical active-usage definitions but no complete dated inventory artefact covering scoped products, capabilities, routes, integrations and costs."
+    },
+    {
+      "id": "S30-R007",
+      "gap": "S01 lists duplicate capabilities and drift but no deduplication artefact assigns one canonical owner per capability; D-72 root-cause taxonomy is a support taxonomy, not capability ownership."
+    },
+    {
+      "id": "S30-R008",
+      "gap": "S04 role-workspace survey is still partial (cashier absent, presets missing); no completed role-workspace record with linked evidence exists."
+    },
+    {
+      "id": "S30-R009",
+      "gap": "No top-20 task list exists for any product (S04); D-72/D-73 support queues/taxonomy and V7-J event names are not ranked, evidence-traceable task lists."
+    },
+    {
+      "id": "S30-R010",
+      "gap": "No human baseline task timings with explicit start/end, source and date exist (S04; benchmark records device task timing unknown); V7-J time_to_value_hours is patient signup-to-first-task telemetry, not human task timing."
+    },
+    {
+      "id": "S30-R011",
+      "gap": "No verified per-institution cost baseline exists; S20 finds only modelled environment estimates (~USD 45/month kx-test); D-62 fee configuration and V7-J cost text fields are not verified institutional cost data."
+    },
+    {
+      "id": "S30-R012",
+      "gap": "No Days 1-15 exit record states measurable scope, top friction points and named owners; manifest owner is only lead."
+    },
+    {
+      "id": "S30-R013",
+      "gap": "Reconciliation code exists (e.g. platform/engines/reconcile.ts) and V7-J T12 reconciles patient growth-event metrics, but no S30 scoped data reconciliation record with counts/sums/hashes and discrepancy disposition exists."
+    },
+    {
+      "id": "S30-R014",
+      "gap": "S01/S17/S28 list integration surfaces, mostly simulated or NOT_VALIDATED; no S30 integration reconciliation record with tested state, mismatches and owner exists."
+    },
+    {
+      "id": "S30-R015",
+      "gap": "Pay core remains SIMULATED/FIXTURE_TESTED with Gate D open; D-62 configurable fee/tax kernel (ad475b6e) is pricing configuration, not independent expected-vs-ledger payment reconciliation evidence."
+    },
+    {
+      "id": "S30-R016",
+      "gap": "Migration Hub is not AUTHORIZED_LIVE and no source-vs-target counts/sums/exceptions reconciliation record with disposition exists."
+    },
+    {
+      "id": "S30-R017",
+      "gap": "S22 section 3 records only partial kx-test/local restore drills and explicit RPO/RTO gaps; no S30 backup inventory or restore/recovery reconciliation record exists and Clinic restore was never run."
+    },
+    {
+      "id": "S30-R018",
+      "gap": "S22 permission-matrix deliverables are partial product evidence; new clinic D-47/D-48/D-51/D-53 commits (f02b8377, 89799128, 75a0f5d5, 87823f9d) add product authorization controls, not a Days 16-30 permissions reconciliation record with allowed/denied expectations and mismatch disposition."
+    },
+    {
+      "id": "S30-R019",
+      "gap": "S06 records pharmacy POS/barcode inspection and a pure Clinic POS device-picker only; no reconciled hardware inventory with simulated-versus-hardware-tested compatibility labels exists."
+    },
+    {
+      "id": "S30-R020",
+      "gap": "No recorded slow-connectivity exercise covers loading, error, offline and recovery; new clinic D-54 bounded-offline/revocation product code is not an S30 exercise record."
+    },
+    {
+      "id": "S30-R021",
+      "gap": "S22 records recovery drills and gaps but no S30 recovery reconciliation evidence with tested paths, outcomes, missing records and integrity against approved objectives."
+    },
+    {
+      "id": "S30-R022",
+      "gap": "No Days 16-30 exit record or linked safety-gate evidence pack exists; Gate D and Gate G remain open and there is no isolated Clinic TEST stack."
+    },
+    {
+      "id": "S30-R023",
+      "gap": "No S30 critical-defect register or Days 16-30 exit record exists. New D-72 (68685317) links recurring support tickets to minimal ControlCenterProductDefect rows (threshold 3 in 30 days), a support taxonomy register, not an S30 critical-defect count or exit showing zero unresolved critical defects."
+    },
+    {
+      "id": "S30-R024",
+      "gap": "No controlled pilot plan for the 28-provider cohort or its 12 components exists; V5 targets 18 organisations and lacks them; D-77/D-78/D-79 founder directive records are not the plan document."
+    },
+    {
+      "id": "S30-R025",
+      "gap": "No pilot plan declares exactly 10 clinics and no 28-tenant simulation includes 10 fictional clinic tenants; D-77 is a directive record only."
+    },
+    {
+      "id": "S30-R026",
+      "gap": "No pilot plan declares exactly 5 dental practices and no 28-tenant simulation includes 5 fictional dental tenants."
+    },
+    {
+      "id": "S30-R027",
+      "gap": "No pilot plan declares exactly 5 pharmacies and no 28-tenant simulation includes 5 fictional pharmacy tenants."
+    },
+    {
+      "id": "S30-R028",
+      "gap": "No pilot plan declares exactly 3 labs and no 28-tenant simulation includes 3 fictional lab tenants."
+    },
+    {
+      "id": "S30-R029",
+      "gap": "No pilot plan declares exactly 2 radiology centers and no 28-tenant simulation includes 2 fictional radiology tenants."
+    },
+    {
+      "id": "S30-R030",
+      "gap": "No pilot plan declares exactly 3 nursing providers and no 28-tenant simulation includes 3 fictional nursing tenants."
+    },
+    {
+      "id": "S30-R031",
+      "gap": "No declared cohort sums to 28 and no pilot plan states 28 providers; the V5 plan totals 18 and D-77 is a founder directive record, not evidence."
+    },
+    {
+      "id": "S30-R032",
+      "gap": "No controlled pilot plan or participating-provider eligibility criteria exists; S24 surveys product applicant onboarding only and D-78/D-79 records are not plan components."
+    },
+    {
+      "id": "S30-R033",
+      "gap": "No pilot informed-participation approach or materials exist; V5 lists consent conversations as undone and D-78/D-79 are directive records only."
+    },
+    {
+      "id": "S30-R034",
+      "gap": "No pilot onboarding process or materials exist; Clinic structured onboarding/invitations are product onboarding, not an S30 controlled-pilot onboarding plan."
+    },
+    {
+      "id": "S30-R035",
+      "gap": "No pilot roles and responsibilities are documented; only the partial S04 role landing survey exists."
+    },
+    {
+      "id": "S30-R036",
+      "gap": "No pilot training plan or materials exist; Clinic /guide role guidebook and kfb-guides tooling are product help and authoring tools."
+    },
+    {
+      "id": "S30-R037",
+      "gap": "No pilot task scripts exist; kfb-guides is authoring/capture tooling and the S04 top-20 task list is still missing."
+    },
+    {
+      "id": "S30-R038",
+      "gap": "No pilot escalation path or contacts exist; S25 support assets are partial and D-72/D-73 support taxonomy/workload APIs are product support-ops code, not a pilot escalation plan."
+    },
+    {
+      "id": "S30-R039",
+      "gap": "No controlled-pilot stop conditions document exists; S02 risk registers and the S29 speculative-expansion register are not pilot stop conditions."
+    },
+    {
+      "id": "S30-R040",
+      "gap": "No controlled-pilot data-controls plan for synthetic and future authorized data exists; S22 product controls are partial and D-78 is a directive record only."
+    },
+    {
+      "id": "S30-R041",
+      "gap": "No pilot fallback procedure exists; Clinic offline product states and D-54 offline/revocation code are product behaviour, not a pilot fallback document."
+    },
+    {
+      "id": "S30-R042",
+      "gap": "No pilot exit/export procedure exists; S22 exported-copy/export controls and clinic D-51 export-control matrix (75a0f5d5) are product controls, not a pilot exit plan."
+    },
+    {
+      "id": "S30-R043",
+      "gap": "No pilot weekly-review cadence or agenda exists; D-73 support-workload measurement (31b3c9e6) is a support-ops API point-in-time measure, not a pilot review plan."
+    },
+    {
+      "id": "S30-R044",
+      "gap": "No 28-fictional-tenant simulation with 10/5/5/3/2/3 mix, run ID or output exists; marketplace synthetic generator builds 96/1,000/10,000 generic orgs, D-78's runbook task is an unimplemented directive record, and V7-J growth metrics is not a tenant cohort simulation."
+    },
+    {
+      "id": "S30-R045",
+      "gap": "No real enrollment found (held by absence); D-78 is a founder directive record, not evidence, no separately recorded authorization exists, and there is no fictional-tenants-only simulation; no enrolment evidence artefact exists."
+    },
+    {
+      "id": "S30-R046",
+      "gap": "No live pilot operation found (held by absence) and no separately recorded authorization exists; D-78's CLOSED-by-default gate wording is a directive record only."
+    },
+    {
+      "id": "S30-R047",
+      "gap": "No authorized observation sessions or session evidence exist; nothing was observed or run."
+    },
+    {
+      "id": "S30-R048",
+      "gap": "No intervention log (task, time, intervener, reason, outcome) exists and there are no observed sessions to intervene in."
+    },
+    {
+      "id": "S30-R049",
+      "gap": "No prepared Days 61-90 willingness-to-pay measurement record exists; WTP appears only as open external decision E10, V5 consent-plan wording and KX-13's modelled 55% assumption; D-81 WTP protocol is an APPROVED_TEST_ONLY directive task (record only, unimplemented)."
+    },
+    {
+      "id": "S30-R050",
+      "gap": "No prepared Days 61-90 usage measurement record with cohort, observation window and results exists. New D-65 active-usage (6012d2e3: canonical completed-transaction definitions per vertical, 7/30/90-day trailing windows), D-71 health indicators (047873bc) and V7-J patient growth metrics (430d56d4: signup/return D7-D30-D90 with maturity) are product/ops measurement definitions, not an S30 pilot-cohort Days 61-90 record; D-65's own doc records residual legacy indicators, no DB completion adapters and no wired S30 report."
+    },
+    {
+      "id": "S30-R051",
+      "gap": "No prepared Days 61-90 abandonment measurement record, cohort or observation window exists; V7-J signup_abandonment is a patient signup metric, not S30 provider pilot abandonment measurement."
+    },
+    {
+      "id": "S30-R052",
+      "gap": "No prepared Days 61-90 support-effort measurement record exists. New D-73 support-workload (31b3c9e6, merged PR #407, recorded green marketplace ci run 50488318878) measures actual open-ticket workload, reopen rate and first-pass resolution quality with CSAT UNAVAILABLE and staffing/seasonality/deflection UNPROVEN; it is a support-ops product measurement over tickets, not an S30 pilot cohort Days 61-90 measurement record with definition, source and results."
+    },
+    {
+      "id": "S30-R053",
+      "gap": "No prepared Days 61-90 friction measurement record exists and S04 has no task baseline; D-73 reopen/resolution-quality metrics are support-ops quality, not pilot task-friction measurement."
+    },
+    {
+      "id": "S30-R054",
+      "gap": "No prepared Days 61-90 pricing-experiment design or measurement record exists; D-62 fee/tax configuration (ad475b6e) and D-61 downgrade-credit kernel (077afb86) are pricing mechanics, not pricing experiments; D-81 is a directive record only/unimplemented and S23 lacks an editable cohort scenario engine."
+    },
+    {
+      "id": "S30-R055",
+      "gap": "No case study or recorded provider permission exists; _docs/depth-master/L_CASE_STUDY_PROTOCOL.md is protocol-only (no clinic agreed, no data collected) and D-71/D-73 product metrics are not case studies."
+    },
+    {
+      "id": "S30-R056",
+      "gap": "No interview guides or question sets are stored; D-81's interview/WTP guide task is a founder directive record (not evidence) and unimplemented."
+    },
+    {
+      "id": "S30-R057",
+      "gap": "No Days 61-90 decision templates exist; D-83's strategic hypothesis register and review templates are unimplemented founder-directive tasks (record only); EXTERNAL_DECISION_LIST.md and the KX-01 ADR log are not pilot decision templates."
+    },
+    {
+      "id": "S30-R058",
+      "gap": "No outbound customer contact artefact was found (held by absence) and no interview guides or decision templates exist as preparation artefacts showing no contact; D-78/D-79 directive records are not such artefacts."
+    },
+    {
+      "id": "S30-R059",
+      "gap": "No Days 61-90 report shows cohort maturity (start date, elapsed observation window, mature/immature) per metric. New V7-J computeGrowthReport (growth-metrics-core.ts, 430d56d4) emits MATURE/IMMATURE per patient-growth metric with report from/to dates, but it is product patient-growth analytics with no provider cohort report or per-cohort start date/elapsed window listing; S31 scorecard Day-90 metric is statically NOT_YET_MATURE and the D-80 maturity task is an unimplemented directive record."
+    },
+    {
+      "id": "S30-R060",
+      "gap": "No provider day-90 retention reporting or logic excludes a day-31 starter from numerator and denominator until 90 days of observation; V7-J return_d90 maturity filters patient subjects, not providers, and S31-T04 is statically NOT_YET_MATURE because no cohort exists; D-80's day-31-joiner task is unimplemented."
+    },
+    {
+      "id": "S30-R061",
+      "gap": "No three-month-free-trial paid-conversion maturity logic exists; D-71 trial_window is a customer-health indicator of days until a CS-recorded trialEndsAt, not trial-to-paid conversion maturity; V7-J has no trial conversion; S31-T05 is statically INSUFFICIENT_DATA and D-80's conversion-lag task is unimplemented."
+    },
+    {
+      "id": "S30-R062",
+      "gap": "No declared observation-window extension with documented rationale and new end date exists; V7-J uses fixed per-metric maturityDays, D-65 fixed 7/30/90 trailing windows and evaluateMetric takes a caller-supplied mature boolean; D-80's extension task is unimplemented."
+    }
+  ]
+}
