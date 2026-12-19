@@ -320,17 +320,20 @@
     "risk": "Support load grows with adoption and unresolved issues erode trust and retention.",
     "dependency": "S19 feature flags; S22 privacy and access; support ticket domain; observability.",
     "owner": "lead",
-    "repoPath": "",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "In an isolated synthetic TEST tenant, exercise Root-cause classification through the normal product or support interface and record the observed result.",
     "acceptanceAssertion": "Issues and defects carry a persisted root-cause classification from a defined taxonomy.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/ops/control-center-p12-support-root-cause.unit.spec.ts",
+      "apps/api/src/ops/support-root-cause.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave48-s25.md",
+    "pr": "405",
+    "sha": "686853172d7eea70fc22be7d784a410ca60dc2d7",
     "deployedBuild": "",
     "rollback": "Disable the related TEST flag or revert the implementing commit; no production action.",
-    "result": "NOT_STARTED",
-    "nextAction": "Inspect current support surfaces, implement the gap in an isolated worktree, add applicable tests and evidence, then update result."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. D-72 adds ONE versioned support root-cause taxonomy (apps/api/src/ops/support-root-cause.ts lines 20-153: 2026-12-19.v1, 20 canonical codes in 9 categories, fail-closed validateSupportRootCauseCode line 97, only PRODUCT_DEFECT defect-linkable line 111, recurrence threshold 3 / 30-day window lines 116-140). PATCH admin/internal/control-center/support-tickets/:id accepts optional rootCauseCode, refuses missing/unknown with 400 ROOT_CAUSE_REQUIRED/ROOT_CAUSE_UNKNOWN before any write, persists ControlCenterSupportTicket.rootCauseCode + rootCauseTaxonomyVersion (schema.prisma:5332-5333; migration 20271222200000_support_root_cause_defect_link) and audits internal.support_ticket_updated with rootCauseCode/rootCauseTaxonomyVersion/rootCauseCategory (control-center-p12.service.ts:305-356); ControlCenterProductDefect and ControlCenterSupportDefectLink also persist the classification (schema.prisma:5346-5381). Tests: control-center-p12-support-root-cause.unit.spec.ts lines 165 (valid taxonomy code stored with version + audit), 205 (unknown/empty refused before any write) and support-root-cause.unit.spec.ts (version/taxonomy integrity, valid accepted, unknown/empty refused). Both specs PASS in recorded green PR #405 ci run 50480844060 at head 02b02ca4 (api job 155762407513, log lines 385/516); merged code is in main ci run 50483957044 at 2f3cc2c1 (success). Residual: classification only on PATCH (not create, not clearable); taxonomy labels English only; no ops UI to choose a code yet; tests are in-memory Prisma fakes (no DB run in this pass). deployedBuild stays empty."
   },
   {
     "id": "S25-R013",
@@ -899,17 +902,19 @@
     "risk": "Support load grows with adoption and unresolved issues erode trust and retention.",
     "dependency": "S19 feature flags; S22 privacy and access; support ticket domain; observability.",
     "owner": "lead",
-    "repoPath": "",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Inject the same synthetic failure repeatedly in isolated TEST with fixed clock and seeds; open support views; verify repeat detection frequency and linked occurrences.",
     "acceptanceAssertion": "A recurring synthetic failure is exercised and repeat detection reports its frequency and links the occurrences.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/ops/control-center-p12-support-root-cause.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave48-s25.md",
+    "pr": "405",
+    "sha": "686853172d7eea70fc22be7d784a410ca60dc2d7",
     "deployedBuild": "",
     "rollback": "Disable the related TEST flag or revert the implementing commit; no production action.",
-    "result": "NOT_STARTED",
-    "nextAction": "Inspect current support surfaces, implement the gap in an isolated worktree, add applicable tests and evidence, then update result."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. D-72 exercises a synthetic recurring failure end to end in the merged service test control-center-p12-support-root-cause.unit.spec.ts: lines 247-318 seed three synthetic Control Center support tickets sharing root cause DEFECT_BOOKING_FLOW inside the 30-day window, classify the third, and assert the recurrence report (count 3, threshold 3, windowDays 30, recurring true, defectId defect_1, linkedTicketCount 3), one product defect with recurrenceCount 3, links for t1/t2/t3 and the internal.support_defect_linked audit; lines 320-347 seed a fourth ticket and assert count 4 and the new link (idempotent on the defect); the pure policy spec support-root-cause.unit.spec.ts asserts recurring only at/above 3 and window start. Recorded green: PR #405 ci run 50480844060 at head 02b02ca4 (api job 155762407513 log lines 385/516); main ci run 50483957044 at 2f3cc2c1 success. Residual: scenario covers Control Center support tickets classified with a PRODUCT_DEFECT root cause, not a provider-end-user journey; recurrence counts ticket createdAt only and caps at 500 qualifying tickets per link set. deployedBuild stays empty."
   },
   {
     "id": "S25-R034",
@@ -953,17 +958,20 @@
     "risk": "Support load grows with adoption and unresolved issues erode trust and retention.",
     "dependency": "S19 feature flags; S22 privacy and access; support ticket domain; observability.",
     "owner": "lead",
-    "repoPath": "",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "In an isolated synthetic TEST tenant, exercise Repeated issues link to product defects through the normal product or support interface and record the observed result.",
     "acceptanceAssertion": "A repeated issue can be linked to a single product defect record and the bidirectional link is persisted.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/ops/control-center-p12-support-root-cause.unit.spec.ts",
+      "apps/api/src/ops/support-root-cause.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave48-s25.md",
+    "pr": "405",
+    "sha": "686853172d7eea70fc22be7d784a410ca60dc2d7",
     "deployedBuild": "",
     "rollback": "Disable the related TEST flag or revert the implementing commit; no production action.",
-    "result": "NOT_STARTED",
-    "nextAction": "Inspect current support surfaces, implement the gap in an isolated worktree, add applicable tests and evidence, then update result."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. D-72 links a recurring support issue to ONE product defect: applySupportRootCause (apps/api/src/ops/control-center-p12.service.ts:369-460) counts tickets sharing rootCauseCode x taxonomy version x productScope x market in the trailing 30 days, and at >=3 for a PRODUCT_DEFECT-category cause upserts one ControlCenterProductDefect per group (lines 390-421) then createMany ControlCenterSupportDefectLink rows for every qualifying ticket with skipDuplicates (lines 425-438), each link carrying ticketId (@unique) and defectId plus code/version/scope/recurrence evidence; a new link set writes internal.support_defect_linked (lines 441-455). Persisted models in schema.prisma:5346-5381. Tests: control-center-p12-support-root-cause.unit.spec.ts lines 247-318 (threshold creates one defect, links every qualifying ticket, audit), 320-347 (idempotent reuse of the same defect, only new ticket linked, defect recurrenceCount refreshed 3->4), 349-368 (recurring non-defect cause never creates/links a product defect), 370-390 (window/scope/version isolation); support-root-cause.unit.spec.ts only PRODUCT_DEFECT codes linkable. Both specs PASS in PR #405 ci run 50480844060 at head 02b02ca4 (api job 155762407513 log lines 385/516); main ci run 50483957044 at 2f3cc2c1 success. Residual: link is a persisted join row (ticketId unique, defectId indexed) but no read API or ops UI exposes defects/links yet and link creation is not in one DB transaction; no reverse lookup test. deployedBuild stays empty."
   },
   {
     "id": "S25-R036",
@@ -2385,17 +2393,19 @@
     "risk": "Inconsistent multi-agent changes cause drift, regressions or unsafe deletion.",
     "dependency": "Existing repositories, CI runners, ADRs and docs; S20 architecture; S22 security.",
     "owner": "lead",
-    "repoPath": "",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "In a clean checkout or worktree, run the applicable governance check for Run accessibility tests as applicable and record the command, exit code and output.",
     "acceptanceAssertion": "Accessibility tests run and succeed where applicable, with results and exit code recorded.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/web/src/__tests__/patient-organizer.test.tsx"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave47-s26.md",
+    "pr": "391",
+    "sha": "14388155485b0d51a787d0c96ecef85537084b27",
     "deployedBuild": "",
     "rollback": "Revert the governance or tooling commit; no production or destructive action.",
-    "result": "NOT_STARTED",
-    "nextAction": "Add or verify this governance control in an isolated worktree, run the applicable checks and attach evidence, then update result."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged Marketplace PR #391 (merge 14388155485b0d51a787d0c96ecef85537084b27, containing 00814836) added an axe-core accessibility test to apps/web/src/__tests__/patient-organizer.test.tsx:3,11,32-37: it imports axe-core, runs axe.run(document.body, wcag2a+wcag2aa tags, color-contrast and region disabled) and asserts expect(await violations()).toEqual([]) for the OrganizerPage first-run state. The web unit suite runs in the ci.yml web-apps job under the step 'unit tests (web, ops, widget; after the build, since the widget SDK test reads dist/sdk/manifest.json)' via npm test -w apps/web (vitest run). Recorded green main CI: run 50461649638 at headSha 14388155, conclusion success; web-apps job 155702674045 conclusion success, unit-test step conclusion success; job log shows 'PASS src/__tests__/patient-organizer.test.tsx (7 tests)' with 'OrganizerPage (5)' and the web vitest summary 'Test Files 86 passed | 1 skipped (87)'. Re-confirmed in later green main run 50483364226 at 68685317 (web-apps job 155770101802 success; log shows patient-organizer.test.tsx 7 tests passed, web Test Files 87 passed | 1 skipped (88)). Residuals: a single UI page/state in jsdom, only the first-run empty state is scanned, wcag2a/wcag2aa tags only with color-contrast and region rules disabled; no axe/accessibility step was added to Clinic CI, workspace CI or the Marketplace ops/Playwright jobs by this change. MERGED is merged code + recorded green CI evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S26-R044",
