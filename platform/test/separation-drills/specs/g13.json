@@ -1,0 +1,24 @@
+{
+  "gate": "G13",
+  "title": "Deployment order and rollback (contracts N and N-1)",
+  "owner": "separation QA (DeepSeek DS-1 harness)",
+  "environment": "AWS TEST only; synthetic data only; never the live pilot or production",
+  "status": "BLOCKED",
+  "blocker": "Independent deploy/rollback test on TEST not run: two independently deployable services are not deployed; the per-service deploy/rollback runbooks and N-1 contracts are not yet in place.",
+  "precondition": [
+    "AWS TEST only; synthetic data only",
+    "two independently deployable services",
+    "signed contracts N and N-1"
+  ],
+  "injectedFailure": "Deploy Marketplace and Provider Services individually in both orders; roll each back alone.",
+  "expectedBehaviour": [
+    "each side deploys and rolls back alone in both orders",
+    "the opposite side's release is unchanged",
+    "N-1 contracts compatible"
+  ],
+  "evidenceArtifact": "_docs/separation-drills/evidence/G13-<utc>.json (produced only by a real TEST run of the runner; no mock-only evidence counts)",
+  "cleanup": [
+    "restore known-good release; verify both services; record artifact"
+  ],
+  "sourceGate": "Clinic launch-gates/launch-manifest.json (read-only; G06-G13 all BLOCKED/NOT_RUN, evidence null at 2026-12-19)"
+}
