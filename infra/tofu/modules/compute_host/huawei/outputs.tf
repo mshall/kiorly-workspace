@@ -13,3 +13,4 @@ output "deploy_bucket" { value = huaweicloud_obs_bucket.deploy.bucket }
 output "deploy_bucket_arn" { value = huaweicloud_obs_bucket.deploy.bucket }
 output "deploy_document" { value = "none (pull-based deploy: the host polls object storage)" }
 output "public_ips" { value = huaweicloud_vpc_eip.host[*].address }
+output "private_ips" { value = huaweicloud_compute_instance.host[*].access_ip_v4 }
