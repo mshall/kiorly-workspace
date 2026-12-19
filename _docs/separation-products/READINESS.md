@@ -31,3 +31,12 @@ Rules: SP-1 cross-zone imports/copies · SP-2 cross-zone tables · SP-3 migratio
 ## Next (STEP 2 — only after the coordinator replies)
 Per repo, ONE small additive PR adding a lightweight boundary check to that repo's CI (one script + one unit test, at most one fast job; no paid features, no new runners). Batch pushes. Do not push to branches I do not own.
 Open questions for the coordinator: (a) is a product repo allowed to carry a boundary check script if its own claim is not in `LLM_HANDOFF` 0b? (b) may the schema→ownership diff be done read-only against `table-ownership.json` (agent D's map) for the SP-2 pass?
+
+## Addendum — second read-only pass (SP-2 table ownership, 20 Dec 2026)
+Source: marketplace `apps/api/boundaries/table-ownership.json` at origin/main `973f49a4` (52 decisions: 17 MARKETPLACE-owned, 20 PROVIDER-owned, rest SHARED); model names from each product repo's `*.prisma` at origin/main via `git grep '^model '`.
+- Clinic: 398 models — **no MARKETPLACE-owned** name, no PROVIDER-owned name (DISCOVERED).
+- Pharmacy: 162 models — none owned by MARKETPLACE or PROVIDER in the map (DISCOVERED).
+- Lab: 197 models — none MARKETPLACE-owned; `LabOrder` appears and the map also declares **PROVIDER** (the lab is the provider of that record; consistent with V20 "specialist products keep their own records") (DISCOVERED).
+- Account: 10 models — none MARKETPLACE/PROVIDER-owned (DISCOVERED).
+- Dental, Radiology: the `*.prisma` grep returned 0 models (schema may live under another glob) → **UNVERIFIED** for these two; next pass reads their schema path explicitly.
+Limit: this checks table-name ownership overlap only, not column-level shared DB use (SP-2 reads/writes). Severity: none found → Info; row 11 of the table above is now partially closed.
