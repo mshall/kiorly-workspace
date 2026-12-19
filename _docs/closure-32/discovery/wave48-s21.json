@@ -1,0 +1,132 @@
+{
+  "section": "S21",
+  "worker": "W348",
+  "sectionTitle": "REGIONAL PORTABILITY",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S21-R001",
+      "gap": "No versioned regional deployment contract for Egypt/UAE/Saudi and no version-check failure: clinic platform/data-cells.json is unchanged (version 1, cells frankfurt + cairo prepared-not-deployed, only marketProductionBinding.EG) and the new clinic provider-site \"regional contract\" (PR #336, _docs/provider-domains/TLS_EDGE_CONTRACT.md) is an unversioned edge/TLS slice with UAE not built and Saudi not decided; nothing fails when a deployment references an undefined or mismatched contract version."
+    },
+    {
+      "id": "S21-R003",
+      "gap": "Workspace infra/tofu/envs is unchanged since the prior pass: envs/test is applied/deployed on AWS and Huawei-env envs/prod still carries REPLACE_AFTER_REGION_VERIFICATION / REPLACE_RDS_FLAVOR / empty origin_allow_cidrs, so no Huawei Cairo environment renders a plan and no plan output is linked; the new clinic aws/provider-site-edge module (PR #336, staging only, tofu test against mock providers, never applied) is AWS-only, not a regional AWS TEST/Huawei Cairo plan."
+    },
+    {
+      "id": "S21-R004",
+      "gap": "Secrets stay per environment (test/pilot/prod prefixes), not per region; no IaC/repository check asserts \"no shared cross-region secret references\" (scenario J J2/J4/J6 only check neutral/pinned refs and identical aws/huawei interfaces); Huawei secret store never provisioned; no regional contract (R001 absent); new merged commits add none."
+    },
+    {
+      "id": "S21-R005",
+      "gap": "No regional contract and no check/test showing \"no cross-market shared database connection\"; clinic data-cells/residency tests are unchanged (one live EG cell, cairo prepared-not-deployed, only tenant/market binding assertions); no cross-cell connection-isolation test exists."
+    },
+    {
+      "id": "S21-R006",
+      "gap": "Keys remain per environment KMS/DEW (database/erx_signing_kms/payment_secrets); no encryption test shows a record encrypted under one region key cannot be decrypted with another region key; Huawei keys are validated only and never applied; no regional contract."
+    },
+    {
+      "id": "S21-R007",
+      "gap": "Backups share the AWS account/region with the primary and no separate per-region backup destinations are applied; no restore drill restores only from a target-region backup (kx-restore-drill is same-host scratch, cairo prepared-not-deployed); unchanged by new commits."
+    },
+    {
+      "id": "S21-R008",
+      "gap": "Retention is still per-environment tfvars knobs (test 7/30, prod 14/90 snapshot/backup) plus clinic per-market/record-type retention with disposal disabled; no per-regional-data-store/category retention values enforced by an automated check."
+    },
+    {
+      "id": "S21-R010",
+      "gap": "No regional dashboard and no synthetic check appearing on one with an alert route; monitoring_alarms is unchanged (AWS host/backup/CDN/DB alarms, payment_alarms AWS-only, Huawei SMN + one CES CPU alarm, budget manual) and Huawei modules validate only; new clinic provider-site-edge adds only an AWS ACM-expiry alarm."
+    },
+    {
+      "id": "S21-R011",
+      "gap": "No cost report attributes spend to each region/market: EnvTag is an env-level tag not activated in Billing and COSTS.md is modeled; marketplace FinOps cost-allocation engine / cost-lines / cost-records and the #380 provider cost engine have no region/market dimension (cloud cost tags are product+environment, live ingestion BLOCKED_EXTERNAL, cost lines default market EG, Huawei Cairo ELB price UNKNOWN=0), so no regional allocation is defined or attributed."
+    },
+    {
+      "id": "S21-R012",
+      "gap": "No documented drill shows Egyptian core operations continue when foreign control-plane access is removed and no observed maximum tolerable outage/fallback is stated; ENVIRONMENTS.md §10 still has no second-region failover and prod Huawei is plan-only; the new clinic TLS/edge contract DNS failover to the AWS edge is a design statement for provider sites only, nothing applied."
+    },
+    {
+      "id": "S21-R013",
+      "gap": "No inventory enumerates every external dependency with its offline/degraded behaviour and no check fails when runtime configuration references an unlisted dependency; existing payment register D01–D34, adapter catalogue and S20 F1–F12 are partial, and new clinic/marketplace docs add none."
+    },
+    {
+      "id": "S21-R014",
+      "gap": "No synthetic remote-control-outage simulation records degraded behaviour, user impact, duration and recovery with evidence; existing e2e/test/10-resilience and xp-07/08/26 runs cover provider/comms/API outages, not loss of the regional/foreign control plane."
+    },
+    {
+      "id": "S21-R015",
+      "gap": "No DNS-failure simulation records fallback/cached behaviour and recovery steps with no data loss; ENVIRONMENTS.md §10 zone-recreation plan and the new clinic TLS/edge contract DNS-failover paragraph are design only, nothing executed."
+    },
+    {
+      "id": "S21-R016",
+      "gap": "No simulation makes messaging unavailable and shows core tasks still complete with bounded retry/queue and honest status in a regional/control-outage context; messaging providers remain launch-locked OFF and new merged commits add no such simulation."
+    },
+    {
+      "id": "S21-R017",
+      "gap": "No simulated delayed configuration sync shows stale configuration detected/blocked and convergence measured; marketplace D-37 flag hierarchy (PR #398 d8a18fd) is deterministic flag evaluation with no sync/convergence simulation, and the passport v3 / geo-rollout stale-cache model rehearsals are mobile-config models, not regional config sync."
+    },
+    {
+      "id": "S21-R018",
+      "gap": "Cross-border/residency denials still return/throw without an audit record and no negative test attempts cross-market failover or read of protected records showing denial plus audit; new clinic D-47 record-share default-deny (#358), D-50/D-51 export field-authorization (#354/#360) and marketplace R11-02 market-scoped reports (#372/#373) are adjacent authorization controls, not a cross-market failover audit guard."
+    },
+    {
+      "id": "S21-R019",
+      "gap": "No AWS TEST vs Huawei Cairo gap-matrix deliverable with dated evidence source, verified/unverified status and owner for compute; S21 baseline §2.3 is discovery observation only (\"no manifest result changed\"), and the new clinic PR #336/#341 artefacts add only a provider-site TLS/edge per-region table and a mobile hosting-label model."
+    },
+    {
+      "id": "S21-R020",
+      "gap": "No gap-matrix deliverable (dated source, verified/unverified status, owner) for identity; baseline observation only; Keycloak/D-43 is not implemented in clinic or marketplace main (no Keycloak code in clinic; D-43/D-52 remain founder policy/test-only direction) and Huawei remains plan-only."
+    },
+    {
+      "id": "S21-R021",
+      "gap": "No gap-matrix deliverable with owner/dated status for managed DB; baseline observation only; Huawei RDS is plan-only with REPLACE_RDS_FLAVOR/REPLACE_AFTER_REGION_VERIFICATION and never applied; founder D-41 is policy direction only, no new merged implementation."
+    },
+    {
+      "id": "S21-R022",
+      "gap": "No gap-matrix deliverable for storage; baseline observation only; Huawei OBS/CDN/imaging/backup modules remain never applied; the new clinic provider-site-edge module is AWS CloudFront/ACM only (not Huawei parity)."
+    },
+    {
+      "id": "S21-R023",
+      "gap": "No AWS TEST vs Huawei Cairo gap-matrix deliverable for networking with per-row owner, dated evidence and verified/unverified status; baseline observation only; the new clinic TLS_EDGE_CONTRACT §4 per-region matrix is a provider-site edge/TLS slice (AWS TEST built/tested, Huawei Cairo contract only, UAE not built, Saudi undecided, no owner column, nothing applied), not the networking gap matrix."
+    },
+    {
+      "id": "S21-R024",
+      "gap": "No gap-matrix deliverable for queues; baseline observation only; no external broker or queue module exists on either cloud (single platform-jobs container replica 1) and there is no Huawei queue module or run."
+    },
+    {
+      "id": "S21-R025",
+      "gap": "No gap-matrix deliverable for observability with the required fields; baseline observation only; Huawei monitoring remains SMN + one CES CPU alarm, payment_alarms AWS-only and no AOM/CTS verification; new provider-site-edge adds only an AWS ACM-expiry alarm."
+    },
+    {
+      "id": "S21-R026",
+      "gap": "No gap-matrix deliverable for recovery with the required fields; baseline observation only; Huawei EVS/CBR/OBS remain plan-only with no restore or cross-region copy and RPO/RTO are not approved; D-40 DR objectives are planning-only and actual Huawei restore stays unverified."
+    },
+    {
+      "id": "S21-R028",
+      "gap": "No validation run in the allowlisted authorized AWS TEST environment and no evidence naming TEST account, region and run ID; scenario J is local wire-level fakes only, and new clinic tests/docs add no authorized-TEST validation of portable interfaces."
+    },
+    {
+      "id": "S21-R029",
+      "gap": "No plan-only outputs (e.g. Terraform plan) for target regions produced or linked in evidence; only tfvars/modules exist, Huawei placeholders deliberately prevent a plan, tofu validate is not a plan artefact, and the clinic provider-site-edge tofu test is a mock-provider module test, not a regional plan."
+    },
+    {
+      "id": "S21-R030",
+      "gap": "No cloud audit or plan evidence confirms zero live resources were created while producing plan-only regional configurations (which do not exist as plan outputs); AWS kx-test already holds resources provisioned from 27 Nov and no audit-trail artefact is linked."
+    },
+    {
+      "id": "S21-R031",
+      "gap": "No gap-matrix deliverable exists that marks actual Huawei restore unverified; the discovery baseline is observation only, no dated Huawei restore evidence exists, and the new merged docs (TLS/edge contract, cost sheet, geography model) are not the gap matrix."
+    },
+    {
+      "id": "S21-R032",
+      "gap": "No gap-matrix deliverable marking provider approval unverified; PAY_EXTERNAL_DEPENDENCIES D24 is a payments dependency register only, no provider/Huawei approval evidence exists, and no gap matrix was created."
+    },
+    {
+      "id": "S21-R033",
+      "gap": "No gap-matrix deliverable marking Saudi selection unverified; baseline only; the new clinic TLS/edge per-region table and v4-d geography model still record Saudi as \"not decided\"/\"undecided\" (hosting is a label, not a resource) with no dated selection evidence."
+    },
+    {
+      "id": "S21-R034",
+      "gap": "No gap-matrix deliverable marking local compliance decisions unverified; founder/counsel verification is still open in infra/tofu/README.md, envs/prod/terraform.tfvars and clinic data-cells legalGate; D-41 policy direction and the clinic v4-d geography docs are planning/UNVERIFIED notes, not the matrix."
+    }
+  ]
+}
