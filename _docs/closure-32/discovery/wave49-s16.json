@@ -1,0 +1,108 @@
+{
+  "section": "S16",
+  "worker": "W353",
+  "sectionTitle": "PASSPORT, IDENTITY AND CONSENT",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S16-R001",
+      "gap": "Still not met: D-53 (clinic PR #362, 87823f9d) makes roles a 12-capability authoritative matrix (approved additional roles, primary-only sensitive capabilities, explicit denies, maker-checker SoD) and clinic #354/#355/#358 tighten scope and default-deny record sharing, but authentication (JWT), KUPID/EMPI person identity, roles, clinical relationship (clinic relationships, marketplace continuity acting/family-hub permissions) and purpose remain separate subsystems; no test evaluates clinical relationship AND purpose together in one access decision."
+    },
+    {
+      "id": "S16-R002",
+      "gap": "No Keycloak validation: D-52 (clinic PR #361, de2bf4df) is a TEST/dev-only synthetic-administrator TOTP/recovery-code MFA pilot (env+flag+synthetic tenant+reserved mailbox gated), not self-hosted Keycloak; no Keycloak code/test and no synthetic login/session/logout run against a running self-hosted Keycloak exists at clinic cca337fa or marketplace 31b3c9e6."
+    },
+    {
+      "id": "S16-R003",
+      "gap": "No new provider-switch evidence: clinic #354-#362 and marketplace family-hub (#394)/patient-trust (#393) add no IdP switching; provider-switch contracts remain in the out-of-scope Passport/kiorex-account package and cutover stays OFF, so neither a synthetic switch run nor a recorded absence-with-evidence exists."
+    },
+    {
+      "id": "S16-R004",
+      "gap": "Unchanged: clinic bearer/OIDC tests reject wrong issuer/audience/signature for the single configured issuer; D-52 (#361) adds MFA only and no realm/issuer; no tenant/realm issuer-isolation test with synthetic identities and Keycloak K18/K19 not evidenced."
+    },
+    {
+      "id": "S16-R008",
+      "gap": "No identity/issuer/config rollback evidence: D-50's migration (#354) rewrites empty allowedClinicIds to ['*'] and marketplace EMPI migration rollback (empi-linking.int.spec.ts) is source-link rollback, not identity/issuer/config rollback restoring prior state without orphaned accounts; hosted rollback still unverified."
+    },
+    {
+      "id": "S16-R009",
+      "gap": "Still a default legacy dependency: workspace handoff records Cognito default and cutover OFF with retired-brand issuer hosts configured; D-52 is MFA, and no merged temporary identity compatibility bridge with documented owner, removal date and test exists."
+    },
+    {
+      "id": "S16-R012",
+      "gap": "Partial only: marketplace EMPI records verification evidence (sourceRef, method, evidenceRef, verifierSub, verifiedAt, validUntil) and mapping linkedAt/assuranceAtLink, while clinic keeps registrationProvenance and g2 section-level facts; no per-identity-attribute and per-source-link provenance (source system, record, timestamp, confidence) displayed per attribute, and direct patients.update still overwrites."
+    },
+    {
+      "id": "S16-R013",
+      "gap": "Partial only: the vendored @kiorly/patient-identity 0.5.0 README says every matcher function is deterministic with score/reasons, but the tarball ships dist only (no tests) and clinic tests assert outcome categories, not deterministic score/reasons on fixtures; no new matching test in clinic #354-#362 or marketplace tip adds one."
+    },
+    {
+      "id": "S16-R014",
+      "gap": "Partial only: marketplace EMPI resolution queue lists merge proposals/pending sources/suspended mappings and a merge needs a different checker, but there is no side-by-side duplicate-evidence review queue with approve/reject duplicate decisions; clinic mergeSafeDuplicatePatients still auto-merges 'safe' clusters without human review and no new commit changes it."
+    },
+    {
+      "id": "S16-R018",
+      "gap": "Unchanged: marketplace PatientService.updateProfile still overwrites name/DOB/nationalId with no old/new/actor/reason correction record; clinic patients.update overwrites and PatientProfileUpdated emits field names only; D-47/D-50/D-53 touch scope/roles, not identity correction history."
+    },
+    {
+      "id": "S16-R019",
+      "gap": "Partial only: marketplace EMPI EmpiMergeProposal plus append-only EmpiAudit (trigger-tested) keep maker/checker/reason/status/timestamps and are queryable via admin/empi/proposals, but proposals carry no evidence field, clinic claimHistory omits actorRef, and clinic duplicate-review decisions are not in this ledger, so no unified queryable full review history with evidence."
+    },
+    {
+      "id": "S16-R025",
+      "gap": "Partial only: marketplace GET /me/continuity/access-history (kiorly.continuity, flag-gated, real-Postgres test) returns at/action/outcome/actorRole/self/code/shareId — RecordAccessEvent has no purpose column, 'who' is role-only and 'what' action-only; clinic passport accessHistory still omits purpose; family-hub audit adds denials but no purpose; 'for which purpose' is not met."
+    },
+    {
+      "id": "S16-R027",
+      "gap": "Not met: no governed clinical break-glass (reason + authorization + audit + time limit) exists; D-48 (clinic PR #359, 89799128) is support-ticket PHI masking with owner-approved, time-limited, audited SupportAccessSession, not emergency patient-record access; D-46 emergency access was not implemented in #355 (physician scope only); admin/support access must not be cited."
+    },
+    {
+      "id": "S16-R029",
+      "gap": "Unchanged: clinic passport-v2-g2 service still hardcodes contactRecycledAt: null; only evaluateProof unit test with synthetic contactRecycledAt: 200 gives REVIEW; no test shows a recycled phone fails to open the old patient record or merge identities, and marketplace EMPI/continuity/family-hub add nothing."
+    },
+    {
+      "id": "S16-R030",
+      "gap": "Unchanged: no test that changed patient contact details update the correct identity with history without duplicate/hijack; marketplace updateProfile overwrites without history, clinic CHANGED_PHONE recovery stores only a keyed hash, and g2 change-center propose sets oldValue null; no new commit touches contact change."
+    },
+    {
+      "id": "S16-R031",
+      "gap": "Closest (lead decision needed): marketplace POST /me/dependants (kiorly.family_accounts) has no phone field and KXM-AC-03 patient.int.spec.ts registers a 5-year-old with name+DOB+relationship only (guardian-only, minors-only), bookingIdentity uses the guardian phone with the dependant's own name — but this is 19 Nov direct-to-main code with no PR (shallow-clone boundary ca526a30) and dependants are not Passport/MPI patient identities; no new merged PR test registers a phone-less minor."
+    },
+    {
+      "id": "S16-R032",
+      "gap": "Partial only: engine README says identifiers are optional and clinic intake/import without national ID creates without a confidence/review flag; EMPI requires IA3 evidence for linking and drafts flag reviewRequired, but no test registers a patient lacking identity documents with provenance/confidence flagged and a review path; no new commit changes this."
+    },
+    {
+      "id": "S16-R033",
+      "gap": "Partial only: clinic fullNamesAgree accepts spelling variants, name+DOB+phone never VERIFIED_EXISTING and bulk-import look-alikes go to review, but legacy double-linked auto-merge of compatible-name phone clusters remains and no deterministic similar-name fixture proves distinctness unless verified attributes support merge; no new matching test at either tip."
+    },
+    {
+      "id": "S16-R034",
+      "gap": "Partial only: marketplace EMPI supports dispute-reason suspension of mapping/master (reinstatement needs a different person), maker-checker merge/unmerge reversal ('not the same person' -> source master ACTIVE, resolveSurvivor restored) and SUPERSEDED conflicting merges, but no explicit disputed-merge scenario test tied to queryable review history and final linkage; clinic MPI merge disputes remain untested."
+    },
+    {
+      "id": "S16-R035",
+      "gap": "Partial only: marketplace EMPI unlink/revoke (reason 'wrong person') then relink to the correct master resolves to the right master, appends MAPPING_UNLINKED with operator+reason and rejects revocation without them, and clinic passport claim unlink exists; but records stay in local charts and no test restores moved clinical records via controlledUnmerge/MPI link correction. Partial."
+    },
+    {
+      "id": "S16-R036",
+      "gap": "Partial only: marketplace family-hub (#394, ce7f7e4c) verifies a co-guardian gains exactly the recorded scoped permissions only after accept + ops verification, primary guardian unaffected, revocation effective on the next request and stale stamps refused, majority removes both; clinic changeGuardian still leaves the new guardian PENDING_VERIFICATION and no single flow shows old guardian losing plus new guardian verified gaining after a guardian change."
+    },
+    {
+      "id": "S16-R037",
+      "gap": "Partial only: D-46 (#355) node tests assert unassigned physician -> fetchPhysicianNetworkClinicIds [] and fetchPatientListClinicScopeIds [] (not tenant-wide) and assertPatientInClinicScope NotFound for another clinic group; D-50 (#354) denies out-of-scope appointment/operation cancel, zeroes empty-scope admin insights; D-47 denies unwired sharing — but still no test refusing a denied facility consistently across identity search/suggestions and records (node stubs only, no HTTP/UI consistency case)."
+    },
+    {
+      "id": "S16-R039",
+      "gap": "Partial only: clinic identity-match.search stays tenant+clinic-scope bounded, masks identifiers, requires sufficient info and throttles; no surface or test has search results and suggestions evaluate roles, relationships, purposes/scopes or consent; D-53 roles matrix, marketplace continuity/family-hub authority checks and D-47 record-share guard do not gate identity search."
+    },
+    {
+      "id": "S16-R040",
+      "gap": "Partial only: clinic passport-consent vault enforces consent on the IMAGE channel for VAULT_ITEM records and marketplace continuity shares are record-subset scoped, but clinical photos are served on clinic scope + audit, and D-51 (#360) is a report-export matrix (RP-02 report keys, payments field redaction) — not medical images/media; no image-specific record-consent/purpose/relationship test for a denied identity fetching an image."
+    },
+    {
+      "id": "S16-R042",
+      "gap": "Partial only: marketplace continuity partner reads enforce signed organisation recipient, named-record subset, expiry/revocation and audit each read; clinic D-47 defaults unwired record-share to deny and cancels queued claims; D-50 fail-closes integration-client clinic allowlist — but purpose is not an access predicate and no synthetic test shows a downstream service enforcing the same scope + relationship + purpose with no privilege escalation."
+    }
+  ]
+}
