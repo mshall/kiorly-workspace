@@ -1,0 +1,32 @@
+{
+  "section": "S01",
+  "worker": "W357",
+  "sectionTitle": "EXECUTIVE REALITY CHECK",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S01-R018",
+      "gap": "Still open: the only Section 01 inventory (S01_PRODUCT_INVENTORY_2026-12-17.md §1.2, unchanged since cb7e7398) lists discovered editions (Nurse edition, pack_physio, Nurse SOLO/AGENCY, mobile workspaces, patient-mobile adjacent modules, surgical/medical-travel/identity/insurance lines) with evidence+status only and a blanket owner statement; it self-declares the edition inventory incomplete (§7 gap 5: no authoritative edition registry; OrganizationEdition covers only Clinic) and carries no per-entry owner column. Merged D-86 backlog still lists S01-R018 as a NOT_STARTED candidate; no edition register is merged; clinic origin/main cca337fa still has OrganizationEdition { CLINIC NURSE } only; newer marketplace surfaces (My Website workspace 4994ade7 flag OFF, provider domains fec4dbd2) are not listed in the Section 01 inventory."
+    },
+    {
+      "id": "S01-R019",
+      "gap": "Still open: §1.1 Class column uses ED for Nursing and composite labels ('P + shared contract' Pay, 'P (+ owns KVF)' Radiology, 'P + shared identity' Passport, 'P (standalone shared service)' Migration Hub, 'C (set of provider web SPAs)' Business web) rather than exactly one of product/shared engine/channel/internal tool, and gives no one-line rationale per entry; §1.2 discovered-edition entries are unclassified; §7 gap 9 says the mapping is not yet recorded. No merged doc since wave 39 adds a four-way classification with rationale; the D-86 backlog lists S01-R019 as a NOT_STARTED candidate and its CAPABILITY_VERDICT_REGISTER is not in tree."
+    },
+    {
+      "id": "S01-R020",
+      "gap": "Still open: nine attributes are populated only for the 17 named entries in §1.1 (several by cross-reference, e.g. 'Per product, see rows 6–10', 'Same as row 1'), while §1.2 discovered editions carry only Evidence+Status with no customer/job/daily user/buyer/outcome/operating cost/alternatives/owner, and per-customer operating cost is UNKNOWN for most entries. Nothing merged since wave 39 (workspace, clinic cca337fa, marketplace 31b3c9e6) adds the missing per-entry attributes; the D-86 backlog lists S01-R020 as a NOT_STARTED candidate."
+    },
+    {
+      "id": "S01-R021",
+      "gap": "Still open: §2 lists duplicated capabilities (per-product messaging senders vs ADR-101 hub, E46 outbox copied in four repos, Health Twin consumer glue, shared-package version skew, registry drift) but names no canonical implementation candidate for each; §7 next action 6 still asks to confirm cut-over and record one canonical owner per capability. No merged doc since wave 39 supplies a canonical candidate per duplicate for this list; marketplace D-65/D-72 and the directive backlog add definitions/tasks but do not update the Section 01 duplication list; the D-86 backlog lists S01-R021 as a NOT_STARTED candidate."
+    },
+    {
+      "id": "S01-R024",
+      "gap": "Still open: §4.2 ranks six candidates and §4.3 states falsifiers only for ranks 1–3 (Clinic, Pharmacy, Dental); ranks 4 Lab, 5 Radiology and 6 Nursing carry rationale only — no falsifiable hypothesis, success signal and disconfirming outcome per rank. Merged founder directive D-82 (policy direction, 19 Dec) names a primary launch segment but is not a per-rank falsifiable pilot ranking, and the backlog still lists S01-R024 as a NOT_STARTED candidate; no updated ranking doc exists on main since wave 39."
+    },
+    {
+      "id": "S01-R039",
+      "gap": "Still open: §6 gives one traced code-presence example per inventory entry but marks live access and regular use UNKNOWN for all 17 entries; no traced example evidence exists for live access or regular use. New merged marketplace D-65 (6012d2e3, active-usage.ts v2026-12-19.v1) only defines canonical completion events for six verticals and wires labelled proxies — definitions, not measured usage (DB completion adapters and synthetic-org flags not built; CS indicators still legacy proxies); clinic cca337fa hosted-v3.json is unauthenticated Passport V3 probes only and product-run.json is FIXTURE_TESTED — neither supplies one traced live-access+regular-use example per product, and the Section 01 inventory is unchanged."
+    }
+  ]
+}
