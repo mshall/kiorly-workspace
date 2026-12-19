@@ -47,3 +47,12 @@ Limit: this checks table-name ownership overlap only, not column-level shared DB
 - Lab: 20 flag-like files incl. `apps/api/src/feature-flags/feature-flag-keys.ts` and an e06 flag-parity test; catalogue exists but default/owner metadata not inspected in detail → UNVERIFIED.
 - Dental: 9 flag-like files (`apps/dental-api/src/admin.ts`, `core.ts`); Radiology: 14 (`apps/api/src/pacs-integration.ts`, `setup.ts`); Account: 0 → flag model for these three is UNVERIFIED (no catalogue confirmed by name).
 - Gap statement: V20 requires NEW product flags created ENABLED by default with owner metadata; catalogues inspected (clinic, pharmacy) carry no owner metadata and no explicit default → proposed owner: each product lane; fix: add `defaultEnabled: true` + `owner` to the flag definition + catalogue; keep security/readiness/money/cutover flags protected.
+
+## Addendum — SP-7 contracts pinning + SP-2 completion for Dental/Radiology (read-only, 20 Dec 2026)
+SP-7 (pinned `@kiorly/contracts` vendor tarball in each repo's package.json at origin/main):
+- Clinic `file:../../vendor/kiorly-contracts-1.88.0.tgz`; Pharmacy 1.88.0; Lab 1.88.0; Dental 1.91.0; Radiology 1.91.0; Account 1.91.0. Contracts repo package name `@kiorly/contracts`.
+- Finding: **version drift** — two pins in use (1.88.0 and 1.91.0, three minor apart). Whether any consumer supports contracts N and N-1 simultaneously is **UNVERIFIED** (no dual-version evidence found). Deploy order per repo is **UNVERIFIED**. Severity: Medium; proposed owner: release lane; proposed fix: pin one current version per repo, record the N/N-1 policy and deploy order.
+SP-2 completion (Dental/Radiology use SQL migrations, not Prisma):
+- Dental `apps/dental-api/migrations/*.sql` — 71 tables (CREATE TABLE), 0 normalized-name overlap with MARKETPLACE- or PROVIDER-owned decisions.
+- Radiology `apps/api/migrations/*.sql` — 108 tables, 0 overlap with MARKETPLACE/PROVIDER-owned decisions.
+- Row 11 (SP-2) is now DISCOVERED for all scanned product repos: no product schema table name matches a MARKETPLACE- or PROVIDER-owned decision in `table-ownership.json` (name-level only; column-level shared DB use still UNVERIFIED).
