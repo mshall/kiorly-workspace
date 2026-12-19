@@ -40,3 +40,10 @@ Source: marketplace `apps/api/boundaries/table-ownership.json` at origin/main `9
 - Account: 10 models — none MARKETPLACE/PROVIDER-owned (DISCOVERED).
 - Dental, Radiology: the `*.prisma` grep returned 0 models (schema may live under another glob) → **UNVERIFIED** for these two; next pass reads their schema path explicitly.
 Limit: this checks table-name ownership overlap only, not column-level shared DB use (SP-2 reads/writes). Severity: none found → Info; row 11 of the table above is now partially closed.
+
+## Addendum — SP-5 flags (read-only, 20 Dec 2026)
+- Clinic: `Docs/guides/clinic/inventory/flags.json` — **161 flags**; fields key/product/class/scopes/launchLocked/gate/dependsOn/whenOffEn (+edition 26, orgScope 36). Classes: Module 82, Launch-locked 56, Commercial 11, Integration 7, AI 5; launchLocked true 61, gate 61. **No default-state field and no owner field** in the inventory → default-ENABLED + owner metadata cannot be confirmed from it → **UNVERIFIED (gap)**. The protected classes (Launch-locked) are declared (good).
+- Pharmacy: `apps/api/src/feature-flags/feature-flag-keys.ts` — header says "All ship ON"; fields key, cls, dependsOn, launchLocked, offBehaviour; **no owner metadata** (gap). DISCOVERED.
+- Lab: 20 flag-like files incl. `apps/api/src/feature-flags/feature-flag-keys.ts` and an e06 flag-parity test; catalogue exists but default/owner metadata not inspected in detail → UNVERIFIED.
+- Dental: 9 flag-like files (`apps/dental-api/src/admin.ts`, `core.ts`); Radiology: 14 (`apps/api/src/pacs-integration.ts`, `setup.ts`); Account: 0 → flag model for these three is UNVERIFIED (no catalogue confirmed by name).
+- Gap statement: V20 requires NEW product flags created ENABLED by default with owner metadata; catalogues inspected (clinic, pharmacy) carry no owner metadata and no explicit default → proposed owner: each product lane; fix: add `defaultEnabled: true` + `owner` to the flag definition + catalogue; keep security/readiness/money/cutover flags protected.
