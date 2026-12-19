@@ -1,6 +1,6 @@
 // KIORLY_CLOSURE_32 S31 — Enterprise Acceptance Scorecard generator checks.
 // Proves the executable scorecard over the real frozen manifest + S27 scenario catalog:
-// 32 sections, counts reconcile to the manifest's recorded row states (368 evidence-backed rows
+// 32 sections, counts reconcile to the manifest's recorded row states (371 evidence-backed rows
 // MERGED — 22 S22 rows: 12 documentation rows from the first pass, 9 code+test-backed enforcement
 // rows (5 from the second pass, R024 offboarding from the fourth pass, R026 consent from the
 // seventh pass, R028 support-view masking from the ninth pass, R012 privileged-role MFA from the
@@ -191,6 +191,22 @@
 // RUNNING (15/48) and all section statuses are unchanged (25 RUNNING, 7/32 NOT_STARTED). Recorded
 // main ci run 50430059539 for d146f351 was still pending with no jobs at evaluation time; the
 // tests were read in the merged tree and not executed here, and deployedBuild stays empty.
+// The forty-sixth pass (wave 46, parallel 7: S13, S04, S18, S27, S14, S15, S30) added 3 rows,
+// none past MERGED: 3 S13 MIGRATION HUB AS A STANDALONE SHARED SERVICE rows on merged
+// mshall/kiorly-migration-hub PR #10 merge e38c88b50bd0206cbb7e7dadab9b6e2862a44998 (recorded
+// green main CI run 50437821112): S13-R002 Migration Hub owns its own jobs (durable append-only
+// single-node file journal with version CAS, lease tokens + fencing, idempotency key,
+// transactional outbox and durable job IDs; SIGKILL restart e2e reaches CUTOVER_APPROVAL; testIds
+// apps/migration-api/src/job-journal.node.test.ts, apps/migration-api/src/job-orchestrator.node.test.ts,
+// apps/migration-api/src/http-jobs.node.test.ts and tests/e2e/hub-http-restart-journey.node.test.ts in
+// the sibling Hub repo), S13-R013 historical type-check fixes rerun at current head (CI typecheck
+// step; testIds []) and S13-R014 the F10 defect set linked fix + CI typecheck regression gate
+// (testIds []); evidenceUri _docs/closure-32/discovery/wave46-s13.md (the in-tree merged worker
+// report named by the proposal, so no normalization was needed; the strict on-disk existence guard
+// is unchanged), repoPath mshall/kiorly-migration-hub, pr "10", deployedBuild "". The other 91 S13
+// rows remain NOT_STARTED; S04 (0/77), S18 (0/76), S27 (0/72), S14 (0/69), S15 (0/65) and S30
+// (0/62) advanced none and all their remaining rows stay NOT_STARTED. Section statuses are
+// unchanged: S13 stays RUNNING (11/91); 25 sections RUNNING, 7/32 NOT_STARTED.
 // Pending
 // metrics carry the 13 required fields as NOT_YET_MEASURED, zero eligible
 // denominator is INSUFFICIENT_DATA (never PASS), and invalid/missing input is rejected with a
@@ -347,16 +363,16 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
   for (const row of allRows) manifestCounts[row.result] += 1;
   assert.deepEqual(scorecard.engineeringStatus.counts, manifestCounts);
   assert.deepEqual(scorecard.totals.counts, manifestCounts);
-  assert.equal(manifestCounts.MERGED, 368);
-  assert.equal(manifestCounts.NOT_STARTED, 1733);
-  assert.equal(scorecard.totals.sectionRowCounts.MERGED, 368);
-  assert.equal(scorecard.totals.sectionRowCounts.NOT_STARTED, 1348);
+  assert.equal(manifestCounts.MERGED, 371);
+  assert.equal(manifestCounts.NOT_STARTED, 1730);
+  assert.equal(scorecard.totals.sectionRowCounts.MERGED, 371);
+  assert.equal(scorecard.totals.sectionRowCounts.NOT_STARTED, 1345);
   assert.equal(scorecard.totals.crossCuttingRowCounts.NOT_STARTED, 385);
   assert.equal(scorecard.totals.crossCuttingRowCounts.MERGED, 0);
   assert.equal(scorecard.engineeringStatus.overall, "NON_NOT_STARTED_ROWS_PRESENT");
   assert.equal(scorecard.engineeringStatus.allRowsNotStarted, false);
   // S01, S05, S06, S07, S08, S09, S10, S11, S12, S13, S14, S15, S16, S18, S19, S20, S21, S22, S23, S24, S25, S26, S28, S29 and S31 are the sections whose manifest status is RUNNING (partial:
-  // 33 MERGED of 39 S01 rows, 8 MERGED of 59 S05 rows, 24 MERGED of 75 S06 rows, 11 MERGED of 41 S07 rows, 21 MERGED of 49 S08 rows, 23 MERGED of 44 S09 rows, 10 MERGED of 39 S10 rows, 18 MERGED of 52 S11 rows, 6 MERGED of 30 S12 rows, 8 MERGED of 102 S13 rows, 19 MERGED of 88 S14 rows,
+  // 33 MERGED of 39 S01 rows, 8 MERGED of 59 S05 rows, 24 MERGED of 75 S06 rows, 11 MERGED of 41 S07 rows, 21 MERGED of 49 S08 rows, 23 MERGED of 44 S09 rows, 10 MERGED of 39 S10 rows, 18 MERGED of 52 S11 rows, 6 MERGED of 30 S12 rows, 11 MERGED of 102 S13 rows, 19 MERGED of 88 S14 rows,
   // 14 MERGED of 79 S15 rows, 18 MERGED of 43 S16 rows, 3 MERGED of 79 S18 rows, 15 MERGED of 48 S19 rows, 31 MERGED of 70 S20 rows, 3 MERGED of 34 S21 rows, 22 MERGED of 55 S22 rows,
   // 17 MERGED of 74 S23 rows, 4 MERGED of 64 S24 rows, 9 MERGED of 44 S25 rows, 15 MERGED of 56 S26 rows, 10 MERGED of 45 S28 rows,
   // 21 MERGED of 28 S29 rows and 5 MERGED of 48 S31 rows); the other 7 section-level statuses remain NOT_STARTED
@@ -442,8 +458,8 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
   assert.equal(s12Counts.MERGED, 6);
   assert.equal(s12Counts.NOT_STARTED, 24);
   const s13Counts = scorecard.sections.find((section: any) => section.id === "S13").counts;
-  assert.equal(s13Counts.MERGED, 8);
-  assert.equal(s13Counts.NOT_STARTED, 94);
+  assert.equal(s13Counts.MERGED, 11);
+  assert.equal(s13Counts.NOT_STARTED, 91);
   const s14Counts = scorecard.sections.find((section: any) => section.id === "S14").counts;
   assert.equal(s14Counts.MERGED, 19);
   assert.equal(s14Counts.NOT_STARTED, 69);
@@ -505,7 +521,7 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
   const advanced = allRows.filter((row: any) => row.result !== "NOT_STARTED");
   assert.deepEqual(
     advanced.map((row: any) => row.id).sort(),
-    ["S01-R001", "S01-R002", "S01-R003", "S01-R004", "S01-R005", "S01-R006", "S01-R007", "S01-R008", "S01-R009", "S01-R010", "S01-R011", "S01-R012", "S01-R013", "S01-R014", "S01-R015", "S01-R016", "S01-R017", "S01-R022", "S01-R023", "S01-R025", "S01-R026", "S01-R027", "S01-R028", "S01-R029", "S01-R030", "S01-R031", "S01-R032", "S01-R033", "S01-R034", "S01-R035", "S01-R036", "S01-R037", "S01-R038", "S05-R016", "S05-R020", "S05-R025", "S05-R037", "S05-R041", "S05-R044", "S05-R045", "S05-R059", "S06-R001", "S06-R003", "S06-R005", "S06-R006", "S06-R009", "S06-R010", "S06-R011", "S06-R014", "S06-R016", "S06-R017", "S06-R019", "S06-R021", "S06-R026", "S06-R028", "S06-R031", "S06-R036", "S06-R038", "S06-R039", "S06-R041", "S06-R043", "S06-R044", "S06-R047", "S06-R048", "S06-R074", "S07-R001", "S07-R004", "S07-R005", "S07-R009", "S07-R010", "S07-R011", "S07-R012", "S07-R013", "S07-R014", "S07-R020", "S07-R023", "S08-R001", "S08-R002", "S08-R004", "S08-R006", "S08-R007", "S08-R008", "S08-R010", "S08-R011", "S08-R013", "S08-R014", "S08-R016", "S08-R017", "S08-R024", "S08-R025", "S08-R026", "S08-R031", "S08-R032", "S08-R038", "S08-R040", "S08-R042", "S08-R045", "S09-R002", "S09-R003", "S09-R004", "S09-R005", "S09-R006", "S09-R007", "S09-R008", "S09-R009", "S09-R011", "S09-R012", "S09-R014", "S09-R015", "S09-R017", "S09-R018", "S09-R022", "S09-R024", "S09-R026", "S09-R031", "S09-R034", "S09-R035", "S09-R036", "S09-R038", "S09-R043", "S10-R003", "S10-R007", "S10-R011", "S10-R015", "S10-R023", "S10-R024", "S10-R027", "S10-R029", "S10-R033", "S10-R036", "S11-R001", "S11-R014", "S11-R017", "S11-R020", "S11-R021", "S11-R022", "S11-R023", "S11-R024", "S11-R028", "S11-R031", "S11-R034", "S11-R035", "S11-R037", "S11-R041", "S11-R042", "S11-R047", "S11-R049", "S11-R050", "S12-R011", "S12-R015", "S12-R016", "S12-R022", "S12-R023", "S12-R026", "S13-R008", "S13-R009", "S13-R010", "S13-R011", "S13-R012", "S13-R035", "S13-R040", "S13-R041", "S14-R007", "S14-R019", "S14-R020", "S14-R021", "S14-R022", "S14-R024", "S14-R025", "S14-R026", "S14-R028", "S14-R029", "S14-R031", "S14-R032", "S14-R038", "S14-R039", "S14-R041", "S14-R045", "S14-R050", "S14-R052", "S14-R059", "S15-R003", "S15-R018", "S15-R019", "S15-R022", "S15-R032", "S15-R040", "S15-R042", "S15-R058", "S15-R066", "S15-R067", "S15-R068", "S15-R069", "S15-R070", "S15-R071", "S16-R005", "S16-R006", "S16-R007", "S16-R010", "S16-R011", "S16-R015", "S16-R016", "S16-R017", "S16-R020", "S16-R021", "S16-R022", "S16-R023", "S16-R024", "S16-R026", "S16-R028", "S16-R038", "S16-R041", "S16-R043", "S18-R029", "S18-R055", "S18-R072", "S19-R006", "S19-R007", "S19-R015", "S19-R016", "S19-R023", "S19-R024", "S19-R025", "S19-R031", "S19-R034", "S19-R035", "S19-R036", "S19-R038", "S19-R039", "S19-R047", "S19-R048", "S20-R015", "S20-R017", "S20-R022", "S20-R024", "S20-R026", "S20-R027", "S20-R028", "S20-R029", "S20-R030", "S20-R031", "S20-R032", "S20-R033", "S20-R034", "S20-R035", "S20-R037", "S20-R039", "S20-R040", "S20-R041", "S20-R042", "S20-R043", "S20-R045", "S20-R046", "S20-R047", "S20-R048", "S20-R049", "S20-R050", "S20-R065", "S20-R066", "S20-R067", "S20-R068", "S20-R070", "S21-R002", "S21-R009", "S21-R027", "S22-R001", "S22-R002", "S22-R003", "S22-R004", "S22-R005", "S22-R006", "S22-R007", "S22-R008", "S22-R009", "S22-R010", "S22-R012", "S22-R013", "S22-R014", "S22-R015", "S22-R016", "S22-R017", "S22-R024", "S22-R026", "S22-R028", "S22-R042", "S22-R043", "S22-R050", "S23-R001", "S23-R002", "S23-R003", "S23-R004", "S23-R005", "S23-R006", "S23-R016", "S23-R017", "S23-R019", "S23-R020", "S23-R021", "S23-R022", "S23-R023", "S23-R025", "S23-R026", "S23-R070", "S23-R073", "S24-R021", "S24-R022", "S24-R024", "S24-R027", "S25-R003", "S25-R007", "S25-R009", "S25-R011", "S25-R013", "S25-R014", "S25-R024", "S25-R026", "S25-R027", "S26-R008", "S26-R020", "S26-R025", "S26-R032", "S26-R033", "S26-R034", "S26-R035", "S26-R037", "S26-R038", "S26-R039", "S26-R040", "S26-R041", "S26-R042", "S26-R044", "S26-R045", "S28-R017", "S28-R019", "S28-R020", "S28-R021", "S28-R022", "S28-R023", "S28-R030", "S28-R031", "S28-R034", "S28-R036", "S29-R001", "S29-R002", "S29-R003", "S29-R004", "S29-R005", "S29-R006", "S29-R007", "S29-R008", "S29-R009", "S29-R010", "S29-R011", "S29-R012", "S29-R013", "S29-R014", "S29-R019", "S29-R020", "S29-R021", "S29-R022", "S29-R023", "S29-R024", "S29-R025", "S31-R001", "S31-R016", "S31-R017", "S31-R045", "S31-R046"],
+    ["S01-R001", "S01-R002", "S01-R003", "S01-R004", "S01-R005", "S01-R006", "S01-R007", "S01-R008", "S01-R009", "S01-R010", "S01-R011", "S01-R012", "S01-R013", "S01-R014", "S01-R015", "S01-R016", "S01-R017", "S01-R022", "S01-R023", "S01-R025", "S01-R026", "S01-R027", "S01-R028", "S01-R029", "S01-R030", "S01-R031", "S01-R032", "S01-R033", "S01-R034", "S01-R035", "S01-R036", "S01-R037", "S01-R038", "S05-R016", "S05-R020", "S05-R025", "S05-R037", "S05-R041", "S05-R044", "S05-R045", "S05-R059", "S06-R001", "S06-R003", "S06-R005", "S06-R006", "S06-R009", "S06-R010", "S06-R011", "S06-R014", "S06-R016", "S06-R017", "S06-R019", "S06-R021", "S06-R026", "S06-R028", "S06-R031", "S06-R036", "S06-R038", "S06-R039", "S06-R041", "S06-R043", "S06-R044", "S06-R047", "S06-R048", "S06-R074", "S07-R001", "S07-R004", "S07-R005", "S07-R009", "S07-R010", "S07-R011", "S07-R012", "S07-R013", "S07-R014", "S07-R020", "S07-R023", "S08-R001", "S08-R002", "S08-R004", "S08-R006", "S08-R007", "S08-R008", "S08-R010", "S08-R011", "S08-R013", "S08-R014", "S08-R016", "S08-R017", "S08-R024", "S08-R025", "S08-R026", "S08-R031", "S08-R032", "S08-R038", "S08-R040", "S08-R042", "S08-R045", "S09-R002", "S09-R003", "S09-R004", "S09-R005", "S09-R006", "S09-R007", "S09-R008", "S09-R009", "S09-R011", "S09-R012", "S09-R014", "S09-R015", "S09-R017", "S09-R018", "S09-R022", "S09-R024", "S09-R026", "S09-R031", "S09-R034", "S09-R035", "S09-R036", "S09-R038", "S09-R043", "S10-R003", "S10-R007", "S10-R011", "S10-R015", "S10-R023", "S10-R024", "S10-R027", "S10-R029", "S10-R033", "S10-R036", "S11-R001", "S11-R014", "S11-R017", "S11-R020", "S11-R021", "S11-R022", "S11-R023", "S11-R024", "S11-R028", "S11-R031", "S11-R034", "S11-R035", "S11-R037", "S11-R041", "S11-R042", "S11-R047", "S11-R049", "S11-R050", "S12-R011", "S12-R015", "S12-R016", "S12-R022", "S12-R023", "S12-R026", "S13-R002", "S13-R008", "S13-R009", "S13-R010", "S13-R011", "S13-R012", "S13-R013", "S13-R014", "S13-R035", "S13-R040", "S13-R041", "S14-R007", "S14-R019", "S14-R020", "S14-R021", "S14-R022", "S14-R024", "S14-R025", "S14-R026", "S14-R028", "S14-R029", "S14-R031", "S14-R032", "S14-R038", "S14-R039", "S14-R041", "S14-R045", "S14-R050", "S14-R052", "S14-R059", "S15-R003", "S15-R018", "S15-R019", "S15-R022", "S15-R032", "S15-R040", "S15-R042", "S15-R058", "S15-R066", "S15-R067", "S15-R068", "S15-R069", "S15-R070", "S15-R071", "S16-R005", "S16-R006", "S16-R007", "S16-R010", "S16-R011", "S16-R015", "S16-R016", "S16-R017", "S16-R020", "S16-R021", "S16-R022", "S16-R023", "S16-R024", "S16-R026", "S16-R028", "S16-R038", "S16-R041", "S16-R043", "S18-R029", "S18-R055", "S18-R072", "S19-R006", "S19-R007", "S19-R015", "S19-R016", "S19-R023", "S19-R024", "S19-R025", "S19-R031", "S19-R034", "S19-R035", "S19-R036", "S19-R038", "S19-R039", "S19-R047", "S19-R048", "S20-R015", "S20-R017", "S20-R022", "S20-R024", "S20-R026", "S20-R027", "S20-R028", "S20-R029", "S20-R030", "S20-R031", "S20-R032", "S20-R033", "S20-R034", "S20-R035", "S20-R037", "S20-R039", "S20-R040", "S20-R041", "S20-R042", "S20-R043", "S20-R045", "S20-R046", "S20-R047", "S20-R048", "S20-R049", "S20-R050", "S20-R065", "S20-R066", "S20-R067", "S20-R068", "S20-R070", "S21-R002", "S21-R009", "S21-R027", "S22-R001", "S22-R002", "S22-R003", "S22-R004", "S22-R005", "S22-R006", "S22-R007", "S22-R008", "S22-R009", "S22-R010", "S22-R012", "S22-R013", "S22-R014", "S22-R015", "S22-R016", "S22-R017", "S22-R024", "S22-R026", "S22-R028", "S22-R042", "S22-R043", "S22-R050", "S23-R001", "S23-R002", "S23-R003", "S23-R004", "S23-R005", "S23-R006", "S23-R016", "S23-R017", "S23-R019", "S23-R020", "S23-R021", "S23-R022", "S23-R023", "S23-R025", "S23-R026", "S23-R070", "S23-R073", "S24-R021", "S24-R022", "S24-R024", "S24-R027", "S25-R003", "S25-R007", "S25-R009", "S25-R011", "S25-R013", "S25-R014", "S25-R024", "S25-R026", "S25-R027", "S26-R008", "S26-R020", "S26-R025", "S26-R032", "S26-R033", "S26-R034", "S26-R035", "S26-R037", "S26-R038", "S26-R039", "S26-R040", "S26-R041", "S26-R042", "S26-R044", "S26-R045", "S28-R017", "S28-R019", "S28-R020", "S28-R021", "S28-R022", "S28-R023", "S28-R030", "S28-R031", "S28-R034", "S28-R036", "S29-R001", "S29-R002", "S29-R003", "S29-R004", "S29-R005", "S29-R006", "S29-R007", "S29-R008", "S29-R009", "S29-R010", "S29-R011", "S29-R012", "S29-R013", "S29-R014", "S29-R019", "S29-R020", "S29-R021", "S29-R022", "S29-R023", "S29-R024", "S29-R025", "S31-R001", "S31-R016", "S31-R017", "S31-R045", "S31-R046"],
   );
   for (const row of advanced) {
     assert.equal(row.result, "MERGED", `${row.id} advanced result`);
@@ -542,14 +558,14 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
   const testsBacked = advanced.filter((row: any) => row.testIds.length > 0);
   assert.deepEqual(
     testsBacked.map((row: any) => row.id),
-    ["S05-R016", "S05-R020", "S05-R025", "S05-R037", "S05-R041", "S05-R044", "S05-R045", "S05-R059", "S06-R001", "S06-R003", "S06-R005", "S06-R006", "S06-R009", "S06-R010", "S06-R011", "S06-R014", "S06-R016", "S06-R017", "S06-R019", "S06-R021", "S06-R026", "S06-R028", "S06-R031", "S06-R036", "S06-R038", "S06-R039", "S06-R041", "S06-R043", "S06-R044", "S06-R047", "S06-R048", "S06-R074", "S07-R001", "S07-R004", "S07-R005", "S07-R009", "S07-R010", "S07-R011", "S07-R012", "S07-R013", "S07-R014", "S07-R020", "S07-R023", "S08-R001", "S08-R002", "S08-R004", "S08-R006", "S08-R007", "S08-R008", "S08-R010", "S08-R011", "S08-R013", "S08-R014", "S08-R016", "S08-R017", "S08-R024", "S08-R025", "S08-R026", "S08-R031", "S08-R032", "S08-R038", "S08-R040", "S08-R042", "S08-R045", "S09-R002", "S09-R003", "S09-R004", "S09-R005", "S09-R006", "S09-R007", "S09-R008", "S09-R009", "S09-R011", "S09-R012", "S09-R014", "S09-R015", "S09-R017", "S09-R018", "S09-R022", "S09-R024", "S09-R026", "S09-R031", "S09-R034", "S09-R035", "S09-R036", "S09-R038", "S09-R043", "S10-R003", "S10-R007", "S10-R011", "S10-R015", "S10-R023", "S10-R024", "S10-R027", "S10-R029", "S10-R033", "S10-R036", "S11-R001", "S11-R014", "S11-R017", "S11-R020", "S11-R021", "S11-R022", "S11-R023", "S11-R024", "S11-R028", "S11-R031", "S11-R034", "S11-R035", "S11-R037", "S11-R041", "S11-R042", "S11-R047", "S11-R049", "S11-R050", "S12-R011", "S12-R015", "S12-R016", "S12-R022", "S12-R023", "S12-R026", "S13-R035", "S13-R040", "S13-R041", "S14-R007", "S14-R019", "S14-R020", "S14-R021", "S14-R022", "S14-R024", "S14-R025", "S14-R026", "S14-R028", "S14-R029", "S14-R031", "S14-R032", "S14-R038", "S14-R039", "S14-R041", "S14-R045", "S14-R050", "S14-R052", "S14-R059", "S15-R003", "S15-R018", "S15-R019", "S15-R022", "S15-R032", "S15-R040", "S15-R042", "S15-R058", "S15-R066", "S15-R067", "S15-R068", "S15-R069", "S15-R070", "S15-R071", "S16-R005", "S16-R006", "S16-R007", "S16-R010", "S16-R011", "S16-R015", "S16-R016", "S16-R017", "S16-R020", "S16-R021", "S16-R022", "S16-R023", "S16-R024", "S16-R026", "S16-R028", "S16-R038", "S16-R041", "S16-R043", "S18-R029", "S18-R072", "S19-R006", "S19-R007", "S19-R015", "S19-R016", "S19-R025", "S19-R031", "S19-R034", "S19-R035", "S19-R036", "S19-R038", "S19-R039", "S19-R047", "S19-R048", "S20-R037", "S20-R039", "S20-R040", "S20-R041", "S20-R042", "S20-R043", "S20-R045", "S20-R046", "S20-R047", "S20-R048", "S20-R049", "S20-R050", "S20-R065", "S21-R002", "S21-R009", "S21-R027", "S22-R012", "S22-R013", "S22-R014", "S22-R015", "S22-R016", "S22-R017", "S22-R024", "S22-R026", "S22-R028", "S22-R050", "S23-R016", "S23-R017", "S23-R019", "S23-R020", "S23-R021", "S23-R022", "S23-R023", "S23-R025", "S23-R026", "S23-R070", "S23-R073", "S24-R021", "S24-R022", "S24-R024", "S24-R027", "S25-R003", "S25-R007", "S25-R011", "S25-R013", "S25-R014", "S25-R026", "S25-R027", "S26-R008", "S26-R020", "S26-R032", "S26-R037", "S26-R038", "S26-R042", "S26-R044", "S26-R045", "S28-R017", "S28-R019", "S28-R020", "S28-R021", "S28-R022", "S28-R023", "S28-R030", "S28-R031", "S28-R034", "S28-R036", "S31-R001", "S31-R016", "S31-R017", "S31-R045", "S31-R046"],
+    ["S05-R016", "S05-R020", "S05-R025", "S05-R037", "S05-R041", "S05-R044", "S05-R045", "S05-R059", "S06-R001", "S06-R003", "S06-R005", "S06-R006", "S06-R009", "S06-R010", "S06-R011", "S06-R014", "S06-R016", "S06-R017", "S06-R019", "S06-R021", "S06-R026", "S06-R028", "S06-R031", "S06-R036", "S06-R038", "S06-R039", "S06-R041", "S06-R043", "S06-R044", "S06-R047", "S06-R048", "S06-R074", "S07-R001", "S07-R004", "S07-R005", "S07-R009", "S07-R010", "S07-R011", "S07-R012", "S07-R013", "S07-R014", "S07-R020", "S07-R023", "S08-R001", "S08-R002", "S08-R004", "S08-R006", "S08-R007", "S08-R008", "S08-R010", "S08-R011", "S08-R013", "S08-R014", "S08-R016", "S08-R017", "S08-R024", "S08-R025", "S08-R026", "S08-R031", "S08-R032", "S08-R038", "S08-R040", "S08-R042", "S08-R045", "S09-R002", "S09-R003", "S09-R004", "S09-R005", "S09-R006", "S09-R007", "S09-R008", "S09-R009", "S09-R011", "S09-R012", "S09-R014", "S09-R015", "S09-R017", "S09-R018", "S09-R022", "S09-R024", "S09-R026", "S09-R031", "S09-R034", "S09-R035", "S09-R036", "S09-R038", "S09-R043", "S10-R003", "S10-R007", "S10-R011", "S10-R015", "S10-R023", "S10-R024", "S10-R027", "S10-R029", "S10-R033", "S10-R036", "S11-R001", "S11-R014", "S11-R017", "S11-R020", "S11-R021", "S11-R022", "S11-R023", "S11-R024", "S11-R028", "S11-R031", "S11-R034", "S11-R035", "S11-R037", "S11-R041", "S11-R042", "S11-R047", "S11-R049", "S11-R050", "S12-R011", "S12-R015", "S12-R016", "S12-R022", "S12-R023", "S12-R026", "S13-R002", "S13-R035", "S13-R040", "S13-R041", "S14-R007", "S14-R019", "S14-R020", "S14-R021", "S14-R022", "S14-R024", "S14-R025", "S14-R026", "S14-R028", "S14-R029", "S14-R031", "S14-R032", "S14-R038", "S14-R039", "S14-R041", "S14-R045", "S14-R050", "S14-R052", "S14-R059", "S15-R003", "S15-R018", "S15-R019", "S15-R022", "S15-R032", "S15-R040", "S15-R042", "S15-R058", "S15-R066", "S15-R067", "S15-R068", "S15-R069", "S15-R070", "S15-R071", "S16-R005", "S16-R006", "S16-R007", "S16-R010", "S16-R011", "S16-R015", "S16-R016", "S16-R017", "S16-R020", "S16-R021", "S16-R022", "S16-R023", "S16-R024", "S16-R026", "S16-R028", "S16-R038", "S16-R041", "S16-R043", "S18-R029", "S18-R072", "S19-R006", "S19-R007", "S19-R015", "S19-R016", "S19-R025", "S19-R031", "S19-R034", "S19-R035", "S19-R036", "S19-R038", "S19-R039", "S19-R047", "S19-R048", "S20-R037", "S20-R039", "S20-R040", "S20-R041", "S20-R042", "S20-R043", "S20-R045", "S20-R046", "S20-R047", "S20-R048", "S20-R049", "S20-R050", "S20-R065", "S21-R002", "S21-R009", "S21-R027", "S22-R012", "S22-R013", "S22-R014", "S22-R015", "S22-R016", "S22-R017", "S22-R024", "S22-R026", "S22-R028", "S22-R050", "S23-R016", "S23-R017", "S23-R019", "S23-R020", "S23-R021", "S23-R022", "S23-R023", "S23-R025", "S23-R026", "S23-R070", "S23-R073", "S24-R021", "S24-R022", "S24-R024", "S24-R027", "S25-R003", "S25-R007", "S25-R011", "S25-R013", "S25-R014", "S25-R026", "S25-R027", "S26-R008", "S26-R020", "S26-R032", "S26-R037", "S26-R038", "S26-R042", "S26-R044", "S26-R045", "S28-R017", "S28-R019", "S28-R020", "S28-R021", "S28-R022", "S28-R023", "S28-R030", "S28-R031", "S28-R034", "S28-R036", "S31-R001", "S31-R016", "S31-R017", "S31-R045", "S31-R046"],
   );
   for (const row of testsBacked) {
     let expectedEvidenceUri = "_docs/closure-32/PROGRESS_LEDGER_2026-12-17.md";
     if (row.section === "S14") expectedEvidenceUri = "_docs/closure-32/CLOSURE32_STATUS.md";
     else if (row.section === "S05") expectedEvidenceUri = "_docs/closure-32/discovery/wave39-s05.md";
     else if (row.section === "S15") expectedEvidenceUri = "_docs/closure-32/discovery/wave39-s15.md";
-    else if (row.section === "S13") expectedEvidenceUri = "_docs/closure-32/discovery/wave40-s13.md";
+    else if (row.section === "S13") expectedEvidenceUri = row.id === "S13-R002" ? "_docs/closure-32/discovery/wave46-s13.md" : "_docs/closure-32/discovery/wave40-s13.md";
     else if (row.section === "S16") expectedEvidenceUri = "_docs/closure-32/CLOSURE32_STATUS.md";
     else if (row.id === "S26-R008") expectedEvidenceUri = "_docs/handbook/12_Decisions_Index.md";
     else if (row.id === "S26-R020") expectedEvidenceUri = "platform/traceability/engine-product-map.json";
@@ -657,11 +673,14 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
     assert.deepEqual(row.testIds, expected.testIds, `${id} testIds`);
   }
   const s13Expected: Record<string, { pr: string; sha: string; testIds: string[] }> = {
+    "S13-R002": { pr: "10", sha: "e38c88b50bd0206cbb7e7dadab9b6e2862a44998", testIds: ["apps/migration-api/src/job-journal.node.test.ts", "apps/migration-api/src/job-orchestrator.node.test.ts", "apps/migration-api/src/http-jobs.node.test.ts", "tests/e2e/hub-http-restart-journey.node.test.ts"] },
     "S13-R008": { pr: "272", sha: "ca502c7b424e74267c975b75d23d8d1d5ed55ab2", testIds: [] },
     "S13-R009": { pr: "272", sha: "ca502c7b424e74267c975b75d23d8d1d5ed55ab2", testIds: [] },
     "S13-R010": { pr: "272", sha: "ca502c7b424e74267c975b75d23d8d1d5ed55ab2", testIds: [] },
     "S13-R011": { pr: "272", sha: "ca502c7b424e74267c975b75d23d8d1d5ed55ab2", testIds: [] },
     "S13-R012": { pr: "272", sha: "ca502c7b424e74267c975b75d23d8d1d5ed55ab2", testIds: [] },
+    "S13-R013": { pr: "10", sha: "e38c88b50bd0206cbb7e7dadab9b6e2862a44998", testIds: [] },
+    "S13-R014": { pr: "10", sha: "e38c88b50bd0206cbb7e7dadab9b6e2862a44998", testIds: [] },
     "S13-R035": { pr: "7", sha: "1632d3820c0f47c50c9de2d1de7f9d7155831d7a", testIds: ["packages/migration-core/src/i18n/i18n.node.test.ts", "packages/i18n-catalogue/src/mixed-language.node.test.ts"] },
     "S13-R040": { pr: "7", sha: "1632d3820c0f47c50c9de2d1de7f9d7155831d7a", testIds: ["packages/migration-core/src/i18n/i18n.node.test.ts", "packages/i18n-catalogue/src/mixed-language.node.test.ts"] },
     "S13-R041": { pr: "7", sha: "1632d3820c0f47c50c9de2d1de7f9d7155831d7a", testIds: ["packages/migration-core/src/i18n/i18n.node.test.ts", "packages/i18n-catalogue/src/mixed-language.node.test.ts"] },
@@ -674,11 +693,12 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
     assert.deepEqual(row.testIds, expected.testIds, `${id} testIds`);
   }
   // S13 evidenceUri mapping: R008–R012 rest on the merged discovery baseline; R035/R040/R041 on
-  // the wave-40 S13 worker report (the Hub test files live in the sibling repo, not in this tree).
+  // the wave-40 S13 worker report; R002/R013/R014 on the wave-46 S13 worker report (the Hub test
+  // files live in the sibling repo, not in this tree).
   for (const row of advanced.filter((row: any) => row.section === "S13")) {
-    const expectedEvidence = ["S13-R008", "S13-R009", "S13-R010", "S13-R011", "S13-R012"].includes(row.id)
-      ? "_docs/closure-32/discovery/S13_BASELINE_2026-12-17.md"
-      : "_docs/closure-32/discovery/wave40-s13.md";
+    let expectedEvidence = "_docs/closure-32/discovery/wave40-s13.md";
+    if (["S13-R008", "S13-R009", "S13-R010", "S13-R011", "S13-R012"].includes(row.id)) expectedEvidence = "_docs/closure-32/discovery/S13_BASELINE_2026-12-17.md";
+    else if (["S13-R002", "S13-R013", "S13-R014"].includes(row.id)) expectedEvidence = "_docs/closure-32/discovery/wave46-s13.md";
     assert.equal(row.evidenceUri, expectedEvidence, `${row.id} evidenceUri is the S13 merged evidence record`);
   }
   const wave41Expected: Record<string, { pr: string; sha: string; repoPath: string; evidenceUri: string; testIds: string[] }> = {
@@ -748,6 +768,22 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
     assert.equal(row.sha, expected.sha, `${id} sha`);
     assert.equal(row.repoPath, expected.repoPath, `${id} repoPath`);
     assert.equal(row.evidenceUri, expected.evidenceUri, `${id} evidenceUri is the wave-44 merged evidence record`);
+    assert.deepEqual(row.testIds, expected.testIds, `${id} testIds`);
+    assert.equal(row.deployedBuild, "", `${id} deployedBuild empty`);
+  }
+  const wave46Expected: Record<string, { pr: string; sha: string; repoPath: string; evidenceUri: string; testIds: string[] }> = {
+    "S13-R002": { pr: "10", sha: "e38c88b50bd0206cbb7e7dadab9b6e2862a44998", repoPath: "mshall/kiorly-migration-hub", evidenceUri: "_docs/closure-32/discovery/wave46-s13.md", testIds: ["apps/migration-api/src/job-journal.node.test.ts", "apps/migration-api/src/job-orchestrator.node.test.ts", "apps/migration-api/src/http-jobs.node.test.ts", "tests/e2e/hub-http-restart-journey.node.test.ts"] },
+    "S13-R013": { pr: "10", sha: "e38c88b50bd0206cbb7e7dadab9b6e2862a44998", repoPath: "mshall/kiorly-migration-hub", evidenceUri: "_docs/closure-32/discovery/wave46-s13.md", testIds: [] },
+    "S13-R014": { pr: "10", sha: "e38c88b50bd0206cbb7e7dadab9b6e2862a44998", repoPath: "mshall/kiorly-migration-hub", evidenceUri: "_docs/closure-32/discovery/wave46-s13.md", testIds: [] },
+  };
+  for (const [id, expected] of Object.entries(wave46Expected)) {
+    const row = advanced.find((candidate: any) => candidate.id === id);
+    assert.ok(row, `${id} advanced`);
+    assert.equal(row.result, "MERGED", `${id} result`);
+    assert.equal(row.pr, expected.pr, `${id} pr`);
+    assert.equal(row.sha, expected.sha, `${id} sha`);
+    assert.equal(row.repoPath, expected.repoPath, `${id} repoPath`);
+    assert.equal(row.evidenceUri, expected.evidenceUri, `${id} evidenceUri is the wave-46 merged evidence record`);
     assert.deepEqual(row.testIds, expected.testIds, `${id} testIds`);
     assert.equal(row.deployedBuild, "", `${id} deployedBuild empty`);
   }
@@ -999,7 +1035,7 @@ test("closure32 S31: scorecard over the real manifest reports 32 sections, count
   assert.equal(s22IntegrationRecoveryRow.evidenceUri, "_docs/closure-32/CLOSURE32_STATUS.md");
   assert.deepEqual(
     advanced.filter((row: any) => row.testIds.length === 0).map((row: any) => row.id),
-    ["S01-R001", "S01-R002", "S01-R003", "S01-R004", "S01-R005", "S01-R006", "S01-R007", "S01-R008", "S01-R009", "S01-R010", "S01-R011", "S01-R012", "S01-R013", "S01-R014", "S01-R015", "S01-R016", "S01-R017", "S01-R022", "S01-R023", "S01-R025", "S01-R026", "S01-R027", "S01-R028", "S01-R029", "S01-R030", "S01-R031", "S01-R032", "S01-R033", "S01-R034", "S01-R035", "S01-R036", "S01-R037", "S01-R038", "S13-R008", "S13-R009", "S13-R010", "S13-R011", "S13-R012", "S18-R055", "S19-R023", "S19-R024", "S20-R015", "S20-R017", "S20-R022", "S20-R024", "S20-R026", "S20-R027", "S20-R028", "S20-R029", "S20-R030", "S20-R031", "S20-R032", "S20-R033", "S20-R034", "S20-R035", "S20-R066", "S20-R067", "S20-R068", "S20-R070", "S22-R001", "S22-R002", "S22-R003", "S22-R004", "S22-R005", "S22-R006", "S22-R007", "S22-R008", "S22-R009", "S22-R010", "S22-R042", "S22-R043", "S23-R001", "S23-R002", "S23-R003", "S23-R004", "S23-R005", "S23-R006", "S25-R009", "S25-R024", "S26-R025", "S26-R033", "S26-R034", "S26-R035", "S26-R039", "S26-R040", "S26-R041", "S29-R001", "S29-R002", "S29-R003", "S29-R004", "S29-R005", "S29-R006", "S29-R007", "S29-R008", "S29-R009", "S29-R010", "S29-R011", "S29-R012", "S29-R013", "S29-R014", "S29-R019", "S29-R020", "S29-R021", "S29-R022", "S29-R023", "S29-R024", "S29-R025"],
+    ["S01-R001", "S01-R002", "S01-R003", "S01-R004", "S01-R005", "S01-R006", "S01-R007", "S01-R008", "S01-R009", "S01-R010", "S01-R011", "S01-R012", "S01-R013", "S01-R014", "S01-R015", "S01-R016", "S01-R017", "S01-R022", "S01-R023", "S01-R025", "S01-R026", "S01-R027", "S01-R028", "S01-R029", "S01-R030", "S01-R031", "S01-R032", "S01-R033", "S01-R034", "S01-R035", "S01-R036", "S01-R037", "S01-R038", "S13-R008", "S13-R009", "S13-R010", "S13-R011", "S13-R012", "S13-R013", "S13-R014", "S18-R055", "S19-R023", "S19-R024", "S20-R015", "S20-R017", "S20-R022", "S20-R024", "S20-R026", "S20-R027", "S20-R028", "S20-R029", "S20-R030", "S20-R031", "S20-R032", "S20-R033", "S20-R034", "S20-R035", "S20-R066", "S20-R067", "S20-R068", "S20-R070", "S22-R001", "S22-R002", "S22-R003", "S22-R004", "S22-R005", "S22-R006", "S22-R007", "S22-R008", "S22-R009", "S22-R010", "S22-R042", "S22-R043", "S23-R001", "S23-R002", "S23-R003", "S23-R004", "S23-R005", "S23-R006", "S25-R009", "S25-R024", "S26-R025", "S26-R033", "S26-R034", "S26-R035", "S26-R039", "S26-R040", "S26-R041", "S29-R001", "S29-R002", "S29-R003", "S29-R004", "S29-R005", "S29-R006", "S29-R007", "S29-R008", "S29-R009", "S29-R010", "S29-R011", "S29-R012", "S29-R013", "S29-R014", "S29-R019", "S29-R020", "S29-R021", "S29-R022", "S29-R023", "S29-R024", "S29-R025"],
   );
   for (const row of allRows.filter((r: any) => r.result === "NOT_STARTED")) {
     assert.equal(row.evidenceUri, "", `${row.id} NOT_STARTED carries no evidenceUri`);
@@ -1247,11 +1283,11 @@ test("closure32 S31: CLI emits markdown by default and parseable JSON with --jso
   assert.ok(md.stdout.includes("Verification claimed:** **no**"));
   assert.ok(md.stdout.includes("NOT_YET_MEASURED"));
   assert.ok(md.stdout.includes("1,716"));
-  assert.ok(md.stdout.includes("NOT_STARTED: 1,733 · MERGED: 368"));
+  assert.ok(md.stdout.includes("NOT_STARTED: 1,730 · MERGED: 371"));
   assert.ok(md.stdout.includes("| S01 | EXECUTIVE REALITY CHECK | 39 | NOT_STARTED: 6 · MERGED: 33 |"));
   assert.ok(md.stdout.includes("| S05 | CLINIC OPERATIONS AND PRACTITIONER COMPENSATION | 59 | NOT_STARTED: 51 · MERGED: 8 |"));
   assert.ok(md.stdout.includes("| S15 | FINANCE THAT OWNERS CAN USE | 79 | NOT_STARTED: 65 · MERGED: 14 |"));
-  assert.ok(md.stdout.includes("| S13 | MIGRATION HUB AS A STANDALONE SHARED SERVICE | 102 | NOT_STARTED: 94 · MERGED: 8 |"));
+  assert.ok(md.stdout.includes("| S13 | MIGRATION HUB AS A STANDALONE SHARED SERVICE | 102 | NOT_STARTED: 91 · MERGED: 11 |"));
   assert.ok(md.stdout.includes("| S30 | 90-DAY VALIDATION PROGRAM | 62 | NOT_STARTED: 62 |"));
   assert.ok(md.stdout.includes("| S06 | PHARMACY AND HARDWARE | 75 | NOT_STARTED: 51 · MERGED: 24 |"));
   assert.ok(md.stdout.includes("| S07 | DENTAL AS A SPECIALTY | 41 | NOT_STARTED: 30 · MERGED: 11 |"));
@@ -1365,11 +1401,11 @@ test("closure32 S31: committed snapshot is generator output, in sync, and claims
   assert.ok(snapshot.includes("Verification claimed:** **no**"));
   assert.ok(snapshot.includes("S31 row states as recorded: NOT_STARTED: 43, MERGED: 5. The scorecard changes no manifest row."));
   assert.ok(snapshot.includes("All 13 fields of every metric record are pending (NOT_YET_MEASURED)"));
-  assert.ok(snapshot.includes("NOT_STARTED: 1,733 · MERGED: 368"));
+  assert.ok(snapshot.includes("NOT_STARTED: 1,730 · MERGED: 371"));
   assert.ok(snapshot.includes("| S01 | EXECUTIVE REALITY CHECK | 39 | NOT_STARTED: 6 · MERGED: 33 |"));
   assert.ok(snapshot.includes("| S05 | CLINIC OPERATIONS AND PRACTITIONER COMPENSATION | 59 | NOT_STARTED: 51 · MERGED: 8 |"));
   assert.ok(snapshot.includes("| S15 | FINANCE THAT OWNERS CAN USE | 79 | NOT_STARTED: 65 · MERGED: 14 |"));
-  assert.ok(snapshot.includes("| S13 | MIGRATION HUB AS A STANDALONE SHARED SERVICE | 102 | NOT_STARTED: 94 · MERGED: 8 |"));
+  assert.ok(snapshot.includes("| S13 | MIGRATION HUB AS A STANDALONE SHARED SERVICE | 102 | NOT_STARTED: 91 · MERGED: 11 |"));
   assert.ok(snapshot.includes("| S30 | 90-DAY VALIDATION PROGRAM | 62 | NOT_STARTED: 62 |"));
   assert.ok(snapshot.includes("| S06 | PHARMACY AND HARDWARE | 75 | NOT_STARTED: 51 · MERGED: 24 |"));
   assert.ok(snapshot.includes("| S07 | DENTAL AS A SPECIALTY | 41 | NOT_STARTED: 30 · MERGED: 11 |"));
@@ -1390,8 +1426,8 @@ test("closure32 S31: committed snapshot is generator output, in sync, and claims
   assert.ok(snapshot.includes("| S22 | SECURITY, PRIVACY AND RECOVERY | 55 | NOT_STARTED: 33 · MERGED: 22 |"));
   assert.ok(snapshot.includes("| S26 | ENGINEERING GOVERNANCE FOR MULTIPLE AGENTS | 56 | NOT_STARTED: 41 · MERGED: 15 |"));
   assert.ok(snapshot.includes("| S29 | STOP AND DEFER RULES | 28 | NOT_STARTED: 7 · MERGED: 21 |"));
-  assert.ok(snapshot.includes("| **All manifest rows** | | **2,101** | NOT_STARTED: 1,733 · MERGED: 368 |"));
-  assert.ok(snapshot.includes("| **All 32 sections** | | **1,716** | NOT_STARTED: 1,348 · MERGED: 368 |"));
+  assert.ok(snapshot.includes("| **All manifest rows** | | **2,101** | NOT_STARTED: 1,730 · MERGED: 371 |"));
+  assert.ok(snapshot.includes("| **All 32 sections** | | **1,716** | NOT_STARTED: 1,345 · MERGED: 371 |"));
   assert.ok(snapshot.includes("Sections with manifest status `NOT_STARTED`: 7/32"));
   assert.ok(snapshot.includes("Overall gate status: **BLOCKED**"));
   assert.ok(snapshot.includes("Release ready (all gates PASS): **no**"));
