@@ -1,0 +1,157 @@
+{
+  "section": "S22",
+  "worker": "W352",
+  "sectionTitle": "SECURITY, PRIVACY AND RECOVERY",
+  "advances": [
+    {
+      "id": "S22-R041",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave49-s22.md",
+      "testIds": [
+        "apps/web/src/__tests__/familyHub.test.tsx",
+        "apps/web/src/features/family-hub/familyHubCache.ts",
+        "apps/web/src/features/family-hub/FamilyHubPage.tsx",
+        "apps/api/test/family-hub.int.spec.ts",
+        "apps/api/src/family-hub/family-hub-core.ts",
+        "apps/api/src/family-hub/family-hub-core.unit.spec.ts",
+        "apps/api/src/family-hub/family-hub.service.ts",
+        "apps/api/src/family-hub/family-hub.controller.ts"
+      ],
+      "pr": "394",
+      "sha": "ce7f7e4cfdebcae9daf7cdf957b91b1b0201e7f5",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Family Health Hub (Marketplace PR #394, merge ce7f7e4cfdebcae9daf7cdf957b91b1b0201e7f5, 2026-12-19T04:51:42Z; PR head 6da91ee693095d52ac0c0089a463736997fceaa7, all 30 changed-file blobs equal the merge; family-hub files identical at origin/main 31b3c9e6) invalidates cached copies of a person's data when their authority is revoked: apps/web/src/features/family-hub/familyHubCache.ts clearFamilyCaches removes the ['family-hub'] React Query data, drops that person's queued actions (localStorage kx-fh-queue) and clears the remembered subject (sessionStorage kx-fh-subject); recheckFamilyQueue calls it for denied actions with clearCaches:true and reports the changed people. Recorded green PR-head checks (run 50443605269, all jobs SUCCESS): api job 155645698443 PASS unit src/family-hub/family-hub-core.unit.spec.ts; web job 155645698505 'src/__tests__/familyHub.test.tsx (14 tests)' incl. 'a denied queued action is removed and its person's caches are cleared; an allowed one stays' (asserts qc.getQueryData(['family-hub','overview','dep:kid']) undefined and subject null) and 'revocation while a file is open: the open person fails the recheck and everything held for them is cleared'; api-integration job 155645744404 PASS integration test/family-hub.int.spec.ts (48.014 s) incl. 'revocation by the primary guardian takes effect on the very next request and a queued action then fails the recheck' and 'revoking the delegation while the file is open: the next read is 404 and the recheck tells the client to clear its caches' (recheck returns allowed:false, clearCaches:true; overview read 404). Residuals: Family Health Hub client cache only (React Query cache + sessionStorage subject + localStorage queue); flag kiorly.family_hub remains launch-locked OFF (no flag change); the web test is a Vitest/RTL jsdom component/unit test with MSW-mocked HTTP, not a real-browser E2E; API integration ran on the PR's DB fixture in CI, not re-run here; no HTTP/ETag/CDN or other-feature/server cache invalidation and no cross-tab sync; Page rechecks on a 30 s timer/focus/online so an open page keeps data until the next recheck. MERGED = merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    }
+  ],
+  "negatives": [
+    {
+      "id": "S22-R011",
+      "gap": "Partial only: D-53 (Clinic PR #362, 87823f9d) adds an authoritative capability matrix for 12 capabilities (4 primary-only, 8 approved additional-role, explicit denials, maker-checker money.approve_refund, fail-closed resolver) wired into 11 live role helpers with 22 green node tests; D-48 (PR #359) masks support tickets by default with owner-approved, time-boxed, audited unmasking; D-52 (PR #361) gates synthetic-admin MFA enrollment to isolated TEST accounts; but the 660-route role matrix is still absent (no apps/api/src/authz/matrix* or CLINIC_ROUTE_ROLE_ADJUDICATION doc at clinic origin/main cca337fa), CLINIC_SCOPE_ROLES is still only CLINIC_ADMIN/BRANCH_MANAGER, integration clients without explicit scopes still default to APPOINTMENTS_READ+APPOINTMENTS_WRITE, no service-account inventory exists, legacy super_admin/PLATFORM_SUPER_ADMIN_EMAILS remain unscoped and other product backends are uncovered - acceptance requires every role, service account and support user at minimum permissions."
+    },
+    {
+      "id": "S22-R018",
+      "gap": "No new key-management evidence since wave45: Clinic D-48/D-51/D-52/D-53 and Marketplace D-69/family-hub touch no key generation, storage or rotation; field-encryption/home-visit address key rotation and re-encryption job absent, only manual TURN rotation, no key-in-source/log scan test."
+    },
+    {
+      "id": "S22-R019",
+      "gap": "Unchanged: only selected fields application-encrypted, other identifiers plaintext; DB TLS verification opt-in / no-verify in backup lambdas; no whole-data plaintext-absence test; D-69 redacts public wallet-share output but adds no at-rest/in-transit encryption test."
+    },
+    {
+      "id": "S22-R020",
+      "gap": "Not met: D-48 (Clinic PR #359) masks support ticket list/detail and support tracking-log views by default and audits unmasked reads, and Marketplace D-69 (PR #399) allow-list-redacts public wallet-share projections, but neither produces or scans diagnostic/log samples for patient identifiers and secrets; the only PHI log scan remains growth-line tables and there is no diagnostic sample/secret scan test."
+    },
+    {
+      "id": "S22-R021",
+      "gap": "Unchanged: AuditService.record still catches every error and only warns (fail-open, apps/api/src/audit/audit.service.ts:326 at clinic origin/main cca337fa); D-48/D-51 only reuse the audit path and D-53 merely routes audit-integrity verify through the same admin capability gate; no tamper-attempt/append-only test and no restricted audit-read test are added."
+    },
+    {
+      "id": "S22-R022",
+      "gap": "Unchanged: no enforced per-record-class retention period or purge-at-expiry test; retention disposal remains disabled/absent; new commits touch no retention path."
+    },
+    {
+      "id": "S22-R023",
+      "gap": "Unchanged: no legal-hold refusal test and no deletion executor; legalHold still only in offboarding/tenant-export state; D-48/D-51/D-53/D-69 add no gate."
+    },
+    {
+      "id": "S22-R025",
+      "gap": "Partial only: D-51 (Clinic PR #360, 75a0f5d5) adds the 7-surface export-control matrix (descriptive for 6 surfaces), RP-02 field-level patient-identifier redaction, 403 missing viewer / 400 unsupported format, and audit metadata exportType/redactedFields with recorded green node+integration tests; but EX-07 audit remains fail-open (AuditService.record swallows errors), EX-10 has no consent/purpose/legal-hold gate on any export path, EX-03/EX-15/D-95/D-96 tokens remain 72h reusable bearer capabilities with ORG_* links outside revoke and no session binding, EX-05 deletion executor absent, EX-12/EX-17 open."
+    },
+    {
+      "id": "S22-R027",
+      "gap": "No new incident-response runbook or synthetic tabletop evidence since wave45; the new commits are feature/auth/docs changes only."
+    },
+    {
+      "id": "S22-R029",
+      "gap": "Partial: new synthetic allowed-path tests pass in recorded CI (D-48 7 HTTP/DB integration cases incl. approved unmasked read; D-51 RP-02 owner/FINANCE_OFFICER allowed exports with audit; D-52 synthetic-admin enrollment/recovery verified; D-53 matrix parity allows; Marketplace D-69 wallet share with LAB_RESULTS opt-in; Family Hub integration/web allowed cases), but no S22 allowed-case set covers the section (R018-R023, R034-R041, R044-R049, R054-R055 have no allowed cases) and D-53 and parts of D-48 are node tests with fakes."
+    },
+    {
+      "id": "S22-R030",
+      "gap": "Partial: new synthetic denied-path tests pass in recorded CI (D-48 pending/wrong-approver/expired unmask stays masked; D-51 RECEPTIONIST/HIDE 403, missing viewer 403, unsupported format 400 with no audit row; D-52 non-synthetic/founder/production refused; D-53 ungranted/primary-only/cross-tenant/explicit-deny/SoD denied; D-69 no opt-in 403 and consent-withdrawn link 404; Family Hub unverified guardian/stranger/revoked authority denied), but no complete S22 denied-case set exists and several S22 cells have no denied tests; D-53 is node-only with fakes."
+    },
+    {
+      "id": "S22-R031",
+      "gap": "Still not met: no test inventory exists (S26-R010 remains NOT_STARTED) and new tests include direct Prisma seeding/service+fake-Prisma node suites (D-53 capability matrix, D-48 serializer node tests, D-69 unit spec) alongside HTTP/integration suites, so allowed/denied cases are not shown to be exercised only via normal application interfaces and integration tests."
+    },
+    {
+      "id": "S22-R032",
+      "gap": "No new review record or check confirming no offensive testing (penetration, exploit or scan) is scheduled or executed; the merged D-48/D-51/D-52/D-53/D-69/family-hub commits are ordinary engineering changes."
+    },
+    {
+      "id": "S22-R033",
+      "gap": "No new review record confirming only synthetic data was accessed; new tests use synthetic fixtures, reserved .test mailboxes and synthetic records, but the prohibition cannot be shown satisfied without the review."
+    },
+    {
+      "id": "S22-R034",
+      "gap": "Partial only: Family Hub (Marketplace PR #394) rechecks authority on a 30s timer/focus/online and on 409/404 clears the open person's caches and pending confirmation ('when authority changed since the page loaded (409), caches are cleared, the person is left and the user is told once' web test; 'revocation while a file is open' recheck-helper test), but no mounted-page test drives a server-side revocation into an already-open tab, there is no cross-tab sync, and general SPA already-rendered data still survives until the next request/401."
+    },
+    {
+      "id": "S22-R035",
+      "gap": "Unchanged: no mobile offline-queue/sync revocation test or local-store purge/TTL proof; a session-less bearer without device headers still gets 200 (D-94 OPEN); new Marketplace changes only add patient-organizer mobile screens, no sync revocation."
+    },
+    {
+      "id": "S22-R036",
+      "gap": "Partial only: Marketplace D-69 (PR #399, 978e3715) proves in a recorded DB integration test that withdrawing LAB_RESULTS opt-in makes a previously issued wallet share link return 404 and blocks new shares, and unit tests cover revoked/expired shares; but the link-matrix gap remains: D-47's scope is not export links, ORG_* export links remain outside POST /exports/:id/revoke, export tokens remain reusable 72h bearers, and no test shows user/session revocation failing previously issued links across link types."
+    },
+    {
+      "id": "S22-R037",
+      "gap": "Unchanged: no merged test that search results/suggestions/counts/previews exclude previously accessible records after revocation; new commits add no search revocation test."
+    },
+    {
+      "id": "S22-R038",
+      "gap": "Unchanged: no test that a report previously accessible to a revoked user becomes unavailable after revocation; D-51 adds role-based field redaction/403 at export time but no revocation re-check test for reports/dashboards or already-open/cached downloads."
+    },
+    {
+      "id": "S22-R039",
+      "gap": "Unchanged: no test drives notification delivery and asserts nothing is delivered after revocation; D-47 (record-share outbox) is not user notifications and push subscriptions still survive single-session/sid-only revoke; new commits add none."
+    },
+    {
+      "id": "S22-R040",
+      "gap": "Unchanged: no merged thumbnail/image-fetch test failing after revocation; D-51's export matrix only lists clinical-photo/document audit paths descriptively and adds no post-revocation thumbnail test."
+    },
+    {
+      "id": "S22-R044",
+      "gap": "Unchanged: no recorded encrypted-backup restore drill into a separate isolated destination; D-40 remains planning-only and migration-hub #10 (e38c88b5) is a durable file-backed migration job journal/cutover-rehearsal surface labelled FIXTURE_TESTED, not a backup restore drill."
+    },
+    {
+      "id": "S22-R045",
+      "gap": "Unchanged: no restore report with per-domain recovered timestamp vs a predeclared objective."
+    },
+    {
+      "id": "S22-R046",
+      "gap": "Unchanged: no per-domain missing-record count vs a predeclared objective."
+    },
+    {
+      "id": "S22-R047",
+      "gap": "Unchanged: no per-domain integrity (hashes and relationships) verification vs a predeclared objective."
+    },
+    {
+      "id": "S22-R048",
+      "gap": "Unchanged: no per-domain RPO vs one approved/predeclared objective (targets conflict; none approved)."
+    },
+    {
+      "id": "S22-R049",
+      "gap": "Unchanged: no per-domain timed RTO vs a consistent approved/predeclared objective; Clinic RDS restore not run; migration-hub cutover rehearsal is not a restore/RTO measurement."
+    },
+    {
+      "id": "S22-R051",
+      "gap": "Unchanged: no recovery scenario/test covering role change with preserved data and correct permissions after recovery; D-52/D-53 and the Family Hub age transition are not recovery tests."
+    },
+    {
+      "id": "S22-R052",
+      "gap": "Unchanged: no lost-phone recovery scenario/test confirming session revocation, safe recovery and no secret exposure; D-52 recovery codes are MFA second-factor recovery, not lost-phone recovery."
+    },
+    {
+      "id": "S22-R053",
+      "gap": "Partial only: D-52 (Clinic PR #361) integration tests show recovery codes returned once, stored hashed, consumed single-use, replay/second-confirm refuses re-keying, and the pilot audit metadata carries only outcome strings; but there is no full safe-recovery test/runbook for account recovery and no scan of logs/evidence for exposed secrets; D-52 is TEST-only synthetic-admin gated, default OFF, and not hosted-verified."
+    },
+    {
+      "id": "S22-R054",
+      "gap": "Unchanged: no evidence-based market review checklist with evidence requirements and sign-off states covering privacy, legal and clinical owners merged since wave45."
+    },
+    {
+      "id": "S22-R055",
+      "gap": "Unchanged: no review check linking every security/compliance claim to evidence or scanning docs/UI for unsupported certification claims."
+    }
+  ]
+}
