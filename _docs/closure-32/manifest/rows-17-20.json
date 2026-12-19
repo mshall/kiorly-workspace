@@ -3261,17 +3261,21 @@
     "risk": "medium",
     "dependency": "S19 flag inventory; S26 engineering governance",
     "owner": "lead",
-    "repoPath": "TBD — locate feature flag definitions and evaluator during discovery",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Not yet reproduced (NOT_STARTED). Use a seeded synthetic flag/tenant fixture and execute the acceptance assertion in isolated TEST.",
     "acceptanceAssertion": "Every flag row has a named owner; flags without an owner are listed as gaps.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/control-plane/flag-governance.unit.spec.ts",
+      "apps/api/src/control-plane/flag-governance.ts",
+      "apps/api/src/control-plane/flags.service.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave44-s19.md",
+    "pr": "397",
+    "sha": "d146f35190dc13cfd22179db01df29d2c849d88b",
     "deployedBuild": "",
     "rollback": "Set the affected flag OFF and revert the flag-config/code change; no production/live change permitted.",
-    "result": "NOT_STARTED",
-    "nextAction": "Inspect the flag registry and evaluator, then capture actual evaluated values per environment/market/plan/role."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. D-34 flag-governance register merged in Marketplace main: flagGovernanceOf/buildFlagRegister give every FLAG_CATALOGUE row an owner (explicit for the 24 S19 flags, else derived from the owning console via flagOwner(product)); unit tests assert owner is non-empty on every register row and auditFlagGovernance reports OWNERLESS for a blank owner; GET /admin/flags carries read-only governance.owner. Residuals: owner is an accountable team label ('Platform / marketplace team' / 'Business products team'), not a named individual; register covers Marketplace FLAG_CATALOGUE rows only (Clinic registry/env-var flags not reconciled); no HTTP integration assertion or hosted TEST read; main CI run 50430059539 for d146f351 was still pending with no jobs at evaluation time (tests read in-tree, not executed here). Next: name individual accountable owners per team/flag and read GET /admin/flags on hosted TEST with synthetic data. MERGED = merged code + in-tree tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S19-R007",
@@ -3288,17 +3292,21 @@
     "risk": "medium",
     "dependency": "S19 flag inventory; S26 engineering governance",
     "owner": "lead",
-    "repoPath": "TBD — locate feature flag definitions and evaluator during discovery",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Not yet reproduced (NOT_STARTED). Use a seeded synthetic flag/tenant fixture and execute the acceptance assertion in isolated TEST.",
     "acceptanceAssertion": "Every flag row states its purpose.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/control-plane/flag-governance.unit.spec.ts",
+      "apps/api/src/control-plane/flag-governance.ts",
+      "apps/api/src/control-plane/flags.service.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave44-s19.md",
+    "pr": "397",
+    "sha": "d146f35190dc13cfd22179db01df29d2c849d88b",
     "deployedBuild": "",
     "rollback": "Set the affected flag OFF and revert the flag-config/code change; no production/live change permitted.",
-    "result": "NOT_STARTED",
-    "nextAction": "Inspect the flag registry and evaluator, then capture actual evaluated values per environment/market/plan/role."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. D-34 flag-governance register merged in Marketplace main: every FLAG_CATALOGUE row resolves a purpose (bespoke text for the 24 explicit S19 flags; policy-default 'Capability behind <key>: when OFF, <whenOff>' for the rest), unit tests assert purpose is non-empty and not equal to the key on every register row, and auditFlagGovernance reports PURPOSE_MISSING for empty/key-only purpose; GET /admin/flags carries read-only governance.purpose. Residuals: bespoke purpose only for the 24, the rest are templated policy defaults derived from the catalogue whenOff text; register covers Marketplace FLAG_CATALOGUE rows only (env-var/other-repo flags excluded); no HTTP integration assertion or hosted TEST read; main CI run 50430059539 for d146f351 was still pending with no jobs at evaluation time (tests read in-tree, not executed here). Next: hand-written purpose for material non-explicit flags and hosted read. MERGED = merged code + in-tree tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S19-R008",
