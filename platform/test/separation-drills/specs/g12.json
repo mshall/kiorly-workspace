@@ -1,0 +1,24 @@
+{
+  "gate": "G12",
+  "title": "Control Center outage with last-known-good flag snapshot, restrict-only flags",
+  "owner": "separation QA (DeepSeek DS-1 harness)",
+  "environment": "AWS TEST only; synthetic data only; never the live pilot or production",
+  "status": "BLOCKED",
+  "blocker": "Control Center outage drill not run on TEST: the flag-snapshot cache is merged in product repos (#366 Clinic, product lanes) but the flag scope engine / last-known-good evaluation on TEST has not been exercised, and this harness has no TEST access.",
+  "precondition": [
+    "AWS TEST only; synthetic data only",
+    "flag snapshot cache available (last-known-good)",
+    "a restrict-only flag to test restriction"
+  ],
+  "injectedFailure": "Stop Control Center and shared dependencies; attempt flag reads and an authorization expiry.",
+  "expectedBehaviour": [
+    "routine provider operations continue on the last-known-good snapshot",
+    "no flag changes possible; launch-locked flags stay at their last value",
+    "no privilege widened from missing configuration; security failures fail closed"
+  ],
+  "evidenceArtifact": "_docs/separation-drills/evidence/G12-<utc>.json (produced only by a real TEST run of the runner; no mock-only evidence counts)",
+  "cleanup": [
+    "restore Control Center; verify flag values unchanged; record artifact"
+  ],
+  "sourceGate": "Clinic launch-gates/launch-manifest.json (read-only; G06-G13 all BLOCKED/NOT_RUN, evidence null at 2026-12-19)"
+}

@@ -1,0 +1,24 @@
+{
+  "gate": "G11",
+  "title": "Event chaos: delayed, duplicated, reordered, replayed events; queue interruption",
+  "owner": "separation QA (DeepSeek DS-1 harness)",
+  "environment": "AWS TEST only; synthetic data only; never the live pilot or production",
+  "status": "BLOCKED",
+  "blocker": "Event chaos suite cannot run on TEST: the outbox/inbox transport (DataClients/outbox switch #426) is not deployed and ports return 501 PORT_OP_NOT_WIRED.",
+  "precondition": [
+    "AWS TEST only; synthetic data only",
+    "outbox/inbox transport available on TEST",
+    "synthetic producer/consumer for one event type"
+  ],
+  "injectedFailure": "Delay, duplicate, reorder and replay events; interrupt the queue and restart it.",
+  "expectedBehaviour": [
+    "0 lost work, 0 duplicate business effects",
+    "DLQ recovery verified",
+    "inbox dedupe by event id; ordering-independent outcomes"
+  ],
+  "evidenceArtifact": "_docs/separation-drills/evidence/G11-<utc>.json (produced only by a real TEST run of the runner; no mock-only evidence counts)",
+  "cleanup": [
+    "drain the queue; verify counts; record artifact"
+  ],
+  "sourceGate": "Clinic launch-gates/launch-manifest.json (read-only; G06-G13 all BLOCKED/NOT_RUN, evidence null at 2026-12-19)"
+}
