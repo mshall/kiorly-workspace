@@ -56,3 +56,12 @@ SP-2 completion (Dental/Radiology use SQL migrations, not Prisma):
 - Dental `apps/dental-api/migrations/*.sql` — 71 tables (CREATE TABLE), 0 normalized-name overlap with MARKETPLACE- or PROVIDER-owned decisions.
 - Radiology `apps/api/migrations/*.sql` — 108 tables, 0 overlap with MARKETPLACE/PROVIDER-owned decisions.
 - Row 11 (SP-2) is now DISCOVERED for all scanned product repos: no product schema table name matches a MARKETPLACE- or PROVIDER-owned decision in `table-ownership.json` (name-level only; column-level shared DB use still UNVERIFIED).
+
+## Addendum — SP-4 host literals (read-only, 20 Dec 2026)
+Re-checked `https?://*.kiorly.com` literals in `*.ts`/`*.tsx` at origin/main, excluding spec/test/e2e/fixture files:
+- Dental, Pharmacy, Lab: all matches are in tests/fixtures → 0 runtime host literals (DISCOVERED).
+- Radiology: `packages/vertical-framework/src/reviews-client.ts:13` — the literal is in a JSDoc comment (`https://api.test.kiorly.com` example), no runtime default URL (DISCOVERED).
+- Account: `packages/idp-provider/src/adapters/keycloak.ts:18` — JSDoc example comment only (DISCOVERED).
+- Contracts: `src/generated/events.ts` — example URLs inside generated event examples, not a runtime default (DISCOVERED).
+- Clinic: `apps/api/src/config/host-config.ts:40` — `fhirNamespaceBase: "https://kiorly.com/fhir"` — a namespace URI, not a service dependency (DISCOVERED); other matches test-only.
+- Conclusion: **no hard-coded marketplace/Control Center runtime URL default found** in the scanned product repos. Whether core operations make a synchronous call to Marketplace/Control Center through configured URLs (env) is **UNVERIFIED** — needs call-graph review; proposed owner: each product lane.
