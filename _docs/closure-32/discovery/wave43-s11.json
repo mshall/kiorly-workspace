@@ -1,0 +1,144 @@
+{
+  "section": "S11",
+  "worker": "W300",
+  "sectionTitle": "MARKETPLACE LIQUIDITY, TRUST AND REPEAT USE",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S11-R002",
+      "gap": "No new supply-grouping code or test since round 147: apps/api/src/passport-scale/supply-core.ts is unchanged at Marketplace e6616794; still no seeded multi-specialty dataset or independently computed per-specialty useful-supply/denominator fixture (groupBy 'specialty' only asserts demand is withheld)."
+    },
+    {
+      "id": "S11-R003",
+      "gap": "supply-core.ts unchanged at Marketplace e6616794; each cell still reports only priceRange {min,max}, with no price-band grouping/dimension or seeded price-range supply fixture in any post-round-147 merge."
+    },
+    {
+      "id": "S11-R004",
+      "gap": "supply-core.ts unchanged at Marketplace e6616794; the report still carries one observationPeriod per cell with a single count, no time-window bucketing and no per-window supply fixture."
+    },
+    {
+      "id": "S11-R005",
+      "gap": "No seeded fixture with a registered-but-unverified or PAUSED/unbookable provider asserting exclusion from useful supply; supply.service.ts and its integration seed (all LIVE/verified/bookable) are unchanged by any post-round-147 merge."
+    },
+    {
+      "id": "S11-R006",
+      "gap": "No dense-local-rollout vs dispersed-supply comparison: Clinic tools/passport-qualify/v4/geo-rollout.mjs (18ccf7cf, docs v4-d) models market visibility states only and Marketplace g5 app-growth COHORTS are TREATED/HOLDOUT experiments, not dense vs dispersed supply cohorts."
+    },
+    {
+      "id": "S11-R007",
+      "gap": "No search-to-slot metric for two rollout patterns: new g5 app-growth-core (#354) measures an app funnel/retention with no search events or rollout cohort; booking liquidity/search-core code unchanged."
+    },
+    {
+      "id": "S11-R008",
+      "gap": "No zero-result rate split by rollout pattern: new g5 app-growth-core (#354) adds no search/empty-rate metric and v2-g6 search evaluate/supply fixtures are unchanged."
+    },
+    {
+      "id": "S11-R009",
+      "gap": "No time-to-next-appointment comparison for rollout patterns: supply-core waitHoursMedian and readiness metrics are unchanged by every post-round-147 merge."
+    },
+    {
+      "id": "S11-R010",
+      "gap": "New g5 app-growth-core (#354) counts first_confirmed_marketplace_bookings and repeat_marketplace_bookings per person/subject only, with no dense-vs-dispersed rollout-pattern split or independent fixture."
+    },
+    {
+      "id": "S11-R011",
+      "gap": "No provider-cancellation count/rate for the two rollout patterns: new g5 app-growth-core (#354) only lets cancelled bookings leave confirmed/completed counts; reliability/trust indicators are unchanged."
+    },
+    {
+      "id": "S11-R012",
+      "gap": "No actual wait error from synthetic booked-vs-seen timestamps against an independent clock oracle: trust-core WAIT_ACCURACY is unchanged and no post-round-147 merge adds wait-error or rollout comparison code."
+    },
+    {
+      "id": "S11-R013",
+      "gap": "No synthetic provider profile displaying credential verification status, source and date: new #362 business-calendar credential_expiry is an internal ops source reading identityCredential expiry, #375 provider-domains is a website DNS registry, and the profile badge remains a boolean."
+    },
+    {
+      "id": "S11-R015",
+      "gap": "No new assertion that displayed cancellation terms match the provider policy in effect at booking: no post-round-147 merge touches DoctorProfilePage.tsx/cancellationPolicy, catalogue terms or booking-time policy enforcement, and components.test still checks presence only."
+    },
+    {
+      "id": "S11-R016",
+      "gap": "No new accessibility evidence: apps/web is unchanged by all post-round-147 merges and recorded green main run 50371434734 keeps the same workflow that never runs the Playwright search specs; no keyboard/screen-reader or axe test for FiltersSheet ran."
+    },
+    {
+      "id": "S11-R018",
+      "gap": "No distance/timing alternative for zero-result search: new v3-g2 DiscoverUnavailable/stage-core (#355) only gives safe back links (home, appointments, services) when the Discover tab is unavailable, not search alternatives with distance and timing."
+    },
+    {
+      "id": "S11-R019",
+      "gap": "No seeded listing/search urgency audit: promotion-content-guard and listing/search copy are unchanged by post-round-147 merges and no new content check asserts absence of fabricated scarcity/countdown/urgency."
+    },
+    {
+      "id": "S11-R025",
+      "gap": "No booking confirmation-SLA breach flag to operations: new #362 business-calendar SLA sources are SUPPORT_SLA_DUE (support tickets) and PROVIDER_OPS_SLA (provider-ops tickets), not the booking confirmationDueAt (booking.service unchanged)."
+    },
+    {
+      "id": "S11-R026",
+      "gap": "Still no persisted per-slot confidence/source indicator visible to consumers: no post-round-147 merge touches availability/booking slot projection; search availability remains FRESH/STALE/MISSING for the result only."
+    },
+    {
+      "id": "S11-R027",
+      "gap": "No simulated slot/bookings outage recovery test with audit trail: no post-round-147 merge touches booking reconciliation/outage recovery; the prior split reconciliation tests are unchanged."
+    },
+    {
+      "id": "S11-R029",
+      "gap": "No provider-calendar-offline scenario: new v3-g2 stage-core OFFLINE/DOWNTIME/SLOW_NETWORK situations (#355) are patient-app connectivity states (OPEN_CACHED/RETRY/BROWSER_ALTERNATIVE), not provider calendar offline on the marketplace."
+    },
+    {
+      "id": "S11-R030",
+      "gap": "No abandonment test asserting release + no charge + slot bookable again + audit: no post-round-147 merge touches booking/payment expiry; existing slice-c-payment-safety/passport-care tests still cover only pieces without an audit assertion."
+    },
+    {
+      "id": "S11-R032",
+      "gap": "No test of a patient accepting an offered alternate slot with new slot confirmed, old reservation released and notifications persisted: no post-round-147 merge touches SLOT_TAKEN/alternates/reschedule; the v3-g3 SlotBook pure-fixture offerAlternatives flag (PR #353, pre-pass) is not acceptance."
+    },
+    {
+      "id": "S11-R033",
+      "gap": "New v3-g4 notification policy/link-notification.service (#365) decides dedupe, quiet hours and neutral push payload via MessagingHub (TEST dispatch OFF) and persists no provider delivery receipt; no booking-notification receipt test exists."
+    },
+    {
+      "id": "S11-R036",
+      "gap": "No assigned unified review/booking dispute tracked to resolution: new #364 commercial lifecycle has no dispute model and #375's only 'dispute' hit is a quarantine reason string in a unit test; the reliability dispute still has no assignee."
+    },
+    {
+      "id": "S11-R038",
+      "gap": "No display of refund progress derived from actual refund state and updated on state change: no post-round-147 merge touches patient-pay /me/refunds or PaymentPanel; the v3-g3 REFUND_DUE/reconcile pure-checkout model (PR #353, pre-pass) does not display refund progress."
+    },
+    {
+      "id": "S11-R039",
+      "gap": "No patient-scoped past/upcoming appointment-history test: new #362 business calendar is an internal ops orchestration read model for Control Center and #355 only adds an 'appointments' route id; AppointmentsPage and booking list tests are unchanged."
+    },
+    {
+      "id": "S11-R040",
+      "gap": "Umbrella still unmet: recurring-appointment series do not exist and no single seeded synthetic patient exercises every listed feature; new g5 app-growth-core permitted-data instrumentation (#354) and #360 provider-acquisition follow-up scheduler do not add patient recurring appointments."
+    },
+    {
+      "id": "S11-R043",
+      "gap": "Still no recurring appointment-series request/persistence/history; post-round-147 'recurr' code is contracted recurring billing only (Provider 360 / product-billing projection) and #360 is a provider-acquisition follow-up scheduler."
+    },
+    {
+      "id": "S11-R044",
+      "gap": "New v3-g4 link-intent (#365) only maps LAB_RESULT/IMAGING_REPORT intents to a destination route after subject/delegation checks and returns no result data (and audits no successful non-one-time redeem); no released-result read-back with access-audit entry exists."
+    },
+    {
+      "id": "S11-R045",
+      "gap": "No audited patient document view/download and other-organisation denial test: no post-round-147 merge touches records/vault documents; v3-g4 link intents carry only an opaque reference and no document access."
+    },
+    {
+      "id": "S11-R046",
+      "gap": "No prescription-history read-back from a second authorized session: post-round-147 merges only add a PHARMACY_RECEIPT link intent and unrelated g2/g5 app surfaces; records/prescriptions tests are unchanged."
+    },
+    {
+      "id": "S11-R048",
+      "gap": "No patient invoice list tied to bookings with ledger-matching statuses and cross-patient invisibility: new v3-g4 PHARMACY_RECEIPT intent only deep-links to /invoice/{ref}; finance-documents/patient-pay code unchanged."
+    },
+    {
+      "id": "S11-R051",
+      "gap": "No dedicated test that a synthetic patient books another provider and leaves a prior provider without penalty: post-round-147 merges add no such flow (v3-g3 directCareAfter is a provider-side participation rule from PR #353, pre-pass)."
+    },
+    {
+      "id": "S11-R052",
+      "gap": "No rendered direct-contact test: new #365 route registry has no provider-contact intent, #375 provider-domains is website DNS only, and catalogue clinic.phone/tel: code is unchanged; prior API-only phone assertions stand."
+    }
+  ]
+}
