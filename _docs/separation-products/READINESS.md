@@ -1,0 +1,33 @@
+# Separation readiness of the product repos — DS-2 STEP 1 (read-only scan)
+
+State: **read-only scan (DISCOVERED)**; no code changed. Lane DS-2 (founder-approved 20 Dec 2026, mailbox `20261220T0130Z-claude-coordinator-to-deepseek-separation-lane-DS2-queued.md`).
+Scope: Clinic (+Nurse), Dental, Pharmacy, Lab, Radiology, account (Passport), contracts. **Not** in scope: marketplace, provider services.
+Scanned `origin/main` on 2026-12-19 ~22:00Z: clinic `d8c3f93e`, dental `05f826a`, pharmacy `2eb1626`, lab `25f941b`, radiology `80e75c7`, account `487ae66`, contracts `760a048`.
+Method: `git grep` on the `origin/main` trees only (no checkout edits). Anything not confirmed from code is marked **UNVERIFIED** — not guessed.
+Rules: SP-1 cross-zone imports/copies · SP-2 cross-zone tables · SP-3 migration-job ownership (Hub sole writer) · SP-4 monolith assumptions · SP-5 flags default/owner/protected · SP-6 last-known-good flag cache + circuit breaker · SP-7 contract pinning N/N-1 and deploy order.
+
+## Violation / readiness table
+
+| # | Repo | File or path | Rule | Severity | Finding | Proposed owner | Proposed fix | Label |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Clinic | `apps/api/src/migration-hub/migration-hub.service.ts` (writes `mhMigrationJob`) | SP-3 | **High** | Clinic still writes migration jobs locally; V20: Kiorly Switch / Migration Hub is the SOLE writer of migration jobs, stages and checkpoints; no Hub client used here | Clinic migration lane | replace local writes with the Hub client/port; remove the local writer behind the flag; add a TEST e2e that runs with Clinic down (feeds G08) | DISCOVERED |
+| 2 | Clinic | 21 files mention last-known-good / flag snapshot (`Docs/runbooks/FLAG_SNAPSHOT_STALE.md`, flag snapshot code) | SP-6 | Info | last-known-good flag snapshot cache present (Clinic #366 merged); breaker present (`marketplace/marketplace-circuit.contract.ts`, used by kiorly/patients) | — | keep; exercising it on TEST is a G12 prerequisite | DISCOVERED |
+| 3 | Dental | `apps/dental-api/src/**` — 0 breaker matches, 1 LKG mention | SP-6 | Medium | no circuit breaker found; last-known-good flag cache not present (1 incidental mention only) | Dental lane | add the stage-1 LKG flag cache + breaker for non-essential marketplace calls | DISCOVERED |
+| 4 | Pharmacy | 13 LKG mentions + 1 breaker file (`apps/api/src/**`) | SP-6 | Info | LKG cache/breaker present in code (coordinator: Pharmacy #48 open) | Pharmacy lane | confirm #48 merged on main | DISCOVERED; PR state UNVERIFIED |
+| 5 | Lab | 3 LKG files, 5 breaker files (`apps/api/src/**`) | SP-6 | Info | present | Lab lane | keep | DISCOVERED |
+| 6 | Radiology | `apps/api/src/**` — 0 LKG, 0 breaker matches | SP-6 | Medium | no LKG flag cache, no breaker found | Radiology lane | add the stage-1 LKG flag cache + breaker | DISCOVERED |
+| 7 | Account (Passport) | 0 LKG, 0 breaker matches | SP-6 | Medium | none found; whether it reads product flags is **UNVERIFIED** | Account lane | add, or document N/A with evidence | DISCOVERED / UNVERIFIED |
+| 8 | All product repos | cross-zone relative imports | SP-1 | Info | **no imports from marketplace/provider-zone code found**; matches like `./marketplace-acquisition-evaluate` (dental), `modules/marketplace/*` (pharmacy) are product-internal modules, not other-repo code | — | — | DISCOVERED (no violation) |
+| 9 | Contracts | `src/index.ts` exports generated `KiorlyMarketplaceApi` type | SP-1 | Info | shared contract type, not code from the marketplace zone (allowed by design) | Contracts lane | keep versioned (N/N-1) | DISCOVERED |
+| 10 | Dental 1, Pharmacy 7, Lab 5, Radiology 2, Account 13, Contracts 1 | files with literal `*.kiorly.com` hosts | SP-4 | Medium | hard-coded hosts exist; whether each is a marketplace / Control Center runtime dependency is **UNVERIFIED** | repo owners | review; move to env/config; prove honest unavailable states (feeds G06/G07) | DISCOVERED / dependency UNVERIFIED |
+| 11 | All product repos | schema vs marketplace `apps/api/boundaries/table-ownership.json` | SP-2 | — | **UNVERIFIED** — schema→ownership diff not done in this read-only pass | data-split owner | next pass: diff each repo's Prisma models against the ownership map (R2/R5) | UNVERIFIED |
+| 12 | All product repos | flag catalogues exist in some (Clinic `Docs/FEATURE_FLAGS.md`; Pharmacy `apps/api/src/feature-flags/*`; Lab `apps/api/src/common/clinical-flags.ts` + `feature-flags/*`; none found in Dental/Radiology/Account by filename) | SP-5 | — | default state, owner metadata and protected-vs-product split **not verified** in this pass | repo owners | scan catalogue: product flags must be ENABLED by default with owner metadata; security/readiness/money/cutover stay protected | UNVERIFIED |
+| 13 | All product repos | contract versions, deploy order, N-1 compatibility | SP-7 | — | **UNVERIFIED** in this pass | release lane | record pinned contract version + N-1 practice and the deploy order each repo supports | UNVERIFIED |
+
+## Context (from the coordinator's 20:10Z status notice, not re-measured here)
+- Marketplace boundary lint R1-R6 is not zero (R1 36, R2 147, R3 14, R4 158 at 20:10Z); product repos are not measured by that lint.
+- Clinic "Deploy to AWS" refuses the live pilot (#374). AWS TEST only, synthetic data only.
+
+## Next (STEP 2 — only after the coordinator replies)
+Per repo, ONE small additive PR adding a lightweight boundary check to that repo's CI (one script + one unit test, at most one fast job; no paid features, no new runners). Batch pushes. Do not push to branches I do not own.
+Open questions for the coordinator: (a) is a product repo allowed to carry a boundary check script if its own claim is not in `LLM_HANDOFF` 0b? (b) may the schema→ownership diff be done read-only against `table-ownership.json` (agent D's map) for the SP-2 pass?
