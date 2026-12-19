@@ -1,0 +1,140 @@
+{
+  "section": "S22",
+  "worker": "W315",
+  "sectionTitle": "SECURITY, PRIVACY AND RECOVERY",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S22-R011",
+      "gap": "Partial only: D-50 (integration-client empty/missing allowedClinicIds now deny; explicit wildcard [*] only from tenant owner/GROUP_ADMIN; scoped appointment/operation cancel checks; admin-insights empty staff scope zeroed), D-45/D-46 (PHYSICIAN network scope now needs an explicit active non-deleted Employee assignment; no tenant fallback) and D-47 (record-share default-deny) close three specific sub-gaps, but acceptance requires every role, service account and support user at minimum permissions: the 660-route role matrix is still unadjudicated and not committed (GM-02), CLINIC_SCOPE_ROLES is still only CLINIC_ADMIN/BRANCH_MANAGER (other roles tenant-wide), omitting scopes still defaults integration clients to APPOINTMENTS_READ+APPOINTMENTS_WRITE and no service-account inventory exists (GM-08), legacy PLATFORM_SUPER_ADMIN_EMAILS/super_admin remain unscoped (GM-08/GM-14), the support-scope matrix is absent and other product backends are uncovered (GM-10/GM-12); D-47 itself notes no server-side role check."
+    },
+    {
+      "id": "S22-R018",
+      "gap": "No new key-management evidence: the field-encryption/home-visit address key is still never rotated and no re-encryption job exists; only the Cloudflare TURN credential has a manual rotate script; the only no-keys check (secrets-hygiene.node.test.ts) scans source trees for four patterns and never reads logs; D-50/D-45/D-46/D-47 touch no key generation, storage, rotation or log scan."
+    },
+    {
+      "id": "S22-R019",
+      "gap": "Unchanged: application encryption covers only selected fields (home-visit addresses, CM04 patient address/emergency contact, clinician national ID); other direct identifiers stay plaintext in DB/responses; DB TLS verification is still opt-in and backup lambdas use no-verify; no test inspects all stored and serialized synthetic data for plaintext absence; the new commits add none."
+    },
+    {
+      "id": "S22-R020",
+      "gap": "No new masked-diagnostics or log evidence: D-50/D-45/D-46/D-47 add no log or diagnostic redaction and no diagnostic sample scan; the existing log scan is growth-line PHI only (not secrets/keys) and support masking covers one chart surface."
+    },
+    {
+      "id": "S22-R021",
+      "gap": "Unchanged: AuditService.record still fails open on error, there is no tamper-attempt/append-only test and no restricted audit-read test; the new commits only reuse existing audit paths and add no digest, immutability, tamper evidence or read-restriction test."
+    },
+    {
+      "id": "S22-R022",
+      "gap": "Unchanged: no enforced per-record-class retention period with a synthetic purge-at-expiry test; the retention/deletion executor remains absent or disabled; D-50/D-45/D-46/D-47 add none."
+    },
+    {
+      "id": "S22-R023",
+      "gap": "Unchanged: no synthetic legal-hold test refusing purge/deletion and no deletion executor enforcing a hold; legalHold still appears only in tenant-export offboarding methods; the new commits add none."
+    },
+    {
+      "id": "S22-R025",
+      "gap": "Not met across the export surface: D-45/D-46 only make FHIR export fail closed for a physician without an active Employee assignment (E12 fixture updated to assign one) and D-50/D-47 touch no export path; EX-07 export audit remains fail-open, EX-10 has no consent/purpose/legal-hold gate on any export path, EX-03/EX-15/D-95/D-96 tokens remain 72h reusable bearers with ORG_* links outside revoke, EX-05 deletion executor absent; the E12 reception-refused/physician-served/audited test predates this wave."
+    },
+    {
+      "id": "S22-R027",
+      "gap": "No incident-response runbook with a synthetic tabletop recording detection, owner, actions and evidence handling exists or was added by D-50/D-45/D-46/D-47."
+    },
+    {
+      "id": "S22-R029",
+      "gap": "Partial: new synthetic allowed-path tests exist and pass in recorded CI (D-50 explicit wildcard/scoped allowlists and allowed cancel paths; D-47 wired-scope granted share delivered SENT on real Postgres; D-45/D-46 assigned-group access), but there is still no S22 allowed-case set covering the section: D-50/D-45/D-46 are node tests with fake Prisma/service stubs (not normal application interfaces or integration tests), only D-47 is an integration suite, and open S22 cells (R018/R019/R034-R041 etc.) have no allowed cases."
+    },
+    {
+      "id": "S22-R030",
+      "gap": "Partial: new synthetic denied-path tests exist and pass in recorded CI (D-50 empty/missing allowlist deny, non-owner wildcard 403, mixed wildcard 400, out-of-scope cancel refused, admin-insights empty staff scope zeroed; D-45/D-46 unassigned/inactive/deleted/wrong-tenant physician denied; D-47 unwired grant refused, legacy grant authorizes nothing, cross-scope/unwired claims cancelled and not delivered), but no complete S22 denied-case set: R018-R023, R025, R034-R041, R044-R049, R054-R055 have no denied tests and D-50/D-45/D-46 are fake-Prisma node tests."
+    },
+    {
+      "id": "S22-R031",
+      "gap": "No test inventory exists (S26-R010 still NOT_STARTED); the new D-50/D-45/D-46 node tests call services/helpers with fake Prisma directly and the D-47 integration test seeds legacy consent rows and outbox events directly via Prisma, so the prohibition (allowed/denied cases only via normal application interfaces and integration tests, no privileged backdoor access) cannot be shown satisfied."
+    },
+    {
+      "id": "S22-R032",
+      "gap": "No review check of test/release records for absence of offensive testing was produced; the four new commits are ordinary engineering changes, but the acceptance requires a review record that no penetration/exploit/scan activity is scheduled or executed, and none exists."
+    },
+    {
+      "id": "S22-R033",
+      "gap": "No review record confirming only synthetic data was accessed; the new suites use synthetic ids, fixture tenants and synthetic patients, but no review confirms no real customer accounts or data were accessed."
+    },
+    {
+      "id": "S22-R034",
+      "gap": "Unchanged: no browser-level open-tab revocation test exists; an already-open tab keeps already-rendered data until its next request/401 sign-out; D-50/D-45/D-46/D-47 add none."
+    },
+    {
+      "id": "S22-R035",
+      "gap": "Unchanged: the mobile-revocation suite header records there is NO mobile offline-queue/sync API and no local device-store purge/TTL test; a session-less bearer without device headers still gets GET /mobile/inbox 200 (D-94 OPEN); D-47 cancels Clinic-to-Marketplace outbox claims, not mobile sync."
+    },
+    {
+      "id": "S22-R036",
+      "gap": "Unchanged for links: D-47 revokes record-share consent and cancels queued outbox claims for that patient (unwired legacy grants authorize nothing; wired/unwired claims cancelled) but does not touch export links; ORG_* export links remain outside revoke and export/record-share tokens remain reusable bearers; no test that a previously issued link fails after user/session revocation across link types."
+    },
+    {
+      "id": "S22-R037",
+      "gap": "Unchanged: no merged test that search results/suggestions/counts exclude previously accessible records after revocation; the new commits add none."
+    },
+    {
+      "id": "S22-R038",
+      "gap": "Unchanged: no test that a report previously accessible to a revoked user becomes unavailable; D-45/D-46 change export clinic scope only; the new commits add none."
+    },
+    {
+      "id": "S22-R039",
+      "gap": "Unchanged: D-47 cancels queued record-share outbox events to Marketplace (record sharing, not user notifications); no test drives notification delivery and asserts nothing is delivered after revocation; push subscriptions still survive single-session and sid-only back-channel revoke and queued outbox notifications are not retracted."
+    },
+    {
+      "id": "S22-R040",
+      "gap": "Unchanged: no merged thumbnail/image-fetch test failing to load after revocation; the new commits add none."
+    },
+    {
+      "id": "S22-R041",
+      "gap": "Unchanged: no test exercises browser/HTTP/CDN cache invalidation on revocation; phi-runtime-cache purge is best-effort only on self sign-out/next 401 for one runtime cache; export artifacts are cleaned by expiry only; D-47 does not invalidate or purge cached copies."
+    },
+    {
+      "id": "S22-R044",
+      "gap": "Unchanged: no recorded drill restores an encrypted synthetic backup into a separate isolated destination with isolation and decrypt/restore evidence; SC-08 is template/dry-run only (live drill pending NH-018), local/kx-test drills use unencrypted dumps or same-host destinations, and D-40 keeps recovery drills planning-only; the new commits add none."
+    },
+    {
+      "id": "S22-R045",
+      "gap": "Unchanged: no restore report records the recovered timestamp per domain and compares it with a predeclared objective (SC-08 report pending with empty restorePoint/RPO/RTO cells; no approved per-domain objective); the new commits add none."
+    },
+    {
+      "id": "S22-R046",
+      "gap": "Unchanged: counts exist only for some kx-test/local drills and none is compared with a predeclared per-domain objective; no Clinic restore report; the new commits add none."
+    },
+    {
+      "id": "S22-R047",
+      "gap": "Unchanged: no report verifies integrity (hashes and relationships) per domain against a predeclared objective; only local/kx-test drills with no approved objective and no Clinic restore; the new commits add none."
+    },
+    {
+      "id": "S22-R048",
+      "gap": "Unchanged: no RPO computed per domain against one approved/predeclared objective (targets conflict; the repository records no approved recovery objective; Clinic report pending NH-018); the new commits add none."
+    },
+    {
+      "id": "S22-R049",
+      "gap": "Unchanged: no timed restore measures RTO per domain against a consistent approved/predeclared objective; Clinic RDS restore not run; the new commits add none."
+    },
+    {
+      "id": "S22-R051",
+      "gap": "Unchanged: no recovery scenario/test covers role change and records preserved data and correct permissions after recovery; the new commits add none."
+    },
+    {
+      "id": "S22-R052",
+      "gap": "Unchanged: no lost-phone recovery scenario/test confirming session revocation, safe recovery and no secret exposure; the new commits add none."
+    },
+    {
+      "id": "S22-R053",
+      "gap": "Unchanged: no recovery test or runbook proves safe recovery without exposing secrets, and no scan of logs/evidence for secrets exists (the only log scan checks growth-line PHI); the new commits add none."
+    },
+    {
+      "id": "S22-R054",
+      "gap": "Unchanged: no evidence-based market review checklist with evidence requirements and sign-off states covering privacy, legal and clinical owners exists; the new commits add none."
+    },
+    {
+      "id": "S22-R055",
+      "gap": "Unchanged: no review check that every security/compliance claim is backed by linked evidence and no unsupported-certification-claim scan in docs or UI; the new commits add none."
+    }
+  ]
+}
