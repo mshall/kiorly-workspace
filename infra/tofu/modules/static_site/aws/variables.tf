@@ -9,7 +9,7 @@ variable "sites" {
     certificate_key = string
     api_service     = string                     # service header the origin routes /api/* on; empty = no /api behavior
     api_paths       = optional(list(string), []) # extra path patterns sent to the same origin (e.g. /marketplace/*)
-    redirect_host = optional(string, "")  # page visits answer 302 to this host (a retired host); /api, assets and /.well-known are served as before
+    redirect_host   = optional(string, "")       # page visits answer 302 to this host (a retired host); /api, assets and /.well-known are served as before
     rewrite         = optional(string, "spa")    # spa | spa-prerender | directory (see the stack services variable)
     indexable       = optional(bool, false)      # may be indexed (public marketing site). Only honoured when var.noindex is false; every other host always sends X-Robots-Tag noindex
     idp_proxy       = optional(bool, false)      # /idp/* goes to the Passport origin (X-Kx-Service kiorex.passport) with the /idp prefix stripped
@@ -59,4 +59,15 @@ variable "region" {
   type        = string
   default     = ""
   description = "Huawei: region used to build default endpoints. Unused on AWS."
+}
+
+variable "directory_rewrite_file" {
+  type        = string
+  default     = ""
+  description = "Path of the kiorly-account cloudfront-index-rewrite.js (single source stays in that repo). Empty = the sibling checkout next to this repo; set it when running from a git worktree."
+}
+variable "spa_rewrite_file" {
+  type        = string
+  default     = ""
+  description = "Path of the kiorly-marketplace apps/web/edge/spa-rewrite.js (single source stays in that repo). Empty = the sibling checkout next to this repo; set it when running from a git worktree."
 }

@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { randomUUID, createHmac } from 'node:crypto';
 import { kiorly, kiorex, patientLogin, staffLogin, q, waitFor, sleep } from '../src/clients.js';
 import { pharmacy, pharmacyStaff } from '../src/verticals.js';
-import { KIOREX_API, PASSPORT, PHARMACY_API, PH_PARTNER, PATIENT_1, WEBHOOK_SECRET } from '../src/env.js';
+import { KIORLY_API, PASSPORT, PHARMACY_API, PH_PARTNER, PATIENT_1, WEBHOOK_SECRET } from '../src/env.js';
 
 /**
  * eRx relay, REAL end to end on the private stack (`scripts/rx-relay-stack.sh up`): the real Kiorly Clinic (:3141), a Kiorex API (:4141) and the real Kiorly Pharmacy (:3191), each on its own
@@ -12,8 +12,8 @@ import { KIOREX_API, PASSPORT, PHARMACY_API, PH_PARTNER, PATIENT_1, WEBHOOK_SECR
  * Nothing here is faked: the events are what the Clinic really emits, the signature is the real partner-webhook scheme, the pharmacy is the real service.
  */
 // also runs on the cross-product harness (scripts/xp-stack.sh: private ports 4950-4956, its own Postgres); never on the shared stack
-const XP_STACK = !!process.env.E2E_XP_STACK && !!process.env.E2E_KIOREX_URL?.includes(':4953');
-const STACK = (!!process.env.E2E_RX_RELAY_STACK && !!process.env.E2E_KIOREX_URL?.includes(':4141')) || XP_STACK;
+const XP_STACK = !!process.env.E2E_XP_STACK && !!process.env.E2E_KIORLY_URL?.includes(':4953');
+const STACK = (!!process.env.E2E_RX_RELAY_STACK && !!process.env.E2E_KIORLY_URL?.includes(':4141')) || XP_STACK;
 const d = STACK ? describe : describe.skip; // never against the shared stack: it does not carry this build
 const ROOT = new URL('../..', import.meta.url).pathname;
 const REG = 'pr_pharmacy_dev';
@@ -65,7 +65,7 @@ d('58. eRx relay: Clinic prescription events reach the bound pharmacy (real Clin
   const clinicWebhook = (type: string, id: string, data: Record<string, unknown>, eventId: string) => {
     const body = JSON.stringify({ eventId, type, aggregateType: 'Prescription', aggregateId: id, target: 'KIOREX', occurredAt: new Date().toISOString(), data });
     const s = signWebhook({ secret: WEBHOOK_SECRET, body, eventType: type, eventId });
-    return fetch(`${KIOREX_API}/webhooks/kiorly`, { method: 'POST', headers: { ...s.headers, 'content-type': 'application/json' }, body });
+    return fetch(`${KIORLY_API}/webhooks/kiorly`, { method: 'POST', headers: { ...s.headers, 'content-type': 'application/json' }, body });
   };
 
   beforeAll(async () => {

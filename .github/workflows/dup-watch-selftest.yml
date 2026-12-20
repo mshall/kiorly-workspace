@@ -1,0 +1,54 @@
+# Self-test for the dup-watch gate (scripts/dup-watch.mjs and .github/actions/dup-watch). Runs only when they change.
+# Standard runner, no secrets, no network. Also dogfoods the gate on this repository against .dup-watch.baseline.json (counts only).
+name: dup-watch-selftest
+
+on:
+  pull_request:
+    paths:
+      - "scripts/dup-watch.mjs"
+      - ".github/actions/dup-watch/**"
+      - ".github/workflows/dup-watch-selftest.yml"
+      - ".dup-watch.baseline.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dup-watch-selftest-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: dogfood, gate on this repo (must pass)
+        uses: ./.github/actions/dup-watch
+        with:
+          name: kiorly-workspace
+      - name: new duplicates above the cap must fail
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/dw-fail"; mkdir -p "$d"; cd "$d"
+          for i in $(seq 1 40); do echo "export function step$i(input: number): number { const a = input + $i; const b = a * 3; return b - a + input; }" ; done > base.ts
+          for n in a b c; do cp base.ts "copy-$n.ts"; done
+          echo '{"version":1,"caps":{"redundantLines":{"backend":0,"ui":0,"ci":0,"prisma":0},"families":{"backend":0,"ui":0,"ci":0,"prisma":0},"exportNamesIdentical":0,"nearDuplicateFunctions":0,"prismaSameNameModels":0},"allowlist":[],"allowlistMax":0}' > .dup-watch.baseline.json
+          if node "$GITHUB_WORKSPACE/scripts/dup-watch.mjs" check --root "t=$d" --baseline .dup-watch.baseline.json --threshold 0 --count-threshold 0; then echo "expected failure"; exit 1; fi
+      - name: allowlist stale or grown must fail, a clean tree must pass
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/dw-allow"; mkdir -p "$d"; cd "$d"
+          echo 'export const only = 1;' > only.ts
+          echo '{"version":1,"caps":{"redundantLines":{"backend":0,"ui":0,"ci":0,"prisma":0},"families":{"backend":0,"ui":0,"ci":0,"prisma":0},"exportNamesIdentical":0,"nearDuplicateFunctions":0,"prismaSameNameModels":0},"allowlist":[],"allowlistMax":0}' > clean.json
+          node "$GITHUB_WORKSPACE/scripts/dup-watch.mjs" check --root "t=$d" --baseline clean.json
+          echo '{"version":1,"caps":{},"allowlist":[{"path":"gone/**","reason":"x"}],"allowlistMax":1}' > stale.json
+          if node "$GITHUB_WORKSPACE/scripts/dup-watch.mjs" check --root "t=$d" --baseline stale.json; then echo "expected failure (stale allowlist)"; exit 1; fi
+          echo '{"version":1,"caps":{},"allowlist":[{"path":"only.ts","reason":"x"}],"allowlistMax":0}' > grown.json
+          if node "$GITHUB_WORKSPACE/scripts/dup-watch.mjs" check --root "t=$d" --baseline grown.json; then echo "expected failure (allowlist grew)"; exit 1; fi
+      - name: determinism (two runs, identical JSON)
+        run: |
+          set -euo pipefail
+          node scripts/dup-watch.mjs check --name kiorly-workspace --out "$RUNNER_TEMP/r1" > /dev/null
+          node scripts/dup-watch.mjs check --name kiorly-workspace --out "$RUNNER_TEMP/r2" > /dev/null
+          cmp "$RUNNER_TEMP/r1/dup-watch.json" "$RUNNER_TEMP/r2/dup-watch.json"

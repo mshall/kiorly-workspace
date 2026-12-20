@@ -4,7 +4,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"; LOGS="$ROOT/.e2e/logs"; PIDS="$ROOT/.e2e/pids"; mkdir -p "$LOGS" "$PIDS"
 export PATH="/Users/postgres/bin:$PATH" PGPASSWORD=postgres
-PSQL="psql -q -h 127.0.0.1 -p 5433 -U postgres"; TAG=cfg; KPORT=${KIOREX_PORT:-4397}; WT="${WT:-$(cd "$ROOT/../platform" && pwd)}"; DBN=${TAG}_kiorex_platform
+PSQL="psql -q -h 127.0.0.1 -p 5433 -U postgres"; TAG=cfg; KPORT=${KIORLY_PORT:-4397}; WT="${WT:-$(cd "$ROOT/../platform" && pwd)}"; DBN=${TAG}_kiorex_platform
 DB() { echo "postgresql://postgres:postgres@127.0.0.1:5433/$1?schema=public"; }
 case "${1:-}" in
   up)

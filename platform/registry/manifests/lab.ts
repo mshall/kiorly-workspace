@@ -23,7 +23,7 @@ export const labManifest: VerticalManifest = {
     { key: "lab.marketplace", description: "Kiorex bookings", plans: [] },
   ],
   featureFlags: flagsFor("kiorly-lab", "lab", STATUS),
-  flagBindings: { enabled: "lab.module", marketplace: "lab.kiorex_bookings" },
+  flagBindings: { enabled: "lab.module", marketplace: "lab.kiorly_bookings" },
   navigation: [],
   dashboardWidgets: [],
   serviceCatalogTypes: ["lab_test", "lab_panel", "home_collection"],

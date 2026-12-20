@@ -49,7 +49,7 @@ describe.skipIf(!XP)('xp-25 Kiorly Pay marketplace: bound booking deposit and ph
     await waitFor('deposit PAID', async () => (await kiorex(t.p1, 'GET', `/bookings/${b.id}`)).body.depositStatus === 'PAID', 30_000);
     expect((await balance(`HELD:${clinicId}`)) - heldBefore, "today's marketplace book: the deposit is HELD for the clinic").toBe(DEPOSIT * 100);
     const apt = await kiorlyAppointmentFor(b.id);
-    await waitFor('Clinic held deposit', async () => (await q('kiorly', `select 1 from "PatientDeposit" where "appointmentId" = $1 and source = 'KIOREX_PAY'`, [apt.id])).length > 0, 30_000);
+    await waitFor('Clinic held deposit', async () => (await q('kiorly', `select 1 from "PatientDeposit" where "appointmentId" = $1 and source = 'KIORLY_PAY'`, [apt.id])).length > 0, 30_000);
     expect(Number((await q('kiorly', `select count(*)::int n from "PatientDeposit" where "appointmentId" = $1`, [apt.id]))[0].n)).toBe(1);
     expect(Number((await q('kiorex_platform', `select count(*)::int n from "OutboxEvent" where type = 'kiorly.deposit_paid' and "aggregateId" = $1`, [pid]))[0].n), 'legacy fulfilment kept, once').toBe(1);
   });

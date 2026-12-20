@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { createHmac, randomUUID } from 'node:crypto';
 import { opsLogin } from '../../src/clients.js';
-import { KIOREX_API } from '../../src/env.js';
+import { KIORLY_API } from '../../src/env.js';
 import { recordDevGate, setFlag, waitPartnerFlags } from '../../src/verticals.js';
 import { XP } from '../../src/xp.js';
 import { ACCT_A, ACCT_B, PAY_FLAGS, SAAS_ORG, baseDoc, inForce, payPhase } from '../../src/xp-pay.js';
@@ -32,7 +32,7 @@ describe.skipIf(!XP)('xp-20 Kiorly Pay phase: real product API, control plane by
   it('the product payment API needs the product-key signature: unsigned, unknown key and a bad signature are refused before anything is written', async () => {
     const path = '/api/v1/kiorly-pay/v1/payment-intents';
     const body = JSON.stringify({ merchantRef: { orgId: 'org_x' }, subject: { type: 'xp', id: 'x1' }, amount: { amountMinor: 100, currency: 'EGP' } });
-    const post = (h: Record<string, string>) => fetch(`${KIOREX_API.replace('/api/v1', '')}${path}`, { method: 'POST', headers: { 'content-type': 'application/json', 'idempotency-key': `xp-${randomUUID()}`, ...h }, body }).then((r) => r.status);
+    const post = (h: Record<string, string>) => fetch(`${KIORLY_API.replace('/api/v1', '')}${path}`, { method: 'POST', headers: { 'content-type': 'application/json', 'idempotency-key': `xp-${randomUUID()}`, ...h }, body }).then((r) => r.status);
     expect(await post({})).toBe(401);
     expect(await post({ 'x-kiorex-product-key': 'ff_unknown_product' })).toBe(401);
     const ts = String(Math.floor(Date.now() / 1000));

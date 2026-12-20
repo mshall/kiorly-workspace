@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { randomUUID, createHash } from 'node:crypto';
 import { kiorly, kiorex, staffLogin, patientLogin, opsLogin, q, waitFor } from '../../src/clients.js';
-import { KIOREX_API, PATIENT_1 } from '../../src/env.js';
+import { KIORLY_API, PATIENT_1 } from '../../src/env.js';
 import { XP, rad, radToken, signed, count, radKiorlyAdmin, ensureVerifiedRadCredentials, type RadPrincipal } from '../../src/xp.js';
 import { recordDevGate, releaseDevGate, setFlag } from '../../src/verticals.js';
 import { secondSuperAdmin } from '../../src/growth.js';
@@ -236,7 +236,7 @@ describe.skipIf(!XP)('xp-05 F5 radiology: referral -> Kiorex -> centre (partner 
   it('Kiorex radiology consumer refuses a forged signature (401), a non-report type from the radiology key (403), and answers a replay as DUPLICATE', async () => {
     const env = { eventId: `xp_rr_${tag}`, type: 'RadiologyCriticalFindingEscalated', aggregateType: 'RadiologyReport', aggregateId: `rep_xp_${tag}`, target: 'KIOREX', occurredAt: new Date().toISOString(), data: { findingId: `f_${tag}`, reportId: `rep_xp_${tag}`, organizationId: orgId, toLevel: 1 } };
     const raw = JSON.stringify(env);
-    const send = (body: string, sec = RAD_SECRET, type = env.type, id = env.eventId) => fetch(`${KIOREX_API}/webhooks/radiology`, { method: 'POST', headers: signed(sec, body, type, id, { 'x-kiorly-client-key': RAD_KEY }), body }).then(async (r) => ({ status: r.status, body: await r.json().catch(() => null) }));
+    const send = (body: string, sec = RAD_SECRET, type = env.type, id = env.eventId) => fetch(`${KIORLY_API}/webhooks/radiology`, { method: 'POST', headers: signed(sec, body, type, id, { 'x-kiorly-client-key': RAD_KEY }), body }).then(async (r) => ({ status: r.status, body: await r.json().catch(() => null) }));
     expect((await send(raw, 'wrong-secret-wrong-secret-0000')).status).toBe(401);
     const a = await send(raw); expect(a.status, JSON.stringify(a.body)).toBe(200);
     const b = await send(raw); expect(b.status).toBe(200); expect(JSON.stringify(b.body)).toMatch(/DUPLICATE/i);

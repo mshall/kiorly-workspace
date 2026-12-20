@@ -87,7 +87,7 @@ describe('50. credit ledgers: patient credit (Kiorex) and provider credit (Clini
       expect(b.co.lines.map((l: any) => l.code)).toEqual(['PRICE', 'PATIENT_CREDIT', 'CARD']); expect(b.co.lines.reduce((x: number, l: any) => x + (l.code === 'CARD' ? 0 : l.amountMinor), 0)).toBe(b.co.lines.at(-1).amountMinor);
       const apt = await kiorlyAppointmentFor(b.id);
       const dep = await waitFor('Clinic deposit', async () => (await q('kiorly', `select amount::float as amount, source, status from "PatientDeposit" where "appointmentId" = $1`, [apt.id]))[0]);
-      expect(dep).toMatchObject({ amount: DEPOSIT, source: 'KIOREX_PAY', status: 'HELD' }); expect((await credit(a.token)).openBalanceMinor).toBe(0);
+      expect(dep).toMatchObject({ amount: DEPOSIT, source: 'KIORLY_PAY', status: 'HELD' }); expect((await credit(a.token)).openBalanceMinor).toBe(0);
       const rl = await q('kiorex_platform', `select count(*)::int c from "RewardLedgerEntry" where "bookingId" = $1 and type = 'REDEEM'`, [b.id]); expect(rl[0].c).toBe(1);
       await kiorex(a.token, 'POST', `/bookings/${b.id}/cancel`, { reason: 'cleanup' });
     });

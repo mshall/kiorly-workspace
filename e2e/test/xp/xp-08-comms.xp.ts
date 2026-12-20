@@ -4,11 +4,11 @@ import { opsLogin, q, waitFor } from '../../src/clients.js';
 import { recordDevGate, setFlag, waitPartnerFlags, lab, labStaff, pharmacy, pharmacyStaff } from '../../src/verticals.js';
 import { execFileSync } from 'node:child_process';
 import { FLAGS_SECRET } from '../../src/env.js';
-import { KIOREX_API } from '../../src/env.js';
+import { KIORLY_API } from '../../src/env.js';
 import { XP } from '../../src/xp.js';
 
 /**
- * ADR-101 part F: the single communication layer across products (planned with the comms-architecture session, 2 Dec 2026). Contract @kiorex/contracts 1.28.0
+ * ADR-101 part F: the single communication layer across products (planned with the comms-architecture session, 2 Dec 2026). Contract @kiorly/contracts 1.28.0
  * (`/comms/v1/requests`, opt-outs, purposes, usage), client @kiorex/engines 0.9.0 commsClient. Simulated providers only; every comms flag stays OFF outside this private stack.
  * Until the hub ingress (ADR-101 part A) answers on the private Kiorex, every scenario is reported as SKIPPED (never as a pass): the probe below decides.
  * F7 and F8 run against the real hub ingress (kiorex-platform dc6fe692+, flag ON only on this private stack); F1-F6 and F9 stay SKIPPED until their parts are built.
@@ -18,7 +18,7 @@ const ORG_A = 'xp_comms_org_a', ORG_B = 'xp_comms_org_b';
 const KEYS = { clinic: 'ff_kiorly-clinic_dev', pharmacy: 'ff_kiorly-pharmacy_dev' }; // dev product keys of this private stack (flags product registrations)
 /** the product-key HMAC of the control plane (kiorex-contracts signControlPlaneRequest): ts.nonce.METHOD.path.sha256(body), base64url */
 function signedReq(key: string, method: string, path: string, body?: unknown, fixed?: { ts: string; nonce: string }) {
-  const raw = body === undefined ? '' : JSON.stringify(body); const url = new URL(`${KIOREX_API}/comms/v1${path}`);
+  const raw = body === undefined ? '' : JSON.stringify(body); const url = new URL(`${KIORLY_API}/comms/v1${path}`);
   const ts = fixed?.ts ?? String(Date.now()), nonce = fixed?.nonce ?? randomUUID();
   const sig = createHmac('sha256', FLAGS_SECRET).update(`${ts}\n${nonce}\n${method}\n${url.pathname}\n${createHash('sha256').update(raw).digest('hex')}`).digest('base64url');
   const headers: Record<string, string> = { 'content-type': 'application/json', 'x-kiorex-product-key': key, 'x-kiorly-timestamp': ts, 'x-kiorly-nonce': nonce, 'x-kiorly-signature': sig };
@@ -32,11 +32,11 @@ let HUB = false; let CLINIC_HUB = false;
 const RUN = randomUUID().slice(0, 6);
 const uniqPhone = () => `+20105${String(Math.floor(Math.random() * 1e7)).padStart(7, '0')}`;
 const SENSITIVE: string[] = [];
-const dev = (method: string, path: string, body?: unknown) => fetch(`${KIOREX_API}/dev/messaging${path}`, { method, headers: { 'content-type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) }).then(async (r) => ({ status: r.status, body: await r.json().catch(() => null) }));
+const dev = (method: string, path: string, body?: unknown) => fetch(`${KIORLY_API}/dev/messaging${path}`, { method, headers: { 'content-type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) }).then(async (r) => ({ status: r.status, body: await r.json().catch(() => null) }));
 const attempts = (cid: string) => q('kiorex_platform', `select channel, status, "messageLogId" from "CommunicationAttempt" where "communicationId" = $1 order by "attemptNo"`, [cid]);
 describe.skipIf(!XP)('xp-08 ADR-101 single communication layer (brief F)', () => {
   beforeAll(async () => {
-    const r = await fetch(`${KIOREX_API}/comms/v1/purposes`).catch(() => null);
+    const r = await fetch(`${KIORLY_API}/comms/v1/purposes`).catch(() => null);
     HUB = !!r && r.status !== 404;
     if (!HUB) return;
     CLINIC_HUB = true;
@@ -121,7 +121,7 @@ const pending = (title: string) => it.skip(`${title} [PENDING: part A step-timeo
     if (!HUB || !CLINIC_HUB) return ctx.skip();
     const ROOT = new URL('../../..', import.meta.url).pathname;
     const stack = (cmd: string) => execFileSync(`${ROOT}e2e/scripts/xp-stack.sh`, [cmd, 'kiorex'], { stdio: 'ignore', timeout: 240_000 });
-    // the Clinic names its OTP requests with the organisation KIOREX_COMMS_OTP_ORG_ID (default kiorly-clinic): bind it to the Clinic product key on this private hub
+    // the Clinic names its OTP requests with the organisation KIORLY_COMMS_OTP_ORG_ID (default kiorly-clinic): bind it to the Clinic product key on this private hub
     await q('kiorex_platform', `insert into "CommsProductConfig"(product, "orgIds", "updatedAt") values ('kiorly-clinic', array['kiorly-clinic'], now()) on conflict (product) do update set "orgIds" = array(select distinct unnest("CommsProductConfig"."orgIds" || array['kiorly-clinic']))`);
     const KIORLY = process.env.E2E_KIORLY_URL ?? 'http://localhost:4952';
     const signupOtp = (local: string) => fetch(`${KIORLY}/api/v1/public/signup/otp`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': `10.77.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}` }, body: JSON.stringify({ phone: local, market: 'EG' }) }).then(async (r) => ({ status: r.status, body: await r.json().catch(() => null) }));
@@ -190,7 +190,7 @@ const pending = (title: string) => it.skip(`${title} [PENDING: part A step-timeo
     if (!HUB || !CLINIC_HUB) return ctx.skip();
     const phone = uniqPhone(); SENSITIVE.push(phone);
     const ops = (await opsLogin()).accessToken;
-    await fetch(`${KIOREX_API}/admin/comms/products/kiorly-clinic`, { method: 'PUT', headers: { 'content-type': 'application/json', authorization: `Bearer ${ops}` }, body: JSON.stringify({ callbackUrl: 'http://localhost:4952/api/v1/webhooks/kiorex/communications', callbackSecretRef: 'env:XP_COMMS_CALLBACK_SECRET' }) });
+    await fetch(`${KIORLY_API}/admin/comms/products/kiorly-clinic`, { method: 'PUT', headers: { 'content-type': 'application/json', authorization: `Bearer ${ops}` }, body: JSON.stringify({ callbackUrl: 'http://localhost:4952/api/v1/webhooks/kiorex/communications', callbackSecretRef: 'env:XP_COMMS_CALLBACK_SECRET' }) });
     const { tid, id, pid } = await clinicTenant('PRIMARY', phone); // the Clinic messages this number through the hub first (the fan-out reaches products that messaged it)
     await waitFor('Clinic reminder sent by the hub', async () => (await q('kiorly', `select state from "CommsOutbox" where "tenantId" = $1`, [tid]))[0]?.state === 'SENT', 90_000);
     const stop = await dev('POST', '/inbound', { channel: 'WHATSAPP', from: phone, text: 'STOP' });
@@ -235,7 +235,7 @@ const pending = (title: string) => it.skip(`${title} [PENDING: part A step-timeo
   it('F3 Clinic reminder in PRIMARY mode: the legacy sender is not called, the Clinic outbox hands it to the hub once, the hub accepts it with the Clinic key and its signed status callback reaches the Clinic', async (ctx) => {
     if (!HUB || !CLINIC_HUB) return ctx.skip();
     const ops = (await opsLogin()).accessToken;
-    const cb = await fetch(`${KIOREX_API}/admin/comms/products/kiorly-clinic`, { method: 'PUT', headers: { 'content-type': 'application/json', authorization: `Bearer ${ops}` }, body: JSON.stringify({ callbackUrl: 'http://localhost:4952/api/v1/webhooks/kiorex/communications', callbackSecretRef: 'env:XP_COMMS_CALLBACK_SECRET' }) });
+    const cb = await fetch(`${KIORLY_API}/admin/comms/products/kiorly-clinic`, { method: 'PUT', headers: { 'content-type': 'application/json', authorization: `Bearer ${ops}` }, body: JSON.stringify({ callbackUrl: 'http://localhost:4952/api/v1/webhooks/kiorex/communications', callbackSecretRef: 'env:XP_COMMS_CALLBACK_SECRET' }) });
     expect(cb.status, await cb.clone().text()).toBeLessThan(300);
     const { tid, id } = await clinicTenant('PRIMARY');
     const om = await waitFor('handed off', async () => { const r = (await q('kiorly', `select status from "OutboundMessage" where id = $1`, [id]))[0]; return r?.status === 'HANDED_OFF' ? r : undefined; }, 60_000);

@@ -1,5 +1,5 @@
 import { createHmac, createSign, generateKeyPairSync } from 'node:crypto';
-import { PASSPORT, KIOREX_API, KIORLY_API, PHARMACY_API, LAB_API, PATIENT_1 } from '../src/env.js';
+import { PASSPORT, KIORLY_API, KIORLY_API, PHARMACY_API, LAB_API, PATIENT_1 } from '../src/env.js';
 import { patientLogin, kiorex } from '../src/clients.js';
 import { decodeJwt } from '../src/passport.js';
 const b64 = (o: any) => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');

@@ -16,9 +16,9 @@ services = {
   "kiorly.pharmacies"  = { type = "static", with_api = true, api_paths = ["/marketplace/*"] }           # signed Kiorex partner API (outside /api/v1 by contract)
   "kiorly.labs"        = { type = "static", with_api = true, api_paths = ["/marketplace/*"] }
   "kiorly.marketing"   = { type = "static", with_api = true, api_service = "kiorex.marketplace", rewrite = "spa-prerender" } # test.kiorly.com is the PATIENT site (11 Dec 2026): the same build as kiorex.marketplace, SPA + /api/* to the platform. Business moved to business.test
-  "kiorly.business"    = { type = "static", with_api = false, rewrite = "directory" }             # Landing V3: the same site on business.test.kiorly.com
-  "kiorly.admin"       = { type = "static", with_api = true, api_service = "kiorex.admin" }       # CANONICAL admin origin (admin.test.kiorly.com): one Control Center build, three workspace entry routes /global /marketplace /business; /api/* to the platform API
-  "kiorly.app"         = { type = "static", with_api = false, idp_proxy = true }                  # apps/kiorly-home (ADR-038): SPA fallback to /index.html for /signin and /signin/<product>; /idp/* proxied to Passport (workspaces call has no CORS); product APIs directly (CORS)
+  "kiorly.business"    = { type = "static", with_api = false, rewrite = "directory" }                                        # Landing V3: the same site on business.test.kiorly.com
+  "kiorly.admin"       = { type = "static", with_api = true, api_service = "kiorex.admin" }                                  # CANONICAL admin origin (admin.test.kiorly.com): one Control Center build, three workspace entry routes /global /marketplace /business; /api/* to the platform API
+  "kiorly.app"         = { type = "static", with_api = false, idp_proxy = true }                                             # apps/kiorly-home (ADR-038): SPA fallback to /index.html for /signin and /signin/<product>; /idp/* proxied to Passport (workspaces call has no CORS); product APIs directly (CORS)
   # 3 Dec 2026 (founder approval): Radiology and Dental on kx-test. Type api: the web container serves /app/ and proxies its own API, so every path
   # goes to the origin. Covered by the existing *.test.kiorly.com certificate; no S3 site bucket. The Orthanc image archive stays off.
   "kiorly.radiology" = { type = "api" }
@@ -27,7 +27,12 @@ services = {
 
 # R1 (Control Center recovery): api.test.kiorly.com is the canonical API host; same backend as kiorex.api (X-Kx-Service stays kiorex.api).
 # The legacy API host stays as a temporary compatibility host on its existing distribution.
-api_host_aliases = { for id in ["kiorly.api", "kiorly.widget"] : id => "kiorex.api" } # one backend (the platform API); kiorly.widget is the booking widget host book.test.kiorly.com, needs the WIDGET_HOST release
+# Legacy hosts are decommissioned on TEST (20 Dec 2026): the ids stay only as backend ids and the X-Kx-Service header values. Their old distributions are unmanaged shells (deleted later).
+retired_services = ["kiorex.api", "kiorex.webhooks", "kiorex.marketplace", "kiorex.admin"]
+
+extra_ci_site_buckets = ["kx-test-site-kiorex-marketplace-990597228737", "kx-test-site-kiorex-admin-990597228737", "kx-test-site-kiorly-marketplace-990597228737"] # unmanaged buckets the deploy workflow still syncs to (marketplace PR #450 moves it to the Kiorly one); delete the two old entries with the buckets
+
+api_host_aliases = { "kiorly.api" = "kiorex.api", "kiorly.widget" = "kiorex.api", "kiorly.webhooks" = "kiorex.webhooks" } # one backend (the platform API); kiorly.widget is the booking widget host book.test.kiorly.com, needs the WIDGET_HOST release
 
 # D-admin-single-origin: marketplace.admin.test.kiorly.com and business.admin.test.kiorly.com answer 302 to the fixed entry routes on admin.test.kiorly.com (one edge function, no app).
 admin_alias_redirect = {

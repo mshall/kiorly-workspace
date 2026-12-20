@@ -1,7 +1,7 @@
 {
   "workspace": {
-    "infra-name": 291,
-    "env": 488,
+    "infra-name": 259,
+    "env": 90,
     "domain": 309,
     "brand-text": 2636,
     "code-identifier": 261,
@@ -9,7 +9,7 @@
     "db": 3,
     "header": 15,
     "bundle-id": 2,
-    "package": 704
+    "package": 614
   },
   "kiorex-platform": {
     "brand-text": 892,

@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { tokens } from '../src/fixtures.js';
-import { KIOREX_API, KIORLY, KIORLY_API, PHARMACY, PHARMACY_API, LAB, LAB_API } from '../src/env.js';
+import { KIORLY_API, KIORLY, KIORLY_API, PHARMACY, PHARMACY_API, LAB, LAB_API } from '../src/env.js';
 import { probe } from '../src/http.js';
 
 /**
@@ -17,7 +17,7 @@ const hostileId = ['%00', '..%2f..%2fetc', 'x'.repeat(2000), "' OR 1=1 --", 'ðŸ™
 const hostileQuery = ['page=-1', 'page=abc&pageSize=abc', 'pageSize=100000', 'q=%00', 'from=garbage&to=worse', 'limit=-5', 'sort=;drop', 'status=%00', 'ids[]=1&ids[]=2', `q=${'x'.repeat(9_000)}`]; // 9 kB stays below Node's 16 kB header limit, so the application sees it; a 20 kB query is answered 431 by the HTTP server itself and closes the connection (churn), it is checked once per API below
 const hostileBody: unknown[] = [{}, [], null, 'str', 7, { nameEn: 'a\u0000b' }, { amountMinor: -1 }, { amountMinor: 1e30 }, { id: { $ne: 1 } }, { a: { b: { c: { d: { e: { f: {} } } } } } }, JSON.parse('{"__proto__":{"admin":true}}')];
 const call = async (token: string | undefined, method: string, path: string, body?: unknown) => {
-  return (await probe(`${KIOREX_API}${path}`, { method, headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}) }, body: body === undefined ? undefined : JSON.stringify(body) })).status;
+  return (await probe(`${KIORLY_API}${path}`, { method, headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}) }, body: body === undefined ? undefined : JSON.stringify(body) })).status;
 };
 
 describe('Z. Never a 5xx', () => {
@@ -76,7 +76,7 @@ describe('Z2. Never a 5xx on the provider SaaS APIs', () => {
 
 describe('Z3. Oversized request lines never take a service down', () => {
   it('a 20 kB query string is refused by the HTTP layer (4xx, normally 431) on all four APIs, and the next request on a fresh connection still works', async () => {
-    for (const [name, base, ready] of [['kiorex', KIOREX_API, '/health/ready'], ['clinic', KIORLY_API, '/health/ready'], ['pharmacy', PHARMACY_API, '/health/ready'], ['lab', LAB_API, '/health/ready']] as const) {
+    for (const [name, base, ready] of [['kiorex', KIORLY_API, '/health/ready'], ['clinic', KIORLY_API, '/health/ready'], ['pharmacy', PHARMACY_API, '/health/ready'], ['lab', LAB_API, '/health/ready']] as const) {
       const big = await probe(`${base}/health/live?q=${'x'.repeat(20_000)}`);
       expect(big.status, `${name}: ${big.error ?? ''}`).toBeGreaterThanOrEqual(400);
       expect(big.status, name).toBeLessThan(500); // 431 or 414, never a 5xx
