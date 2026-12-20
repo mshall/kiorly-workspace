@@ -1,0 +1,176 @@
+{
+  "section": "S31",
+  "worker": "W375",
+  "sectionTitle": "ENTERPRISE ACCEPTANCE SCORECARD",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S31-R002",
+      "gap": "Committed scorecard snapshot _docs/closure-32/acceptance/CLOSURE32_ACCEPTANCE_SCORECARD_2026-12-17.md (sha256 8a79c5a8c74f7c61dd7ad7d194c20f22e320ad238546d7faa1d57cc9567fa40a, generatedAt fixed 2026-12-17T07:47:32.686Z) only re-reads manifest counts (389 MERGED / 1,712 NOT_STARTED; S31 6/42) and lists per-metric status, proposed target and why-not-measured; no actual value, evidence timestamp or named owner per metric (measurement.value/observedAt null; owner/timestamp NOT_YET_MEASURED). Clinic launch-gates/launch-manifest.json (f74f36e5) is a V20 live-pilot release-gate manifest with its own fields and 0 PASS / NO_GO, not the S31 scorecard."
+    },
+    {
+      "id": "S31-R003",
+      "gap": "All 23 S31 metric records still carry definition = 'NOT_YET_MEASURED' (metricRecordSchema pending const; generator acceptance-scorecard.mjs sha256 78a71636… unchanged since be685481); no metric is reported with a populated definition."
+    },
+    {
+      "id": "S31-R004",
+      "gap": "All 23 metric records still carry numerator = 'NOT_YET_MEASURED' and measurement.numerator = null; no scorecard metric reports a real count. Marketplace provider-site/data-split merges add no S31 record."
+    },
+    {
+      "id": "S31-R005",
+      "gap": "All 23 metric records still carry denominator = 'NOT_YET_MEASURED' and measurement.denominator = null; no scorecard metric reports an eligible denominator."
+    },
+    {
+      "id": "S31-R006",
+      "gap": "All 23 metric records still carry exclusions = 'NOT_YET_MEASURED'; no metric reports a real exclusions statement."
+    },
+    {
+      "id": "S31-R007",
+      "gap": "All 23 metric records still carry source = 'NOT_YET_MEASURED'; no metric binds a real source."
+    },
+    {
+      "id": "S31-R008",
+      "gap": "All 23 metric records still carry timeZone = 'NOT_YET_MEASURED'; no metric declares a real time zone."
+    },
+    {
+      "id": "S31-R009",
+      "gap": "All 23 metric records still carry segmentation = 'NOT_YET_MEASURED'; no metric declares real segmentation."
+    },
+    {
+      "id": "S31-R010",
+      "gap": "All 23 metric records still carry observationWindow = 'NOT_YET_MEASURED'; no metric declares a real observation window."
+    },
+    {
+      "id": "S31-R011",
+      "gap": "All 23 metric records still carry minimumEvidence = 'NOT_YET_MEASURED'; no metric declares real minimum evidence."
+    },
+    {
+      "id": "S31-R012",
+      "gap": "All 23 metric records still carry timestamp = 'NOT_YET_MEASURED' and measurement.observedAt = null; no metric carries an observation timestamp."
+    },
+    {
+      "id": "S31-R013",
+      "gap": "All 23 metric records still carry owner = 'NOT_YET_MEASURED'; no metric has a named owner."
+    },
+    {
+      "id": "S31-R014",
+      "gap": "Record field target is 'NOT_YET_MEASURED' on all 23 records; the separate proposedTarget only carries section-31 thresholds for gates/field targets and is not the recorded target value (defect blocks and tracked measures have none; targetProvenance says not frozen by a named owner)."
+    },
+    {
+      "id": "S31-R015",
+      "gap": "All 23 metric records still carry confidence = 'NOT_YET_MEASURED'; no metric declares a real confidence."
+    },
+    {
+      "id": "S31-R018",
+      "gap": "scorecard.rawCounts.status is 'NOT_YET_MEASURED' with aggregates [], byProduct [] and byCohort []; no aggregate is accompanied by raw numerator/denominator counts by product and cohort. Marketplace V7-J growth report and new provider-site/data-split work are separate modules, not S31 scorecard raw counts."
+    },
+    {
+      "id": "S31-R019",
+      "gap": "Small-group suppression (threshold 5) exists only as a tested helper on synthetic rows: rawCounts.suppression.status = 'POLICY_PROPOSED_NOT_YET_EXERCISED' with exercised:false, and the report shows no suppressed rows. Clinic D-15 data-use matrix (f6e28791) declares aggregate-only k>=10 secondary suppression for some future data-use surfaces, but that is a privacy policy for other rows, not an exercised suppression in the S31 scorecard report."
+    },
+    {
+      "id": "S31-R020",
+      "gap": "scorecard.byProduct/byCohort remain [] with no vertical rows; no PASS/FAIL vertical status exists so a reviewer cannot identify a failing vertical from the scorecard. Clinic launch-gates G01-G20 are cross-repo V20 release gates (0 PASS: 7 FAIL, 6 BLOCKED, 7 NOT_RUN), not vertical metric rows; D-65 byVertical counts and V7-J per-cohort reports are separate modules."
+    },
+    {
+      "id": "S31-R021",
+      "gap": "Gate S31-G01 is INSUFFICIENT_DATA (measured:false, value:null); no candidate-bound critical-defect register or acceptance evaluation records unresolved critical defects = 0. Clinic launch-gates G01-G20 (f74f36e5) has 0 PASS (G16 FAIL, G17 NOT_RUN, G20 BLOCKED, verdict NO_GO) and no defect count; Marketplace D-72 (68685317) support-derived ControlCenterProductDefect links are unchanged and not a critical-defect acceptance evaluation."
+    },
+    {
+      "id": "S31-R022",
+      "gap": "Gate S31-G02 is INSUFFICIENT_DATA (measured:false, value:null); no recorded reconciliation-difference count and no candidate-wide gate. Clinic launch-gates G04 (reconciliation and restoration pass) and G10 (reconciled payment outcomes) are NOT_RUN; Marketplace data-split design (#421, 8cc80bbc) describes future table-group reconciliation only. S31 scorecard unchanged."
+    },
+    {
+      "id": "S31-R023",
+      "gap": "Gate S31-G03 is INSUFFICIENT_DATA (measured:false, value:null); no candidate-wide gate result or disclosure register records cross-tenant disclosures = 0. Clinic launch-gates G17 (security, tenant and branch isolation, privacy) is NOT_RUN; Clinic D-15 data-use matrix (f6e28791) is policy plus a gate wired only on the acquisition-invite path, not a disclosure count or release-gate result."
+    },
+    {
+      "id": "S31-R024",
+      "gap": "Gate S31-G04 is BLOCKED; no isolated release candidate exists and S27 scenarios are 24/24 NOT_DESIGNED (0 runId, 0 evidence). Clinic launch-gates G15 (six product E2E journeys) and G18 (AWS TEST deployment verified against exact artifacts) are BLOCKED; the new Marketplace provider-site adapters (Clinic/Radiology/Lab/Pharmacy/Nursing/Dental) are flag-OFF FIXTURE_TESTED code with unit tests and (for several) no HTTP surface; Passport V3 hosted-v3.json remains unauthenticated probes only with final_status UNRELEASED."
+    },
+    {
+      "id": "S31-R025",
+      "gap": "Gate S31-G05 is INSUFFICIENT_DATA; no independently inventoried eligible-action denominator, no executed product guide bundle and no computed coverage. New Marketplace Docs/PROVIDER_SITE_*_ADAPTER.md files are adapter design docs (flag OFF, FIXTURE_TESTED), not an eligible-action inventory with tested instructions and applicable visual evidence."
+    },
+    {
+      "id": "S31-R026",
+      "gap": "Gate S31-G06 is BLOCKED; restore drills remain one-off/local with no scheduled representative drill on a candidate and no recorded success rate. Clinic launch-gates G17 backup restore is NOT_RUN; workspace DS-1 separation drills G06-G13 (9c8dd2b5) are all BLOCKED with 0 PASS; Clinic SC08 drill report still pending."
+    },
+    {
+      "id": "S31-R027",
+      "gap": "Gate S31-G07 is BLOCKED with proposedTarget:null and measured:false; S27 scenario catalog unchanged (sha256 9eb3d589…, SCAFFOLD, 24/24 NOT_DESIGNED) with performance budgets NOT_RUN (10 metrics, 0 observed, 0 evidence, 0 load profiles run). Clinic launch-gates G17 synthetic load is NOT_RUN. No S27 gate result is linked into the S31 scorecard."
+    },
+    {
+      "id": "S31-R028",
+      "gap": "Material-defect block S31-B01 is INSUFFICIENT_DATA (measured:false); no candidate-bound privacy defect register records a material unresolved privacy defect as a release blocker. Clinic D-15 data-use matrix (f6e28791) is a purpose/consent/minimisation/retention policy with real-data pending external approvals, not a recorded privacy defect; Clinic launch-gates has no defect register and 0 PASS."
+    },
+    {
+      "id": "S31-R029",
+      "gap": "Material-defect block S31-B02 is INSUFFICIENT_DATA (measured:false); no candidate-bound clinical-integrity defect register or recorded release blocker. New Clinic/Marketplace merges (provider-site adapters, launch gates, D-15 matrix, LKG cache) add no clinical defect record; launch-gates G01-G20 are separation release gates, none PASS."
+    },
+    {
+      "id": "S31-R030",
+      "gap": "Material-defect block S31-B03 is INSUFFICIENT_DATA (measured:false); no candidate-bound financial defect register or recorded release block. Clinic clinic-fi-snapshot grossMargin is a product financial snapshot (pre-existing), not a defect register; Clinic launch-gates has 0 PASS and no financial-defect record."
+    },
+    {
+      "id": "S31-R031",
+      "gap": "Field target S31-T01 is INSUFFICIENT_DATA (measured:false, value/numerator/denominator null); no unassisted-completion definition, instrument, eligible first-attempt count or computed reported value exists in the scorecard or new merged code."
+    },
+    {
+      "id": "S31-R032",
+      "gap": "Field target S31-T02 is INSUFFICIENT_DATA (measured:false); no migration-completion metric/instrument or initiated eligible migration count with failures in the denominator. Migration Hub origin/main unchanged at e38c88b5 (PR #10 adds durable job journal/fencing/rehearsal evidence, not a computed reconciled-supported-migrations rate); xp-32 migration row is not upgraded."
+    },
+    {
+      "id": "S31-R033",
+      "gap": "Field target S31-T03 is INSUFFICIENT_DATA (measured:false); no declared activation window or eligible provider signup cohort and no computed value. D-65 active-usage definitions (6012d2e3) and V7-J signup/first-task metrics (430d56d4) are separate definitions/modules, not the S31 activation target."
+    },
+    {
+      "id": "S31-R034",
+      "gap": "Field target S31-T04 is NOT_YET_MATURE (measured:false); no activated provider cohort has reached 90 days (no pilot started) and no provider retention metric or computed value exists. D-71 customer health and new Marketplace/Clinic merges add no Day-90 retention computation."
+    },
+    {
+      "id": "S31-R035",
+      "gap": "Field target S31-T05 is INSUFFICIENT_DATA (measured:false); no matured-trial definition and no actual paid evidence or computed value. Clinic business-growth trialToPaidConversionPercent 35 is a config default / planning input, not actual paid evidence or a scorecard result."
+    },
+    {
+      "id": "S31-R036",
+      "gap": "Field target S31-T06 is INSUFFICIENT_DATA (measured:false); only draft FINANCIAL_METRIC_DEFINITIONS (BUILT_DRAFT/UNVERIFIED) exist, with no declared scale, explicit COGS feed or computed scorecard value. Clinic clinic-fi-snapshot grossMargin (optional direct cost; null -> incomplete) is a pre-existing product snapshot, not an S31 scale/COGS computation or PASS result; D-62 fee kernel is not gross margin."
+    },
+    {
+      "id": "S31-R037",
+      "gap": "Field target S31-T07 is INSUFFICIENT_DATA (measured:false); no declared availability observation window, user-visible service indicator or computed value. Clinic launch-gates G18 AWS TEST deployment is BLOCKED; Marketplace status-core is unchanged and publishes no uptime; new provider-site and data-split merges add no availability metric."
+    },
+    {
+      "id": "S31-R038",
+      "gap": "Field target S31-T08 is INSUFFICIENT_DATA (measured:false); Marketplace D-73 (31b3c9e6) measures ticket workload, reopen rate and resolution quality, and V7-J support_burden measures contacts per 100 activated Passports; neither computes support tickets per active institution per month after a declared stabilization point, and no support-workload commit merged after D-73."
+    },
+    {
+      "id": "S31-R039",
+      "gap": "Tracked measure S31-K01 is INSUFFICIENT_DATA with measurement.value/observedAt/evidenceUri null; no mobile crash-free session telemetry (crash-free rate, Sentry/Crashlytics-style instrumentation or reported value) exists in workspace, Clinic, Marketplace or kfb-business-mobile trees inspected; S27 catalog MOBILE_CRASH_FREE_SESSIONS remains NOT_RUN."
+    },
+    {
+      "id": "S31-R040",
+      "gap": "Tracked measure S31-K02 is INSUFFICIENT_DATA; D-73 tracks workload, reopen rate, resolution quality and CSAT (UNAVAILABLE), not support accessibility; no support-accessibility definition, source or reported value exists in the scorecard or new merged code."
+    },
+    {
+      "id": "S31-R042",
+      "gap": "Tracked measure S31-K04 is INSUFFICIENT_DATA; no provider attrition metric with definition, cohort, observation window and reported value. D-71 customer health and V7-J return_d90 are not attrition; attrition remains only a modelled assumption in Marketplace sensitivity-core.ts and Clinic cohort-model.mjs; new merges add no attrition tracking."
+    },
+    {
+      "id": "S31-R043",
+      "gap": "Tracked measure S31-K05 is INSUFFICIENT_DATA; no cohort-bias metric/analysis with definition, source, segmentation and reported value. V7-J reports three cohorts separately and D-65 segments active usage by vertical, but neither defines/tracks cohort bias; Clinic D-15's k>=10 aggregate suppression is privacy policy, not cohort-bias measurement."
+    },
+    {
+      "id": "S31-R044",
+      "gap": "scorecard.policies.definitionsFrozenBeforeEvaluation remains false and all 13 metric record fields are NOT_YET_MEASURED; D-65/D-73 version constants and V7-J METRIC_DEFINITIONS are unchanged. Clinic launch-gates candidate/repo SHA sets and fingerprint checks (f74f36e5) freeze release-gate evidence inputs for V20 gates, not S31 metric definitions, numerators, denominators, exclusions, sources, windows and targets, and there is no versioned disclosure of later changes; no S31 freeze timestamp/hash exists."
+    },
+    {
+      "id": "S31-R047",
+      "gap": "Snapshot policy text only (missingFieldEvidenceBlocksCommercialClaimOnly:true; note says missing field evidence does not block safe fixes); no executable check or test asserts that safe fixes proceed and no recorded safe-fix decision applies the rule. Clinic launch-guard/deploy gate (f74f36e5) restricts non-TEST deploys and does not encode or prove the S31 missing-field-evidence rule for safe fixes."
+    },
+    {
+      "id": "S31-R048",
+      "gap": "Snapshot policy text only for controlled TEST verification (missingFieldEvidenceBlocksCommercialClaimOnly:true); no executable check/test and no recorded isolated TEST-verification run shows verification proceeding despite missing field evidence. Clinic launch-guard's kx-test allowlist (f74f36e5) bypasses the launch manifest for TEST deploy targets only; it is not the S31 missing-field-evidence rule and records no S31 verification result."
+    }
+  ]
+}

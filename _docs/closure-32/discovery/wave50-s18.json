@@ -1,0 +1,312 @@
+{
+  "section": "S18",
+  "worker": "W361",
+  "sectionTitle": "CONTROL CENTER AS OPERATIONS WORKSPACE",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S18-R001",
+      "gap": "Route inventory at marketplace origin/main 973f49a4 still lists 1,155 admin operations (GLOBAL 285 / MARKETPLACE 339 / BUSINESS 283 / SHARED 138 / PUBLIC 17) and feature-inventory 160 features / 164 routesRaw / 27 roles, but Docs/recovery/feature-qualification-matrix.json has 0 rows and release-gates RG-37 says 'feature inventory not available' (verdict NOT_QUALIFIED, 4/42 met; RG-37 NOT MET). No artifact maps each prior recovery workstream A-G capability to a currently running route or explicitly to not-running."
+    },
+    {
+      "id": "S18-R002",
+      "gap": "No role-by-route reconciliation artifact at 973f49a4: /control-center/passport-shadow remains the last added role rule in roleAccess.ts/workspaces.ts, while PR #415 (4ab27b4d) and #422 (d8a3cf10) add only an in-page MFA step-up modal and alternative-factor flag gates. No list of every role-specific admin entry context (route plus role) confirms each resolves to a running route under server permissions; roleAccess/workspaces tests cover selected rows only."
+    },
+    {
+      "id": "S18-R003",
+      "gap": "No test sends the same Control Center admin path under different Host headers and compares allowed/denied role decisions at 973f49a4. PR #415 adds in-page MFA step-up only; hostname tests remain provider-site/public-site redirects, subdomain 421/404 and resolver cases, and no hostname check exists in Control Center server guards (client edition.ts still derives the Ops edition from window.location.hostname for UI/navigation)."
+    },
+    {
+      "id": "S18-R004",
+      "gap": "No single operations inbox route exists at 973f49a4. The only ops change since wave 46 is PR #415 (4ab27b4d), which wraps existing pages in StepUpProvider and adds no route; /queues, /control-center/approvals, /control-center/support and gated /provider-ops remain separate surfaces. D-72/D-73 add no route and D-68 has no merged implementation."
+    },
+    {
+      "id": "S18-R005",
+      "gap": "D-67 (3a48cb00) adds applicant-facing rejection reasons and missing requirements only; provider approval/document-resubmission items still live only in the flag-gated provider-ops queues (provider-ops.service.ts: 'One inbox of exception cases over provider applications') and PartnerOnboarding pages, not listed and actioned with persisted state in one operations inbox."
+    },
+    {
+      "id": "S18-R006",
+      "gap": "No payment-exception case type in one operations inbox; PayOpsPage/pay-control and the WS-C exception feed remain separate read/write surfaces. PR #415/#422 and D-72/D-73 support work create no payment-exception case or unified queue."
+    },
+    {
+      "id": "S18-R007",
+      "gap": "Complaints remain the separate ResolutionCase/ResolutionPage store behind launch-locked flags; clinic D-48 support-ticket masking and D-72/D-73 support tickets are not a complaint case in one operations inbox progressing to durable resolution."
+    },
+    {
+      "id": "S18-R008",
+      "gap": "No disabled-institution case queue/type in one operations inbox; organisation pages and registry suspend/reinstate remain the only state controls; the new provider-sites adapters, boundary rules and flag gates add none."
+    },
+    {
+      "id": "S18-R009",
+      "gap": "Migration reads remain the Provider 360 migration tab (/control-center/providers/:orgRef/migration) and migration API; migration-hub PR #10 (e38c88b5) adds a durable job journal/fencing/server-derived rehearsal evidence in the Hub, not a migration-job case in one operations inbox linking to job status and history."
+    },
+    {
+      "id": "S18-R010",
+      "gap": "No overdue-plan case type in one operations inbox; the renewals page and Control Center business calendar aggregate trial/renewal dates outside any inbox case record, and new commits add no dunning/plan case."
+    },
+    {
+      "id": "S18-R011",
+      "gap": "D-72 adds only an INTEGRATION_DEPENDENCY root-cause category for support tickets; IntegrationsCenterPage health checks and the WS-C exception-feed INTEGRATION mapping remain separate. No integration-health case appears in one operations inbox linking to integration health/entity."
+    },
+    {
+      "id": "S18-R012",
+      "gap": "Reviews remain the separate ReviewsPage OPEN/RESOLVED moderation queue; no review case in one operations inbox tracked to completion. D-72 defect linking and D-73 workload measurement do not add one."
+    },
+    {
+      "id": "S18-R013",
+      "gap": "No synthetic SLA-breached case record in one operations inbox with breach clock and escalation; support SLA derivation and WS-C exception rules still evaluate existing queues only. D-73 support workload/reopen/resolution-quality metrics are not a unified SLA-breach case."
+    },
+    {
+      "id": "S18-R014",
+      "gap": "No single unified-inbox case schema covering nine case types with non-empty owner and visible unowned state; provider-ops Case, the WS-C exception record, the support-ticket row and the D-72 product-defect register (no owner/SLA/severity) remain per subsystem."
+    },
+    {
+      "id": "S18-R015",
+      "gap": "No unified-inbox case priority with reprioritization recorded in history; provider-ops P1-P4 and WS-C exception severity remain subsystem fields, and the D-72 defect register/D-73 workload model add no case priority."
+    },
+    {
+      "id": "S18-R016",
+      "gap": "No unified-inbox case clock (created/SLA/due timers) driving SLA state for every synthetic case; provider-ops sla, WS-C detectedAt/slaHours and D-73 support reopen/resolution metrics remain per-subsystem indicators."
+    },
+    {
+      "id": "S18-R017",
+      "gap": "No unified-inbox lifecycle with persisted transitions read back after refresh; provider-ops statuses, WS-C exception states and D-73 support-ticket reopenCount remain separate per-subsystem fields."
+    },
+    {
+      "id": "S18-R018",
+      "gap": "D-72/D-73 extend existing support-ticket audit metadata (actor plus reopenCount, defect-link audit) only; there is still no one-inbox append-only history with actor and timestamp for every synthetic case of the nine types."
+    },
+    {
+      "id": "S18-R019",
+      "gap": "No unified case exposing links to facility, provider, booking, invoice, payment, migration job and complaint reference that resolve to authorised records; D-72 product-defect links join support tickets to a defect only, while provider-ops related[]/WS-C caseRef remain subsystem-scoped."
+    },
+    {
+      "id": "S18-R020",
+      "gap": "No persisted unified-inbox next action plus owner updating as the case progresses; provider-ops requiredAction, WS-C advisory nextAction (automaticAction:false) and the D-72 minimal defect register (no owner) remain per subsystem."
+    },
+    {
+      "id": "S18-R021",
+      "gap": "No unified-inbox case escalation with recorded state and recipient visible in the inbox; provider-ops escalationLevel, WS-C SLA-hour escalation and support-ticket escalation remain separate."
+    },
+    {
+      "id": "S18-R022",
+      "gap": "No unified case evidence attach/link with provenance and redacted-evidence retrieval restricted to authorised roles; clinic D-48 support-ticket masking/unmasking and WS-C verify evidence remain clinic/subsystem evidence, not one-inbox case evidence."
+    },
+    {
+      "id": "S18-R023",
+      "gap": "WS-C acknowledge dedupe and provider-ops least-open pickAgent are not a test of two operators concurrently assigning one unowned unified-inbox case with exactly one persisted ownership outcome; D-73 reopen counting is unrelated and no unified-inbox race test exists."
+    },
+    {
+      "id": "S18-R024",
+      "gap": "No unified-inbox case reassignment showing B as current owner, retained A history and stale A visibility removed; provider-ops/WS-C exception reassignment and D-73 support-ticket updates remain per subsystem."
+    },
+    {
+      "id": "S18-R025",
+      "gap": "No unified-inbox pause requiring a recorded pause reason with visible paused state and history-preserving resume; provider-ops SLA pause and WS-C dismiss remain per subsystem, and the D-73 support ticket has no pause/reason field."
+    },
+    {
+      "id": "S18-R026",
+      "gap": "D-73 counts RESOLVED/CLOSED to OPEN/IN_PROGRESS reopens (cumulative reopenCount, audit {reopened, reopenCount}) on the existing support-ticket PATCH with no reason input and not the one-inbox case; no reopened synthetic unified-inbox case with actor and reason preserving prior resolution history."
+    },
+    {
+      "id": "S18-R027",
+      "gap": "WS-C exception-feed degraded/UNAVAILABLE states and partial reads are not an inbox-wide dependency-outage scenario; D-71/D-65 failed/dead inbound-event counts are customer-health/adoption indicators only, not inbox outage and recovery consistency."
+    },
+    {
+      "id": "S18-R028",
+      "gap": "Durable exception lifecycle (WS-C) and support-ticket reopenCount are per subsystem, not the one operations inbox; no resolved synthetic unified-inbox case is asserted to survive refresh, restart and re-read with no duplicate resolution."
+    },
+    {
+      "id": "S18-R030",
+      "gap": "control-center-admin-search.ts at origin/main 973f49a4 still allows only reference/partners/staff/tickets/leads (ADMIN_SEARCH_CATEGORIES unchanged since wave 41); there is no facility category or synthetic facility result set."
+    },
+    {
+      "id": "S18-R031",
+      "gap": "No booking search category in admin search (categories unchanged); BookingTimelinePage and the bookings list remain a separate domain page, not permission-scoped search results."
+    },
+    {
+      "id": "S18-R032",
+      "gap": "No invoice search category in admin search; invoice/billing pages remain separate domain surfaces."
+    },
+    {
+      "id": "S18-R033",
+      "gap": "No payment search category in admin search; Pay pages and pay-control remain separate domain surfaces."
+    },
+    {
+      "id": "S18-R034",
+      "gap": "No provider category in global admin search; Provider Registry, Provider 360 and the new provider-sites pages/adapters remain separate pages, not permission-scoped search results."
+    },
+    {
+      "id": "S18-R035",
+      "gap": "No migration category in admin search; migration reads remain the Provider 360 migration tab and identity-provider migration routes only."
+    },
+    {
+      "id": "S18-R036",
+      "gap": "No complaint-reference category in admin search; ResolutionPage/ResolutionCase remain separate."
+    },
+    {
+      "id": "S18-R037",
+      "gap": "No suggestion endpoint/surface or denied-role suggestion probe exists for Control Center admin search; admin search code/tests are unchanged since wave 41. The KFB searchGuides fixture is guide delivery, not Control Center admin search."
+    },
+    {
+      "id": "S18-R038",
+      "gap": "No count surface or denied-role count baseline test added; admin search categories and service are unchanged at 973f49a4."
+    },
+    {
+      "id": "S18-R039",
+      "gap": "No denied-role preview leak probe added; adminSearch still only masks the reference card and caps results (search service/tests unchanged at 973f49a4)."
+    },
+    {
+      "id": "S18-R040",
+      "gap": "PR #415 (4ab27b4d) adds only in-page MFA step-up for ops actions. FlagsPage/ToggleDialog shows current effective global/market badges and a new-value selector, not a sensitive-configuration review screen showing old and new values side by side read back from stored configuration; D-62 remains a pure CONFIG_ONLY fee/tax kernel (no route/UI/persistence)."
+    },
+    {
+      "id": "S18-R041",
+      "gap": "Flag startsAt/expiresAt persist on FlagValue, but the Ops flags UI has no review screen showing the persisted effective date/time; D-62 has no schedule and R11-15/16 PlanPrice/offer effectiveFrom remains pricing-only. No generic sensitive-configuration review with matching effective date."
+    },
+    {
+      "id": "S18-R042",
+      "gap": "No sensitive-configuration review lists affected institutions computed from actual scope; the flags dialog has only a generic reach note and an org picker; D-62 config carries a market field only and computes no affected institutions."
+    },
+    {
+      "id": "S18-R043",
+      "gap": "D-62 resolveAcquisitionFeeQuote returns a per-booking fee breakdown (CONFIG_ONLY, not wired); no sensitive-configuration review displays financial/operational impact with stated basis; commercial-simulate remains SIMULATED pricing and the flags broad-warning is a confirmation notice only."
+    },
+    {
+      "id": "S18-R044",
+      "gap": "D-62 adds config-shape validation in a pure kernel only; flags validate reason/ticket/window/gate for one flag domain, not sensitive-configuration review validation results (including conflicts) before approval."
+    },
+    {
+      "id": "S18-R045",
+      "gap": "PR #415 adds fresh-MFA step-up, not role approval. Flags require a second-person ticket only for money-path OFF changes (non-ORG) and gate tickets for launch-locked flags; R11-15/16 cover PlanPrice/offers only. No generic sensitive-configuration change requires recorded approval before it can take effect, and D-62 has no persistence/approval record."
+    },
+    {
+      "id": "S18-R046",
+      "gap": "No reversal plan/rollback path shown in a sensitive-configuration review before approval; flags gate revoke/override expiry is not a reversal plan for a proposed config change, and D-62 signed-negative tax reversal is a quote only."
+    },
+    {
+      "id": "S18-R047",
+      "gap": "No sensitive-configuration preview that shows a proposed change without persisting and read-back confirms no state mutation; D-62 is pure but not a persisted-config preview; the flags dialog submits a value; R11-15/16 simulate remains pricing only."
+    },
+    {
+      "id": "S18-R048",
+      "gap": "No generic scheduled sensitive-configuration change visible as scheduled beforehand and taking effect only at its effective time in isolated TEST; flags have per-flag startsAt storage but no review/schedule scenario for a generic config change, and D-62 has no persistence or schedule."
+    },
+    {
+      "id": "S18-R049",
+      "gap": "No conflicting scheduled sensitive-configuration change detected and blocked/reported with an explicit conflict; D-62 validation is config-shape only and R11-16 offer overlap refusal is offer-specific; no sensitive-configuration conflict detector exists."
+    },
+    {
+      "id": "S18-R050",
+      "gap": "No rolled-back synthetic sensitive-configuration change restoring previous effective values with rollback actor and time in audit; PR #415 step-up and flags gate revoke are not config rollback, and D-62 has no persist/apply/rollback path."
+    },
+    {
+      "id": "S18-R051",
+      "gap": "D-72/D-73 ticket audits, flag/gate/ticket audit rows and D-62's lack of persistence add no end-to-end audit trail covering preview, schedule, approval, apply and rollback of synthetic sensitive configuration readable only by authorised auditors."
+    },
+    {
+      "id": "S18-R052",
+      "gap": "At 96 organisations the oracle spec still compares an in-memory generated dataset with production assembly functions; there is no loaded-volume reconciliation and no GENERATED vs ACTUALLY LOADED label in Doc/CONTROL_CENTER_SYNTHETIC.md, the spec or tools/synthetic. The labelling clause is unmet."
+    },
+    {
+      "id": "S18-R053",
+      "gap": "The 1,000 tier (operational) is generated and size/synthetic-asserted only (synthetic-oracle.unit.spec.ts line 16); no 1,000-org revenue reconciliation against the independent oracle and no generated-vs-loaded labels."
+    },
+    {
+      "id": "S18-R054",
+      "gap": "The 10,000 tier (scale) is generated and synthetic-asserted only (synthetic-oracle.unit.spec.ts lines 18-19); no 10,000 reconciliation and no explicit approval-blocked record with an unsafe-capacity reason."
+    },
+    {
+      "id": "S18-R056",
+      "gap": "No GENERATED or ACTUALLY LOADED label on any volume figure; Doc/CONTROL_CENTER_SYNTHETIC.md says only BUILT/FIXTURE_TESTED and that tiers are generated; tools/synthetic and tests/oracle are unchanged since wave 41."
+    },
+    {
+      "id": "S18-R057",
+      "gap": "tools/help/check-coverage.mjs derives routes from apps/ops/src/App.tsx but features come from the hand-curated Docs/help/feature-map.json; it does not derive permissions or an eligible-task denominator, has no stability assertion, and AUTHORING.md still says CI wiring (build-help --check, check-coverage) is outside the workstream. COVERAGE.md remains 153 routes / 78 features / 12 covered (15.4%) / 66 gaps; tools/help and Docs/help are unchanged since wave 46."
+    },
+    {
+      "id": "S18-R058",
+      "gap": "Business guide denominators come from code label/control inventories, not regenerated routes+permissions: business-mobile 149+19 dynamic shell keys with 44 covered (30%) and 595+52 vertical keys at 0%; account passport 44/177 (25%), apply 16/30 (53%), clinic-plan 12/28 (43%), clinic-migration 4/8 (50%); pharmacy 575 control rows / 14 guides (10.6% covered); dental 125 rows / 12 guides (29.6%); radiology 167 rows / 11 guides (43 covered, 25.7%). No independent eligible-task denominator or stability test; workspace platform/kfb-guides is unchanged."
+    },
+    {
+      "id": "S18-R059",
+      "gap": "Coverage gaps remain: admin Help 12/78 features with 66 planned gaps; business-mobile 30%/0%; account 25-53%; clinic 26 guides but web screenshots 10 covered/16 blocked and native 0 covered/9 blocked per locale; pharmacy 312 NOT_YET_AUTHORED; dental 66 BACKLOG_NEXT_BATCH; radiology 43/167 rows covered with 6 uncovered sidebar entries; lab has 15 role-folded guides with ar/en screens only. No guide trees changed since wave 46."
+    },
+    {
+      "id": "S18-R060",
+      "gap": "ar coverage remains incomplete: admin Help 12/78 features (66 gaps) with ar MACHINE_DRAFT; clinic ar AUTHORED_UNREVIEWED and native 0/9 blocked; pharmacy/dental ar SOURCE_AUTHORED with uncovered rows; radiology ar SOURCE_REVIEW_PENDING; account/business ar shipped but partial and unreviewed. No new ar guide content since wave 46."
+    },
+    {
+      "id": "S18-R061",
+      "gap": "en coverage remains incomplete: admin Help en SOURCE_UNREVIEWED at 12/78; clinic en AUTHORED_UNREVIEWED with blocked screenshots; account/business/pharmacy/dental/radiology en SOURCE_AUTHORED/SOURCE_UNREVIEWED with partial coverage (e.g. radiology 43/167, business 30%); no new en guide content since wave 46."
+    },
+    {
+      "id": "S18-R062",
+      "gap": "fr remains MACHINE_DRAFT with coverage gaps; product guide bundles are unchanged since Dec 17; no reviewer or approval exists and no new fr guide content was merged since wave 46."
+    },
+    {
+      "id": "S18-R063",
+      "gap": "es remains MACHINE_DRAFT with coverage gaps; product guide bundles are unchanged since Dec 17; no reviewer or approval exists and no new es guide content was merged since wave 46."
+    },
+    {
+      "id": "S18-R064",
+      "gap": "KFB delivery/filter.ts is reference-only: DELIVERY.md still says contract BUILT, reference filter FIXTURE_TESTED, product wiring UNVERIFIED; no product guide/API calls the filter. Real product guides are static per-task with permission notes (applies when) and persona groupings, not role-specific runtime steps; admin Help supportedRoles is informational and does not vary steps by role. No role-specific guide-step test against a real product."
+    },
+    {
+      "id": "S18-R065",
+      "gap": "Captures remain partial: clinic web-screenshots 10 covered/16 blocked per locale and native 0/9 blocked/17 N/A; pharmacy, dental, lab and radiology carry annotated captures only for ar/en subsets; account/business have 0 images (business README: UI_NOT_RUN, NATIVE_CAPTURE_BLOCKED). No new captures since wave 46 and no all-task sanitized/annotated verification."
+    },
+    {
+      "id": "S18-R066",
+      "gap": "Some product guides carry common-problem tables (e.g. dental errors/recovery) and the KFB filter fixture tests recovery actions against supportedTaskId, but there is no validation for every eligible task/admin guide that error-recovery steps map to real recovery UI; admin Help has 66 known gaps and KFB product wiring is UNVERIFIED."
+    },
+    {
+      "id": "S18-R067",
+      "gap": "Admin Help search exists (apps/api/src/help/help-search.ts, help.unit.spec.ts) only for the 12/78 covered features; 66 features have no article to find. KFB searchGuides/normalisation fixture tests are reference-only and product wiring is UNVERIFIED; no search test covers every eligible task in the current locale."
+    },
+    {
+      "id": "S18-R068",
+      "gap": "Contextual HelpLink/useHelp exist and OpsLayout renders HelpLink for routes with an authorised article, but 66/78 admin features have no article so HelpLink renders nothing there, and no Business app in-app links per eligible task exist; KFB deep links are fixture-only. No new in-app-link coverage/tests since wave 46."
+    },
+    {
+      "id": "S18-R069",
+      "gap": "No artifact verifies prior drafts against current routes and permissions (updated or explicitly stale/rejected); product guide bundles still pin older source versions (account db80c88 vs current 487ae66, business 76f47a2 vs 8913e29, clinic 07f952e3 vs 21b7eb06, pharmacy 879d419 vs 2eb1626, dental 7221308 vs 05f826a, radiology 6d4334d vs 80e75c7, lab 4c12c28 vs 25f941b0) with no re-verification record; all guide trees are unchanged since Dec 17."
+    },
+    {
+      "id": "S18-R070",
+      "gap": "No new native image verification: clinic native-mobile remains 0 covered/9 blocked/17 N/A per locale; business README says NATIVE_CAPTURE_BLOCKED (no ios project/build); account/business have no guide images; dental/radiology/lab native images are not captured. No previously missing native image is shown present/correct; still-missing items are recorded only as blocked."
+    },
+    {
+      "id": "S18-R071",
+      "gap": "No actual mobile build coverage evidence with build/version and device type; the business guides README says no ios project, node_modules or app build exists in the worktree (UI_NOT_RUN, NATIVE_CAPTURE_BLOCKED) and clinic native-mobile remains 0 covered; product guide bundles are unchanged since Dec 17."
+    },
+    {
+      "id": "S18-R073",
+      "gap": "Per-locale status exists (admin Help 25 articles: en SOURCE_UNREVIEWED, ar/fr/es MACHINE_DRAFT; clinic ar/en AUTHORED_UNREVIEWED, fr/es MACHINE_DRAFT; others SOURCE_AUTHORED/MACHINE_DRAFT), but no reviewer is recorded and no locale is reviewed; unreviewed locales are not recorded as pending-with-reviewer and the review-status fields are unchanged since wave 46."
+    },
+    {
+      "id": "S18-R074",
+      "gap": "No specialist/clinical sign-off workflow or real sign-off record; admin Help has only translation humanReviewRequired -> NEEDS_NATIVE_REVIEW / MACHINE_DRAFT_HUMAN_REVIEW_REQUIRED notice and KFB G12 is reference-only approval-record validation with no approvals in any product. No HUMAN_REVIEW_PENDING state or documented real specialist approval exists."
+    },
+    {
+      "id": "S18-R075",
+      "gap": "OpsLayout renders one /help sidebar entry plus a contextual HelpLink only when an article exists; admin coverage is 12/78 features with 66 planned gaps (CC.QUEUES, CC.ADMIN-SEARCH, CC.SUPPORT-TICKETS, etc.), so Help from each allowed sidebar entry is not covered and no sidebar-by-sidebar navigation test exists. PR #415 adds no sidebar/help entry."
+    },
+    {
+      "id": "S18-R076",
+      "gap": "No test from every allowed sidebar entry opens the correct User Guide; only the single /help entry exists, 66/78 admin features lack articles, and Business guide navigation is not wired to the app (KFB filter/tour fixture only). No new navigation tests since wave 46."
+    },
+    {
+      "id": "S18-R077",
+      "gap": "KFB filter.test.ts exercises branch cache-scope and reauthorize in fixture only; DELIVERY.md says product wiring UNVERIFIED, admin Help has no branch dimension, and no wired Help/User Guide old-branch access denial/refresh test exists. No help code/test changed since wave 46."
+    },
+    {
+      "id": "S18-R078",
+      "gap": "KFB fixture mustClearCache/authEpoch tests are reference-only and not product-wired; admin Help has no tenant-change denial integration test; no wired Help/User Guide old-tenant access denial/refresh test exists."
+    },
+    {
+      "id": "S18-R079",
+      "gap": "KFB fixture role/permission-epoch reauthorize tests are reference-only and not product-wired; admin Help has no wired end-to-end role-change denial test for Help/User Guide; no help code/tests changed since wave 46."
+    }
+  ]
+}

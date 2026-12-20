@@ -1,0 +1,149 @@
+{
+  "section": "S25",
+  "worker": "W385",
+  "sectionTitle": "SCALABLE SUPPORT",
+  "advances": [
+    {
+      "id": "S25-R028",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave56-s25.md",
+      "testIds": [
+        "apps/web/src/__tests__/careHub.test.tsx",
+        "apps/api/test/care-hub.int.spec.ts",
+        "apps/api/src/care-hub/care-hub.core.unit.spec.ts",
+        "apps/mobile/src/__tests__/care-hub.test.tsx"
+      ],
+      "pr": "405",
+      "sha": "686853172d7eea70fc22be7d784a410ca60dc2d7",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Discovered pre-existing merged Care Hub Customer Resolution Center closing R028: apps/web/src/pages/HelpCasesPage.tsx (routes /help/cases and /help/cases/:id in apps/web/src/App.tsx:223-224) shows the resolved case outcome (line 90) and, only when status===RESOLVED, Confirm and Reopen buttons (lines 91-95) that POST {confirmed:true|false} to /api/v1/me/resolution/cases/:id/verify. apps/api/src/care-hub/resolution.service.ts verify() lines 116-126 CAS-transitions RESOLVED -> VERIFIED (OUTCOME_CONFIRMED) or -> OPEN (outcome/approval cleared, reopenCount incremented, deadlines reset, REOPENED event); patientView lines 33-40 shows outcome only when CLOSED; controller apps/api/src/care-hub/care-hub.controller.ts:56-62. Tests present at this sha and PASS in recorded green PR #405 ci run 50480844060 at head 02b02ca4 (18 jobs success; API unit job 155762407513 PASS src/care-hub/care-hub.core.unit.spec.ts; API integration job 155762466047 PASS integration test/care-hub.int.spec.ts 62.1s; web unit job 155762407473 PASS src/__tests__/careHub.test.tsx 9 tests including 'lets the patient confirm or reopen a resolved case'; mobile job 155762407405 PASS src/__tests__/care-hub.test.tsx). care-hub.int.spec.ts lines 63-85 asserts the RESOLVED outcome is visible to the submitter, confirm=false reopens to OPEN with outcome null and reopenCount 1, and confirm=true after reopen is 409 CASE_NOT_RESOLVED. Care Hub predates PR #405 (V4.2 commit b1a8ba2c27bc96d980891995ce55719175a7ecd3) and its files are identical between merge 68685317 and current origin/main b9b248e2fc38de7b1ae22633c4d4c69e8fe85a19; PR #405 is cited only as the recorded-green run. Residuals: this is the patient/passport Customer Resolution Center case reached from Account/My care, not the clinic provider SupportTicket; manifest persona says provider end user (ticket submitter), so integrator should weigh persona fit (conservative provider-only reading leaves R028 NOT_STARTED; no provider-facing ticket confirm/reopen exists). Flag kiorly.resolution_center is launch-locked/default OFF, no hosted/deployed test, no flag change. Next: integrator decision + flag-on deployed TEST exercise. MERGED only, not DEPLOYED_TEST.",
+      "deployedBuild": ""
+    }
+  ],
+  "negatives": [
+    {
+      "id": "S25-R001",
+      "gap": "No provider-end-user contextual help keyed to screen/task/role at marketplace b9b248e2 or clinic d190b3e5. Marketplace ops HelpLink/help.service context is internal console seats only (apps/ops/src/help/HelpLink.tsx, apps/api/src/help/help.service.ts); clinic HelpDrawer (apps/web/src/features/help/help-drawer.tsx) returns role-guide sections, 5 fixed videos and a tour restart based on role, with no invoking screen/task key; Care Hub navigator (apps/api/src/care-hub/care-hub.core.ts route()) is a rules-only free-text-to-screen router, not contextual help. Unchanged since wave48; new provider-site adapters add no help."
+    },
+    {
+      "id": "S25-R002",
+      "gap": "No guided troubleshooting flow launchable from help with recorded branches and outcome. Marketplace help walkthroughs are read-only numbered steps; clinic apps/api/src/support/support-resolution-hints.ts is a static per-audit-action hint table; Care Hub navigator only maps free-text intent to a screen route (no diagnosis branches or outcome recorded). No new help/troubleshooting code since wave48."
+    },
+    {
+      "id": "S25-R004",
+      "gap": "No support-facing device diagnostics reporting device and connection state. Clinic apps/web/src/features/telehealth/device-check.tsx and WebRTC ICE restart (webrtc/use-call.ts) remain call UX; no printer/POS/reconnect self-test or diagnostic report found in marketplace, clinic, dental, radiology, pharmacy, lab, migration hub or account checkouts. New marketplace /health/service (apps/api/src/service-profile/service-health.ts) reports process role/peer only, not device diagnostics."
+    },
+    {
+      "id": "S25-R005",
+      "gap": "No per-integration healthy/degraded/down state with last-check time and failure reason. Marketplace IntegrationsCenterPage remains founder/super-admin config readiness (mode, config ready, circuit state, last config check); the new marketplace ServiceHealthController GET /health/service (apps/api/src/service-profile/service-health.ts, from 973f49a4) reports service role/loaded zone modules/peer name only, with no per-integration state, last-check or failure reason; clinic integration-failure logs are past admin failure rows."
+    },
+    {
+      "id": "S25-R006",
+      "gap": "No supported recovery action a user can complete without support contact that restores the expected product state. Workspace platform/engines/self-healing.ts remains an unwired ops rule table; clinic telehealth ICE restart is call UX; Care Hub reopen/confirm only moves the resolution case and navigator only routes to a screen; no new self-service recovery code in any sibling checkout."
+    },
+    {
+      "id": "S25-R008",
+      "gap": "No automated and manual WCAG 2.2 AA evidence covering the help/knowledge-base pages. Marketplace ops axe/responsive-a11y routes (apps/ops/e2e/ux/responsive-a11y.spec.ts ROUTES; apps/ops/e2e/ui-review/axe.spec.ts) still exclude /help; clinic gt03 help tests (gt03-help-centre.node.test.ts, e2e/gt03-help-centre.spec.ts) are functional/search only; Care Hub web tests run axe wcag2a/aa on MyCarePage and HelpCasesPage, not the help centre/searchable articles; no manual accessibility audit result found. Clinic HelpCentrePage/help-articles unchanged since wave48."
+    },
+    {
+      "id": "S25-R010",
+      "gap": "No timestamped updates for an active incident. Marketplace StatusEvent schema (apps/api/prisma/schema.prisma:8942-8960) still has one status/title/body/startsAt/endsAt/resolvedAt row, and TrustExtras StatusBoard renders that single history entry; no update entries/timeline. Internal ControlCenterIncident operator notes are not user-visible incident updates. No status code changed since wave48."
+    },
+    {
+      "id": "S25-R015",
+      "gap": "No support diagnostics collection exists to gate, so no diagnostics opt-in/opt-out path or test. D-69 explicit opt-in/withdrawal remains wallet LAB_RESULTS result shares (apps/api/src/diagnostics/wallet-share.ts), not support diagnostics; Care Hub case submission is an explicit support report (summary/category) and staff evidence refs, not diagnostic collection."
+    },
+    {
+      "id": "S25-R016",
+      "gap": "No support diagnostic capture or declared scope to limit. D-69 declared scope/minimisation is a redacted projection for wallet diagnostic-result shares, not support diagnostics; Care Hub ResolutionCase/ResolutionEvidence store case summary and manually added evidence refs only, with no diagnostic collector or declared capture scope."
+    },
+    {
+      "id": "S25-R017",
+      "gap": "No captured support diagnostic payload or redaction pipeline with a seeded synthetic run showing PHI/credential/secret redaction. D-69 allow-list redaction remains for wallet result shares; clinic D-48 masks support-ticket PHI by role; Care Hub encrypts summary/outcome and masks internal notes but has no diagnostic capture or seeded redaction test."
+    },
+    {
+      "id": "S25-R018",
+      "gap": "No submitted diagnostic context includes a permitted product identifier. Clinic SupportTicket.module is a support ticket category (SupportProductModule), marketplace ControlCenterSupportTicket.productScope is queue isolation scope, and Care Hub ResolutionCase.category/lane/subjectKind/subjectRef identify a case lane/record, not a diagnostic submission with a product identifier; no diagnostic submission exists."
+    },
+    {
+      "id": "S25-R019",
+      "gap": "No product or client version field in submitted diagnostic context. Clinic SupportTicket/DTO, marketplace ControlCenterSupportTicket and GuestSupportTicket carry no version; Care Hub ResolutionCase.version is an optimistic-concurrency row counter, not a product/client version. No diagnostics submission exists."
+    },
+    {
+      "id": "S25-R020",
+      "gap": "No workflow-step field in submitted diagnostic context. Clinic resourceType/resourceId/linkedAuditLogId and Care Hub subjectKind/subjectRef record record/audit linkage, not the workflow step where an issue occurred; no diagnostic submission exists."
+    },
+    {
+      "id": "S25-R021",
+      "gap": "No user locale in submitted diagnostic context. Marketplace GuestSupportTicket.locale (ar default) is a guest contact preference; clinic SupportTicket/DTO, ControlCenterSupportTicket and Care Hub ResolutionCase store no locale (Care Hub UI is AR/EN localized but the case does not carry locale); no diagnostic submission exists."
+    },
+    {
+      "id": "S25-R022",
+      "gap": "No correlation ID on tickets or diagnostic context traceable to the underlying request. Clinic integration-failure logs store correlationId but SupportTicket/DTO/events do not; ControlCenterSupportTicket has no correlationId (only D-72 rootCauseCode/version and D-73 reopenCount); Care Hub ResolutionCase.sourceKey/requestKey is a replay-idempotency key, not a request correlation ID; no diagnostic submission exists."
+    },
+    {
+      "id": "S25-R023",
+      "gap": "No captured diagnostic/ticket payload or test demonstrates zero automatic patient screenshots. Static absence of screenshot fields in ticket/case schemas and static demo SVGs/tour assets are not captured-payload proof; Care Hub ResolutionEvidence is an explicitly added kind/ref/sha256 reference (addedBy/addedKind recorded, never a file), with no test asserting zero automatic screenshots. Clinic D-48 adds PHI masking, not screenshot-capture evidence."
+    },
+    {
+      "id": "S25-R025",
+      "gap": "No user-visible ticket owner or explicit unassigned state. Care Hub patientView (apps/api/src/care-hub/resolution.service.ts:33-40) deliberately omits ownerRole/ownerSub (exposed only in staffView to staff console), so the submitter detail at /help/cases/:id shows no owner; clinic SupportTicket detail renders status/assignee-editing fields from API but no owner/unassigned display; marketplace guest lookup shows ownerRole only, not whether assigned. No UI test asserting owner/unassigned."
+    },
+    {
+      "id": "S25-R029",
+      "gap": "No seeded broken-printer support case exercising diagnostic, recovery and fallback without hardware. Repo-wide grep of marketplace, clinic, dental, radiology, pharmacy, lab, migration hub and account found no printer/offline-printer test; clinic gt04-support-ops.integration.test.ts only uses printer wording as ticket text; Care Hub has no printer scenario. No change since wave48."
+    },
+    {
+      "id": "S25-R030",
+      "gap": "No S25 seeded pending-payment support case showing honest pending state, no false success and verified recovery/status path. New post-wave48 V6 provider-site unit tests assert PENDING_PAYMENT is not paid/confirmed and paying releases submission (apps/api/src/provider-site-lab/lab-site.unit.spec.ts:95, app/api/src/provider-site-dental/dental-site.unit.spec.ts:163), but those are product checkout flows, not a support case/journey; Care Hub e2e payment report is a complaint/refund flow (PAYMENT_OR_REFUND -> two staff -> patient), not pending-payment status; clinic qa02 Fawry pending is billing internals. Adjacent only."
+    },
+    {
+      "id": "S25-R031",
+      "gap": "No seeded migration-exception support case showing correct exception guidance or route and recording the exception. kfb-migration-hub origin/main e38c88b50bd0206cbb7e7dadab9b6e2862a44998 has pure core packages/migration-core/src/validation/exception-queue.core.ts (classify BLOCKER/WARN/INFO, DEMO-EX-* items, group, transition OPEN/RESOLVED/DISMISSED/DEFERRED/REOPEN) and node tests exception-queue.node.test.ts, plus apps/migration-web/src/journey.ts EXCEPTIONS stage label/body, but no per-code guidance text or route rendered, no UI/API wiring shown in tests, and exceptions live only in memory (no persisted recorded exception in a seeded run)."
+    },
+    {
+      "id": "S25-R032",
+      "gap": "No synthetic missing-permission support-guidance case asserting clear denial plus guidance with no unauthorized exposure. Clinic pa04-support-access/support-access-session tests and broad authz tests assert denial only; new Care Hub isolation tests (care-hub.int.spec.ts lines 22-62) assert 403/404 for flag-off, cross-patient, wrong lane and own-case, with no guidance shown to the denied user; no support-guidance assertion or UI."
+    },
+    {
+      "id": "S25-R034",
+      "gap": "No audit/log-verified test across all help and troubleshooting actions that no real payment, booking, message or mutation occurs. Marketplace help walkthrough test still only asserts read-only steps/no submit, and help feedback deliberately creates a support ticket; Care Hub navigator test ('the navigator is rules only and stores nothing', care-hub.int.spec.ts line 211) covers only the navigator POST and its route mapping, not all help actions; HelpCasesPage explicitly submits a case. No audit/log verification across actions."
+    },
+    {
+      "id": "S25-R036",
+      "gap": "D-72 persists recurrenceCount on ControlCenterProductDefect (create 3, refresh 4) with windowStart/windowDays and returns recurrence evidence in ticket PATCH/audit, but no product-defect read API or ops UI exists (D-72 docs: API + tests only), so the linked product defect does not display frequency; unchanged since wave48. Conservative no-advance."
+    },
+    {
+      "id": "S25-R037",
+      "gap": "No avoidable-minutes field or aggregation attributable to a defect. D-72 ControlCenterProductDefect carries recurrenceCount/windowStart/windowDays only; D-73 measures open ticket counts/reopen/satisfaction, not handling minutes; Care Hub resolution cases record deadlines/outcome but no avoidable minutes or defect link. No change since wave48."
+    },
+    {
+      "id": "S25-R038",
+      "gap": "No seeded fixture or arithmetic computing 1,000 institutions x 2 tickets x 15 minutes = 500 hours/month. D-73 apps/api/src/ops/support-workload.ts measures only actual open/in-progress ticket counts and explicitly refuses handle-time/forecast derivation; staffingCapacity/seasonality/deflection remain UNPROVEN null blocks; no new workload code since wave48."
+    },
+    {
+      "id": "S25-R039",
+      "gap": "No staffing model computing required support staffing from ticket volume and handle time. D-73 staffingCapacity is still a frozen UNPROVEN block with claim null and a required-evidence list; no agent roster or handle-time input exists in marketplace/clinic/workspace; Care Hub reopenCount is a case counter, not staffing input."
+    },
+    {
+      "id": "S25-R040",
+      "gap": "No seasonality input, model or varying-demand fixture. D-73 seasonality remains a frozen UNPROVEN block with signal null and required-evidence list; no support demand-by-period computation exists; no new code since wave48."
+    },
+    {
+      "id": "S25-R041",
+      "gap": "No deflection assumptions or computation of their effect on ticket volume/workload. D-73 deflection remains a frozen UNPROVEN block with rate null and required-evidence list; help/knowledge articles and Care Hub navigator/self-service cases exist without deflection-rate model or workload impact; no new code since wave48."
+    },
+    {
+      "id": "S25-R042",
+      "gap": "D-73 tracks a measured reopen rate (persisted ControlCenterSupportTicket.reopenCount incremented on RESOLVED/CLOSED -> OPEN/IN_PROGRESS, rate with 10-resolved minimum, PARTIAL_SAMPLE on row cap) but declares no threshold and sets no deterioration flag; Care Hub ResolutionCase.reopenCount is a per-case counter, not a guardrail. No guardrail against a declared threshold exists; unchanged since wave48."
+    },
+    {
+      "id": "S25-R043",
+      "gap": "D-73 customerSatisfaction accepts only explicit caller-supplied 1-5 responses with a 10-response minimum; the wired OPS-06 board passes none so it returns UNAVAILABLE, and no threshold or deterioration flag or ticket-linked response exists; Care Hub has no satisfaction survey/capture. No satisfaction guardrail; unchanged since wave48."
+    },
+    {
+      "id": "S25-R044",
+      "gap": "No review or test confirms ticket reduction is not achieved by making support hard to access, and no reopen/satisfaction guardrails are enforced (see R042/R043). D-73 is a read-only measurement; Care Hub offers self-service case submission plus clinical-safety/emergency routing and reports emergency number rather than blocking, but has no access-friction assessment or ticket-reduction review. Unchanged since wave48."
+    }
+  ]
+}

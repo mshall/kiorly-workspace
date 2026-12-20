@@ -5101,3 +5101,51 @@ The §7, §9.6, §10.6, §11.6, §12.6, §13.6, §14.6, §15.6, §16.6, §17.6, 
 ---
 
 *Addendum verification:* `node --test platform/test/closure32-manifest-integrity.test.ts` → **4 pass / 0 fail** (re-run after append); full closure32 **32/32** (manifest 4/4, scorecard 13/13, scenario catalog 15/15) + adr-index-freshness **3/3** + reference-engines **13/13** = **48/48** re-run here at HEAD `22197ecb` (pre-addendum; round-157 manifest at `ece65890`); round records: round 156 tests **80/80** (PR body); round 157 tests **80/80** recorded (commit body / PR body) and closure32 **32/32** + adr **3/3** + reference-engines **13/13** = **48/48**; round 160 founder directive tests **80/80** recorded (PR #383 body); `git diff --check` clean; manifest re-read at `22197ecb` (identical at `ece65890`): 2,101 rows, sha256 `2d8460b9e1ecd237ecbf3d47b456dd4c938e3d8d6785e9d8446c649542e86220`, 366 `MERGED` / 1,735 `NOT_STARTED`, section rows 366 / 1,350, S00 385 `NOT_STARTED`, S01 33/6, S02 0/27, S03 0/23, S04 0/77, S05 8/51, S06 24/51, S07 11/30, S08 21/28, S09 23/21, S10 10/29, S11 18/34, S12 6/24, S13 8/94, S14 19/69, S15 14/65, S16 18/25, S17 0/36, S18 3/76, S19 13/35, S20 31/39, S21 3/31, S22 22/33, S23 17/57, S24 4/60, S25 9/35, S26 15/41, S27 0/72, S28 10/35, S29 21/7, S30 0/62, S31 5/43, S32 0/34; sections `RUNNING` 25 (S01, S05, S06, S07, S08, S09, S10, S11, S12, S13, S14, S15, S16, S18, S19, S20, S21, S22, S23, S24, S25, S26, S28, S29, S31), `NOT_STARTED` 7/32 (S02, S03, S04, S17, S27, S30, S32), `deployedBuild` empty on all rows; field coverage `evidenceUri` 366 rows, `pr`/`sha` 345 rows, `testIds` 259 rows / 717 entries; the 5 round-157 rows carry `evidenceUri`, `pr`, `sha`, `testIds` as listed in §53.3: S20-R022 on in-tree `_docs/closure-32/discovery/wave43-s20.md` (`pr` 336, `sha` `c307b55177836d5729d3c7ebf980583f1eb03f11`, 0 `testIds`, `repoPath` `mshall/kiorly-clinic`), S20-R065 on in-tree `_docs/closure-32/discovery/wave43-s20.md` (`pr` 304, `sha` `5c2cbf337ed17306345e72bafb99e2d2ec131dfb`, 3 `testIds`), S25-R003 / S25-R011 / S25-R014 on in-tree `_docs/closure-32/discovery/wave43-s25.md` (`pr` 118 / `sha` `7c49dcfa8e4cb140fab3cd66f0c803a3dae33262` / 3 `testIds`; `pr` 303 / `sha` `3513ed593221ea0f9bdebcd93ae3609833018464` / 2 `testIds`; `pr` 378 / `sha` `e6616794e393ca5ff666e30e4f237ce9f2b4a5b6` / 2 `testIds`), all `repoPath` `mshall/kiorly-marketplace` except S20-R022; all 1,735 `NOT_STARTED` rows keep empty evidence fields with `deployedBuild` `""`; the manifest on disk at `22197ecb` carries sha256 `2d8460b9e1ecd237ecbf3d47b456dd4c938e3d8d6785e9d8446c649542e86220`; prompt sha256 `fe0a494d…5f0b6` unchanged; decisions register at `22197ecb`: 92 base decisions decided (29 prior + 63 directive), 0 OPEN, D-93–D-96 `NEW — OPEN`; founder report at round-156 refresh 361 / 1,740 against manifest `fde17c9f…c822ec` (still a DRAFT); pipeline facts read via GitHub API (read-only) on 19 Dec 2026: workspace PR #380 / #382 / #383 MERGED at `2026-12-18T21:07:24Z` / `2026-12-19T00:10:58Z` / `2026-12-19T00:11:13Z`; marketplace PR #395 MERGED at `2026-12-19T00:06:06Z`; mailbox FYIs `f4ace99d` / `8e2a43ed` and claim sync `411c4f2b` on clinic read via GitHub API; recorded round-158–159 naming failure string `kiorex-platform: class infra-name has 399 legacy-name hits, ceiling 394` (ceilings 315 + exceptions +5 +74) and the SEO Lighthouse perf-budget flake 86 < 88 are the round's recorded diagnosis; `deployedBuild` empty on all rows, no row `DEPLOYED_TEST` / `VERIFIED_TEST` / `ACCEPTED`; round-160 founder refresh to 366 / 1,735 is not claimed here.
+
+
+---
+
+## 54. Round 161–206 addendum — checkpoint 83 (ledger only; V6 register latest entry is checkpoint 82)
+
+> **Append-only.** Sections 1–53 above are unchanged. Appended by W363 on branch `swarm/closure32-ledger-refresh-206` at workspace base `a6f522fe` (docs-only; this addendum and the founder report draft are the only files edited; no manifest, status, test, decision or handoff file was touched).
+
+**Status after round 206: manifest `MERGED` 389 / `NOT_STARTED` 1,712** (2,101 rows; section rows 389 `MERGED` / 1,327 `NOT_STARTED`; S00 385 `NOT_STARTED`); manifest sha256 `bab5a47905c695865d6c3da1650b212e4613fc29ef616cce0176469e3219484c`; prompt sha256 `fe0a494d…5f0b6` unchanged; 25 sections `RUNNING`, 7/32 `NOT_STARTED` (S02, S03, S04, S17, S27, S30, S32); acceptance snapshot at the same `generatedAt` `2026-12-17T07:47:32.686Z` reads `NOT_STARTED` 1,712 · `MERGED` 389 (S31 42/6); `deployedBuild` `""` on all 2,101 rows; evidence fields `evidenceUri` on 389 rows, `pr`/`sha` on 368 rows (empty on the 21 S29 rows), `testIds` on 280 rows / 771 entries.
+
+### 54.1 Deltas since round 160 (366 / 1,735 → 389 / 1,712)
+
+| Round / step | Workspace commit | Advances | Counts after | Evidence |
+|---|---|---:|---|---|
+| 160 baseline (ledger §53) | `818eb6e9` | — | 366 / 1,735 | sha `2d8460b9…e86220` |
+| wave 44 — S19 after D-34 flag governance | `6dac7547` | S19 +2: R006 Flag metadata: Owner, R007 Flag metadata: Purpose | 368 / 1,733 | marketplace PR #397 `d146f35190…`; in-tree `wave44-s19.md`; sha `4a9a9e20…5f64` |
+| wave 45 — S22 re-evaluation | `2c6734a4` | 0 (33 negatives) | 368 / 1,733 | `wave45-s22.md`; discovery only, no status change |
+| wave 46 — parallel 7 | `c400e582` | S13 +3: R002 Migration Hub owns its own jobs (durable file journal), R013 retest historical type-check issues, R014 fix attributable defects + CI typecheck gate | 371 / 1,730 | migration-hub PR #10 `e38c88b50b…`; recorded Hub CI run 50437821112; in-tree `wave46-s13.md`; sha `c2579f93…f142`; negatives S04 77, S18 76, S27 72, S14 69, S15 65, S30 62 |
+| waves 47–49 — parallel 21 sections | `5dc09f94` | +18: S24 +12 (R025, R030–R040), S25 +3 (R012, R033, R035), S22 +1 (R041), S26 +1 (R043), S31 +1 (R041) | **389 / 1,712** | marketplace PRs #401 `3a48cb00…`, #404 `6012d2e3…`, #405 `68685317…`, #394 `ce7f7e4c…`, #391 `14388155…`, #407 `31b3c9e6…`; in-tree `wave47-s24.md`, `wave48-s25.md`, `wave49-s22.md`, `wave47-s26.md`, `wave47-s31.md`; sha `bab5a479…484c` |
+| wave 50 — S13/S04/S18/S27 | `e632417a` | 0 | 389 / 1,712 | `wave50-{s13,s04,s18,s27}.md/.json`; 316 negatives in the four JSON files (91+77+76+72) — commit message says 312; no manifest/status change |
+
+### 54.2 Advances by section (only these changed; all other sections unchanged)
+
+S13 8/94 → **11/91**; S19 13/35 → **15/33**; S22 22/33 → **23/32**; S24 4/60 → **16/48**; S25 9/35 → **12/32**; S26 15/41 → **16/40**; S31 5/43 → **6/42**.
+
+After round 206 (`MERGED`/`NOT_STARTED`): S01 33/6, S02 0/27, S03 0/23, S04 0/77, S05 8/51, S06 24/51, S07 11/30, S08 21/28, S09 23/21, S10 10/29, S11 18/34, S12 6/24, S13 11/91, S14 19/69, S15 14/65, S16 18/25, S17 0/36, S18 3/76, S19 15/33, S20 31/39, S21 3/31, S22 23/32, S23 17/57, S24 16/48, S25 12/32, S26 16/40, S27 0/72, S28 10/35, S29 21/7, S30 0/62, S31 6/42, S32 0/34.
+
+### 54.3 DS-1 and DS-2 separation lanes (no Closure32 count change)
+
+| Lane | Workspace commit(s) | What exists | Status / limit |
+|---|---|---|---|
+| DS-1 failure-drill harness | `9c8dd2b5` | `platform/test/separation-drills/specs/g06…g13.json`, `runner.mjs`, `separation-drills.test.mjs`, `_docs/separation-drills/README.md` | G06–G13 specs + synthetic runner; **8 BLOCKED, 0 PASS** (honesty rule: PASS only from a real AWS TEST evidence artifact); re-run here: status 8 BLOCKED, tests **6/6 pass**; no manifest row |
+| DS-2 product-readiness scan | `ec6701d7`, `4c447d44`, `ae04ac06`, `ff0ccb6a`, `a6f522fe` | `_docs/separation-products/READINESS.md` (read-only STEP 1 + addenda SP-2, SP-4, SP-5, SP-7) | **DISCOVERED / UNVERIFIED** only — no code changed; open gaps: Clinic still writes migration jobs locally; no owner metadata in Clinic/Pharmacy flag catalogues; contracts pins 1.88.0 vs 1.91.0; SP-2 name-level only (column-level shared DB use UNVERIFIED); no Closure32 count change |
+
+Reported as non-row governance context (not evidenced in this worktree's git log): V20 directive + ACK, sync notes and PR-backlog mode.
+
+### 54.4 What did NOT change / residuals
+
+- **No hosted TEST evidence.** No deploy, hosted probe, signed-in journey or real PSP call under KIORLY_CLOSURE_32; `deployedBuild` `""` on all 2,101 rows; no row is `DEPLOYED_TEST`, `VERIFIED_TEST` or `ACCEPTED`; launch remains **NO-GO**. All 23 advances are `MERGED` = merged code/tests or merged docs only (S13-R013/R014 carry `testIds: []`; the wave-44/46/47–49 tests were read in the merged trees / recorded runs, not executed here beyond the governance suites).
+- **No new decisions.** 92 base decisions approved / 0 OPEN; D-93–D-96 remain `NEW — OPEN`; the decisions register's manifest-state parenthetical still says 351/1,750 and was not re-edited.
+- **Status/discovery coverage:** `CLOSURE32_STATUS.md` records waves 44, 46 and 47–49 (forty-fourth, forty-sixth, forty-seventh evidence passes); waves 45 and 50 are discovery-only (`discovery/wave45-s22.*`, `wave50-*`) and changed no status/count. Discovery coverage remains 32/32; manifest fragments `manifest/rows-*.json` deep-equal the manifest (1,716 section + 385 S00 rows).
+- **Remaining `NOT_STARTED` 1,712** = S00 385 + 1,327 section rows (per-section above); S30 0/62, S32 0/34, S02 0/27, S03 0/23, S04 0/77, S17 0/36, S27 0/72 unchanged; S13 91, S24 48, S26 40, S20 39, S28 35, S11 34, S19 33, S25 32, S22 32, S14 69, S15 65, S23 57, S08 28, S09 21, S10 29, S12 24, S16 25, S18 76, S21 31, S01 6, S05 51, S06 51, S07 30, S29 7, S31 42.
+- **V6 register:** latest entry is checkpoint 82 (rounds 156–160); checkpoint 83 is not recorded there (register not edited by this task).
+- **Wave 50 count discrepancy:** commit `e632417a` says 312 negatives; the four wave-50 JSON files contain 316 negatives (S13 91, S04 77, S18 76, S27 72). No manifest row state differs either way.
+
+---
+
+*Addendum verification (W363, at `a6f522fe`):* `node --test platform/test/closure32-manifest-integrity.test.ts platform/test/closure32-scenario-catalog.test.ts platform/test/closure32-acceptance-scorecard.test.ts` → **32 pass / 0 fail** (manifest 4 + scorecard 13 + scenario catalog 15); `git diff --check` clean; manifest sha256 re-hashed here `bab5a47905c695865d6c3da1650b212e4613fc29ef616cce0176469e3219484c`; hosted/deployed verification: none.

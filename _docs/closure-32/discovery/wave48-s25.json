@@ -1,0 +1,178 @@
+{
+  "section": "S25",
+  "worker": "W345",
+  "sectionTitle": "SCALABLE SUPPORT",
+  "advances": [
+    {
+      "id": "S25-R012",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave48-s25.md",
+      "testIds": [
+        "apps/api/src/ops/control-center-p12-support-root-cause.unit.spec.ts",
+        "apps/api/src/ops/support-root-cause.unit.spec.ts"
+      ],
+      "pr": "405",
+      "sha": "686853172d7eea70fc22be7d784a410ca60dc2d7",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. D-72 adds ONE versioned support root-cause taxonomy (apps/api/src/ops/support-root-cause.ts lines 20-153: 2026-12-19.v1, 20 canonical codes in 9 categories, fail-closed validateSupportRootCauseCode line 97, only PRODUCT_DEFECT defect-linkable line 111, recurrence threshold 3 / 30-day window lines 116-140). PATCH admin/internal/control-center/support-tickets/:id accepts optional rootCauseCode, refuses missing/unknown with 400 ROOT_CAUSE_REQUIRED/ROOT_CAUSE_UNKNOWN before any write, persists ControlCenterSupportTicket.rootCauseCode + rootCauseTaxonomyVersion (schema.prisma:5332-5333; migration 20271222200000_support_root_cause_defect_link) and audits internal.support_ticket_updated with rootCauseCode/rootCauseTaxonomyVersion/rootCauseCategory (control-center-p12.service.ts:305-356); ControlCenterProductDefect and ControlCenterSupportDefectLink also persist the classification (schema.prisma:5346-5381). Tests: control-center-p12-support-root-cause.unit.spec.ts lines 165 (valid taxonomy code stored with version + audit), 205 (unknown/empty refused before any write) and support-root-cause.unit.spec.ts (version/taxonomy integrity, valid accepted, unknown/empty refused). Both specs PASS in recorded green PR #405 ci run 50480844060 at head 02b02ca4 (api job 155762407513, log lines 385/516); merged code is in main ci run 50483957044 at 2f3cc2c1 (success). Residual: classification only on PATCH (not create, not clearable); taxonomy labels English only; no ops UI to choose a code yet; tests are in-memory Prisma fakes (no DB run in this pass). deployedBuild stays empty.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S25-R033",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave48-s25.md",
+      "testIds": [
+        "apps/api/src/ops/control-center-p12-support-root-cause.unit.spec.ts"
+      ],
+      "pr": "405",
+      "sha": "686853172d7eea70fc22be7d784a410ca60dc2d7",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. D-72 exercises a synthetic recurring failure end to end in the merged service test control-center-p12-support-root-cause.unit.spec.ts: lines 247-318 seed three synthetic Control Center support tickets sharing root cause DEFECT_BOOKING_FLOW inside the 30-day window, classify the third, and assert the recurrence report (count 3, threshold 3, windowDays 30, recurring true, defectId defect_1, linkedTicketCount 3), one product defect with recurrenceCount 3, links for t1/t2/t3 and the internal.support_defect_linked audit; lines 320-347 seed a fourth ticket and assert count 4 and the new link (idempotent on the defect); the pure policy spec support-root-cause.unit.spec.ts asserts recurring only at/above 3 and window start. Recorded green: PR #405 ci run 50480844060 at head 02b02ca4 (api job 155762407513 log lines 385/516); main ci run 50483957044 at 2f3cc2c1 success. Residual: scenario covers Control Center support tickets classified with a PRODUCT_DEFECT root cause, not a provider-end-user journey; recurrence counts ticket createdAt only and caps at 500 qualifying tickets per link set. deployedBuild stays empty.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S25-R035",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave48-s25.md",
+      "testIds": [
+        "apps/api/src/ops/control-center-p12-support-root-cause.unit.spec.ts",
+        "apps/api/src/ops/support-root-cause.unit.spec.ts"
+      ],
+      "pr": "405",
+      "sha": "686853172d7eea70fc22be7d784a410ca60dc2d7",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. D-72 links a recurring support issue to ONE product defect: applySupportRootCause (apps/api/src/ops/control-center-p12.service.ts:369-460) counts tickets sharing rootCauseCode x taxonomy version x productScope x market in the trailing 30 days, and at >=3 for a PRODUCT_DEFECT-category cause upserts one ControlCenterProductDefect per group (lines 390-421) then createMany ControlCenterSupportDefectLink rows for every qualifying ticket with skipDuplicates (lines 425-438), each link carrying ticketId (@unique) and defectId plus code/version/scope/recurrence evidence; a new link set writes internal.support_defect_linked (lines 441-455). Persisted models in schema.prisma:5346-5381. Tests: control-center-p12-support-root-cause.unit.spec.ts lines 247-318 (threshold creates one defect, links every qualifying ticket, audit), 320-347 (idempotent reuse of the same defect, only new ticket linked, defect recurrenceCount refreshed 3->4), 349-368 (recurring non-defect cause never creates/links a product defect), 370-390 (window/scope/version isolation); support-root-cause.unit.spec.ts only PRODUCT_DEFECT codes linkable. Both specs PASS in PR #405 ci run 50480844060 at head 02b02ca4 (api job 155762407513 log lines 385/516); main ci run 50483957044 at 2f3cc2c1 success. Residual: link is a persisted join row (ticketId unique, defectId indexed) but no read API or ops UI exposes defects/links yet and link creation is not in one DB transaction; no reverse lookup test. deployedBuild stays empty.",
+      "deployedBuild": ""
+    }
+  ],
+  "negatives": [
+    {
+      "id": "S25-R001",
+      "gap": "Marketplace ops console has route-keyed, capability-filtered, localized contextual help (/admin/internal/help/context) but for internal console seats only, not the provider end-user persona; clinic provider help/guide is role-guide sections plus searchable articles with no invoking screen/task key; unchanged by D-72/D-73 or clinic D-48."
+    },
+    {
+      "id": "S25-R002",
+      "gap": "No guided troubleshooting flow launchable from help with recorded branches and outcome; marketplace help walkthroughs are read-only numbered steps, clinic has static per-audit-action hints only."
+    },
+    {
+      "id": "S25-R004",
+      "gap": "No support-facing device diagnostics reporting device/connection state; clinic telehealth pre-call DeviceCheck and WebRTC reconnect are call UX, POS device picker/receipt template are not diagnostics; nothing new since wave43."
+    },
+    {
+      "id": "S25-R005",
+      "gap": "No per-integration healthy/degraded/down state with last-check time and failure reason; marketplace Integrations Center is founder/super-admin config readiness (circuit/last config check), clinic integration-failure logs are past admin failure rows."
+    },
+    {
+      "id": "S25-R006",
+      "gap": "No supported recovery action a user can complete without support contact that restores the expected state; workspace self-healing.ts is an unwired ops rule table, clinic ICE restart is call UX."
+    },
+    {
+      "id": "S25-R008",
+      "gap": "No automated or manual WCAG 2.2 AA check covers the help/knowledge-base pages; ops responsive-a11y routes exclude /help, help tests are functional/RTL only; no manual audit result found."
+    },
+    {
+      "id": "S25-R010",
+      "gap": "Marketplace /status board lists published incidents/maintenance with startsAt/endsAt/resolvedAt and title/body only, no timestamped update entries for an active incident; V7-I patient service notices are generic patient messages, not incident updates."
+    },
+    {
+      "id": "S25-R015",
+      "gap": "No support diagnostics collection exists to gate; D-69 explicit opt-in/withdrawal covers wallet LAB_RESULTS result shares (apps/api/src/diagnostics/wallet-share.ts), not support diagnostics, so no opt-in-before-collection diagnostics test or opt-out path for diagnostics."
+    },
+    {
+      "id": "S25-R016",
+      "gap": "No support diagnostic capture or declared scope to limit; D-69 declared scope/minimisation is a redacted projection for wallet diagnostic-result shares, not support diagnostics."
+    },
+    {
+      "id": "S25-R017",
+      "gap": "No captured support diagnostic payload or redaction pipeline; D-69 allow-list redaction is for wallet result shares and clinic D-48 masks support ticket PHI, neither is a seeded synthetic run showing PHI/credential/secret redaction of captured diagnostics."
+    },
+    {
+      "id": "S25-R018",
+      "gap": "No submitted diagnostic context includes a permitted product identifier; clinic ticket module/clinicId/patientId and CC ticket productScope are not a diagnostic submission, and D-72 adds only rootCauseCode/version."
+    },
+    {
+      "id": "S25-R019",
+      "gap": "No product or client version field exists in any submitted diagnostic context; clinic SupportTicket/DTO, ControlCenterSupportTicket and guest ticket carry no version field."
+    },
+    {
+      "id": "S25-R020",
+      "gap": "No workflow-step field in submitted diagnostic context; clinic resourceType/resourceId/linkedAuditLogId record/audit linkage is not the step where the issue occurred."
+    },
+    {
+      "id": "S25-R021",
+      "gap": "No user locale in submitted diagnostic context; marketplace guest-ticket locale (ar/en) is a contact preference only and clinic/CC tickets carry no locale."
+    },
+    {
+      "id": "S25-R022",
+      "gap": "No correlation ID on tickets or diagnostic context traceable to the underlying request; clinic integration-failure logs store correlationId but SupportTicket/DTO/events and ControlCenterSupportTicket do not (D-72 adds only root-cause classification)."
+    },
+    {
+      "id": "S25-R023",
+      "gap": "No captured diagnostic/ticket payload or test demonstrates zero automatic patient screenshots; static absence of screenshot fields plus static demo SVGs is not captured-payload/test proof, and clinic D-48 adds PHI masking, not screenshot capture evidence."
+    },
+    {
+      "id": "S25-R025",
+      "gap": "Ticket detail renders neither the assigned owner nor an explicit unassigned state (API returns assignee fields only); marketplace guest lookup shows ownerRole only; no UI test; clinic D-48 changed backend support files only."
+    },
+    {
+      "id": "S25-R028",
+      "gap": "No resolution-confirmation control for the submitting user and no confirm/reopen endpoint or action; patchTicket can only set RESOLVED/CLOSED with resolutionNotes, and D-73 reopenCount is an operator status move, not submitter confirmation."
+    },
+    {
+      "id": "S25-R029",
+      "gap": "No seeded broken-printer support case exercising diagnostic, recovery and fallback without hardware; clinic gt04 support test only uses printer wording as ticket text."
+    },
+    {
+      "id": "S25-R030",
+      "gap": "No seeded pending-payment support case showing honest pending state with no false success and a verified status/recovery path; adjacent product payment/subscription tests are not an S25 support journey."
+    },
+    {
+      "id": "S25-R031",
+      "gap": "No seeded migration-exception support case showing guidance/route and recording the exception; import validation/quota tests are adjacent only."
+    },
+    {
+      "id": "S25-R032",
+      "gap": "No S25 synthetic missing-permission support-guidance case asserting clear denial and guidance with no unauthorized exposure; broad authz/isolation denial tests are not support guidance."
+    },
+    {
+      "id": "S25-R034",
+      "gap": "No audit/log-verified test across all help/troubleshooting actions that no real payment, booking, message or mutation occurs; marketplace help walkthrough test only asserts read-only steps/no submit, and help feedback deliberately creates a support ticket."
+    },
+    {
+      "id": "S25-R036",
+      "gap": "D-72 persists and refreshes recurrenceCount on ControlCenterProductDefect (3 then 4) and returns recurrence evidence in the ticket PATCH response and link audit, but product defects have no read API or ops UI at all (D-72 doc: no ops UI yet for viewing product defects/links, API + tests only), so no linked product defect surface displays frequency; conservative no-advance for integrator decision."
+    },
+    {
+      "id": "S25-R037",
+      "gap": "No avoidable-minutes field or aggregation attributable to a defect in D-72 or D-73; the defect carries recurrenceCount/window days only and D-73 measures counts of open tickets, not handling minutes."
+    },
+    {
+      "id": "S25-R038",
+      "gap": "D-73 explicitly measures only actual open ticket counts (measureSupportWorkload) and refuses to derive workload from handle time or forecast; no seeded 1,000 institutions x 2 tickets x 15 minutes = 500 hours/month fixture or arithmetic exists."
+    },
+    {
+      "id": "S25-R039",
+      "gap": "D-73 staffingCapacity is a frozen UNPROVEN block with claim null and a required-evidence list (no agent roster/handle-time input); no staffing model computes required staffing from ticket volume and handle time."
+    },
+    {
+      "id": "S25-R040",
+      "gap": "D-73 seasonality is a frozen UNPROVEN block with signal null and required-evidence list; no seasonality input or varying-demand fixture/model exists."
+    },
+    {
+      "id": "S25-R041",
+      "gap": "D-73 deflection is a frozen UNPROVEN block with rate null and required-evidence list; no deflection assumptions and no computation of their effect on ticket volume/workload exist."
+    },
+    {
+      "id": "S25-R042",
+      "gap": "D-73 tracks a measured reopen rate (persisted cumulative reopenCount on RESOLVED/CLOSED -> OPEN/IN_PROGRESS, rate with 10-resolved minimum, PARTIAL_SAMPLE on row cap) but declares no threshold and flags no deterioration, so reopen rate is not a guardrail against a declared threshold."
+    },
+    {
+      "id": "S25-R043",
+      "gap": "D-73 accepts satisfaction only from explicit caller-supplied 1-5 responses (wired board passes none, so UNAVAILABLE; min 10 sample) and declares no threshold or deterioration flag, so there is no satisfaction guardrail; no responses are linked to tickets."
+    },
+    {
+      "id": "S25-R044",
+      "gap": "No review or test confirms ticket reduction is not achieved by making support hard to access, and no reopen or satisfaction guardrails are enforced (see R042/R043); D-73 is a read-only measurement with no access-friction assessment."
+    }
+  ]
+}

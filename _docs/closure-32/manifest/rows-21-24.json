@@ -2059,17 +2059,26 @@
     "risk": "high",
     "dependency": "S16 identity and consent; S20 architecture baseline; S22 data flow and permission matrix",
     "owner": "lead",
-    "repoPath": "platform/engines",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Run the Revocation across caches scenario with synthetic data in an isolated environment and record current behavior.",
     "acceptanceAssertion": "Cached copies of revoked-user data are invalidated or access-checked and no longer served, proven by test.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/web/src/__tests__/familyHub.test.tsx",
+      "apps/web/src/features/family-hub/familyHubCache.ts",
+      "apps/web/src/features/family-hub/FamilyHubPage.tsx",
+      "apps/api/test/family-hub.int.spec.ts",
+      "apps/api/src/family-hub/family-hub-core.ts",
+      "apps/api/src/family-hub/family-hub-core.unit.spec.ts",
+      "apps/api/src/family-hub/family-hub.service.ts",
+      "apps/api/src/family-hub/family-hub.controller.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave49-s22.md",
+    "pr": "394",
+    "sha": "ce7f7e4cfdebcae9daf7cdf957b91b1b0201e7f5",
     "deployedBuild": "",
     "rollback": "Revert the security/privacy change to the prior build and re-run allowed/denied tests; no production data mutation.",
-    "result": "NOT_STARTED",
-    "nextAction": "Add the synthetic scenario test for Revocation across caches and attach evidence."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Family Health Hub (Marketplace PR #394, merge ce7f7e4cfdebcae9daf7cdf957b91b1b0201e7f5, 2026-12-19T04:51:42Z; PR head 6da91ee693095d52ac0c0089a463736997fceaa7, all 30 changed-file blobs equal the merge; family-hub files identical at origin/main 31b3c9e6) invalidates cached copies of a person's data when their authority is revoked: apps/web/src/features/family-hub/familyHubCache.ts clearFamilyCaches removes the ['family-hub'] React Query data, drops that person's queued actions (localStorage kx-fh-queue) and clears the remembered subject (sessionStorage kx-fh-subject); recheckFamilyQueue calls it for denied actions with clearCaches:true and reports the changed people. Recorded green PR-head checks (run 50443605269, all jobs SUCCESS): api job 155645698443 PASS unit src/family-hub/family-hub-core.unit.spec.ts; web job 155645698505 'src/__tests__/familyHub.test.tsx (14 tests)' incl. 'a denied queued action is removed and its person's caches are cleared; an allowed one stays' (asserts qc.getQueryData(['family-hub','overview','dep:kid']) undefined and subject null) and 'revocation while a file is open: the open person fails the recheck and everything held for them is cleared'; api-integration job 155645744404 PASS integration test/family-hub.int.spec.ts (48.014 s) incl. 'revocation by the primary guardian takes effect on the very next request and a queued action then fails the recheck' and 'revoking the delegation while the file is open: the next read is 404 and the recheck tells the client to clear its caches' (recheck returns allowed:false, clearCaches:true; overview read 404). Residuals: Family Health Hub client cache only (React Query cache + sessionStorage subject + localStorage queue); flag kiorly.family_hub remains launch-locked OFF (no flag change); the web test is a Vitest/RTL jsdom component/unit test with MSW-mocked HTTP, not a real-browser E2E; API integration ran on the PR's DB fixture in CI, not re-run here; no HTTP/ETag/CDN or other-feature/server cache invalidation and no cross-tab sync; Page rechecks on a 30 s timer/focus/online so an open page keeps data until the next recheck. MERGED = merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S22-R042",
@@ -5178,17 +5187,22 @@
     "risk": "medium",
     "dependency": "S03 product identity; S14 subscriptions; S23 pricing model",
     "owner": "lead",
-    "repoPath": "_docs/growth",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Inspect _docs/growth for Rejection reason and record the observed behavior; no closure-32 test or evidence exists yet.",
     "acceptanceAssertion": "Rejecting an application requires and stores a reason that is visible to the provider.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/provider-applications/provider-rejection.unit.spec.ts",
+      "apps/api/src/applicant-portal/applicant-rejection.unit.spec.ts",
+      "apps/api/test/provider-rejection.int.spec.ts",
+      "apps/web/src/__tests__/apply.test.tsx"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave47-s24.md",
+    "pr": "401",
+    "sha": "3a48cb007c310ac3489886dc021dc10aba55edc7",
     "deployedBuild": "",
     "rollback": "Revert the instrumentation/definition change; stored events are retained so metrics can be recomputed.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify: Rejection reason."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged marketplace PR #401 D-67 at 3a48cb00: POST /api/v1/provider-applications/:id/transitions with to=REJECTED plus applicantReasonCode validates a closed 6-code public vocabulary (unknown/internal/free-text code -> 400 INVALID_REJECTION_REASON) and stores the strict applicant-rejection:v1:<code> token in engine history; GET /api/v1/applicant/drafts/:id returns rejection {reasonCode,messageKey,missingRequirements[]} decoded from the stored record. HTTP int test: HIGH_RISK -> 400; MISSING_DOCUMENTS -> 200 REJECTED with stored note applicant-rejection:v1:MISSING_DOCUMENTS; applicant view shows MISSING_DOCUMENTS/messageKey and the unverified mandatory documents, never riskSignals/duplicateScore/internal notes; legacy free-text rejection shows generic NOT_APPROVED. Recorded CI on exact commit: run 50459245516 success (api unit + 8 integration shards success). Residuals: applicantReasonCode is optional on the legacy transitions path (a rejection without a code succeeds and the provider sees generic NOT_APPROVED, so a specific reason is not strictly mandatory); resubmission and appeal not implemented (rejected terminal); applicant portal flag only opened with TEST-FIXTURE gate in the test; no deploy. Next: make a public reason code mandatory for every rejection and exercise on deployed TEST. MERGED is merged code+recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S24-R026",
@@ -5317,17 +5331,20 @@
     "risk": "medium",
     "dependency": "S03 product identity; S14 subscriptions; S23 pricing model",
     "owner": "lead",
-    "repoPath": "_docs/growth",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Recompute Usage count definition: Clinic completed encounter from a seeded fixture with a fixed clock and compare with the expected value; record the current output.",
     "acceptanceAssertion": "An encounter is counted for Clinic only when completed; a synthetic test confirms completed encounters count and in-progress ones do not.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/ops/active-usage.unit.spec.ts",
+      "apps/api/src/ops/control-center-product-adoption.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave47-s24.md",
+    "pr": "404",
+    "sha": "6012d2e380cde5041f6b58b44342b516106b544d",
     "deployedBuild": "",
     "rollback": "Revert the instrumentation/definition change; stored events are retained so metrics can be recomputed.",
-    "result": "NOT_STARTED",
-    "nextAction": "Add the computation and seeded fixture for Usage count definition: Clinic completed encounter and attach evidence."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged marketplace PR #404 D-65 at 6012d2e3: apps/api/src/ops/active-usage.ts version 2026-12-19.v1 defines CLINIC active usage as completion event CLINICAL_ENCOUNTER_COMPLETED with status COMPLETED only; evaluateActiveUsage counts it per orgRef inside the inclusive trailing 7/30/90-day window and rejects CONFIRMED/CHECKED_IN booking proxies as NOT_COMPLETED. Unit test 'each vertical counts only its own completion event and completion status (no booking/hold/paid proxy)' asserts the completed CLINIC fixture counts 1 and the confirmed/checked-in fixtures count 0; the snapshot test asserts active clinic orgs per window. Wired into OPS-02 projectProductAdoption activeUsage/featureUtilization and buildAdoptionReport. Recorded CI on exact commit: run 50474907847 success (api unit + 8 integration shards success). Residuals: pure evaluation on caller-supplied records; DB-level completion adapters and the synthetic-org flag on every read path are not built; legacy booking proxies remain labelled LEGACY_OPERATIONAL_PROXY; flags unchanged, no hosted claim, no deploy. Next: add the Clinic encounter source adapter and exercise on deployed TEST. MERGED only."
   },
   {
     "id": "S24-R031",
@@ -5344,17 +5361,20 @@
     "risk": "medium",
     "dependency": "S03 product identity; S14 subscriptions; S23 pricing model",
     "owner": "lead",
-    "repoPath": "_docs/growth",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Recompute Usage count definition: Pharmacy completed sale from a seeded fixture with a fixed clock and compare with the expected value; record the current output.",
     "acceptanceAssertion": "A sale is counted for Pharmacy only when completed; a synthetic test confirms.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/ops/active-usage.unit.spec.ts",
+      "apps/api/src/ops/control-center-product-adoption.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave47-s24.md",
+    "pr": "404",
+    "sha": "6012d2e380cde5041f6b58b44342b516106b544d",
     "deployedBuild": "",
     "rollback": "Revert the instrumentation/definition change; stored events are retained so metrics can be recomputed.",
-    "result": "NOT_STARTED",
-    "nextAction": "Add the computation and seeded fixture for Usage count definition: Pharmacy completed sale and attach evidence."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged marketplace PR #404 D-65 at 6012d2e3: PHARMACY active usage is PHARMACY_SALE_COMPLETED with status DISPENSED only (alias PHARMACY_DISPENSE_OR_SALE); PAID, OUT_FOR_DELIVERY, PARTIALLY_FULFILLED and non-completion events are excluded as NOT_COMPLETED. Unit test asserts the canonical DISPENSED sale counts 1; 'rejects mere bookings, holds, paid-but-not-completed' asserts paid/out-for-delivery/partially-fulfilled count 0; snapshot asserts pharmacy-paid-only is not active while pharmacy-1 is. Recorded CI run 50474907847 success. Residuals: pure definition/evaluation on supplied records, no DB-level sale adapter; legacy adoption proxies remain labelled; no flag change, no hosted claim, no deploy. Next: add the Pharmacy sale adapter and exercise on deployed TEST. MERGED only."
   },
   {
     "id": "S24-R032",
@@ -5371,17 +5391,20 @@
     "risk": "medium",
     "dependency": "S03 product identity; S14 subscriptions; S23 pricing model",
     "owner": "lead",
-    "repoPath": "_docs/growth",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Recompute Usage count definition: Lab processed order from a seeded fixture with a fixed clock and compare with the expected value; record the current output.",
     "acceptanceAssertion": "An order is counted for Lab only when processed; a synthetic test confirms.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/ops/active-usage.unit.spec.ts",
+      "apps/api/src/ops/control-center-product-adoption.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave47-s24.md",
+    "pr": "404",
+    "sha": "6012d2e380cde5041f6b58b44342b516106b544d",
     "deployedBuild": "",
     "rollback": "Revert the instrumentation/definition change; stored events are retained so metrics can be recomputed.",
-    "result": "NOT_STARTED",
-    "nextAction": "Add the computation and seeded fixture for Usage count definition: Lab processed order and attach evidence."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged marketplace PR #404 D-65 at 6012d2e3: LAB active usage is LAB_SERVICE_COMPLETED with status RESULT_RELEASED only (alias LAB_RESULT_RELEASED); SUBMITTED and COLLECTED are excluded as NOT_COMPLETED. Unit test asserts the completed LAB fixture counts 1 and the submitted/collected fixtures count 0; the snapshot asserts lab-1 is active at 30 days and not at 7 days. The approved D-65 policy direction maps the prompt's Lab 'processed order' to completed laboratory service (result released); no status literally named PROCESSED is counted (recorded divergence). Recorded CI run 50474907847 success. Residuals: pure evaluation on supplied records, no DB-level lab adapter; no flag change, no hosted claim, no deploy. Next: add the Lab service adapter and exercise on deployed TEST. MERGED only."
   },
   {
     "id": "S24-R033",
@@ -5398,17 +5421,20 @@
     "risk": "medium",
     "dependency": "S03 product identity; S14 subscriptions; S23 pricing model",
     "owner": "lead",
-    "repoPath": "_docs/growth",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Recompute Usage count definition: Dental recorded treatment stage from a seeded fixture with a fixed clock and compare with the expected value; record the current output.",
     "acceptanceAssertion": "A Dental treatment stage is counted only when recorded; a synthetic test confirms.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/ops/active-usage.unit.spec.ts",
+      "apps/api/src/ops/control-center-product-adoption.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave47-s24.md",
+    "pr": "404",
+    "sha": "6012d2e380cde5041f6b58b44342b516106b544d",
     "deployedBuild": "",
     "rollback": "Revert the instrumentation/definition change; stored events are retained so metrics can be recomputed.",
-    "result": "NOT_STARTED",
-    "nextAction": "Add the computation and seeded fixture for Usage count definition: Dental recorded treatment stage and attach evidence."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged marketplace PR #404 D-65 at 6012d2e3: DENTAL active usage is DENTAL_TREATMENT_OR_PROCEDURE_COMPLETED with status COMPLETED only (alias DENTAL_VISIT_COMPLETED); CONFIRMED and HELD are excluded as NOT_COMPLETED. Unit test asserts the canonical dental completion counts 1 and the confirmed/held fixtures count 0; snapshot asserts dental-1 active in the 7-day window. The approved D-65 policy direction defines Dental usage as completed treatment/procedure rather than the prompt's 'recorded treatment stage' (documented policy divergence; no separate stage-recorded counter). Recorded CI run 50474907847 success. Residuals: pure evaluation on supplied records, no DB-level dental treatment adapter; no flag change, no hosted claim, no deploy. Next: confirm the approved wording supersedes the prompt row and add the Dental source adapter; exercise on deployed TEST. MERGED only."
   },
   {
     "id": "S24-R034",
@@ -5425,17 +5451,20 @@
     "risk": "medium",
     "dependency": "S03 product identity; S14 subscriptions; S23 pricing model",
     "owner": "lead",
-    "repoPath": "_docs/growth",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Recompute Usage count definition: Radiology completed examination/report from a seeded fixture with a fixed clock and compare with the expected value; record the current output.",
     "acceptanceAssertion": "Radiology is counted only when the examination/report is completed; a synthetic test confirms.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/ops/active-usage.unit.spec.ts",
+      "apps/api/src/ops/control-center-product-adoption.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave47-s24.md",
+    "pr": "404",
+    "sha": "6012d2e380cde5041f6b58b44342b516106b544d",
     "deployedBuild": "",
     "rollback": "Revert the instrumentation/definition change; stored events are retained so metrics can be recomputed.",
-    "result": "NOT_STARTED",
-    "nextAction": "Add the computation and seeded fixture for Usage count definition: Radiology completed examination/report and attach evidence."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged marketplace PR #404 D-65 at 6012d2e3: RADIOLOGY active usage is RADIOLOGY_EXAMINATION_COMPLETED with status REPORT_RELEASED only (alias RADIOLOGY_STUDY_COMPLETED); a CONFIRMED booking is excluded as NOT_COMPLETED. Unit test asserts the completed radiology examination/report counts 1 and the confirmed fixture counts 0; snapshot asserts radiology-1 active at 7 days. Recorded CI run 50474907847 success. Residuals: pure evaluation on supplied records, no DB-level radiology adapter; no flag change, no hosted claim, no deploy. Next: add the Radiology examination/report adapter and exercise on deployed TEST. MERGED only."
   },
   {
     "id": "S24-R035",
@@ -5452,17 +5481,20 @@
     "risk": "medium",
     "dependency": "S03 product identity; S14 subscriptions; S23 pricing model",
     "owner": "lead",
-    "repoPath": "_docs/growth",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Recompute Usage count definition: Nursing completed visit from a seeded fixture with a fixed clock and compare with the expected value; record the current output.",
     "acceptanceAssertion": "A Nursing visit is counted only when completed; a synthetic test confirms.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/ops/active-usage.unit.spec.ts",
+      "apps/api/src/ops/control-center-product-adoption.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave47-s24.md",
+    "pr": "404",
+    "sha": "6012d2e380cde5041f6b58b44342b516106b544d",
     "deployedBuild": "",
     "rollback": "Revert the instrumentation/definition change; stored events are retained so metrics can be recomputed.",
-    "result": "NOT_STARTED",
-    "nextAction": "Add the computation and seeded fixture for Usage count definition: Nursing completed visit and attach evidence."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged marketplace PR #404 D-65 at 6012d2e3: NURSE (vertical aliases NURSING / HOME_NURSING / HOME-NURSING / LAB_NURSE normalise to NURSE) active usage is NURSING_CARE_VISIT_COMPLETED with status COMPLETED only (alias NURSE_COMPLETED_VISIT); a CONFIRMED visit is excluded as NOT_COMPLETED. Unit test asserts the canonical completed care-visit fixture counts 1 and the confirmed fixture counts 0; snapshot asserts the home-nursing org is active at 7 days. Recorded CI run 50474907847 success. Residuals: pure evaluation on supplied records, no DB-level nursing visit adapter; no flag change, no hosted claim, no deploy. Next: add the Nursing visit adapter and exercise on deployed TEST. MERGED only."
   },
   {
     "id": "S24-R036",
@@ -5479,17 +5511,20 @@
     "risk": "medium",
     "dependency": "S03 product identity; S14 subscriptions; S23 pricing model",
     "owner": "lead",
-    "repoPath": "_docs/growth",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Inspect _docs/growth for Publish guidance and exclude: Logins and record the observed behavior; no closure-32 test or evidence exists yet.",
     "acceptanceAssertion": "A synthetic login event is excluded from active-usage counts per the published definition; a test confirms.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/ops/active-usage.unit.spec.ts",
+      "apps/api/src/ops/control-center-product-adoption.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave47-s24.md",
+    "pr": "404",
+    "sha": "6012d2e380cde5041f6b58b44342b516106b544d",
     "deployedBuild": "",
     "rollback": "Revert the instrumentation/definition change; stored events are retained so metrics can be recomputed.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify: Publish guidance and exclude: Logins."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged marketplace PR #404 D-65 at 6012d2e3: the versioned definition publishes AUTHENTICATION_EVENT_TYPES (LOGIN, LOGOUT, SIGN_IN, SESSION_*, REFRESH, MFA_*, SSO_LOGIN, ...) and activeUsageExclusionOf returns AUTH_ONLY for them or for isAuthenticationOnly=true; activeUsageRuleText() names mere authentication as excluded. Unit test 'excludes automated/system events and mere authentication/session events' loops every auth kind and asserts active=false, count=0, excluded.AUTH_ONLY=1, including LOGIN with status COMPLETED; every exclusion reason key is always present. Recorded CI run 50474907847 success. Residuals: pure predicate on supplied records; no DB-level login-event source is wired; no flag change, no hosted claim, no deploy. Next: add the provider activity source adapter and exercise on deployed TEST. MERGED only."
   },
   {
     "id": "S24-R037",
@@ -5506,17 +5541,20 @@
     "risk": "medium",
     "dependency": "S03 product identity; S14 subscriptions; S23 pricing model",
     "owner": "lead",
-    "repoPath": "_docs/growth",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Inspect _docs/growth for Publish guidance and exclude: Synthetic tenants and record the observed behavior; no closure-32 test or evidence exists yet.",
     "acceptanceAssertion": "A synthetic or demo tenant is excluded from reported metrics per the published definition; a test confirms.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/ops/active-usage.unit.spec.ts",
+      "apps/api/src/ops/control-center-product-adoption.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave47-s24.md",
+    "pr": "404",
+    "sha": "6012d2e380cde5041f6b58b44342b516106b544d",
     "deployedBuild": "",
     "rollback": "Revert the instrumentation/definition change; stored events are retained so metrics can be recomputed.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify: Publish guidance and exclude: Synthetic tenants."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged marketplace PR #404 D-65 at 6012d2e3: isSyntheticUsageOrg() recognises synthetic/test/demo tenants by orgRef convention (synth-, synthetic:, synthetic-, fixture-) or createdBy/legalName/registrationAuthority heuristic; evaluateActiveUsage excludes org-level synthetic (SYNTHETIC_ORG) and row-level synthetic (SYNTHETIC_EVENT); buildActiveUsageSnapshot removes synthetic orgs from every window; projectProductAdoption returns count 0/exclusion SYNTHETIC_ORG for syntheticOrg. Unit tests assert synthetic org never counted in snapshot (activeOrgs 0) and product adoption; CS facts now carry syntheticOrg computed via the heuristic. Recorded CI run 50474907847 success. Residuals: synthetic-org flag is not yet applied on every read path (DB-level adapters missing); no flag change, no hosted claim, no deploy. Next: apply the marker across all usage read paths and exercise on deployed TEST. MERGED only."
   },
   {
     "id": "S24-R038",
@@ -5533,17 +5571,20 @@
     "risk": "medium",
     "dependency": "S03 product identity; S14 subscriptions; S23 pricing model",
     "owner": "lead",
-    "repoPath": "_docs/growth",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Inspect _docs/growth for Publish guidance and exclude: Duplicates and record the observed behavior; no closure-32 test or evidence exists yet.",
     "acceptanceAssertion": "Duplicate events are excluded per the published definition; a test confirms the count is unchanged.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/ops/active-usage.unit.spec.ts",
+      "apps/api/src/ops/control-center-product-adoption.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave47-s24.md",
+    "pr": "404",
+    "sha": "6012d2e380cde5041f6b58b44342b516106b544d",
     "deployedBuild": "",
     "rollback": "Revert the instrumentation/definition change; stored events are retained so metrics can be recomputed.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify: Publish guidance and exclude: Duplicates."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged marketplace PR #404 D-65 at 6012d2e3: evaluateActiveUsage deduplicates countable completion events by source id (deterministic, order-independent) and increments excluded.DUPLICATE; records without an id are not collapsed. Unit test 'deduplicates by source id, ignores other organisations, and is deterministic/order-independent' asserts two rows with id e1 count 1 (DUPLICATE=1, active=true) and reversed input gives an identical evaluation; product-adoption tests confirm only completion-kind evidence counts. Docs/CONTROL_CENTER.md records the dedupe behaviour. Recorded CI run 50474907847 success. Residuals: dedupe applies to supplied records in the pure evaluator; the partner aggregate path is a single reported count (no per-event ids); no flag change, no hosted claim, no deploy. Next: wire id-bearing completion records and exercise on deployed TEST. MERGED only."
   },
   {
     "id": "S24-R039",
@@ -5560,17 +5601,20 @@
     "risk": "medium",
     "dependency": "S03 product identity; S14 subscriptions; S23 pricing model",
     "owner": "lead",
-    "repoPath": "_docs/growth",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Inspect _docs/growth for Publish guidance and exclude: Voids and record the observed behavior; no closure-32 test or evidence exists yet.",
     "acceptanceAssertion": "Voided transactions are excluded per the published definition; a test confirms the count is unchanged.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/ops/active-usage.unit.spec.ts",
+      "apps/api/src/ops/control-center-product-adoption.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave47-s24.md",
+    "pr": "404",
+    "sha": "6012d2e380cde5041f6b58b44342b516106b544d",
     "deployedBuild": "",
     "rollback": "Revert the instrumentation/definition change; stored events are retained so metrics can be recomputed.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify: Publish guidance and exclude: Voids."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged marketplace PR #404 D-65 at 6012d2e3: ACTIVE_USAGE_CANCELLED_STATUSES lists CANCELLED/CANCELED/VOID/VOIDED/REVERSED/REFUNDED/REJECTED/EXPIRED/NO_SHOW/ABANDONED/FAILED/DECLINED/CHARGEBACK and the isCancelled flag is also honoured; activeUsageExclusionOf returns CANCELLED and evaluateActiveUsage counts 0. Unit test 'excludes cancelled transactions: flag and cancelled/voided/reversed/refunded statuses' loops every status asserting active=false, count=0, excluded.CANCELLED=1, and a cancelled flag beats an otherwise COMPLETED status. Docs/CONTROL_CENTER.md lists cancelled/voided transactions as excluded. Recorded CI run 50474907847 success. Residuals: pure predicate on supplied records, no DB-level void source is wired; no flag change, no hosted claim, no deploy. Next: add the void/cancellation source mapping and exercise on deployed TEST. MERGED only."
   },
   {
     "id": "S24-R040",
@@ -5587,17 +5631,20 @@
     "risk": "medium",
     "dependency": "S03 product identity; S14 subscriptions; S23 pricing model",
     "owner": "lead",
-    "repoPath": "_docs/growth",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Inspect _docs/growth for Publish the exclusion definition and record the observed behavior; no closure-32 test or evidence exists yet.",
     "acceptanceAssertion": "A versioned published definition lists the four exclusions and is linked from the active-usage metric.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/ops/active-usage.unit.spec.ts",
+      "apps/api/src/ops/control-center-product-adoption.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave47-s24.md",
+    "pr": "404",
+    "sha": "6012d2e380cde5041f6b58b44342b516106b544d",
     "deployedBuild": "",
     "rollback": "Revert the instrumentation/definition change; stored events are retained so metrics can be recomputed.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify: Publish the exclusion definition."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged marketplace PR #404 D-65 at 6012d2e3: ACTIVE_USAGE_DEFINITION_VERSION '2026-12-19.v1' versions the definition; Docs/CONTROL_CENTER.md publishes the D-65 'canonical active usage (single versioned definition)' section with per-vertical completion events, 7/30/90-day windows and exclusions; activeUsageRuleText() is the human-readable rule. The four required exclusions are present: mere authentication (AUTH_ONLY), synthetic tenants (SYNTHETIC_ORG/SYNTHETIC_EVENT), duplicates (DUPLICATE, source-id dedupe) and voids (CANCELLED statuses). The definition is linked from the metric: ProductAdoptionProjection.activeUsage.version and featureUtilization.definitionVersion, and buildAdoptionReport summary.activeUsageDefinitionVersion; unit tests assert version read-back. Recorded CI run 50474907847 success. Residual: documentation prose names synthetic/cancelled/automated/auth exclusions while duplicates are listed as dedupe/exclusion reason in code and docs test list; legacy CS adoption_bookings still reads proxies; no flag change, no deploy. Next: owner review of the published definition and reconcile CS indicator. MERGED only."
   },
   {
     "id": "S24-R041",

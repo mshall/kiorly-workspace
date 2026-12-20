@@ -1,0 +1,25 @@
+{
+  "gate": "G07",
+  "title": "Provider Services down while Marketplace browses and shows honest unavailable states",
+  "owner": "separation QA (DeepSeek DS-1 harness)",
+  "environment": "AWS TEST only; synthetic data only; never the live pilot or production",
+  "status": "BLOCKED",
+  "blocker": "Provider Services is not yet an independently deployable service (stage 4/#427 unmerged); the split TEST stack is not deployed, so the opposite service cannot be stopped alone. Read-model projections are not in place yet.",
+  "precondition": [
+    "AWS TEST only; synthetic data only",
+    "two independently deployable services + read-model projections",
+    "TEST hosts for both services"
+  ],
+  "injectedFailure": "Stop Provider Services; Marketplace keeps browsing.",
+  "expectedBehaviour": [
+    "search and directory served from the read model (stale, marked)",
+    "booking and quote show 'unavailable, retry' (honest unavailable state)",
+    "growth, content, reviews keep working",
+    "recover and reconcile clean; no false confirmations or duplicate writes"
+  ],
+  "evidenceArtifact": "_docs/separation-drills/evidence/G07-<utc>.json (produced only by a real TEST run of the runner; no mock-only evidence counts)",
+  "cleanup": [
+    "restart Provider Services; run reconciliation; record artifact"
+  ],
+  "sourceGate": "Clinic launch-gates/launch-manifest.json (read-only; G06-G13 all BLOCKED/NOT_RUN, evidence null at 2026-12-19)"
+}

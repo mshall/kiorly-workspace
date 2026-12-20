@@ -1,0 +1,164 @@
+{
+  "section": "S20",
+  "worker": "W343",
+  "sectionTitle": "ARCHITECTURE AND UNIT COST",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S20-R001",
+      "gap": "No current-state architecture diagram from runtime evidence: baseline §1.12/§2 mermaid is OBSERVED-CONFIG/DOCUMENTED; 19 Dec additions (V5-E cost sheet, migration-hub HANDOVER_MH_PARENT gate table, passport V3 hosted evidence, CI/CD inventory) are feature docs/inventories, not an estate diagram whose nodes/edges trace to runtime evidence."
+    },
+    {
+      "id": "S20-R002",
+      "gap": "Proposed-state diagram remains PROPOSED from config/docs (baseline §3.1); no new merged runtime-evidence baseline or owner-adopted target diagram; D-41 approval is policy direction with tasks pending."
+    },
+    {
+      "id": "S20-R003",
+      "gap": "Marketplace entry surface still not diagrammed from runtime evidence; 19 Dec V5-E/V5-C/V6-B provider-domain work is feature code (flags OFF); patient mobile not store-built; path through shared APIs not runtime-verified."
+    },
+    {
+      "id": "S20-R004",
+      "gap": "Business entry-surface path through shared APIs not diagrammed from runtime evidence; new marketplace V6/V7 feature PRs are code + unit tests, no runtime topology."
+    },
+    {
+      "id": "S20-R005",
+      "gap": "Mobile entry surface lacks runtime-verified diagram: V3 g6 hosted probes cover build-id/health/anonymous 401/403/security headers only (asset association BLOCKED); no signed store build or runtime topology diagram."
+    },
+    {
+      "id": "S20-R006",
+      "gap": "Admin/Control Center entry-surface diagram absent; new D-72/D-73 Control Center modules and regenerated route inventories are code-derived feature/registry changes, not a runtime-verified diagram."
+    },
+    {
+      "id": "S20-R007",
+      "gap": "Shared APIs layer diagram matching runtime route inventory absent: new OpenAPI/route inventories (V5-E, V6-C, D-72/D-73) are code-derived admin routes only; runtime route inventory not read; no diagram."
+    },
+    {
+      "id": "S20-R008",
+      "gap": "Identity/access diagram still config/code-derived: new clinic D-45-D-53 auth code is authorization logic, not a runtime topology diagram; production IdP undecided."
+    },
+    {
+      "id": "S20-R009",
+      "gap": "Business modules layer diagram not runtime-verified; new clinic/marketplace feature PRs (MFA, export control, support masking, provider sites) are code gaps/features only; marketplace-to-Clinic usage unverified."
+    },
+    {
+      "id": "S20-R010",
+      "gap": "Marketplace domain diagram not runtime-verified; 19 Dec marketplace merges (provider sites/entitlements, support, growth metrics, flags, diagnostics) are code/contracts, not a runtime topology diagram."
+    },
+    {
+      "id": "S20-R011",
+      "gap": "Financial domains diagram not runtime-verified; new D-61 credit ledger, D-62 fee/tax kernel and V5-E cost engine are modules/models, not a runtime topology diagram; Pay remains flag-gated, Gate D open."
+    },
+    {
+      "id": "S20-R012",
+      "gap": "Shared capabilities layer diagram not runtime-verified; new D-34/D-37 flag code and active-usage/customer-health definitions are product modules; no runtime-hop evidence for shared engines."
+    },
+    {
+      "id": "S20-R013",
+      "gap": "Persistence/events layer diagram not runtime-verified; migration-hub PR #10 adds a file journal + transactional outbox in code/tests only (single-node, FIXTURE_TESTED), no datastore/queue/outbox relationship diagram and no runtime broker probe."
+    },
+    {
+      "id": "S20-R014",
+      "gap": "Regional deployment topology diagram absent: no new merged regional topology artifact (V5-E/migration-hub are AWS TEST only; V3 hosted evidence is a probe table); Egypt/Huawei production plan-only, no failover designed."
+    },
+    {
+      "id": "S20-R016",
+      "gap": "Repositories/packages inventory with accountable owner still missing: baseline §1.10 owners UNKNOWN; clinic `_docs/ci-cd/inventory-2026-12-19.json` lists 22 kiorly-* repos with name/branch/visibility/pushedAt only (no owner field); D-42 ownership register is an approved policy direction with tasks pending."
+    },
+    {
+      "id": "S20-R018",
+      "gap": "Every cache with purpose and owner not inventoried: baseline §1.6 no dedicated cache; new 19 Dec PRs add no cache inventory; in-memory caches (e.g. marketplace familyHubCache) uninventoried with no owner."
+    },
+    {
+      "id": "S20-R019",
+      "gap": "Every queue/topic with purpose and owner still missing: baseline §1.7 plus migration-hub PR #10 transactional outbox/file journal add queue-like mechanisms in code only, no purpose/owner per queue/topic and retry configs not all verified."
+    },
+    {
+      "id": "S20-R020",
+      "gap": "Secret stores/keys inventory with owner still missing: baseline §1.8 names locations only; D-42 names only interim founder/engineering owner and future security-owner placeholders; no per-key/store owner register published; live secret names not read."
+    },
+    {
+      "id": "S20-R021",
+      "gap": "Backups/snapshots inventory still lacks owner per backup/snapshot; new D-40 DR objectives and D-41 policy direction are approved planning/policy only, with drill plan tasks pending; restore evidence remains local synthetic, no hosted restore."
+    },
+    {
+      "id": "S20-R023",
+      "gap": "No on-call rota or named owner per item/service: D-42 (19 Dec) approves interim accountable founder/engineering owner Mohamed Shall and ROLE PLACEHOLDER entries for future on-call/infra/security/database/financial owners, but the ownership register is a pending backlog task; payment SNS topic still 0 subscribers."
+    },
+    {
+      "id": "S20-R025",
+      "gap": "No measured chatty-call analysis: D-73 support workload measures ticket counts/reopen/resolution; D-65 active-usage counts completed business events; V3 hosted evidence has no call-count traces; no OTel/tracing/proxy measured call counts; baseline S1-S6 remain HYPOTHESIS."
+    },
+    {
+      "id": "S20-R036",
+      "gap": "No scope-review/diff record verifying an incremental-compatible plan: 19 Dec directive backlog is a planning backlog explicitly 'not evidence' and names tasks; no diff/scope review artefact exists."
+    },
+    {
+      "id": "S20-R038",
+      "gap": "No previous-version schema compatibility test across closure scope: migration-hub PR #10 adds no schema migration (file journal; Postgres additive migration is future work), new marketplace migrations are additive feature tables; no N-1 compatibility test or destructive-migration audit for all products."
+    },
+    {
+      "id": "S20-R044",
+      "gap": "Stateless replicas not met: migration-hub PR #10 proves a kill -9 restart recovers from a single-node local file journal (required local state; CAS/lease fencing; FIXTURE_TESTED), not stateless replicas or any-replica requests; single Postgres, platform-jobs replica 1 and host-local vault unchanged."
+    },
+    {
+      "id": "S20-R051",
+      "gap": "No baseline/after latency pair for a defined workload with stated conditions: clinic `_docs/ci-cd/baseline-30d-2026-12-19.json` measures CI run durations only; assistant metrics expose p95LatencyMs per period without baseline/after; V3 hosted evidence has no latency; local lab results are not a baseline+after pair."
+    },
+    {
+      "id": "S20-R052",
+      "gap": "No baseline/after error-rate measurement on same workload/conditions: CI/CD 30d baseline records Actions run conclusions/duration, not a workload error rate; V3 hosted probe table has PASS/BLOCKED not error rates; local lab 0%/31.4% failures are not an after pair."
+    },
+    {
+      "id": "S20-R053",
+      "gap": "No baseline/after cost pair labelled invoice vs model: D-39 cost-allocation policy direction approved (tasks pending, not evidence); V5-E cost-engine scenarios use a VERIFIED/ASSUMPTION/UNKNOWN price book (20 scenarios, founder example), not an invoice/model baseline+after measurement; D-38 billing access documentation not published."
+    },
+    {
+      "id": "S20-R054",
+      "gap": "No compute cost allocated per active/paying institution from available cost sources: V5-E cost-engine (provider-entitlements/cost-engine.ts, flag OFF) models provider-site fees and perProvider=total/providers from a price book (no source total, no reconciliation); control-center-cost-allocation allocate()/allocateMany() remains unwired (only its own module/spec/migration reference it); D-65 active-usage defines active institutions but no cost allocation consumes it."
+    },
+    {
+      "id": "S20-R055",
+      "gap": "No database cost allocated per active/paying institution or source total: no new DB cost source, cost-engine has no database line, allocation helper generic/unwired; D-39 tasks pending."
+    },
+    {
+      "id": "S20-R056",
+      "gap": "No storage cost allocated per active/paying institution or source total: V5-E cost-engine has no storage fee line and is a model; no storage invoice/source total; COST_SHEET marks storage not allocated; D-39 tasks pending."
+    },
+    {
+      "id": "S20-R057",
+      "gap": "No message cost allocated per active/paying institution or source total: baseline records messaging mock/no invoices; no new message-cost source or allocation; D-39 tasks pending."
+    },
+    {
+      "id": "S20-R058",
+      "gap": "No support cost allocated per active/paying institution or source total: V5-E cost-engine computes support as adopters x ASSUMPTION minutes x ASSUMPTION hourly rate (model, not allocated from source total); D-73 support workload measures ticket counts/capacity evidence required, not costs; D-39 tasks pending."
+    },
+    {
+      "id": "S20-R059",
+      "gap": "No backup cost allocated per active/paying institution or source total: baseline records no backup actuals; D-40 DR objectives and D-41 policy direction are planning/policy only; no new backup cost artifact."
+    },
+    {
+      "id": "S20-R060",
+      "gap": "No shared-overhead allocation rule/driver applied or source total: D-39 approves explicit unallocated category, measured drivers and >=95% attributable target as policy direction with tasks pending; no allocation computation/fixtures published; helper remains generic/unwired."
+    },
+    {
+      "id": "S20-R061",
+      "gap": "No per-booking cost derived from allocated costs: acquisition-core cost_per_first_booking and assistant costPerBookingMinor divide directly attributable cost by bookings (assistant masked k<10), V5-E cost-engine perCustomerEconomics is per provider-site custom-domain subscriber marginal (support/tenant/registration only), none derived from allocated costs with documented reproducible denominator."
+    },
+    {
+      "id": "S20-R062",
+      "gap": "No per-transaction unit cost derived from allocated costs with documented formula/denominator: D-62 fee/tax kernel configures fees (not yet called by any live path), no cost source or transaction unit-cost artifact; Gate D open."
+    },
+    {
+      "id": "S20-R063",
+      "gap": "No per-migration unit cost: Migration Hub PR #10 adds durable job journal/fencing/rehearsal only; switch-program estimateSwitchCost/estimateCompatibilityAndCost (since 15 Dec) is a heuristic quotation by branch/records (FIXTURE_TESTED, fixedPrice false), not derived from allocated costs or a documented per-migration denominator."
+    },
+    {
+      "id": "S20-R064",
+      "gap": "No cost-total reconciliation to actual available cost sources: pure allocate()/reconcile()/allocateMany() remains unwired on synthetic inputs with exact equality and problem codes only; V5-E cost-engine scenario totals are not reconciled to a source; D-38/D-39 tasks pending and no actual source totals exist."
+    },
+    {
+      "id": "S20-R069",
+      "gap": "Migration costs still not estimated in the option comparison: baseline §5.5 'Not estimated'; switch-program quotation is a standalone heuristic estimate (not an option comparison integrating migration costs across options); no new option-comparison artifact adds labelled migration-cost assumptions."
+    }
+  ]
+}

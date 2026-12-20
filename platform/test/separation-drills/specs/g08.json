@@ -1,0 +1,24 @@
+{
+  "gate": "G08",
+  "title": "Kiorly Switch / Migration Hub independent of Marketplace (Clinic down)",
+  "owner": "separation QA (DeepSeek DS-1 harness)",
+  "environment": "AWS TEST only; synthetic data only; never the live pilot or production",
+  "status": "BLOCKED",
+  "blocker": "Migration Hub independent run is not evidenced on AWS TEST here: the Hub e2e with Clinic stopped has not been run, and the Hub/Clinic TEST environment is not in this harness's control. Specification only until the TEST run is authorised and scheduled.",
+  "precondition": [
+    "AWS TEST only; synthetic data only",
+    "Kiorly Switch / Migration Hub reachable on TEST",
+    "a second product (Pharmacy) migration job available"
+  ],
+  "injectedFailure": "Stop Clinic; run a complete independent Pharmacy Switch and another product migration.",
+  "expectedBehaviour": [
+    "Pharmacy Switch completes with Clinic down",
+    "Hub is the only writer of jobs, stages and checkpoints",
+    "no Clinic dependency; no second job writer"
+  ],
+  "evidenceArtifact": "_docs/separation-drills/evidence/G08-<utc>.json (produced only by a real TEST run of the runner; no mock-only evidence counts)",
+  "cleanup": [
+    "restart Clinic; verify job records; record artifact"
+  ],
+  "sourceGate": "Clinic launch-gates/launch-manifest.json (read-only; G06-G13 all BLOCKED/NOT_RUN, evidence null at 2026-12-19)"
+}

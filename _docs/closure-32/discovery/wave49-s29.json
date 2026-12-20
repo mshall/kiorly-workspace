@@ -1,0 +1,36 @@
+{
+  "section": "S29",
+  "worker": "W356",
+  "sectionTitle": "STOP AND DEFER RULES",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S29-R015",
+      "gap": "Register v1.0 §4 records the freeze rule only; its compliance note says it cannot prove no stream started/funded/shipped speculative work, and no cross-stream audit or enforcement evidence merged since the prior pass (founder directive 19 Dec D-74/D-86 is backlog/approval only, not an audit)."
+    },
+    {
+      "id": "S29-R016",
+      "gap": "Register §4 states the preservation rule; no assignment-wide regression/preservation check showing existing approved functionality and data intact across the assignment is merged; the new Clinic (D-50/D-45-46/D-47/D-48/D-51/D-52/D-53) and Marketplace (D-65/D-69/D-71/D-72/D-73) commits are feature/fix work with no such evidence."
+    },
+    {
+      "id": "S29-R017",
+      "gap": "Still static-rule only: register §4 states other agents are not terminated/cancelled/deactivated and the docs passes took no such action; no independent assignment-wide verification or audit evidence merged since the prior pass."
+    },
+    {
+      "id": "S29-R018",
+      "gap": "Still static-rule only: register §4 states existing products are not removed or decommissioned; no independent assignment-wide verification that no product was removed/decommissioned merged; new commits add none."
+    },
+    {
+      "id": "S29-R026",
+      "gap": "No documented simplification check merged; register §6 status remains NOT COMPLETED and S04-R008 top-20 critical-task list is still MISSING (S04 baseline unchanged); D-76 simplification-check template exists only as a 19 Dec founder-directive backlog task, not implemented code/tests."
+    },
+    {
+      "id": "S29-R027",
+      "gap": "No accessibility-alternatives inventory or documented simplification check merged; register §6 status remains NOT COMPLETED and accessibility evidence is still partial (no WCAG 2.2 AA manual result in S04); D-76 backlog is plan only."
+    },
+    {
+      "id": "S29-R028",
+      "gap": "No contractual-entitlement-to-simplification mapping or documented simplification check merged; register §6 status remains NOT COMPLETED (plan entitlements not mapped to simplifications, S23); D-76 backlog is plan only."
+    }
+  ]
+}
