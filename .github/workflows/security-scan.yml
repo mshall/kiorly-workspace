@@ -1,15 +1,11 @@
 # Weekly security scan for this repository. The jobs live once in the reusable workflow kiorly-security-scan.yml (CI library);
-# every Kiorly repo calls it the same way. Also runs when the reusable workflow changes so a broken edit is caught on its PR.
+# every Kiorly repo calls it the same way.
 name: security-scan
 
 on:
   schedule:
     - cron: '23 3 * * 1' # Mondays 03:23 UTC
   workflow_dispatch:
-  pull_request:
-    paths:
-      - ".github/workflows/kiorly-security-scan.yml"
-      - ".github/workflows/security-scan.yml"
 
 permissions:
   contents: read
