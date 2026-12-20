@@ -6,7 +6,7 @@ description: Duplicate-code gate against a committed baseline (caps only, allowl
 
 inputs:
   baseline:
-    description: Baseline JSON (caps and allowlist, no paths for other repos). Missing file = report-only.
+    description: "Baseline JSON (caps and allowlist, no paths for other repos). Missing file means report-only."
     required: false
     default: ".dup-watch.baseline.json"
   threshold:
@@ -18,7 +18,7 @@ inputs:
     required: false
     default: "2"
   name:
-    description: Repo name used in the report (default: the checkout folder name)
+    description: "Repo name used in the report (default is the checkout folder name)"
     required: false
     default: ""
   reference:
