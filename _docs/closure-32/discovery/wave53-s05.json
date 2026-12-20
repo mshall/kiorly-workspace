@@ -1,0 +1,212 @@
+{
+  "section": "S05",
+  "worker": "W372",
+  "sectionTitle": "CLINIC OPERATIONS AND PRACTITIONER COMPENSATION",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S05-R001",
+      "gap": "No linked-state appointment record or state-history query: Appointment keeps status/queue timestamps but no per-transition actor history, and patient-360 timeline returns only encounters/documents/operations/invoices; no S05-domain clinic file changed since wave47 (cca337fa -> d190b3e5)."
+    },
+    {
+      "id": "S05-R002",
+      "gap": "WALK_IN is only a BookingSource label on a pre-created Appointment (K1 races a WALK_IN booking for a slot); no walk-in registration path without a prior appointment and no fixture walking a walk-in through the full chain to follow-up."
+    },
+    {
+      "id": "S05-R003",
+      "gap": "front-desk checkIn still rejects only CANCELLED/COMPLETED (NO_SHOW not rejected; front-desk.service.ts:90) and stores no actor; appointments.updateStatus can set CHECKED_IN without the cancelled guard; tests cover idempotent replay and ticket uniqueness only."
+    },
+    {
+      "id": "S05-R004",
+      "gap": "waiting also advances via markCalled (CALLED), markSkipped (SKIPPED) and check-in revert, not only room assignment/cancellation, and no test enforces that constraint."
+    },
+    {
+      "id": "S05-R005",
+      "gap": "room is auto-picked at encounter start as a free-text roomLabel (configured label, not a room id/table); conflicts are avoided by choosing another free label rather than rejected, with no lock/unique constraint or concurrent double-assignment test."
+    },
+    {
+      "id": "S05-R006",
+      "gap": "EncounterStatus is DRAFT/FINALIZED/AMENDED only (schema.prisma:72-76; no encounter-in-progress state); clinician is set at create and no service documented during it is linked."
+    },
+    {
+      "id": "S05-R007",
+      "gap": "no encounter service-line record: invoices take free-text lines via CreateInvoiceDto (purpose, amountPaid only) and e29 asserts the invoice is a printout posting no revenue; services documented during an encounter do not flow into invoice totals without re-entry."
+    },
+    {
+      "id": "S05-R008",
+      "gap": "Invoice is created linked to an encounter with persisted lines/totals, but Invoice has no status column and invoice-lifecycle status/balance is SHADOW-derived only (flag clinic.invoice_lifecycle launch-locked OFF, nothing written); no persisted state transitions."
+    },
+    {
+      "id": "S05-R009",
+      "gap": "billing.recordPayment attaches BillingPayment.invoiceId but posts no RevenueEntry rows and RevenueEntry has no invoiceId (schema checked); no test shows a partial invoice payment reducing outstanding with invoice-linked ledger postings (K1 partial covers the VISIT RevenueEntry only)."
+    },
+    {
+      "id": "S05-R010",
+      "gap": "only Encounter.followUpWeeks/followUpDueAt/followUpStatus=PENDING_BOOKING are set on finalize; no follow-up appointment creation linked to the prior encounter/invoice with scheduled state, due date and owner; recall-queue only orders supplied approved items."
+    },
+    {
+      "id": "S05-R011",
+      "gap": "no two-hour clinician delay flow or bulk reschedule/reassign/notify-all action in API or web (grep finds only a wait-estimate input clinicianDelayMinutes); ops-depth/worklist.core.ts is a generic pure preview/apply core, not delay-specific or wired."
+    },
+    {
+      "id": "S05-R012",
+      "gap": "no delayed bulk-move/capacity-protection flow; closest is the per-clinician slot-conflict guard (SLOT_CONFLICT, E13/K1) and marketplace slot capacity; no configured-capacity enforcement for bulk moves."
+    },
+    {
+      "id": "S05-R013",
+      "gap": "cancellation-triggered waitlist autofill with offer/accept/expire tracking and DB-protected no-double-booking is implemented and green (FS-03), but no delay-triggered slot release/refill exists and waitlist-recovery.core.ts is referenced only by its node test (not wired)."
+    },
+    {
+      "id": "S05-R014",
+      "gap": "no staff delay-notice preview limited to consented recipients/channels and no per-recipient send record for delay notices; generic messaging consent/outbox exists; D-15 data-use matrix (f6e28791) is a pure register wired only into acquisition-invite consent (patients/acquisition-invite.controller.ts:45), not a notice preview."
+    },
+    {
+      "id": "S05-R015",
+      "gap": "no clinic family booking/group flow creating a distinct patient record per member under one family/booking group with separate appointments/invoices/clinical records; marketplace V7-D family hub (flag launch-locked OFF) resolves VIEW/BOOK/PAY/RESHARE over existing Dependant/CareFamilyGrant rows and creates no patient records; only a family-hub-public.ts re-export changed since wave47."
+    },
+    {
+      "id": "S05-R017",
+      "gap": "no substitute-clinician assignment to existing appointments, schedule display or notification, and no compensation attribution to the actual treating clinician; only LOCUM employmentType exists (no substitute greps in clinic src)."
+    },
+    {
+      "id": "S05-R018",
+      "gap": "Encounter.clinicianId is set at create and the update DTO/service offers no reassignment (no reassign/change-clinician path in clinic src); attribution is by encounter clinician only; no mid-visit change/attribution split or audit."
+    },
+    {
+      "id": "S05-R019",
+      "gap": "findSchedulingConflicts detects clinician overlaps tenant-wide across branches and confirmOverlap/allowDoubleBook are booleans with no recorded reason; same-patient overlaps are still not checked and no cross-branch test exists; appointments.service.ts unchanged since wave47."
+    },
+    {
+      "id": "S05-R021",
+      "gap": "FOLLOW_UP_VISIT appears only in Kiorly platform commission decisions and recall-queue orders approved follow-ups; no per-problem free window, zero-price rule, originating-visit link or boundary date/time test (no FREE_FOLLOW/freeFollowUp in clinic src)."
+    },
+    {
+      "id": "S05-R022",
+      "gap": "billing.resolvePrice returns effective-dated list or payer-company CONTRACT price (e24: contract 300 beats list 400), but no patient agreement/reference is shown on the bill, no snapshot/test proves a later list-price change cannot overwrite an agreed price, and no agreed-price fixture exists."
+    },
+    {
+      "id": "S05-R023",
+      "gap": "only the discountNeedsManagerApproval predicate (>15%, qa02 node test) and generic enterprise approval primitives exist; invoice creation has no discount workflow, no hold/reject of an unauthorized invoice discount and no attempt audit (discountNeedsApproval is only selected in the FI adapter); D-56 remains docs-only policy direction."
+    },
+    {
+      "id": "S05-R024",
+      "gap": "partial split collection is asserted against a VISIT RevenueEntry balance (K1: 500 billed, 400.75 paid, 99.25 outstanding); invoice-linked billing.recordPayment posts no ledger entries and invoice PART_PAID is only SHADOW-derived; no partial invoice payment + open status + balanced-ledger fixture."
+    },
+    {
+      "id": "S05-R026",
+      "gap": "no authorized branch handover/transfer flow for patient/visit/record with sender, receiver, scope, timestamp and unauthorized-denial tests; D-47 default-denies the unwired SHARE_WITH_OTHER_CLINICS record-share scope and states no real cross-clinic flow is built."
+    },
+    {
+      "id": "S05-R027",
+      "gap": "offline drafts cover provisional patient registration only (flag patients.offline_drafts); no clinic-wide safe offline policy or preservation/recovery for check-in, collection or encounter edits; the D-54 bounded-offline queue work is not merged in clinic/marketplace origin/main (no offline-queue change since cca337fa/31b3c9e6), and no offline files changed in the new commits."
+    },
+    {
+      "id": "S05-R028",
+      "gap": "only Rx safety override (safetyOverrideReason + RX_SAFETY_OVERRIDE audit) persists a reason; schedule confirmOverlap is a boolean with no reason and no financial discount/price override path stores one."
+    },
+    {
+      "id": "S05-R029",
+      "gap": "AuditLog stores actorId (nullable) but no role; the Rx override audit passes a nullable actor and does not reject an unidentified actor; no financial/schedule override audit with role; new D-15/acquisition changes add no override audit."
+    },
+    {
+      "id": "S05-R030",
+      "gap": "only the nurse private-duty ShiftBooking.handoverNote/handoverToNurseId read-back exists (nurse/shift.service.ts); no front-desk/clinic shift handover record with outgoing/incoming staff, open items/notes and acknowledgement of pending items."
+    },
+    {
+      "id": "S05-R031",
+      "gap": "ops-depth/recovery-queue.core.ts and waitlist-recovery.core.ts are pure/node-tested and not exposed by ops-depth.controller.ts (routes checked: daily-close, adjustments, terminal-dispatch, migration, recovery dashboard/ingest, referrals, fixtures); the wired recovery dashboard is provider revenue recovery, not appointment re-planning with capacity/consent/once-only audit."
+    },
+    {
+      "id": "S05-R032",
+      "gap": "ops-depth/exceptions-inbox.core.ts (+ node test) is exported only from ops-depth/index.ts and ops-depth.controller.ts exposes no inbox routes; no runtime exception inbox or resolve/history surface; D-48 support-ticket masking is a support-admin surface."
+    },
+    {
+      "id": "S05-R033",
+      "gap": "only the pure ops-depth/radiology-resource-lock.core.ts exists for radiology; no room/clinician/equipment resource calendar model/view or overlap-checked booking flow; the new marketplace provider-site-clinic adapter keeps the Clinic booking system as the authority for slots and adds no resource calendar."
+    },
+    {
+      "id": "S05-R034",
+      "gap": "CommissionRule has no version/effectiveFrom fields (schema.prisma:4774-4799) and no edit path (create/deactivate only); drafts recompute from current active rules and the pure practitioner-compensation core has no versioning, effective dating or persistence."
+    },
+    {
+      "id": "S05-R035",
+      "gap": "salary exists only as baseSalaryMinor in the pure, unwired enterprise/practitioner-compensation.core.ts (+ node test; referenced only by enterprise/index.ts and its test); no persistence, payroll service or integration and revenue-share RULE_TYPES has no salary type."
+    },
+    {
+      "id": "S05-R036",
+      "gap": "revenue-share FIXED_PER_VISIT pays per visit only when net collection is positive (revenue-share-engine.ts:105-136) and is unversioned; no persisted fixed per-service or per-period rule independent of collection and no hand-calculated fixture beyond the unwired core."
+    },
+    {
+      "id": "S05-R038",
+      "gap": "mix math exists only in the pure unwired computePeriodCompensation (baseSalary + flat rate/tiers; node test 500000 + 50000 = 550000); no service or persistence calls it and revenue-share has no salary component."
+    },
+    {
+      "id": "S05-R039",
+      "gap": "marginal tier math exists only in the pure unwired variableCompensationMinor (node test 50000->10000, 150000->35000); no persisted/configured tiered rule and no service wiring to any statement or payout."
+    },
+    {
+      "id": "S05-R040",
+      "gap": "revenue-share supports clinician/clinic/appointmentType/revenueCategory/payerKey matchers with deterministic precedence, but there is no branch exception fixture, CommissionRule.serviceCatalogItemId is not applied by rules() (no reference in revenue-share src), and rules have no versioning/effective dates."
+    },
+    {
+      "id": "S05-R042",
+      "gap": "refunds are only negative POSTED RevenueEntry rows included in collected net; there is no configurable same/future-period refund policy, no payout-period correction logic and no fixture verifying net payable after a refund rule."
+    },
+    {
+      "id": "S05-R043",
+      "gap": "no practitioner-statement dispute path or disputed-line exclusion/hold (no dispute reference in revenue-share or web revenue features); the existing kiorly commission-dispute code concerns Kiorly's platform commission, not a practitioner's share lines."
+    },
+    {
+      "id": "S05-R046",
+      "gap": "dashboard.moneyPosition returns {currency,billed,collected,outstanding,refunded,netCollected,balanced,entryCount} with billed=collected+outstanding and branch/period filters, but 'expected' is not a field, there is no drill-down endpoint and totals reconcile to RevenueEntry rather than invoice and payment data."
+    },
+    {
+      "id": "S05-R047",
+      "gap": "no expected-minus-collected difference view: moneyPosition exposes billed/collected/outstanding (outstanding = billed - collected) and K1 checks the four ledger numbers, but there is no expected-vs-collected breakdown/drill-down or fixture."
+    },
+    {
+      "id": "S05-R048",
+      "gap": "no owner discount report: InvoiceLine carries discountPercent/discountNeedsApproval with no actor or authorization context, and the FI adapter only emits DISCOUNT metrics for command-center rules (DISCOUNT_EXCESS); no view summing discounts granted with actor tying to invoice discount lines; D-56 docs-only."
+    },
+    {
+      "id": "S05-R049",
+      "gap": "no owner view of voided transactions: compliance/void-revenue-adjustments.ts sets RevenueStatus.VOID and zeroes gross/net with no reason/actor on the row, and moneyPosition excludes VOID rows without listing amount/reason/actor."
+    },
+    {
+      "id": "S05-R050",
+      "gap": "no owner price-edit report with before/after values and actor tied to audit; closest are plan price-indexation/plan.price.published audit rows and e24's recorded clinic service-price divergence; nothing lists invoice/encounter price edits."
+    },
+    {
+      "id": "S05-R051",
+      "gap": "ReportsService.arAging ages open insurance ClaimLine amounts by invoice issueDate (node bucket tests; integration reconciles grandTotal 500 to open claim lines), not overdue invoice balances by due date; no due-date aging or open-invoice reconciliation; D-55 watermark only changed tenant-export artifact metadata."
+    },
+    {
+      "id": "S05-R052",
+      "gap": "ReportsService.operationsReport returns one aggregate utilisation (bookedMinutes/availableMinutes/percent) with availableMinutes = distinct clinicians x days x 480 min fallback labelled clinician_day_fallback; no per-practitioner/resource rows or configured-capacity basis."
+    },
+    {
+      "id": "S05-R053",
+      "gap": "branch P&L (ReportsService.profitLoss/branchPl) is revenue - expenses only (no compensation) and FI services() margin is invoiced - directCost only for services with directCost entered; neither reconciles revenue-costs/compensation nor drills branch->service/practitioner."
+    },
+    {
+      "id": "S05-R054",
+      "gap": "no split-payment-across-two-compensation-periods fixture: mn02 only excludes a next-month RevenueEntry and invoice payments (recordPayment) post no revenue rows for compensation; collected-portion-per-period reconciliation is absent."
+    },
+    {
+      "id": "S05-R055",
+      "gap": "no partial-refund-after-payout scenario: refunds are tested only before approval (node negative lines), PAYOUTS are recorded on PAID statements with no later-period correction entry, and paid statements are locked with no adjustment path."
+    },
+    {
+      "id": "S05-R056",
+      "gap": "RevenueShareService.reconciliation only ties period POSTED revenue rows to statements (mn02 'totals reconcile with revenue entries', balanced true) and E31 checks statement arithmetic; no practitioner-statement <-> invoice-line <-> ledger three-way reconciliation or unexplained-difference flag."
+    },
+    {
+      "id": "S05-R057",
+      "gap": "no hand-calculated independent statement/invoice/ledger fixture exists; mn02/e35/k1 use small implementation-derived expectations and e29 asserts invoices post no revenue; an independent three-way oracle is missing."
+    },
+    {
+      "id": "S05-R058",
+      "gap": "markPaid's conditional updateMany on status APPROVED pays once under parallel requests, but the duplicate throws STATEMENT_NOT_APPROVED (revenue-share.service.ts:301-310) rather than returning the original payment reference; there is no period/practitioner idempotency key and no duplicate-attempt audit."
+    }
+  ]
+}
