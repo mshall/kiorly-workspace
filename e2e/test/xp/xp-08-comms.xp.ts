@@ -8,7 +8,7 @@ import { KIOREX_API } from '../../src/env.js';
 import { XP } from '../../src/xp.js';
 
 /**
- * ADR-101 part F: the single communication layer across products (planned with the comms-architecture session, 2 Dec 2026). Contract @kiorex/contracts 1.28.0
+ * ADR-101 part F: the single communication layer across products (planned with the comms-architecture session, 2 Dec 2026). Contract @kiorly/contracts 1.28.0
  * (`/comms/v1/requests`, opt-outs, purposes, usage), client @kiorex/engines 0.9.0 commsClient. Simulated providers only; every comms flag stays OFF outside this private stack.
  * Until the hub ingress (ADR-101 part A) answers on the private Kiorex, every scenario is reported as SKIPPED (never as a pass): the probe below decides.
  * F7 and F8 run against the real hub ingress (kiorex-platform dc6fe692+, flag ON only on this private stack); F1-F6 and F9 stay SKIPPED until their parts are built.
