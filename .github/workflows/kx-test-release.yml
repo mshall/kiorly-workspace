@@ -84,3 +84,11 @@ jobs:
             done
           fi
           bash infra/tofu/deploy/scripts/gha-kx-test-release.sh "${args[@]}"
+
+      # Post-cutover smoke suite (replaces the single-URL curl for this path): prints a table, fails the job on any FAIL;
+      # UNVERIFIED rows name the missing prerequisite. Same job / required check name.
+      - name: Smoke suite (kx-test)
+        working-directory: workspace
+        run: |
+          set -euo pipefail
+          node scripts/kx-test-smoke.mjs --out kx-test-smoke.json
