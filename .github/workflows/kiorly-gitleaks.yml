@@ -34,6 +34,16 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Guard, a config that this gitleaks version would silently ignore
+        env:
+          CONFIG: ${{ inputs.config }}
+          PINNED: "8.21.2"
+        run: |
+          # gitleaks reads [[allowlists]] tables only from 8.25; older versions apply the legacy [allowlist] table and ignore the new one without a warning.
+          if [ -f "$CONFIG" ] && grep -q '^\[\[allowlists\]\]' "$CONFIG" && [ "$(printf '%s\n8.25.0\n' "$PINNED" | sort -V | head -1)" != "8.25.0" ]; then
+            echo "::error file=$CONFIG::[[allowlists]] needs gitleaks 8.25 or newer; the pinned scanner is $PINNED and would ignore it. Use the legacy [allowlist] table, or wait for the pinned version to move. Never widen an allowlist to pass."
+            exit 1
+          fi
       - name: Scan
         env:
           CONFIG: ${{ inputs.config }}
