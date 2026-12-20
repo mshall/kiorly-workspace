@@ -1503,17 +1503,19 @@
     "risk": "HIGH — patient safety, clinical documentation integrity and location-privacy exposure",
     "dependency": "S16 Passport identity and consent; S22 security, privacy and recovery; S04 UX; S19 feature flags; S26 engineering governance; S27 qualification scenarios",
     "owner": "lead",
-    "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic nursing/home-care data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Build packages\" and record observed behavior.",
     "acceptanceAssertion": "A home-care package for a synthetic patient stores visit/unit balances shown in patient view; balance changes when a delivered visit is recorded.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/provider-site-nursing/nursing-site.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave56-s10.md",
+    "pr": "412",
+    "sha": "9d0686a3ebccb3acedb51b855f55213dd605dad6",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve visit records and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Build packages\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged marketplace PR #412 V6-L Nursing adapter at 9d0686a3: a home-care package (NursingPackage, e.g. wound5: 5 visits for 120,000 EGP + 5 x 10,000 travel fee) is quoted as basis PACKAGE; the request stores visitsTotal=5 and the patient status view (NursingSiteService.viewOf -> reconcileOf) exposes remainingVisits and consumedVisits. Completing a visit sets consumed=true; reconcile() counts consumed sequences, visitsTotal-consumed remaining and valueConsumedMinor. Tests: 'counts a completed visit once: the same key, another key and a retry after refresh all leave one consumption' asserts patient status consumedVisits 1 / remainingVisits 2 after one completion on a 3-visit request; 'reconciles a package: two completed visits, the rest cancelled, the unused part refunded exactly once' drives a seeded 5-visit package with two completed visits and asserts reconcileRequest consumed 2 / remaining 3 / valueConsumedMinor 68,000 (2 x visitValue 34,000), then refund exactly once. Recorded CI on PR head baffc0c1: run 50540673846 all 19 checks success (api unit + 8 api-integration shards + ci-required). Residuals: the mid-package balance assertion is on the dispatcher reconcileRequest; the patient-view balance change assertion uses a 3-visit recurring request (same viewOf/reconcileOf code for PACKAGE and SERVICE); the module is an adapter library with no HTTP route/renderer wiring; unit tests use the in-memory testkit (prisma-store exists, no integration test); Clinic delivered-care-plan auto-consumption is unchanged; no deployed/hosted run. Next: expose the package balance in the portal UI and exercise on deployed TEST. MERGED is merged code+recorded merged-tree tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S10-R009",
@@ -1640,17 +1642,19 @@
     "risk": "HIGH — patient safety, clinical documentation integrity and location-privacy exposure",
     "dependency": "S16 Passport identity and consent; S22 security, privacy and recovery; S04 UX; S19 feature flags; S26 engineering governance; S27 qualification scenarios",
     "owner": "lead",
-    "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic nursing/home-care data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Build cancellation recovery\" and record observed behavior.",
     "acceptanceAssertion": "A cancelled synthetic visit enters a defined recovery state (reassign/notify/refund as applicable) with history persisted and no orphaned assignment.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/provider-site-nursing/nursing-site.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave56-s10.md",
+    "pr": "412",
+    "sha": "9d0686a3ebccb3acedb51b855f55213dd605dad6",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve visit records and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Build cancellation recovery\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged marketplace PR #412 V6-L Nursing adapter at 9d0686a3: a cancelled visit gets a defined recovery path. RESCHEDULE_VISIT (fulfillment) ends the visit CANCELLED with endKind PATIENT_CANCEL and consumed=false, updates preferredFrom/preferredTo, clears scheduleConfirmedAt and appends a RESCHEDULE_REQUESTED event; test 'moves a visit outside the cancellation window, frees the nurse and asks dispatch to assign again; inside the window it is refused' asserts assigned[0].state CANCELLED, new preferredFrom, consumedVisits 0, then dispatcher assign seq 1 + nurse accept succeed (no orphaned assignment) and a late reschedule is RESCHEDULE_TOO_LATE. CANCEL_VISIT follows published terms (late accepted cancel consumed=true, early cancel consumed=false; test 'treats a late cancel of an accepted visit as used under the published terms and an early cancel as free'). Whole-request cancel ends ASSIGNED/ACCEPTED visits CANCELLED + terminal request and refunds the unused paid value exactly once (package test: request CANCELLED, payment REFUNDED, refundedMinor 102,000, refundCalls 1 on replay; 'refunds a payment that arrives after the request was cancelled, exactly once'); replace claims the new nurse first and compensates the new visit to DISPATCH_CANCEL if releasing the old one fails. Residuals: no notification channel (V6-L doc: no HTTP/renderer wiring); reassignment after reschedule is dispatcher-driven, not automatic; history is the visit status/endKind plus RESCHEDULE_REQUESTED/REFUND/REPLACED events; no deployed TEST. Next: add notification/auto-reassignment and exercise on deployed TEST. MERGED only."
   },
   {
     "id": "S10-R014",
@@ -1667,17 +1671,19 @@
     "risk": "HIGH — patient safety, clinical documentation integrity and location-privacy exposure",
     "dependency": "S16 Passport identity and consent; S22 security, privacy and recovery; S04 UX; S19 feature flags; S26 engineering governance; S27 qualification scenarios",
     "owner": "lead",
-    "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic nursing/home-care data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Build replacement\" and record observed behavior.",
     "acceptanceAssertion": "Replacing a synthetic assigned nurse atomically transfers accountability to the eligible replacement, records handoff, and removes the original nurse ability to complete the visit.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/provider-site-nursing/nursing-site.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave56-s10.md",
+    "pr": "412",
+    "sha": "9d0686a3ebccb3acedb51b855f55213dd605dad6",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve visit records and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Build replacement\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged marketplace PR #412 V6-L Nursing adapter at 9d0686a3: replace() validates a closed REPLACE_REASONS code and HANDOVER_ITEMS checklist, re-checks the replacement with staffCanTake (credential/rank/district/leave/availability), claims the new visit FIRST via store.claimVisit(nv,{replacing:old.visitId}), then ends the old visit REPLACED (terminal, no longer holds time or sequence); the new VisitRecord stores handover {checklist, noteRef, fromStaffId} and a REPLACED event with reason; replace is idempotent by assignKey replace:<visitId>|<opKey>. Test 'replaces a nurse: new person checked and claimed first, old released after, handover recorded, patient told the nurse changed' asserts new visit staffId st-2 / status ASSIGNED / replacedFrom old / handover.fromStaffId st-1 and noteRef note-1, old visit status REPLACED, replay returns same visitId, patient view shows one PENDING_STAFF_ACCEPTANCE entry with staffChanged true, nurse-2 accepts and is shown as Hana, and exactly one ACCEPTED/ASSIGNED visit remains; 'keeps the original nurse when the replacement is busy, ineligible, or the same person' asserts the old visit stays ACCEPTED on STAFF_NOT_ELIGIBLE / SAME_STAFF / STAFF_CONFLICT / REASON_UNKNOWN / FORBIDDEN. Recorded CI run 50540673846 success. Residuals: the original nurse's inability to complete follows from the terminal REPLACED state and the new visit staffId (complete() only accepts ACCEPTED/STARTED and nurseVisit enforces staffId), but no test calls complete() as the old nurse after replace; handover is coded checklist + noteRef + fromStaffId only (no acknowledgement/receiver read); adapter library with no HTTP route/renderer wiring; no deployed TEST. Next: add the explicit negative old-nurse completion assertion and exercise on deployed TEST. MERGED only."
   },
   {
     "id": "S10-R015",
@@ -2005,17 +2011,19 @@
     "risk": "HIGH — patient safety, clinical documentation integrity and location-privacy exposure",
     "dependency": "S16 Passport identity and consent; S22 security, privacy and recovery; S04 UX; S19 feature flags; S26 engineering governance; S27 qualification scenarios",
     "owner": "lead",
-    "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic nursing/home-care data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Test expired credentials\" and record observed behavior.",
     "acceptanceAssertion": "An expired synthetic nurse credential blocks assignment for the relevant service with a clear reason and cannot be bypassed.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/provider-site-nursing/nursing-site.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave56-s10.md",
+    "pr": "412",
+    "sha": "9d0686a3ebccb3acedb51b855f55213dd605dad6",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve visit records and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Test expired credentials\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged marketplace PR #412 V6-L Nursing adapter at 9d0686a3: staffCanTake (apps/api/src/provider-site-nursing/nursing-site-core.ts:167-176) evaluates in order active -> credential.verified -> credential.validUntil >= visit endsAt (else CREDENTIAL_EXPIRED) -> credential rank -> district -> leave -> weekly availability; assign() and replace() both call it and refuse STAFF_NOT_ELIGIBLE with detail.reason before any claim (nothing stored), and resources()/availability excludes a staff member with a lapsed credential. Tests: 'checks credential, district, availability and leave on the server, first failing rule wins' asserts staffCanTake(validUntil 2027-01-04T08:10Z, visit ends 08:30Z) = {ok:false, code:CREDENTIAL_EXPIRED}; 'refuses to assign a staff member who cannot take the visit, and keeps the visit unassigned' asserts the assign refusal path returns detail.reason (CREDENTIAL_TOO_LOW) and stores zero visits; 'reports a paused service as no availability and a lapsed credential as unavailable' asserts the expired-credential staff yields {options:[], emptyReason:NO_AVAILABILITY}. Recorded CI run 50540673846 success. Residuals: no single service-level test calls assign()/replace() with an EXPIRED credential specifically (composed from the core rule test + the assign refusal test + the lapsed-credential availability test); the clear reason is nested under STAFF_NOT_ELIGIBLE/ADAPTER_FAILED detail.reason; adapter library with no HTTP route; no deployed TEST. Next: add the direct expired-credential assign/replace refusal test and exercise on deployed TEST. MERGED only."
   },
   {
     "id": "S10-R027",
@@ -2119,17 +2127,19 @@
     "risk": "HIGH — patient safety, clinical documentation integrity and location-privacy exposure",
     "dependency": "S16 Passport identity and consent; S22 security, privacy and recovery; S04 UX; S19 feature flags; S26 engineering governance; S27 qualification scenarios",
     "owner": "lead",
-    "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic nursing/home-care data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Test no-show\" and record observed behavior.",
     "acceptanceAssertion": "A synthetic no-show transitions the visit to its defined recovery state with notification/reassignment options and persisted history.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/provider-site-nursing/nursing-site.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave56-s10.md",
+    "pr": "412",
+    "sha": "9d0686a3ebccb3acedb51b855f55213dd605dad6",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve visit records and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Test no-show\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged marketplace PR #412 V6-L Nursing adapter at 9d0686a3: markMissed(kind STAFF_NO_SHOW) is dispatcher-only (assigned nurse call returns FORBIDDEN), transitions the ASSIGNED/ACCEPTED visit to MISSED with endKind STAFF_NO_SHOW and consumed=false, appends a MISSED event, and frees the sequence/time. Test 'handles a missed visit by cause: a staff no-show never uses a purchased visit and can be reassigned, a patient no-access follows the terms' asserts FORBIDDEN for the nurse, then {status MISSED, consumed false, endKind STAFF_NO_SHOW}, then dispatcher assign seq 1 to st-2 succeeds and nurse-2 accepts; the patient-side no-access direction is asserted in the same test (MISSED, consumed true) and in 'makes a patient no-access free when the provider terms say so'. Persisted history = visit status/endKind + MISSED event; patient view status shows the updated consumed/remaining counts. Recorded CI run 50540673846 success. Residuals: no notification channel and no automatic recovery queue (recovery is the dispatcher reassigning the freed sequence, or the request closing when the purchased visits are consumed); adapter library with no HTTP route/renderer wiring; no deployed TEST. Next: add notification and exercise the no-show path on deployed TEST. MERGED only."
   },
   {
     "id": "S10-R031",
@@ -2146,17 +2156,19 @@
     "risk": "HIGH — patient safety, clinical documentation integrity and location-privacy exposure",
     "dependency": "S16 Passport identity and consent; S22 security, privacy and recovery; S04 UX; S19 feature flags; S26 engineering governance; S27 qualification scenarios",
     "owner": "lead",
-    "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic nursing/home-care data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Test unavailable patient\" and record observed behavior.",
     "acceptanceAssertion": "When a synthetic patient is unavailable, the nurse records the outcome without completing unsupported care; status/payability follow the defined rule and history persists.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/provider-site-nursing/nursing-site.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave56-s10.md",
+    "pr": "412",
+    "sha": "9d0686a3ebccb3acedb51b855f55213dd605dad6",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve visit records and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Test unavailable patient\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged marketplace PR #412 V6-L Nursing adapter at 9d0686a3: markMissed(kind PATIENT_NO_ACCESS) is callable by the assigned nurse (and dispatcher); the visit moves to MISSED (never COMPLETED), endKind PATIENT_NO_ACCESS, consumed = provider.noShowConsumesVisit (published terms; closeIfDone closes the request when the purchase is exhausted), and a MISSED event is appended to history. Tests: 'handles a missed visit by cause: a staff no-show never uses a purchased visit and can be reassigned, a patient no-access follows the terms' has nurse-2 record PATIENT_NO_ACCESS -> {status MISSED, consumed true}, a further assign is REQUEST_CLOSED and patient status shows consumedVisits 1 / remainingVisits 0; 'makes a patient no-access free when the provider terms say so' has nurse-1 record PATIENT_NO_ACCESS with noShowConsumesVisit=false -> consumed false. Recorded CI run 50540673846 success. Residuals: no separate free-text outcome note (outcome is the coded endKind + event); adapter library with no HTTP route/renderer wiring; no deployed TEST. Next: surface the outcome in the staff worklist/portal and exercise on deployed TEST. MERGED only."
   },
   {
     "id": "S10-R032",
@@ -2259,17 +2271,19 @@
     "risk": "HIGH — patient safety, clinical documentation integrity and location-privacy exposure",
     "dependency": "S16 Passport identity and consent; S22 security, privacy and recovery; S04 UX; S19 feature flags; S26 engineering governance; S27 qualification scenarios",
     "owner": "lead",
-    "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic nursing/home-care data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Test duplicate sync\" and record observed behavior.",
     "acceptanceAssertion": "Submitting the same synthetic visit event twice from the mobile queue creates one persisted record and one payable event, returning the original result.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/provider-site-nursing/nursing-site.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave56-s10.md",
+    "pr": "412",
+    "sha": "9d0686a3ebccb3acedb51b855f55213dd605dad6",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve visit records and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Test duplicate sync\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged marketplace PR #412 V6-L Nursing adapter at 9d0686a3: completion is exactly-once per visit — complete() returns the stored visit with duplicate:true for a repeat with the same completionKey or a second key on a COMPLETED visit and consumes nothing more; completion from ACCEPTED records the lost start (STARTED then COMPLETED with the reported shift); late accept/start/decline replays are answered with the current visit via moveVisit/isStaleReplay. Test 'counts a completed visit once: the same key, another key and a retry after refresh all leave one consumption' asserts [a.duplicate,b.duplicate,c.duplicate] = [false,true,true], patient status consumedVisits 1 / remainingVisits 2, exactly one COMPLETED and one DUPLICATE_COMPLETION event, reconcile problems [] and shiftMinutes 30; 'moves visits forward only and answers a late replay with the visit as it is now' and 'records a completion whose start was lost, with the reported shift, and refuses implausible times' cover the queued/late replay. Recorded CI run 50540673846 success. Residuals: the 'mobile queue' is simulated by direct service calls / late replays (adapter library with no HTTP route or mobile client); the single payable event is the consumed visit on a prepaid request, not a revenue ledger row; no deployed TEST. Next: wire the phone queue through the AdapterGateway and exercise on deployed TEST. MERGED only."
   },
   {
     "id": "S10-R036",
@@ -2371,17 +2385,19 @@
     "risk": "HIGH — patient safety, clinical documentation integrity and location-privacy exposure",
     "dependency": "S16 Passport identity and consent; S22 security, privacy and recovery; S04 UX; S19 feature flags; S26 engineering governance; S27 qualification scenarios",
     "owner": "lead",
-    "repoPath": "TBD — locate owning module during repository discovery (path not assumed)",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "NOT_YET_RUN — planned: on isolated synthetic nursing/home-care data in approved TEST with fixed seed/clock and teardown by run ID, exercise \"Ensure only one payable event for each eligible service\" and record observed behavior.",
     "acceptanceAssertion": "For a synthetic eligible service with duplicate syncs, retries, reassignment or interruption, exactly one payable event exists and reconciles to the independent oracle.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/provider-site-nursing/nursing-site.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave56-s10.md",
+    "pr": "412",
+    "sha": "9d0686a3ebccb3acedb51b855f55213dd605dad6",
     "deployedBuild": "",
     "rollback": "Disable via TEST feature flag or revert the owning PR; reversible schema expansion only; preserve visit records and audit history.",
-    "result": "NOT_STARTED",
-    "nextAction": "Implement and verify \"Ensure only one payable event for each eligible service\"; attach test IDs and evidence before changing result state."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged marketplace PR #412 V6-L Nursing adapter at 9d0686a3: a delivered visit is counted once — complete() returns the stored visit for the same key, another key or a retry and consumes nothing more; completionKey is recorded and reconcile() flags DUPLICATE_CONSUMPTION, DUPLICATE_COMPLETION_KEY, COMPLETED_NOT_CONSUMED, SHIFT_MISSING and DUPLICATE_SHIFT. Tests: 'counts a completed visit once: the same key, another key and a retry after refresh all leave one consumption' asserts one consumption (status consumedVisits 1 / remainingVisits 2), one COMPLETED event, one DUPLICATE_COMPLETION event, reconcile problems [] and shiftMinutes 30; replacement keeps one ACCEPTED/ASSIGNED visit with the old REPLACED (not consumed) and a staff no-show is consumed=false before reassignment; 'records a completion whose start was lost...' gives COMPLETED / consumed true / shiftMinutes 35 once, and late accept/start/decline after completion return COMPLETED; 'flags reconciliation problems instead of hiding them' asserts duplicate consumption/completion and shift problems surface. Recorded CI run 50540673846 success. Residuals: the payable effect is prepaid visit consumption + valueConsumedMinor inside the request quote (one charge per request) — there is no separate revenue/payable-event ledger post, and the Clinic buildCompletedVisitBill path is still test-only; mid-visit interruption is modelled only as lost start + late replay, not a generic interruption; adapter library with no HTTP route; no deployed TEST. Next: add the payable-event ledger post and exercise on deployed TEST. MERGED only."
   },
   {
     "id": "S11-R001",
