@@ -1,0 +1,32 @@
+{
+  "section": "S01",
+  "worker": "W398",
+  "sectionTitle": "EXECUTIVE REALITY CHECK",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S01-R018",
+      "gap": "Still open: the only Section 01 inventory (S01_PRODUCT_INVENTORY_2026-12-17.md §1.2, unchanged since cb7e7398/PR #269) lists discovered editions with Evidence+Status only and a blanket owner statement; it self-declares the edition inventory incomplete (§7 gap 5: no authoritative edition registry; OrganizationEdition covers only Clinic) and has no per-entry owner column. No edition register merged at workspace origin/main e37b1809, clinic ab846a39 (enum OrganizationEdition still { CLINIC NURSE }) or marketplace c3cfe97e. Newer merged surfaces are not listed: marketplace provider-site adapters V6-E..L at c3cfe97e (apps/api/src/provider-site-{clinic,pharmacy,lab,nursing,dental,radiology}, flags OFF; cb1aacd8/7ccf0528/08251676/b52f086b/3c098046/ca6dda84) and the earlier My Website workspace (flag OFF) / provider domains. The merged D-86 backlog still lists S01-R018 as a candidate NOT_STARTED row."
+    },
+    {
+      "id": "S01-R019",
+      "gap": "Still open: §1.1 Class column uses ED for Nursing and composite labels ('P + shared contract' Pay, 'P (+ owns KVF)' Radiology, 'P + shared identity' Passport, 'P (standalone shared service)' Migration Hub, 'C (set of provider web SPAs)' Business web) outside the required four-way taxonomy and gives no one-line rationale per entry; §1.2 discovered editions are unclassified; §7 gap 9 says the mapping is not recorded. New merged marketplace apps/api/boundaries/classification.json at c3cfe97e classifies 109 apps/api/src modules into MARKETPLACE/PROVIDER/SHARED zones (with table-ownership.json and table-database-map.json using PLATFORM for 170 tables) — a service-boundary map of the marketplace monolith, not the Section 01 inventory entries and not the product/shared engine/channel/internal tool classes. Clinic ab846a39 launch-gates and D-15 data-use matrix add no surface classification. The merged D-86 backlog still lists S01-R019 as a candidate NOT_STARTED row."
+    },
+    {
+      "id": "S01-R020",
+      "gap": "Still open: the nine attributes are populated only for the 17 named entries in §1.1 (several by cross-reference such as 'Per product, see rows 6–10' / 'Same as row 1'), while §1.2 discovered editions carry only Evidence+Status (no customer/job/daily user/buyer/outcome/cost/alternatives/owner), and per-customer operating cost is UNKNOWN for most entries. New merged clinic Docs/D15_DATA_USE_MATRIX.md at ab846a39 (matrix 2026-12-19.1, M1–M16, commit f6e28791) maps data categories to permitted purposes/consent/retention/proposed roles/audit — a privacy data-use register, not customer, primary job, daily user, buyer, outcome, operating cost, alternatives, owner and measurable reason to exist per inventory entry. Marketplace separation docs (SERVICE_SEPARATION_DESIGN.md, SERVICE_SEPARATION_RUNTIME.md, DATA_SEPARATION_PLAN.md at c3cfe97e) classify modules/tables/zones only. The merged D-86 backlog still lists S01-R020 as a candidate NOT_STARTED row."
+    },
+    {
+      "id": "S01-R021",
+      "gap": "Still open: §2 lists duplicated capabilities (per-product messaging senders vs ADR-101 hub, E46 outbox copied in four repos, Health Twin consumer glue, shared-package version skew, registry drift) but names no canonical implementation candidate for each; §7 next action 6 still asks to confirm the outbox/sender cut-over and record one canonical owner per capability. New merged marketplace Docs/SERVICE_SEPARATION_DESIGN.md (310f2120), SERVICE_SEPARATION_RUNTIME.md, DATA_SEPARATION_PLAN.md and apps/api/boundaries/{classification,table-ownership,table-database-map}.json at c3cfe97e describe module coupling and zone/table ownership for the marketplace→provider-services split; they do not update the Section 01 duplicated-capability list and give no canonical implementation candidate per Section 01 duplicate. Workspace _docs/separation-products/READINESS.md (a6f522fe, at e37b1809) is a read-only separation readiness scan (flags/LKG/contracts/host literals; several items UNVERIFIED), not a canonical duplication register; _docs/separation-drills/README.md (9c8dd2b5) states all G06–G13 drills BLOCKED. The merged D-86 backlog still lists S01-R021 as a candidate NOT_STARTED row."
+    },
+    {
+      "id": "S01-R024",
+      "gap": "Still open: §4.2 ranks six candidates and §4.3 gives falsifiers only for ranks 1 Clinic, 2 Pharmacy and 3 Dental; ranks 4 Lab, 5 Radiology and 6 Nursing carry rationale only — no falsifiable hypothesis, success signal and disconfirming outcome per rank. Nothing merged since wave49 adds per-rank falsifiers. New merged clinic launch-gates/launch-manifest.json at ab846a39 (f74f36e5, generatedAtUtc 2026-12-19T17:10:00Z; G01–G20 release gates, mostly FAIL/NOT_RUN/BLOCKED) is a deployment-gate manifest, not a pilot ranking. Founder directive D-82 names a primary launch segment (small/medium private outpatient clinics in Egypt; secondary Dental/Pharmacy/Lab/Radiology/Nursing) but remains a policy direction, and the merged backlog still lists S01-R024 as a candidate NOT_STARTED row under D-82."
+    },
+    {
+      "id": "S01-R039",
+      "gap": "Still open: §6 gives one traced code-presence example per inventory entry but marks live access and regular use UNKNOWN for all 17 entries. New merged clinic launch-gates/launch-manifest.json at ab846a39 has G01/G02/G03/G05/G14/G16 FAIL, G04/G08–G12/G17 NOT_RUN, G06/G07/G13/G15/G18/G20 BLOCKED, G19 FAIL with a REAL_TEST record (deploy-path/spend audit only) and G20 FIXTURE; its README states 'Nothing here is DEPLOYED. Launch stays NO-GO' — no per-product live-access or regular-use trace. Workspace _docs/separation-drills/README.md at e37b1809 records all G06–G13 drills BLOCKED (ports 501, second service not deployed on TEST; 'no mock counts'). Marketplace D-65 active-usage.ts is unchanged since 6012d2e3 (versions/definitions plus labelled legacy proxies; no DB completion adapters and no measured regular-use data). Clinic hosted-v3.json / product-run.json are unchanged since cca337fa (unauthenticated Passport probes; product-run FIXTURE_TESTED synthetic local). No traced live-access + regular-use example per product is merged."
+    }
+  ]
+}

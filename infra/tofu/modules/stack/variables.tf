@@ -191,3 +191,24 @@ variable "api_host_aliases" {
     error_message = "api_host_aliases keys must not be deployed services and every value must be a deployed api service."
   }
 }
+
+variable "directory_rewrite_file" {
+  type    = string
+  default = ""
+}
+variable "spa_rewrite_file" {
+  type    = string
+  default = ""
+}
+
+variable "retired_services" {
+  type        = list(string)
+  default     = []
+  description = "Services whose legacy host is decommissioned: still valid as backend ids (api_host_aliases values, api_service header), but no distribution, DNS record or bucket is managed for them."
+}
+
+variable "extra_ci_site_buckets" {
+  type        = list(string)
+  default     = []
+  description = "Site buckets outside this stack that the CI role may still sync to (for example the retired site buckets until the deploy workflow stops using them, and the Kiorly marketplace bucket)."
+}

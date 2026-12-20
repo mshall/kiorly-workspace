@@ -1,0 +1,163 @@
+{
+  "section": "S19",
+  "worker": "W382",
+  "sectionTitle": "FEATURE FLAGS AND SAFETY",
+  "advances": [
+    {
+      "id": "S19-R029",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave55-s19.md",
+      "testIds": [
+        "apps/api/src/feature-flags/ff-lkg-cache.node.test.ts",
+        "apps/api/src/feature-flags/kiorly-flag-snapshot.service.ts",
+        "apps/api/src/feature-flags/feature-flags.service.ts"
+      ],
+      "pr": "366",
+      "sha": "10bfc2783c3a53a5282fd4256449df1aabdd23d0",
+      "repoPath": "mshall/kiorly-clinic",
+      "nextAction": "Owner review pending. Merged clinic PR #366 at 10bfc278: last-known-good flag cache hardening adds a declared staleness bound KIORLY_FLAGS_MAX_STALE_MS (default 24 h, 0 = unbounded), cache states UNMANAGED/COLD/FRESH/STALE/EXPIRED, cache metrics (servedStaleReads, consecutiveFailures, breakerOpen, launchLockedHeldOff, refreshOk/refreshFailed, maxStaleSeconds) and signature verification of the persisted cache. Test 'control-plane-down drill: cache serves, bound expires launch-locked only, recovery restores' (apps/api/src/feature-flags/ff-lkg-cache.node.test.ts) stubs the control plane with ECONNREFUSED: a 1 h old persisted snapshot is STALE and launch-locked clinic.enterprise_org and ordinary clinic.ops_depth_v4 still evaluate effective with servedStaleReads>0; a 25 h old cache beyond the 24 h bound is EXPIRED and launch-locked evaluates false while ordinary stays true; the bound is configurable; recovery refresh returns true -> FRESH, version 8, consecutiveFailures 0 and launch-locked effective true; the persisted tampered cache is ignored (COLD); 'the gate bit still comes from the snapshot' refuses a gate-unsatisfied snapshot; the poll breaker opens after 3 failures and closes on success. Docs _docs/service-separation/LKG_FLAG_CACHE_AND_MARKETPLACE_CALLS.md declare the bounded staleness and label the drill FIXTURE_TESTED (not DEPLOYED_TEST/VERIFIED_TEST). Residuals: offline drill with stubbed fetch/Prisma, Clinic service only (one consumer, not all nodes); no wrong-tenant stale-read probe (tenant scoping unchanged); within the default 24 h bound a short outage serves last-known values; no hosted TEST run. Next: run the control-plane-down drill on hosted AWS TEST with synthetic tenants and add a wrong-tenant stale-cache probe. MERGED = merged code + in-tree tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S19-R032",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave55-s19.md",
+      "testIds": [
+        "apps/api/src/feature-flags/ff-lkg-cache.node.test.ts",
+        "apps/api/src/feature-flags/kiorly-flag-snapshot.service.ts",
+        "apps/api/src/feature-flags/feature-flags.service.ts"
+      ],
+      "pr": "366",
+      "sha": "10bfc2783c3a53a5282fd4256449df1aabdd23d0",
+      "repoPath": "mshall/kiorly-clinic",
+      "nextAction": "Owner review pending. Merged clinic PR #366 at 10bfc278: Clinic last-known-good flag cache hardening with a synthetic control-plane-down outage drill. Test 'managed cold start with no snapshot and no cache: launch-locked stays OFF (not widened by the unmanaged unlock)' asserts a managed deployment cold-starts COLD with launchLockedHeldOff true, evaluate('t1', clinic.enterprise_org).effective false and isSpecialtyTemplateVisible false; 'control-plane-down drill: cache serves, bound expires launch-locked only, recovery restores' stubs fetch with ECONNREFUSED: the persisted snapshot keeps serving while STALE, beyond KIORLY_FLAGS_MAX_STALE_MS (default 24 h) the cache is EXPIRED so launch-locked/high-impact flags evaluate OFF while ordinary clinic.ops_depth_v4 keeps its last value and stays effective (the app still works), and recovery (refresh true, version 8) restores the launch-locked flag to effective true; a persisted cache failing signature verification is ignored as COLD with launch-locked OFF; the poll circuit breaker backs off after 3 failures and closes on success. Docs _docs/service-separation/LKG_FLAG_CACHE_AND_MARKETPLACE_CALLS.md document the states, bounded staleness and fail-closed defaults and label the control-plane-down drill FIXTURE_TESTED (offline, not run against live marketplace or kx-test). Residuals: high-impact/launch-locked flags are held OFF only once the cache is COLD or older than the declared bound (default 24 h; KIORLY_FLAGS_MAX_STALE_MS=0 disables the bound), so a shorter outage still serves last-known launch-locked values; offline stub drill in Clinic only; no marketplace/control-plane outage drill; no hosted TEST outage run. Next: founder-approved TEST bound and a hosted TEST control-plane-down smoke with synthetic data. MERGED = merged code + in-tree tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    }
+  ],
+  "negatives": [
+    {
+      "id": "S19-R001",
+      "gap": "No complete de-duplicated flag inventory reconciled to a full code/config source scan. Marketplace Docs/recovery/feature-inventory.json was regenerated (337 unique marketplace + contracts-catalogue flags matching the FLAG_CATALOGUE keys, 9 env switches, counts.flagsInCatalogue 337; generator source commit 9b829fba) and D-34's discovery guard finds no unregistered literal flag key in Marketplace apps/api source, and the workspace DS-2 SP-5 read-only scan (ae04ac06) records Clinic Docs/guides/clinic/inventory/flags.json with 161 flags and the pharmacy registry with no owner/default field; but it remains marketplace-catalogue-only with no reconciled inventory across Clinic PENDING_CONTRACT_FLAG_KEYS (now including clinic.passport_signin_v1), health/pharmacy/lab/dental/radiology/account registries or the 9 env switches, the guard explicitly does not resolve dynamic identifiers or object-property maps built from @kiorly/contracts constants, and no inventory count is reconciled to a source scan."
+    },
+    {
+      "id": "S19-R002",
+      "gap": "No recorded actual evaluated value per environment (dev/test/stage/prod) for every inventoried flag. D-37 (marketplace PR #398 d8a18fdb) adds the ENVIRONMENT layer and resolveEnvironmentScope (KX_ENV -> KIORLY_ENV -> ENV_TAG; prod alias; undeclared production sentinel) and flag-hierarchy.service.unit.spec.ts evaluates the real catalogue flag clinic.payers_tpa from fake-Prisma rows: KX_ENV=test with ENVIRONMENT TEST OFF -> {effective:false, reason:OFF_ENVIRONMENT}, KX_ENV=prod -> ON; explicit internal ctx wins; assertEnabled rejects. That is a one-flag unit fixture, not an evaluated-value inventory per environment for the catalogue: D inventory still marks kx-test/pilot/prod UNVERIFIED, no stage/dev values exist, no hosted read, and D-37 adds no inventory export."
+    },
+    {
+      "id": "S19-R003",
+      "gap": "No recorded per-market evaluated value for every inventoried flag. D-37 adds ENVIRONMENT above MARKET but leaves market scope/precedence and data unchanged; control-plane.int.spec samples EG vs SA and flag-gate-parity.int.spec compares evaluator outputs, while D inventory only labels market scope; feature-inventory.json is a static catalogue dump, not per-market evaluated values; D-37 hierarchy tests use synthetic market EG in fixtures only."
+    },
+    {
+      "id": "S19-R004",
+      "gap": "No per-plan evaluated-value inventory for every inventoried flag. D-37 adds a PLAN scope in EvalContext/local layers: flag-hierarchy.unit.spec.ts evaluates synthetic flag kiorly.test_flag with hierarchyOff.PLAN.pro OFF -> OFF_PLAN (wrong plan inherits ON), and flag-hierarchy.service.unit.spec.ts loads a fake-Prisma PLAN 'PRO' OFF row for real flag clinic.payers_tpa and evaluates {plan:'pro'} -> OFF_PLAN. But no existing FLAG_CATALOGUE definition opts in to PLAN (hierarchyScopes absent on every definition; setValue refuses PLAN for existing flags) and no recorded effective value per plan exists for the inventoried flags; D inventory scenarios remain code-default/local-dev only."
+    },
+    {
+      "id": "S19-R005",
+      "gap": "No recorded per-role evaluated-value inventory for every inventoried flag. D-37 adds ROLE/USER scopes: unit tests assert ROLE 'clinician' / USER 'user-1' OFF evaluates OFF_ROLE/OFF_USER only for the matching context (wrong role/user inherits ON) and the service test loads ROLE/USER rows from fake Prisma for clinic.payers_tpa and evaluates them; but no existing catalogue flag opts in to ROLE/USER (setValue refuses all local scopes for existing flags), contexts are caller-supplied only (no auth/request wiring), Clinic resolveFlag has no role input, and no per-role inventory of evaluated values exists."
+    },
+    {
+      "id": "S19-R008",
+      "gap": "No per-flag expiry/removal date or explicit 'no expiry' with reason: D-34 reviewBy (2027-03-31 explicit / 2027-06-30 policy default, REVIEW_OVERDUE audit) is a re-confirm-or-clean-up review deadline, not an expiry; FlagValue.expiresAt is only optional OFF-override expiry; D-37 adds only hierarchy layers (no expiry metadata); marketplace #422 adds LAUNCH_LOCKED alt-factor definitions with gate ids, not expiry."
+    },
+    {
+      "id": "S19-R009",
+      "gap": "Dependencies are recorded for catalogue/contract flags and re-exposed unchanged as dependsOn on each D-34 register row; D-37 propagates local-layer OFFs through declared dependsOn (flag-hierarchy.unit.spec.ts asserts DEPENDENCY_OFF blockedBy a parent with ENVIRONMENT/USER/BRANCH/ROLE OFF, deepest ancestor first) but adds no dependency metadata; env-flag rows in D_ENV_FLAGS.csv still have no dependency field, service dependencies are not modelled, and Clinic registry entries are not reconciled by one record."
+    },
+    {
+      "id": "S19-R010",
+      "gap": "No per-flag override-precedence order recorded on flag rows. D-37 now implements and documents in code the OFF-only 10-level order GLOBAL->ENVIRONMENT->MARKET->PRODUCT->PLAN->ORG->COHORT->BRANCH->ROLE->USER (FEATURE_HIERARCHY/HIERARCHY_RANK in flag-hierarchy.ts, flag-evaluator.ts comments) and tests that rank order, but the D-34 governance register/FlagRegisterRow and the GET /admin/flags governance payload carry no precedence field, hierarchyScopes is opt-in metadata absent on every existing definition, and Docs/FLAG_REGISTRY.md adds only the alt-factors note; no per-row precedence record."
+    },
+    {
+      "id": "S19-R011",
+      "gap": "No per-flag kill-switch mechanism/how-to recorded on each flag row. D-34 lifecycle/defaultBehavior/cleanupCriteria are unchanged; D-37 calls its new OFF layers an availability kill-switch ladder (opt-in ENVIRONMENT/PRODUCT/PLAN/BRANCH/ROLE/USER) and extends the money-path two-person rule to broad local scopes, but no row records a kill-switch mechanism or how to operate it; #422 adds launch-locked gates only; doc prose is not a per-row field."
+    },
+    {
+      "id": "S19-R012",
+      "gap": "No exposure data (tenants/users/percentage) from evaluated data per flag: D-34 is static metadata only; D-37 evaluation output is effective/reason/scope/blockedBy only; feature-inventory.json carries static uiFeatures/apiFiles references, not evaluated exposure; clinic #366 cache metrics are aggregate cache counters, not per-flag exposure."
+    },
+    {
+      "id": "S19-R013",
+      "gap": "No per-flag telemetry/observability field for the flag's effect: D-34 auditFlagGovernance is a CI completeness audit of governance records; clinic #366 adds cache-level metrics/logs (cacheState, servedStaleReads, consecutiveFailures, breakerOpen, launchLockedHeldOff, refreshOk/refreshFailed, state transitions) but these are snapshot-cache health counters, not per-flag effect/exposure telemetry recorded on flag rows; D-37 adds no telemetry."
+    },
+    {
+      "id": "S19-R014",
+      "gap": "No cleanup date per flag: D-34 adds cleanupCriteria (what must be true before removal) and reviewBy (a re-confirm-or-clean-up review deadline with REVIEW_OVERDUE audit), but neither is a cleanup date after rollout and no row records an actual cleanup date; D-37 and #422 add none."
+    },
+    {
+      "id": "S19-R017",
+      "gap": "No test shows an explicit administrator override persisted and evaluated as set across a process restart. D-37 loads local-scope rows from fake Prisma into a fresh FlagsService (PRODUCT/PLAN/BRANCH/ROLE/USER) and evaluates them (e.g. USER User-1 OFF -> OFF_USER), and an opted-in definition (the test mutates def.hierarchyScopes) can write a normalised ENVIRONMENT OFF and clear it with ON; but no existing catalogue flag opts in (setValue refuses all local scopes for existing flags) so no real tenant/user/role override can be written, no test restarts a process, the explicit ON case asserts only the DB upsert (no re-evaluation), and ORG DB-backed tests remain in-process."
+    },
+    {
+      "id": "S19-R018",
+      "gap": "No per-flag runtime proof that all external-service integrations reachable from flag-gated flows are configured to sandbox/simulator endpoints in TEST. Clinic #366 documents per-call timeouts/circuit breakers for non-essential marketplace calls and adds a flag-snapshot poll breaker, but not sandbox endpoint configuration; new marketplace V6 provider-site adapters (#411/#412/#413/#414) and #422 alt-factor flags are BUILT/FIXTURE_TESTED with flags/master switch OFF and real-database/live behaviour UNVERIFIED; no test asserts every flag-gated external integration (money/messaging/AI) is sandboxed or that a synthetic call never hits a live provider."
+    },
+    {
+      "id": "S19-R019",
+      "gap": "No flag-evaluation fixture-dataset scan evidencing no real PHI, credentials or live contact details. New merged flag tests are synthetic on inspection (D-37 fixtures kiorly.test_flag/org_1/user_1/br_1/user-1/EG; clinic #366 ff-lkg-cache fixture header 'Pure, offline (stubbed Prisma and fetch). Synthetic data only.' with tenant t1 and dev secret ff_dev_secret_change_me) and the R11 synthetic guard refuses non-test load targets for Control Center synthetic fixtures, but there is no merged fixture-dataset scan or automated check over flag-evaluation fixtures as a dataset."
+    },
+    {
+      "id": "S19-R020",
+      "gap": "No TEST flag-scoped bulk-deletion restriction or synthetic default-block/explicit-authorization test: D-37 adds only setValue scope opt-in and the money-path two-person rule; clinic #366 adds cache/breaker behaviour; #422 adds flag definitions/gates only; no bulk-deletion path gated/restricted in TEST flag scope or synthetic block/authorization test found."
+    },
+    {
+      "id": "S19-R021",
+      "gap": "Unfinished experiment flags are not confined to isolated TEST scope/tenants. D-37 adds an ENVIRONMENT layer (server-resolved default, opt-in hierarchyScopes) but no existing flag opts in and no value is set; marketplace #422 adds four LAUNCH_LOCKED alt-factor flags each with a named gate and OFF in every environment including TEST, but launch-lock gates can be recorded per flag/organisation in any environment and no test proves a non-TEST tenant/market cannot evaluate such a flag ON; growth.experiments is unchanged."
+    },
+    {
+      "id": "S19-R022",
+      "gap": "No unclassified-high-impact fail-closed control. D-37's own test 'an unknown flag stays UNKNOWN_FLAG and is never turned ON/OFF by local maps that do not exist for it' asserts evaluateFlag(mapOf(flag(KEY)), 'kiorly.not_registered', ALL_CTX) equals {effective:true, reason:'UNKNOWN_FLAG'} (an unknown/unclassified key still evaluates ON); #422 registers four classified LAUNCH_LOCKED flags with named gates; fail-closed exists only for launch-locked keys/gate registry; no synthetic unclassified high-impact capability denied on every channel."
+    },
+    {
+      "id": "S19-R026",
+      "gap": "D-37 adds ENVIRONMENT/PRODUCT/PLAN/BRANCH/ROLE/USER local layers with a 10-level rank and tests (ENVIRONMENT OFF matched by normalisation KX-PRO/prod; 'any-OFF-wins: a narrower OFF wins when broader levels inherit'; globalOff+ALL_OFF reports OFF_GLOBAL; 'reports the first applicable local OFF in deterministic rank order'), but it is OFF-only any-OFF-wins: a region/market/ENVIRONMENT-level OFF is never overridden by tenant/user values (the broader OFF stays effective and reported; narrower levels can never re-enable), there is no separate REGION scope (MARKET remains the geographic layer; ENVIRONMENT is deployment env), and no test asserts region over global then overridden by tenant/user. The S19-R026 acceptance hierarchy is not met."
+    },
+    {
+      "id": "S19-R027",
+      "gap": "D-37 adds the USER layer above ORG (tenant) and rank order GLOBAL->ENVIRONMENT->MARKET->PRODUCT->PLAN->ORG->COHORT->BRANCH->ROLE->USER, and tests ORG OFF evaluated OFF_ORG with ALL_CTX plus cooperative dependency propagation; but OFF-only any-OFF-wins semantics remain: a tenant ON cannot override a region/global OFF, and a tenant OFF is reported before a narrower user OFF (rank-order test reports ENVIRONMENT, PRODUCT, PLAN, COHORT, BRANCH, ROLE, USER in that order), so tenant is not overridden by user-level per the acceptance and no test combines tenant and user values to assert the narrower override."
+    },
+    {
+      "id": "S19-R028",
+      "gap": "D-37 adds USER and ROLE scopes: flag-hierarchy.unit.spec.ts asserts USER OFF applies only to the matching user (OFF_USER; wrong userId inherits ON), a narrower OFF wins when broader levels inherit (loop includes USER), the deterministic rank order places USER last/narrowest and USER OFF is reported only when broader local layers carry no OFF; flag-hierarchy.service.unit.spec.ts loads a USER row from fake Prisma for clinic.payers_tpa and evaluates {userId:'User-1'} -> OFF_USER. But the implementation is OFF-only any-OFF-wins: a user-level value never overrides a broader tenant/region/global OFF (broader wins reporting), contexts are caller-supplied only (no auth/request wiring), no existing flag opts into USER/ROLE scope, and no test asserts a user-level value overriding tenant/region/global OFF as the acceptance words it. Gap remains against the acceptance hierarchy."
+    },
+    {
+      "id": "S19-R030",
+      "gap": "control-plane.int.spec OP-11 proves a flag.changed HMAC webhook push and propagation status for the single test-registered product kiorly-clinic (NEVER_FETCHED->IN_SYNC, versionsBehind 1 after a change); clinic #366 ff-lkg-cache proves ONE Clinic consumer refreshes from persisted snapshot version 7 to version 8 on manual recovery refresh (effective value restored) under a declared max-staleness bound and poll breaker; but no test shows ALL consumer services/nodes receiving and reporting the new effective value within the declared bound (DS-2 SP-6 scan records Dental/Radiology/Account without LKG cache), and D-37's local layers are local evaluation only. Gap remains."
+    },
+    {
+      "id": "S19-R033",
+      "gap": "Clinic #366 proves recovery from a control-plane outage (refresh returns true, version 8, launch-locked effective restored) but that is outage recovery, not rolling back a synthetic flag change; D-37's service test shows setValue ON clears an opted-in ENVIRONMENT override but asserts only the DB upsert (no re-evaluation); flag-off.contract.int.spec and growth-flags.int.spec still toggle OFF then ON and restore the evaluated value in the same isolated process; no rollback test restores prior evaluated values everywhere within a declared bound with no stale value across services/nodes."
+    },
+    {
+      "id": "S19-R037",
+      "gap": "No test forces a capability flag ON and asserts an unapproved market still cannot access the capability. D-37 tests commercial entitlement bypass (entitled=false -> NOT_ENTITLED whatever any scope says) and that launch-locked flags stay AWAITING_GATE, and its module comment says it grants no authorization (availability kill-switch ladder only), but it does not link market approval/readiness to flag evaluation; availability.int.spec remains an availability policy; #422 alt-factor flags add no market readiness check; D-34 adds no such link."
+    },
+    {
+      "id": "S19-R040",
+      "gap": "No delivery-status to evaluated-flag reconciliation. Clinic #374 launch-gates (f74f36e5) manifest G14 reports status FAIL ('unintended-disabled count is not zero; consolidated CI tests not built') and G15 reports BLOCKED ('provider-site lane PRs are open and the flag is held OFF on TEST by decision until all lanes finish'), with a fail-closed release evaluator that only accepts a current PASS; these are release-gate records with static actual text, not a delivery/status report that marks any OFF flag's feature as not delivered from evaluated flag state. D-37/#422 docs and registrations, V6 adapter docs (flag OFF; BUILT/FIXTURE_TESTED, UNVERIFIED until enabled) and D-34 lifecycle/defaultBehavior metadata are adjacent, not a per-feature delivery-claim join; no mechanism found."
+    },
+    {
+      "id": "S19-R041",
+      "gap": "No locale/capability report whose French/Spanish effective values match actual TEST evaluation: D inventory's i18n section lists platform.i18n_fr/es effective OFF in code-level scenarios (reason AWAITING_GATE) and i18n-flags-effective/security-regression tests evaluate them OFF, but the real TEST value is explicitly UNVERIFIED (no admin/pilot read; public effective endpoint lacks the i18n flags); D-37 adds local evaluation layers but no report and no TEST read; Clinic registry still lists platform.i18n_fr/es pending contracts; no new report exists."
+    },
+    {
+      "id": "S19-R042",
+      "gap": "No written locale/capability report stating the reason for each French/Spanish capability's actual effective value in TEST: D inventory gives the code-scenario reason AWAITING_GATE and gate registry PLATFORM-LANGUAGE-ROLLOUT gives the gate/native-review condition; D-37 adds evaluation layers/reasons for synthetic fixtures only and no per-capability report; the real TEST value remains UNVERIFIED."
+    },
+    {
+      "id": "S19-R043",
+      "gap": "No locale/capability blocker report per unavailable French/Spanish capability tied to actual TEST state: D inventory lists enabling requirements (founder-recorded gate plus a value; gate registry: founder enables per environment TEST first, text a machine draft until native review); D-37 governance/cleanupCriteria are not capability blocker reports; the new clinic launch-gates manifest records unrelated launch gates, not FR/ES capability blockers."
+    },
+    {
+      "id": "S19-R044",
+      "gap": "No structured report of effective values for earlier requested capabilities with evidence: D inventory gives code-default/local-dev-seed scenarios for catalogue flags and explicitly marks kx-test/pilot/prod UNVERIFIED; D-37 adds environment/plan/role/user layers with unit fixtures for synthetic/one flag (clinic.payers_tpa) only and no capability report; feature-inventory.json is a static catalogue inventory, not evaluated values."
+    },
+    {
+      "id": "S19-R045",
+      "gap": "No per-capability reason report for earlier requested capabilities tied to actual evaluation: D inventory has only code-scenario reasons for catalogue flags; D-37 returns OFF_<scope> reasons in unit tests for a synthetic flag and one fake-Prisma catalogue flag, but no capability report exists; D-34 defaultBehavior/lifecycle metadata is not an evaluated reason."
+    },
+    {
+      "id": "S19-R046",
+      "gap": "No per-capability blocker list for earlier requested capabilities that are not delivered: D inventory awsTestRecommendation is a recommendation, D-34 cleanupCriteria is a removal condition, D-37 hierarchy layers are not a blocker report, and the clinic launch-gates manifest gates are not this capability blocker list."
+    }
+  ]
+}

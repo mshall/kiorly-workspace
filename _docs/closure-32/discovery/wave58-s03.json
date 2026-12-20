@@ -1,0 +1,130 @@
+{
+  "section": "S03",
+  "worker": "W395",
+  "sectionTitle": "PRODUCT IDENTITY AND VALUE",
+  "advances": [
+    {
+      "id": "S03-R002",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave58-s03.md",
+      "testIds": [],
+      "pr": "376",
+      "sha": "ef4ee67a06ff7ac3f1e29d643eedc85851d1730c",
+      "repoPath": "mshall/kiorly-clinic",
+      "nextAction": "Owner review pending. Merged clinic PR #376 at ef4ee67a06ff7ac3f1e29d643eedc85851d1730c (PR-head 95643ffd16d8a1de85e64c2faf39bedb82d1fdf8; recorded green PR checks: CI test run 50550434366 SUCCESS, synth-and-build; merged 2026-12-19T23:24:37Z). The Clinic split-screen sign-in brand panel (introduced 98408cc73c06853e3166235376ca3ec20f39a7c0, 24 Nov 2026) is rendered by apps/web/src/features/auth/login-page.tsx:193-207 (data-testid=login-brand-panel) with auth.authHero (en.json:320-321): headline 'One calm place to run your whole clinic.' and bullet 'Scheduling, encounters and billing in one flow.' (ar.json:320-321 'المواعيد والزيارات الطبية والفواتير في مسار واحد.'). The Clinic marketing landing carries the same proposition: /marketing heroTitle 'Clinic software that pays for itself with Kiorly' with heroBody 'Run your practice in Arabic and English. Book, chart, and collect — then fill empty slots from Kiorly.' (en.json:5114-5115, introduced 40cdb0ec). The Clinic entry point therefore communicates booking through collection. Capability match: Clinic scheduling/encounters/billing are merged with recorded tests — manifest S05-R041 compensation on collection basis (clinic PR #333 ffd0075545fa6167bcc1406fe6f5daa2b2aef4f2), S15-R003 owner summary collections (clinic PR #313 f71b776442b35a42d6b7c9de3374570e9391305e) and S05-R020 multi-service visits. Residuals: no comprehension test (S03-R022/R023 remain NOT_STARTED); no canonical owned coverage list (S03-R001 NOT_STARTED); /login tagline is still 'Clinic Management' and the Kiorly connect landing leads 'Reach more patients with Kiorly', so the entry point shows several messages; 'pays for itself' is unevidenced (R016/R018); ar/en only; no hosted run. MERGED is merged copy + recorded green CI + merged capability rows only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S03-R004",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave58-s03.md",
+      "testIds": [
+        "test/brand.test.ts",
+        "apps/dental-api/test/world-class-2.e2e.test.ts"
+      ],
+      "pr": "44",
+      "sha": "05f826af82db546ff537fd4e449f7994420a2b4b",
+      "repoPath": "mshall/kiorly-dental",
+      "nextAction": "Owner review pending. Merged dental PR #44 at 05f826af82db546ff537fd4e449f7994420a2b4b (recorded green main ci run 50190777880 SUCCESS at that sha; merged 2026-12-18T01:16:18+0100). The Dental sign-in screen (apps/dental-web/public/index.html #login aside.kui-pane, lines 51-62) renders the brand panel introduced by 96249056e07d8d070b10401f8ae166d47f133d99 (4 Dec 2026; recorded main push runs 47387264564 ci SUCCESS, 47387264927 checkout-integrity SUCCESS, 47387264611 kiorly-pay-compat SUCCESS): pane.head 'Your dental practice, in one place'; pane.sub 'Charts, treatment plans, schedule and billing, connected to Kiorly marketplace.'; pane.hl1 'Charts and treatment plans'; pane.hl1d 'Odontogram, periodontal chart, plans and signed records.'; pane.hl3 'Billing and insurance'; pane.hl3d 'Estimates, invoices, instalments and claims.' (apps/dental-web/public/js/dict.js rows pane.*; Arabic 'المخططات وخطط العلاج' / 'التقديرات والفواتير والأقساط والمطالبات'). test/brand.test.ts asserts the sign-in screen has class=\"kui-pane\". The copy states a treatment plan and instalments together, so the Dental entry point communicates that Dental tracks a plan and its instalments. Capability match: treatment plans/alternatives merged (manifest S07-R005 at this sha, test apps/dental-api/test/world-class-2.e2e.test.ts), accepted plans preserved (S07-R023), and invoice instalment schedules exist (packages/dental-domain/src/manifest.ts:81 dental.instalments defaultOn true, 'Instalment schedules on invoices; records only, nothing charged'; world-class-2.e2e.test.ts 'S05 instalments on an issued invoice' creates a 4-instalment plan; kiorly-pay-patient.e2e.test.ts partial instalment payment). Residuals: S07-R016 persisted instalment schedule/paid-outstanding is still NOT_STARTED so full capability acceptance is pending; online instalment payment is behind launch-locked dental.kiorly_pay (OFF), the schedule itself is records-only; no comprehension test; no hosted run. MERGED only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S03-R006",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave58-s03.md",
+      "testIds": [
+        "apps/api/test/structured-reporting.e2e.test.ts",
+        "apps/api/test/ris.e2e.test.ts",
+        "apps/api/test/web-ris.e2e.test.ts",
+        "packages/adapters/test/dicomweb-orthanc.test.ts"
+      ],
+      "pr": "39",
+      "sha": "5be89e08ea96a3c1053814be1802572511bfe212",
+      "repoPath": "mshall/kiorly-radiology",
+      "nextAction": "Owner review pending. Merged radiology PR #39 at 5be89e08ea96a3c1053814be1802572511bfe212 (recorded green main ci run 50191164517 SUCCESS at that sha; merged 2026-12-18T01:18:51+0100). The Radiology sign-in screen (apps/web/public/index.html #login aside.kui-pane, lines 40-50) renders the brand panel introduced by 268af6c0c2226622103115b3eed9eb7a3c5e603e (4 Dec 2026; recorded main ci run 47385030865 SUCCESS): paneHead 'Your imaging centre, in one place'; paneSub 'Bookings, worklists, reporting and billing, connected to your PACS and to Kiorly.'; hl1 'Worklists and reporting'; hl1d 'Technician and radiologist worklists, structured reports, sign-off.'; hl2 'Bookings and reception'; hl2d 'Online booking, queue and self check-in.'; hl3 'Billing and insurance' (apps/web/public/app.js:1352-1353; Arabic :1397-1398 'قوائم العمل والتقارير' / 'قوائم عمل الفني وأخصائي الأشعة، تقارير منظمة، واعتماد.'). The login lead repeats 'Bookings, worklists, reporting and billing for your imaging centre, in one place.' The technician worklist -> structured report -> radiologist sign-off sequence communicates that Radiology coordinates examination and report. Capability match: manifest S09-R003 RIS/PACS contracts, S09-R004 DICOM, S09-R005 modality worklists, S09-R011 trace interpretation, S09-R012 report templates, S09-R024 signed report versions and S09-R031 approved existing PACS, all merged at the same sha 5be89e08ea96a3c1053814be1802572511bfe212 with recorded tests (structured-reporting.e2e.test.ts, ris.e2e.test.ts, web-ris.e2e.test.ts, dicomweb-orthanc.test.ts etc.). Residuals: 'examination' is conveyed via technician worklists rather than the literal word; vendor PACS/RIS interoperability is NOT_VALIDATED (only local Orthanc/simulator) and radiology.edge_gateway is launch-locked OFF; no comprehension test; no hosted run. MERGED only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    }
+  ],
+  "negatives": [
+    {
+      "id": "S03-R001",
+      "gap": "No coverage list names every entry point and its proposition and no fresh-reader restatement exists. Propositions remain scattered across login brand panels, marketing strings and product pages (Nursing and Pharmacy partial); workspace _docs/closure-32/deliverables has only S02/S12/S22 documents and the 19 Dec DIRECTIVE_IMPLEMENTATION_BACKLOG maps S03-R001 to pending D-82 tasks while stating it is 'Planning backlog — not evidence'."
+    },
+    {
+      "id": "S03-R003",
+      "gap": "Pharmacy login brand panel at pharmacy origin/main 2eb1626 (apps/web/src/pages/Login.tsx:29-33; en.json:110-116 auth.heroTitle 'The calm pharmacy back-office' / heroBody 'Dispense safely, keep every lot in date and answer Kiorly orders on time - on one screen that works offline at the counter.' / heroA 'FEFO stock and expiry control' / heroB 'Pharmacist sign-off on every Rx' / heroC 'Works offline at the till') covers dispensing, stock and orders but never states sales control or margin. Margin strings exist only inside the app (en.json:501-502 'Margin', en.json:2241 'Sales, margin, expenses, payables, receivables and insurer claims in one place...'), not on the entry point; the offline-at-counter claim is not capability-verified here; no comprehension evidence."
+    },
+    {
+      "id": "S03-R005",
+      "gap": "Lab login brand panel re-read in full at lab origin/main 25f941b (apps/web/src/features/auth/LoginPage.tsx:67-74; en.json ux.login): headline 'Fast, safe results from the bench to the patient.', p1 'Dual-control entry, QC gating and delta checks built in.', p2 'Authorised sign-off with consented release channels only.', p3 'Collector app for home visits with label-matched custody.' It states safe, consented results and home-collection custody but not an explicit specimen-through-result-delivery traceability proposition (traceability is not the stated value; baseline already read this copy and called it PARTIAL); no comprehension evidence closes the row."
+    },
+    {
+      "id": "S03-R007",
+      "gap": "Nurse edition sign-in brand panel at clinic origin/main ab846a39 (apps/web/src/features/auth/login-page.tsx:193-206, authHeroNurse chosen by useNurseEditionDom; en.json:326-331) reads 'Home visits and nursing practice, organised.' / 'Visit planning with safe, consented records.' / 'Solo nurse or agency: the same simple tools.' / 'Optional Kiorly marketplace bookings and Passport sign-in.' Visits and solo/agency staff are named but collections/billing is absent; no standalone Nursing landing or onboarding page was found; baseline WEAK/PARTIAL."
+    },
+    {
+      "id": "S03-R008",
+      "gap": "Marketplace landing at origin/main c3cfe97e (V7-H PR #388 merge baf78fec, merged after wave 40) now headlines 'Kiorly — all your health in one place' (apps/web/src/info/patient-first.ts HEADLINE; landing.spec.ts asserts 'all your health in one place') with subtitle 'Find verified doctors, see real clinic times and the fee before you book, and keep your health information in one place.' The new prelaunch pages (health-vault, how-it-works, early-access, for-business) are honest about what is not open, but the headline value is record-keeping ('all your health in one place'), not 'finds suitable available care'; live reachability/availability is not evidenced and there is no comprehension check; baseline EXISTS(copy)/UNVERIFIED(live)."
+    },
+    {
+      "id": "S03-R009",
+      "gap": "Kiorly Switch landing copy is unchanged since wave 40 (clinic apps/web/src/features/business-growth/kiorly-switch-landing-page.tsx; business-growth.service.ts:683-704: 'Switch your system. Keep your business running.' plus trust FAQ). Migration Hub remains not live: clinic.migration_hub_v1 off and not AUTHORIZED_LIVE; merged migration-hub PR #10 (S13-R002 at e38c88b5) adds a durable job journal/fencing/rehearsal evidence only, so reduced switching disruption is still an intended outcome, not matched by observed live capability; baseline PARTIAL."
+    },
+    {
+      "id": "S03-R010",
+      "gap": "No per-claim capability review; fresh unverified/conditional claims found: Radiology brand panel 'connected to your PACS' while S09-R003/R004/R031 residuals record every vendor integration NOT_VALIDATED (local Orthanc/simulator only) and radiology.edge_gateway launch-locked; Pharmacy 'Works offline at the till'; Marketplace 'all your health in one place'; Clinic 'Clinic software that pays for itself'; Migration wizard states live extraction stays off; some capabilities remain flag-OFF or blocked. Baseline PARTIAL."
+    },
+    {
+      "id": "S03-R011",
+      "gap": "Not every landing/onboarding page shows one short primary action: Clinic /marketing renders four primary-style CTAs (Create clinic, See pricing, Book a demo, Kiorly Switch); the Marketplace landing carries header sign-in/join, hero search, provider link and closing CTAs; V7-H early access adds a separate join form; 10 Dec landing findings L001/L002/L004 were not re-captured. Baseline PARTIAL."
+    },
+    {
+      "id": "S03-R012",
+      "gap": "Time/effort expectation is still absent from the active Marketplace lp copy (the new V7-H pages state no duration), Clinic /marketing, switch and migration pages; the only duration claims are the legacy Marketplace 'Book a verified doctor in under two minutes.' (unevidenced, not the active landing) and pharmacy signUpLede 'Create your pharmacy workspace in a minute.' No per-page coverage exists; baseline MOSTLY MISSING."
+    },
+    {
+      "id": "S03-R013",
+      "gap": "Limitations appear only on some pages: Marketplace FAQ/Coming-soon/preview labels and the new V7-H notes ('This is a test preview. Some services are not open yet...', health-vault uploaded-items note, early-access no-date promise), Clinic Switch trust FAQ/disclaimers; Clinic /marketing has no limitations block; TODO_NEEDS_HUMAN draft markers remain in kiorly-account apps/kiorly-site/src (build.ts, content.ts, form-text.ts, i18n/catalog.json; finding L010) and no per-page coverage exists. Baseline PARTIAL."
+    },
+    {
+      "id": "S03-R014",
+      "gap": "Marketplace landing proof chips (Verified providers only, Live clinic schedules, Fee before you book), the Switch trust FAQ and the V7-H honest status/no-fake-review notes exist, but no per-page contextual proof exists for every landing/onboarding entry point and proof is not live-verified (vendor validation NOT_VALIDATED; no hosted run). Baseline WEAK/UNKNOWN."
+    },
+    {
+      "id": "S03-R015",
+      "gap": "Progressive disclosure remains partial: Marketplace FAQ uses details elements and ecosystem partner buttons; kiorly-site conditionally discloses standalone vs connected; the V7-H info content is a long ~24-page catalogue with no comprehension measurement; long-page findings L006/L012 were open and no page-by-page re-measurement exists. Baseline PARTIAL."
+    },
+    {
+      "id": "S03-R016",
+      "gap": "No systematic cross-product gate or dated source traceability for every statistic. Existing gates cover subsets only: marketplace e2e apps/web/e2e/onboarding/landing.spec.ts regex 'no invented numbers or names on the landing page' (only data-testid=landing); new V7-H apps/web/src/__tests__/early-access.test.tsx regex 'makes no fake review, partner, counter, rating or launch date, in any language' (only the four prelaunch pages); apps/api/src/growth/seo-automation/checks/claims.ts forbiddenClaims (programmatic SEO pages only, pre-existing). Legacy 'under two minutes' key and TODO_NEEDS_HUMAN draft markers remain. Baseline largely honoured in samples, no universal gate."
+    },
+    {
+      "id": "S03-R017",
+      "gap": "No exhaustive testimonial audit or cross-product gate: Marketplace landing comment/copy forbids testimonials and restricts reviews to attended patients, and its e2e regex scans only that landing; early-access.test.tsx scans only the four V7-H prelaunch pages; no absence-of-invented-testimonial evidence exists for every product page. Baseline largely honoured, no gate."
+    },
+    {
+      "id": "S03-R018",
+      "gap": "No full copy audit for superlatives across landing/onboarding pages; the only automated superlative-like check is the pre-existing SEO-automation forbiddenClaims list (en/ar phrases such as 'best doctor', 'guaranteed cure' — apps/api/src/growth/seo-automation/seo-automation-config.ts:52-55) applied to programmatic SEO pages, not to landing/onboarding pages; no evidence that every superlative has comparison evidence. Baseline not systematically checked."
+    },
+    {
+      "id": "S03-R019",
+      "gap": "No feature-to-outcome or mandatory-purpose traceability map. Adjacent artefacts unchanged: platform/traceability/engine-registry.json, engine-product-map.json, user-flow-registry.json, _docs/risk-mitigation-2026-12-07/VERTICAL_CAPABILITY_MANIFESTS.json; new marketplace Docs/PROVIDER_SITES_ENGINE_CONTRACT.md lists MODULE_REGISTRY products/modules and vertical adapters (BUILT/FIXTURE_TESTED, flags OFF), not outcomes per feature. Workspace diff 040dfa87..HEAD added only separation docs/tests. Baseline MISSING."
+    },
+    {
+      "id": "S03-R020",
+      "gap": "No orphan-feature register with merge/hide/downgrade/remove proposals. S29 SPECULATIVE_EXPANSION_DECISION_REGISTER.md (v1.0 PROPOSED) lists 13 deferred expansion items (SE-11 'ownerless features' deferred) and is not a per-feature orphan list with simplification proposals; the 19 Dec directive backlog lists S03-R019–R021 as pending next tasks and is explicitly 'Planning backlog — not evidence'; S26 governance findings name dormant/stale flags/components but classify no orphans. Baseline MISSING."
+    },
+    {
+      "id": "S03-R021",
+      "gap": "No recorded usage measurement over a stated period for any orphan feature and no orphan register to measure from. New V6-C ProviderSiteLaunchRun timing cohorts (AUTOMATION/STAFF_FIRST_TIME/STAFF; Docs/PROVIDER_SITES_ENGINE_CONTRACT.md §V6-C) measure quick-launch time only and explicitly never report automation as human usability evidence; they are not orphan-feature usage. Baseline MISSING."
+    },
+    {
+      "id": "S03-R022",
+      "gap": "No Arabic comprehension test protocol, script or scoring exists: _docs/marketing/landing-v3 qualification still lists native Arabic speaker review under notRun and the premium SCORECARD still asks for five task-based Arabic and English sessions; the new marketplace comprehension hold (apps/web/src/i18n/held.ts) only gates actions in unreviewed languages and is not a test protocol; fr/es remain machine drafts/noindex. Baseline MISSING."
+    },
+    {
+      "id": "S03-R023",
+      "gap": "No human comprehension testing results recorded: only automated checks exist (axe/Playwright/Lighthouse qualification, V7-H unit/component tests). The V6-C launch-timing cohort splits AUTOMATION from STAFF (Docs/PROVIDER_SITES_ENGINE_CONTRACT.md) but measures timing, not comprehension, and explicitly is not human usability evidence; the SCORECARD task-based sessions were not run, so no separate human-test record exists. Baseline MISSING."
+    }
+  ]
+}

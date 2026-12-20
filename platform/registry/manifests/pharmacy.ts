@@ -23,7 +23,7 @@ export const pharmacyManifest: VerticalManifest = {
     { key: "pharmacy.marketplace", description: "Kiorex orders", plans: [] },
   ],
   featureFlags: flagsFor("kiorly-pharmacy", "pharmacy", STATUS),
-  flagBindings: { enabled: "pharmacy.module", marketplace: "pharmacy.kiorex_orders" },
+  flagBindings: { enabled: "pharmacy.module", marketplace: "pharmacy.kiorly_orders" },
   navigation: [],
   dashboardWidgets: [],
   serviceCatalogTypes: ["medication_order", "prescription_fulfilment"],

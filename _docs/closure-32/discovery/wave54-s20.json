@@ -1,0 +1,164 @@
+{
+  "section": "S20",
+  "worker": "W377",
+  "sectionTitle": "ARCHITECTURE AND UNIT COST",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S20-R001",
+      "gap": "No current-state architecture diagram drawn from runtime evidence: merged marketplace #418 (fab49ffe) adds SERVICE_SEPARATION_DESIGN.md with a static apps/api module-import measurement and tables/hotspots but no current-state diagram of services, routes and data stores (its target ASCII sketch is DRAFT); #421 is a data-placement plan in tables/JSON; 973f49a4/SERVICE_SEPARATION_RUNTIME.md adds code entry points and ports but no topology diagram; baseline §1.12/§2 mermaid remains OBSERVED-CONFIG/DOCUMENTED with no per-node runtime trace."
+    },
+    {
+      "id": "S20-R002",
+      "gap": "Proposed-state diagram still DRAFT / not owner-adopted: #418 §3 target ASCII is a separation design for apps/api only, derived from a static repository scan (MEASURED) rather than runtime evidence, with founder decisions pending and no whole-estate/layer coverage; baseline §3.1 remains PROPOSED; no owner sign-off or adopted target diagram."
+    },
+    {
+      "id": "S20-R003",
+      "gap": "Marketplace entry-surface diagram from runtime evidence absent: #418 target sketch names marketplace web/mobile only as a design box; 973f49a4 (PRs #420/#424 squashed in #419) gives two code entry points (not deployed, flags OFF, monolith unchanged); no runtime-verified diagram of the web/mobile path through shared APIs; patient mobile still not store-built."
+    },
+    {
+      "id": "S20-R004",
+      "gap": "Business entry-surface path through shared APIs not diagrammed from runtime evidence; new marketplace provider-site adapters (#408 clinic, #410 radiology, #411 lab, #412 nursing, #413 pharmacy, #414 dental) are feature code behind flags OFF with unit/integration tests, not runtime topology; clinic #365 demo environment adds no diagram."
+    },
+    {
+      "id": "S20-R005",
+      "gap": "Mobile entry-surface diagram absent: no new mobile runtime/hosted or store evidence in wave54; marketplace #412/#414 and the other provider-site adapters are server-side feature code; clinic #367 Passport sign-in and #365 demo env do not cover mobile; baseline record remains mobile CI-only with no signed store build."
+    },
+    {
+      "id": "S20-R006",
+      "gap": "Admin/Control Center entry-surface diagram absent; marketplace #415 MFA step-up modal, #422 alternative-factor flags and regenerated route inventories are feature/registry changes, and #418 boundary map is a module-zone classification, not an admin surface diagram or runtime topology."
+    },
+    {
+      "id": "S20-R007",
+      "gap": "Shared-APIs layer diagram matching the runtime route inventory absent: #418 measures static module imports only; #421 data placement has no routes; 973f49a4 internal service ports are not the shared API layer and are flags OFF; regenerated OpenAPI/route inventories are code-derived, not runtime-read; no diagram."
+    },
+    {
+      "id": "S20-R008",
+      "gap": "Identity/access domain diagram not runtime-derived: clinic #367 Passport sign-in sits behind launch-locked clinic.passport_signin_v1 (OFF), D-15 data-use matrix and marketplace alt-factor flags are authorization/feature code; production IdP still undecided; baseline relationship evidence remains config/code-derived."
+    },
+    {
+      "id": "S20-R009",
+      "gap": "Business-modules layer diagram not runtime-verified; new clinic work and marketplace provider-site vertical adapters are feature code with flags OFF; #418 zone classification is a static module classification only (MARKETPLACE/PROVIDER/SHARED), with no runtime relationships diagram."
+    },
+    {
+      "id": "S20-R010",
+      "gap": "Marketplace-domain diagram not runtime-verified; #418 measures static marketplace/provider/shared module coupling (import edges, hotspots) but has no current-state diagram and only a DRAFT target sketch; #421 is a persistence placement plan; no runtime topology diagram."
+    },
+    {
+      "id": "S20-R011",
+      "gap": "Financial-domains diagram not runtime-derived; #418 classifies pay/commissions/finance-documents modules as SHARED and counts static imports only; #421 places pay-ledger tables in PLATFORM by plan; Pay remains flag-gated with Gate D open; no diagram of relationships from runtime evidence."
+    },
+    {
+      "id": "S20-R012",
+      "gap": "Shared-capabilities layer diagram not runtime-derived; #418 lists SHARED modules and import counts only; #421 replicated-kernel/outbox is a plan; 973f49a4 service ports/breaker/idempotency are code-built FIXTURE_TESTED with flags OFF and no deployed runtime-hop evidence; no diagram."
+    },
+    {
+      "id": "S20-R013",
+      "gap": "Persistence/events-layer diagram absent: #421 DATA_SEPARATION_PLAN.md/table-database-map.json place Prisma models into MARKETPLACE/PROVIDER/PLATFORM (plus replicated kernel), FKs and access modes but are a placement plan in tables/JSON, not a diagram, and the split is IN PROGRESS; outbox/inbox described with no broker/queue runtime probe; 973f49a4 uses outbox in tests only."
+    },
+    {
+      "id": "S20-R014",
+      "gap": "Regional deployment topology diagram absent: clinic #365 adds a separate synthetic Clinic Demo stack in the same AWS account/region; clinic DEPLOY_PATH_AUDIT lists repos and workflow deploy paths, not regions; #418/#421 target AWS TEST only; Egypt/Huawei production remains plan-only; no regional topology diagram."
+    },
+    {
+      "id": "S20-R016",
+      "gap": "Repositories/packages inventory with accountable owner missing: #418 classifies modules, not repositories; clinic DEPLOY_PATH_AUDIT lists 11 repos by deploy path and launch-manifest.json lists applicable repos, both with no owner per repo; READINESS.md lists proposed lanes with many UNVERIFIED items; D-42 ownership register remains a pending task."
+    },
+    {
+      "id": "S20-R018",
+      "gap": "Every cache with purpose and owner not inventoried: clinic #366 LKG doc covers one flag-snapshot cache (states, bounded staleness, poll breaker) and READINESS.md notes LKG/breaker presence per repo; not every cache (CDN, in-memory app caches, JWKS etc.) with purpose and owner; flag catalogues inspected carry no owner metadata."
+    },
+    {
+      "id": "S20-R019",
+      "gap": "Every queue/topic with purpose and owner still missing: #418/#421 describe the existing outbox/inbox and durable port ops (svc.port.<port>.<op>, retries, DEAD after 8 attempts) in design/tests; 973f49a4 port outbox tests are flag-OFF; no purpose+owner inventory per queue/topic; no deployed transport."
+    },
+    {
+      "id": "S20-R020",
+      "gap": "Secret stores/keys inventory with owner still missing: 973f49a4 runtime doc names SEPARATION_PORT_SECRET/PREVIOUS and peer URLs, #421 uses DATABASE_URL_* env vars; neither is an inventory with location and owner per key/store; D-42 security owner is a placeholder pending; live secret names not read."
+    },
+    {
+      "id": "S20-R021",
+      "gap": "Backups/snapshots inventory still lacks owner per backup/snapshot; no new backup artifact since wave47: clinic #365 demo env, #374 launch gates and #418/#421 add no backup schedule/owner; D-40 DR objectives and D-41 policy direction remain planning/policy; restore evidence remains local synthetic only."
+    },
+    {
+      "id": "S20-R023",
+      "gap": "No on-call roster or named owner per item/service: clinic #374 launch-manifest.json owner is a lane/role per gate (coordinator, boundary lane, data-split lane, release lane, ...) with statuses FAIL/BLOCKED/NOT_RUN; D-42 ownership register is approved policy with tasks pending; payment SNS topic still 0 subscribers."
+    },
+    {
+      "id": "S20-R025",
+      "gap": "No measured chatty-call analysis: clinic #366 LKG doc lists Clinic-to-marketplace runtime calls with timeouts/class/breakers but no call counts or traces; #418 measures static module import edges/hotspot fan-out, not calls; 973f49a4 port tests are contract tests; no OTel/tracing/proxy measurement."
+    },
+    {
+      "id": "S20-R036",
+      "gap": "No diff/scope-review artefact verifying an incremental-compatible plan: #418 staged plan and 973f49a4 monolith-unchanged flags-OFF split are incremental in practice, but the design is DRAFT with founder decisions pending and there is no scope-review/diff record; baseline additive-only rules remain a statement; G13 deploy/rollback drill is BLOCKED."
+    },
+    {
+      "id": "S20-R038",
+      "gap": "No previous-version schema compatibility test across closure scope: #408/#410/#411/#412/#413/#414 add new provider-site tables with additive migrations only and no N-1 test; #421 data split is a proposed plan with compatibility views and the split is not active; workspace G13 N-1 deploy/rollback drill is BLOCKED; migration hub unchanged."
+    },
+    {
+      "id": "S20-R044",
+      "gap": "Stateless replicas not evidenced: 973f49a4 (PRs #420/#424) boots marketplace/provider entry points from one image and checks live/ready from its own database only, but tests are single-process with no any-replica request or restart/lost-state test; clinic #366 persists the LKG flag snapshot in the database; migration-hub journal is single-node file state; platform-jobs replica 1 unchanged."
+    },
+    {
+      "id": "S20-R051",
+      "gap": "No baseline/after latency pair for a defined workload with stated conditions: clinic #374 launch gates are release gates, #366 LKG tests are unit tests, and 973f49a4 runtime/port tests are contract tests with no latency measurement; clinic CI baseline measures run duration only; V3 hosted evidence has no latency; local lab results are not a baseline+after pair."
+    },
+    {
+      "id": "S20-R052",
+      "gap": "No baseline/after error-rate measurement on same workload/conditions: workspace separation drills G06-G13 (9c8dd2b5) are all BLOCKED specs with no TEST run; clinic CI baseline records Actions run conclusions/duration only; #374 gate statuses are PASS/FAIL/BLOCKED, not workload error rates; port contract tests assert response codes, not error-rate measurements."
+    },
+    {
+      "id": "S20-R053",
+      "gap": "No baseline/after cost pair labelled invoice vs model: no new cost source; D-38/D-39 policy tasks pending; #418 §11 gives ESTIMATE person-weeks and TEST-infra costs for one separation plan (no baseline/after measured pair; production sizing undecided); V5-E cost engine scenarios unchanged; no invoice/accrual ingestion."
+    },
+    {
+      "id": "S20-R054",
+      "gap": "No compute cost allocated per active/paying institution from available cost sources: #418 stage plan gives only ESTIMATE person-weeks and a TEST small-container ESTIMATE under USD 50/month, not allocation; #421 data placement has no cost; V5-E cost-engine unchanged (price-book model, perProvider=total/providers); control-center-cost-allocation allocate() remains unwired; D-39 tasks pending."
+    },
+    {
+      "id": "S20-R055",
+      "gap": "No database cost allocated per active/paying institution or source total: #421 places models into three databases but has no cost figure/allocation; #418 gives only a TEST ESTIMATE of USD 100-250/month each for two extra databases with no source total or institution split; allocation helper unwired; D-39 tasks pending."
+    },
+    {
+      "id": "S20-R056",
+      "gap": "No storage cost allocated per active/paying institution or source total: no new storage cost artifact; #418/#421 add no storage cost; V5-E cost-engine has no storage fee line; D-39 tasks pending."
+    },
+    {
+      "id": "S20-R057",
+      "gap": "No message cost allocated per active/paying institution or source total: no new messaging cost artifact; 973f49a4 notify port send is contract-only (501 PORT_OP_NOT_WIRED) and carries no cost data; baseline mock-mode/no-invoice state unchanged; D-39 tasks pending."
+    },
+    {
+      "id": "S20-R058",
+      "gap": "No support cost allocated per active/paying institution or source total: #418 separation plan has engineer-agent person-week ESTIMATE per stage, not support-cost allocation from a source total; D-73 support workload measures ticket counts only; D-39 tasks pending."
+    },
+    {
+      "id": "S20-R059",
+      "gap": "No backup cost allocated per active/paying institution or source total: no new backup cost or source artifact; D-40 DR objectives and D-41 policy are planning/policy; #418/#421 do not cover backups; baseline no-backup-actuals state unchanged."
+    },
+    {
+      "id": "S20-R060",
+      "gap": "No shared-overhead allocation rule/driver applied or source total: D-39 policy direction only (tasks pending); no new allocation computation/fixtures in wave54; #418 stage costs are ESTIMATE plan costs, not overhead allocation; allocation helper remains generic and unwired."
+    },
+    {
+      "id": "S20-R061",
+      "gap": "No per-booking cost derived from allocated costs with reproducible denominator: no new cost/allocation artifact; #418 stage-plan estimates are not unit costs; acquisition-core cost_per_first_booking and V5-E perCustomerEconomics are unchanged and not derived from allocated costs."
+    },
+    {
+      "id": "S20-R062",
+      "gap": "No per-transaction unit cost derived from allocated costs: D-62 fee/tax kernel unchanged and not called by any live Pay/booking/invoice path; #410/#411/#413 imaging/lab/pharmacy adapters are feature code, not transaction cost; Gate D open; no cost source."
+    },
+    {
+      "id": "S20-R063",
+      "gap": "No per-migration unit cost derived from allocated costs: 973f49a4 service ports and migration-hub e38c88b5 (unchanged since wave47) add no per-migration cost; #418 stage-5 estimate is total separation infra/person-weeks ESTIMATE, not a per-migration denominatored unit cost; switch-program heuristic quotation unchanged."
+    },
+    {
+      "id": "S20-R064",
+      "gap": "No cost-total reconciliation to actual available cost sources: no actual source totals/invoices; control-center-cost-allocation allocate()/reconcile() unchanged and unwired on synthetic inputs with exact equality; #418/#421 add no reconciliation; D-38/D-39 tasks pending."
+    },
+    {
+      "id": "S20-R069",
+      "gap": "Migration costs still not included in the S20 option comparison: baseline §5.5 migration-cost row remains 'Not estimated'; #418 §11 gives ESTIMATE person-weeks/TEST-infra per separation stage (single DRAFT plan, production sizing/budget undecided), not migration costs in the option comparison; switch-program heuristic quotation unchanged."
+    }
+  ]
+}

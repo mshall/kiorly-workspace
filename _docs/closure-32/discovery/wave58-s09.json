@@ -1,0 +1,92 @@
+{
+  "section": "S09",
+  "worker": "W396",
+  "sectionTitle": "RADIOLOGY AND COST",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S09-R001",
+      "gap": "Unchanged radiology product at origin/main 80e75c75 (code/tests identical to tested 5be89e08; only #40 CI yml and #39 AGENTS.md differ): apps/web/public/ris-ui.js:46 still renders only me.org.name, and exam lists/examDetail return no department field although exams.department_id exists. NEW merged provider-site adapter V6-I (marketplace PR #410, merge 02dc3ce3d50bf100d9d927126a3eafde6dd93a88) adds an INTERNAL_DEPARTMENT tenant (resolveEffectiveScope departmentId dept-rad, parent ledger led-hosp, costCentre CC-RAD; RequestRecord persists mode INTERNAL_DEPARTMENT and financial.costCentre; STATUS returns scope {mode, brandingSource, financialEntity}; asserted in radiology-site.service.unit.spec.ts 'money follows the effective scope...' and 'an independent centre and an internal department...'). But V6-I is service-only with no HTTP route or renderer (doc: staff surfaces UNVERIFIED), so department context is not shown in any UI; 'shown in the UI' is unmet."
+    },
+    {
+      "id": "S09-R010",
+      "gap": "No expected-vs-received series rule: apps/api/src/pacs-integration.ts:155 reports received seriesCount/instanceCount only; no missing-series flag/hold in the worklist and no test arrives a study with fewer series than expected; the exam links IMAGES_RECEIVED on accession+patient match. V6-I's STUDY_MISSING/STUDY_UNAVAILABLE fallback is an absent study in the patient viewer handoff (portal falls back to the report), not a series-completeness check."
+    },
+    {
+      "id": "S09-R013",
+      "gap": "Only the non-persisting readingAssignmentProposal/proposeReaders exists; no remote-reading assignment record (reader, time, report) is persisted or accessible from another authorised session; radiology.teleradiology stays launch-locked OFF and the teleradiology-second-opinion engine module is PLANNED. V6-I's interpretation axis (PENDING_INTERPRETATION/IN_INTERPRETATION/FINAL/REVISED) records status and reportVersion only, assigns no remote reader, and its reports are read through the same service call, not a remote-reading assignment."
+    },
+    {
+      "id": "S09-R016",
+      "gap": "Referral intake stores inbound EXTERNAL_PAPER as UNVERIFIED_EXTERNAL plus manual confirm and Clinic-issued referral announcements; ReferralDocument has no destination field, no outbound referral status lifecycle and no explicit unavailable state for unsupported external integrations. V6-I only requires and verifies a referral document for a provider-site booking (REFERRAL_VERIFICATION routed to INTAKE); it records no outbound external referral or external acknowledgement (CENTRE_CAPABILITY_UNSUPPORTED covers centre data capabilities, not referral dispatch)."
+    },
+    {
+      "id": "S09-R019",
+      "gap": "No late-arrival rule/flag, clock assertion or test shows a study arriving after its scheduled window is accepted/flagged per a defined rule and remains traceable without duplicates or loss. V6-I's 'late payment after expiry' test is a payment callback after a hold expires (refund once), not a late study; V6-I study matching only requires the study performedAt to fall on the appointment date and rejects mismatches."
+    },
+    {
+      "id": "S09-R020",
+      "gap": "apps/api/migrations/001_init.sql:76 still makes exams.accession globally unique and no test lets two facilities reuse the same local identifier for study/patient identities; D-92 remains a decision only with no radiology implementation or migration. V6-I's SQL store test creates the same key k1 under siteA and siteB independently and asserts siteC lists nothing, and a siteDEPT/other-patient STATUS lookup returns null, but that is per-site record-store scoping over opaque generated request/accession ids, not per-facility study/patient local-identifier semantics."
+    },
+    {
+      "id": "S09-R021",
+      "gap": "Radiology backend still fails closed (viewerLaunch VIEWER_NOT_CONFIGURED, HTTP 409) and the UI catches errors into toast/status; no radiology study-screen test with the DICOM viewer unavailable asserts a degraded state while metadata stays readable. Closest new evidence is V6-I: PORTAL_HANDOFF with viewerOn=false returns REPORT_PAGE fallback VIEWER_NOT_OFFERED, and a missing or mismatched study returns REPORT_PAGE fallback STUDY_UNAVAILABLE with STATUS images.available=false reason UNAVAILABLE while the report stays readable (radiology-site.service.unit.spec.ts). That is a service-only patient portal handoff with no study screen or renderer route (V6-I doc lists renderer/staff surfaces UNVERIFIED), so the acceptance's 'study screen shows' is not met."
+    },
+    {
+      "id": "S09-R023",
+      "gap": "No lifecycle archive tier (R032) and no archive-tier retrieval request with recorded request/retrieval status and time distinct from general viewer/proxy/WADO handling; managed-archive and outage-recovery paths record no retrieval-request pending/failure state. V6-I adds viewer handoff and report sharing, with no archive tier or retrieval-request record."
+    },
+    {
+      "id": "S09-R025",
+      "gap": "apps/api/src/cost-inputs.ts accepts only readingFeeMinor, equipmentCostMinor and downtimeCostPerHourMinor; finance-intelligence/profitability adds only consumables (cost.consumables) plus reading/equipment fee at the centre's own rates; no management-cost category, rate, computation or report with source and period exists. No merged commit after wave 49 adds one (V6-I quotes exam prices for booking, not radiology cost reporting)."
+    },
+    {
+      "id": "S09-R027",
+      "gap": "The managed archive stores objects in S3-compatible storage but there is no storage-cost metering, rate, category or report; V6-I, Marketplace data-split/ports train and Clinic D-15/launch-gate merges add no radiology storage-cost reporting (marketplace origin/main has no storageQuota/storageTier/costPerStudy/management cost terms for radiology)."
+    },
+    {
+      "id": "S09-R028",
+      "gap": "Archive retrieval exists (viewer proxy/WADO, managed archive) without metering; no archive-retrieval cost category, rate or report exists. V6-I adds viewer handoff/report sharing but no retrieval metering or cost."
+    },
+    {
+      "id": "S09-R029",
+      "gap": "No egress tracking, rate, category or report exists in radiology; no new merged commit adds one (marketplace grep for egress matches only 'regression' prose; V6-I and other provider-site adapters have no egress cost)."
+    },
+    {
+      "id": "S09-R030",
+      "gap": "PACS connections exist but no external-PACS cost category, rate or report exists; cost inputs carry no external-PACS key. V6-I adds no PACS cost input or report."
+    },
+    {
+      "id": "S09-R032",
+      "gap": "No lifecycle/storage tier code or config exists in radiology (archive_tier/archiveTier/lifecycleTier/storageTier absent at 80e75c75 and in latest marketplace/clinic merges); a synthetic study cannot be assigned, persisted, displayed or cost-reported with a configured tier. V6-I's examination/interpretation/release statuses are workflow statuses, not storage lifecycle tiers."
+    },
+    {
+      "id": "S09-R033",
+      "gap": "retention_rules are stored and evaluated into erasurePlanFor/retentionReview with automaticDeletion:false (data-protection.ts:122,151); disposal never executes and holds win. New Clinic D-15 data-use matrix (f6e28791, on clinic origin/main ab846a39) sets every retention period to PENDING_COUNSEL_DPO_APPROVAL and decideRetention retains (NO_APPROVED_PERIOD; 'never deletes or anonymises'), so it executes no configured expiry action; V6-I adds no retention policy or expiry action for radiology."
+    },
+    {
+      "id": "S09-R037",
+      "gap": "No radiology imaging storage quota or plan limit with current usage vs limit, source and period exists; only Google Drive QUOTA_EXCEEDED retry handling and Clinic's file-scoped atomic quota exist. V6-I has no quota, and marketplace quota hits are unrelated (AI daily token quota, temp promotion limits)."
+    },
+    {
+      "id": "S09-R039",
+      "gap": "FI profitability shows per-exam-code group totals (examinations, consumableCostMinor, readingFeeMinor, equipmentCostMinor, contributionMinor) and partial direct cost; no cost-per-study metric or display computes total cost divided by counted studies with definition and period. V6-I quotes are charge prices, not cost per study."
+    },
+    {
+      "id": "S09-R040",
+      "gap": "No study/report delete route exists in radiology (only integration secret DELETE); no attempt to delete retention-protected or legally held study data for cost reduction is modelled, denied and audited. V6-I can cancel/decline requests but never deletes studies and has no cost-savings deletion path; Clinic D-15 is a compliance decision matrix with no such denial-plus-audit test."
+    },
+    {
+      "id": "S09-R041",
+      "gap": "No seeded high-volume single-branch simulation recording counts, latency and cost and reconciling to an independent oracle exists; business-simulation reconciles revenue only. V6-I's slot-race/idempotency tests are service unit tests (one slot, one machine) with no high-volume branch counts/latency/cost; workspace DS-1 separation drills G06-G13 are BLOCKED specs with no run."
+    },
+    {
+      "id": "S09-R042",
+      "gap": "fiSimulate accepts SUPPLIER_COST and recomputes margin, and fi_thresholds detectors exist, but no seeded cost-spike simulation raises a configured alert/flag and reconciles the cost view to a fixture oracle. V6-I and other post-wave-49 merges add no cost simulation or threshold alert."
+    },
+    {
+      "id": "S09-R044",
+      "gap": "No 'unlimited' imaging storage promise was found, but no merged copy states finite imaging storage limits or metered terms and no human content/pricing review record exists; S29 SE-08 freeze and the DS-2 readiness doc are not product copy or a human review. V6-I documentation mentions exam pricing/preparation, not storage limits."
+    }
+  ]
+}

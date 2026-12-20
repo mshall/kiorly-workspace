@@ -30,6 +30,9 @@ node platform/test/separation-drills/runner.mjs --plan     # full drill plan
 node --test platform/test/separation-drills/separation-drills.test.mjs
 ```
 
+## TEST runbook (DS-4b)
+`_docs/separation-drills/TEST-RUNBOOK.md` + `platform/test/separation-drills/test-preflight.mjs` — verifies `https://admin.test.kiorly.com/build-id.json` (must carry DS-3 `bdf86560` or a descendant) before any drill; preflight is BLOCKED while TEST is on `a71799ff`.
+
 ## Next (once prerequisites exist on TEST)
 1. Coordinator/owner wires ports + deploys the two services on TEST and announces it.
 2. Run each drill at HTTP/event level on TEST, write the evidence artifact under `_docs/separation-drills/evidence/GNN-<utc>.json` (kind `REAL_TEST`), then and only then flip the spec to PASS with its `evidenceUri`.

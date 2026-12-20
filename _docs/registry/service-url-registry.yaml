@@ -215,6 +215,17 @@ services:
     env:
       KIOREX_OUTBOX_WEBHOOK_URL: "{url:kiorex.webhooks}/api/v1/webhooks/kiorly"
       KIOREX_WEBHOOK_URL: "{url:kiorex.webhooks}/api/v1/webhooks"
+  - id: kiorly.webhooks
+    domain: kiorly
+    label: webhooks
+    kind: gateway
+    exposure: public-signed
+    dns: public
+    repo: kiorex-platform
+    core: false
+    envs: [test]
+    status: live
+    note: "20 Dec 2026: Kiorly-named inbound webhooks host on TEST (same backend as kiorex.webhooks, X-Kx-Service kiorex.webhooks). The kiorex.webhooks host is retired on TEST."
   - id: kiorex.cdn
     domain: kiorex
     label: cdn
