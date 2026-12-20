@@ -1,0 +1,26 @@
+{
+  "gate": "G09",
+  "title": "Last-slot booking concurrency: exactly one winner, no double booking",
+  "kind": "REAL_TEST",
+  "mockOnly": false,
+  "environment": "AWS TEST",
+  "buildId": "143ba1b65b48a2826447db065989403270c3b829",
+  "startedAt": "2026-12-20T23:20:00Z",
+  "finishedAt": "2026-12-20T23:27:00Z",
+  "precondition": "synthetic patient sub 01HZKXD0000000000000001001 (roles [patient], passport OIDC client kiorly-web, OTP read from passport log); provider cmwz8mp23000943l885zkhuqr 'Dr KX E2E Test', typeId cmwz8motm000343l8hkjeqsnp, slot 2026-12-21T07:00:00.000Z; market.eg.live gate recorded by founder (MARKET-PACK-CERT)",
+  "attempts": [
+    { "channel": "website", "platform": "web", "httpStatus": 409, "code": "SLOT_TAKEN" },
+    { "channel": "app", "platform": "ios", "httpStatus": 409, "code": "SLOT_TAKEN" },
+    { "channel": "reception", "platform": "web", "channelHeader": "CLINIC_LINK", "httpStatus": 403, "code": "FEATURE_DISABLED", "key": "PROVIDER_SITES_ENABLED", "scope": "GLOBAL" },
+    { "channel": "marketplace", "platform": "web", "httpStatus": 201, "bookingId": "kx_bk_mxwgx6l8b74c42fa6f2f4752", "status": "HELD" }
+  ],
+  "replay": { "platform": "web", "channel": "MARKETPLACE", "httpStatus": 409, "code": "SLOT_TAKEN", "note": "replay did not create a second booking" },
+  "cancel": { "httpStatus": 200, "status": "EXPIRED", "note": "hold had expired by the time of cancel" },
+  "residual": "GET /providers/:id/slots shows the 07:00 slot back in the list (120 slots); booking state EXPIRED — no HELD residual",
+  "verdict": "PARTIAL",
+  "notExercised": [
+    "reception / CLINIC_LINK channel: 403 FEATURE_DISABLED key PROVIDER_SITES_ENABLED scope GLOBAL (a second launch gate) — that channel was not exercised",
+    "channels were approximated via API headers/platform (web/ios) — real reception UI not used"
+  ],
+  "notes": "Exactly one accepted (201 marketplace) among the three channels able to attempt; website and app got typed 409 SLOT_TAKEN; replay 409; slot released. This satisfies the concurrency outcome for 3 of 4 channels; G09 stays BLOCKED for the reception channel until PROVIDER_SITES_ENABLED is recorded, or coordinate a decision that 3/4 is enough."
+}
