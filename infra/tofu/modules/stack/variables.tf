@@ -210,5 +210,5 @@ variable "retired_services" {
 variable "extra_ci_site_buckets" {
   type        = list(string)
   default     = []
-  description = "Site buckets outside this stack that the CI role may still sync to (for example the retired kiorex buckets until the deploy workflow stops using them, and the Kiorly marketplace bucket)."
+  description = "Site buckets outside this stack that the CI role may still sync to (for example the retired site buckets until the deploy workflow stops using them, and the Kiorly marketplace bucket)."
 }
