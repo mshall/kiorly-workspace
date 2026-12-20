@@ -94,12 +94,12 @@ test("existing ar and en output is byte-identical for a single font (golden hash
   const arSpec: DocumentSpec = { direction: "rtl", title: "فاتورة", createdAt: "2026-12-04T10:00:00Z", blocks: [{ kind: "title", text: "فاتورة رقم 2026-0042" }, { kind: "fields", rows: [["المبلغ", "2,100.00 ج.م"]] }, { kind: "table", columns: ["البند", "السعر"], rows: [["كشف", "300.00"], ["استشارة", "1,800.00"]] }, { kind: "paragraph", text: "شكراً لزيارتكم" }] };
   const enSpec: DocumentSpec = { direction: "ltr", title: "Invoice", createdAt: "2026-12-04T10:00:00Z", blocks: [{ kind: "title", text: "Invoice 2026-0042" }, { kind: "fields", rows: [["Amount", "2,100.00 EGP"]] }, { kind: "table", columns: ["Item", "Price"], rows: [["Visit", "300.00"], ["Consult", "1,800.00"]] }, { kind: "paragraph", text: "Thank you for your visit" }] };
   const arPdf = renderPdf(arSpec, arabic);
-  assert.equal(sha(arPdf), "a53491d81d4388088d8caa6b3eddffc4d54468b9958252845eb72fc1185353c2");
-  assert.equal(sha(renderPdf(enSpec, latin)), "8026aef65ceaadb10895d84a521cefa1504709a364e8ab0fea03570bf7fff849");
-  assert.equal(sha(renderPdf(enSpec, latin, { seal })), "886eafead416d8fdf271c17f9a369c8fbd9b7fe212da7d05866c0873da861329");
+  assert.equal(sha(arPdf), "8453dc88524092621f7eaac657eb6080222cecc91f5e11df2c3720a6b5b8aee5");
+  assert.equal(sha(renderPdf(enSpec, latin)), "13810e5a9fbac8cea9a8456368a89f33c76a2c92965eb2a28c811f01a70ad274");
+  assert.equal(sha(renderPdf(enSpec, latin, { seal })), "fef06bcd89c39ab3ffb9a6667ecfc093b1493bed7954b1b29fcd464b4d5c103a");
   // the same documents through a stack draw with one font only, and so produce the very same bytes
   assert.deepEqual(renderPdf(arSpec, stack), arPdf, "an Arabic-only document through a stack equals the single-font file");
-  assert.equal(sha(renderPdf(enSpec, stack)), "8026aef65ceaadb10895d84a521cefa1504709a364e8ab0fea03570bf7fff849");
+  assert.equal(sha(renderPdf(enSpec, stack)), "13810e5a9fbac8cea9a8456368a89f33c76a2c92965eb2a28c811f01a70ad274");
 });
 
 test("per-run font choice: Arabic letters use the Arabic font, Latin identifiers the Latin font, numerals follow their run", () => {

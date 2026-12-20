@@ -10,7 +10,7 @@ import { composeLayers, defaultPolicyRegistry, EGYPT_POLICY_LAYERS, PolicyPackEr
  * Mock / fixture verification must never approve a real provider: callers must
  * keep `verificationMode: 'FIXTURE' | 'SIMULATED'` out of production activation.
  */
-export type OperatingMode = "KIORLY_STANDALONE" | "KIOREX_MARKETPLACE" | "COMBINED";
+export type OperatingMode = "KIORLY_STANDALONE" | "KIORLY_MARKETPLACE" | "COMBINED";
 export type OrganizationType =
   | "INDEPENDENT_PROFESSIONAL"
   | "SINGLE_BRANCH"
@@ -232,7 +232,7 @@ export function activationDecision(app: ProviderApplicationDraft, risk: { tier: 
   if (risk.tier === "BLOCK") common.push({ code: "RISK_BLOCK" });
   if (risk.forceManualReview) common.push({ code: "MANUAL_REVIEW_REQUIRED" });
   if (app.agreementsSigned !== true) common.push({ code: "AGREEMENTS_UNSIGNED" });
-  const marketplaceWanted = app.operatingMode === "KIOREX_MARKETPLACE" || app.operatingMode === "COMBINED";
+  const marketplaceWanted = app.operatingMode === "KIORLY_MARKETPLACE" || app.operatingMode === "COMBINED";
   const own: Record<GateName, Array<{ code: GateReason; detail?: string }>> = {
     softwareSubscription: [...(app.subscriptionReady ? [] : [{ code: "SUBSCRIPTION_NOT_READY" as const }]), ...(app.workspaceProvisioned ? [] : [{ code: "WORKSPACE_NOT_PROVISIONED" as const }])],
     marketplaceParticipation: [...(marketplaceWanted ? [] : [{ code: "MARKETPLACE_NOT_REQUESTED" as const }]), ...(app.marketplaceEligible ? [] : [{ code: "MARKETPLACE_NOT_ELIGIBLE" as const }]), ...(app.payReady ? [] : [{ code: "PAY_NOT_READY" as const }])],
@@ -520,10 +520,10 @@ export function providerPassportShareEligibility(_input?: {
 
 // ─────────────────────────────── shared advice (OB-06) ───────────────────────────────
 /**
- * What only KIOREX may say about a provider: verification mode, risk signals, scores, task outcomes and activation facts, from Kiorex-held records. Never
+ * What only KIORLY may say about a provider: verification mode, risk signals, scores, task outcomes and activation facts, from Kiorly-held records. Never
  * from partner input (a partner could otherwise declare PRODUCTION and clear manual review). Absent records mean FIXTURE: manual review, no activation.
  */
-export interface KiorexVerification {
+export interface KiorlyVerification {
   verificationMode?: VerificationMode; riskSignals?: string[]; duplicateScore?: number; ocrConfidenceMin?: number;
   tasks?: Record<string, TaskStatus>; agreementsSigned?: boolean; subscriptionReady?: boolean; payReady?: boolean; workspaceProvisioned?: boolean; marketplaceEligible?: boolean;
 }
@@ -540,21 +540,21 @@ export interface ProviderPolicyAdvice {
   governmentRegistryIntegration: GovernmentRegistryIntegrationStatus;
 }
 const ORG_TYPES: readonly OrganizationType[] = ["INDEPENDENT_PROFESSIONAL", "SINGLE_BRANCH", "MULTI_BRANCH", "MULTI_VERTICAL", "ENTERPRISE_GROUP", "HOSPITAL", "DEPARTMENT", "FRANCHISE"];
-const MODES: readonly OperatingMode[] = ["KIORLY_STANDALONE", "KIOREX_MARKETPLACE", "COMBINED"];
+const MODES: readonly OperatingMode[] = ["KIORLY_STANDALONE", "KIORLY_MARKETPLACE", "COMBINED"];
 /**
  * One helper for every product (replaces the six copied adapters: platform, Clinic, Pharmacy, Lab, Radiology, Dental). The product maps its own kind to
- * the verticals, passes what the applicant SAID about itself (organisation type, operating mode, as untrusted strings) and what KIOREX recorded
+ * the verticals, passes what the applicant SAID about itself (organisation type, operating mode, as untrusted strings) and what KIORLY recorded
  * (`verification`). The market is honoured (N-8); an unknown market throws PolicyPackError UNKNOWN_MARKET (fail closed).
  */
 export function adviceFor(input: {
   verticals: VerticalKind[]; market?: string | null; organizationType?: string | null; operatingMode?: string | null;
-  defaultOperatingMode?: OperatingMode; verification?: KiorexVerification | null; status?: ApplicationStatus; orgRef?: string; on?: string;
+  defaultOperatingMode?: OperatingMode; verification?: KiorlyVerification | null; status?: ApplicationStatus; orgRef?: string; on?: string;
   governmentRegistry?: { kycWireEnabled?: boolean; liveConfirmedByFounder?: boolean };
 }): ProviderPolicyAdvice {
   const verticals = [...new Set(input.verticals.length ? input.verticals : (["CLINIC"] as VerticalKind[]))];
   const country = (input.market ?? "EG").toUpperCase().slice(0, 2) || "EG";
   const organizationType: OrganizationType = ORG_TYPES.includes(input.organizationType as OrganizationType) ? (input.organizationType as OrganizationType) : verticals.length > 1 ? "MULTI_VERTICAL" : "SINGLE_BRANCH";
-  const operatingMode: OperatingMode = MODES.includes(input.operatingMode as OperatingMode) ? (input.operatingMode as OperatingMode) : (input.defaultOperatingMode ?? "KIOREX_MARKETPLACE");
+  const operatingMode: OperatingMode = MODES.includes(input.operatingMode as OperatingMode) ? (input.operatingMode as OperatingMode) : (input.defaultOperatingMode ?? "KIORLY_MARKETPLACE");
   const pack = resolvePolicy({ country, verticals, organizationType, operatingMode, ...(input.orgRef ? { orgRef: input.orgRef } : {}), ...(input.on ? { on: input.on } : {}) });
   const v = input.verification ?? {};
   const num = (x: unknown) => (typeof x === "number" && Number.isFinite(x) ? x : undefined);

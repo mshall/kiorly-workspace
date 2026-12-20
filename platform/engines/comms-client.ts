@@ -1,9 +1,9 @@
-// E38/E39 single communication layer, product side (ADR-101; wire contract @kiorex/contracts 1.28.0, SUPPLIER_ORDER since 1.32.0, WEB_PUSH since 1.40.0 openapi/kiorex-communications.v1.openapi.json).
-// Every product calls the Kiorex MessagingHub through THIS client instead of its own SMS / WhatsApp / e-mail / push sender:
-//   - signCommsRequest: the existing product-key HMAC (byte-identical to signControlPlaneRequest in @kiorex/contracts; no new crypto, the secret is never sent),
+// E38/E39 single communication layer, product side (ADR-101; wire contract @kiorly/contracts 1.28.0, SUPPLIER_ORDER since 1.32.0, WEB_PUSH since 1.40.0 openapi/kiorly-communications.v1.openapi.json).
+// Every product calls the Kiorly MessagingHub through THIS client instead of its own SMS / WhatsApp / e-mail / push sender:
+//   - signCommsRequest: the existing product-key HMAC (byte-identical to signControlPlaneRequest in @kiorly/contracts; no new crypto, the secret is never sent),
 //   - CommsClient: one signed call with a bounded in-request retry (full jitter) behind a circuit breaker, mapped to three outcomes (accepted | rejected | retry),
 //   - CommsDispatcher over a CommsOutboxStore port: durable product-side outbox with a claim lease, backoff with jitter, expiry, breaker-aware ticks, so a product keeps
-//     working (and keeps every message) while Kiorex is unreachable, and sends each message once when it comes back (idempotency key end to end),
+//     working (and keeps every message) while Kiorly is unreachable, and sends each message once when it comes back (idempotency key end to end),
 //   - verifyCommsCallback: status callbacks (signWebhook scheme) with key rotation (current and previous secret) and a replay window,
 //   - sendWithLocalFallback: SAFETY purposes raise the product's local in-app/staff-dashboard alert FIRST and never wait on the hub.
 // Pure and I/O-free (ADR-100): the product injects the HTTP transport, the store, the clock, randomness and sleep.
@@ -21,7 +21,7 @@ export const COMMS_PATHS = {
   optOuts: "/api/v1/comms/v1/opt-outs",
 } as const;
 /** Default product-side receiver paths (configurable per product key at the hub). */
-export const COMMS_RECEIVER_PATHS = { status: "/api/v1/webhooks/kiorex/communications", replies: "/api/v1/webhooks/kiorex/communications/replies", recipientLookup: "/api/v1/comms/recipients/:contactRef" } as const;
+export const COMMS_RECEIVER_PATHS = { status: "/api/v1/webhooks/kiorly/communications", replies: "/api/v1/webhooks/kiorly/communications/replies", recipientLookup: "/api/v1/comms/recipients/:contactRef" } as const;
 
 export type CommsChannel = "WHATSAPP" | "SMS" | "EMAIL" | "PUSH" | "WEB_PUSH";
 /** Template languages (0.27.0). Structurally the LocaleId of @kiorly/contracts/i18n (contracts 1.90.0: ar, en, fr, es); engines stays dependency-free, a test pins the two lists together. "ar" and "en" are the old values and stay valid. */
@@ -29,7 +29,7 @@ export const COMMS_LOCALES = ["ar", "en", "fr", "es"] as const;
 export type CommsLocale = (typeof COMMS_LOCALES)[number];
 /** What to send to a hub or consumer that predates the widening (contracts before 1.90.0 accept only ar and en): fr and es become en, the approved source language of the contract (toLegacyLocale). Widen servers first, then clients (CONTRACT.md section 5). */
 export const toLegacyCommsLocale = (l: CommsLocale): "ar" | "en" => (l === "ar" ? "ar" : "en");
-/** Purpose code (the closed catalogue is COMMS_PURPOSES in @kiorex/contracts; the hub refuses unknown codes). */
+/** Purpose code (the closed catalogue is COMMS_PURPOSES in @kiorly/contracts; the hub refuses unknown codes). */
 export type CommsPurposeCode = string;
 /** Default expiry and the local-fallback rule per purpose; MUST equal the contracts catalogue (parity test in platform/test/comms-client.test.ts). */
 export const PURPOSE_RUNTIME: Readonly<Record<string, { ttlSeconds: number; localFallbackRequired: boolean }>> = {
@@ -58,14 +58,14 @@ export interface CommsRequest {
 
 // ───────────────────────────────── signing (product -> hub) ─────────────────────────────────
 const sha256Hex = (body: string) => createHash("sha256").update(body).digest("hex");
-/** TIMESTAMP \n NONCE \n METHOD \n PATH(without query) \n sha256hex(BODY), HMAC-SHA256, base64url. Same bytes as @kiorex/contracts signControlPlaneRequest. */
+/** TIMESTAMP \n NONCE \n METHOD \n PATH(without query) \n sha256hex(BODY), HMAC-SHA256, base64url. Same bytes as @kiorly/contracts signControlPlaneRequest. */
 export function signCommsRequest(i: { productKey: string; secret: string; method: string; path: string; body?: string; timestamp?: number; nonce?: string }): Record<string, string> {
   const timestamp = String(i.timestamp ?? Date.now());
   const nonce = i.nonce ?? randomUUID();
   const canonical = `${timestamp}\n${nonce}\n${i.method.toUpperCase()}\n${i.path.split("?")[0]}\n${sha256Hex(i.body ?? "")}`;
   return {
-    "X-Kiorex-Product-Key": i.productKey, "X-Kiorly-Timestamp": timestamp, "X-Kiorly-Nonce": nonce,
-    "X-Kiorly-Signature": createHmac("sha256", i.secret).update(canonical).digest("base64url"), "X-Kiorex-Contract-Version": COMMS_CONTRACT_VERSION,
+    "X-Kiorly-Product-Key": i.productKey, "X-Kiorly-Timestamp": timestamp, "X-Kiorly-Nonce": nonce,
+    "X-Kiorly-Signature": createHmac("sha256", i.secret).update(canonical).digest("base64url"), "X-Kiorly-Contract-Version": COMMS_CONTRACT_VERSION,
   };
 }
 
@@ -91,7 +91,7 @@ export function verifyCommsCallback(i: { secrets: string[]; rawBody: string; hea
 }
 export const COMMS_STATUS_EVENTS = ["CommunicationDelivered", "CommunicationRead", "CommunicationFailed", "CommunicationOptOutRecorded"] as const;
 export type CommsStatusEvent = { eventId: string; type: (typeof COMMS_STATUS_EVENTS)[number]; occurredAt: string; data: Record<string, unknown> & { communicationId?: string; idempotencyKey?: string; orgId?: string } };
-/** Parse a VERIFIED callback body. Unknown types return null (acknowledge and ignore: forward compatible); full schema validation is validateEvent in @kiorex/contracts. */
+/** Parse a VERIFIED callback body. Unknown types return null (acknowledge and ignore: forward compatible); full schema validation is validateEvent in @kiorly/contracts. */
 export function parseCommsStatusEvent(rawBody: string): CommsStatusEvent | null {
   let e: unknown; try { e = JSON.parse(rawBody); } catch { return null; }
   const o = e as Partial<CommsStatusEvent>;
@@ -136,7 +136,7 @@ export class CommsClient {
   constructor(o: CommsClientOptions) {
     this.o = { timeoutMs: 5000, inlineRetries: 1, baseMs: 200, capMs: 2000, now: Date.now, random: Math.random, sleep: (ms) => new Promise((r) => setTimeout(r, ms)), ...o, baseUrl: o.baseUrl.replace(/\/+$/, "") };
     this.cooldownMs = o.breaker?.cooldownMs ?? 30_000;
-    this.breaker = new CircuitBreaker("kiorex-comms", { threshold: o.breaker?.threshold ?? 5, cooldownMs: this.cooldownMs, now: () => this.o.now() });
+    this.breaker = new CircuitBreaker("kiorly-comms", { threshold: o.breaker?.threshold ?? 5, cooldownMs: this.cooldownMs, now: () => this.o.now() });
   }
   /** True while the breaker is OPEN and still cooling down: a dispatcher skips the tick instead of hammering a down hub. */
   get circuitOpen(): boolean { const s = this.breaker.snapshot(); return s.state === "OPEN" && this.o.now() - Date.parse(s.openedAt ?? "0") < this.cooldownMs; }

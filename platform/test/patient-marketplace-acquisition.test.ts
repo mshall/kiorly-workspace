@@ -23,7 +23,7 @@ const base = (over: Partial<EligibilityInput> = {}): EligibilityInput => ({
   messagingConsentForInviteChannel: true,
   priorInvitationCount: 0,
   patientOptedOut: false,
-  alreadyLinkedToKiorex: false,
+  alreadyLinkedToKiorly: false,
   ...over,
 });
 
@@ -61,8 +61,8 @@ describe("patient-marketplace-acquisition (ADR-110)", () => {
   it("refuses opted-out, unverified contact, already linked, and attempt caps", () => {
     assert.equal(evaluateAcquisitionEligibility(base({ patientOptedOut: true })).eligible, false);
     assert.equal(evaluateAcquisitionEligibility(base({ contactVerified: false })).eligible, false);
-    assert.equal(evaluateAcquisitionEligibility(base({ alreadyLinkedToKiorex: false, messagingConsentForInviteChannel: false })).eligible, false);
-    assert.equal(evaluateAcquisitionEligibility(base({ alreadyLinkedToKiorex: true })).eligible, false);
+    assert.equal(evaluateAcquisitionEligibility(base({ alreadyLinkedToKiorly: false, messagingConsentForInviteChannel: false })).eligible, false);
+    assert.equal(evaluateAcquisitionEligibility(base({ alreadyLinkedToKiorly: true })).eligible, false);
     assert.equal(evaluateAcquisitionEligibility(base({ priorInvitationCount: 2 })).eligible, false);
   });
 
@@ -99,13 +99,13 @@ describe("patient-marketplace-acquisition (ADR-110)", () => {
   });
 
   it("attribution never counts an existing account as a new user", () => {
-    assert.equal(classifyAttribution({ patientInitiated: false, hadExistingKiorexAccount: true, inviteInvalidOrDuplicate: false }), "EXISTING_ACCOUNT_LINKED");
-    assert.equal(classifyAttribution({ patientInitiated: false, hadExistingKiorexAccount: false, inviteInvalidOrDuplicate: false }), "NEW_KIOREX_USER");
-    assert.equal(classifyAttribution({ patientInitiated: true, hadExistingKiorexAccount: false, inviteInvalidOrDuplicate: false }), "PATIENT_INITIATED");
+    assert.equal(classifyAttribution({ patientInitiated: false, hadExistingKiorlyAccount: true, inviteInvalidOrDuplicate: false }), "EXISTING_ACCOUNT_LINKED");
+    assert.equal(classifyAttribution({ patientInitiated: false, hadExistingKiorlyAccount: false, inviteInvalidOrDuplicate: false }), "NEW_KIORLY_USER");
+    assert.equal(classifyAttribution({ patientInitiated: true, hadExistingKiorlyAccount: false, inviteInvalidOrDuplicate: false }), "PATIENT_INITIATED");
   });
 
   it("invitation payload guard rejects clinical and identity keys", () => {
-    assert.doesNotThrow(() => assertInvitationPayloadSafe({ providerName: "Nile Clinic", link: "https://test.kiorex.com/a/x" }));
+    assert.doesNotThrow(() => assertInvitationPayloadSafe({ providerName: "Nile Clinic", link: "https://test.kiorly.com/a/x" }));
     assert.throws(() => assertInvitationPayloadSafe({ body: "Your lab result is ready" }));
     assert.throws(() => assertInvitationPayloadSafe({ patientId: "pat_1" }));
   });
@@ -177,15 +177,15 @@ describe("patient-marketplace-acquisition (ADR-110)", () => {
         orgRef: "org_hash_abc",
       }),
     );
-    assert.equal(decideActivationRedeem({ featureEnabled: false, claim, signedIn: false, alreadyLinkedToKiorex: false, consentGrantedForMarketplace: true }).ok, false);
-    assert.equal(decideActivationRedeem({ featureEnabled: true, claim, signedIn: false, alreadyLinkedToKiorex: false, consentGrantedForMarketplace: false }).ok, false);
-    const create = decideActivationRedeem({ featureEnabled: true, claim, signedIn: false, alreadyLinkedToKiorex: false, consentGrantedForMarketplace: true });
+    assert.equal(decideActivationRedeem({ featureEnabled: false, claim, signedIn: false, alreadyLinkedToKiorly: false, consentGrantedForMarketplace: true }).ok, false);
+    assert.equal(decideActivationRedeem({ featureEnabled: true, claim, signedIn: false, alreadyLinkedToKiorly: false, consentGrantedForMarketplace: false }).ok, false);
+    const create = decideActivationRedeem({ featureEnabled: true, claim, signedIn: false, alreadyLinkedToKiorly: false, consentGrantedForMarketplace: true });
     assert.equal(create.ok, true);
     if (create.ok) {
       assert.equal(create.next, "CREATE_ACCOUNT");
-      assert.equal(create.attribution, "NEW_KIOREX_USER");
+      assert.equal(create.attribution, "NEW_KIORLY_USER");
     }
-    const link = decideActivationRedeem({ featureEnabled: true, claim, signedIn: true, alreadyLinkedToKiorex: false, consentGrantedForMarketplace: true });
+    const link = decideActivationRedeem({ featureEnabled: true, claim, signedIn: true, alreadyLinkedToKiorly: false, consentGrantedForMarketplace: true });
     assert.equal(link.ok, true);
     if (link.ok) assert.equal(link.next, "LINK_EXISTING");
   });

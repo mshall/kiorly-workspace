@@ -6,7 +6,7 @@ import { valueSummary, type ActionItem, type Permission } from "./fi-action-cent
 import type { Locale } from "./fi-briefing.ts";
 
 export interface FiAdapter {
-  product: "clinic" | "pharmacy" | "lab" | "radiology" | "dental" | "nurse" | "kiorex";
+  product: "clinic" | "pharmacy" | "lab" | "radiology" | "dental" | "nurse" | "kiorly";
   /** Read-only, tenant-scoped queries over the product's own records. `coverage` states honestly what is supplied. */
   facts(scope: FiScope): Promise<{ facts: FiFact[]; coverage: Coverage }>;
   detectorInput(scope: FiScope): Promise<DetectorInput>;

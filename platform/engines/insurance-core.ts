@@ -1,5 +1,5 @@
 // S06 insurance core (grows E34 `claims.ts`, which stays as it was for its existing users): payer and plan registry, contracted price lists, eligibility,
-// pre-authorisation, claim lifecycle, remittance and denial tracking. Shapes and states follow @kiorex/contracts 1.56.0 (types/insurance-eligibility,
+// pre-authorisation, claim lifecycle, remittance and denial tracking. Shapes and states follow @kiorly/contracts 1.56.0 (types/insurance-eligibility,
 // insurance-preauthorisation, insurance-claim; event InsuranceClaimStateChanged).
 //
 // Payer modes: MANUAL (staff record what the payer answered) and MOCK (a deterministic fixture payer). REAL is refused by this core: a real payer needs a

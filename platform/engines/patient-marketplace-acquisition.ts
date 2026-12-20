@@ -2,9 +2,9 @@
  * Consent-based patient marketplace acquisition (pure, no I/O).
  *
  * Composes provider operating mode, eligibility, invitation state transitions,
- * consent purpose codes and attribution classification for the Kiorly → Kiorex
+ * consent purpose codes and attribution classification for the Clinic → Kiorly
  * organic growth flywheel. Products own persistence, messaging and Passport;
- * this module never creates a Kiorex account, never merges medical identities,
+ * this module never creates a Kiorly account, never merges medical identities,
  * and never assumes invitation permission from a staff member.
  *
  * Distinct from:
@@ -88,7 +88,7 @@ export const ACQUISITION_CONSENT_PURPOSES = [
 export type AcquisitionConsentPurpose = (typeof ACQUISITION_CONSENT_PURPOSES)[number];
 
 export type AttributionKind =
-  | "NEW_KIOREX_USER"
+  | "NEW_KIORLY_USER"
   | "EXISTING_ACCOUNT_LINKED"
   | "REACTIVATED_USER"
   | "DUPLICATE_OR_INVALID_INVITE"
@@ -132,7 +132,7 @@ export interface EligibilityInput {
   messagingConsentForInviteChannel: boolean;
   priorInvitationCount: number;
   patientOptedOut: boolean;
-  alreadyLinkedToKiorex: boolean;
+  alreadyLinkedToKiorly: boolean;
   fraudRiskScore?: number; // 0..1; above threshold blocks
   isHistoricalBackfill?: boolean;
   /** Patient-initiated QR / portal (Mode D) bypasses unsolicited invitation but not consent. */
@@ -238,7 +238,7 @@ function ageYears(dob: string, now: Date): number | null {
 
 /**
  * Deterministic eligibility. Never performs cross-tenant lookups; callers supply
- * already-authorized local facts only. Does not disclose whether a Kiorex account exists.
+ * already-authorized local facts only. Does not disclose whether a Kiorly account exists.
  */
 export function evaluateAcquisitionEligibility(input: EligibilityInput): EligibilityResult {
   const reasons: EligibilityReasonCode[] = [];
@@ -254,7 +254,7 @@ export function evaluateAcquisitionEligibility(input: EligibilityInput): Eligibi
   if (input.config.operatingMode === "PATIENT_INITIATED" && !input.patientInitiated) {
     reasons.push("MODE_REQUIRES_PATIENT_INITIATION");
   }
-  if (input.alreadyLinkedToKiorex) reasons.push("ALREADY_LINKED");
+  if (input.alreadyLinkedToKiorly) reasons.push("ALREADY_LINKED");
   if (input.patientOptedOut) reasons.push("OPTED_OUT");
   if (!input.contactVerified) reasons.push("CONTACT_UNVERIFIED");
   if (!input.patientInitiated && !input.messagingConsentForInviteChannel) reasons.push("MESSAGING_CONSENT_MISSING");
@@ -295,18 +295,18 @@ export function evaluateAcquisitionEligibility(input: EligibilityInput): Eligibi
   return { eligible, reasons, nextState, requiresGuardian };
 }
 
-/** Classify attribution after activation. Existing accounts are never NEW_KIOREX_USER. */
+/** Classify attribution after activation. Existing accounts are never NEW_KIORLY_USER. */
 export function classifyAttribution(o: {
   patientInitiated: boolean;
-  hadExistingKiorexAccount: boolean;
+  hadExistingKiorlyAccount: boolean;
   inviteInvalidOrDuplicate: boolean;
   reactivatedAfterDormancy?: boolean;
 }): AttributionKind {
   if (o.inviteInvalidOrDuplicate) return "DUPLICATE_OR_INVALID_INVITE";
-  if (o.patientInitiated && !o.hadExistingKiorexAccount) return "PATIENT_INITIATED";
-  if (o.hadExistingKiorexAccount && o.reactivatedAfterDormancy) return "REACTIVATED_USER";
-  if (o.hadExistingKiorexAccount) return "EXISTING_ACCOUNT_LINKED";
-  return "NEW_KIOREX_USER";
+  if (o.patientInitiated && !o.hadExistingKiorlyAccount) return "PATIENT_INITIATED";
+  if (o.hadExistingKiorlyAccount && o.reactivatedAfterDormancy) return "REACTIVATED_USER";
+  if (o.hadExistingKiorlyAccount) return "EXISTING_ACCOUNT_LINKED";
+  return "NEW_KIORLY_USER";
 }
 
 /**
@@ -493,16 +493,16 @@ export function decideActivationRedeem(input: {
   featureEnabled: boolean;
   claim: ReturnType<typeof verifyActivationClaim>;
   signedIn: boolean;
-  alreadyLinkedToKiorex: boolean;
+  alreadyLinkedToKiorly: boolean;
   consentGrantedForMarketplace: boolean;
 }): ActivationRedeemDecision {
   if (!input.featureEnabled) return { ok: false, code: "FEATURE_DISABLED" };
   if (!input.claim.ok) return { ok: false, code: input.claim.reason === "EXPIRED" ? "EXPIRED" : "INVALID" };
-  if (input.alreadyLinkedToKiorex) return { ok: false, code: "ALREADY_LINKED" };
+  if (input.alreadyLinkedToKiorly) return { ok: false, code: "ALREADY_LINKED" };
   if (!input.consentGrantedForMarketplace) return { ok: false, code: "CONSENT_REQUIRED" };
   const attribution = classifyAttribution({
     patientInitiated: false,
-    hadExistingKiorexAccount: input.signedIn,
+    hadExistingKiorlyAccount: input.signedIn,
     inviteInvalidOrDuplicate: false,
   });
   return {

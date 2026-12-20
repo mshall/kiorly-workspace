@@ -1,4 +1,4 @@
-/** Ledger of Kiorex-generated one-time codes: HASHES only (peppered), expiry, attempt counter. */
+/** Ledger of Kiorly-generated one-time codes: HASHES only (peppered), expiry, attempt counter. */
 export interface OtpRecord { phoneHash: string; codeHash: string; attempts: number; state: 'PENDING' | 'APPROVED' | 'EXPIRED' | 'LOCKED'; expiresAt: number }
 export interface OtpStore { create(tenantId: string, refHash: string, r: OtpRecord): Promise<void>; get(tenantId: string, refHash: string): Promise<OtpRecord | null>; update(tenantId: string, refHash: string, p: Partial<OtpRecord>): Promise<void> }
 export class MemoryOtpStore implements OtpStore {
