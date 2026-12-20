@@ -1,0 +1,116 @@
+{
+  "section": "S02",
+  "worker": "W391",
+  "sectionTitle": "EXISTENTIAL RISK REGISTER",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S02-R001",
+      "gap": "The only S02 register (_docs/closure-32/deliverables/S02_EXISTENTIAL_RISK_REGISTER_2026-12-17.md, 577 lines, unchanged since 29bf4cc5, still headed PROPOSED — NOT AN APPROVED RECORD) defines exactly ten XR-01..XR-10 risks, but every owner is 'TO BE APPOINTED' (0/10 named), every probability/impact/threshold is a PROPOSED analyst prior and no validation test is built or run. D-01..D-08 founder approvals (18 Dec, decisions register only) approved the actions (adopt the proposed baseline, appoint owners, ratify thresholds, confirm test-sink rule) without revising any register entry; D-02's note names only 'the founder' and the entries remain TO BE APPOINTED. D-42 ownership register, Q4 D-83 strategic-hypothesis register and D-87 top-ten residual-risk register are NOT implemented in workspace/marketplace/clinic/migration-hub at current heads. The older _docs/risk-mitigation-2026-12-07/RISK_REGISTER.json has 12 different risks (R01-R12), role ownerRole strings only, and no named owner or nine-field schema; it is not this register."
+    },
+    {
+      "id": "S02-R002",
+      "gap": "XR-01 premature expansion entry still names no owner ('TO BE APPOINTED'; proposed Founder/CEO role only), its probability/impact/threshold (activation_rate <80% etc.) are PROPOSED, the data source is 'not wired', validation test VT-01 (gate-evaluator + register-lint) is 'Not built, NOT RUN', and drill S02-DRILL-01 is NOT RUN; suggested fixture platform/test/s02-risk/premature-expansion.fixture.json does not exist. No S02 register evaluator/test in any inspected repo."
+    },
+    {
+      "id": "S02-R003",
+      "gap": "XR-02 feature complexity entry has no named owner (TO BE APPOINTED), all fields/threshold (task_abandonment_rate >20% etc.) are PROPOSED, the task-funnel data source is not wired, VT-02 is 'Not built, NOT RUN', and drill S02-DRILL-02 is NOT RUN; platform/test/s02-risk/feature-complexity.fixture.json does not exist."
+    },
+    {
+      "id": "S02-R004",
+      "gap": "XR-03 weak monetization entry has no named owner (TO BE APPOINTED), its monthly_contribution_margin signal is DEFINITION_ONLY (FI.MARGIN.CONTRIBUTION draft; revenue feed NOT_CONNECTED, slice flag OFF), thresholds are PROPOSED, VT-03 is 'Not built, NOT RUN', and drill S02-DRILL-03 is NOT RUN; platform/test/s02-risk/weak-monetization.fixture.json does not exist. D-73 support-workload code (marketplace PR #407 31b3c9e6) does not measure margin or touch S02."
+    },
+    {
+      "id": "S02-R005",
+      "gap": "XR-04 high cost-to-serve entry has no named owner (TO BE APPOINTED), support_hours_per_active_tenant_month is NOT_INSTRUMENTED (no support time-tracking; only env-cost estimates), thresholds are PROPOSED, VT-04 is 'Not built, NOT RUN', and drill S02-DRILL-04 is NOT RUN; platform/test/s02-risk/cost-to-serve.fixture.json does not exist. D-73 merged support-workload.ts (marketplace PR #407 31b3c9e6) measures ticket status/reopen/resolution/CSAT with staffing UNPROVEN; it is not a support-hours-per-tenant measure and supplies no S02 owner, threshold, register entry or test."
+    },
+    {
+      "id": "S02-R006",
+      "gap": "XR-05 low daily dependence entry has no named owner (TO BE APPOINTED), repeat_core_events_per_active_tenant_week is NOT_INSTRUMENTED (no usage/retention data, no pilot active), thresholds are PROPOSED, VT-05 is 'Not built, NOT RUN', and drill S02-DRILL-05 is NOT RUN; platform/test/s02-risk/low-daily-dependence.fixture.json does not exist. D-65 active-usage (marketplace PR #404 6012d2e3) is a generic windowed usage count not tied to XR-05."
+    },
+    {
+      "id": "S02-R007",
+      "gap": "XR-06 switching friction entry has no named owner (TO BE APPOINTED), migration_exception_rate is NOT_INSTRUMENTED at S02 level (Migration Hub PR #10 e38c88b5 adds a durable job journal/fencing/rehearsal evidence only), thresholds are PROPOSED, VT-06 is 'Not built, NOT RUN', and drill S02-DRILL-06 is NOT RUN; platform/test/s02-risk/switching-friction.fixture.json does not exist."
+    },
+    {
+      "id": "S02-R008",
+      "gap": "XR-07 inconsistent quality entry has no named owner (TO BE APPOINTED), cross_product_error_rate is NOT_INSTRUMENTED (OPS-01 NOT_STARTED; no cross-product error telemetry), thresholds are PROPOSED, VT-07 is 'Not built, NOT RUN', and drill S02-DRILL-07 is NOT RUN; platform/test/s02-risk/inconsistent-quality.fixture.json does not exist. D-72 merged support-root-cause taxonomy (marketplace PR #405 68685317) classifies support tickets and links recurring defects only; it is not a cross-product error-rate signal, does not amend XR-07 and has no S02 register test."
+    },
+    {
+      "id": "S02-R009",
+      "gap": "XR-08 medical/financial harm entry has no named owner (TO BE APPOINTED), unresolved_incidents is NOT_INSTRUMENTED (no incident register/triage system; OPS-01 NOT_STARTED), thresholds are PROPOSED, VT-08 is 'Not built, NOT RUN', and drill S02-DRILL-08 is NOT RUN; platform/test/s02-risk/harm-incident.fixture.json does not exist."
+    },
+    {
+      "id": "S02-R010",
+      "gap": "XR-09 easy imitation entry has no named owner (TO BE APPOINTED), referral_completion_rate is UNKNOWN / NOT_INSTRUMENTED (referral completion not confirmed), thresholds are PROPOSED, VT-09 is 'Not built, NOT RUN', and drill S02-DRILL-09 is NOT RUN; platform/test/s02-risk/easy-imitation.fixture.json does not exist."
+    },
+    {
+      "id": "S02-R011",
+      "gap": "XR-10 excessive agent dependence entry has no named owner (TO BE APPOINTED), change_failure_rate is NOT_INSTRUMENTED (S26: 50/50 engine owners NEEDS_HUMAN, CODEOWNERS in 4/9 repos only, no branch protection), thresholds are PROPOSED, VT-10 is 'Not built, NOT RUN', and drill S02-DRILL-10 is NOT RUN; platform/test/s02-risk/agent-dependence.fixture.json does not exist. The new DS-1 separation-drills harness (workspace 9c8dd2b5, G06-G13, all BLOCKED) is a service-separation gate harness owned by 'separation QA (DeepSeek DS-1 harness)', not the S02 register evaluator or an alert sink."
+    },
+    {
+      "id": "S02-R012",
+      "gap": "Register Summary matrix B / §5 proposes one signal and candidate source per risk (activation_rate, task_abandonment_rate, monthly_contribution_margin, support_hours_per_active_tenant_month, repeat_core_events_per_active_tenant_week, migration_exception_rate, cross_product_error_rate, unresolved_incidents, referral_completion_rate, change_failure_rate), but every source is explicitly not wired/not found/not built, 0/10 signal values are observed, and §9.1 records R012 'no instrumentation -> NOT_STARTED'. No S02 signal evaluator, metric dictionary (S02-M-01..10) or instrumentation exists; generic merged D-72/D-73 support analytics and D-65 usage definitions are not tied to the ten XR entries."
+    },
+    {
+      "id": "S02-R013",
+      "gap": "Missing-is-not-zero is only a written rule (S02 deliverable §3.2-§3.3); the empty-source evaluator test S02-MVZ-01 is explicitly 'not built, NOT RUN' and no S02 register/reporting code exists. WS D-73 support-workload uses UNAVAILABLE for missing CSAT and withholds under-minimum samples, but that is support-CSAT metric code, not the S02 register or its ten signal evaluators, and no empty-source S02 test exists in any inspected repo."
+    },
+    {
+      "id": "S02-R014",
+      "gap": "Drill S02-DRILL-01 (premature expansion) is a specification only, status NOT RUN; suggested fixture platform/test/s02-risk/premature-expansion.fixture.json (seed s02-01-20261217) does not exist; platform/test/s02-risk/ absent at HEAD and in siblings; no seeded run, runId, OK->BREACHED transition or receipt."
+    },
+    {
+      "id": "S02-R015",
+      "gap": "Drill S02-DRILL-02 (feature complexity) is a specification only, NOT RUN; platform/test/s02-risk/feature-complexity.fixture.json (seed s02-02-20261217) does not exist; no seeded run, runId or transition."
+    },
+    {
+      "id": "S02-R016",
+      "gap": "Drill S02-DRILL-03 (weak monetization) is a specification only, NOT RUN; platform/test/s02-risk/weak-monetization.fixture.json (seed s02-03-20261217) does not exist; no synthetic cohort fixture, run or transition."
+    },
+    {
+      "id": "S02-R017",
+      "gap": "Drill S02-DRILL-04 (high cost-to-serve) is a specification only, NOT RUN; platform/test/s02-risk/cost-to-serve.fixture.json (seed s02-04-20261217) does not exist; no seeded run or transition."
+    },
+    {
+      "id": "S02-R018",
+      "gap": "Drill S02-DRILL-05 (low daily dependence) is a specification only, NOT RUN; platform/test/s02-risk/low-daily-dependence.fixture.json (seed s02-05-20261217) does not exist; no seeded run or transition."
+    },
+    {
+      "id": "S02-R019",
+      "gap": "Drill S02-DRILL-06 (switching friction) is a specification only, NOT RUN; platform/test/s02-risk/switching-friction.fixture.json (seed s02-06-20261217) does not exist; no seeded run or transition."
+    },
+    {
+      "id": "S02-R020",
+      "gap": "Drill S02-DRILL-07 (inconsistent quality) is a specification only, NOT RUN; platform/test/s02-risk/inconsistent-quality.fixture.json (seed s02-07-20261217) does not exist; no seeded run or transition."
+    },
+    {
+      "id": "S02-R021",
+      "gap": "Drill S02-DRILL-08 (medical/financial harm) is a specification only, NOT RUN; platform/test/s02-risk/harm-incident.fixture.json (seed s02-08-20261217) does not exist; no seeded run or transition."
+    },
+    {
+      "id": "S02-R022",
+      "gap": "Drill S02-DRILL-09 (easy imitation) is a specification only, NOT RUN; platform/test/s02-risk/easy-imitation.fixture.json (seed s02-09-20261217) does not exist; no seeded run or transition."
+    },
+    {
+      "id": "S02-R023",
+      "gap": "Drill S02-DRILL-10 (excessive agent dependence) is a specification only, NOT RUN; platform/test/s02-risk/agent-dependence.fixture.json (seed s02-10-20261217) does not exist; no seeded run or transition. DS-1 separation drills (9c8dd2b5) are different G06-G13 gates, all BLOCKED, with no S02 threshold or register state."
+    },
+    {
+      "id": "S02-R024",
+      "gap": "No simulated breach has run or recorded a recipient. The register only proposes role recipients 'to be appointed' and a future internal sink s02-test-sink.log with label role:s02-risk-owner@test.invalid; no S02 alert route/sink exists (G-03), nothing was emitted, and no run evidence names a recipient or synthetic destination. D-04 confirmed the policy only."
+    },
+    {
+      "id": "S02-R025",
+      "gap": "No simulated breach executed, so no concrete state change was observed. XR status OK->BREACHED, gate holds (expansion gate HELD, quality hold, safety hold, agent-deploy freeze) and evidence records exist only as 'proposed simulated state' bullets inside NOT RUN drill blocks (G-04, G-06); no register-state store or evaluator is built."
+    },
+    {
+      "id": "S02-R026",
+      "gap": "No clearing run, clear-condition evaluation or cleared-state evidence exists. Recovery datasets s02-01-recovery..s02-10-recovery and RESOLVED transitions are proposed specifications only inside NOT RUN drills; no hysteresis/clear rule engine or evidence record is built (G-04, G-07)."
+    },
+    {
+      "id": "S02-R027",
+      "gap": "No breach simulation exists or was exercised, so no run demonstrates internal-test-only alerts and zero real outbound. The no-real-paging rule is design/policy context only (register §3.4, D-04 approval); no S02 route, sink or zero-outbound assertion/test is built in workspace or any sibling repo (G-03)."
+    }
+  ]
+}

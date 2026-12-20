@@ -1,0 +1,144 @@
+{
+  "section": "S11",
+  "worker": "W380",
+  "sectionTitle": "MARKETPLACE LIQUIDITY, TRUST AND REPEAT USE",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S11-R002",
+      "gap": "No new useful-supply grouping evidence: passport-scale/supply-core.ts and supply.service.ts are unchanged at Marketplace b9b248e2 since 31b3c9e6; buildSupplyReport still has no seeded multi-specialty useful-supply/denominator fixture (groupBy 'specialty' only asserts demand is withheld). New V6 provider-site catalogues (Clinic/Pharmacy/Lab/Dental/Radiology/Nursing) are vertical storefront adapters, not supply metrics."
+    },
+    {
+      "id": "S11-R003",
+      "gap": "supply-core.ts unchanged at b9b248e2; each cell still reports only priceRange {min,max}, with no price-band grouping/dimension or seeded price-range supply fixture. New V6 provider-site server-priced catalogues/quotes do not add a supply price-band metric or fixture."
+    },
+    {
+      "id": "S11-R004",
+      "gap": "supply-core.ts unchanged at b9b248e2; the report still carries one observationPeriod per report with a single count per cell, with no time-window bucketing and no per-window supply fixture. Provider-site availability windows are booking availability, not supply metrics by time window."
+    },
+    {
+      "id": "S11-R005",
+      "gap": "No seeded fixture with a registered-but-unverified or PAUSED/unbookable provider asserting exclusion from the useful-supply metric; supply.service.ts and its LIVE/verified/bookable integration seed are unchanged by any merge in 31b3c9e6..b9b248e2. New adapter paused/unavailable cases (e.g. Clinic paused doctor, Nursing paused service) test booking refusal/availability, not the supply count."
+    },
+    {
+      "id": "S11-R006",
+      "gap": "No dense-local-rollout vs dispersed-supply comparison in the new merged range: V6-E/F/G/H/I/L provider-site adapters only add vertical catalogs/booking; passport-scale supply-core, V7-J growth-metrics cohorts (INDEPENDENT/PROVIDER_INVITED/HOUSEHOLD_DELEGATE) and Clinic geo-rollout are unchanged, and none define dense vs dispersed supply cohorts with a seeded comparison."
+    },
+    {
+      "id": "S11-R007",
+      "gap": "No search-to-slot comparison for two rollout patterns: V7-J growth-metrics and passport-v2-g6 search-core/supply code are unchanged; the new Lab adapter's multilingual test search (searchTests) is a provider-site catalogue lookup, not a search-to-slot metric or rollout-cohort fixture."
+    },
+    {
+      "id": "S11-R008",
+      "gap": "No zero-result rate split by rollout pattern: search-core/SearchStateViews are unchanged; the Lab adapter test only asserts an unmatched catalogue query returns [] and provider-site empty states, not a zero-result metric or dense-vs-dispersed comparison."
+    },
+    {
+      "id": "S11-R009",
+      "gap": "No time-to-next-appointment comparison for rollout patterns: supply-core waitHoursMedian and readiness metrics are unchanged; new provider-site adapters expose quote turnaround/validity and hold expiry (e.g. Lab estimatedTurnaroundHours), not a time-to-next-appointment comparison metric."
+    },
+    {
+      "id": "S11-R010",
+      "gap": "No confirmed-booking counts/rate for two rollout patterns: V7-J growth-metrics is unchanged and defines only its own cohort kinds; new provider-site adapter tests confirm/hold single bookings and race cases in fixtures but produce no rollout-pattern comparison metric or independent fixture."
+    },
+    {
+      "id": "S11-R011",
+      "gap": "No provider-cancellation count/rate for rollout patterns: new adapters only add per-journey cancel/refund/hold-expiry mechanics (Clinic, Dental, Pharmacy, Lab, Nursing, Radiology) and no rollout-level metric; D-72/D-73 support-ticket metrics are unchanged and are not provider cancellations."
+    },
+    {
+      "id": "S11-R012",
+      "gap": "No actual wait error from synthetic booked-vs-seen timestamps against an independent clock oracle: trust-core WAIT_ACCURACY and booking/supply code are unchanged; new adapter fixed-clock tests cover hold TTL/reconcile/refunds and never compare booked-vs-seen wait error or rollout patterns."
+    },
+    {
+      "id": "S11-R013",
+      "gap": "New provider-site team/staff surfaces do not meet the credential assertion: Dental V6-H PUBLIC_CATALOG category 'team' filters credentialVerified && listedPublicly but returns only kind/ref/name/role/specialties/languages/branchRefs/photo (no verification status, source or date); Nursing V6-L staffCanTake rejects unverified/expired credentials and status shows the credential label RN only after the nurse accepts, with no verification status/source/date; DoctorProfilePage's boolean verified badge is unchanged."
+    },
+    {
+      "id": "S11-R015",
+      "gap": "New V6 provider-site quotes do surface cancellation terms (Dental quote test expects cancellationTerms matching /24 hours/ from the practice policy; Nursing terms() uses cancellationPolicy or cancellationHours; Pharmacy uses a fixed CANCELLATION_TERMS string; Lab returns a fixed cancellation sentence), but these are provider-site adapter quotes (several service-only with no HTTP/renderer: Clinic/Dental/Lab/Nursing/Pharmacy docs declare no HTTP surface or renderer wiring) and no test asserts a marketplace listing display whose terms match the provider-configured policy snapshotted in effect at booking time."
+    },
+    {
+      "id": "S11-R016",
+      "gap": "No accessibility evidence: apps/web changed only api/client.ts and generated schema in 31b3c9e6..b9b248e2; FiltersSheet.tsx and search UI are unchanged. New provider-site tests are API/unit only; no keyboard-only, screen-reader or axe/WCAG assertion for FiltersSheet exists in the new merges."
+    },
+    {
+      "id": "S11-R018",
+      "gap": "No zero-result search alternative with distance and timing: search-core/SearchStateViews are unchanged and apps/web is unchanged apart from generated API client/schema. New provider-site empty states (Lab [] search, Nursing out-of-coverage covered districts/alternatives, Dental/Pharmacy availability states) are not marketplace search alternatives and carry no distance/timing."
+    },
+    {
+      "id": "S11-R019",
+      "gap": "No seeded listing/search fake-urgency audit: listing/search/profile copy is unchanged and patient-notice forbidden-word guard remains notices-only. Dental V6-H urgent services carry urgentNotice {receipt:'REQUEST_RECEIVED', guaranteedImmediateCare:false} and a test asserts the notice on a provider-site catalogue, but that is a receipt-not-guarantee disclaimer, not a seeded marketplace listing/search inspection or content check for fabricated scarcity/countdown/unverified urgency."
+    },
+    {
+      "id": "S11-R025",
+      "gap": "No booking confirmation-SLA breach flag to operations: booking.service.ts and confirmationDueAt are unchanged. Nursing V6-L records an internal scheduleConfirmedAt on confirmation and status exposes only the boolean scheduleConfirmed; no test asserts a displayed confirmation SLA/timestamp or an operations breach flag. Other new adapters expose hold/quote validity (reservationExpiresAt/holdExpiresAt), not confirmation SLA."
+    },
+    {
+      "id": "S11-R026",
+      "gap": "No persisted per-slot confidence/source indicator visible to consumers: new provider-site adapters give explicit availability states/reasons (Radiology unavailable/downtime, Nursing paused service/lapsed credential -> NO_AVAILABILITY, Pharmacy out-of-stock state, Dental closed/paused), but none persists a per-slot confidence or source field or asserts one in a consumer view; marketplace search availability remains FRESH/STALE/MISSING for the result only."
+    },
+    {
+      "id": "S11-R027",
+      "gap": "No simulated slot/bookings outage or inconsistency recovery with audit trail: new adapter sweeper/reconcile paths (Lab reconcile, Pharmacy reconcile, Dental reconcile, Nursing reconcileOpen, Radiology expireDue) only finish lapsed holds, late payments, releases and refunds; tests assert idempotent expiry/refund/retry, not restoration of consistent slot truth and booking states after an outage with an audit assertion."
+    },
+    {
+      "id": "S11-R029",
+      "gap": "No provider-calendar-offline marketplace scenario: new provider-site states are paused/inactive/downtime mechanics (Radiology handleDowntime reassigns machine/returns RESCHEDULE_NEEDED, Lab inactive storefront BOOKING_INACTIVE, Pharmacy closed/paused explicit, Nursing paused service/lapsed credential -> NO_AVAILABILITY). None is a synthetic provider calendar offline with honest unavailable availability, no double booking and a recovery reconciliation assertion."
+    },
+    {
+      "id": "S11-R030",
+      "gap": "New adapters add hold-expiry tests but none meets all parts of the abandoned-checkout assertion: Clinic 'an unconfirmed hold expires' asserts claimedKeys []/EXPIRED/alternatives and 'late payment after expiry is refunded once' asserts one refund and no confirmed booking; Dental 'late payment after hold expired' asserts slot released/CANCELLED/one refund and reconcile expires lapsed holds; Radiology 'an expired hold releases the machine once, and a late payment after expiry is refunded exactly once' asserts bookings.size 0 and one COMPENSATION_REFUND_REQUIRED audit row. No test asserts the expired slot becomes bookable again together with an audit entry for the expiry/reservation release; Clinic/Dental assert no audit, and Radiology's audit assertion covers only refund compensation."
+    },
+    {
+      "id": "S11-R032",
+      "gap": "No alternate-slot acceptance flow with persisted notifications: new Clinic V6-E reschedule/transfer tests ('reschedules to another time of the same doctor and keeps one claim', 'branch transfer ... old one is released') are explicit patient-requested reschedule/transfer, not accepting an offered alternate slot, and persist no notification; Radiology handleDowntime reassigns a machine, Dental returns CHAIR_BUSY/SLOT_TAKEN without an acceptance path, Lab returns SLOT_UNAVAILABLE with alternatives but never accepts one; no notification code exists in any new adapter."
+    },
+    {
+      "id": "S11-R033",
+      "gap": "No valid notification receipt evidence: no new provider-site adapter contains notification/notify/deliver code or a provider delivery receipt (grep finds none); Dental urgent.receipt is a request acknowledgement and Pharmacy receipt is a payment/handover receipt. No test shows a synthetic booking notification yielding a persisted visible provider receipt, nor failed-notification retry/error with no invented receipt; V7-I notice service is unchanged."
+    },
+    {
+      "id": "S11-R036",
+      "gap": "No review/booking dispute handling: new Dental/Nursing feedback tests cover verified completed-visit feedback (Dental moderation state VISIBLE/HIDDEN) only, and grep finds no dispute/complaint case in the new provider-site code. No filed, assigned, tracked-to-resolution dispute with persisted history visible to involved parties; D-72/D-73 support-ticket taxonomy/metrics are unchanged."
+    },
+    {
+      "id": "S11-R038",
+      "gap": "New adapters expose actual refund state/totals but no displayed refund progress: Pharmacy status returns payment REFUNDED and receipt.refundMinor and a failing refund is retried; Dental private ledger returns refundedMinor/paidMinor after a partial refund; Nursing status paymentInfo shows refundedMinor and journey; Radiology/Lab journeys move payment REFUNDED/REFUND_PENDING. These are final-state totals/journeys, not a synthetic refund display whose progress is derived from refund state and updates through state changes; tests assert once-only refunds/final totals/retry, not progress display."
+    },
+    {
+      "id": "S11-R039",
+      "gap": "No patient appointment-history evidence: Dental V6-H private overview returns appointments and nextAppointment, but its tests seed only two upcoming appointments (at +2 and +3 days) and assert branch splitting/other-practice NOT_LINKED; no past-and-upcoming history fixture and no same-practice other-patient isolation assertion. Nursing's assigned list is one current request only, Clinic status is one request; AppointmentsPage/family-hub tests are unchanged."
+    },
+    {
+      "id": "S11-R040",
+      "gap": "Umbrella still unmet: new V6 provider-site adapters add pieces (Dental private plan/sessions/next appointment, Pharmacy receipt, Nursing recurring-visit quote, Lab/Radiology released-report read-back) but recurring appointment series still do not exist (see R043) and no single seeded synthetic patient exercises all listed features; V7-J producer wiring remains unbuilt."
+    },
+    {
+      "id": "S11-R043",
+      "gap": "Nursing V6-L adds checkRecurrence/planOccurrences and stores visitsTotal/perWeek on a request; tests assert recurring-visit quoting/validation ('prices recurring visits and a package as published') and remainingVisits after one completion. But planOccurrences is only a dispatcher proposal (not called in tests) and the code states every occurrence is still assigned and accepted on its own; no test requests a recurring series whose multiple resulting bookings persist and appear in history. 'recurr' elsewhere remains billing/provider-site marketing wording."
+    },
+    {
+      "id": "S11-R044",
+      "gap": "No result read-back with access-audit entry: Lab V6-G releaseView/STATUS exposes only authorised released-report metadata (recordId/version/signedAt, superseded/withdrawn) and has no audit code or tests. Radiology V6-I adds readSharedReport read-back under share scope/expiry/revocation/tenant checks and writes AUDIT rows for VIEWER_HANDOFF_ISSUED/REPORT_SHARED/SHARE_REVOKED, but no test asserts an access-audit row for a successful patient result read-back (only VIEWER_URL_REFUSED and COMPENSATION_REFUND_REQUIRED are asserted), and readSharedReport itself only increments SHARE.uses with no audit row; radiology portal flag stays launch-locked OFF."
+    },
+    {
+      "id": "S11-R045",
+      "gap": "No audited patient document view/download with other-organisation denial: Clinic V6-E releasedDocuments lists visit metadata (VISIT_SUMMARY/PRESCRIPTION/LAB_RESULT) only to the signed-in owning Passport (guest gets [], another patient status null), but content stays in the patient's vault and is metadata-only with no download/audit. Lab V6-G preserves the uploaded original/source immutably and revoke removes staff access while other org/branch/site see no request, but no patient view/download with access audit is tested or implemented. Radiology logs DOCUMENT_SUBMITTED audit on upload and quarantines pending files, with isolation tests, not download/view of permitted documents with access audit."
+    },
+    {
+      "id": "S11-R046",
+      "gap": "No prescription-history read-back from a second authorized session: Clinic V6-E releasedDocuments can include kind PRESCRIPTION metadata for the owning patient around a visit, but its test seeds only VISIT_SUMMARY, returns metadata only and has no second-session read-back. Pharmacy V6-F handles prescription requests/reorder refusal but provides no prescription history; records/prescriptions read-back tests are unchanged."
+    },
+    {
+      "id": "S11-R048",
+      "gap": "No patient invoice list tied to bookings with ledger-matching statuses and cross-patient invisibility: Dental V6-H private ledger returns plan-level instalments/paidMinor/outstandingMinor from practice payment rows; Pharmacy receipt lists fulfilled lines/refundMinor and a guest claim code; neither is an invoice list tied to bookings matching ledger statuses with a cross-patient isolation test. V7-E patient-expenses remains a manual patient-entered ledger and finance-documents/patient-pay code is unchanged."
+    },
+    {
+      "id": "S11-R051",
+      "gap": "No dedicated test that a synthetic patient books another provider and leaves a prior provider without penalty or blocked account: new provider-site adapter tests cover single-provider cancel/refund/reschedule/direct-attribution mechanics only; V5-F D08 direct entry while Marketplace listing paused is unchanged, and no contractual/UI lock-in evidence was added."
+    },
+    {
+      "id": "S11-R052",
+      "gap": "No rendered/API marketplace direct-contact path added: apps/web changed only api/client.ts and generated schema; DoctorProfilePage/AppointmentPage tel: links and catalogue clinic.phone code are unchanged. New provider-site features are not marketplace patient contact (Pharmacy RX route-to-contact uses branch phone, Nursing deliberately hides staff phone, Dental branches expose phone on a provider site, Radiology report page is portal/report content); no seeded marketplace UI/API check finds no hidden/blocked direct contact."
+    }
+  ]
+}

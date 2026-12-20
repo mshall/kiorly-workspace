@@ -1,0 +1,136 @@
+{
+  "section": "S22",
+  "worker": "W383",
+  "sectionTitle": "SECURITY, PRIVACY AND RECOVERY",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S22-R011",
+      "gap": "Partial only. Clinic D-53 (87823f9d) adds a 12-capability matrix (4 primary-only / 8 additional-role, explicit denials, maker-checker refund, fail-closed) with parity tests; D-48 (89799128) masks support tickets by default with owner-approved, time-boxed, audited unmasking; D-52 (de2bf4df) gates synthetic-admin MFA to isolated TEST accounts. At Clinic origin/main d190b3e5 the full role matrix is still absent (no authz/matrix/adjudication doc), CLINIC_SCOPE_ROLES is still only CLINIC_ADMIN/BRANCH_MANAGER (common/clinic-scope.ts:11), integration clients without explicit scopes still default to APPOINTMENTS_READ+APPOINTMENTS_WRITE (integration-client.service.ts:119), no service-account inventory exists, legacy super_admin/PLATFORM_SUPER_ADMIN_EMAILS remain unscoped (common/platform-super-admin.ts). Marketplace #415 MFA step-up and #422 alt-factor gates add no permission-model proof. No merged test shows every role, service account and support user at minimum permissions."
+    },
+    {
+      "id": "S22-R018",
+      "gap": "Unchanged. Field-encryption keys have no rotation/re-encryption job: Clinic Docs/SECRETS_INVENTORY.md still says the home-visit-address-key is 'never rotate[d] once data exists'; Docs/HB07_EGRESS.md says a key rotation needs a re-encryption job that is not built. Only Cloudflare TURN has a manual --rotate script and integration-client rotateSecret is application-level. The only automated no-keys check (apps/api/src/platform/secrets-hygiene.node.test.ts) scans source files for four patterns and never reads logs; no test confirms no keys appear in logs. New commits (D-15 f6e28791, D-55 ef4ee67a, Marketplace #414/#415/#422) touch no key generation, rotation or log-scan test."
+    },
+    {
+      "id": "S22-R019",
+      "gap": "Unchanged. Application encryption covers only selected fields (common/pii-crypto.ts: home-visit addresses + CM04 patient address/emergency contact; clinician-verification/field-crypto.ts: clinician national ID); names, MRN, phone, national ID and email remain plaintext on Patient and are returned (PA04 fixture). DB TLS verification is not enforced by default (prisma/create-prisma-client.ts:35-36 leaves sslmode to the URL; lambda db-seed/db-backup use no-verify). Only field-level tests assert plaintext absence for those fields; no test inspects the synthetic data set stored and serialised and confirms plaintext is absent. D-15 minimizeData is a projection helper, not at-rest/in-transit encryption."
+    },
+    {
+      "id": "S22-R020",
+      "gap": "Partial only. D-48 masks Clinic support ticket list/detail and support tracking-log views by default and audits unmasked reads; D-69 allow-list redacts diagnostic wallet-share projections; D-15 minimizeData is purpose-based projection, not log output. No merged test scans diagnostic/log samples generally and finds no raw patient identifiers and secrets; existing coverage is a growth-line-only PHI scan (workspace e2e 56) plus specific never-log-the-token/OTP tests. Acceptance requires masking of diagnostic and log samples proven by an output scan."
+    },
+    {
+      "id": "S22-R021",
+      "gap": "Still negative. E48 audit hash chain + daily external digest exist but AUDIT_INTEGRITY_ENABLED is off by default; tamper tests assert detection (TAMPERING_SUSPECTED), not that a tampering attempt fails, and audit_logs remain ordinary mutable rows (no append-only enforcement). AuditService.record at Clinic d190b3e5 still catches every error and only logs a warning (fail-open, audit/audit.service.ts:315-349). Restricted audit reads exist on admin audit-log/audit-integrity endpoints only, no general proof. New Clinic #376 D-55 ef4ee67a only prepends a comment watermark to tenant exports; it adds no audit protection, tamper-refusal or restricted-read test."
+    },
+    {
+      "id": "S22-R022",
+      "gap": "Unchanged. CM09 flag clinic.data_retention_v2 is launch-locked OFF; retention.service.ts states 'Disposal is permanently disabled: there is no code path that deletes or anonymises a record here'; periods come only from a counsel-approved market pack (none approved) and default retain. retention.integration.test.ts only checks the would-be-eligible overview/plan (disposal disabled). D-15 f6e28791 decideRetention defaults RETAIN and is not wired to any purge. No enforced per-record-class retention period or purge-at-expiry test exists."
+    },
+    {
+      "id": "S22-R023",
+      "gap": "Unchanged. CM09 recordLegalHold/TenantOffboarding.legalHold are honoured only in read-only retention overview/erasure plans and export eligibility; there is no deletion/erasure executor, so no merged test shows a synthetic legal hold refuses purge or deletion. D-15 decideRetention(legalHold:true) -> RETAIN is a pure decision only. Acceptance requires a test confirming deletion is refused under hold."
+    },
+    {
+      "id": "S22-R025",
+      "gap": "Partial, with new D-55 watermark. Clinic D-51 75a0f5d5 gives the 7-surface export-control register (descriptive for six non-RP-02 surfaces), RP-02 field-level redaction / 403 missing viewer / 400 bad format / audit metadata; per-download audits tenant_export.downloaded and org.export.downloaded and token-family isolation are tested. New Clinic PR #376 ef4ee67a (merged 2026-12-19T23:24:37Z, PR checks green) prepends '# KORLY-EXPORT-WATERMARK tenant=<id> job=<id> generatedAt=<ISO>' to READY SC-05 tenant/patient artifacts with tenant-export-watermark.node.test.ts (deterministic line, CR/LF flattening, byte-identical CSV sections, token never in artifact). Still open: AuditService.record fail-open; SC-05/ORG tokens are 72 h reusable bearers (tenant-export.service.ts:20; org-backup.service.ts:29) with ORG_* outside POST /exports/:id/revoke; no consent/purpose/legal-hold gate (D-15 export wiring blocked by M16 real-data approvals, mailbox c04fe670); no deletion executor; six surfaces descriptive; watermark absent from org-backup and other export families. Export controls not satisfied across the surface."
+    },
+    {
+      "id": "S22-R027",
+      "gap": "Runbooks exist (Clinic Docs/runbooks/PDPC_DATA_BREACH.md, workspace INCIDENT_RESPONSE.md, PAY_INCIDENT_RUNBOOK.md) but no recorded synthetic tabletop with detection, incident owner, actions and evidence handling; owners/contacts remain NEEDS_HUMAN and Pay alerts are defined-not-deployed. New Clinic D-15/D-55/launch-gates and Marketplace #414/#415/#422 add no incident exercise. Workspace DS-1 9c8dd2b5 is a product-separation failure-drill harness (G06-G13, all 8 BLOCKED / 0 PASS, honesty rule) - not an incident-response tabletop."
+    },
+    {
+      "id": "S22-R029",
+      "gap": "Partial only. New green suites add synthetic allowed paths (Clinic #376 watermark node tests, #363 D-15 22 node tests, #367 passport-signin node tests, Marketplace #414 dental-site unit tests, earlier D-48/D-51/D-52/D-69) but there is still no S22 allowed-case set covering the section: key rotation / whole-data encryption / retention purge / legal-hold refusal / revocation across open tabs-mobile sync-search-reports-notifications-thumbnails / restore metrics / review checklist lack allowed cases. Many new suites are fake-Prisma or memory-store unit tests rather than normal-application-interface integration tests, so the generic acceptance 'automated suites exercise synthetic allowed cases through normal application interfaces and integration tests and pass' is not met for S22."
+    },
+    {
+      "id": "S22-R030",
+      "gap": "Partial only. Denied-path tests exist (D-48 pending/wrong-approver/expired unmask stays masked; D-51 unauthorized role/format denied; D-53 explicit denials; Marketplace #414 withdrawal blocks publication/rollback; earlier PA04/e02/security suites) but no complete S22 denied-case set exists: key management / log-secret scan, retention/legal hold, open-tab/mobile-sync/search/report/notification/thumbnail revocation, restore metrics and unsupported-claim checks lack denied tests. D-15 node tests and V6-H unit tests are fake-Prisma/memory-store; acceptance for the S22 set not met."
+    },
+    {
+      "id": "S22-R031",
+      "gap": "Still not met. No canonical test inventory exists (S26-R010 remains NOT_STARTED); new suites include direct DB seeding/service instantiation and fake-Prisma/memory-store doubles (Clinic #376 tenant-export-watermark FakePrisma, #363 D-15 node tests, #367 passport-signin node tests, Marketplace #414 dental tests with MemoryDentalStore/FakePurger, earlier D-48 integration seeds Prisma directly). Acceptance requires a test inventory showing allowed/denied cases exercised only via normal application interfaces and integration tests with no privileged backdoor."
+    },
+    {
+      "id": "S22-R032",
+      "gap": "No review check confirms no offensive testing is scheduled or executed. Records still show an executed internal white-box penetration test with exploit proofs (PENTEST_2026-11_REPORT, 24 Nov) and SAST/SCA execution, while the external pentest remains required (NH017). New commits add no review/attestation; DS-1 separation drills are 8 BLOCKED/0 PASS and not offensive testing. Prohibition not shown satisfied."
+    },
+    {
+      "id": "S22-R033",
+      "gap": "No review record confirms only synthetic data was accessed across the campaign. Existing statements are scoping lines inside deliverables/pentest reports; BE-06 isolation review remains gate NOT MET (Clinic main deploy can still reach the live Pilot; kx-test holds real organisation data), and there is no isolated Clinic TEST stack. New tests use synthetic fixtures/reserved domains but no campaign-wide review; partial only."
+    },
+    {
+      "id": "S22-R034",
+      "gap": "Partial only. Marketplace Family Hub (PR #394 ce7f7e4c) rechecks authority on a 30 s timer/focus/online and clears query/subject/queue caches on 409/404 (jsdom web tests + API integration test). No mounted already-open-tab test drives a real server-side user-access revocation, no cross-tab sync, and general SPA already-rendered data still survives until the next request/401. New Marketplace #414 media withdrawal drops the public render at next read (server projection); #415/#422 add no open-tab revocation test. Acceptance 'open tabs stop showing or performing authorized actions and the test records denial' not met generally."
+    },
+    {
+      "id": "S22-R035",
+      "gap": "Unchanged. No test drives mobile offline-queue/sync after revocation and proves no revoked-user data is returned; no local-store purge/TTL proof. Clinic mobile.integration only covers remote sign-out revoking device+refresh session and R014's replayed queued write refusal; kiorly-business-mobile Docs/SECURITY says a revoked device gets 401 DEVICE_REVOKED and the app wipes its session, but no sync test or local-store audit exists. D-94 remains OPEN; acceptance not met."
+    },
+    {
+      "id": "S22-R036",
+      "gap": "Partial only. Specific link-revocation tests exist: D-69 978e3715 wallet share link returns 404 after LAB_RESULTS withdrawal; kiorly-radiology 1d60caa (origin/main 80e75c7) revokes referrer portal links on patient-consent withdrawal (e2e referral-intake-flow NOT_FOUND, audit referrerLinksRevoked); kiorly-lab a5f5e7b stops patient links of superseded report versions; Clinic SC-05 POST /exports/:id/revoke clears the download hash. But still no common link-revocation matrix; ORG_* jobs are 404 to revoke and the ORG token keeps working (tenant-export-revoke test), SC-05/ORG tokens are 72 h reusable bearer capabilities not bound to user/session, and no test shows an issued link failing after user/session/password/role revocation. Marketplace #414 handoff revokedAt is another specific-token test only. Acceptance for links after revocation not met."
+    },
+    {
+      "id": "S22-R037",
+      "gap": "Unchanged. No merged test shows search results, suggestions, counts or previews excluding previously accessible records after revocation; existing search/scoping tests are read-time authorization/consent checks, not post-revocation of a previously accessible record. New Clinic #363/#367/#376 and Marketplace #414/#415/#422 add no search-revocation test. Acceptance not proven."
+    },
+    {
+      "id": "S22-R038",
+      "gap": "Unchanged. No test shows a report or cached download previously accessible to a revoked user becomes unavailable after revocation. D-51 75a0f5d5 tests export-time role field redaction/403 and audit; radiology/lab link tests are specific share-link/revision cases; Marketplace #414 media and Clinic #376 watermark touch other surfaces. Acceptance not met."
+    },
+    {
+      "id": "S22-R039",
+      "gap": "Unchanged. No merged test drives notification delivery and asserts nothing is delivered for a revoked user. Clinic D-47 cancels queued record-share outbox claims for Marketplace (record sharing, not user notifications); existing push tests do not suppress delivery after revocation and push subscriptions survive a single-session sid-only revoke. kiorly-business-mobile 32a17ee only routes cross-app links/notifications and its docs say device revocation clears the push token on the device record; no delivery-after-revocation test. Acceptance not met."
+    },
+    {
+      "id": "S22-R040",
+      "gap": "New closest evidence, still negative. Marketplace PR #414 b9b248e2 (V6-H Dental adapter, merged 2026-12-19T23:14:42Z; PR checks SUCCESS) adds DentalMediaService media publication rights: withdraw() sets withdrawnAt immediately (public projection drops the image at next render) and withdrawalPlan/reconcilePurges queue purging every derivative incl. THUMBNAIL (ba-1-thumb) + cache tags; dental-site-core.unit.spec.ts and dental-site-engine.unit.spec.ts assert the pending purge job and purger call. However the real CDN purge is not wired: provider-site-dental.module.ts uses pendingPurger returning confirmed:false and says the job stays PENDING; no HTTP thumbnail route/CDN fetch test shows a previously accessible thumbnail failing to load; flags dental.enabled/dental.passport_portal are LAUNCH_LOCKED OFF; tests use MemoryDentalStore + FakePurger and are unit-level, service-only. Clinic still has no thumbnail-serving route/test. Acceptance not met."
+    },
+    {
+      "id": "S22-R044",
+      "gap": "Unchanged. No recorded drill restores an encrypted synthetic backup into a separate isolated destination. Clinic SC-08 remains dry-run only (scripts/backup-restore-drill.sh --mode dry-run checks paperwork; report says RPO/RTO not measured; quarterly drill pending NH-018). kx-test/Pay EBS and local-laptop pg_dump drills are not Clinic isolated-destination restores; migration-hub e38c88b5 is a file-backed migration job journal/cutover rehearsal; workspace DS-1 G06-G13 are 8 BLOCKED/0 PASS separation drills. Acceptance not met."
+    },
+    {
+      "id": "S22-R045",
+      "gap": "Unchanged. No restore report records the recovered timestamp per domain and compares it with a predeclared objective; Clinic SC-08 has no measured timestamps (dry-run only), local/kx-test drills are ad hoc without approved per-domain objectives. Acceptance not met."
+    },
+    {
+      "id": "S22-R046",
+      "gap": "Unchanged. No per-domain missing-record count is compared with a predeclared objective in a merged restore report; existing counts are local/kx-test drill observations only and no Clinic restore has executed. Acceptance not met."
+    },
+    {
+      "id": "S22-R047",
+      "gap": "Unchanged. No merged report verifies integrity (hashes and relationships) per domain against a predeclared objective; local content-identical checks/kx-test ledger checks are not a per-domain objective comparison report. Acceptance not met."
+    },
+    {
+      "id": "S22-R048",
+      "gap": "Unchanged. No per-domain RPO is computed against one approved/predeclared objective; targets conflict (Clinic 24 h vs KX-10 5 min; Pay 15 min proposal; kx-test ~24 h / 11.5 h data age) and none is approved. Acceptance not met."
+    },
+    {
+      "id": "S22-R049",
+      "gap": "Unchanged. No timed restore measures RTO per domain against a consistent approved/predeclared objective; Clinic RDS restore has not run; only kx-test/Pay DB-only 37 s and local pg_restore seconds exist outside an approved objective set. Acceptance not met."
+    },
+    {
+      "id": "S22-R051",
+      "gap": "Unchanged. No recovery scenario/test covers role change with preserved data and correct permissions after recovery. Clinic e2e 46 M1/M2 only show mid-session role-downgrade next-request denial and soft-deleted user lockout; no restore/recovery-after-role-change test exists. Acceptance not met."
+    },
+    {
+      "id": "S22-R052",
+      "gap": "Unchanged. No lost-phone recovery scenario/test confirms session revocation, safe recovery and no secret exposure end-to-end. Clinic mobile remote sign-out tests + kiorly-business-mobile docs (revoked device -> 401 DEVICE_REVOKED, app wipes session) cover device revocation only; kiorly-account Docs/guides/GAP_REGISTER.md still lists 'Account recovery beyond e-mail verification - No dedicated recovery journey page'; its admin recovery is IdP-administrator lockout recovery, not lost-phone account recovery. No local-state/secret-exposure verification. Acceptance not met."
+    },
+    {
+      "id": "S22-R053",
+      "gap": "Not met. Clinic D-52 de2bf4df hashes, returns once and single-uses MFA recovery codes in a TEST-only synthetic-admin pilot with audit outcome strings, partial only. kiorly-account IDP_ADMIN_RECOVERY.md + idp-provider recovery tests cover administrative IdP lockout recovery (fixtures, FIXTURE_TESTED, no hosted PASS) and explicitly claim no live cutover; kiorly-account no-published-totp-secrets.test.ts is a source-tree TOTP-seed/log check for dev-idp only. No merged recovery test or runbook proves safe data/account recovery with a scan of logs and evidence finding no secrets exposed; backup/DR secret-rotation-under-recovery exercise absent. Acceptance not met."
+    },
+    {
+      "id": "S22-R054",
+      "gap": "Unchanged. No evidence-based market review checklist with per-item evidence requirements and sign-off states covering privacy, legal and clinical owners exists. Inputs are engineering status matrices (REGULATORY_READINESS_MATRIX, handbook 05, KX-15, ROPA template) and Passport market packs/guidance in PROPOSED/HUMAN_REVIEW_PENDING state. Clinic D-15 f6e28791 data-use matrix blocks real data pending DPO+LEGAL+PRODUCT_OWNER approvals with recorded evidence empty - not a market review checklist. No new deliverable."
+    },
+    {
+      "id": "S22-R055",
+      "gap": "Unchanged. No merged claim-to-evidence index or review check scans docs/UI and finds no unsupported certification claims. Existing guards are narrow (erx-scenarios-e2e scenario-map JSON, clinic interop 'contracts not certified', handbook/quality-monitor disclaimers). New D-15/D-55/launch-gates/V6-H docs add no claims review; acceptance not met."
+    }
+  ]
+}
