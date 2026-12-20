@@ -24,11 +24,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-        with: { path: kiorex-v2 }
+        with: { path: kiorly-workspace }
       - name: check out the product repositories next to the workspace
         run: |
           set -uo pipefail
-          cd kiorex-v2
+          cd kiorly-workspace
           : > ../missing-repos.txt
           # kiorly-dental: own repository since ADR-107 (the vertical registry loads its manifest)
           for r in kiorex-contracts kiorex-platform kiorex-account kiorly-pharmacy kiorly-lab kiorly-radiology kiorly-dental kiorly kiorex-patient-identity kiorex-erx-core; do
@@ -47,17 +47,17 @@ jobs:
       - name: link the Radiology and Dental workspace packages (no install scripts)
         run: |
           for d in kiorly-radiology kiorly-dental; do
-            if [ -d "kiorex-v2/$d" ]; then (cd "kiorex-v2/$d" && npm ci --ignore-scripts --no-audit --no-fund); else echo "::warning::$d not cloned: tests that load it are skipped"; fi
+            if [ -d "kiorly-workspace/$d" ]; then (cd "kiorly-workspace/$d" && npm ci --ignore-scripts --no-audit --no-fund); else echo "::warning::$d not cloned: tests that load it are skipped"; fi
           done
       - name: registry, conformance, fitness functions and traceability (all files, or the files that do not need a missing repository)
-        run: cd kiorex-v2/platform && bash ci-test.sh ../../missing-repos.txt
+        run: cd kiorly-workspace/platform && bash ci-test.sh ../../missing-repos.txt
       - name: KPI baseline
         run: |
           if grep -qE "kiorly-radiology|kiorly-dental" missing-repos.txt; then echo "::warning::KPI baseline skipped: it loads the Radiology and Dental manifests"; exit 0; fi
-          cd kiorex-v2 && node platform/kpi/baseline.ts | tee -a "$GITHUB_STEP_SUMMARY"
+          cd kiorly-workspace && node platform/kpi/baseline.ts | tee -a "$GITHUB_STEP_SUMMARY"
 
   # Unified Kiorly identity V1.0: generated SVG and raster assets must match the committed registry/manifest, and no tracked file in the
-  # workspace may carry the retired indigo or the old Kiorex logo files (product repos are covered by platform/test/brand-no-legacy.test.ts).
+  # workspace may carry the retired indigo or the retired logo files (product repos are covered by platform/test/brand-no-legacy.test.ts).
   brand:
     runs-on: ubuntu-latest
     timeout-minutes: 10
