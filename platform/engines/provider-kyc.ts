@@ -68,7 +68,7 @@ const licFixture: AdapterDef<LicencePort> = {
   }; },
 };
 const registry: AdapterDef<LicencePort> = {
-  meta: adapterMeta('kyc_licence', 'licence_registry', 'Professional licence registry (neutral contract)', 'vendor', "Kiorex's neutral contract: POST /v1/licences/verify {registry, licenceNumber, fullName?} with x-api-key -> {id, status, validUntil, nameMatch}. No public registry API is documented; the real mapping is pending an agreement"),
+  meta: adapterMeta('kyc_licence', 'licence_registry', 'Professional licence registry (neutral contract)', 'vendor', "Kiorly's neutral contract: POST /v1/licences/verify {registry, licenceNumber, fullName?} with x-api-key -> {id, status, validUntil, nameMatch}. No public registry API is documented; the real mapping is pending an agreement"),
   build: (c) => {
     const call = vendorHttp({ transport: c.transport, baseUrl: c.values.baseUrl, headers: () => ({ 'x-api-key': c.values.apiKey }) });
     return {

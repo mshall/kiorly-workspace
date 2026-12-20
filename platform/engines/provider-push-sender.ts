@@ -25,8 +25,8 @@ export function sanitizePushData(d: Record<string, unknown> | undefined, extra: 
   return out;
 }
 const DEEP_PATH = /^(appointment|invite|r|q|pharmacy\/order|lab\/booking|results|telemedicine|visit|vault|orders)(\/[A-Za-z0-9_-]{1,64})?$/;
-/** `kiorex://appointment/<id>` for the patient app, `kiorly://visit/<id>` for the staff app; the scheme comes from configuration (push.deepLinkSchemes). */
-export function buildDeepLink(product: 'kiorex' | 'kiorly', path: string, schemes: Record<string, string> = { kiorex: 'kiorex', kiorly: 'kiorly' }): string | null {
+/** `kiorly://appointment/<id>` for the patient app; other apps (for example the business app) get their scheme from configuration (push.deepLinkSchemes), keyed by app id. */
+export function buildDeepLink(product: string, path: string, schemes: Record<string, string> = { kiorly: 'kiorly' }): string | null {
   const p = path.replace(/^\/+/, '');
   const scheme = schemes[product];
   return scheme && /^[a-z][a-z0-9+.-]{1,30}$/.test(scheme) && DEEP_PATH.test(p) ? `${scheme}://${p}` : null;

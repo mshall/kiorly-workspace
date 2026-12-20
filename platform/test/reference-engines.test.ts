@@ -147,7 +147,7 @@ test("E22 rule approval: maker-checker, clinical approver, versions retire, only
 test("E20 terminology: licence gate, lookup, search, reviewed mappings only", () => {
   const t = new Terminology(); t.addSystem({ id: "loinc", name: "LOINC", version: "2.77", licence: "OPEN" });
   assert.throws(() => t.addSystem({ id: "snomed", name: "SNOMED", version: "x", licence: "LICENSED" }), /who holds the licence/);
-  t.addSystem({ id: "snomed", name: "SNOMED", version: "x", licence: "LICENSED", licenceHeldBy: "Kiorex Ltd" });
+  t.addSystem({ id: "snomed", name: "SNOMED", version: "x", licence: "LICENSED", licenceHeldBy: "Kiorly Ltd" });
   t.addConcept({ system: "loinc", code: "718-7", display: { en: "Hemoglobin", ar: "هيموغلوبين" }, active: true });
   t.addConcept({ system: "snomed", code: "38082009", display: { en: "Hemoglobin" }, active: true });
   assert.equal(t.lookup("loinc", "718-7")?.display.en, "Hemoglobin"); assert.equal(t.search("loinc", "هيمو", "ar").length, 1);

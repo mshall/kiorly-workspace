@@ -66,7 +66,7 @@ test("generated artefacts are current (run node platform/observability/payments/
 test("kx-test CloudWatch bridge: alarms read published metrics, metrics come from emitted names, alarms mirror rules, within the free metric allowance", () => {
   const cw = new Map(CLOUDWATCH_METRICS.map((m) => [m.name, m]));
   assert.equal(cw.size, CLOUDWATCH_METRICS.length);
-  assert.ok(CLOUDWATCH_METRICS.length <= 9, "9 custom metrics max: the account already publishes Kiorex/test BackupOk and the free tier is 10");
+  assert.ok(CLOUDWATCH_METRICS.length <= 9, "9 custom metrics max: the account already publishes Kiorly/test BackupOk and the free tier is 10");
   for (const m of CLOUDWATCH_METRICS) if (m.reduce !== "heartbeat") assert.equal(byName.get(m.from)?.emitted, true, `${m.name} reads ${m.from}, which the platform does not emit`);
   assert.equal(new Set(CLOUDWATCH_ALARMS.map((a) => a.name)).size, CLOUDWATCH_ALARMS.length);
   for (const a of CLOUDWATCH_ALARMS) {

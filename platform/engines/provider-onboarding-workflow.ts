@@ -103,8 +103,8 @@ export const toDraft = (r: OnboardingRecord): ProviderApplicationDraft => ({
 export type Command =
   | { type: "TRANSITION"; to: ApplicationStatus; reason?: string }
   | { type: "TASK"; taskKey: string; to: TaskStatus; verifier?: { kind: VerifierKind; ref: string }; evidenceRef?: string; expiresOn?: string; note?: string }
-  | { type: "FACT"; facts: Partial<Facts>; source: "KIOREX" }
-  | { type: "RISK"; riskSignals?: string[]; duplicateScore?: number; ocrConfidenceMin?: number; source: "KIOREX" }
+  | { type: "FACT"; facts: Partial<Facts>; source: "KIORLY" }
+  | { type: "RISK"; riskSignals?: string[]; duplicateScore?: number; ocrConfidenceMin?: number; source: "KIORLY" }
   | { type: "EXPIRE_IF_STALE" }
   | { type: "CREDENTIAL_LAPSED"; taskKey: string; to: "EXPIRED" | "REVOKED" }
   | { type: "STEP_FAILED"; step: "PROVISIONING" | "CONFIGURATION"; compensations: string[]; reason: string }
@@ -125,7 +125,7 @@ export function apply(r0: OnboardingRecord, e: Envelope, pack: CountryPolicyPack
     if (!def.transitions[r.status]?.includes(to)) fail("ILLEGAL_TRANSITION", `${r.status} -> ${to}`, { from: r.status, to });
     if (to === "ACTIVATED") {
       const d = activationDecision(toDraft(r), assessRisk(toDraft(r), pack), pack);
-      const needed = r.operatingMode === "KIORLY_STANDALONE" ? (["softwareSubscription", "regulatedClinical"] as const) : r.operatingMode === "KIOREX_MARKETPLACE" ? (["marketplaceParticipation", "regulatedClinical"] as const) : (["softwareSubscription", "marketplaceParticipation", "regulatedClinical"] as const);
+      const needed = r.operatingMode === "KIORLY_STANDALONE" ? (["softwareSubscription", "regulatedClinical"] as const) : r.operatingMode === "KIORLY_MARKETPLACE" ? (["marketplaceParticipation", "regulatedClinical"] as const) : (["softwareSubscription", "marketplaceParticipation", "regulatedClinical"] as const);
       const closed = needed.filter((g) => !d.gates[g]);
       if (closed.length) fail("ACTIVATION_GATES_CLOSED", `gates closed: ${closed.join(", ")}`, { closed, reasons: Object.fromEntries(closed.map((g) => [g, d.reasons[g]])) });
     }
@@ -152,8 +152,8 @@ export function apply(r0: OnboardingRecord, e: Envelope, pack: CountryPolicyPack
       }
       break;
     }
-    case "FACT": if (c.source !== "KIOREX") fail("ILLEGAL_TRANSITION", "facts come from Kiorex-held records only"); r.facts = { ...r.facts, ...c.facts }; log({ kind: "FACT", note: Object.keys(c.facts).join(",") }); break;
-    case "RISK": if (c.source !== "KIOREX") fail("ILLEGAL_TRANSITION", "risk inputs come from Kiorex-held records only");
+    case "FACT": if (c.source !== "KIORLY") fail("ILLEGAL_TRANSITION", "facts come from Kiorly-held records only"); r.facts = { ...r.facts, ...c.facts }; log({ kind: "FACT", note: Object.keys(c.facts).join(",") }); break;
+    case "RISK": if (c.source !== "KIORLY") fail("ILLEGAL_TRANSITION", "risk inputs come from Kiorly-held records only");
       if (c.riskSignals) r.riskSignals = [...c.riskSignals]; if (c.duplicateScore !== undefined) r.duplicateScore = c.duplicateScore; if (c.ocrConfidenceMin !== undefined) r.ocrConfidenceMin = c.ocrConfidenceMin; log({ kind: "FACT", note: "risk inputs" }); break;
     case "EXPIRE_IF_STALE": if (Date.parse(e.at) >= Date.parse(r.expiresAt) && def.transitions[r.status]?.includes("EXPIRED")) move("EXPIRED", "application deadline passed"); break;
     case "CREDENTIAL_LAPSED": {
