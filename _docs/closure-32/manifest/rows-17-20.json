@@ -3899,17 +3899,21 @@
     "risk": "medium",
     "dependency": "S19-R001..R024; S27 qualification",
     "owner": "lead",
-    "repoPath": "TBD — locate feature flag definitions and evaluator during discovery",
+    "repoPath": "mshall/kiorly-clinic",
     "reproduction": "Not yet reproduced (NOT_STARTED). Use a seeded synthetic flag/tenant fixture and execute the acceptance assertion in isolated TEST.",
     "acceptanceAssertion": "After a flag change, evaluation sees the new value within the declared propagation bound; a synthetic stale-cache scenario returns the correct current value or a documented staleness handling, never a wrong-tenant value.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/feature-flags/ff-lkg-cache.node.test.ts",
+      "apps/api/src/feature-flags/kiorly-flag-snapshot.service.ts",
+      "apps/api/src/feature-flags/feature-flags.service.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave55-s19.md",
+    "pr": "366",
+    "sha": "10bfc2783c3a53a5282fd4256449df1aabdd23d0",
     "deployedBuild": "",
     "rollback": "Set the affected flag OFF and revert the flag-config/code change; no production/live change permitted.",
-    "result": "NOT_STARTED",
-    "nextAction": "Inspect the flag registry and evaluator, then capture actual evaluated values per environment/market/plan/role."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged clinic PR #366 at 10bfc278: last-known-good flag cache hardening adds a declared staleness bound KIORLY_FLAGS_MAX_STALE_MS (default 24 h, 0 = unbounded), cache states UNMANAGED/COLD/FRESH/STALE/EXPIRED, cache metrics (servedStaleReads, consecutiveFailures, breakerOpen, launchLockedHeldOff, refreshOk/refreshFailed, maxStaleSeconds) and signature verification of the persisted cache. Test 'control-plane-down drill: cache serves, bound expires launch-locked only, recovery restores' (apps/api/src/feature-flags/ff-lkg-cache.node.test.ts) stubs the control plane with ECONNREFUSED: a 1 h old persisted snapshot is STALE and launch-locked clinic.enterprise_org and ordinary clinic.ops_depth_v4 still evaluate effective with servedStaleReads>0; a 25 h old cache beyond the 24 h bound is EXPIRED and launch-locked evaluates false while ordinary stays true; the bound is configurable; recovery refresh returns true -> FRESH, version 8, consecutiveFailures 0 and launch-locked effective true; the persisted tampered cache is ignored (COLD); 'the gate bit still comes from the snapshot' refuses a gate-unsatisfied snapshot; the poll breaker opens after 3 failures and closes on success. Docs _docs/service-separation/LKG_FLAG_CACHE_AND_MARKETPLACE_CALLS.md declare the bounded staleness and label the drill FIXTURE_TESTED (not DEPLOYED_TEST/VERIFIED_TEST). Residuals: offline drill with stubbed fetch/Prisma, Clinic service only (one consumer, not all nodes); no wrong-tenant stale-read probe (tenant scoping unchanged); within the default 24 h bound a short outage serves last-known values; no hosted TEST run. Next: run the control-plane-down drill on hosted AWS TEST with synthetic tenants and add a wrong-tenant stale-cache probe. MERGED = merged code + in-tree tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S19-R030",
@@ -3982,17 +3986,21 @@
     "risk": "medium",
     "dependency": "S19-R001..R024; S27 qualification",
     "owner": "lead",
-    "repoPath": "TBD — locate feature flag definitions and evaluator during discovery",
+    "repoPath": "mshall/kiorly-clinic",
     "reproduction": "Not yet reproduced (NOT_STARTED). Use a seeded synthetic flag/tenant fixture and execute the acceptance assertion in isolated TEST.",
     "acceptanceAssertion": "When the flag provider dependency is unavailable, flags fall back to a safe documented default (high-impact OFF) and the app still works; the synthetic outage test passes.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/feature-flags/ff-lkg-cache.node.test.ts",
+      "apps/api/src/feature-flags/kiorly-flag-snapshot.service.ts",
+      "apps/api/src/feature-flags/feature-flags.service.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave55-s19.md",
+    "pr": "366",
+    "sha": "10bfc2783c3a53a5282fd4256449df1aabdd23d0",
     "deployedBuild": "",
     "rollback": "Set the affected flag OFF and revert the flag-config/code change; no production/live change permitted.",
-    "result": "NOT_STARTED",
-    "nextAction": "Inspect the flag registry and evaluator, then capture actual evaluated values per environment/market/plan/role."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged clinic PR #366 at 10bfc278: Clinic last-known-good flag cache hardening with a synthetic control-plane-down outage drill. Test 'managed cold start with no snapshot and no cache: launch-locked stays OFF (not widened by the unmanaged unlock)' asserts a managed deployment cold-starts COLD with launchLockedHeldOff true, evaluate('t1', clinic.enterprise_org).effective false and isSpecialtyTemplateVisible false; 'control-plane-down drill: cache serves, bound expires launch-locked only, recovery restores' stubs fetch with ECONNREFUSED: the persisted snapshot keeps serving while STALE, beyond KIORLY_FLAGS_MAX_STALE_MS (default 24 h) the cache is EXPIRED so launch-locked/high-impact flags evaluate OFF while ordinary clinic.ops_depth_v4 keeps its last value and stays effective (the app still works), and recovery (refresh true, version 8) restores the launch-locked flag to effective true; a persisted cache failing signature verification is ignored as COLD with launch-locked OFF; the poll circuit breaker backs off after 3 failures and closes on success. Docs _docs/service-separation/LKG_FLAG_CACHE_AND_MARKETPLACE_CALLS.md document the states, bounded staleness and fail-closed defaults and label the control-plane-down drill FIXTURE_TESTED (offline, not run against live marketplace or kx-test). Residuals: high-impact/launch-locked flags are held OFF only once the cache is COLD or older than the declared bound (default 24 h; KIORLY_FLAGS_MAX_STALE_MS=0 disables the bound), so a shorter outage still serves last-known launch-locked values; offline stub drill in Clinic only; no marketplace/control-plane outage drill; no hosted TEST outage run. Next: founder-approved TEST bound and a hosted TEST control-plane-down smoke with synthetic data. MERGED = merged code + in-tree tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S19-R033",
