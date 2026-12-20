@@ -1,0 +1,8 @@
+# copy to backend.hcl (git-ignored). FOUNDER DECISION: Egypt-resident OBS (S3 API) vs the existing AWS state bucket. See README.
+bucket = "REPLACE_STATE_BUCKET"
+key    = "kiorly/prod-huawei-split/terraform.tfstate"
+region = "REPLACE"
+# OBS variant:
+#   endpoints = { s3 = "https://obs.<huawei region>.myhuaweicloud.com" }
+#   skip_credentials_validation = true, skip_requesting_account_id = true, skip_metadata_api_check = true, skip_region_validation = true, use_path_style = true
+#   use_lockfile = false   (OBS has no S3 lock file: apply from one place only)

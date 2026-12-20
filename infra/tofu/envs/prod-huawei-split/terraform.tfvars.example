@@ -1,0 +1,27 @@
+# PRODUCTION, Huawei Cloud Egypt. EXAMPLE ONLY: copy to terraform.tfvars (git-ignored) after the founder verifies region and quotas.
+# Sizing basis: _docs/huawei-readiness/02_SIZING_AND_COST.md (ESTIMATE, trial tier). No real ids, flavors are placeholders.
+huawei_region = "REPLACE_AFTER_REGION_VERIFICATION"
+
+hosts = {
+  platform    = { vcpus = 4, memory_gb = 16 } # Passport, Pay, Messaging Hub, Control Center API, jobs (single scheduler)
+  marketplace = { vcpus = 4, memory_gb = 8 }  # marketplace service (KIORLY_SERVICE_ROLE=marketplace)
+  provider    = { vcpus = 4, memory_gb = 8 }  # provider service + products (pharmacy, lab, dental, radiology, clinic)
+}
+
+databases = {
+  marketplace = { flavor = "REPLACE_RDS_FLAVOR", storage_gb = 100, password_secret_name = "kx-pro-dbmaster-marketplace" }
+  provider    = { flavor = "REPLACE_RDS_FLAVOR", storage_gb = 100, password_secret_name = "kx-pro-dbmaster-provider" }
+  platform    = { flavor = "REPLACE_RDS_FLAVOR", storage_gb = 100, password_secret_name = "kx-pro-dbmaster-platform", backup_keep_days = 35 }
+}
+
+images       = ["platform", "platform-marketplace", "platform-provider", "passport", "pharmacy-api", "lab-api", "clinic-api", "dental-api", "radiology-api"]
+secret_names = ["platform", "marketplace", "provider", "passport", "pay", "messaging", "pharmacy", "lab", "dental", "radiology", "clinic", "edge", "separation-ports"]
+log_services = ["marketplace", "provider", "platform", "passport", "pay", "messaging-hub", "pharmacy", "lab", "dental", "radiology", "clinic", "edge"]
+
+backends = {
+  marketplace = { host_names = ["api.kiorly.com"], port = 4010, host_group = "marketplace" }
+  provider    = { host_names = ["provider-api.kiorly.com"], port = 4020, host_group = "provider" }
+  passport    = { host_names = ["passport.kiorly.com"], port = 4001, host_group = "platform" }
+}
+
+alert_emails = [] # founder
