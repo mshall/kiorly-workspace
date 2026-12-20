@@ -72,7 +72,7 @@ const ALLOWED_CROSS_PACKAGES = [
   /^@kiorex\/patient-identity(\/|$)/, /^@kiorly\/patient-identity(\/|$)/,
   /^@kiorex\/erx-core(\/|$)/, /^@kiorly\/erx-core(\/|$)/,
   /^@kiorex\/engines$/, /^@kiorly\/engines$/,
-  /^@kiorly\/vertical-framework$/, /^@kiorex\/health-twin(\/|$)/, /^@kiorly\/mobile-foundation$/,
+  /^@kiorly\/vertical-framework$/, /^@kior(ex|ly)\/health-twin(\/|$)/, /^@kiorly\/mobile-foundation$/,
 ];
 test("R2: cross-product package imports are limited to published contract and kernel packages", { skip }, () => {
   const own: Record<string, RegExp> = { "kiorly-radiology": /^@kiorly\/(radiology|vertical-framework|edge-gateway|interop-fhir)/, "kiorly-dental": /^@kiorly\/(dental|vertical-framework)/ };
