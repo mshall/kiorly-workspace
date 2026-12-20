@@ -12,8 +12,9 @@ locals {
   acct     = local.is_aws ? data.aws_caller_identity.current[0].account_id : "hw"
   all_tags = merge({ Env = var.env_id, EnvTag = local.env_tag, ManagedBy = "opentofu", Project = "kiorly", CostCenter = "kiorly-platform", DataClass = module.registry.env.data_class }, var.tags)
 
-  api_services    = { for id, s in var.services : id => s if s.type == "api" }
-  static_services = { for id, s in var.services : id => s if s.type == "static" }
+  # retired_services: service ids kept only as backend ids (X-Kx-Service) or origin names; they get no distribution, DNS record or bucket from this stack.
+  api_services    = { for id, s in var.services : id => s if s.type == "api" && !contains(var.retired_services, id) }
+  static_services = { for id, s in var.services : id => s if s.type == "static" && !contains(var.retired_services, id) }
 
   deploy_bucket = local.is_aws ? "${local.prefix}-deploy-${local.acct}" : "${local.prefix}-deploy"
   backup_bucket = local.is_aws ? "${local.prefix}-backups-${local.acct}" : "${local.prefix}-backups"
@@ -55,7 +56,7 @@ locals {
       fqdn          = h.fqdn
       target        = local.cdn_targets[id].domain_name
       alias_zone_id = local.cdn_targets[id].hosted_zone_id
-    }
+    } if !contains(var.retired_services, id)
     }, {
     for id, h in module.registry_api_hosts.hosts : id => {
       zone_key      = h.domain_key
@@ -142,7 +143,7 @@ module "container_registry_aws" {
   create_github_oidc_provider  = var.create_github_oidc_provider
   deploy_bucket_name           = local.deploy_bucket
   deploy_document_name         = "${local.prefix}-deploy"
-  site_bucket_names            = [for id, s in local.static_sites_out : s.bucket]
+  site_bucket_names            = concat([for id, s in local.static_sites_out : s.bucket], var.extra_ci_site_buckets)
   cloudfront_distribution_arns = concat([for id, d in local.edge_distributions : d.arn], [for id, s in local.static_sites_out : s.arn])
 }
 module "container_registry_huawei" {
