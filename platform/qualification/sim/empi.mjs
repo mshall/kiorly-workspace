@@ -1,6 +1,6 @@
 // Seeded synthetic identity population and matcher qualification. SYNTHETIC DATA ONLY.
 // Ground truth is fixed at generation time (which query is which person), independently of the matcher under test.
-// usage: node empi.mjs <population> [queries] [seed]   (env PI_DIST = path to @kiorex/patient-identity dist/index.js)
+// usage: node empi.mjs <population> [queries] [seed]   (env PI_DIST = path to @kiorly/patient-identity dist/index.js)
 import { rng, pct } from "./rng.mjs";
 import os from "node:os";
 
@@ -104,7 +104,7 @@ const unintended = Object.entries(stats).filter(([k, s]) => !s.positive && !REVI
 const positives = sum((s) => (s.positive ? s.n : 0)), negatives = sum((s) => (s.positive ? 0 : s.n));
 lat.sort((a, b) => a - b);
 console.log(JSON.stringify({
-  harness: "empi", seed, population: N, queries: Q, library: `@kiorex/patient-identity ${PI.PATIENT_IDENTITY_VERSION}`,
+  harness: "empi", seed, population: N, queries: Q, library: `@kiorly/patient-identity ${PI.PATIENT_IDENTITY_VERSION}`,
   machine: `${os.cpus()[0].model}, ${os.cpus().length} cores, node ${process.version} (single thread, laptop, NOT production capacity)`,
   critical_verifiedWrongPerson: sum((s) => s.verifiedWrongPerson),
   reviewSurface: { recall: +(tp / positives).toFixed(4), precision: +(tp / (tp + fp)).toFixed(4), falsePositiveRate: +(fp / negatives).toFixed(4), unintendedReviewRate: +(unintended.reduce((a, [, s]) => a + surfaced(s), 0) / unintended.reduce((a, [, s]) => a + s.n, 0)).toFixed(4), reviewIsCorrectFor: [...REVIEW_IS_CORRECT], note: "positive = true person surfaced (verified, possible or conflict); negative surfaced = a human review was raised for a different person" },
