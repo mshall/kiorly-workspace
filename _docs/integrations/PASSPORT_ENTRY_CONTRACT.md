@@ -7,7 +7,7 @@ Owner of the Kiorly side: patient web (`kiorex-platform/apps/web`). Owner of the
 ```
 Kiorly landing / any private page
   -> /signin or /join   (Kiorly entry page: Sign in | Join us, provider link, browse link)
-  -> Passport authorize  (OIDC code + PKCE, client kiorex-web)   <- the only hand-off
+  -> Passport authorize  (OIDC code + PKCE, client kiorly-web)   <- the only hand-off
        phone number -> one-time code -> (optional second factor by policy)
   -> /auth/callback      (Kiorly)
   -> /welcome?next=...   (Kiorly: existing members are redirected on at once; new members get onboarding)

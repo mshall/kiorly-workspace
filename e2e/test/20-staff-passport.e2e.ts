@@ -42,11 +42,11 @@ describe('Clinic API accepts Passport access tokens (staff app)', () => {
     const [row] = await q('kiorly', `select l."linkedVia", l.subject from "KiorexIdentityLink" l join "User" u on u.id = l."userId" where u.email = 'frontdesk1.na@demo.kiorex.test'`);
     expect(row.linkedVia).toBe('PHONE_MATCH'); expect(row.subject).toBe(t.sub);
   });
-  it('an unlinked Passport (a patient), another client (kiorex-web) and no token are refused', async () => {
+  it('an unlinked Passport (a patient), another client (kiorly-web) and no token are refused', async () => {
     const patient = await staff('+201000001001');
     const r = await get(KIORLY_API, '/auth/me', patient.accessToken);
     expect(r.status).toBe(401); expect(code(r.body)).toBe('PASSPORT_NOT_LINKED');
-    const web = await loginWithPhone('+201000002001'); // client kiorex-web: not an accepted client of the Clinic API
+    const web = await loginWithPhone('+201000002001'); // client kiorly-web: not an accepted client of the Clinic API
     expect((await get(KIORLY_API, '/auth/me', web.accessToken)).status).toBe(401);
     expect((await get(KIORLY_API, '/auth/me', '')).status).toBe(401);
   });

@@ -114,6 +114,6 @@ export async function secondSuperAdmin() {
   await q('kiorex_account', `insert into accounts (sub, phone, phone_verified, name, roles) values ($1, $2, true, 'E2E Second Super Admin', '["ops_admin","super_admin"]'::jsonb)`, [SECOND_ADMIN.sub, SECOND_ADMIN.phone]);
   await q('kiorex_account', `insert into totp_credentials (sub, secret, confirmed_at) values ($1, $2, now())`, [SECOND_ADMIN.sub, SECOND_ADMIN.totp]);
   await resetOtpLimits();
-  const login = await loginWithPhone(SECOND_ADMIN.phone, { clientId: 'kiorex-ops', totpSecret: SECOND_ADMIN.totp });
+  const login = await loginWithPhone(SECOND_ADMIN.phone, { clientId: 'kiorly-ops', totpSecret: SECOND_ADMIN.totp });
   return { token: login.accessToken, sub: login.sub, drop };
 }

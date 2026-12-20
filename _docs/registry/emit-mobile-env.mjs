@@ -19,7 +19,7 @@ const ENVS = ["local", "local-android", "test", "pilot", "prod"];
 const arg = (n) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : undefined; };
 
 const LOCAL = {
-  kiorex: { EXPO_PUBLIC_API_URL: "http://localhost:4000/api/v1", EXPO_PUBLIC_OIDC_ISSUER: "http://localhost:4400", EXPO_PUBLIC_OIDC_CLIENT_ID: "kiorex-mobile" },
+  kiorex: { EXPO_PUBLIC_API_URL: "http://localhost:4000/api/v1", EXPO_PUBLIC_OIDC_ISSUER: "http://localhost:4400", EXPO_PUBLIC_OIDC_CLIENT_ID: "kiorly-mobile" },
   kiorly: { EXPO_PUBLIC_CLINIC_API: "http://localhost:3010/api/v1", EXPO_PUBLIC_PHARMACY_API: "http://localhost:3100/api/v1", EXPO_PUBLIC_LAB_API: "http://localhost:3200/api/v1", EXPO_PUBLIC_PASSPORT_ISSUER: "http://localhost:4400", EXPO_PUBLIC_PASSPORT_CLIENT_ID: "kiorly", EXPO_PUBLIC_PLATFORM_API: "http://localhost:4000/api/v1" },
 };
 
@@ -35,7 +35,7 @@ export function profile(reg, app, env) {
   const common = { APP_ENV: env === "test" ? "preview" : env === "pilot" ? "pilot" : "production", EXPO_PUBLIC_ENV: env === "prod" ? "production" : env };
   if (app === "kiorex") {
     const linkHost = hostOf(reg, reg.app_links.patient_app_host_service, env);
-    return { ...common, EXPO_PUBLIC_API_URL: `${h("kiorex.api")}/api/v1`, EXPO_PUBLIC_OIDC_ISSUER: issuer, EXPO_PUBLIC_OIDC_CLIENT_ID: "kiorex-mobile", APP_LINK_HOST: linkHost, EXPO_PUBLIC_LINK_HOSTS: linkHost };
+    return { ...common, EXPO_PUBLIC_API_URL: `${h("kiorex.api")}/api/v1`, EXPO_PUBLIC_OIDC_ISSUER: issuer, EXPO_PUBLIC_OIDC_CLIENT_ID: "kiorly-mobile", APP_LINK_HOST: linkHost, EXPO_PUBLIC_LINK_HOSTS: linkHost };
   }
   const linkHost = hostOf(reg, reg.app_links.staff_app_host_service, env);
   return {

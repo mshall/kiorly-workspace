@@ -66,8 +66,8 @@ export function totp(secretB32: string, at = Date.now()): string {
 
 /** Programmatic phone-OTP login: auth code + PKCE (S256) against the dev IdP using the seeded 000000 code. */
 export async function loginWithPhone(phone: string, opts: { clientId?: string; redirectUri?: string; otp?: string; totpSecret?: string; scope?: string; nonce?: string; codeOnly?: boolean } = {}): Promise<Login> {
-  const clientId = opts.clientId ?? 'kiorex-web';
-  const redirectUri = opts.redirectUri ?? (clientId === 'kiorex-ops' ? 'http://localhost:5181/auth/callback' : 'http://localhost:5180/auth/callback');
+  const clientId = opts.clientId ?? 'kiorly-web';
+  const redirectUri = opts.redirectUri ?? (clientId === 'kiorly-ops' ? 'http://localhost:5181/auth/callback' : 'http://localhost:5180/auth/callback');
   const b = new Jar();
   const verifier = randomBytes(32).toString('base64url');
   const challenge = createHash('sha256').update(verifier).digest('base64url');

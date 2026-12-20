@@ -52,7 +52,7 @@ describe('r. Organization onboarding: scan, resolve, two-person approval, commit
   };
   beforeAll(async () => {
     sup = (await opsLogin()).accessToken; patient = (await patientLogin(PATIENT_1)).accessToken;
-    prep = (await loginWithPhone('+201000009001', { clientId: 'kiorex-ops', otp: '000000', totpSecret: OPS_ADMIN_TOTP })).accessToken;
+    prep = (await loginWithPhone('+201000009001', { clientId: 'kiorly-ops', otp: '000000', totpSecret: OPS_ADMIN_TOTP })).accessToken;
     // OB-25: the Clinic receiver is launch-locked (403 FEATURE_DISABLED) until its gate is recorded and it is switched on. Dev-only gate, off again afterwards.
     if (MODE === 'kiorly') { await recordDevGate(sup, RECEIVER_FLAG); await setFlag(sup, RECEIVER_FLAG, 'ON'); await waitClinicFlags(); }
   });

@@ -37,8 +37,8 @@ async function webSignIn(p: (typeof PRODUCTS)[number], phone: string) {
   const r = await call(p.api, 'POST', '/auth/oidc/exchange', undefined, { code: a.code, codeVerifier: a.verifier, redirectUri: a.redirectUri, nonce });
   return { status: r.status, body: r.body, token: r.body?.[p.sessionKey] as string, endSessionUrl: r.body?.endSessionUrl as string | undefined };
 }
-/** The Passport account page session of a person (client kiorex-passport-web), used with /api/sessions exactly like the page does. */
-const accountPage = (phone: string) => loginWithPhone(phone, { clientId: 'kiorex-passport-web', redirectUri: `${PASSPORT}/account/callback` });
+/** The Passport account page session of a person (client kiorly-passport-web), used with /api/sessions exactly like the page does. */
+const accountPage = (phone: string) => loginWithPhone(phone, { clientId: 'kiorly-passport-web', redirectUri: `${PASSPORT}/account/callback` });
 const passportSessions = async (token: string) => ((await (await fetch(`${PASSPORT}/api/sessions`, { headers: { authorization: `Bearer ${token}` } })).json()) as any).sessions as Array<{ session_id: string; current: boolean; clients: string[] }>;
 const me = (p: (typeof PRODUCTS)[number], token: string) => call(p.api, 'GET', '/auth/me', token);
 

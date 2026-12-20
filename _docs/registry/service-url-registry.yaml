@@ -131,6 +131,7 @@ services:
       PUBLIC_BASE_URL: "{url:kiorex.api}"
       PUBLIC_APP_URL: "{url:kiorex.marketplace}/app"
       OIDC_ISSUER: "{issuer}"
+      OIDC_AUDIENCE: "kiorly-api" # 20 Dec 2026: Passport audience kiorly-api (one coordinated switch, no dual-accept window)
       CORS_ORIGINS: "{cors}"
       WIDGET_HOST: "{host:kiorly.widget}"
       LEADS_PUBLIC_ORIGINS: "{url:kiorly.marketing},{url:kiorly.business}" # 28 Nov 2026: the public site posts join requests to /api/v1/public/leads and reads the plans from GET /api/v1/public/plans; CORS for those two routes only (apps/api/src/leads/leads-cors.ts, site-plans/site-plans-cors.ts), NOT added to the API-wide CORS_ORIGINS list
@@ -332,6 +333,7 @@ services:
       APP_WEB_URL: "{url:kiorly.clinics}"
       WEB_PUBLIC_ORIGIN: "{url:kiorly.clinics}"
       KIORLY_OIDC_ISSUER: "{issuer}"
+      KIORLY_OIDC_BEARER_AUDIENCE: "kiorly-api,kiorly-clinic" # 20 Dec 2026: Passport audience kiorly-api (one coordinated switch, no dual-accept window)
       KIORLY_HOME_ORIGINS: "{url:kiorly.app}"
       # 18 Dec 2026 (founder: no kiorex anywhere). API and patient web moved to the kiorly hosts, each verified read-only on kx-test
       # (api.test.kiorly.com answers /api/v1/health/ready 200; test.kiorly.com answers 200). webhooks.test.kiorly.com and book.test.kiorly.com
@@ -357,6 +359,7 @@ services:
     env:
       WEB_APP_URL: "{url:kiorly.pharmacies}"
       OIDC_ISSUER: "{issuer}"
+      OIDC_AUDIENCE: "kiorly-api,kiorly-pharmacy" # 20 Dec 2026: Passport audience kiorly-api (one coordinated switch, no dual-accept window)
       KIORLY_HOME_ORIGINS: "{url:kiorly.app}"
       KIOREX_WEBHOOK_URL: "{url:kiorex.webhooks}/api/v1/webhooks/pharmacy"
       KIOREX_REFERENCE_FEED_URL: "{url:kiorex.api}/api/v1/reference/v1"
@@ -376,6 +379,7 @@ services:
     env:
       PUBLIC_BASE_URL: "{url:kiorly.labs}"
       OIDC_ISSUER: "{issuer}"
+      OIDC_AUDIENCE: "kiorly-api,kiorly-lab" # 20 Dec 2026: Passport audience kiorly-api (one coordinated switch, no dual-accept window)
       KIORLY_HOME_ORIGINS: "{url:kiorly.app}"
       KIOREX_WEBHOOK_URL: "{url:kiorex.webhooks}/api/v1/webhooks/lab"
       KIOREX_REFERENCE_FEED_URL: "{url:kiorex.api}/api/v1/reference/v1"
@@ -421,7 +425,7 @@ services:
     core: true
     envs: [dev, test, staging, pilot, prod]
     status: planned
-    note: "The Kiorly admin is the SAME Ops console build served on this host (apps/ops, edition detected from the host: Kiorly marks, provider-product views only). Same Passport client kiorex-ops with one more redirect URI (oidc client kiorex-ops-kiorly), same-origin /api routed to the Kiorex API at the CDN, ops roles only. See kiorex-platform/Docs/KIORLY_ADMIN.md."
+    note: "The Kiorly admin is the SAME Ops console build served on this host (apps/ops, edition detected from the host: Kiorly marks, provider-product views only). Passport client kiorly-ops with one more redirect URI (oidc client kiorly-ops), same-origin /api routed to the Kiorex API at the CDN, ops roles only. See kiorex-platform/Docs/KIORLY_ADMIN.md."
     env:
       VITE_KIORLY_ADMIN_HOSTS: "{host:kiorly.admin}"
   - id: kiorly.api
@@ -465,25 +469,19 @@ cors:
   kiorex.passport: [kiorex.marketplace, kiorex.admin, kiorly.app]
 
 oidc_clients:
-  - id: kiorex-web
-    service: kiorex.marketplace
+  - id: kiorly-web
+    service: kiorly.marketing
     redirect_paths: [/auth/callback]
     post_logout_paths: [/]
     backchannel_service: kiorex.api
     backchannel_path: /api/v1/auth/backchannel-logout
-  - id: kiorex-ops
-    service: kiorex.admin
-    redirect_paths: [/auth/callback]
-    post_logout_paths: [/]
-    backchannel_service: kiorex.api
-    backchannel_path: /api/v1/auth/backchannel-logout
-  - id: kiorex-ops-kiorly
+  - id: kiorly-ops
     service: kiorly.admin
     redirect_paths: [/auth/callback]
     post_logout_paths: [/]
     backchannel_service: kiorex.api
     backchannel_path: /api/v1/auth/backchannel-logout
-  - id: kiorex-widget
+  - id: kiorly-widget
     service: kiorly.widget
     redirect_paths: [/v1/embed/auth/callback]
     post_logout_paths: []
@@ -533,10 +531,10 @@ oidc_clients:
     post_logout_paths: [/account]
 
 native_clients:
-  - id: kiorex
+  - id: kiorly-mobile
     bundle_id: com.kiorly.app
-    schemes: [kiorex]
-    redirect_paths: ["kiorex://auth/callback"]
+    schemes: [kiorly]
+    redirect_paths: ["kiorly://auth/callback"]
   - id: kiorly
     bundle_id: com.kiorly.business
     schemes: [kiorly]

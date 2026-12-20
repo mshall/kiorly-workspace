@@ -23,7 +23,7 @@ async function req(url, form) {
 }
 async function follow(res, base) { let url = base; while (res.status >= 300 && res.status < 400) { url = new URL(res.headers.get('location'), url).toString(); if (url.startsWith(REDIRECT)) return { res, url }; res = await req(url); } return { res, url }; }
 const verifier = randomBytes(32).toString('base64url'), state = randomBytes(8).toString('hex');
-const q = new URLSearchParams({ client_id: 'kiorex-ops', redirect_uri: REDIRECT, response_type: 'code', scope: 'openid profile phone kx offline_access', state, code_challenge: createHash('sha256').update(verifier).digest('base64url'), code_challenge_method: 'S256', ui_locales: 'en', prompt: 'login' });
+const q = new URLSearchParams({ client_id: 'kiorly-ops', redirect_uri: REDIRECT, response_type: 'code', scope: 'openid profile phone kx offline_access', state, code_challenge: createHash('sha256').update(verifier).digest('base64url'), code_challenge_method: 'S256', ui_locales: 'en', prompt: 'login' });
 let r = await req(`${PASSPORT}/auth?${q}`); const { url } = await follow(r, PASSPORT); const uid = new URL(url).pathname.split('/')[2];
 await req(`${PASSPORT}/interaction/${uid}`); r = await req(`${PASSPORT}/interaction/${uid}/phone`, { phone: PHONE, lang: 'en' });
 r = await req(`${PASSPORT}/interaction/${uid}/verify`, { code: '000000', lang: 'en' });
@@ -34,7 +34,7 @@ for (let attempt = 0; attempt < 2; attempt++) {
 }
 if (r.status === 200) r = await req(`${PASSPORT}/interaction/${uid}/finish`, { lang: 'en' });
 const end = await follow(r, PASSPORT); const code = new URL(end.url).searchParams.get('code'); if (!code) throw new Error('ops login failed: ' + end.url);
-const tr = await fetch(`${PASSPORT}/token`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ grant_type: 'authorization_code', code, redirect_uri: REDIRECT, code_verifier: verifier, client_id: 'kiorex-ops' }) });
+const tr = await fetch(`${PASSPORT}/token`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ grant_type: 'authorization_code', code, redirect_uri: REDIRECT, code_verifier: verifier, client_id: 'kiorly-ops' }) });
 const tj = await tr.json(); if (!tr.ok) throw new Error('token: ' + JSON.stringify(tj));
 const s = await fetch(`${KIOREX}/admin/providers/sync?full=true`, { method: 'POST', headers: { authorization: `Bearer ${tj.access_token}` } });
 console.log('provider sync:', s.status, await s.text());

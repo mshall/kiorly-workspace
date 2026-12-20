@@ -42,7 +42,7 @@ describe.skipIf(!XP)('xp-20 Kiorly Pay phase: real product API, control plane by
   it('control plane: the maker cannot approve their own proposal; a second super admin approves; the version in force has both synthetic accounts and every product callback on https', async () => {
     const doc = baseDoc([{ id: 'm_xp_saas_clinic', tenantRef: SAAS_ORG, product: 'kiorly-clinic', operatingModel: 'SAAS' }, { id: 'm_xp_saas_lab', tenantRef: SAAS_ORG, product: 'kiorly-lab', operatingModel: 'SAAS' }, { id: 'm_xp_saas_pharmacy', tenantRef: SAAS_ORG, product: 'kiorly-pharmacy', operatingModel: 'SAAS' }]);
     const { loginWithPhone } = await import('../../src/passport.js');
-    const maker = (await loginWithPhone('+201000000099', { clientId: 'kiorex-ops' })).accessToken;
+    const maker = (await loginWithPhone('+201000000099', { clientId: 'kiorly-ops' })).accessToken;
     // a document with a plain http callback is refused before any version is written
     const bad = structuredClone(doc); (bad.productCallbacks[0] as any).url = 'http://localhost:4952/x';
     expect((await kiorex(maker, 'POST', '/admin/payments/control-plane/proposals', { doc: bad, reason: 'xp: an http callback must be refused' })).status).toBe(400);

@@ -14,7 +14,7 @@ async function token(body: Record<string, string>) {
   return { status: r.status, body: j };
 }
 const REDIRECT = 'http://localhost:5180/auth/callback';
-const exchange = (c: { code: string; verifier: string }, over: Record<string, string> = {}) => token({ grant_type: 'authorization_code', code: c.code, redirect_uri: REDIRECT, code_verifier: c.verifier, client_id: 'kiorex-web', ...over });
+const exchange = (c: { code: string; verifier: string }, over: Record<string, string> = {}) => token({ grant_type: 'authorization_code', code: c.code, redirect_uri: REDIRECT, code_verifier: c.verifier, client_id: 'kiorly-web', ...over });
 
 describe('H. Authorization codes (handoff): reuse, wrong PKCE, foreign client, wrong redirect', () => {
   it('H1 a code redeems once; the second redemption is invalid_grant and kills the tokens issued by the first (code-replay containment)', async () => {
@@ -35,17 +35,17 @@ describe('H. Authorization codes (handoff): reuse, wrong PKCE, foreign client, w
     expect(wrongVerifier.status).toBe(400);
     const b = await mk(); expect((await exchange(b, { code_verifier: '' })).status).toBe(400);
     const c = await mk(); expect((await exchange(c, { redirect_uri: 'http://evil.example/cb' })).status).toBe(400);
-    const d = await mk(); expect((await exchange(d, { client_id: 'kiorex-ops' })).status).toBeGreaterThanOrEqual(400);
+    const d = await mk(); expect((await exchange(d, { client_id: 'kiorly-ops' })).status).toBeGreaterThanOrEqual(400);
     const e = await mk(); expect((await exchange(e, { code: `${e.code}x` })).status).toBe(400);
     expect((await exchange({ code: '', verifier: 'x' })).status).toBeGreaterThanOrEqual(400);
     expect((await token({ grant_type: 'authorization_code' })).status).toBeGreaterThanOrEqual(400);
-    expect((await token({ grant_type: 'password', username: 'a', password: 'b', client_id: 'kiorex-web' })).status).toBeGreaterThanOrEqual(400);
+    expect((await token({ grant_type: 'password', username: 'a', password: 'b', client_id: 'kiorly-web' })).status).toBeGreaterThanOrEqual(400);
     for (const r of [wrongVerifier]) expect(r.status).toBeLessThan(500);
     // the legitimate holder can still redeem after a failed attempt by someone else? (a failed PKCE check must not burn the code is NOT required; just never 5xx)
   });
   it('H3 the Clinic exchange endpoint (staff app / web sign-in with Passport) refuses reused, mangled, empty and foreign codes with 4xx and never 5xx', async () => {
     await resetOtpLimits();
-    const c = await loginWithPhone(fresh(), { codeOnly: true, clientId: 'kiorex-web' }) as any;
+    const c = await loginWithPhone(fresh(), { codeOnly: true, clientId: 'kiorly-web' }) as any;
     for (const body of [{}, { code: '' }, { code: c.code }, { code: c.code, codeVerifier: 'x'.repeat(10), redirectUri: REDIRECT }, { code: 'a'.repeat(5000), codeVerifier: 'x', redirectUri: REDIRECT }, { code: c.code, codeVerifier: c.verifier, redirectUri: 'http://evil.example' }]) {
       const r = await kiorly(undefined, 'POST', '/auth/oidc/exchange', body);
       expect(r.status, JSON.stringify(body).slice(0, 80)).toBeGreaterThanOrEqual(400); expect(r.status).toBeLessThan(500);
@@ -58,12 +58,12 @@ describe('R. Refresh rotation, revocation vs in-flight requests, many devices, s
     await resetOtpLimits();
     const l = await loginWithPhone(fresh());
     if (!l.refreshToken) return; // client without offline_access
-    const r1 = await token({ grant_type: 'refresh_token', refresh_token: l.refreshToken, client_id: 'kiorex-web' });
+    const r1 = await token({ grant_type: 'refresh_token', refresh_token: l.refreshToken, client_id: 'kiorly-web' });
     expect(r1.status, JSON.stringify(r1.body)).toBe(200);
-    const reused = await token({ grant_type: 'refresh_token', refresh_token: l.refreshToken, client_id: 'kiorex-web' });
+    const reused = await token({ grant_type: 'refresh_token', refresh_token: l.refreshToken, client_id: 'kiorly-web' });
     expect(reused.status).toBeGreaterThanOrEqual(400); expect(reused.status).toBeLessThan(500);
-    expect((await token({ grant_type: 'refresh_token', refresh_token: 'garbage', client_id: 'kiorex-web' })).status).toBeGreaterThanOrEqual(400);
-    expect((await token({ grant_type: 'refresh_token', refresh_token: l.refreshToken, client_id: 'kiorex-ops' })).status).toBeGreaterThanOrEqual(400);
+    expect((await token({ grant_type: 'refresh_token', refresh_token: 'garbage', client_id: 'kiorly-web' })).status).toBeGreaterThanOrEqual(400);
+    expect((await token({ grant_type: 'refresh_token', refresh_token: l.refreshToken, client_id: 'kiorly-ops' })).status).toBeGreaterThanOrEqual(400);
   });
 
   it('R2 revoking the session while requests are in flight: every request that STARTS after the revocation propagates is 401, none is a 5xx, and the session list no longer contains it', async () => {
