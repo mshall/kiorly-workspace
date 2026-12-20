@@ -1,0 +1,49 @@
+# Kiorly CI library: cache Playwright browsers by Playwright version and install the missing pieces.
+# Run after dependencies are installed. Standard runners only.
+name: Kiorly playwright-cache
+description: Cache ~/.cache/ms-playwright keyed by the installed Playwright version, then install browsers
+
+inputs:
+  browsers:
+    description: Browsers to install (space separated)
+    required: false
+    default: "chromium"
+  working-directory:
+    description: Directory where npx can resolve playwright
+    required: false
+    default: "."
+  package:
+    description: Package whose version keys the cache (@playwright/test or playwright)
+    required: false
+    default: "@playwright/test"
+
+runs:
+  using: composite
+  steps:
+    - name: Resolve Playwright version
+      id: pw
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: |
+        set -euo pipefail
+        ver="$(node -p "require('${{ inputs.package }}/package.json').version" 2>/dev/null || true)"
+        if [ -z "$ver" ]; then ver="$(npx --no-install playwright --version | awk '{print $NF}')"; fi
+        echo "version=${ver}" >> "$GITHUB_OUTPUT"
+
+    - name: Cache Playwright browsers
+      id: cache
+      uses: actions/cache@v6
+      with:
+        path: ~/.cache/ms-playwright
+        key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.pw.outputs.version }}-${{ inputs.browsers }}
+
+    - name: Install browsers (system deps only on a cache hit)
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: |
+        set -euo pipefail
+        if [ "${{ steps.cache.outputs.cache-hit }}" = "true" ]; then
+          npx --no-install playwright install-deps ${{ inputs.browsers }}
+        else
+          npx --no-install playwright install --with-deps ${{ inputs.browsers }}
+        fi
