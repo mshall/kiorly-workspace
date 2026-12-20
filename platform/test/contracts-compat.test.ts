@@ -29,7 +29,7 @@ const PKG_VERSION: string = JSON.parse(readFileSync(join(REPO, "package.json"), 
 /** A deliberate major break is approved by a version-pinned record (platform/compat/approved-breaking/contracts-<version>.json):
  *  exact entries only, the previous-release tag must match, and every entry must still occur (a stale record fails). Nothing else is allowlisted. */
 function approvedBreaks(kind: "openapi" | "events"): string[] {
-  const p = join(WORKSPACE, "platform", "compat", "approved-breaking", `contracts-${PKG_VERSION}.json`);
+  const p = join(WORKSPACE, "platform", "compat", "approved-breaking", "adr", `contracts-${PKG_VERSION}.json`);
   if (!existsSync(p)) return [];
   const r = JSON.parse(readFileSync(p, "utf8"));
   return r.package === "@kiorly/contracts" && r.version === PKG_VERSION && r.from === BASE ? (r.breaks?.[kind] ?? []) : [];
