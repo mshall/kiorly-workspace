@@ -27,13 +27,13 @@ export async function staffLogin(email: string, password = 'demo'): Promise<stri
 
 const cache = new Map<string, Promise<Login>>();
 /** Phone-OTP login (cached per process, per phone+client). */
-export function patientLogin(phone: string, clientId = 'kiorex-web'): Promise<Login> {
+export function patientLogin(phone: string, clientId = 'kiorly-web'): Promise<Login> {
   const k = `${phone}|${clientId}`;
   if (!cache.has(k)) cache.set(k, resetOtpLimits().then(() => loginWithPhone(phone, { clientId })));
   return cache.get(k)!;
 }
 /**
- * Ops super admin (kiorex-ops). Passport requires TOTP for this role and accepts each time step once, so the login is cached on disk
+ * Ops super admin (kiorly-ops). Passport requires TOTP for this role and accepts each time step once, so the login is cached on disk
  * (.cache/ops-login.json, gitignored) and reused across test files while the token still works against the Kiorex API.
  */
 export async function opsLogin(): Promise<Login> {
@@ -42,7 +42,7 @@ export async function opsLogin(): Promise<Login> {
     const c = JSON.parse(readFileSync(file, 'utf8')) as Login;
     if (c.claims?.exp * 1000 - Date.now() > 120_000 && (await kiorex(c.accessToken, 'GET', '/admin/flags?product=kiorex')).status === 200) return c;
   } catch { /* no cache */ }
-  const fresh = await patientLogin('+201000000099', 'kiorex-ops');
+  const fresh = await patientLogin('+201000000099', 'kiorly-ops');
   try { mkdirSync(dirname(fileURLToPath(file)), { recursive: true }); writeFileSync(file, JSON.stringify(fresh)); } catch { /* cache is optional */ }
   return fresh;
 }

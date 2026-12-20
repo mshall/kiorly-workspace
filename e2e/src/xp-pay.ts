@@ -63,7 +63,7 @@ async function freshMaker(): Promise<string> {
   const { loginWithPhone } = await import('./passport.js');
   const { resetOtpLimits } = await import('./db.js');
   for (let i = 0; i < 3; i++) {
-    try { await resetOtpLimits(); return (await loginWithPhone('+201000000099', { clientId: 'kiorex-ops' })).accessToken; } catch (e) { if (i === 2) throw e; await new Promise((r) => setTimeout(r, 31_000)); }
+    try { await resetOtpLimits(); return (await loginWithPhone('+201000000099', { clientId: 'kiorly-ops' })).accessToken; } catch (e) { if (i === 2) throw e; await new Promise((r) => setTimeout(r, 31_000)); }
   }
   throw new Error('unreachable');
 }

@@ -24,8 +24,8 @@ describe('t. Several live pharmacies and labs: each receives only its own traffi
   beforeAll(async () => {
     await resetOtpLimits(); await resetRateLimits();
     sup = (await opsLogin()).accessToken; p1 = await patientToken();
-    try { prep = (await loginWithPhone('+201000009001', { clientId: 'kiorex-ops', otp: '000000', totpSecret: OPS_ADMIN_TOTP })).accessToken; }
-    catch { await new Promise((r) => setTimeout(r, 31_000)); prep = (await loginWithPhone('+201000009001', { clientId: 'kiorex-ops', otp: '000000', totpSecret: OPS_ADMIN_TOTP })).accessToken; }
+    try { prep = (await loginWithPhone('+201000009001', { clientId: 'kiorly-ops', otp: '000000', totpSecret: OPS_ADMIN_TOTP })).accessToken; }
+    catch { await new Promise((r) => setTimeout(r, 31_000)); prep = (await loginWithPhone('+201000009001', { clientId: 'kiorly-ops', otp: '000000', totpSecret: OPS_ADMIN_TOTP })).accessToken; }
     await recordDevGate(sup, 'kiorly.pharmacy_orders'); await recordDevGate(sup, 'kiorly.lab_bookings');
     ownerA = await pharmacyStaff('owner'); pharmA = await pharmacyStaff('pharmacist');
     branchA = (await pharmacy(ownerA, 'GET', '/kiorex-orders/settings')).body.find((x: any) => x.optedIn)?.branchId;

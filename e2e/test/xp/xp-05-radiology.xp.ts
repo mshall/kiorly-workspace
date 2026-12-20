@@ -10,7 +10,7 @@ import { secondSuperAdmin } from '../../src/growth.js';
  * F5 Radiology referral -> Kiorex -> centre -> report -> patient view (master prompt 5.5) on the xp stack, with NO harness bridge (G-XP-01 closed by founder decisions
  * 2a-A / 2b-A / 2c-A, 3 Dec 2026: platform d8a52363, Passport 37bf269, contracts 1.36.0, Radiology 4668884).
  * Every hop is the products' own transport: Clinic referral -> signed Clinic webhook -> Kiorex ImagingReferral (linked patient) -> Kiorex HttpImagingAdapter with a Passport
- * client-credentials token (kiorex-platform-service, synthetic secret of this private stack) -> Radiology partner API (/partner/v1: facilities, services, slots, inbound referral
+ * client-credentials token (kiorly-platform-service, synthetic secret of this private stack) -> Radiology partner API (/partner/v1: facilities, services, slots, inbound referral
  * relay, booking) -> RIS -> Radiology's own signed dispatcher -> Kiorex radiology webhook (booking found by the per-centre pseudonym) -> /me/imaging/reports read through the
  * partner API. Switches ON on this private stack only: Kiorex KX_IMAGING_HTTP_ENABLED (env), kiorly.radiology_bookings (DEV-ONLY gate evidence), Radiology radiology.partner_api
  * and radiology.inbound_inbox per organisation. Fixture (labelled): the Kiorex-Clinic patient link row (that link is made by a booking, proven in xp-02). The centre's licence

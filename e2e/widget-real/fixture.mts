@@ -1,7 +1,7 @@
 // Fixture for the REAL Passport widget run (kiorex-platform/apps/widget/e2e/real-passport.spec.ts), no stand-ins:
 //   up   registers the widget origin for the KX-DEV clinic through the real Clinic API (PUT /growth/widget), waits until the real Kiorex API serves the embed with that origin in frame-ancestors, writes .cache/widget-real.json
 //   down cancels the appointments the run booked (through the Clinic, as production would) and restores the clinic row / disables the widget
-// Needs the dev stack (e2e/scripts/up.sh, with Passport restarted so the `kiorex-widget` client is loaded) and seeded demo data.
+// Needs the dev stack (e2e/scripts/up.sh, with Passport restarted so the `kiorly-widget` client is loaded) and seeded demo data.
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { tokens, providerBySpecialty } from '../src/fixtures.js';
 import { kxdevGrowthTenant } from '../src/growth.js';

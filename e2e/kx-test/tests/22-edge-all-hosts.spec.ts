@@ -92,10 +92,10 @@ test.describe('API hosts: errors, hostile input, methods', () => {
     const t = await call(`${URLS.passport}/healthz`, { method: 'TRACE' }).catch(() => ({ status: 405, headers: {}, text: '' })); expect([400, 403, 404, 405, 501]).toContain(t.status);
   });
   test('Passport: token endpoint with garbage, authorize with hostile redirect_uri, never 5xx and never redirects to the hostile host', async () => {
-    const t = await call(`${URLS.passport}/token`, { method: 'POST', data: 'grant_type=authorization_code&code=x&redirect_uri=https://evil.example.com/&client_id=kiorex-web', ct: 'application/x-www-form-urlencoded' });
+    const t = await call(`${URLS.passport}/token`, { method: 'POST', data: 'grant_type=authorization_code&code=x&redirect_uri=https://evil.example.com/&client_id=kiorly-web', ct: 'application/x-www-form-urlencoded' });
     expect(t.status).toBeGreaterThanOrEqual(400); expect(t.status).toBeLessThan(500);
     for (const ru of ['https://evil.example.com/cb', 'javascript:alert(1)', '//evil.example.com', `${URLS.patientWeb}@evil.example.com`]) {
-      const a = await call(`${URLS.passport}/authorize?client_id=kiorex-web&response_type=code&scope=openid&redirect_uri=${encodeURIComponent(ru)}&code_challenge=x&code_challenge_method=S256&state=s`);
+      const a = await call(`${URLS.passport}/authorize?client_id=kiorly-web&response_type=code&scope=openid&redirect_uri=${encodeURIComponent(ru)}&code_challenge=x&code_challenge_method=S256&state=s`);
       expect(a.status, ru).toBeLessThan(500); expect(a.headers['location'] ?? '', ru).not.toMatch(/evil\.example\.com/);
     }
   });

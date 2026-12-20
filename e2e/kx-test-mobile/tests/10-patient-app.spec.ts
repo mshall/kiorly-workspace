@@ -13,7 +13,7 @@ test.beforeAll(async () => { srv = await serveStatic(webDir('kiorex'), PORT); })
 test.afterAll(() => { srv?.close(); });
 
 async function signedIn(browser: import('@playwright/test').Browser, lang: 'en' | 'ar' = 'en'): Promise<BrowserContext> {
-  const t = await nativeSignIn(browser, { clientId: 'kiorex-mobile', scheme: 'kiorex', scopes: ['openid', 'profile', 'phone', 'email', 'offline_access'], phone: '+201000001001', cacheName: 'patient' });
+  const t = await nativeSignIn(browser, { clientId: 'kiorly-mobile', scheme: 'kiorly-patient', scopes: ['openid', 'profile', 'phone', 'email', 'offline_access'], phone: '+201000001001', cacheName: 'patient' });
   const ctx = await browser.newContext({ viewport: { width: 412, height: 860 } });
   await ctx.addInitScript(([tok, l]) => { sessionStorage.setItem('kx-passport-tokens', JSON.stringify(tok)); localStorage.setItem('kx-lang', l as string); }, [{ accessToken: t.accessToken, refreshToken: t.refreshToken, idToken: t.idToken, expiresAt: t.expiresAt }, lang] as const);
   return ctx;

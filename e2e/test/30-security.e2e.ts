@@ -106,9 +106,9 @@ describe.skipIf(!ON)('30. security (production-mode boot, throw-away databases)'
 
   describe('d. Passport OIDC hardening (authorization endpoint of the dev IdP)', () => {
     const chal = createHash('sha256').update('v'.repeat(43)).digest('base64url');
-    const auth = async (extra: Record<string, string>) => fetch(`${PASSPORT}/auth?${new URLSearchParams({ client_id: 'kiorex-web', response_type: 'code', scope: 'openid profile phone kx', state: 's', redirect_uri: 'http://localhost:5180/auth/callback', code_challenge: chal, code_challenge_method: 'S256', ...extra })}`, { redirect: 'manual' });
+    const auth = async (extra: Record<string, string>) => fetch(`${PASSPORT}/auth?${new URLSearchParams({ client_id: 'kiorly-web', response_type: 'code', scope: 'openid profile phone kx', state: 's', redirect_uri: 'http://localhost:5180/auth/callback', code_challenge: chal, code_challenge_method: 'S256', ...extra })}`, { redirect: 'manual' });
     it('PKCE is mandatory and S256 only', async () => {
-      const noPkce = await fetch(`${PASSPORT}/auth?${new URLSearchParams({ client_id: 'kiorex-web', response_type: 'code', scope: 'openid', state: 's', redirect_uri: 'http://localhost:5180/auth/callback' })}`, { redirect: 'manual' });
+      const noPkce = await fetch(`${PASSPORT}/auth?${new URLSearchParams({ client_id: 'kiorly-web', response_type: 'code', scope: 'openid', state: 's', redirect_uri: 'http://localhost:5180/auth/callback' })}`, { redirect: 'manual' });
       expect(noPkce.headers.get('location') ?? '').toContain('error=invalid_request');
       expect((await auth({ code_challenge_method: 'plain' })).headers.get('location') ?? '').toContain('error=invalid_request');
     });
@@ -119,7 +119,7 @@ describe.skipIf(!ON)('30. security (production-mode boot, throw-away databases)'
       expect((await auth({ response_type: 'token' })).headers.get('location') ?? '').toMatch(/error=/);
       expect((await auth({ response_type: 'id_token', nonce: 'n' })).headers.get('location') ?? '').toMatch(/error=/);
       const l = await (await import('../src/passport.js')).loginWithPhone(PATIENT_1);
-      const tok = (rt: string) => fetch(`${PASSPORT}/token`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: rt, client_id: 'kiorex-web' }) });
+      const tok = (rt: string) => fetch(`${PASSPORT}/token`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: rt, client_id: 'kiorly-web' }) });
       const first = await tok(l.refreshToken!); expect(first.status).toBe(200);
       expect((await tok(l.refreshToken!)).status).toBe(400); // the rotated-out token is dead
     });

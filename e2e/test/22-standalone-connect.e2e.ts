@@ -78,8 +78,8 @@ describe('s. Connect a standalone organisation to Kiorex (ADR-040)', () => {
     await resetOtpLimits();
     await resetRateLimits();
     sup = (await opsLogin()).accessToken;
-    try { prep = (await loginWithPhone('+201000009001', { clientId: 'kiorex-ops', otp: '000000', totpSecret: OPS_ADMIN_TOTP })).accessToken; }
-    catch { await new Promise((r) => setTimeout(r, 31_000)); prep = (await loginWithPhone('+201000009001', { clientId: 'kiorex-ops', otp: '000000', totpSecret: OPS_ADMIN_TOTP })).accessToken; } // TOTP step already used by another file
+    try { prep = (await loginWithPhone('+201000009001', { clientId: 'kiorly-ops', otp: '000000', totpSecret: OPS_ADMIN_TOTP })).accessToken; }
+    catch { await new Promise((r) => setTimeout(r, 31_000)); prep = (await loginWithPhone('+201000009001', { clientId: 'kiorly-ops', otp: '000000', totpSecret: OPS_ADMIN_TOTP })).accessToken; } // TOTP step already used by another file
   });
   afterAll(async () => {
     await resetRateLimits(); // the burst test fills the per-minute window: do not leave the next suite blocked

@@ -2,7 +2,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { PASSPORT, PATIENT_1 } from '../src/env.js';
 import { loginWithPhone } from '../src/passport.js';
 const q = (o: Record<string,string>) => new URLSearchParams(o).toString();
-const base = { client_id: 'kiorex-web', response_type: 'code', scope: 'openid profile phone kx', state: 's1' };
+const base = { client_id: 'kiorly-web', response_type: 'code', scope: 'openid profile phone kx', state: 's1' };
 const chal = createHash('sha256').update('v'.repeat(43)).digest('base64url');
 async function auth(extra: Record<string,string>, label: string) {
   const r = await fetch(`${PASSPORT}/auth?${q({ ...base, ...extra })}`, { redirect: 'manual' });
@@ -23,22 +23,22 @@ await auth({ redirect_uri: 'http://localhost:5180/auth/callback', client_id: 'no
 // code reuse + refresh reuse
 const l = await loginWithPhone(PATIENT_1);
 const tok = async (form: Record<string,string>) => { const r = await fetch(`${PASSPORT}/token`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: q(form) }); return { s: r.status, j: await r.json() as any }; };
-const r1 = await tok({ grant_type: 'refresh_token', refresh_token: l.refreshToken!, client_id: 'kiorex-web' });
+const r1 = await tok({ grant_type: 'refresh_token', refresh_token: l.refreshToken!, client_id: 'kiorly-web' });
 console.log('refresh #1', r1.s, Object.keys(r1.j).join(','));
-const r2 = await tok({ grant_type: 'refresh_token', refresh_token: l.refreshToken!, client_id: 'kiorex-web' });
+const r2 = await tok({ grant_type: 'refresh_token', refresh_token: l.refreshToken!, client_id: 'kiorly-web' });
 console.log('refresh reuse of old', r2.s, JSON.stringify(r2.j).slice(0,100));
-const r3 = await tok({ grant_type: 'refresh_token', refresh_token: r1.j.refresh_token, client_id: 'kiorex-web' });
+const r3 = await tok({ grant_type: 'refresh_token', refresh_token: r1.j.refresh_token, client_id: 'kiorly-web' });
 console.log('refresh with rotated (after reuse -> should be revoked)', r3.s, JSON.stringify(r3.j).slice(0,100));
 // code reuse
 const c = await loginWithPhone(PATIENT_1, { codeOnly: true }) as any;
-const a = await tok({ grant_type: 'authorization_code', code: c.code, redirect_uri: c.redirectUri, code_verifier: c.verifier, client_id: 'kiorex-web' });
-const b = await tok({ grant_type: 'authorization_code', code: c.code, redirect_uri: c.redirectUri, code_verifier: c.verifier, client_id: 'kiorex-web' });
+const a = await tok({ grant_type: 'authorization_code', code: c.code, redirect_uri: c.redirectUri, code_verifier: c.verifier, client_id: 'kiorly-web' });
+const b = await tok({ grant_type: 'authorization_code', code: c.code, redirect_uri: c.redirectUri, code_verifier: c.verifier, client_id: 'kiorly-web' });
 console.log('code first', a.s, 'reuse', b.s);
 const c2 = await loginWithPhone(PATIENT_1, { codeOnly: true }) as any;
-const w = await tok({ grant_type: 'authorization_code', code: c2.code, redirect_uri: c2.redirectUri, code_verifier: 'wrong'.repeat(10), client_id: 'kiorex-web' });
+const w = await tok({ grant_type: 'authorization_code', code: c2.code, redirect_uri: c2.redirectUri, code_verifier: 'wrong'.repeat(10), client_id: 'kiorly-web' });
 console.log('wrong verifier', w.s);
-const w2 = await tok({ grant_type: 'authorization_code', code: c2.code, redirect_uri: 'http://localhost:5180/other', code_verifier: c2.verifier, client_id: 'kiorex-web' });
+const w2 = await tok({ grant_type: 'authorization_code', code: c2.code, redirect_uri: 'http://localhost:5180/other', code_verifier: c2.verifier, client_id: 'kiorly-web' });
 console.log('after fail, redirect mismatch', w2.s);
 // userinfo / introspection abuse
-const ui = await fetch(`${PASSPORT}/token/introspection`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: q({ token: l.accessToken, client_id: 'kiorex-web' }) });
+const ui = await fetch(`${PASSPORT}/token/introspection`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: q({ token: l.accessToken, client_id: 'kiorly-web' }) });
 console.log('introspection by public client', ui.status, (await ui.text()).slice(0,100));
