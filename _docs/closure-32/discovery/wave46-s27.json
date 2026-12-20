@@ -1,0 +1,296 @@
+{
+  "section": "S27",
+  "worker": "W332",
+  "sectionTitle": "ENTERPRISE QUALIFICATION",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S27-R001",
+      "gap": "Only the S27 catalog scaffold exists (platform/qualification/closure32/scenario-catalog.json, unchanged since e110bec9): metadata.status SCAFFOLD, resultsClaimed false, 24/24 Q-scenarios NOT_DESIGNED, 0 runIds, 0 evidence, no executable runner/driver and no candidate target. New clinic tools/passport-qualify/v3 T01-T12 release rehearsal (Passport V3, FIXTURE_TESTED reference model) and marketplace mobile size budget (apps/mobile/perf/measure.mjs) are different artefacts, not the S27 catalog and not executable against an S27 candidate."
+    },
+    {
+      "id": "S27-R002",
+      "gap": "24/24 fixture is TO_BE_DESIGNED/null; no seeds, fixed clock or synthetic tenant/patient fixture exists; validator only asserts scaffold shape."
+    },
+    {
+      "id": "S27-R003",
+      "gap": "actor is prompt-derived for 4/24 (Q01, Q20, Q21, Q23) and TO_BE_DESIGNED/null for 20/24; no role, session or permission definition exists for any scenario."
+    },
+    {
+      "id": "S27-R004",
+      "gap": "24/24 precondition is TO_BE_DESIGNED/null; no system state before actions recorded."
+    },
+    {
+      "id": "S27-R005",
+      "gap": "24/24 exactActions is TO_BE_DESIGNED/null; no runner or executable driver exists."
+    },
+    {
+      "id": "S27-R006",
+      "gap": "24/24 inducedTestCondition is only a DERIVED_FROM_PROMPT paraphrase; no fault/load control implementation (network drop, storage exhaustion, slow-network throttle, rolling release, old mobile build, stale cache, load profiles all absent)."
+    },
+    {
+      "id": "S27-R007",
+      "gap": "expectedScreen is prompt-derived for 16/24 and TO_BE_DESIGNED/null for 8/24; no designed UI outcome, screenshot or proof exists."
+    },
+    {
+      "id": "S27-R008",
+      "gap": "expectedPersistedRecordsEvents is prompt-derived for 22/24 and TO_BE_DESIGNED/null for 2/24 (Q07, Q23); no tables, fields or IDs, and no observed records."
+    },
+    {
+      "id": "S27-R009",
+      "gap": "24/24 independentOracle is TO_BE_DESIGNED/null; no expected-result oracle separate from implementation output is defined."
+    },
+    {
+      "id": "S27-R010",
+      "gap": "24/24 recovery is TO_BE_DESIGNED/null; no recovery steps for any induced condition."
+    },
+    {
+      "id": "S27-R011",
+      "gap": "24/24 cleanup is TO_BE_DESIGNED/null; no run-ID-tagged synthetic data contract or teardown report."
+    },
+    {
+      "id": "S27-R012",
+      "gap": "24/24 duration is TO_BE_DESIGNED/null; no run record exists."
+    },
+    {
+      "id": "S27-R013",
+      "gap": "24/24 redactedProof is TO_BE_DESIGNED/null and catalog evidence is [] for all 24; no S27 evidence store keyed by scenario/run ID."
+    },
+    {
+      "id": "S27-R014",
+      "gap": "No isolated candidate defined or run: catalog runId 0/24 and evidence 0/24; scorecard Release candidate NONE_IDENTIFIED, verification claimed no, S31-G04 BLOCKED. Clinic v3 T01-T12 evidence (tools/passport-qualify/v3/evidence/{rehearsal,product-run,hosted-v3}.json) is FIXTURE_TESTED on a reference model plus unauthenticated hosted probes for Passport, not an S27 candidate run."
+    },
+    {
+      "id": "S27-R015",
+      "gap": "No hosted AWS TEST S27 smoke subset or run record exists; kx-test still holds the designated real organisation in places and is not safe isolated TEST. Clinic v3 hosted-v3.json (VERIFIED_TEST, unauthenticated hosted probes only) covers Passport build/health/public routes, not non-destructive Q01-Q24 S27 smoke."
+    },
+    {
+      "id": "S27-R016",
+      "gap": "No S27 coverage mapping of S01-S26 embedded tests exists; platform/qualification/coverage.mjs is a V4.3 static workflow map, and nothing was added in platform/qualification, platform/traceability or qualification since the prior pass."
+    },
+    {
+      "id": "S27-R017",
+      "gap": "Q01-Q24 ids are listed once each in catalog order, but all 24 are NOT_DESIGNED placeholders (runId empty, evidence empty, oracle/actions/fixture TO_BE_DESIGNED); ids alone are not repeatable cases."
+    },
+    {
+      "id": "S27-R018",
+      "gap": "e2e/test/41-edge-booking.e2e.ts:15 ten concurrent holds on one slot (one 201, rest SLOT_TAKEN) and :161 reschedule race remain patient-side API races on the local stack; no two-staff staff-surface scenario, no S27 catalog entry (Q01 NOT_DESIGNED), oracle, run or proof."
+    },
+    {
+      "id": "S27-R019",
+      "gap": "e2e/test/xp/xp-26-pay-outage.xp.ts:31,48 and xp-06-payment.xp.ts:96 remain fake/sandbox PSP timeouts on a private stack (xp has no CI job); no browser network drop during payment with resolution to one capture on an isolated candidate; Q02 NOT_DESIGNED."
+    },
+    {
+      "id": "S27-R020",
+      "gap": "platform/engines/fi-action-store.ts:28 optimistic VERSION_CONFLICT and provider-onboarding-workflow.ts:56,207 remain unit/in-memory guards; no two-session concurrent edit over HTTP/UI showing explicit conflict, no silently lost edit and audited resolution; Q03 NOT_DESIGNED."
+    },
+    {
+      "id": "S27-R021",
+      "gap": "xp-08-comms.xp.ts:93,120,153, platform/test/outbox-runner.test.ts:30, comms-client.test.ts:79 and e2e/test/10-resilience.e2e.ts:44 remain separate tests; no single S27 messaging-outage scenario asserting core task completes, honest message status, bounded retry and exactly one delivery with independent oracle/proof; Q04 NOT_DESIGNED."
+    },
+    {
+      "id": "S27-R022",
+      "gap": "xp-26-pay-outage / xp-06-payment / 07-cancellation-refund remain sandbox-fake PSP tests; no candidate or hosted TEST S27 scenario showing PSP unavailable yields no fake success and offers safe retry only after state resolution; Q05 NOT_DESIGNED."
+    },
+    {
+      "id": "S27-R023",
+      "gap": "Everything for storage-full is missing: no ENOSPC/disk-exhaustion harness, warn-before-loss, preserved confirmed records or recovery without duplicate writes in e2e/test, platform/test, platform/engines, platform/qualification or new clinic/marketplace code; Q06 NOT_DESIGNED."
+    },
+    {
+      "id": "S27-R024",
+      "gap": "e2e/test/46-edge-tenant.e2e.ts:51-63, 21-staff-web-session-revocation.e2e.ts:60, 09-backchannel-logout.e2e.ts:25, xp-07:115-133 and kx-test 24-authorization-isolation.spec.ts remain separate tests; no single scenario showing the new access enforced consistently across API, UI, exports, notifications, search, previews, counts, reports and caches; Q07 NOT_DESIGNED. New clinic D-53/D-52/D-51/D-50/D-47/D-48 auth/export/MFA merges are feature fixes, not an S27 scenario/run/proof."
+    },
+    {
+      "id": "S27-R025",
+      "gap": "47-edge-import.e2e.ts:55, 19-org-onboarding.e2e.ts:81,89, platform/test/migration-import.test.ts:49 and coverage.mjs:49 remain adjacent; no interrupted/partial migration resume-or-reverse scenario reconciling totals and preserving edits made in the target after cutover; Q08 NOT_DESIGNED."
+    },
+    {
+      "id": "S27-R026",
+      "gap": "platform/qualification/dr/restore-drill.sh and results, pitr-drill.sh and platform/ops/kxtest-restore-drill.sh remain per-repo container / kx-test host scratch drills, not an independent restore of a candidate backup into a separate isolated destination verifying hashes, relationships, balances, audit records and RPO/RTO as one S27 scenario; no new dr/perf/ops workspace change since prior pass; Q09 NOT_DESIGNED."
+    },
+    {
+      "id": "S27-R027",
+      "gap": "platform/test/consumer-compat.test.ts:27,42, contracts-compat.test.ts:46,66, 10-resilience.e2e.ts:44 and platform/ops/rollback-drill.sh remain static compatibility gates and a throwaway local Postgres rollback drill; no rolling-release scenario on a candidate proving old/new versions read data, rollback available and in-flight operations complete; Q10 NOT_DESIGNED."
+    },
+    {
+      "id": "S27-R028",
+      "gap": "platform/test/v51-workflow-runtime.test.ts:65 and country-pack-conformance.node.test.ts:40 remain unit scheduling/EG timezone checks; no branch-time-zone and Cairo-DST scenario covering dates, slots, period totals and receipts against UTC source transactions; Q11 NOT_DESIGNED."
+    },
+    {
+      "id": "S27-R029",
+      "gap": "platform/test/accounting-package.test.ts:52 and fi-action-center.test.ts:75 remain adjacent unit rules for period close and reopen; no void-after-period-close scenario requiring authorization and an adjusting entry with the original closed-period entry intact; Q12 NOT_DESIGNED."
+    },
+    {
+      "id": "S27-R030",
+      "gap": "16-staff-mobile-clinic.e2e.ts:682, 43-edge-identity.e2e.ts:92,98, 21-staff-web-session-revocation.e2e.ts:60 and 09-backchannel-logout.e2e.ts:25 remain session-revocation tests; no lost-phone scenario verifying revocation, denied reconnect and protected local state inaccessible together with device-level evidence/oracle; Q13 NOT_DESIGNED."
+    },
+    {
+      "id": "S27-R031",
+      "gap": "No older-client-version / forced-safe-update / draft-preserving mobile compatibility harness. Nearest are static contract gates, passport-v3-g2 old-build navigation (marketplace PR #355) and new marketplace apps/mobile/perf/{budget.json,measure.mjs} (d12c9670, static Hermes bundle size budget only); none is an S27 scenario with fixture, oracle, cleanup and proof; Q14 NOT_DESIGNED."
+    },
+    {
+      "id": "S27-R032",
+      "gap": "Only route-mocked 503 tests (kx-test-mobile 10-patient-app:75, 20-staff-app:73), 10-resilience.e2e.ts and bounded backoff in providers/core-core.test.ts:24; no slow-network latency/bandwidth throttle harness or scenario asserting bounded retries and no duplicate action under throttle. D-54 bounded offline/revocation mapped to S27-R032 in the founder backlog has no merged clinic/marketplace evidence found; Q15 NOT_DESIGNED."
+    },
+    {
+      "id": "S27-R033",
+      "gap": "xp-08-comms.xp.ts:93, 08-flags.e2e.ts:28, 10-resilience.e2e.ts and xp-07:68 remain adjacent; no S27 scenario showing booking, records and other unaffected core flows usable with an optional service down and the degraded dependency clearly indicated; Q16 NOT_DESIGNED."
+    },
+    {
+      "id": "S27-R034",
+      "gap": "xp-01-registration.xp.ts:10,58, 19-org-onboarding.e2e.ts:81,89, platform/qualification/sim/empi.mjs and IDENTITY_MATCHING_EVALUATION.json remain adjacent; no end-to-end duplicate-patient review-before-merge with reversible correction (unmerge) and preserved correction history; Q17 NOT_DESIGNED."
+    },
+    {
+      "id": "S27-R035",
+      "gap": "platform/test/i18n-acceptance-catalogue.test.ts:101, kx-test 29-language-urls.spec.ts:29 and platform/i18n/acceptance.ts:7 (L01-L18 DEFINED_NOT_RUN) remain adjacent; no mid-task language-switch scenario checking preserved in-progress record, validation state, draft and keyboard focus. D-36 i18n TEST-only directive has no merged TEST-scoped locale evidence found; Q18 NOT_DESIGNED."
+    },
+    {
+      "id": "S27-R036",
+      "gap": "xp-06-payment.xp.ts:77, accounting-package.test.ts:36-48, claimbook-partial-remit.test.ts and 40-edge-money.e2e.ts remain separate tests; no scenario tying exact discrepancy amount to assigned exception, resolution record and reconciled result across support/finance surfaces; Q19 NOT_DESIGNED."
+    },
+    {
+      "id": "S27-R037",
+      "gap": "27-growth-provider-journeys.e2e.ts:20, 19-org-onboarding.e2e.ts, 22-standalone-connect.e2e.ts:76, xp-01 and 25-growth-booking.e2e.ts:11 remain partial journeys; no single journey from signup and approval through migration, subscription, staffed branch, booking, service, invoice, payment, refund, period close and an authorized admin view with persisted records at each step; Q20 NOT_DESIGNED."
+    },
+    {
+      "id": "S27-R038",
+      "gap": "03-booking-golden, 06-lifecycle-review, 07-cancellation-refund, 25-growth-booking, xp-05-radiology (harness-bridged) and 27-growth-provider-journeys remain separate; no single patient journey from search through direct/marketplace booking, attendance, referral, result, follow-up, billing and complaint recovery with persisted records and no data leakage; Q21 NOT_DESIGNED."
+    },
+    {
+      "id": "S27-R039",
+      "gap": "22-standalone-connect.e2e.ts:76,124-239, e2e/test/xp/*.xp.ts and platform/qualification/coverage.mjs:18-19 remain; no standalone then connect then reconnect scenario for each vertical asserting no duplicate history, and no single run covers all six products; Q22 NOT_DESIGNED."
+    },
+    {
+      "id": "S27-R040",
+      "gap": "platform/kfb-guides/acceptance/gates.mjs G01-G24 and capture/ci.sh remain tooling with only the fictional demo-bundle; no real product guide bundle or executed acceptance result; Q23 NOT_DESIGNED."
+    },
+    {
+      "id": "S27-R041",
+      "gap": "platform/test/i18n-matrix.test.ts:51 (fr/es NOT_STARTED), platform/i18n/acceptance.ts (DEFINED_NOT_RUN), kx-test 29-language-urls.spec.ts:29 and kx-test-mobile specs remain adjacent; no same-journey run in ar/en/fr/es across the declared widths; D-36 TEST-only unlock has no merged locale evidence; Q24 NOT_DESIGNED."
+    },
+    {
+      "id": "S27-R042",
+      "gap": "Lab Lighthouse medians only (_docs/marketing/landing-v3/PERFORMANCE_QUALIFICATION_RESULTS.json, synthetic landing pages, median of 3, no candidate); catalog P75_LCP NOT_RUN/observed null; clinic V6-A audit lists Performance P75 targets as UNVERIFIED/needs measurement; no new perf artefact in platform/qualification, e2e/perf or platform/ops since prior pass."
+    },
+    {
+      "id": "S27-R043",
+      "gap": "No INP measurement located in workspace, clinic or marketplace (landing qualification lists INP/field data not measured; clinic V6-A audit P75 UNVERIFIED); catalog P75_INP NOT_RUN/observed null."
+    },
+    {
+      "id": "S27-R044",
+      "gap": "Lab Lighthouse CLS medians on synthetic landing pages only, not a P75 CLS over a declared window and sample on the S27 candidate; catalog P75_CLS NOT_RUN/observed null."
+    },
+    {
+      "id": "S27-R045",
+      "gap": "Adjacent local e2e/perf/read-load.ts (explicitly regression baseline, NOT capacity/deployed), platform/ops/api-load.k6.js results (local 127.0.0.1) and hosted kxtest read probe remain; no S27 candidate P95 read measurement with full context; catalog P95_API_READS NOT_RUN."
+    },
+    {
+      "id": "S27-R046",
+      "gap": "No P95 write-latency or business-workload harness on candidate; only adjacent local sandbox platform/ops/results/pay-load-2026-12-03.json; catalog P95_API_WRITES NOT_RUN; no new write workload since prior pass."
+    },
+    {
+      "id": "S27-R047",
+      "gap": "0 critical candidate journeys executed: scorecard Release candidate NONE_IDENTIFIED, Verification claimed no, S31-G04 BLOCKED, §7 scenarios NOT_DESIGNED with 0 runId/0 evidence; catalog CRITICAL_JOURNEY_PASS_RATE NOT_RUN."
+    },
+    {
+      "id": "S27-R048",
+      "gap": "Tenant-isolation tests exist across e2e/test, xp-07, kx-test 24-authorization-isolation and unit suites, but no declared S27 candidate test set executed and no cross-tenant disclosure register; catalog TENANT_ISOLATION_FAILURES NOT_RUN/observed null."
+    },
+    {
+      "id": "S27-R049",
+      "gap": "Duplicate-charge tests (xp-28-pay-ledger, xp-26-pay-outage, 40-edge-money.e2e.ts) and local sandbox pay-load duplicateAttempts 0 remain private-stack/local evidence only; no S27 candidate observation; catalog DUPLICATE_CHARGES NOT_RUN."
+    },
+    {
+      "id": "S27-R050",
+      "gap": "Restore/PITR/queue-audit/kxtest drills remain per-repo/host scratch with PITR lostRows recorded in earlier runs; no S27 recovery test set on a candidate observing zero loss of confirmed records; catalog NOT_RUN."
+    },
+    {
+      "id": "S27-R051",
+      "gap": "No crash-free or crash telemetry harness/measurement located in workspace, clinic or marketplace; kx-test-mobile are Playwright on built bundles; marketplace mobile perf budget is static bytes only; catalog MOBILE_CRASH_FREE_SESSIONS NOT_RUN."
+    },
+    {
+      "id": "S27-R052",
+      "gap": "requiredState device is TO_BE_DESIGNED/null; no S27 performance measurement or report exists."
+    },
+    {
+      "id": "S27-R053",
+      "gap": "requiredState geography is TO_BE_DESIGNED/null; no S27 performance measurement or report exists."
+    },
+    {
+      "id": "S27-R054",
+      "gap": "requiredState network is TO_BE_DESIGNED/null; only adjacent lab throttling context exists, not an S27 report."
+    },
+    {
+      "id": "S27-R055",
+      "gap": "requiredState cache is TO_BE_DESIGNED/null; no S27 performance measurement or report exists."
+    },
+    {
+      "id": "S27-R056",
+      "gap": "requiredState workload is TO_BE_DESIGNED/null; no write or business-workload run exists."
+    },
+    {
+      "id": "S27-R057",
+      "gap": "requiredState dataset is TO_BE_DESIGNED/null; no S27 performance measurement or report exists."
+    },
+    {
+      "id": "S27-R058",
+      "gap": "requiredState concurrency is TO_BE_DESIGNED/null; adjacent harness levels are not an S27 report."
+    },
+    {
+      "id": "S27-R059",
+      "gap": "requiredState measurementWindow is TO_BE_DESIGNED/null; no S27 performance measurement or report exists."
+    },
+    {
+      "id": "S27-R060",
+      "gap": "requiredState sampleSize is TO_BE_DESIGNED/null; no S27 performance measurement or report exists."
+    },
+    {
+      "id": "S27-R061",
+      "gap": "Load profile normal is NOT_RUN with parameters TO_BE_DESIGNED and evidenceUri null; adjacent local read-only baselines are not a declared normal-load qualification profile on the S27 candidate."
+    },
+    {
+      "id": "S27-R062",
+      "gap": "Load profile peak is NOT_RUN with parameters TO_BE_DESIGNED and evidenceUri null; adjacent local stress levels are not a declared peak-load qualification profile on the S27 candidate."
+    },
+    {
+      "id": "S27-R063",
+      "gap": "Load profile burst is NOT_RUN with parameters TO_BE_DESIGNED and evidenceUri null; no burst/spike profile executed or evidenced."
+    },
+    {
+      "id": "S27-R064",
+      "gap": "Load profile soak is NOT_RUN with parameters TO_BE_DESIGNED and evidenceUri null; longest adjacent run is a 180 s hosted read probe, not a soak qualification profile."
+    },
+    {
+      "id": "S27-R065",
+      "gap": "Load profile recovery is NOT_RUN with parameters TO_BE_DESIGNED and evidenceUri null; adjacent resilience tests and restore drills are functional/backup drills, not a recovery-load profile."
+    },
+    {
+      "id": "S27-R066",
+      "gap": "Measure errorRate is NOT_RUN with value null; adjacent harnesses report errors for their own runs only, no S27 performance or load test exists."
+    },
+    {
+      "id": "S27-R067",
+      "gap": "Measure saturation is NOT_RUN with value null; no S27 performance or load test saturation measure or report exists."
+    },
+    {
+      "id": "S27-R068",
+      "gap": "Measure tailLatency is NOT_RUN with value null; adjacent local/hosted-probe p95/p99 figures are not the S27 load tests."
+    },
+    {
+      "id": "S27-R069",
+      "gap": "Measure queueLag is NOT_RUN with value null; no S27 performance or load test queue-lag measure or report exists."
+    },
+    {
+      "id": "S27-R070",
+      "gap": "Measure cost is NOT_RUN with value null; no cost measurement harness or S27 cost report exists."
+    },
+    {
+      "id": "S27-R071",
+      "gap": "No S27 load-test configuration or run log exists to verify; the prohibition is scaffold rule text only and adjacent harnesses default to loopback/TEST with env overrides; no new load config in workspace/clinic/marketplace since prior pass (marketplace mobile perf measure is a static export size check, not load)."
+    },
+    {
+      "id": "S27-R072",
+      "gap": "No S27 performance report or field-measurement set exists to audit or enforce the rule; adjacent reports label themselves lab/synthetic/regression-baseline, and clinic v3 rehearsal labels FIXTURE_TESTED reference model (unauthenticated hosted probes only); the prohibition is scaffold text only."
+    }
+  ]
+}

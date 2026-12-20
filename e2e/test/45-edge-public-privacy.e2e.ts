@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { randomInt } from 'node:crypto';
-import { KIOREX, KIOREX_API, PASSPORT } from '../src/env.js';
+import { KIOREX, KIORLY_API, PASSPORT } from '../src/env.js';
 import { tokens } from '../src/fixtures.js';
 import { kiorex, q, waitFor } from '../src/clients.js';
 import { loginWithPhone } from '../src/passport.js';
@@ -53,7 +53,7 @@ describe('S. Public pages: hostile and unusual slugs', () => {
 });
 
 describe('W. Widget origin and postMessage forgery', () => {
-  const session = (parentOrigin: string, org: string, origin = KIOREX) => fetch(`${KIOREX_API}/widget/v1/session`, { method: 'POST', headers: { 'content-type': 'application/json', origin }, body: JSON.stringify({ org, parentOrigin }) });
+  const session = (parentOrigin: string, org: string, origin = KIOREX) => fetch(`${KIORLY_API}/widget/v1/session`, { method: 'POST', headers: { 'content-type': 'application/json', origin }, body: JSON.stringify({ org, parentOrigin }) });
   it('W1 a non-allow-listed parent origin, a null/empty/odd origin and an unknown organisation never get a session token (4xx, no 5xx)', async () => {
     const slug = (await q('kiorex_platform', `select "orgRef" from "WidgetRegistration" limit 1`))[0]?.orgRef ?? 'unknown_org';
     for (const po of ['https://evil.example', 'null', '', 'http://localhost', 'https://book.example.test.evil.example', 'javascript:alert(1)', 'https://' + 'a'.repeat(3000) + '.com', 'file://']) {
@@ -64,10 +64,10 @@ describe('W. Widget origin and postMessage forgery', () => {
   });
   it('W2 the widget endpoints reject a missing, forged or truncated widget token and never accept a patient bearer in its place', async () => {
     for (const tok of ['', 'x', 'a.b.c', 'Bearer abc', 'x'.repeat(10_000)]) {
-      const r = await fetch(`${KIOREX_API}/widget/v1/config`, { headers: { 'x-kx-widget': tok, origin: KIOREX } });
+      const r = await fetch(`${KIORLY_API}/widget/v1/config`, { headers: { 'x-kx-widget': tok, origin: KIOREX } });
       expect([400, 401, 403, 404]).toContain(r.status);
     }
-    const asPatient = await fetch(`${KIOREX_API}/widget/v1/config`, { headers: { authorization: `Bearer ${t.p1}`, origin: KIOREX } });
+    const asPatient = await fetch(`${KIORLY_API}/widget/v1/config`, { headers: { authorization: `Bearer ${t.p1}`, origin: KIOREX } });
     expect(asPatient.status).toBeGreaterThanOrEqual(400); expect(asPatient.status).toBeLessThan(500);
   });
 });

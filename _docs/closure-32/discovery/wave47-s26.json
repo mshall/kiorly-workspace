@@ -1,0 +1,182 @@
+{
+  "section": "S26",
+  "worker": "W342",
+  "sectionTitle": "ENGINEERING GOVERNANCE FOR MULTIPLE AGENTS",
+  "advances": [
+    {
+      "id": "S26-R043",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave47-s26.md",
+      "testIds": [
+        "apps/web/src/__tests__/patient-organizer.test.tsx"
+      ],
+      "pr": "391",
+      "sha": "14388155485b0d51a787d0c96ecef85537084b27",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Merged Marketplace PR #391 (merge 14388155485b0d51a787d0c96ecef85537084b27, containing 00814836) added an axe-core accessibility test to apps/web/src/__tests__/patient-organizer.test.tsx:3,11,32-37: it imports axe-core, runs axe.run(document.body, wcag2a+wcag2aa tags, color-contrast and region disabled) and asserts expect(await violations()).toEqual([]) for the OrganizerPage first-run state. The web unit suite runs in the ci.yml web-apps job under the step 'unit tests (web, ops, widget; after the build, since the widget SDK test reads dist/sdk/manifest.json)' via npm test -w apps/web (vitest run). Recorded green main CI: run 50461649638 at headSha 14388155, conclusion success; web-apps job 155702674045 conclusion success, unit-test step conclusion success; job log shows 'PASS src/__tests__/patient-organizer.test.tsx (7 tests)' with 'OrganizerPage (5)' and the web vitest summary 'Test Files 86 passed | 1 skipped (87)'. Re-confirmed in later green main run 50483364226 at 68685317 (web-apps job 155770101802 success; log shows patient-organizer.test.tsx 7 tests passed, web Test Files 87 passed | 1 skipped (88)). Residuals: a single UI page/state in jsdom, only the first-run empty state is scanned, wcag2a/wcag2aa tags only with color-contrast and region rules disabled; no axe/accessibility step was added to Clinic CI, workspace CI or the Marketplace ops/Playwright jobs by this change. MERGED is merged code + recorded green CI evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    }
+  ],
+  "negatives": [
+    {
+      "id": "S26-R001",
+      "gap": "No canonical registry of product/technical capabilities with stable identifiers: Marketplace D-72 (68685317) is a versioned support root-cause taxonomy (20 cause codes) and Clinic D-53 (87823f9d) authorization-matrix.ts CAPABILITY_IDS lists 12 role permissions (invoice.generate, money.approve_refund, ...), neither a product/technical capability registry; workspace platform/** changed only in closure32-acceptance-scorecard.test.ts."
+    },
+    {
+      "id": "S26-R002",
+      "gap": "No canonical owner registry with a named owner per capability/entry: D-72 states its defect record has no owner/SLA, engine-registry owners stay NEEDS_HUMAN placeholders, CODEOWNERS is path ownership only; no new owner registry."
+    },
+    {
+      "id": "S26-R003",
+      "gap": "No canonical data dictionary of shared entities/fields: new D-72 support cause labels, patient-notice catalogue and growth-metric definitions are domain-specific enumerations, not a shared entity/field dictionary."
+    },
+    {
+      "id": "S26-R004",
+      "gap": "No canonical event registry with name, payload, producer and consumer: new Marketplace Docs contracts (PROVIDER_SITES_ENGINE, FAMILY_HUB, PROVIDER_ENTITLEMENTS, etc.) are per-feature docs, not an event registry; platform/traceability event registries unchanged."
+    },
+    {
+      "id": "S26-R005",
+      "gap": "No canonical API definitions registry with contracts and versions across the estate: Marketplace OpenAPI/API.md regenerated for one repo only and new provider-entitlements/provider-sites contract docs are per-product; no estate-wide API registry."
+    },
+    {
+      "id": "S26-R006",
+      "gap": "No canonical package-version registry across repositories: new @kiorly/premium 0.9.0 pins (Marketplace d833fef6/scripts/premium.pin, Clinic d2a8e4e9) are per-repo pins; engine-product-map and dated compatibility snapshots unchanged."
+    },
+    {
+      "id": "S26-R007",
+      "gap": "No canonical design-token registry recording source and version: new Marketplace provider-sites/my-website/appearance-catalog.ts holds provider-site appearance presets, not canonical brand tokens; _brand/tokens.json unchanged with no machine-readable version/source."
+    },
+    {
+      "id": "S26-R009",
+      "gap": "No central migration registry recording owner and sequence: Marketplace added 14 migrations in e6616794..31b3c9e6 and Clinic one (20271218920000_integration_allowed_clinics_explicit_all) but migration trees stay per repo with no owner/sequence registry."
+    },
+    {
+      "id": "S26-R010",
+      "gap": "No canonical test registry indexing suites with ownership and coverage mapping: many new Marketplace/Clinic test files were added but no test index with ownership/coverage exists; e2e-coverage-matrix is still a static audit and S27 catalog a scaffold."
+    },
+    {
+      "id": "S26-R011",
+      "gap": "No canonical release-evidence registry keyed by build/run/verification: Clinic updated _docs/kiorly-passport-scale/v3 release-state/MANIFEST and added tools/passport-qualify/v3/evidence/{hosted-v3,product-run}.json, all programme-specific Passport V3 evidence; immutable manifests stay DRAFT/OBSERVED."
+    },
+    {
+      "id": "S26-R012",
+      "gap": "No workflow requires a documented search of existing code AND deployments before new work with an attachable record: Clinic V7-A reuse/gap audit (bfc46a21, _docs/patient-first/V7_REUSE_GAP_MATRIX.json, 41 items, static code read of origin/main only) is a one-off programme audit, not a deployments search, not a required workflow step and not attachable to a work record."
+    },
+    {
+      "id": "S26-R013",
+      "gap": "No recorded cross-repo comparison of money definitions (minor units, currency): new Marketplace subscription-credit/acquisition-fee/patient-expenses code and Clinic export-control changes are single-repo features, not a comparison."
+    },
+    {
+      "id": "S26-R014",
+      "gap": "No recorded cross-repo comparison of patient definitions: new Marketplace family-hub/patient-organizer/patient-trust code and Clinic D-47/D-53 auth changes are single-repo; no comparison artifact."
+    },
+    {
+      "id": "S26-R015",
+      "gap": "No recorded cross-repo comparison of visit/encounter definitions: Marketplace provider-site-booking/appointment changes are single-product code only."
+    },
+    {
+      "id": "S26-R016",
+      "gap": "No recorded cross-repo comparison of tenant/organisation definitions: Clinic D-50 clinic scope and D-53 role matrix are single-repo authorization changes."
+    },
+    {
+      "id": "S26-R017",
+      "gap": "No recorded cross-repo comparison of branch definitions: Marketplace provider subdomain/site branch roles are marketplace-only; clinic branch-hours tests unchanged."
+    },
+    {
+      "id": "S26-R018",
+      "gap": "No recorded cross-repo comparison of plan/entitlement definitions: Marketplace provider-entitlements plan-matrix/cost-engine is a single-product implementation; kernel plans.ts unchanged."
+    },
+    {
+      "id": "S26-R019",
+      "gap": "No recorded cross-repo comparison of time definitions (time zone, format, DST handling): new Clinic tools/passport-qualify/v4/geo-rollout and Marketplace booking/site features are single-repo code, not a definitions comparison."
+    },
+    {
+      "id": "S26-R021",
+      "gap": "No stale-TODO scan or report with location and age: no TODO/FIXME detector in workspace platform/.github, Marketplace scripts/Docs or Clinic tools; new code adds no such scan."
+    },
+    {
+      "id": "S26-R022",
+      "gap": "No scan/report classifies abandoned components with evidence: Marketplace launch state ABANDONED is a provider-site launch-run state, not component-abandonment classification; baseline §6 candidates remain unclassified."
+    },
+    {
+      "id": "S26-R023",
+      "gap": "No dependency-fork report with divergence: only @kiorly/premium 0.9.0 pins and naming-inventory regenerations were added; no fork-vs-upstream analysis in either repo."
+    },
+    {
+      "id": "S26-R024",
+      "gap": "No report identifies fake/fixture data presented as production data: Clinic D-52 synthetic-administrator pilot is an isolated TEST MFA pilot and existing Marketplace synthetic guards stay guards; no finding report was added."
+    },
+    {
+      "id": "S26-R026",
+      "gap": "No scan/report identifies unmounted or unreachable UI components: new Marketplace web/mobile pages (organizer, my-website, family-hub, domains, early-access) and Clinic MFA pages were mounted/registered in routers; no unmounted-UI detector added."
+    },
+    {
+      "id": "S26-R027",
+      "gap": "No recorded classification of every removal candidate before removal: new Marketplace and Clinic commit ranges delete no tracked files and add no proven-safe-obsolete classification register; baseline §6 candidates stay unclassified."
+    },
+    {
+      "id": "S26-R028",
+      "gap": "No deletion audit shows every deletion was classified proven-safe-obsolete and approved under normal review: no code deletions in the new ranges, only additions/edits/renames and regenerated inventories; no classification/approval record."
+    },
+    {
+      "id": "S26-R029",
+      "gap": "No recorded removal of a supported client/contract with compatibility evidence or verified-and-recorded external non-use: new contract docs pin forward compatibility only; no removal review/result added."
+    },
+    {
+      "id": "S26-R030",
+      "gap": "No schema has a recorded named migration owner and no duplicate-owner check exists: the 15 new migration directories carry no owner metadata and no owner map/check was added in either repo."
+    },
+    {
+      "id": "S26-R031",
+      "gap": "No uniform cross-repo deterministic migration sequence/ledger: Marketplace keeps unique-prefix + replay subset guards (green in main runs 50461649638 at 14388155 and 50483364226 at 68685317, now over 14 new migrations) and Clinic migration-order.node.test.ts is unchanged (four pairwise ranks); no cross-repo sequence ledger."
+    },
+    {
+      "id": "S26-R036",
+      "gap": "Clinic CI still runs no lint step (.github workflows unchanged; only package.json scripts infra:deploy:ci and passport:v4d:test were added) and workspace/_brand/e2e still have no lint script/job; Marketplace lint steps remain green in main runs 50461649638 and 50483364226 but that is partial product coverage only."
+    },
+    {
+      "id": "S26-R046",
+      "gap": "No consolidated historical-failure report separating pre-existing from new failures with baseline evidence: new Clinic _docs/ci-cd/baseline-30d-2026-12-19.json is aggregate per-repo/workflow 30-day conclusion counts and durations (README notes 1000-run truncation and a skip-attribution correction), not a failure-by-failure baseline; Marketplace main failures in runs 50454437190 (api provider-site-booking.unit.spec.ts, 1 failed) and 50455367217 (SEO/Lighthouse) were fixed or bypassed by later green runs without being registered as historical baseline."
+    },
+    {
+      "id": "S26-R047",
+      "gap": "No whitelisting audit and no seeded new-regression CI gate: Marketplace gate did fail a real unit regression in run 50454437190 at 2b9da278 (provider-site-booking.unit.spec.ts) and main went green after follow-up commits, but no seeded regression or whitelist review exists."
+    },
+    {
+      "id": "S26-R048",
+      "gap": "No review shows zero legacy-identifier evasion: Marketplace renamed its checkout dir kiorex-platform to kiorly-marketplace consistently in ci.yml/e6dc0c50 and regenerated naming-inventory.json, but no audit of naming/gate changes shows legacy identifiers are never encoded or renamed to evade checks."
+    },
+    {
+      "id": "S26-R049",
+      "gap": "No CI-log audit confirms failed tests are never suppressed/skipped/deleted: green Marketplace web-apps log at 14388155 still reports 1 skipped web test file (3 skipped tests in api unit summary at 2b9da278 before fix), Clinic green runs carry documented skips, and no estate-wide suppression audit or diff review was added."
+    },
+    {
+      "id": "S26-R050",
+      "gap": "No diff review of relevant changes shows assertions were not weakened: new tests add assertions and existing provider-site-booking.unit.spec.ts was only added (466f369f, not edited by the later fix), but no assertion-weakening audit covers the range."
+    },
+    {
+      "id": "S26-R051",
+      "gap": "No control/audit shows skip-ci is never accepted as evidence of a passing gate: Clinic's new handoff commits (e.g. c4b82b02, cca337fa) carry [skip ci] and Marketplace features carry [skip deploy]; MERGED rows cite real green runs but no skip-ci audit exists."
+    },
+    {
+      "id": "S26-R052",
+      "gap": "No runtime compatibility matrix exercises new backend with older clients AND older backend with new clients both passing: new Marketplace provider-sites/family-hub/organizer integration tests and contract docs are current-version only; no older-backend-with-new-clients run."
+    },
+    {
+      "id": "S26-R053",
+      "gap": "No disposable fixture exercises a duplicated agent job with no duplicate side effects and recorded setup/output/cleanup: git grep across Marketplace and Clinic origin/main finds no agent-job/duplicated-job/job-lease artifact; D-72 ticket recurrence and support-workload idempotency are support-ticket logic, not agent jobs."
+    },
+    {
+      "id": "S26-R054",
+      "gap": "No disposable overlapping-migration fixture with conflict detection preventing unsafe application and recorded setup/output/cleanup: Marketplace prefix-uniqueness tests run against the shared test DB with rollback and 14 new migrations passed in green runs, but there is no disposable two-overlapping-migrations fixture."
+    },
+    {
+      "id": "S26-R055",
+      "gap": "No documented independent expected-result oracle for financial record-state checks: new Marketplace subscription-credit/acquisition-fee/patient-expenses and Clinic export-control tests use literal expected values/implementation-adjacent code; pre-existing Marketplace recovery/send-gate oracles cover metrics/messages, not financial record state."
+    },
+    {
+      "id": "S26-R056",
+      "gap": "No independently derived expected results/oracle recorded for medical record-state checks: new Marketplace family-hub/patient-organizer/patient-trust and Clinic D-51/D-53 tests use literal expectations or a permissions parity oracle (authorization-matrix.node.test.ts), not a medical record-state oracle."
+    }
+  ]
+}

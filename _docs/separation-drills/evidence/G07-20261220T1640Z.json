@@ -1,0 +1,35 @@
+{
+  "gate": "G07",
+  "title": "Provider Services down while Marketplace browses and shows honest unavailable states",
+  "kind": "REAL_TEST",
+  "mockOnly": false,
+  "environment": "AWS TEST",
+  "buildId": "afcf0ffe4dbe7ccf7e347e3092ab34b1b0a44ed0",
+  "startedAt": "2026-12-20T16:39:49Z",
+  "finishedAt": "2026-12-20T16:40:27Z",
+  "artifact": "_docs/separation-drills/evidence/G07-20261220T1640Z.json",
+  "injection": "AWS SSM on kx-test-host-0: docker stop kx-test-dental-api-1 kx-test-dental-web-1 kx-test-radiology-api-1 kx-test-radiology-web-1 kx-test-pharmacy-api-1 kx-test-lab-api-1; restored with docker start of the same six",
+  "checks": [
+    { "name": "preflight build-id", "observed": "afcf0ffe4dbe7ccf7e347e3092ab34b1b0a44ed0", "ok": true },
+    { "name": "providers down: dental/healthz", "observed": "502", "ok": true },
+    { "name": "providers down: radiology/healthz", "observed": "502", "ok": true },
+    { "name": "providers down: pharmacy /api/v1/health/ready", "observed": "502", "ok": true },
+    { "name": "providers down: lab /api/v1/health/ready", "observed": "502", "ok": true },
+    { "name": "marketplace stays up: api.test /api/v1/health/ready", "observed": "200", "ok": true },
+    { "name": "marketplace browse: availability/decision?market=EG", "observed": "200 (state PRELAUNCH, bookingOpen false)", "ok": true },
+    { "name": "restore: pharmacy ready", "observed": "200", "ok": true },
+    { "name": "restore: lab ready", "observed": "200", "ok": true },
+    { "name": "restore: dental healthz", "observed": "200", "ok": true },
+    { "name": "restore: radiology healthz", "observed": "200", "ok": true },
+    { "name": "restore: build-id unchanged", "observed": "afcf0ffe4dbe7ccf7e347e3092ab34b1b0a44ed0", "ok": true }
+  ],
+  "verdict": "PARTIAL",
+  "notExercised": [
+    "search and directory served from a read model (stale, marked) — no read-model projections on TEST yet (precondition unmet)",
+    "booking and quote show 'unavailable, retry' (honest unavailable state) — requires a synthetic booking flow/auth",
+    "growth, content, reviews keep working — not exercised",
+    "recover and reconcile clean; no false confirmations or duplicate writes — not exercised"
+  ],
+  "cleanup": ["six provider containers restarted; pharmacy/lab ready 200, dental/radiology healthz 200 at 16:40:27Z; marketplace api health 200, build-id afcf0ffe unchanged"],
+  "notes": "Health-level G07 only: providers stopped (502) while marketplace stayed 200 (api health) and answered availability/decision 200. The spec's full expectations need read-model projections and a booking flow; spec G07 stays BLOCKED (SEPARATION-DRILLS honesty gate). Part of lane DS-5a."
+}

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { randomInt, createHash, randomBytes } from 'node:crypto';
-import { PASSPORT, KIORLY_API, KIOREX_API } from '../src/env.js';
+import { PASSPORT, KIORLY_API, KIORLY_API } from '../src/env.js';
 import { loginWithPhone } from '../src/passport.js';
 import { kiorex, kiorly, waitFor, q } from '../src/clients.js';
 import { resetOtpLimits } from '../src/db.js';
@@ -114,7 +114,7 @@ describe('R. Refresh rotation, revocation vs in-flight requests, many devices, s
         expect([401, 403, 404, 400, 414, 431], `${name} ${t.slice(0, 20)}`).toContain(r.status);
       }
     }
-    void KIOREX_API; void KIORLY_API; void q;
+    void KIORLY_API; void KIORLY_API; void q;
   });
 });
 

@@ -1,0 +1,148 @@
+{
+  "section": "S28",
+  "worker": "W379",
+  "sectionTitle": "DEFENSIBLE CONNECTED CARE",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S28-R001",
+      "gap": "No scorecard defines an active-supply row with leading indicator, customer outcome, baseline, named owner and failure signal: the S28 baseline row is proposed only (UNMEASURED, UNASSIGNED); fresh heads add no asset scorecard — Marketplace provider-site adapters (#408/#410/#411/#412/#413/#414) are booking/site runtime only, Clinic D-15/D-55 are compliance/export plumbing, workspace DS-1/DS-2 add separation docs/tests, and greps for the asset names across workspace platform/ plus eight sibling heads return nothing."
+    },
+    {
+      "id": "S28-R002",
+      "gap": "No scorecard defines a truthful-availability row with the five required fields: the baseline proposes it only (UNMEASURED, UNASSIGNED); new provider-site adapters add runtime slot truth (Clinic usableSlots/slotIsAbsent/QUOTE_STALE/DOCTOR_ABSENT, Lab slot re-check, Radiology NO_QUALIFIED_STAFF) but no scorecard row, leading indicator, customer outcome, baseline, named owner or failure signal."
+    },
+    {
+      "id": "S28-R003",
+      "gap": "No scorecard defines a migration-capability row with the five required fields: the baseline proposes it only (0 measured, UNASSIGNED); Migration Hub is unchanged at e38c88b (durable file-journal, server-derived rehearsal evidence, FIXTURE_TESTED, canGoLive false, MH-SUP02 queued) and Clinic migration/CSV code is unchanged since cca337fa — no asset row, leading indicator, baseline, owner or failure signal exists."
+    },
+    {
+      "id": "S28-R004",
+      "gap": "No scorecard defines a connected-care row with the five required fields: the baseline proposes it only (0 completed, UNASSIGNED); no cross-organisation completed-referral tracker exists and no referral/continuity file under Passport V2 g5, lab-network or Clinic radiology-referrals/continuity changed since wave48 (the new provider-site Clinic adapter is a direct booking journey, not connected care)."
+    },
+    {
+      "id": "S28-R005",
+      "gap": "No scorecard defines a finance-adoption row with the five required fields: the baseline proposes it only (UNMEASURED, UNASSIGNED); new provider-site payment/reconciliation code (Nursing package-value reconciliation, Lab/Clinic sweepers, dental deposit credits, Pharmacy direct orders) is runtime booking payment handling and adds no closed-period finance-adoption baseline, leading indicator or named asset owner."
+    },
+    {
+      "id": "S28-R006",
+      "gap": "No scorecard defines a Passport-continuity row with the five required fields: the baseline proposes it only (UNMEASURED, UNASSIGNED); new Marketplace alt-factor flags (#422 d8a3cf10, #415 4ab27b4d) and Clinic Passport sign-in (844550a4) are authentication features (flags OFF/launch-locked) and add no identity-reuse metric, baseline, owner or failure signal."
+    },
+    {
+      "id": "S28-R007",
+      "gap": "No scorecard defines an integration-ecosystem row with the five required fields: the baseline proposes it only (UNMEASURED, UNASSIGNED); new Marketplace service-ports/boundaries/data-split work (#418 fab49ffe, #421 8cc80bbc, #420/#424 service ports) is internal architecture, not a partner-transaction adoption row, and no asset row/indicator/baseline/owner/failure signal exists."
+    },
+    {
+      "id": "S28-R008",
+      "gap": "No accepted scorecard assigns a leading indicator to each of the seven assets: baseline wording is proposed only; fresh greps of workspace platform/ and Marketplace, Clinic, Migration Hub, account, dental, radiology, lab and pharmacy heads find no asset-level leading-indicator definition (D-65 active usage and D-71 customer health are not the seven assets)."
+    },
+    {
+      "id": "S28-R009",
+      "gap": "No accepted scorecard defines a customer outcome for each of the seven assets: the baseline outcome column is proposed only; workspace DS-1/DS-2 additions and all inspected sibling heads contain no asset-level customer-outcome definition or check."
+    },
+    {
+      "id": "S28-R010",
+      "gap": "No accepted scorecard defines a baseline for each of the seven assets: baseline columns remain UNMEASURED/0 measured/UNKNOWN markers; no new merge in workspace, Marketplace, Clinic or Migration Hub introduces a measured per-asset baseline."
+    },
+    {
+      "id": "S28-R011",
+      "gap": "No named accountable owner per asset: the manifest owner is only `lead`, the baseline marks every asset UNASSIGNED, and no new workspace or sibling merge names per-asset owners."
+    },
+    {
+      "id": "S28-R012",
+      "gap": "No accepted scorecard defines a failure signal for each of the seven assets: the baseline failure-signal column is proposed only; greps of workspace platform/ and all inspected sibling heads find no asset-level failure-signal definition."
+    },
+    {
+      "id": "S28-R013",
+      "gap": "No scorecard/report-definition check shows integration count alone is not reported as adoption: Marketplace ops files are unchanged since D-65 (6012d2e3), control-center-product-adoption.ts still sets featureUtilization.kind='INTEGRATION_EVENTS' with inWindow=integrationEventsInWindow for PHARMACY/LAB and still emits integrationAdoption.eventsInWindow, and its unit spec (lines 119-123) sets integrationEventsInWindow=2 and asserts kind INTEGRATION_EVENTS plus eventsInWindow=2; no test isolates integration-events-only evidence and no scorecard definition exists."
+    },
+    {
+      "id": "S28-R014",
+      "gap": "No single seeded referral traverses encounter, clinician request, patient choice, consent receipt, receiving worklist, acceptance, fulfilment, authorized result release, receipt, follow-up and independently reconciled bills: Passport V2 g5 is unchanged since b29484a8, no referral/continuity file changed in Marketplace or Clinic since wave48, and the new provider-site adapters are direct booking/site journeys (Clinic 'follow-up' is a free-follow-up-visit pricing window; Radiology REFERRAL is an uploaded intake document kind) with no cross-organisation referral chain."
+    },
+    {
+      "id": "S28-R015",
+      "gap": "No synthetic referral test starts from a persisted encounter record linked to the referral: Clinic radiology-referrals (optional encounterId, no assert) and Passport V2 g5 (no encounter field) are unchanged; the new provider-site Radiology/Clinic/Lab adapters create direct patient bookings/site requests with no encounter record linked to a referral."
+    },
+    {
+      "id": "S28-R016",
+      "gap": "No test shows an encounter producing an authorized clinician referral request with requesting clinician, patient and reason persisted: Passport V2 g5 has no encounter or reason field, radiology draft tests still do not link encounterId, and the new provider-site Radiology adapter only derives a REFERRAL_VERIFICATION check and REFERRAL document kind for a patient's own booking — no new referral request code or test exists."
+    },
+    {
+      "id": "S28-R018",
+      "gap": "No referral consent is recorded as a receipt with scope and timestamp asserted before any disclosure: Clinic D-47 is unchanged; new Clinic D-15 data-use matrix (f6e28791) is a pure fail-closed register wired only to patients/acquisition-invite.controller.ts:45, not referral consent receipts; provider-site booking consent is a mandatory boolean `consent: true` with no persisted scope/timestamp receipt (no consent column in the clinic-site migration), Dental MEDIA_PUBLICATION consent governs publication of site photos, and Passport V2 keeps only consentActive."
+    },
+    {
+      "id": "S28-R024",
+      "gap": "No referral follow-up is recorded and linked to the referral in an appropriate follow-up queue across referring and receiving organisations: the new provider-site Clinic `followUpDecision`/`priceVisit` is a free follow-up visit pricing window (same clinician/clinic, ALREADY_USED, no chaining), not a referral follow-up record or queue; Clinic `linkFollowUp` remains behind OFF clinic.continuity_events, platform recall is encounter-approval-to-patient, and Marketplace D-71/D-73 customer-health/support metrics are unchanged."
+    },
+    {
+      "id": "S28-R025",
+      "gap": "No independent reconciliation of referring-side and receiving-side billing records against one referral's events with a no-duplicate-charge oracle: new provider-site reconcilers are single-side booking payment sweepers (Clinic `reconcile()` late payments/releases, Lab sweeper finishing late payments/releases/corrections/withdrawals once, Nursing pure package-value/payments/refunds/shift-minutes refund-once reconciliation) — not two-sided referral billing; Passport V2 `recordBillable` is single receiver-side, lab `NetworkInvoice` is one invoice to the sender, radiology captures one charge per exam."
+    },
+    {
+      "id": "S28-R026",
+      "gap": "No single correlation ID traces a referral across organisations through every stage and its records: the new provider-site journey (journey-core.ts unchanged since 7d13180c) carries a caller-supplied correlationId in JourneyState events for a direct single-product site booking, not a cross-organisation referral; referral per-hop keys only (Clinic referralId, radiology kx-*, lab ReferralOrder, Passport V2 referralId plus per-move events), the contracts envelope has no referral correlationId, and no referral code changed."
+    },
+    {
+      "id": "S28-R027",
+      "gap": "No per-stage responsible-organisation and actor trace is exposed/asserted across organisations: Passport V2 events store actor/orgId and `ownerOfState` unchanged, transport/system events lack orgId and the read API drops detail; new provider-site journey events carry correlationId/axis/seq/at for one site's direct booking, not a referral responsibility chain across organisations."
+    },
+    {
+      "id": "S28-R028",
+      "gap": "No cross-organisation referral trace or export path exists to test: negative authorization tests still cover referral reads only (lab third-lab 404/draft hidden, Passport recipient 404, radiology share redaction); Clinic D-15 data-use matrix is wired only to acquisition invites, D-51 export-control matrix/RP-02 is unchanged, and new D-55 export watermark (ef4ee67a) only prepends a tenant/job/generatedAt comment line to the tenant export artifact — no referral tracing and no unrelated-record referral-trace negative test merged."
+    },
+    {
+      "id": "S28-R029",
+      "gap": "No test shows a receiving-provider refusal persisted and routed back to the patient and sender with concrete alternatives: the new provider-site Clinic adapter has a DECLINED request state with a REBOOK action and returns alternatives for DOCTOR_ABSENT/SLOT_UNAVAILABLE/HOLD_EXPIRED, but that is a direct patient booking decline within one site's journey, not a referral refusal routed to patient and sender; lab-network and Passport V2 REJECTED behaviour is unchanged."
+    },
+    {
+      "id": "S28-R032",
+      "gap": "No test asserts an expired referral request can no longer be accepted or fulfilled with user-visible status: new provider-site Clinic EXPIRED hold state/HOLD_EXPIRED refusal (with alternatives) and Lab 15-minute quote validation/QUOTE_EXPIRED are booking-hold/quote expiries on direct patient bookings, not referral expiry; Passport V2 sweep/terminal table remains unit-only with no UI, radiology valid_until and lab states are unchanged."
+    },
+    {
+      "id": "S28-R033",
+      "gap": "No S28 scenario/test shows an unavailable-recipient referral is not silently lost with an honest state and a working recovery/escalation path end to end: new adapters surface availability absence honestly at direct booking (Clinic DOCTOR_ABSENT/SLOT_UNAVAILABLE with alternatives, Radiology NO_QUALIFIED_STAFF with no confirmation, Lab slot absence, Pharmacy capability false) but none is a referral to an unavailable recipient with a persisted recovery/escalation path; Passport V2 NON_PARTICIPATING/expired sweep and lab PARTNER_NOT_AVAILABLE are unchanged."
+    },
+    {
+      "id": "S28-R035",
+      "gap": "No detector surfaces a missing callback as an exception with an owner and next action accessible to an operator: Passport V2 escalation detail is still not mapped in `issuerGet` and no exception record/queue/API test exists; Marketplace D-72 root-cause taxonomy and D-73 support workload/reopen metrics are unchanged and classify support tickets, not referral callbacks; no new referral callback code merged."
+    },
+    {
+      "id": "S28-R037",
+      "gap": "No S28 test/fixture shows a standalone provider without Marketplace participating in and handling the referral flow as defined without error or Marketplace dependency: new provider-site adapters are provider-branded direct booking/site journeys with flags OFF (Dental docs: FIXTURE_TESTED only, no HTTP surface; Clinic/Lab/Nursing/Pharmacy/Radiology service-only or fixture-tested, some endpoints PRACTICE_SYSTEM_NOT_WIRED) and the only STANDALONE hit is the `origin: 'STANDALONE'` field on a Lab walk-in booking fixture; no standalone-mode referral flow test exists and D-65 `standaloneWorkflows` remains product-usage-not-marketplace-bookings."
+    },
+    {
+      "id": "S28-R038",
+      "gap": "No independent reconciliation shows no duplicate or double charge for the same referral service across organisations: new provider-site payment/refund guards are single-product (Nursing refunds unused package value exactly once with an idempotent key, Dental revised plan credits deposit, Lab sweeper applies late payments/releases/corrections/withdrawals once, Clinic reconcile sweeper, Pharmacy deterministic direct order id) and not cross-organisation referral billing; Passport V2 `planBilling` one receiver-side active billable, lab `NetworkInvoice.referralId` unique and radiology one charge per exam are unchanged per-side guards."
+    },
+    {
+      "id": "S28-R039",
+      "gap": "No test contrasting paying and non-paying partners on referral ordering/flow shows no preferential automatic steering: grep of new provider-site code for financialInterest/steer/sponsor/paid placement returns nothing; Pharmacy `via.direct` only sets takeRateBps 0 for the provider's own site, Passport V2 keeps only the disclosed-financialInterest STEERING_NOT_DISCLOSED guard, and no paying-vs-non-paying steering contrast test merged."
+    },
+    {
+      "id": "S28-R040",
+      "gap": "No all-surface negative test proves no disclosure through API, notifications, sync, links or other surfaces after referral consent revocation: Clinic D-47 outbox guards are unchanged; new D-15 data-use matrix and D-55 export watermark add nothing on revocation; Dental MEDIA_PUBLICATION withdrawal removes dental-site photos at next publish/rollback/render and queues a purge job, but that is photo publication consent, not referral consent; wave51 already adjudicated this row negative including radiology report-only SHARE_REPORT/REVOKE_SHARE (service-only, flags OFF)."
+    },
+    {
+      "id": "S28-R041",
+      "gap": "No referral report tracks the count of eligible referrals using an explicit definition: grep for eligible referral/referral completion/referral turnaround/referral exception/repeat voluntary across Marketplace and Clinic heads returns nothing; Passport V2 events are per-referral records, lab `reference_lab_performance` is send-out TAT, growth referral is invite/rewards, Marketplace D-65 counts completed vertical transactions (not referrals) and D-71/D-73 are health/support metrics."
+    },
+    {
+      "id": "S28-R042",
+      "gap": "No report tracks completion of eligible referrals with an explicit numerator and denominator: Passport V2 states remain per-referral only; Marketplace ops are unchanged since D-65/D-71 (completed encounters/sales/services per vertical, not referral completion) and Passport V3 g5 numerator/denominator metrics remain patient-app acquisition/retention; new provider-site adapters add no referral completion report."
+    },
+    {
+      "id": "S28-R043",
+      "gap": "No referral turnaround report with an explicit timestamp definition exists: the new provider-site Lab adapter only displays a lab-declared `turnaroundHours` estimate on catalogue/quote (`estimatedTurnaroundHours`), not a referral turnaround report; lab `reference_lab_performance` DISPATCHED-to-RECEIVED TAT, Passport V2 `stateEnteredAt`/events (no report) and Marketplace D-73 support resolution metrics are unchanged."
+    },
+    {
+      "id": "S28-R044",
+      "gap": "No report tracks referral exceptions with categories and counts: new provider-site adapters return typed booking-time errors (DOCTOR_ABSENT, SLOT_UNAVAILABLE, HOLD_EXPIRED, QUOTE_STALE, NO_QUALIFIED_STAFF, PRACTICE_SYSTEM_NOT_WIRED) to the caller but create no exception store, queue or report; platform continuity exception keys, Passport V2 overdue/EXPIRE/ESCALATE and Marketplace D-72/D-73 support-ticket metrics are unchanged."
+    },
+    {
+      "id": "S28-R045",
+      "gap": "No tracking of repeat voluntary referral use from voluntary referrals excluding mandatory or automatic ones: growth/rewards referral modules remain invite/reward (not clinical), Passport V2 referrals have no report or voluntary/mandatory classification, new provider-site direct booking journeys add none, and D-65/D-71/D-73 metrics are unchanged and not referral repeat-use trackers."
+    }
+  ]
+}

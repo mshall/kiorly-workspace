@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 jobs:
   api:
-    uses: mshall/kiorex-v2/.github/workflows/kx-build-deploy.yml@main # wherever the reusable workflow was copied to
+    uses: mshall/kiorly-workspace/.github/workflows/kx-build-deploy.yml@main # wherever the reusable workflow was copied to
     with:
       environment: test
       image: pharmacy-api

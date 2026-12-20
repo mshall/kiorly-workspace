@@ -1,0 +1,104 @@
+{
+  "section": "S12",
+  "worker": "W354",
+  "sectionTitle": "BUSINESS AND MARKETPLACE CONFLICT OF INTEREST",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S12-R001",
+      "gap": "Still a current-state proposal/gap register only: the merged W93 matrix (_docs/closure-32/deliverables/S12_DATA_USE_MATRIX_2026-12-17.md) keeps NEEDS_HUMAN/UNKNOWN/MISSING cells (lawful basis, controller/processor, approved retention, notice wording); workspace origin/main is unchanged at 2c6734a4 with no merged addendum, and the D-15 implementation (Clinic PR #363, branch deepseek/d15-matrix head cbc897e4, parent c4b82b02) is OPEN/unmerged (not in origin/main cca337fa), so its Docs/D15_DATA_USE_MATRIX.md cannot be cited."
+    },
+    {
+      "id": "S12-R002",
+      "gap": "No merged general purpose gate: D-15 M1–M16 enforcement (Clinic PR #363 cbc897e4) is OPEN/unmerged; merged D-47 only default-denies the unwired SHARE_WITH_OTHER_CLINICS scope (commit notes no expiry and no server-side role check, real cross-clinic flow not built), D-50/D-53 narrow specific clinic scopes/capabilities, and there is still no merged seeded test that denies or redacts every matrix row across all eight dimensions with audit."
+    },
+    {
+      "id": "S12-R003",
+      "gap": "Unchanged: Clinic records remain protected by tenant/consent/module boundaries only; there is no distinct data-domain classification tag on provider-originated records and no new test excludes synthetic provider-originated records from marketplace/analytics/campaign queries; V5-F ProviderBookingAttribution classifies a booking's commercial source (KIORLY_DIRECT vs marketplace), not record data domains."
+    },
+    {
+      "id": "S12-R004",
+      "gap": "Unchanged: booking channel/source is still an attribute (Passport origin, clinic bookingSource, V5-F ProviderBookingAttribution.channel/commercialSource) with write-once persistence, not a data-domain classification; no seeded test shows synthetic marketplace bookings do not leak into provider-originated/referral/analytics/campaign domains."
+    },
+    {
+      "id": "S12-R005",
+      "gap": "No data-flow record or exclusion test: V7-H invitations/referrals (marketplace PR #388 b5c0d359) are 'referrals, not permissions' (refuse extra fields, no record access, expiry/revoke/caps, privacy-safe step analytics), but there is still no published source→recipient classification or merged test showing synthetic referrals are not exposed to analytics/campaign or unrelated provider domains."
+    },
+    {
+      "id": "S12-R006",
+      "gap": "No merged proof that provider-private records stay out of analytics: V7-J growth-metrics (PR #389 430d56d4) is a new pseudonymous closed-enum event stream that rejects unknown/free-text keys and V7-H analytics uses step words only, but neither asserts Clinic private records never enter analytics outside the matrix and there is no all-dimension inventory."
+    },
+    {
+      "id": "S12-R007",
+      "gap": "Unchanged: growth campaigns remain plan-only with no runtime audience/send (isEligible/isCampaignEligible has no runtime caller; only the lifecycle send gate evaluates per-person non-clinical segments); V7-H waitlist campaigns are a separate passport-scale market-waitlist notice audience, not the growth campaigns domain, and no test shows campaign audiences exclude provider-private records."
+    },
+    {
+      "id": "S12-R008",
+      "gap": "Unchanged: assertAggregateOnly still guards the recommendation output path only; no recommendation code changed in range and there is no seeded run proving zero private business patients enter recommendations or logging a blocked private-list inclusion attempt."
+    },
+    {
+      "id": "S12-R009",
+      "gap": "Unchanged: no ad-audience builder and no new ad/private-list test; the aggregate-only allowlist, launch-locked growth.marketing_messaging, per-channel consent/suppression and the source scan for no ad SDK are as before — an inclusion attempt blocked and audited is still absent."
+    },
+    {
+      "id": "S12-R010",
+      "gap": "Unchanged: no new acquisition-ingestion or private-list prohibition evidence; V5-F attribution accepts only server-derived channel/commercialSource plus allowlisted UTM/QR campaign tags and V7-J events are a closed schema, but no merged test shows a Clinic private patient list cannot enter acquisition/campaign workflows or logs a blocked attempt."
+    },
+    {
+      "id": "S12-R012",
+      "gap": "No marketplace listing change: no passport-care commits in range; Clinic passport-portal staff draft preview (4f5cfd4b/c6c2057a) renders the provider-set draft service priceMinor 100 in the private preview while public stays 404 and another org sees null, but it is not the marketplace listing and no test shows a changed published price propagating to the marketplace or denies marketplace-side override."
+    },
+    {
+      "id": "S12-R013",
+      "gap": "Unchanged: no passport-care/listing change in range; the clinic passport-portal preview only proves an unpublished profile with provider-written services previews and is tenant-isolated, not that adding/removing a service updates the marketplace listing with no marketplace-side override."
+    },
+    {
+      "id": "S12-R014",
+      "gap": "Unchanged: no marketplace stock/inventory object or new inventory test; Passport Care capacity slots and V5-F provider-site slot claims cover appointment capacity, not provider-configured stock/inventory reflected on the marketplace and non-alterable by marketplace users."
+    },
+    {
+      "id": "S12-R017",
+      "gap": "Partial only: V5-F ProviderBookingAttribution (PR #379 466f369f) persists commercialSource/agreementVersion/directCommissionBps for direct provider-site bookings and D-62 (PR #402 ad475b6e) is a pure CONFIG_ONLY quote; for a MARKETPLACE booking no commission rate/basis/amount is persisted, ledgerFee writes nothing, and no independent expected commission-statement fixture reconciles the stored basis end-to-end."
+    },
+    {
+      "id": "S12-R018",
+      "gap": "Partial only: V5-F persists a caller-supplied agreementVersion on a write-once ProviderBookingAttribution row per booking (real-database test 'attribution is write-once'), but there is still no provider agreement-version history/entity, no term-change test creating a new version, no persisted commission statement linked to the version, and legacy commission charges/claims still do not reference termsVersion."
+    },
+    {
+      "id": "S12-R019",
+      "gap": "Still not met: V5-F ledgerFee returns commissionMinor 0/source KIORLY_DIRECT for a direct booking and D-62's quote resolver always returns zero for KIORLY_DIRECT even with hostile ANY rules, but both are compute-only (D-62 is pure CONFIG_ONLY with no ledger/Prisma/HTTP; V5-F persists no ledger or invoice row and its real-database integration test never calls ledgerFee), the direct contract is a caller-supplied fixture rather than a seeded contract version, and the legacy clinic gate still returns CHARGE for unattributed new-patient INTEGRATION bookings (cr10-commission-intake.integration.test.ts at clinic origin/main)."
+    },
+    {
+      "id": "S12-R020",
+      "gap": "No same-patient two-provider scenario: D-47 creates two tenants but seeds patients in one tenant (cross-tenant grant is only a stubbed unit test), D-50/D-53 add scoped integration-client/role/capability negative tests, but no merged test has the same synthetic patient existing at two providers with different permission/grant sets and asserts each provider's users see only their permitted view."
+    },
+    {
+      "id": "S12-R021",
+      "gap": "Unchanged in substance: D-51 adds RP-02 export field-level redaction (FINANCE_OFFICER loses patient/mrn) and D-69 redacts a patient-controlled wallet share; the e03 cross-tenant HTTP sweep was only updated for D-50 fixtures; no seeded two-provider scenario asserts every user-facing view returns only records permitted for the acting user's organization and role."
+    },
+    {
+      "id": "S12-R024",
+      "gap": "No new search code: D-50 makes integration-client clinic listing/cancel and admin insights fail closed for empty/missing scope and D-53 gates capabilities, but there is still no merged assertion for search suggestions, counts or previews excluding provider-B records and no two-provider synthetic search scenario."
+    },
+    {
+      "id": "S12-R025",
+      "gap": "No new cache evidence: no server cache keyed on tenant/organization/permission scope changed in range (new cache mentions are HTTP cache-control for DAM bytes or test-local source caches; existing pure key predicates are unchanged); no warm synthetic cache populated for provider A is shown never to serve provider B/another scope."
+    },
+    {
+      "id": "S12-R027",
+      "gap": "No growth campaign audience: campaigns remain plan-only with no audience build; V7-H adds separate waitlist purpose choices and decideDelivery gating for passport-scale market-waitlist notices (PURPOSE_NOT_OPTED_IN, existing integration test with byReason), but that audience is a public waitlist, not the growth campaign audience, and no merged test shows a growth campaign audience excludes provider-private records or audits exclusion of a private-list inclusion attempt."
+    },
+    {
+      "id": "S12-R028",
+      "gap": "Unchanged: no passport-care or clinic disconnect/invoice change in range; V5-F shows a direct provider-site entry needs no active marketplace listing/agreement while a MARKETPLACE entry is refused without one (unit test only) and clinic kiorly-disconnect stays a pure summary, but no merged end-to-end test shows a provider keeping/reading clinic records and invoicing privately after disconnecting a marketplace listing."
+    },
+    {
+      "id": "S12-R029",
+      "gap": "Partial only: D-51 (PR #360 75a0f5d5) adds RP-02 field-level authorization (payments export drops patient+mrn for FINANCE_OFFICER), default-deny missing-principal 403 / unsupported-format 400 and audit exportType+redactedFields, while EX-01 still proves own rows and zero other-tenant rows and downloadTokenHash is sha256(token); there is still no verifiable content digest/hash of the export artifact binding expected own records to the export/audit, so the required 'verifiable audit/hash' is not met."
+    },
+    {
+      "id": "S12-R030",
+      "gap": "Unchanged: V7-I Patient Trust Center (PR #393 582941d0) only links the existing patient/guardian GET me/continuity/access-history and D-53 gates audit-integrity verification; there is still no merged test of a provider-A user reading access history for its own synthetic records across two organisations with no provider-B records or actors exposed."
+    }
+  ]
+}

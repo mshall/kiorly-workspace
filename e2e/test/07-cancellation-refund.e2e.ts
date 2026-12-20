@@ -102,7 +102,7 @@ describe('f. Cancellation by patient (within policy) and by clinic; deposit refu
       const b = await paidBooking();
       const apt = await kiorlyAppointmentFor(b.id);
       const dep = await waitFor('Kiorly PatientDeposit', async () => (await q('kiorly', `select source, status, amount::float as amount from "PatientDeposit" where "appointmentId" = $1`, [apt.id]))[0]);
-      expect(dep).toMatchObject({ source: 'KIOREX_PAY', status: 'HELD', amount: DEPOSIT });
+      expect(dep).toMatchObject({ source: 'KIORLY_PAY', status: 'HELD', amount: DEPOSIT });
       await kiorex(t.p1, 'POST', `/bookings/${b.id}/cancel`, {});
     });
 

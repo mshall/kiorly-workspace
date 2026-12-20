@@ -9,7 +9,7 @@ import { unlockForRun } from '../src/growth-p3.js';
  * PRICE / CORPORATE_BENEFIT / CARD, the capture redeems the benefit in its OWN ledger, a cancel gives it back, the account's usage report stays aggregate, the Pay ledger stays balanced and
  * the reconciliation finds nothing. The launch-locked flag `growth.corporate` gets DEV-ONLY gate evidence for this database and loses it in afterAll. Nothing here is a real approval.
  */
-const STACK = !!process.env.E2E_FULL_STACK || process.env.E2E_KIOREX_URL?.includes(':4398');
+const STACK = !!process.env.E2E_FULL_STACK || process.env.E2E_KIORLY_URL?.includes(':4398');
 const d = STACK ? describe : describe.skip;
 d('39b. Corporate benefit in Kiorex Pay on the real private stack', () => {
   let ops: string, p1: string, sub: string, accountId = '', code = ''; let undoGate: () => Promise<void> = async () => undefined; const bookings: string[] = [];

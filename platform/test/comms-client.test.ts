@@ -25,7 +25,7 @@ function scripted(seq: Array<ReturnType<typeof ok> | "NET">) {
 const client = (http: CommsHttp, clock = { t: NOW }, extra: Partial<ConstructorParameters<typeof CommsClient>[0]> = {}) =>
   new CommsClient({ baseUrl: "http://kx.local/", productKey: "pk_clinic", secret: "s3cret", http, now: () => clock.t, random: () => 0.5, sleep: async () => undefined, ...extra });
 
-test("signing is byte-identical to @kiorex/contracts signControlPlaneRequest and verifies with verifyControlPlaneRequest; the secret is never sent", { skip: !existsSync(join(CONTRACTS, "src/hmac.ts")) }, async () => {
+test("signing is byte-identical to @kiorly/contracts signControlPlaneRequest and verifies with verifyControlPlaneRequest; the secret is never sent", { skip: !existsSync(join(CONTRACTS, "src/hmac.ts")) }, async () => {
   const { signControlPlaneRequest, verifyControlPlaneRequest } = await import(join(CONTRACTS, "src/hmac.ts"));
   const body = JSON.stringify(req());
   const mine = signCommsRequest({ productKey: "pk", secret: "s3cret", method: "post", path: "/api/v1/comms/v1/requests?x=1", body, timestamp: NOW, nonce: "n-0123456789abcdef" });

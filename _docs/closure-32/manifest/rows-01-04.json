@@ -1823,17 +1823,17 @@
     "risk": "Clinic is unclear about end-to-end value from booking to collection",
     "dependency": "R001 value-proposition requirement",
     "owner": "lead",
-    "repoPath": "UNMAPPED — discovery pending",
+    "repoPath": "mshall/kiorly-clinic",
     "reproduction": "Not yet reproduced (NOT_STARTED) — execute the acceptance check against current sources/build and record evidence.",
     "acceptanceAssertion": "The Clinic entry point value proposition communicates that Clinic runs booking through collection; it is shown on the landing/onboarding page and matches actual Clinic capabilities.",
     "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "evidenceUri": "_docs/closure-32/discovery/wave58-s03.md",
+    "pr": "376",
+    "sha": "ef4ee67a06ff7ac3f1e29d643eedc85851d1730c",
     "deployedBuild": "",
     "rollback": "Revert the implementing PR (and disable any related flag); docs-or-TEST-only, no production data to restore.",
-    "result": "NOT_STARTED",
-    "nextAction": "Write and publish the Clinic value proposition at the entry point and check it against actual capabilities."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged clinic PR #376 at ef4ee67a06ff7ac3f1e29d643eedc85851d1730c (PR-head 95643ffd16d8a1de85e64c2faf39bedb82d1fdf8; recorded green PR checks: CI test run 50550434366 SUCCESS, synth-and-build; merged 2026-12-19T23:24:37Z). The Clinic split-screen sign-in brand panel (introduced 98408cc73c06853e3166235376ca3ec20f39a7c0, 24 Nov 2026) is rendered by apps/web/src/features/auth/login-page.tsx:193-207 (data-testid=login-brand-panel) with auth.authHero (en.json:320-321): headline 'One calm place to run your whole clinic.' and bullet 'Scheduling, encounters and billing in one flow.' (ar.json:320-321 'المواعيد والزيارات الطبية والفواتير في مسار واحد.'). The Clinic marketing landing carries the same proposition: /marketing heroTitle 'Clinic software that pays for itself with Kiorly' with heroBody 'Run your practice in Arabic and English. Book, chart, and collect — then fill empty slots from Kiorly.' (en.json:5114-5115, introduced 40cdb0ec). The Clinic entry point therefore communicates booking through collection. Capability match: Clinic scheduling/encounters/billing are merged with recorded tests — manifest S05-R041 compensation on collection basis (clinic PR #333 ffd0075545fa6167bcc1406fe6f5daa2b2aef4f2), S15-R003 owner summary collections (clinic PR #313 f71b776442b35a42d6b7c9de3374570e9391305e) and S05-R020 multi-service visits. Residuals: no comprehension test (S03-R022/R023 remain NOT_STARTED); no canonical owned coverage list (S03-R001 NOT_STARTED); /login tagline is still 'Clinic Management' and the Kiorly connect landing leads 'Reach more patients with Kiorly', so the entry point shows several messages; 'pays for itself' is unevidenced (R016/R018); ar/en only; no hosted run. MERGED is merged copy + recorded green CI + merged capability rows only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S03-R003",
@@ -1877,17 +1877,20 @@
     "risk": "Dental value unclear beyond generic clinic features",
     "dependency": "R001 value-proposition requirement",
     "owner": "lead",
-    "repoPath": "UNMAPPED — discovery pending",
+    "repoPath": "mshall/kiorly-dental",
     "reproduction": "Not yet reproduced (NOT_STARTED) — execute the acceptance check against current sources/build and record evidence.",
     "acceptanceAssertion": "The Dental entry point value proposition communicates that Dental tracks a plan and its installments; it is shown on the landing/onboarding page and matches actual Dental capabilities.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "test/brand.test.ts",
+      "apps/dental-api/test/world-class-2.e2e.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave58-s03.md",
+    "pr": "44",
+    "sha": "05f826af82db546ff537fd4e449f7994420a2b4b",
     "deployedBuild": "",
     "rollback": "Revert the implementing PR (and disable any related flag); docs-or-TEST-only, no production data to restore.",
-    "result": "NOT_STARTED",
-    "nextAction": "Write and publish the Dental value proposition at the entry point and check it against actual capabilities."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged dental PR #44 at 05f826af82db546ff537fd4e449f7994420a2b4b (recorded green main ci run 50190777880 SUCCESS at that sha; merged 2026-12-18T01:16:18+0100). The Dental sign-in screen (apps/dental-web/public/index.html #login aside.kui-pane, lines 51-62) renders the brand panel introduced by 96249056e07d8d070b10401f8ae166d47f133d99 (4 Dec 2026; recorded main push runs 47387264564 ci SUCCESS, 47387264927 checkout-integrity SUCCESS, 47387264611 kiorly-pay-compat SUCCESS): pane.head 'Your dental practice, in one place'; pane.sub 'Charts, treatment plans, schedule and billing, connected to Kiorly marketplace.'; pane.hl1 'Charts and treatment plans'; pane.hl1d 'Odontogram, periodontal chart, plans and signed records.'; pane.hl3 'Billing and insurance'; pane.hl3d 'Estimates, invoices, instalments and claims.' (apps/dental-web/public/js/dict.js rows pane.*; Arabic 'المخططات وخطط العلاج' / 'التقديرات والفواتير والأقساط والمطالبات'). test/brand.test.ts asserts the sign-in screen has class=\"kui-pane\". The copy states a treatment plan and instalments together, so the Dental entry point communicates that Dental tracks a plan and its instalments. Capability match: treatment plans/alternatives merged (manifest S07-R005 at this sha, test apps/dental-api/test/world-class-2.e2e.test.ts), accepted plans preserved (S07-R023), and invoice instalment schedules exist (packages/dental-domain/src/manifest.ts:81 dental.instalments defaultOn true, 'Instalment schedules on invoices; records only, nothing charged'; world-class-2.e2e.test.ts 'S05 instalments on an issued invoice' creates a 4-instalment plan; kiorly-pay-patient.e2e.test.ts partial instalment payment). Residuals: S07-R016 persisted instalment schedule/paid-outstanding is still NOT_STARTED so full capability acceptance is pending; online instalment payment is behind launch-locked dental.kiorly_pay (OFF), the schedule itself is records-only; no comprehension test; no hosted run. MERGED only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S03-R005",
@@ -1931,17 +1934,22 @@
     "risk": "Radiology value not understood as examination-to-report coordination",
     "dependency": "R001 value-proposition requirement",
     "owner": "lead",
-    "repoPath": "UNMAPPED — discovery pending",
+    "repoPath": "mshall/kiorly-radiology",
     "reproduction": "Not yet reproduced (NOT_STARTED) — execute the acceptance check against current sources/build and record evidence.",
     "acceptanceAssertion": "The Radiology entry point value proposition communicates that Radiology coordinates examination and report; it is shown on the landing/onboarding page and matches actual Radiology capabilities.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/structured-reporting.e2e.test.ts",
+      "apps/api/test/ris.e2e.test.ts",
+      "apps/api/test/web-ris.e2e.test.ts",
+      "packages/adapters/test/dicomweb-orthanc.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave58-s03.md",
+    "pr": "39",
+    "sha": "5be89e08ea96a3c1053814be1802572511bfe212",
     "deployedBuild": "",
     "rollback": "Revert the implementing PR (and disable any related flag); docs-or-TEST-only, no production data to restore.",
-    "result": "NOT_STARTED",
-    "nextAction": "Write and publish the Radiology value proposition at the entry point and check it against actual capabilities."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged radiology PR #39 at 5be89e08ea96a3c1053814be1802572511bfe212 (recorded green main ci run 50191164517 SUCCESS at that sha; merged 2026-12-18T01:18:51+0100). The Radiology sign-in screen (apps/web/public/index.html #login aside.kui-pane, lines 40-50) renders the brand panel introduced by 268af6c0c2226622103115b3eed9eb7a3c5e603e (4 Dec 2026; recorded main ci run 47385030865 SUCCESS): paneHead 'Your imaging centre, in one place'; paneSub 'Bookings, worklists, reporting and billing, connected to your PACS and to Kiorly.'; hl1 'Worklists and reporting'; hl1d 'Technician and radiologist worklists, structured reports, sign-off.'; hl2 'Bookings and reception'; hl2d 'Online booking, queue and self check-in.'; hl3 'Billing and insurance' (apps/web/public/app.js:1352-1353; Arabic :1397-1398 'قوائم العمل والتقارير' / 'قوائم عمل الفني وأخصائي الأشعة، تقارير منظمة، واعتماد.'). The login lead repeats 'Bookings, worklists, reporting and billing for your imaging centre, in one place.' The technician worklist -> structured report -> radiologist sign-off sequence communicates that Radiology coordinates examination and report. Capability match: manifest S09-R003 RIS/PACS contracts, S09-R004 DICOM, S09-R005 modality worklists, S09-R011 trace interpretation, S09-R012 report templates, S09-R024 signed report versions and S09-R031 approved existing PACS, all merged at the same sha 5be89e08ea96a3c1053814be1802572511bfe212 with recorded tests (structured-reporting.e2e.test.ts, ris.e2e.test.ts, web-ris.e2e.test.ts, dicomweb-orthanc.test.ts etc.). Residuals: 'examination' is conveyed via technician worklists rather than the literal word; vendor PACS/RIS interoperability is NOT_VALIDATED (only local Orthanc/simulator) and radiology.edge_gateway is launch-locked OFF; no comprehension test; no hosted run. MERGED only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S03-R007",

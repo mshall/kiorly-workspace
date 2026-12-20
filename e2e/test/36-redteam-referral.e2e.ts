@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { randomBytes } from 'node:crypto';
-import { KIOREX_API, KIOREX } from '../src/env.js';
+import { KIORLY_API, KIOREX } from '../src/env.js';
 import { kiorex, q, sleep } from '../src/clients.js';
 import { resetRateLimits } from '../src/db.js';
 import { tokens } from '../src/fixtures.js';
@@ -76,7 +76,7 @@ describe('36. red team: referral, link tokens and widget origin', () => {
         const b = await kiorex(referrer.token, 'POST', `${REF}/invites`, { channel: x, locale: x }); expect(b.status, `invite ${x.slice(0, 20)}`).toBe(400); expect(hasMarkup(JSON.stringify(b.body))).toBe(false);
       }
       expect(Number((await q('kiorex_platform', `select count(*)::int c from "ReferralCode"`))[0].c)).toBeGreaterThan(0); // the table is still there
-      const raw = await fetch(`${KIOREX_API}${REF}/claim`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${f.token}` }, body: '{"code":"\u0000ABCDEFG"}' }); expect(raw.status).toBeLessThan(500);
+      const raw = await fetch(`${KIORLY_API}${REF}/claim`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${f.token}` }, body: '{"code":"\u0000ABCDEFG"}' }); expect(raw.status).toBeLessThan(500);
       const big = await kiorex(f.token, 'POST', `${REF}/claim`, { code: 'ABCDEFGH', pad: 'x'.repeat(2_000_000) }); expect(big.status).toBeLessThan(500); // FINDING (low): the global JSON limit is 8 MB (vault uploads), so a 2 MB padded claim is parsed and answered 409; only /touch and partner intake cap their bodies
     });
     it('first claim wins: 8 parallel claims by one person make ONE relationship; a later claim of another code answers the first and changes nothing', async () => {
@@ -130,7 +130,7 @@ describe('36. red team: referral, link tokens and widget origin', () => {
     });
     it('without analytics consent a token stores nothing at all and no visitor cookie is set', async () => {
       const code = newLinkCode(); const before = await rows(org);
-      const r = await fetch(`${KIOREX_API}/growth/v1/touch`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ landingKind: 'PROVIDER_LINK', lt: signClinicLt({ tenantId: org, code }) }) });
+      const r = await fetch(`${KIORLY_API}/growth/v1/touch`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ landingKind: 'PROVIDER_LINK', lt: signClinicLt({ tenantId: org, code }) }) });
       expect(r.status).toBe(202); expect(r.headers.get('set-cookie')).toBeNull(); expect(await rows(org)).toBe(before);
     });
   });
@@ -138,7 +138,7 @@ describe('36. red team: referral, link tokens and widget origin', () => {
   describe('widget origin forgery', () => {
     beforeAll(async () => { await resetRateLimits(); }); // the shared Postgres limiter keeps one minute of session buckets between runs
     const OK = 'https://clinic-site.example.test'; const slug = `e2e36-${randomBytes(3).toString('hex')}`;
-    const session = (parentOrigin: string, origin: string, o = org) => fetch(`${KIOREX_API}/widget/v1/session`, { method: 'POST', headers: { 'content-type': 'application/json', origin }, body: JSON.stringify({ org: slug, parentOrigin }) }).then(async (r) => ({ status: r.status, body: await r.json().catch(() => null) as any }));
+    const session = (parentOrigin: string, origin: string, o = org) => fetch(`${KIORLY_API}/widget/v1/session`, { method: 'POST', headers: { 'content-type': 'application/json', origin }, body: JSON.stringify({ org: slug, parentOrigin }) }).then(async (r) => ({ status: r.status, body: await r.json().catch(() => null) as any }));
     it('a session needs the widget app as Origin and an allow-listed parent; forged origins, wildcard look-alikes and credentials in the origin are refused and audited', async () => {
       await q('kiorex_platform', `insert into "WidgetRegistration" (id, market, "orgRef", "orgSlug", origins, status, "syncedAt", "createdAt", "updatedAt") values ($1,'EG',$2,$3,$4,'ACTIVE',now(),now(),now())`, [`wr_e2e36_${randomBytes(3).toString('hex')}`, org, slug, [OK]]);
       const unlockWidgets = await unlockForRun(t.ops, 'growth.widgets').catch(() => async () => undefined); undo.push(unlockWidgets); await sleep(1200);
@@ -151,7 +151,7 @@ describe('36. red team: referral, link tokens and widget origin', () => {
     });
     it('a widget token is not a general credential: tampered or expired tokens are refused; other routes are WIDGET_ROUTE_NOT_ALLOWED', async () => {
       const ok = await session(OK, KIOREX); expect(ok.status).toBe(200); const token = ok.body.token as string;
-      const asWidget = (path: string, tok = token, origin = KIOREX, bearer?: string) => fetch(`${KIOREX_API}${path}`, { headers: { 'x-kx-widget': tok, origin, ...(bearer ? { authorization: `Bearer ${bearer}` } : {}) } }).then((r) => r.status);
+      const asWidget = (path: string, tok = token, origin = KIOREX, bearer?: string) => fetch(`${KIORLY_API}${path}`, { headers: { 'x-kx-widget': tok, origin, ...(bearer ? { authorization: `Bearer ${bearer}` } : {}) } }).then((r) => r.status);
       expect(await asWidget('/widget/v1/config')).toBe(200);
       expect(await asWidget('/widget/v1/config', token.slice(0, -3) + 'AAA')).toBeGreaterThanOrEqual(401);
       expect(await asWidget('/widget/v1/config', token, 'https://evil.example')).toBe(403);

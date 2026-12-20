@@ -1,0 +1,86 @@
+{
+  "_doc": "Proposed split of the hybrid domains named in V20 section 6 (telemedicine, homecare, imaging, pharmacy, lab) plus the other contested PROVIDER modules. PROPOSAL for coordinator/founder sign-off, derived from file inventories of apps/api/src/<module> on the rehearsal tree. 'providerRepo' = orchestration only. The specialist product repo keeps the clinical/operational record. No second stock ledger, clinical file, schedule or payment ledger in provider-services.",
+  "domains": {
+    "telemedicine": {
+      "files": "telemedicine.service/controller, video.ts",
+      "providerRepo": "visit-session orchestration for provider sites and the booking core: session token issue, join windows, provider-facing availability for video slots",
+      "specialistKeeps": "Clinic (and Nurse) keeps the visit, consult notes, prescriptions and recordings policy; Clinic is the schedule authority for its clinicians",
+      "marketplaceKeeps": "patient-facing join screens in the Kiorly patient app (apps/web TelemedicinePage, TeleSessionPage)",
+      "sharedPackage": "video provider adapter interface (if a second vendor appears)",
+      "openQuestion": "TeleSession table (provider-owned) must hold no clinical content; confirm before the schema split"
+    },
+    "homecare": {
+      "files": "care-plan.service, family-share.service, safety.service, safety-delivery.adapter, homecare-webhook.routes",
+      "providerRepo": "home-visit request intake, assignment and coordination, safety-alert dispatch to the nursing product",
+      "specialistKeeps": "Nurse/Clinic keep care plans' clinical content, visit records and escalation outcomes (single clinical file)",
+      "marketplaceKeeps": "family sharing consent UX; FamilyShare grants read through Passport consent (SHARED), review of ownership: FamilyShare model is PROVIDER-owned today and touched by family-hub (SHARED)",
+      "sharedPackage": "consent check client (Passport)",
+      "openQuestion": "SafetyAlertAction and FamilyShare ownership (R4 hotspots)"
+    },
+    "imaging": {
+      "files": "imaging.port + mock/http/switching adapters, imaging-core, imaging.service, imaging-webhook.routes",
+      "providerRepo": "booking and referral coordination with imaging facilities, facility link records (ImagingFacilityLink/Record), partner client",
+      "specialistKeeps": "Kiorly Radiology keeps studies, reports, worklists, results; the provider repo only stores references and status",
+      "marketplaceKeeps": "patient results screens and review prompts (feedback, continuity read models via port)",
+      "sharedPackage": "signed partner client (HMAC) and webhook route registry",
+      "openQuestion": "ImagingBooking read by continuity/handoff (MARKETPLACE): replace with BookingPort status read model"
+    },
+    "pharmacy": {
+      "files": "pharmacy.service (cart/order intent), pharmacy.client, pharmacy-webhook.routes",
+      "providerRepo": "order intent, cart, partner-pharmacy routing and status mirror",
+      "specialistKeeps": "Kiorly Pharmacy keeps the stock ledger, dispensing and fulfilment records. NO stock ledger in provider-services",
+      "marketplaceKeeps": "rx-relay (prescription choice and consent), patient ordering UX, growth attribution of orders",
+      "sharedPackage": "none; payments go through Kiorly Pay (SHARED) with business idempotency keys",
+      "openQuestion": "rx-relay imports pharmacy (R1) and PharmacyOrder is read by growth/continuity/ops: move to events"
+    },
+    "lab": {
+      "files": "lab.service, lab-order-relay, nurse-lab-relay, lab-facility-ops, lab.client, nurse-lab.client",
+      "providerRepo": "lab order relay, facility operations and fees, nurse-to-lab handoff orchestration",
+      "specialistKeeps": "Kiorly Lab keeps samples, results and the clinical lab record",
+      "marketplaceKeeps": "diagnostics wallet and results display (diagnostics, records), shared-record consent",
+      "sharedPackage": "none",
+      "openQuestion": "LabOrder/LabBooking read by diagnostics, growth, continuity (R2): events or read port; SharedRecord and RecordShareConsent touched from lab (R2, MARKETPLACE-owned)"
+    },
+    "dental-care": {
+      "files": "dental-care.port + adapters, service",
+      "providerRepo": "dental booking orchestration port and adapters",
+      "specialistKeeps": "Kiorly Dental keeps charts, treatment plans, schedule",
+      "marketplaceKeeps": "patient DentalCarePage; Review model (MARKETPLACE) read by dental backend: use a read port",
+      "sharedPackage": "none",
+      "openQuestion": "none beyond the Review read port"
+    },
+    "verticals": {
+      "files": "vertical-core, vertical-events, verticals.port + adapters, survey",
+      "providerRepo": "vertical partner ports and events (HMAC clients)",
+      "specialistKeeps": "each vertical product keeps its own records",
+      "marketplaceKeeps": "SurveyResponse consumer (feedback imports survey: R1)",
+      "sharedPackage": "event envelope types",
+      "openQuestion": "VerticalBooking read by onboarding-kpis, reliability (SHARED), growth"
+    },
+    "professional": {
+      "files": "calendar, inbox, finance, organization, surgical-calendar, review-guard",
+      "providerRepo": "professional operating system: calendar, availability, inbox, earnings (provider-facing)",
+      "specialistKeeps": "Clinic keeps clinical schedule authority when the professional works in a Clinic tenant",
+      "marketplaceKeeps": "surgical-care and medical-travel cases (SurgicalCase, TravelAgency*): SPLIT candidate named in design section 4; imports surgical-care and feedback (R1)",
+      "sharedPackage": "none",
+      "openQuestion": "split professional into provider-ops core vs surgical/travel (MARKETPLACE) before extraction; blocks a clean move"
+    },
+    "catalog": {
+      "providerRepo": "provider directory projection from Clinic and slots cache (ProviderDirectoryPort owner)",
+      "marketplaceKeeps": "search read model fed by events (design SPLIT candidate)",
+      "openQuestion": "AnalyticsEvent writes (R2) and availability import (R1)"
+    },
+    "booking": {
+      "providerRepo": "the one authoritative reservation transaction per resource and time window for providers without a specialist scheduler; BookingPort owner; hold/confirm/cancel/reschedule state machine",
+      "specialistKeeps": "when a specialist product owns the schedule it enforces capacity and atomic writes; booking only coordinates",
+      "marketplaceKeeps": "search results (may be stale) and channel attribution carried separately",
+      "sharedPackage": "PayPort, NotifyPort, PatientIdentityPort clients (SHARED), event types",
+      "openQuestion": "imports growth, availability, passport-scale (R1) and AnalyticsEvent (R2)"
+    },
+    "kiorly": {
+      "providerRepo": "HMAC client to Kiorly Clinic with circuit breaker (ClinicLinkPort owner); imported by 8 provider modules and by growth, commissions, rx-relay, records, trust (MARKETPLACE/SHARED callers move to the port)",
+      "marketplaceKeeps": "none",
+      "openQuestion": "name `kiorly` is the Clinic link; rename to clinic-link in the new repo (additive alias first)"
+    }
+  }
+}

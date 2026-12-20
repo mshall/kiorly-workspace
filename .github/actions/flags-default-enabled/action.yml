@@ -1,0 +1,24 @@
+# Kiorly CI library: fitness check for the founder flag policy (19-20 Dec 2026): every product feature flag is enabled by default,
+# has an owner, is unique and registered. Security controls, circuit breakers and readiness prerequisites are exempt
+# (launchLocked, or an exempt class). No exemption list lives here: a repo records its own in the catalogue itself.
+name: Kiorly flags-default-enabled
+description: Fail on new disabled-by-default product flags, duplicate keys and ownerless flags in a JSON catalogue
+
+inputs:
+  catalogue:
+    description: Path to the flag catalogue JSON ({"flags":[...]} or a plain array). Missing file = pass with a notice (repo has no registered flags yet).
+    required: false
+    default: "flags/catalogue.json"
+  exempt-classes:
+    description: Comma separated flag classes that are security/readiness controls and may default off
+    required: false
+    default: "Security,Readiness,CircuitBreaker,KillSwitch,Safety"
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        CATALOGUE: ${{ inputs.catalogue }}
+        EXEMPT_CLASSES: ${{ inputs.exempt-classes }}
+      run: node "$GITHUB_ACTION_PATH/check.mjs"

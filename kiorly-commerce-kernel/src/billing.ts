@@ -1,7 +1,7 @@
 // Billing port for subscription renewals (Kiorly SaaS, operating model C). The charge goes through the Kiorly Pay product client (saved method, MIT) for
 // the Kiorly SaaS merchant, never the organisation's own merchant, so SaaS money never enters the provider's books. LIVE PAYMENTS ARE OFF: the mock is the
 // default, and the Kiorly Pay adapter refuses to charge unless the product's flag check says yes for that organisation. No vendor SDK: the Kiorly Pay call
-// is an injected function (the product passes its @kiorex/pay-contract client call), so the kernel has no dependency.
+// is an injected function (the product passes its @kiorly/pay-contract client call), so the kernel has no dependency.
 //
 // The answer is "pending" or "failed" for a real charge: the invoice is PAID only when the signed PaymentIntentStatusChanged callback says SUCCEEDED
 // (SubscriptionEngine.applyRenewalOutcome). An unknown outcome (timeout, 5xx) stays pending and is never charged again under another key.

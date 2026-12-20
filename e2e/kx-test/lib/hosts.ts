@@ -14,7 +14,7 @@ const host = (service: string): string => {
 };
 const url = (service: string): string => process.env[`KX_E2E_URL_${service.replace(/\W/g, '_').toUpperCase()}`] ?? `https://${host(service)}`;
 
-/** Every deployed origin the suite talks to, resolved from the registry (override one with KX_E2E_URL_<SERVICE_ID>, for example KX_E2E_URL_KIOREX_API). */
+/** Every deployed origin the suite talks to, resolved from the registry (override one with KX_E2E_URL_<SERVICE_ID>, for example KX_E2E_URL_KIORLY_API). */
 export const URLS = {
   patientWeb: url('kiorex.marketplace'),
   api: url('kiorex.api'),

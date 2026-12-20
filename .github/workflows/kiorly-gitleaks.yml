@@ -1,0 +1,50 @@
+# Kiorly CI library: reusable gitleaks job. Free tool, pinned image, findings redacted, no tokens.
+# Pull requests scan only the commits the PR adds (fast); push and schedule scan the full history.
+# Caller example:
+#   jobs:
+#     gitleaks:
+#       uses: mshall/kiorly-workspace/.github/workflows/kiorly-gitleaks.yml@<sha>
+name: kiorly-gitleaks
+
+on:
+  workflow_call:
+    inputs:
+      config:
+        description: gitleaks config path (used only when the file exists)
+        type: string
+        default: ".gitleaks.toml"
+      baseline:
+        description: gitleaks baseline path (used only when the file exists)
+        type: string
+        default: ".gitleaks-baseline.json"
+      timeout-minutes:
+        type: number
+        default: 15
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    name: gitleaks
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ inputs.timeout-minutes }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan
+        env:
+          CONFIG: ${{ inputs.config }}
+          BASELINE: ${{ inputs.baseline }}
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          args=(git /repo --redact --no-banner --exit-code 1)
+          [ -f "$CONFIG" ] && args+=(--config "/repo/$CONFIG")
+          [ -f "$BASELINE" ] && args+=(--baseline-path "/repo/$BASELINE")
+          if [ "$EVENT" = pull_request ] && [ -n "$PR_BASE" ]; then args+=(--log-opts "${PR_BASE}..${PR_HEAD}"); fi
+          docker run --rm -v "$GITHUB_WORKSPACE:/repo" -w /repo zricethezav/gitleaks:v8.21.2 "${args[@]}"

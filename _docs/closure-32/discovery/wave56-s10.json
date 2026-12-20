@@ -1,0 +1,197 @@
+{
+  "section": "S10",
+  "worker": "W388",
+  "sectionTitle": "NURSING AND HOME CARE",
+  "advances": [
+    {
+      "id": "S10-R008",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave56-s10.md",
+      "testIds": [
+        "apps/api/src/provider-site-nursing/nursing-site.unit.spec.ts"
+      ],
+      "pr": "412",
+      "sha": "9d0686a3ebccb3acedb51b855f55213dd605dad6",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Merged marketplace PR #412 V6-L Nursing adapter at 9d0686a3: a home-care package (NursingPackage, e.g. wound5: 5 visits for 120,000 EGP + 5 x 10,000 travel fee) is quoted as basis PACKAGE; the request stores visitsTotal=5 and the patient status view (NursingSiteService.viewOf -> reconcileOf) exposes remainingVisits and consumedVisits. Completing a visit sets consumed=true; reconcile() counts consumed sequences, visitsTotal-consumed remaining and valueConsumedMinor. Tests: 'counts a completed visit once: the same key, another key and a retry after refresh all leave one consumption' asserts patient status consumedVisits 1 / remainingVisits 2 after one completion on a 3-visit request; 'reconciles a package: two completed visits, the rest cancelled, the unused part refunded exactly once' drives a seeded 5-visit package with two completed visits and asserts reconcileRequest consumed 2 / remaining 3 / valueConsumedMinor 68,000 (2 x visitValue 34,000), then refund exactly once. Recorded CI on PR head baffc0c1: run 50540673846 all 19 checks success (api unit + 8 api-integration shards + ci-required). Residuals: the mid-package balance assertion is on the dispatcher reconcileRequest; the patient-view balance change assertion uses a 3-visit recurring request (same viewOf/reconcileOf code for PACKAGE and SERVICE); the module is an adapter library with no HTTP route/renderer wiring; unit tests use the in-memory testkit (prisma-store exists, no integration test); Clinic delivered-care-plan auto-consumption is unchanged; no deployed/hosted run. Next: expose the package balance in the portal UI and exercise on deployed TEST. MERGED is merged code+recorded merged-tree tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S10-R013",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave56-s10.md",
+      "testIds": [
+        "apps/api/src/provider-site-nursing/nursing-site.unit.spec.ts"
+      ],
+      "pr": "412",
+      "sha": "9d0686a3ebccb3acedb51b855f55213dd605dad6",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Merged marketplace PR #412 V6-L Nursing adapter at 9d0686a3: a cancelled visit gets a defined recovery path. RESCHEDULE_VISIT (fulfillment) ends the visit CANCELLED with endKind PATIENT_CANCEL and consumed=false, updates preferredFrom/preferredTo, clears scheduleConfirmedAt and appends a RESCHEDULE_REQUESTED event; test 'moves a visit outside the cancellation window, frees the nurse and asks dispatch to assign again; inside the window it is refused' asserts assigned[0].state CANCELLED, new preferredFrom, consumedVisits 0, then dispatcher assign seq 1 + nurse accept succeed (no orphaned assignment) and a late reschedule is RESCHEDULE_TOO_LATE. CANCEL_VISIT follows published terms (late accepted cancel consumed=true, early cancel consumed=false; test 'treats a late cancel of an accepted visit as used under the published terms and an early cancel as free'). Whole-request cancel ends ASSIGNED/ACCEPTED visits CANCELLED + terminal request and refunds the unused paid value exactly once (package test: request CANCELLED, payment REFUNDED, refundedMinor 102,000, refundCalls 1 on replay; 'refunds a payment that arrives after the request was cancelled, exactly once'); replace claims the new nurse first and compensates the new visit to DISPATCH_CANCEL if releasing the old one fails. Residuals: no notification channel (V6-L doc: no HTTP/renderer wiring); reassignment after reschedule is dispatcher-driven, not automatic; history is the visit status/endKind plus RESCHEDULE_REQUESTED/REFUND/REPLACED events; no deployed TEST. Next: add notification/auto-reassignment and exercise on deployed TEST. MERGED only.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S10-R014",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave56-s10.md",
+      "testIds": [
+        "apps/api/src/provider-site-nursing/nursing-site.unit.spec.ts"
+      ],
+      "pr": "412",
+      "sha": "9d0686a3ebccb3acedb51b855f55213dd605dad6",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Merged marketplace PR #412 V6-L Nursing adapter at 9d0686a3: replace() validates a closed REPLACE_REASONS code and HANDOVER_ITEMS checklist, re-checks the replacement with staffCanTake (credential/rank/district/leave/availability), claims the new visit FIRST via store.claimVisit(nv,{replacing:old.visitId}), then ends the old visit REPLACED (terminal, no longer holds time or sequence); the new VisitRecord stores handover {checklist, noteRef, fromStaffId} and a REPLACED event with reason; replace is idempotent by assignKey replace:<visitId>|<opKey>. Test 'replaces a nurse: new person checked and claimed first, old released after, handover recorded, patient told the nurse changed' asserts new visit staffId st-2 / status ASSIGNED / replacedFrom old / handover.fromStaffId st-1 and noteRef note-1, old visit status REPLACED, replay returns same visitId, patient view shows one PENDING_STAFF_ACCEPTANCE entry with staffChanged true, nurse-2 accepts and is shown as Hana, and exactly one ACCEPTED/ASSIGNED visit remains; 'keeps the original nurse when the replacement is busy, ineligible, or the same person' asserts the old visit stays ACCEPTED on STAFF_NOT_ELIGIBLE / SAME_STAFF / STAFF_CONFLICT / REASON_UNKNOWN / FORBIDDEN. Recorded CI run 50540673846 success. Residuals: the original nurse's inability to complete follows from the terminal REPLACED state and the new visit staffId (complete() only accepts ACCEPTED/STARTED and nurseVisit enforces staffId), but no test calls complete() as the old nurse after replace; handover is coded checklist + noteRef + fromStaffId only (no acknowledgement/receiver read); adapter library with no HTTP route/renderer wiring; no deployed TEST. Next: add the explicit negative old-nurse completion assertion and exercise on deployed TEST. MERGED only.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S10-R026",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave56-s10.md",
+      "testIds": [
+        "apps/api/src/provider-site-nursing/nursing-site.unit.spec.ts"
+      ],
+      "pr": "412",
+      "sha": "9d0686a3ebccb3acedb51b855f55213dd605dad6",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Merged marketplace PR #412 V6-L Nursing adapter at 9d0686a3: staffCanTake (apps/api/src/provider-site-nursing/nursing-site-core.ts:167-176) evaluates in order active -> credential.verified -> credential.validUntil >= visit endsAt (else CREDENTIAL_EXPIRED) -> credential rank -> district -> leave -> weekly availability; assign() and replace() both call it and refuse STAFF_NOT_ELIGIBLE with detail.reason before any claim (nothing stored), and resources()/availability excludes a staff member with a lapsed credential. Tests: 'checks credential, district, availability and leave on the server, first failing rule wins' asserts staffCanTake(validUntil 2027-01-04T08:10Z, visit ends 08:30Z) = {ok:false, code:CREDENTIAL_EXPIRED}; 'refuses to assign a staff member who cannot take the visit, and keeps the visit unassigned' asserts the assign refusal path returns detail.reason (CREDENTIAL_TOO_LOW) and stores zero visits; 'reports a paused service as no availability and a lapsed credential as unavailable' asserts the expired-credential staff yields {options:[], emptyReason:NO_AVAILABILITY}. Recorded CI run 50540673846 success. Residuals: no single service-level test calls assign()/replace() with an EXPIRED credential specifically (composed from the core rule test + the assign refusal test + the lapsed-credential availability test); the clear reason is nested under STAFF_NOT_ELIGIBLE/ADAPTER_FAILED detail.reason; adapter library with no HTTP route; no deployed TEST. Next: add the direct expired-credential assign/replace refusal test and exercise on deployed TEST. MERGED only.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S10-R030",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave56-s10.md",
+      "testIds": [
+        "apps/api/src/provider-site-nursing/nursing-site.unit.spec.ts"
+      ],
+      "pr": "412",
+      "sha": "9d0686a3ebccb3acedb51b855f55213dd605dad6",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Merged marketplace PR #412 V6-L Nursing adapter at 9d0686a3: markMissed(kind STAFF_NO_SHOW) is dispatcher-only (assigned nurse call returns FORBIDDEN), transitions the ASSIGNED/ACCEPTED visit to MISSED with endKind STAFF_NO_SHOW and consumed=false, appends a MISSED event, and frees the sequence/time. Test 'handles a missed visit by cause: a staff no-show never uses a purchased visit and can be reassigned, a patient no-access follows the terms' asserts FORBIDDEN for the nurse, then {status MISSED, consumed false, endKind STAFF_NO_SHOW}, then dispatcher assign seq 1 to st-2 succeeds and nurse-2 accepts; the patient-side no-access direction is asserted in the same test (MISSED, consumed true) and in 'makes a patient no-access free when the provider terms say so'. Persisted history = visit status/endKind + MISSED event; patient view status shows the updated consumed/remaining counts. Recorded CI run 50540673846 success. Residuals: no notification channel and no automatic recovery queue (recovery is the dispatcher reassigning the freed sequence, or the request closing when the purchased visits are consumed); adapter library with no HTTP route/renderer wiring; no deployed TEST. Next: add notification and exercise the no-show path on deployed TEST. MERGED only.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S10-R031",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave56-s10.md",
+      "testIds": [
+        "apps/api/src/provider-site-nursing/nursing-site.unit.spec.ts"
+      ],
+      "pr": "412",
+      "sha": "9d0686a3ebccb3acedb51b855f55213dd605dad6",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Merged marketplace PR #412 V6-L Nursing adapter at 9d0686a3: markMissed(kind PATIENT_NO_ACCESS) is callable by the assigned nurse (and dispatcher); the visit moves to MISSED (never COMPLETED), endKind PATIENT_NO_ACCESS, consumed = provider.noShowConsumesVisit (published terms; closeIfDone closes the request when the purchase is exhausted), and a MISSED event is appended to history. Tests: 'handles a missed visit by cause: a staff no-show never uses a purchased visit and can be reassigned, a patient no-access follows the terms' has nurse-2 record PATIENT_NO_ACCESS -> {status MISSED, consumed true}, a further assign is REQUEST_CLOSED and patient status shows consumedVisits 1 / remainingVisits 0; 'makes a patient no-access free when the provider terms say so' has nurse-1 record PATIENT_NO_ACCESS with noShowConsumesVisit=false -> consumed false. Recorded CI run 50540673846 success. Residuals: no separate free-text outcome note (outcome is the coded endKind + event); adapter library with no HTTP route/renderer wiring; no deployed TEST. Next: surface the outcome in the staff worklist/portal and exercise on deployed TEST. MERGED only.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S10-R035",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave56-s10.md",
+      "testIds": [
+        "apps/api/src/provider-site-nursing/nursing-site.unit.spec.ts"
+      ],
+      "pr": "412",
+      "sha": "9d0686a3ebccb3acedb51b855f55213dd605dad6",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Merged marketplace PR #412 V6-L Nursing adapter at 9d0686a3: completion is exactly-once per visit — complete() returns the stored visit with duplicate:true for a repeat with the same completionKey or a second key on a COMPLETED visit and consumes nothing more; completion from ACCEPTED records the lost start (STARTED then COMPLETED with the reported shift); late accept/start/decline replays are answered with the current visit via moveVisit/isStaleReplay. Test 'counts a completed visit once: the same key, another key and a retry after refresh all leave one consumption' asserts [a.duplicate,b.duplicate,c.duplicate] = [false,true,true], patient status consumedVisits 1 / remainingVisits 2, exactly one COMPLETED and one DUPLICATE_COMPLETION event, reconcile problems [] and shiftMinutes 30; 'moves visits forward only and answers a late replay with the visit as it is now' and 'records a completion whose start was lost, with the reported shift, and refuses implausible times' cover the queued/late replay. Recorded CI run 50540673846 success. Residuals: the 'mobile queue' is simulated by direct service calls / late replays (adapter library with no HTTP route or mobile client); the single payable event is the consumed visit on a prepaid request, not a revenue ledger row; no deployed TEST. Next: wire the phone queue through the AdapterGateway and exercise on deployed TEST. MERGED only.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S10-R039",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave56-s10.md",
+      "testIds": [
+        "apps/api/src/provider-site-nursing/nursing-site.unit.spec.ts"
+      ],
+      "pr": "412",
+      "sha": "9d0686a3ebccb3acedb51b855f55213dd605dad6",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Merged marketplace PR #412 V6-L Nursing adapter at 9d0686a3: a delivered visit is counted once — complete() returns the stored visit for the same key, another key or a retry and consumes nothing more; completionKey is recorded and reconcile() flags DUPLICATE_CONSUMPTION, DUPLICATE_COMPLETION_KEY, COMPLETED_NOT_CONSUMED, SHIFT_MISSING and DUPLICATE_SHIFT. Tests: 'counts a completed visit once: the same key, another key and a retry after refresh all leave one consumption' asserts one consumption (status consumedVisits 1 / remainingVisits 2), one COMPLETED event, one DUPLICATE_COMPLETION event, reconcile problems [] and shiftMinutes 30; replacement keeps one ACCEPTED/ASSIGNED visit with the old REPLACED (not consumed) and a staff no-show is consumed=false before reassignment; 'records a completion whose start was lost...' gives COMPLETED / consumed true / shiftMinutes 35 once, and late accept/start/decline after completion return COMPLETED; 'flags reconciliation problems instead of hiding them' asserts duplicate consumption/completion and shift problems surface. Recorded CI run 50540673846 success. Residuals: the payable effect is prepaid visit consumption + valueConsumedMinor inside the request quote (one charge per request) — there is no separate revenue/payable-event ledger post, and the Clinic buildCompletedVisitBill path is still test-only; mid-visit interruption is modelled only as lost start + late replay, not a generic interruption; adapter library with no HTTP route; no deployed TEST. Next: add the payable-event ledger post and exercise on deployed TEST. MERGED only.",
+      "deployedBuild": ""
+    }
+  ],
+  "negatives": [
+    {
+      "id": "S10-R001",
+      "gap": "New V6-L nursing site (PR #412 9d0686a3) stores per-staff weekly windows (StaffRecord.weekly) via upsertStaff and uses withinWeekly/staffCanTake to filter bookable arrival-window options (tests 'shows time windows only, never names, and removes a window once a nurse is booked', 'checks credential, district, availability and leave on the server, first failing rule wins'), but the stored window set is never displayed on a scheduling calendar and no recorded test reads it back after refresh or from a second authorized session; Clinic ClinicianAvailabilityTemplate path unchanged (clinic nurse/home-visit trees byte-identical since cca337fa)."
+    },
+    {
+      "id": "S10-R002",
+      "gap": "New V6-L nursing site publishes coverage districts on the catalogue, refuses quote/resources for an uncovered district (OUT_OF_COVERAGE with covered list and alternatives) and fails staffCanTake with DISTRICT_NOT_COVERED (tests 'refuses an out-of-area address...', 'shows time windows only...', 'asks for the approximate area first...'), but territory is still provider coverageDistricts / per-staff districts strings with no branch-assigned service-territory record; catalogue search filters name only (not by district) and no persisted read-back test exists."
+    },
+    {
+      "id": "S10-R004",
+      "gap": "New V6-L nursing site enforces a minimum credential level per service (service.minCredential; staffCanTake returns CREDENTIAL_TOO_LOW; test 'refuses to assign a staff member who cannot take the visit, and keeps the visit unassigned' asserts detail.reason CREDENTIAL_TOO_LOW and zero visits stored), but it stores one credential kind/verified/validUntil per staff member, not an approved-skills list; no assignment rule or test accepts only nurses whose approved skill list contains the required skill."
+    },
+    {
+      "id": "S10-R005",
+      "gap": "Unchanged: the new V6-L nursing site has weekly availability windows and travel buffers but no per-shift visit count/capacity and no usage display or over-capacity refusal/warning test; Clinic dailyVisitCap (1..50) remains a per-day cap with no usage surface or over-cap test."
+    },
+    {
+      "id": "S10-R006",
+      "gap": "New V6-L nursing site configures staff.travelBufferMinutes (0..180) and applies it through blockSpan/overlaps in assign()/resources(): test 'prevents double assignment of one nurse, travel buffers included, and answers a replay with the same visit' asserts a 08:45 visit is STAFF_CONFLICT inside the 30-minute travel buffer after an 08:00-08:30 visit and 09:30 is clear; however there is no itinerary surface displaying the buffer between visits at different locations (the patient view deliberately omits staff location/ETA) and the Clinic home-visit path still passes defaultBuffers {0,0}. Acceptance display element ('shows it in the itinerary') unmet."
+    },
+    {
+      "id": "S10-R009",
+      "gap": "Unchanged: the new V6-L nursing site assigns one staff member per single visit with time-conflict claiming and a pure occurrence-week proposal (planOccurrences), but has no persisted multi-stop shift/route with ordered stops, times and locations and no overlap test for a multi-stop shift; Clinic route planner remains a read-only cheapest-insertion proposal."
+    },
+    {
+      "id": "S10-R010",
+      "gap": "New V6-L nursing site models staff-assigned visits with a forward-only state machine (ASSIGNED/ACCEPTED/STARTED/COMPLETED/MISSED/REPLACED/CANCELLED) and shiftMinutes reconciliation, but has no shift entity and no assigned-visit collection for a shift; no test creates/reads back a shift with assigned visits and persisted status changes. Clinic ShiftBooking (one patient per booking) unchanged."
+    },
+    {
+      "id": "S10-R012",
+      "gap": "New V6-L nursing site adds nurse-side decline: the assigned nurse declines -> DECLINED (endKind DECLINED, consumed false), time and sequence are freed and the dispatcher reassigns seq 1 to another eligible nurse (test 'accepts and declines only by the assigned nurse; a declined visit frees the time and the sequence'), but decline(actorSub, scope, visitId, opKey) takes no reason argument and persists no rejection reason (only replace() has REPLACE_REASONS). Acceptance element 'with a persisted reason' unmet."
+    },
+    {
+      "id": "S10-R016",
+      "gap": "Unchanged: the new V6-L nursing site stores no visit proof (no CODE/SIGNATURE record, no coarse geostamp) and attaches no consent/retention metadata to proof; it only refuses precise address/location keys on the public path (findPreciseKey test). No completed-visit proportionate-proof record or no-continuous-tracking test."
+    },
+    {
+      "id": "S10-R017",
+      "gap": "Unchanged: the new V6-L nursing site has no visit documentation/notes/draft record; no saved-draft read-back from a second authorized session."
+    },
+    {
+      "id": "S10-R018",
+      "gap": "Partial only: V6-L replacement stores handover {checklist, noteRef, fromStaffId} on the new visit (test asserts handover.fromStaffId 'st-1' and noteRef 'note-1' with checklist codes ACCESS_NOTES_SHARED/CARE_PLAN_REVIEWED); sender = fromStaffId, receiver = new visit staffId, time = createdAt, but there is no receiver-facing handover read, no test of 'visible only to authorized recipients', checklist persistence is not asserted, and noteRef is only a reference (no note content/tasks text). Clinic ShiftBooking free-text handover unchanged."
+    },
+    {
+      "id": "S10-R019",
+      "gap": "Unchanged: the new V6-L nursing site has no safety alert/escalation record (no severity, owner, acknowledgement or closure); Clinic HomeSafetyAlert unchanged and acknowledge/resolve still untested."
+    },
+    {
+      "id": "S10-R020",
+      "gap": "Unchanged: the new V6-L nursing site has no visit-linked expense/receipt record (only quoted/included travel fee); Clinic generic Expense and marketplace private patient-expenses are not a provider visit-linked travel expense with reconciliation."
+    },
+    {
+      "id": "S10-R021",
+      "gap": "Partial only: V6-L quotes a per-visit district travel fee (travelFeeMinor/travelFeeByDistrict), includes travelTotalMinor in the quote total and splits total value per visit ('prices on the server: per visit plus the district travel fee...' and 'prices recurring visits and a package as published, with the travel fee charged per visit' assert 10,000/15,000 EGP travel fees and 6 x travel fee), and reconcile() surfaces general problems; but there is no separate transport-amount reconciliation against an independent transport fixture total/ledger or transport-specific discrepancy surface."
+    },
+    {
+      "id": "S10-R022",
+      "gap": "Partial only: V6-L patient feedback records one score (1..5) + closed tags per completed visit and refuses free text ('takes feedback once per completed visit with a score and closed tags only'; persisted FEEDBACK event once) — no reviewer field, no notes, not a visit quality-review record, and no test that a quality review leaves the visit payable event unchanged."
+    },
+    {
+      "id": "S10-R025",
+      "gap": "Unchanged absence-of-code only: the new V6-L nursing site captures and returns no staff location at all (test 'never exposes live staff location, ETA, phone or identifiers anywhere in the patient view' asserts no lat/lng/gps/eta/position/location/phone/staffId keys; public path refuses precise address/coordinates), but there is no off-duty synthetic nurse mobile session test emitting no location events and no location audit showing no off-duty capture; no native mobile app in the clinic or marketplace repo."
+    },
+    {
+      "id": "S10-R028",
+      "gap": "Unchanged: the new V6-L nursing site has no travel-delay propagation, ETA or downstream visit update/notification; no simulated delayed-travel test."
+    },
+    {
+      "id": "S10-R032",
+      "gap": "Partial only: V6-L simulates late/out-of-order replays from a phone that lost connectivity at the service layer ('moves visits forward only and answers a late replay with the visit as it is now', lost-start completion, retry after refresh) but has no client queue, no reconnect sync-once test and no UI sync-state test/display; adapter has no HTTP route/renderer wiring (V6-L doc: 'No HTTP/renderer wiring')."
+    },
+    {
+      "id": "S10-R034",
+      "gap": "Partial only: V6-L tests a completion whose start was lost (ACCEPTED -> complete records STARTED then COMPLETED, consumed once) and late replays after completion return COMPLETED, but the nursing module captures no visit documentation, and there is no interrupted-visit resume test across check-in/out and documentation with no data loss; no generic mid-visit interruption scenario."
+    },
+    {
+      "id": "S10-R037",
+      "gap": "Unchanged gap in substance: V6-L replacement records handover {checklist, noteRef, fromStaffId} on the new visit plus a REPLACED event, but has no acknowledgement, no receiver read endpoint, and no audited handover history / recipient-authorization test; Clinic shift handover remains free-text handoverNote + handoverToNurseId."
+    },
+    {
+      "id": "S10-R038",
+      "gap": "Partial only: V6-L package reconciliation test seeds a 5-visit 170,000 EGP package, completes 2 visits and asserts reconcileRequest {consumed 2, remaining 3, valueConsumedMinor 68,000 (= 2 x visitValue 34,000), refundDueMinor 0, shiftMinutes 70, problems []} and after cancel paid 170,000 / refunded 102,000 / netHeld 68,000 (hard-coded independent expectations); the patient status view exposes remainingVisits/consumedVisits and paymentInfo (after cancel remainingVisits 0), but no mid-package patient-view balance assertion and no patient statement artefact exists. Acceptance element 'shown in patient view and statement' unmet (statement absent)."
+    }
+  ]
+}
