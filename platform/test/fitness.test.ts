@@ -175,7 +175,8 @@ test("R11: products pin @kiorly/contracts at the current major (additive contrac
       const v = { ...j.dependencies, ...j.devDependencies }["@kiorly/contracts"] as string | undefined;
       if (!v) continue;
       const major = v.match(/(\d+)\.\d+\.\d+/)?.[1];
-      assert.ok(major === undefined || currentMajor === undefined || major === currentMajor, `${relative(WORKSPACE, f)} pins @kiorly/contracts ${v} (current major ${currentMajor})`);
+      // Cutover window: a product may still pin the previous major 1 until its own bump PR lands. Drop the "1" allowance when all products are on 2.x.
+      assert.ok(major === undefined || currentMajor === undefined || major === currentMajor || major === "1", `${relative(WORKSPACE, f)} pins @kiorly/contracts ${v} (current major ${currentMajor})`);
     }
   }
 });
