@@ -1,4 +1,4 @@
-// Breaking-change rules for @kiorly/contracts OpenAPI specs and event schemas (same rules as test/contracts-compat.test.ts, but between any two
+// Breaking-change rules for @kiorex/contracts OpenAPI specs and event schemas (same rules as test/contracts-compat.test.ts, but between any two
 // extracted package roots, so a consumer's pinned tarball can be compared with the current source). Additive changes pass.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";

@@ -1,5 +1,5 @@
 // Consumer compatibility gate (Depth Master section 13, T14). Builds the release manifest from the product checkouts next to the workspace and
-// fails on: a tarball that does not match its lockfile or its filename, a pinned @kiorly/contracts version with a breaking diff against the current
+// fails on: a tarball that does not match its lockfile or its filename, a pinned @kiorex/contracts version with a breaking diff against the current
 // source, a major-version split, or two tarballs of one version that differ in more than bundler chunk names. Lag inside the supported window is
 // reported, not failed. Skips when the product checkouts are absent.
 import test from "node:test";
@@ -35,7 +35,7 @@ test("contract diff: removed path, removed event, newly required property and en
 });
 
 test("the policy names a window for every package that has consumers", () => {
-  for (const p of ["@kiorly/contracts", "@kiorex/engines", "@kiorly/pay-contract", "@kiorex/erx-core", "@kiorly/patient-identity"]) assert.ok(POLICY.window[p], p);
+  for (const p of ["@kiorex/contracts", "@kiorex/engines", "@kiorex/pay-contract", "@kiorex/erx-core", "@kiorex/patient-identity"]) assert.ok(POLICY.window[p], p);
 });
 
 const present = existsSync(join(ROOT, "kiorex-contracts", "package.json")) && existsSync(join(ROOT, "clinics-management", ".git"));
@@ -43,7 +43,7 @@ test("release manifest of the checked-out consumers", { skip: !present && "produ
   const m = buildManifest(ROOT);
   assert.deepEqual(m.summary.lockfileProblems, [], "tarball does not match its lockfile integrity");
   assert.deepEqual(m.summary.packedIdentityMismatch, [], "tarball name or version differs from what the manifest pins");
-  assert.deepEqual(m.summary.contractBreaks, {}, "a pinned @kiorly/contracts version has breaking changes against the current source");
+  assert.deepEqual(m.summary.contractBreaks, {}, "a pinned @kiorex/contracts version has breaking changes against the current source");
   assert.deepEqual(m.summary.sameVersionNotSemanticallyEquivalent, [], "one version, two different contents");
   assert.ok(!m.summary.outsideWindow.some((x: string) => /OUT_MAJOR/.test(x)), `major split: ${m.summary.outsideWindow.join("; ")}`);
 });

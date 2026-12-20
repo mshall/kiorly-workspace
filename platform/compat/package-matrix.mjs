@@ -12,11 +12,11 @@ const workspace = resolve(import.meta.dirname, "..", "..");
 const CONSUMERS = ["kiorex-platform", "clinics-management", "kiorly-pharmacy", "kiorly-lab", "kiorly-radiology", "kiorly-dental", "kiorly", "kiorex-account"];
 // package name -> the file that states its current version (a sibling repository, or a folder of the workspace)
 const SOURCES = {
-  "@kiorly/contracts": ["kiorex-contracts", "package.json"],
+  "@kiorex/contracts": ["kiorex-contracts", "package.json"],
   "@kiorex/engines": [null, "kiorex-engines/package.json"],
-  "@kiorly/patient-identity": ["kiorex-patient-identity", "package.json"],
+  "@kiorex/patient-identity": ["kiorex-patient-identity", "package.json"],
   "@kiorex/erx-core": ["kiorex-erx-core", "package.json"],
-  "@kiorly/pay-contract": ["kiorex-pay-contract", "package.json"],
+  "@kiorex/pay-contract": ["kiorex-pay-contract", "package.json"],
   "@kiorly/vertical-framework": ["kiorly-radiology", "packages/vertical-framework/package.json"],
   "@kiorly/commerce-kernel": [null, "kiorly-commerce-kernel/package.json"],
   "@kiorly/field-visit": [null, "kiorly-field-visit/package.json"],
