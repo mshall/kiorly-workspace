@@ -7457,17 +7457,20 @@
     "risk": "Identity, privacy and consent integrity",
     "dependency": "S19 feature flags; S22 security/privacy/recovery; self-hosted Keycloak; S26 governance",
     "owner": "lead",
-    "repoPath": "",
+    "repoPath": "mshall/kiorly-account",
     "reproduction": "",
     "acceptanceAssertion": "If an identity provider switch exists, switching providers is exercised with synthetic identities and yields expected account continuity and isolation; if none exists that absence is recorded with evidence.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "packages/idp-provider/test/migration-engine.test.ts",
+      "packages/idp-provider/test/modes.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave57-s16.md",
+    "pr": "70",
+    "sha": "6b3df396e8742571ec3ee8c0c18ba6f2617e6e89",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged account PR #70 (kiorly-account main) at 6b3df396: the existing multi-provider switch is exercised with synthetic identities only: MigrationEngine tests synth() accounts (isRealUser:false) migrating Cognito->Keycloak and Keycloak->Cognito with checkpoint, idempotency and resume; the canonical identity sub is preserved and gains the target-provider binding (account continuity); per-item failures are isolated (errorIsolated true) and real-user migration is refused (BLOCKED_FOUNDER); modes.test.ts rejects direct COGNITO_ONLY->KEYCLOAK_ONLY cutover and silent failover and allows COEXISTENCE->MIGRATION_IN_PROGRESS->KEYCLOAK_ONLY/ROLLBACK_IN_PROGRESS with Cognito primary during coexistence. Recorded CI on exact merge commit 6b3df396: run 49198598851 success. Residuals: pure engine fixture tests only; cutover OFF, Cognito default, no live IdP session switch/hosted run; evidence predates wave 57 and was read from the sibling kiorly-account checkout. MERGED only."
   },
   {
     "id": "S16-R004",
@@ -7484,17 +7487,20 @@
     "risk": "Identity, privacy and consent integrity",
     "dependency": "S19 feature flags; S22 security/privacy/recovery; self-hosted Keycloak; S26 governance",
     "owner": "lead",
-    "repoPath": "",
+    "repoPath": "mshall/kiorly-account",
     "reproduction": "",
     "acceptanceAssertion": "Tokens from a different issuer are rejected; each tenant/realm issuer is isolated, tested with synthetic identities.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "packages/idp-provider/test/token-verification-security.test.ts",
+      "packages/idp-provider/test/effective-config.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave57-s16.md",
+    "pr": "81",
+    "sha": "8efec53094c0c9d30b00f04d1696dad1410a436e",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged account PR #81 (kiorly-account main) at 8efec530: CoexistenceTokenVerifier security matrix mints RS256 tokens with generated key pairs for synthetic canonical identities bound to issuer+subject. Wrong issuer not on the trusted allow-list -> ISSUER_REJECTED; wrong Keycloak realm (issuer path differs) -> ISSUER_REJECTED; cross-environment issuer token signed by another env key -> ISSUER_REJECTED under COGNITO_ONLY; provider not routable in mode -> ISSUER_NOT_ROUTABLE_IN_MODE; accepts Cognito under COGNITO_ONLY and both Cognito and Keycloak under COEXISTENCE with each token resolving to its own canonical sub. effective-config.test.ts rejects disabled/paused and unknown issuers and keeps emergency issuer restrictions intersect-only. Recorded CI on exact merge commit 8efec530: run 49338556678 success. Residuals: unit/fixture verification with generated keys; no running self-hosted Keycloak/TEST realm or hosted issuer run (K19 rollback/Huawei blocked); evidence predates wave 57 and was read from sibling kiorly-account checkout. MERGED only."
   },
   {
     "id": "S16-R005",
@@ -7748,17 +7754,19 @@
     "risk": "Identity, privacy and consent integrity",
     "dependency": "S19 feature flags; S22 security/privacy/recovery; self-hosted Keycloak; S26 governance",
     "owner": "lead",
-    "repoPath": "",
+    "repoPath": "mshall/kiorly-patient-identity",
     "reproduction": "",
     "acceptanceAssertion": "Candidate duplicates/matches carry a computed matching confidence with contributing factors; results are deterministic on fixtures.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "test/matching.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave57-s16.md",
+    "pr": "5",
+    "sha": "dcecc33077a7cc8489f6696cae1f2900b538c514",
     "deployedBuild": "",
     "rollback": "",
-    "result": "NOT_STARTED",
-    "nextAction": "Discover owner repo/path and current behavior; implement the slice if missing; add runnable test and evidence."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged kiorly-patient-identity main (PR #5 merge commit dcecc330, where the whole engine incl. matcher and tests is present) at dcecc330: matchRecords() returns a computed score plus reasons[] contributing factors ({attribute,result,weight,similarity}). test/matching.test.ts 'a likely duplicate without ids is POSSIBLE_MATCH with reasons' asserts outcome POSSIBLE_MATCH, score >= 0.6, reasons covering nationalId/passport/externalId/mrn/name/dob/sex/mobile and name similarity > 0.9; 'is deterministic' asserts JSON.stringify(matchRecords(q,cand)) is identical on repeated evaluation on a fixed synthetic fixture; strong-id tests assert VERIFIED_EXISTING with score >= 0.9 and a nationalId 'agree' reason; policy thresholds are configurable. Recorded CI on exact merge commit dcecc330: run 50192186258 success. Residuals: thresholds are uncalibrated (README) and benchmark is synthetic; the matcher and test/matching.test.ts were introduced by earlier direct commits 254e420c/851b1111 (no PR) and only carried at this merged main tip; matched to row because it is a pure deterministic-engine requirement, not a hosted run; not executed here. MERGED only."
   },
   {
     "id": "S16-R014",
