@@ -4,7 +4,7 @@
 
 - **Generated at:** `2026-12-17T07:47:32.686Z`
 - **Schema:** `KIORLY_CLOSURE_32_S31_ACCEPTANCE_SCORECARD` v1.0.0
-- **Manifest input:** `_docs/closure-32/CLOSURE32_MANIFEST.json` — sha256 `bab5a47905c695865d6c3da1650b212e4613fc29ef616cce0176469e3219484c`
+- **Manifest input:** `_docs/closure-32/CLOSURE32_MANIFEST.json` — sha256 `71fad4af86bd1baa695cdcaae6f0bec9f989ae1813b24fcbddd4b7278ac95cc5`
 - **S27 scenario catalog input:** `platform/qualification/closure32/scenario-catalog.json` — sha256 `9eb3d5897d75b9ac8fe730540e432d2d12de7fd1b1dcaf71ef239ef55f29496e`
 - **Engineering status (recorded manifest state):** **NON_NOT_STARTED_ROWS_PRESENT**
 - **Release candidate:** **NONE_IDENTIFIED**
@@ -15,7 +15,7 @@
 ## 1. Recorded engineering status and manifest counts
 
 - Manifest: `KIORLY_CLOSURE_32` revision 1, createdAt 2026-12-17, schemaVersion 1
-- Recorded row states across all 2,101 rows: NOT_STARTED: 1,712 · MERGED: 389
+- Recorded row states across all 2,101 rows: NOT_STARTED: 1,710 · MERGED: 391
 - Sections with manifest status `NOT_STARTED`: 7/32
 - S31 (this section): 48 rows — NOT_STARTED: 42 · MERGED: 6
 
@@ -41,7 +41,7 @@ Per-section counts of the manifest row `result` state (raw, unweighted, no avera
 | S16 | PASSPORT, IDENTITY AND CONSENT | 43 | NOT_STARTED: 25 · MERGED: 18 |
 | S17 | DIGITAL TWIN WITH MEASURABLE UTILITY | 36 | NOT_STARTED: 36 |
 | S18 | CONTROL CENTER AS OPERATIONS WORKSPACE | 79 | NOT_STARTED: 76 · MERGED: 3 |
-| S19 | FEATURE FLAGS AND SAFETY | 48 | NOT_STARTED: 33 · MERGED: 15 |
+| S19 | FEATURE FLAGS AND SAFETY | 48 | NOT_STARTED: 31 · MERGED: 17 |
 | S20 | ARCHITECTURE AND UNIT COST | 70 | NOT_STARTED: 39 · MERGED: 31 |
 | S21 | REGIONAL PORTABILITY | 34 | NOT_STARTED: 31 · MERGED: 3 |
 | S22 | SECURITY, PRIVACY AND RECOVERY | 55 | NOT_STARTED: 32 · MERGED: 23 |
@@ -55,9 +55,9 @@ Per-section counts of the manifest row `result` state (raw, unweighted, no avera
 | S30 | 90-DAY VALIDATION PROGRAM | 62 | NOT_STARTED: 62 |
 | S31 | ENTERPRISE ACCEPTANCE SCORECARD | 48 | NOT_STARTED: 42 · MERGED: 6 |
 | S32 | FOUNDER DECISIONS AND DELIVERY CLOSURE | 34 | NOT_STARTED: 34 |
-| **All 32 sections** | | **1,716** | NOT_STARTED: 1,327 · MERGED: 389 |
+| **All 32 sections** | | **1,716** | NOT_STARTED: 1,325 · MERGED: 391 |
 | S00 (cross-cutting, not one of the 32 sections) | Execution contract A–F + Mandatory final release procedure (cross-cutting) | 385 | NOT_STARTED: 385 |
-| **All manifest rows** | | **2,101** | NOT_STARTED: 1,712 · MERGED: 389 |
+| **All manifest rows** | | **2,101** | NOT_STARTED: 1,710 · MERGED: 391 |
 
 Totals check: sum of section counts = 1,716 = manifest.rows.length; cross-cutting = 385 = manifest.crossCutting.rows.length; total = 2,101.
 
