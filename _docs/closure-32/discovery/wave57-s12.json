@@ -1,0 +1,142 @@
+{
+  "section": "S12",
+  "worker": "W393",
+  "sectionTitle": "BUSINESS AND MARKETPLACE CONFLICT OF INTEREST",
+  "advances": [
+    {
+      "id": "S12-R001",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave57-s12.md",
+      "testIds": [
+        "apps/api/src/compliance/data-use-matrix.node.test.ts"
+      ],
+      "pr": "363",
+      "sha": "f6e287915f83c926a9c2b99cddad17e28c308d36",
+      "repoPath": "mshall/kiorly-clinic",
+      "nextAction": "Owner review pending. Merged clinic PR #363 D-15 at f6e287915f83c926a9c2b99cddad17e28c308d36 (fixes #369 ef0fd4e8, #371 2b21182c; PR-head CI test runs 50489559729/50489559730 SUCCESS): apps/api/src/compliance/data-use-matrix.ts (1,262 lines, DATA_USE_MATRIX_VERSION 2026-12-19.1, frozen M1–M16) declares per row dataCategory/sourceRefs, purpose statement + enforced purposes allowlist, proposed lawfulBasis (PENDING_DPO_LEGAL_APPROVAL), consent rules per purpose with withdrawal notes, minimisation fields, retention proposal/trigger/note (PENDING_COUNSEL_DPO_APPROVAL, approvedMonths null), proposed clinic roles, audit requirement + observedEvidence, controllers, and DPO/LEGAL/PRODUCT_OWNER approvals all PENDING. Docs/D15_DATA_USE_MATRIX.md (64 lines) publishes the human-readable M1–M16 matrix and all-PENDING approval record; data-use-matrix.node.test.ts (546 lines, 22 tests) asserts completeness for all 16 rows, version/frozen/unknown-id fail-closed, empty approval register and real-data block. Residuals: lawful basis, retention periods and role classification are proposed only (no approvals recorded; REAL_DATA denied EXTERNAL_APPROVAL_PENDING); engineering register, not a legal opinion; recipient is carried in row notes/minimisation fields (e.g. M5 recipientRef) rather than a standalone column; live enforcement is wired only on the M9 acquisition-invite controller; no workspace-side addendum merged yet (this discovery report links the Clinic doc); tests read at merged source, not re-run here; no hosted run. Next: merge workspace addendum/reachability link, record DPO/legal/product-owner decisions per row, wire remaining rows and exercise on deployed TEST. MERGED only.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S12-R012",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave57-s12.md",
+      "testIds": [
+        "apps/api/src/provider-site-clinic/clinic-site.unit.spec.ts"
+      ],
+      "pr": "408",
+      "sha": "521ad81135fcda9f275b291b12db2acad8a6dda7",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Merged marketplace PR #408 V6-E Clinic provider-site adapter at 521ad81135fcda9f275b291b12db2acad8a6dda7 (PR-head run 50489845631 on 1fa9840e SUCCESS incl. api and 8/8 api-integration shards; main ci run 50544634563 SUCCESS at later 9d0686a3 includes it; evidence files unchanged to tip). apps/api/src/provider-site-clinic/clinic-site.service.ts PUBLIC_CATALOG returns the provider backend's services with the provider fee's priceMinor/currency/deposit; QUOTE/REQUEST price from the live provider fee on the server. clinic-site.unit.spec.ts: 'lists practitioners, specialties, branches, services and insurance of the site only' expects provider fixture services[0] priceMinor 50_000 EGP; 'never trusts a client price, a stale quote or another patient's quote' sends price: 1 on QUOTE and gets CLIENT_PRICE_REJECTED; 'a price change between quote and request is shown, not charged' changes the provider fee to 65_000 and REQUEST returns QUOTE_STALE with total.amountMinor 65_000 and writes no booking. Corroborated by V6-L Nursing, V6-G Lab ('refuses client prices at any depth'; price change shows new total) and V6-H Dental ('prices and deposits are the practice's'). Residuals: provider-sites adapters are behind PROVIDER_SITES_ENABLED (code default OFF) and v1 has no HTTP surface (reached via AdapterGateway); tests use in-memory fixtures (unit) not HTTP/DB/hosted; no posted commission/ledger involved; no hosted run. Next: enable the provider-sites switch on isolated TEST and exercise a provider price change through the public rendered surface. MERGED only.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S12-R013",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave57-s12.md",
+      "testIds": [
+        "apps/api/src/provider-site-dental/dental-site.unit.spec.ts"
+      ],
+      "pr": "414",
+      "sha": "b9b248e2fc38de7b1ae22633c4d4c69e8fe85a19",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Merged marketplace PR #414 V6-H Dental adapter at b9b248e2fc38de7b1ae22633c4d4c69e8fe85a19 (PR-head run 50546423977 on b59031f0: 19 checks SUCCESS/SKIPPED incl. api, 8/8 api-integration shards and ci-required). apps/api/src/provider-site-dental/dental-site.service.ts publicServices() filters f.services to s.publicListed, so catalog category 'services', SERVICE_DETAIL and availability/quote expose only services the practice publishes; serviceView returns priceMinor/currency/depositMinor/bookableOnline/paused from the practice row. dental-site.unit.spec.ts 'services: unlisted ones are not shown, urgent ones carry the receipt-not-care notice, prices and deposits are the practice's' expects only the six listed practice services (fixture svc-hidden has publicListed:false), SERVICE_DETAIL('svc-hidden') null, svc-scan priceMinor 60000/depositMinor 10000, svc-urgent receipt-not-care notice, svc-implant bookableOnline:false; 'a client price is rejected before any adapter code runs' and 'a quote is refused when the price changed since it was given' show no client/marketplace override. V6-E Clinic catalog likewise lists only the site's provider services. Residuals: listed/unlisted is provider fixture state, no dedicated dynamic add/remove-service-and-reread test; library-only v1 (no HTTP surface); flags OFF; post-merge main run 50552499265 failed only api lint because data-split table map is stale for new DentalSite* tables (repair #437 open); no hosted run. Next: exercise add/remove of a provider service through the rendered public surface on isolated TEST. MERGED only.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S12-R014",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave57-s12.md",
+      "testIds": [
+        "apps/api/src/provider-site-pharmacy/pharmacy-site.unit.spec.ts",
+        "apps/api/test/provider-site-pharmacy.int.spec.ts"
+      ],
+      "pr": "413",
+      "sha": "e87f931d3c423e964d16e966b644283946deab8c",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Merged marketplace PR #413 V6-F Pharmacy adapter at e87f931d3c423e964d16e966b644283946deab8c (PR-head run 50524127420 on e1c1503d: api unit SUCCESS; api-integration (3) failed only on test/openapi-contract.int.spec.ts duplicate DTO name StoreConflict in clinic-site/lab-site ports, later renamed by 5cde75af; recorded main ci run 50544634563 SUCCESS at later 9d0686a3 includes this merge; evidence files unchanged to tip). apps/api/src/provider-site-pharmacy derives the public catalogue availability (IN_STOCK/OUT_OF_STOCK, purchasable) from the pharmacy's own stock position and reserves stock by the pharmacy at pharmacist acceptance in PharmacyService from the same stock position the cashier sells from; no second inventory system. pharmacy-site.unit.spec.ts: 'lists only products a person may buy online: never prescription-only, never controlled, no stock counts' asserts availability enum and no on-hand quantities; 'shows availability as a state: out of stock is shown, not hidden, and cannot be added to a cart' sets provider stock 0 -> OUT_OF_STOCK/purchasable:false, cart ITEM_UNAVAILABLE; 'accepted web order holds the last unit: the cashier cannot sell it, and exactly one sale results'; 'cashier sells the last unit first: the site stops a new order, and an order already waiting is declined and refunded once' ends ITEM_UNAVAILABLE; 'stock that disappears between quote and request is caught at request time'. apps/api/test/provider-site-pharmacy.int.spec.ts runs the durable Postgres journey. Residuals: flags OFF (PROVIDER_SITES_ENABLED and pharmacy.passport_portal), library-only v1 (no HTTP surface), unit stock semantics use the fixture pharmacy backend; one unrelated PR-head integration shard red for openapi naming; no hosted run. Next: enable on isolated TEST and verify provider stock changes reflect on the public storefront while cashier flow stays authoritative. MERGED only.",
+      "deployedBuild": ""
+    }
+  ],
+  "negatives": [
+    {
+      "id": "S12-R002",
+      "gap": "D-15 merged (clinic PR #363 f6e28791 + fixes #369/#371) adds the policy logic and 22 unit tests (decideDataUse/assertDataUseAllowed/decideRetention/minimizeData), but assertDataUseAllowed/decideDataUse has ONE live caller only (patients/acquisition-invite.controller.ts:45, M9 MARKETPLACE_ACQUISITION REAL_DATA, fails closed EXTERNAL_APPROVAL_PENDING). The doc states the other 15 rows are declared/unit-guarded and not wired to live routes; no general read-time purpose gate, no recipient-state enforcement, decideRetention is not called on access, and denial is a 403 exception with no audit write asserted. No seeded synthetic access per matrix row is denied/redacted in API and audited across all eight dimensions."
+    },
+    {
+      "id": "S12-R003",
+      "gap": "D-15 (f6e28791) declares M1–M16 data categories with purpose allowlists and controllers but adds no distinct data-domain classification tag on provider-originated records and no seeded query/test excluding synthetic provider-originated records from marketplace/analytics/campaign domains; live wiring is the M9 invitation controller only. V5-F/provider-site adapters classify booking channel/commercial source, not record data domains."
+    },
+    {
+      "id": "S12-R004",
+      "gap": "D-15 M4 declares marketplace account/bookings as a matrix row; V6-E..V6-L adapters add bookings but with no data-domain classification tag and no seeded exclusion test showing synthetic marketplace bookings do not leak into provider-originated/referral/analytics/campaign domains outside the matrix (adapter tests cover site/tenant isolation of their own records only)."
+    },
+    {
+      "id": "S12-R005",
+      "gap": "D-15 M10 declares referrals/rewards in the register; V7-H invitation/referral code ('referrals, not permissions') is unchanged since wave 49. Still no source->recipient classification for synthetic referrals and no merged test showing referrals are not exposed to analytics/campaign or unrelated provider domains; D-15 is declarative for M10."
+    },
+    {
+      "id": "S12-R006",
+      "gap": "D-15 M8 declares aggregate-only k>=10 analytics and processor-only roles but wires no runtime check (no live caller beyond M9) and adds no test showing provider-private Clinic records cannot enter analytics; V7-J growth-metrics and provider-site code unchanged in method. No merged proof that provider-private records stay out of analytics outside the matrix."
+    },
+    {
+      "id": "S12-R007",
+      "gap": "D-15 M9/M13 declare campaign/recommendation purposes and processor roles in the register only (no audience builder or runtime gate); growth campaigns remain plan-only with no runtime audience/send and no merged test shows campaign audiences exclude provider-private records. V7-H waitlist notices remain a separate public-waitlist purpose chain."
+    },
+    {
+      "id": "S12-R008",
+      "gap": "D-15 M13 declares growth recommendations aggregate-only (k>=10) in the register only; assertAggregateOnly remains the recommendation output guard, with no new recommendation code and no seeded recommendation-run test showing zero private business patients or a logged blocked attempt."
+    },
+    {
+      "id": "S12-R009",
+      "gap": "D-15 M9 declares marketing purposes/consent rules in the matrix only; still no ad-audience builder and no seeded test where a private business patient list is excluded from another provider while the inclusion attempt is blocked and audited. D-15's only live wiring is the M9 invitation controller."
+    },
+    {
+      "id": "S12-R010",
+      "gap": "D-15 M9/M7/M10 declare acquisition/marketing/attribution purposes in the register only; no acquisition/campaign workflow test shows a private business patient list cannot be targeted for unrelated acquisition with a blocked, excluded and audited attempt; new provider-site adapters only add direct booking attribution."
+    },
+    {
+      "id": "S12-R017",
+      "gap": "New V6-E..V6-L adapters reuse V5-F attribution (channel/commercialSource/caller-supplied agreementVersion, directCommissionBps 0 for direct; pharmacy/nursing assert direct orders carry no commission) and ledgerFee is compute-only. For a MARKETPLACE booking no commission rate/basis/amount is persisted (ruleId/ruleVersion returned only at call time), no invoice/ledger/commission-statement row is written, and no independent expected commission-statement fixture reconciles a persisted basis; D-20 is not merged."
+    },
+    {
+      "id": "S12-R018",
+      "gap": "No provider-agreement entity or version history merged. V5-F attribution persists a caller-supplied agreementVersion write-once per booking and the new adapters reuse it (e.g. direct-none-v1 fixture), but no term-change test creates a new version without rewriting history and no persisted commission statement/charge links termsVersion; D-20 not merged."
+    },
+    {
+      "id": "S12-R019",
+      "gap": "New provider-site adapters state/assert direct orders/attributions carry zero marketplace commission and V6-E passes channel CLINIC_LINK (direct, never commissioned), but this is attribution metadata/compute only: no invoice line or ledger posting is produced, no seeded explicit-contract version gates a fee, no marketplace-booking fee snapshot persists (D-62 stays pure CONFIG_ONLY), and the legacy Clinic gate is unchanged."
+    },
+    {
+      "id": "S12-R020",
+      "gap": "New provider-site adapters add site/organisation isolation tests (clinic 'cross-tenant and cross-branch: quotes, requests and status never cross a site'; lab 'another site, organisation or branch never sees or reaches this lab') and D-47 still seeds patients in one tenant only. No merged test seeds the SAME synthetic patient at two providers with different permission sets and asserts each provider's users see only their permitted view."
+    },
+    {
+      "id": "S12-R021",
+      "gap": "D-15 and D-53 add policy/role decisions only; no seeded two-provider sweep was merged. New provider-site catalogue tests are single-site own-org public/staff views, not a two-provider matrix asserting every user-facing view returns only records permitted for the acting user's organisation and role."
+    },
+    {
+      "id": "S12-R024",
+      "gap": "New provider-site adapters add site-scoped public catalogue search (clinic catalog 'of the site only', dental/pharmacy category/search) with cross-tenant isolation, but that is the public provider-site catalogue of one site, not server-side search suggestions/counts/previews for a provider-A staff user excluding provider-B records; no two-provider synthetic search scenario merged."
+    },
+    {
+      "id": "S12-R025",
+      "gap": "Clinic #366 10bfc278 hardens the last-known-good feature-flag snapshot cache and adds marketplace call breakers — flag state, not tenant/patient data. No server data cache keyed on tenant/organization/permission scope changed; no warm synthetic cache populated for provider A is shown never to serve provider B/another scope; provider-site engine cache key (host+site+publicationVersion+locale+path) is unchanged from V6-B."
+    },
+    {
+      "id": "S12-R027",
+      "gap": "D-15 M9 declares campaign/lifecycle purposes and consent rules but wires no audience build or delivery gate (only the M9 acquisition-invite controller is live, failing closed EXTERNAL_APPROVAL_PENDING); growth campaigns remain plan-only; no merged test shows a synthetic campaign audience excludes private/out-of-scope records with auditable exclusions."
+    },
+    {
+      "id": "S12-R028",
+      "gap": "No passport-care/disconnect change in range; new provider-site adapters add direct channels/attribution only. No test disconnects a synthetic provider's marketplace listing and then shows the provider can still book, keep records and invoice privately; the V5-F unit case (direct needs no active listing) is unchanged and not the end-to-end disconnect scenario."
+    },
+    {
+      "id": "S12-R029",
+      "gap": "Partial only: clinic PR #376 D-55 ef4ee67a prepends '# KORLY-EXPORT-WATERMARK tenant=<id> job=<id> generatedAt=<ISO>' to the synthetic tenant export (tenant-export.service.ts; tenant-export-watermark.node.test.ts, 278 lines; PR-head CI runs 50550434366/50550434194 SUCCESS). It is not a content digest/hash: the watermark names tenant/job/time only, the CSV sections are byte-identical and no hash/digest of exported rows or the artifact is stored or verifiable; no approved two-organisation provider-A vs provider-B export test with a verifiable audit/hash was added (EX-01/tenant-export-integrity unchanged). The D-15 M16 export data-use gate is explicitly NOT wired (clinic mailbox c04fe670: M16 REAL_DATA returns 403 EXTERNAL_APPROVAL_PENDING, prototype discarded, no PR); export audit remains fail-open."
+    },
+    {
+      "id": "S12-R030",
+      "gap": "No clinic provider access-history read endpoint or cross-organisation test merged. D-15 M5 only declares the RecordAccessEvent audit requirement in the register (no new route); Patient Trust Center still links the existing patient/guardian GET me/continuity/access-history; no test shows a provider-A user reading access history for its own synthetic records with no provider-B records or actors exposed."
+    }
+  ]
+}
