@@ -1,0 +1,138 @@
+{
+  "section": "S16",
+  "worker": "W392",
+  "sectionTitle": "PASSPORT, IDENTITY AND CONSENT",
+  "advances": [
+    {
+      "id": "S16-R003",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave57-s16.md",
+      "testIds": [
+        "packages/idp-provider/test/migration-engine.test.ts",
+        "packages/idp-provider/test/modes.test.ts"
+      ],
+      "pr": "70",
+      "sha": "6b3df396e8742571ec3ee8c0c18ba6f2617e6e89",
+      "repoPath": "mshall/kiorly-account",
+      "nextAction": "Owner review pending. Merged account PR #70 (kiorly-account main) at 6b3df396: the existing multi-provider switch is exercised with synthetic identities only: MigrationEngine tests synth() accounts (isRealUser:false) migrating Cognito->Keycloak and Keycloak->Cognito with checkpoint, idempotency and resume; the canonical identity sub is preserved and gains the target-provider binding (account continuity); per-item failures are isolated (errorIsolated true) and real-user migration is refused (BLOCKED_FOUNDER); modes.test.ts rejects direct COGNITO_ONLY->KEYCLOAK_ONLY cutover and silent failover and allows COEXISTENCE->MIGRATION_IN_PROGRESS->KEYCLOAK_ONLY/ROLLBACK_IN_PROGRESS with Cognito primary during coexistence. Recorded CI on exact merge commit 6b3df396: run 49198598851 success. Residuals: pure engine fixture tests only; cutover OFF, Cognito default, no live IdP session switch/hosted run; evidence predates wave 57 and was read from the sibling kiorly-account checkout. MERGED only.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S16-R004",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave57-s16.md",
+      "testIds": [
+        "packages/idp-provider/test/token-verification-security.test.ts",
+        "packages/idp-provider/test/effective-config.test.ts"
+      ],
+      "pr": "81",
+      "sha": "8efec53094c0c9d30b00f04d1696dad1410a436e",
+      "repoPath": "mshall/kiorly-account",
+      "nextAction": "Owner review pending. Merged account PR #81 (kiorly-account main) at 8efec530: CoexistenceTokenVerifier security matrix mints RS256 tokens with generated key pairs for synthetic canonical identities bound to issuer+subject. Wrong issuer not on the trusted allow-list -> ISSUER_REJECTED; wrong Keycloak realm (issuer path differs) -> ISSUER_REJECTED; cross-environment issuer token signed by another env key -> ISSUER_REJECTED under COGNITO_ONLY; provider not routable in mode -> ISSUER_NOT_ROUTABLE_IN_MODE; accepts Cognito under COGNITO_ONLY and both Cognito and Keycloak under COEXISTENCE with each token resolving to its own canonical sub. effective-config.test.ts rejects disabled/paused and unknown issuers and keeps emergency issuer restrictions intersect-only. Recorded CI on exact merge commit 8efec530: run 49338556678 success. Residuals: unit/fixture verification with generated keys; no running self-hosted Keycloak/TEST realm or hosted issuer run (K19 rollback/Huawei blocked); evidence predates wave 57 and was read from sibling kiorly-account checkout. MERGED only.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S16-R013",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave57-s16.md",
+      "testIds": [
+        "test/matching.test.ts"
+      ],
+      "pr": "5",
+      "sha": "dcecc33077a7cc8489f6696cae1f2900b538c514",
+      "repoPath": "mshall/kiorly-patient-identity",
+      "nextAction": "Owner review pending. Merged kiorly-patient-identity main (PR #5 merge commit dcecc330, where the whole engine incl. matcher and tests is present) at dcecc330: matchRecords() returns a computed score plus reasons[] contributing factors ({attribute,result,weight,similarity}). test/matching.test.ts 'a likely duplicate without ids is POSSIBLE_MATCH with reasons' asserts outcome POSSIBLE_MATCH, score >= 0.6, reasons covering nationalId/passport/externalId/mrn/name/dob/sex/mobile and name similarity > 0.9; 'is deterministic' asserts JSON.stringify(matchRecords(q,cand)) is identical on repeated evaluation on a fixed synthetic fixture; strong-id tests assert VERIFIED_EXISTING with score >= 0.9 and a nationalId 'agree' reason; policy thresholds are configurable. Recorded CI on exact merge commit dcecc330: run 50192186258 success. Residuals: thresholds are uncalibrated (README) and benchmark is synthetic; the matcher and test/matching.test.ts were introduced by earlier direct commits 254e420c/851b1111 (no PR) and only carried at this merged main tip; matched to row because it is a pure deterministic-engine requirement, not a hosted run; not executed here. MERGED only.",
+      "deployedBuild": ""
+    }
+  ],
+  "negatives": [
+    {
+      "id": "S16-R001",
+      "gap": "Still not met: D-15 (clinic PR #363, f6e28791) adds a versioned M1-M16 data-use register whose pure decideDataUse checks purpose + role + consent and is wired only to AcquisitionInviteController (all rows PENDING external approvals), but it has no clinical-relationship predicate; D-53 roles, JWT authentication, KUPID/EMPI person identity and clinic relationship/guardian checks remain separate subsystems and no test evaluates relationship AND purpose together in one access decision. Clinic #367 (Passport sign-in) is authentication/MFA only."
+    },
+    {
+      "id": "S16-R002",
+      "gap": "No live self-hosted Keycloak validation: clinic #367 (844550a4) moves Clinic phone sign-in and second factor to Passport behind launch-locked clinic.passport_signin_v1 with fakes only; kiorly-account K04 evidence is an in-memory LOCAL_ISOLATED_RUN whose journey 'does not require ... live Keycloak'; KEYCLOAK_ADOPTION.md says a compose file or passing unit test is not a running issuer and KEYCLOAK_ACCEPTANCE keeps K03-K12 NOT RUN; no synthetic login/session/logout run against a running Keycloak exists."
+    },
+    {
+      "id": "S16-R008",
+      "gap": "No identity/issuer/config rollback verification: D-15, Passport sign-in, D-55 watermark, data-split and provider-site adapters do not roll back identity state; kiorly-account admin-recovery tests only transition MIGRATION_IN_PROGRESS->ROLLBACK_IN_PROGRESS->COGNITO_ONLY and record a snapshot/audit, and migration-engine records a rollback planning snapshot - no test executes rollback and asserts restored prior accounts with no orphans; K19 rollback/Huawei remains BLOCKED."
+    },
+    {
+      "id": "S16-R009",
+      "gap": "Still a permanent legacy dependency: kiorly-account main keeps Cognito as default/continuing until a separately approved migration, retains legacy Cognito/retired-brand issuer hosts, and docs record no temporary-bridge owner + removal date; clinic #367 adds another launch-locked bridge (clinic.passport_signin_v1 OFF) with no owner/removal date; D-15 is not identity."
+    },
+    {
+      "id": "S16-R012",
+      "gap": "Partial only: marketplace EMPI verification evidence/registrationProvenance/g2 section facts are unchanged; no per-identity-attribute and per-source-link provenance (source system, record, timestamp, confidence) is displayed; D-15 declares sourceRefs per data-use row and extract confidence per OCR field, not per identity attribute; direct patients.update still overwrites; provider-site adapters add no attribute provenance."
+    },
+    {
+      "id": "S16-R014",
+      "gap": "Partial only: marketplace EMPI resolution queue and maker-checker merge proposals are unchanged; still no side-by-side duplicate-evidence review queue with approve/reject duplicate decisions; clinic mergeSafeDuplicatePatients still auto-merges safe clusters without configured human review; D-15 and the provider-site adapters add no duplicate review."
+    },
+    {
+      "id": "S16-R018",
+      "gap": "Unchanged: marketplace PatientService.updateProfile and clinic patients.update still overwrite identity/contact fields with no old/new/actor/reason correction history; D-15 only declares a data-use register, passport-signin touches OTP/MFA, and engineering Passport claim corrections are not patient identity corrections."
+    },
+    {
+      "id": "S16-R019",
+      "gap": "Partial only: EMPI EmpiMergeProposal plus append-only EmpiAudit remain queryable with maker/checker/reason/status/timestamps, but proposals carry no evidence field and clinic claimHistory omits actorRef; no unified queryable full review history with evidence; provider-site adapters add no review history."
+    },
+    {
+      "id": "S16-R025",
+      "gap": "Partial only: marketplace continuity access-history returns at/action/outcome/actorRole/self/code/shareId and RecordAccessEvent still has no purpose column; clinic passport accessHistory omits purpose; D-15 only declares audit.required/observedEvidence (access history observation) and its purpose gate is not an access-history record; radiology share audit/nursing dispatch state are not who/what/when/purpose access history - 'for which purpose' is not met."
+    },
+    {
+      "id": "S16-R027",
+      "gap": "Not met: no governed clinical break-glass (reason + authorization + audit + time limit) exists; D-48 support unmask is support-ticket PHI, D-15 is a secondary-use data matrix with external approval gate, and clinic #367 / marketplace #415 step-up MFA are authentication, not emergency patient-record access; approved and denied emergency-access cases are untested."
+    },
+    {
+      "id": "S16-R029",
+      "gap": "Unchanged: clinic passport-v2-g2 still hardcodes contactRecycledAt:null and only an evaluateProof unit test with synthetic contactRecycledAt:200 yields REVIEW; no test shows a recycled phone fails to open the old patient record or merge identities; clinic #367 phone sign-in and provider-site guest-contact checks add no recycled-number test."
+    },
+    {
+      "id": "S16-R030",
+      "gap": "Unchanged: no test shows changed patient contact details updating the correct identity with history without duplicate/hijack; marketplace updateProfile overwrites without history, clinic CHANGED_PHONE recovery stores only a keyed hash, and g2 change-center propose keeps oldValue null; #367/D-15/provider-site contact fields add no change history."
+    },
+    {
+      "id": "S16-R031",
+      "gap": "Closest but still gap: marketplace family-hub dependants are guardian-only and phone-less (KXM-AC-03 registers a 5-year-old), but they are not Passport/MPI patient identities; kiorly-patient-identity 0.7.0 tests only generic quick registration without phone for a name-only adult ('Mona Ali'), not a minor via guardian authority; nursing V6-L requires a verified caregiver for an existing member; no merged PR test registers a phone-less minor as a patient identity."
+    },
+    {
+      "id": "S16-R032",
+      "gap": "Partial only: kiorly-patient-identity completeness L1-L4 lists missing identityDocument as non-blocking and README says identifiers are optional, but no test registers a patient lacking identity documents with provenance/confidence flagged and a review path; clinic intake/import is unchanged; D-15 is a pending-approval matrix, and provider-site guest booking requires name+phone."
+    },
+    {
+      "id": "S16-R033",
+      "gap": "Partial only: kiorly-patient-identity matching tests (Jaro-Winkler/token-set, name slip, twins) route similar names to POSSIBLE_MATCH/review and verify only with strong identifiers, but clinic legacy mergeSafeDuplicatePatients still auto-merges compatible-name phone clusters and no deterministic similar-name patient fixture in clinic/marketplace proves distinctness unless verified attributes support merge; no new matching test at clinic or marketplace tips."
+    },
+    {
+      "id": "S16-R034",
+      "gap": "Partial only: marketplace EMPI supports dispute-reason suspension/reinstatement and maker-checker unmerge reversal, and kiorly-patient-identity merge/unmerge compensates with lineage/maker-checker/reason, but no explicit disputed-merge scenario test ties a paused/reversed merge to queryable review history and correct final linkage; Passport claim dispute/freeze is claim identity, not patient merge."
+    },
+    {
+      "id": "S16-R035",
+      "gap": "Partial only: marketplace EMPI unlinkLocal with reason 'wrong person' + operator audit (MAPPING_UNLINKED) and relink, and kiorly-patient-identity closure-b1 unlink/relink audit test exist, but records stay in local charts and no test restores moved clinical records via controlledUnmerge/MPI link correction; provider-site adapters add nothing."
+    },
+    {
+      "id": "S16-R036",
+      "gap": "Partial only: family-hub #394 verifies co-guardian accept/verify/revoke, and new marketplace nursing V6-L (PR #412, 9d0686a3) re-reads Family Hub authority on every call and shows a revoked caregiver immediately loses status/cancel/payment/portal (REQUEST_NOT_FOUND; dispatch requesterAuthority REVOKED); still no test shows a new guardian verified and gaining correct scoped access in the same guardian-change flow; clinic changeGuardian leaves the new guardian PENDING_VERIFICATION."
+    },
+    {
+      "id": "S16-R037",
+      "gap": "Partial only: D-46/D-50/D-47 scope checks and provider-site adapters' cross-tenant/branch/patient isolation (new radiology viewer study match, nursing site scope) exist, but no test refuses a denied facility consistently across identity, search/suggestions and records; no HTTP/UI consistency case; D-15 does not gate identity search."
+    },
+    {
+      "id": "S16-R039",
+      "gap": "Partial only: clinic identity-match.search stays tenant+clinic-scope bounded, masks identifiers, requires sufficient info and throttles; no surface or test has search results and suggestions evaluate roles, relationships, purposes/scopes or consent; D-15's purpose gate is only for M1-M16 data-use items and wired to AcquisitionInviteController, not identity search; provider-site radiology/nursing adapters do not touch identity search."
+    },
+    {
+      "id": "S16-R040",
+      "gap": "Partial only: clinic passport-consent IMAGE channel for VAULT_ITEM records and D-51 report-export matrix are unchanged; new marketplace radiology V6-I (PR #410, 02dc3ce3) viewer handoff is signed-in-patient/flag-gated released report with PACS URL checks and SHARE_REPORT is report-only (never images); dental V6-H (PR #414, b9b248e2) MEDIA_PUBLICATION rights are marketing/publication consent separate from treatment consent with review/withdraw/purge; neither proves record-level consent + purpose + relationship gating of a medical image fetch nor a denied identity failing an image fetch."
+    },
+    {
+      "id": "S16-R042",
+      "gap": "Partial only: continuity partner reads, D-47/D-50 and provider-site adapters enforce scope/relationship isolation (nursing re-reads family authority, radiology checks tenant/patient/study), but purpose is still not an access predicate and no synthetic test shows a downstream service receiving identity/consent context and enforcing the same scope + relationship + purpose with no privilege escalation; D-15's purpose gate is wired only to acquisition-invite, not shared downstream context."
+    }
+  ]
+}
