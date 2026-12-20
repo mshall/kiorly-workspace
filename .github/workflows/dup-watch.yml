@@ -1,0 +1,26 @@
+# Duplicate-code gate for this repository (kiorly-workspace). Fails when duplicated code rises above the committed caps
+# in .dup-watch.baseline.json (counts only). Offline, deterministic, standard runner, no secrets.
+# The same action is what every Kiorly repo calls (see .github/DUP_WATCH.md and the repo template).
+name: dup-watch
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dup-watch-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  dup-watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/dup-watch
+        with:
+          name: kiorly-workspace

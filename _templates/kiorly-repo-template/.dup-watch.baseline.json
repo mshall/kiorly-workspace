@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "note": "Counts only (no paths, no hashes). Caps may only go down; allowlistMax may only go down.",
+  "caps": {
+    "redundantLines": {
+      "backend": 0,
+      "ui": 0,
+      "ci": 0,
+      "prisma": 0
+    },
+    "families": {
+      "backend": 0,
+      "ui": 0,
+      "ci": 0,
+      "prisma": 0
+    },
+    "exportNamesIdentical": 0,
+    "nearDuplicateFunctions": 0,
+    "prismaSameNameModels": 0
+  },
+  "allowlist": [],
+  "allowlistMax": 0
+}

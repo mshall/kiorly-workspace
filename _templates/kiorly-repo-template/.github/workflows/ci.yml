@@ -44,13 +44,24 @@ jobs:
       - uses: mshall/kiorly-workspace/.github/actions/naming-gate@KIORLY_CI_SHA
       - uses: mshall/kiorly-workspace/.github/actions/flags-default-enabled@KIORLY_CI_SHA
 
+  # Duplicate-code gate: fails when duplicated code rises above the committed caps (.dup-watch.baseline.json, zero for a new repo).
+  # Shared code lives once in kiorly-ui-components / kiorly-backend-components; do not copy it, import it.
+  dup-watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: mshall/kiorly-workspace/.github/actions/dup-watch@KIORLY_CI_SHA
+        with:
+          name: ${{ github.event.repository.name }}
+
   gitleaks:
     uses: mshall/kiorly-workspace/.github/workflows/kiorly-gitleaks.yml@KIORLY_CI_SHA
 
   # Always runs; this is the required check. Passes when everything passed, or when the change was docs-only.
   ci:
     if: always()
-    needs: [changes, test, gitleaks]
+    needs: [changes, test, dup-watch, gitleaks]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
