@@ -164,7 +164,10 @@ test("R14: ADR numbers are unique", () => {
   assert.deepEqual(dup.filter((d) => !KNOWN_DUPLICATE_ADRS.has(d)), [], "new duplicate ADR number: use scripts/adr-new.sh");
 });
 
-test("R11: products pin @kiorly/contracts at major 1 (additive contract policy)", { skip }, () => {
+test("R11: products pin @kiorly/contracts at the current major (additive contract policy)", { skip }, () => {
+  // The policy is "same major as the contracts package": after the 2.0.0 Kiorly cutover products pin 2.x.
+  const contractsPkg = join(WORKSPACE, "kiorex-contracts", "package.json");
+  const currentMajor = existsSync(contractsPkg) ? JSON.parse(readFileSync(contractsPkg, "utf8")).version.match(/^(\d+)\./)?.[1] : undefined;
   for (const repo of present) {
     const files = ["package.json", "apps/api/package.json", "apps/web/package.json"].map((p) => join(WORKSPACE, repo, p)).filter(existsSync);
     for (const f of files) {
@@ -172,7 +175,7 @@ test("R11: products pin @kiorly/contracts at major 1 (additive contract policy)"
       const v = { ...j.dependencies, ...j.devDependencies }["@kiorly/contracts"] as string | undefined;
       if (!v) continue;
       const major = v.match(/(\d+)\.\d+\.\d+/)?.[1];
-      assert.ok(major === undefined || major === "1", `${relative(WORKSPACE, f)} pins @kiorly/contracts ${v}`);
+      assert.ok(major === undefined || currentMajor === undefined || major === currentMajor, `${relative(WORKSPACE, f)} pins @kiorly/contracts ${v} (current major ${currentMajor})`);
     }
   }
 });
