@@ -16,7 +16,7 @@ on:
       context: { type: string, default: ".", description: "Docker build context" }
       build_args: { type: string, default: "", description: "newline separated KEY=VALUE build args" }
       provider: { type: string, default: aws, description: "aws | huawei" }
-      infra_repo: { type: string, default: "mshall/kiorex-v2" }
+      infra_repo: { type: string, default: "mshall/kiorly-workspace" }
       runs_on: { type: string, default: "ubuntu-24.04-arm", description: "arm64 runner: the hosts are Graviton / Kunpeng" }
     secrets:
       INFRA_REPO_TOKEN: { required: true }

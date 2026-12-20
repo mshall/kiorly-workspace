@@ -1,4 +1,4 @@
-# Workspace end-to-end suites: the five services (Passport :4400, Kiorly Clinic :3010, Kiorex :4000, Pharmacy :3100, Lab :3200) from the sibling repos, then
+# Workspace end-to-end suites: the five services (Passport :4400, Kiorly Clinic :3010, Marketplace :4000, Pharmacy :3100, Lab :3200) from the sibling repos, then
 #   - e2e 01..49 (vitest, real HTTP between the services; mock providers)
 #   - 11-nurse-lab on its own throw-away stack (npm run test:nurse)
 #   - 30-security on the isolated production-mode stack (npm run test:security)
@@ -47,11 +47,11 @@ jobs:
           docker exec kx-e2e-pg pg_isready -U postgres
           psql -h 127.0.0.1 -p 5433 -U postgres -tAc "SHOW max_connections"
       - uses: actions/checkout@v7
-        with: { path: kiorex-v2 }
+        with: { path: kiorly-workspace }
       - name: check out the product repositories next to the workspace
         run: |
           set -euo pipefail
-          cd kiorex-v2
+          cd kiorly-workspace
           for r in kiorex-contracts kiorex-platform kiorex-account kiorly-pharmacy kiorly-lab; do
             git clone --depth 1 "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/$r.git" "$r"
           done
@@ -66,32 +66,32 @@ jobs:
       - name: install
         run: |
           set -euo pipefail
-          cd kiorex-v2
+          cd kiorly-workspace
           for r in kiorex-contracts kiorex-platform kiorex-account kiorly-pharmacy kiorly-lab clinics-management e2e; do (cd $r && npm ci); done
       - name: build, migrate, seed and start the five services
         run: |
-          cd kiorex-v2
+          cd kiorly-workspace
           e2e/scripts/up.sh --build --seed > up.log 2>&1 || { tail -n 80 up.log; exit 1; }
           scripts/seed-all.sh > seed.log 2>&1 || { tail -n 80 seed.log; exit 1; }
       - name: e2e 01..49
-        run: cd kiorex-v2/e2e && npx vitest run
+        run: cd kiorly-workspace/e2e && npx vitest run
       - name: 11-nurse-lab (own stack)
         # the isolated stacks (nurse, security) build the Clinic from a throw-away clone of its `main` branch, never from the checkout itself
-        run: cd kiorex-v2/e2e && scripts/clinic-clone.sh && npm run test:nurse
+        run: cd kiorly-workspace/e2e && scripts/clinic-clone.sh && npm run test:nurse
       - name: 30-security (isolated production-mode stack)
-        run: cd kiorex-v2/e2e && npm run test:security
+        run: cd kiorly-workspace/e2e && npm run test:security
       - name: booking widget against the real Passport popup
         run: |
-          cd kiorex-v2/kiorex-platform && npx playwright install --with-deps chromium
+          cd kiorly-workspace/kiorex-platform && npx playwright install --with-deps chromium
           cd .. && e2e/scripts/widget-real.sh --reporter=list
       - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: e2e-logs
           path: |
-            kiorex-v2/.e2e/logs
-            kiorex-v2/*.log
-            kiorex-v2/kiorex-platform/apps/widget/test-results
+            kiorly-workspace/.e2e/logs
+            kiorly-workspace/*.log
+            kiorly-workspace/kiorex-platform/apps/widget/test-results
           retention-days: 7
           include-hidden-files: true
 
@@ -118,11 +118,11 @@ jobs:
           docker exec kx-e2e-pg pg_isready -U postgres
           psql -h 127.0.0.1 -p 5433 -U postgres -tAc "SHOW max_connections"
       - uses: actions/checkout@v7
-        with: { path: kiorex-v2 }
+        with: { path: kiorly-workspace }
       - name: check out the product repositories next to the workspace
         run: |
           set -euo pipefail
-          cd kiorex-v2
+          cd kiorly-workspace
           for r in kiorex-contracts kiorex-platform kiorex-account kiorly-pharmacy kiorly-lab; do
             git clone --depth 1 "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/$r.git" "$r"
           done
@@ -137,17 +137,17 @@ jobs:
       - name: install
         run: |
           set -euo pipefail
-          cd kiorex-v2
+          cd kiorly-workspace
           for r in kiorex-contracts kiorex-platform kiorex-account kiorly-pharmacy kiorly-lab clinics-management e2e; do (cd $r && npm ci); done
       - name: build, migrate, seed and start the five services
         run: |
-          cd kiorex-v2
+          cd kiorly-workspace
           e2e/scripts/up.sh --build --seed > up.log 2>&1 || { tail -n 80 up.log; exit 1; }
           scripts/seed-all.sh > seed.log 2>&1 || { tail -n 80 seed.log; exit 1; }
       - name: suite ${{ matrix.suite }}
         run: |
           set -euo pipefail
-          cd kiorex-v2/e2e
+          cd kiorly-workspace/e2e
           case "${{ matrix.suite }}" in
             41-lab-orders)
               npm run test:lab-orders ;;
@@ -174,8 +174,8 @@ jobs:
         with:
           name: e2e-logs-${{ matrix.suite }}
           path: |
-            kiorex-v2/.e2e/logs
-            kiorex-v2/*.log
+            kiorly-workspace/.e2e/logs
+            kiorly-workspace/*.log
           retention-days: 7
           include-hidden-files: true
 
@@ -198,11 +198,11 @@ jobs:
           docker exec kx-e2e-pg pg_isready -U postgres
           psql -h 127.0.0.1 -p 5433 -U postgres -tAc "SHOW max_connections"
       - uses: actions/checkout@v7
-        with: { path: kiorex-v2 }
+        with: { path: kiorly-workspace }
       - name: check out the product repositories next to the workspace
         run: |
           set -euo pipefail
-          cd kiorex-v2
+          cd kiorly-workspace
           for r in kiorex-contracts kiorex-platform kiorex-account kiorly-pharmacy kiorly-lab; do
             git clone --depth 1 "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/$r.git" "$r"
           done
@@ -217,21 +217,21 @@ jobs:
       - name: install
         run: |
           set -euo pipefail
-          cd kiorex-v2
+          cd kiorly-workspace
           for r in kiorex-contracts kiorex-platform kiorex-account kiorly-pharmacy kiorly-lab clinics-management e2e; do (cd $r && npm ci); done
       - name: build, migrate, seed and start the five services
         run: |
-          cd kiorex-v2
+          cd kiorly-workspace
           e2e/scripts/up.sh --build --seed > up.log 2>&1 || { tail -n 80 up.log; exit 1; }
           scripts/seed-all.sh > seed.log 2>&1 || { tail -n 80 seed.log; exit 1; }
       - name: read-only load, 1 then 10 then 25 concurrent
-        run: cd kiorex-v2/e2e && npx tsx perf/read-load.ts 60 1,10,25
+        run: cd kiorly-workspace/e2e && npx tsx perf/read-load.ts 60 1,10,25
       - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: perf-read-load
           path: |
-            kiorex-v2/.e2e/perf
-            kiorex-v2/.e2e/logs
+            kiorly-workspace/.e2e/perf
+            kiorly-workspace/.e2e/logs
           retention-days: 30
           include-hidden-files: true

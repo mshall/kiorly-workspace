@@ -25,7 +25,7 @@ on:
         type: string
         default: ""
       workspace_ref:
-        description: "kiorex-workspace ref to run deploy scripts from"
+        description: "kiorly-workspace ref to run deploy scripts from"
         required: false
         type: string
         default: main
