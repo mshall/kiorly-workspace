@@ -1,6 +1,7 @@
 // Legacy-name inventory and regression gate for the Kiorly naming migration (Depth Master section 13).
 // Reads git-tracked files at HEAD of each sibling checkout with `git grep` (no working-tree noise, no node_modules), classifies every
 // occurrence of the retired name, and compares per-repository, per-class counts with the ceilings in ceilings.json (ceilings only shrink).
+// Migration history: apps/<app>/migrations/*.sql|ts that only add things is exempt like prisma/migrations (see D-2 below); everything else counts.
 // It never rewrites anything. Usage:
 //   node platform/naming/legacy-name-scan.mjs inventory <dir with checkouts> <out.json>     write the full inventory
 //   node platform/naming/legacy-name-scan.mjs check <dir with checkouts>                   exit 1 on a regression or an expired exception
@@ -17,6 +18,13 @@ export const CLASSES = ["package", "env", "header", "domain", "db", "flag-or-con
 const ESCAPED_RE = "[@A-Za-z0-9_./-]*([Kk][Ii][Oo][Rr][Ee]([\\\\]u0*78|[\\\\]x78|%78|&#x?0*(78|120);)|[Kk][Ii][Oo]['\"`] *[+.] *['\"`][Rr][Ee][Xx]|[Kk][Ii][Oo][Rr]['\"`] *[+.] *['\"`][Ee][Xx]|6[bB]696[fF]726578)[A-Za-z0-9_./-]*";
 // D-1 (founder, 18 Dec 2026): applied Prisma migration folders are immutable (checksum), the one permanent path exclusion; live objects rename by forward additive migrations
 const EXCLUDE = [":!*.tgz", ":!*.min.js", ":!*.map", ":!**/prisma/migrations/**"];
+// D-2 (coordinator decision, 21 Dec 2026, same immutability logic as D-1): a Kiorly product that keeps plain SQL/TS migrations directly in apps/<app>/migrations/
+// (Dental, Radiology) has applied history that cannot be edited either, and the additive rename migration must NAME the old columns. Narrowest rule: ONLY direct
+// children `apps/<app>/migrations/<file>.sql|.ts`, and ONLY while the file is additive (no DROP TABLE/COLUMN/INDEX/CONSTRAINT/TYPE/SCHEMA). A migration that drops
+// anything, a nested path, any other extension, a "migrations" folder anywhere else, and every non-migration file under the same app all still count.
+export const MIGRATION_HISTORY_RE = /^apps\/[^/]+\/migrations\/[^/]+\.(sql|ts)$/;
+export const isMigrationHistory = (path, dropsSomething = false) => MIGRATION_HISTORY_RE.test(path) && !dropsSomething;
+const DROP_RE = "drop[[:space:]]+(table|column|index|constraint|type|schema)";
 const TOKEN_RE = "[@A-Za-z0-9_./-]*[Kk][Ii][Oo][Rr][Ee][Xx][A-Za-z0-9_./-]*";
 
 // repo-ref = sibling folder/repository names (renamed only with the GitHub repo renames, a founder-approved infra step); doc = prose
@@ -56,12 +64,15 @@ export function scanRepo(dir, repo = ".") {
   try { out = git(dir, "grep", "-I", "-i", "-o", "-n", "-E", TOKEN_RE, ref, "--", ".", ...EXCLUDE); } catch (e) { if (e.status !== 1) throw e; }
   // escaped forms get their own report-only class "escaped" (counted by the zero gate; a hit nobody can find with a plain search is still a hit)
   try { esc = git(dir, "grep", "-I", "-i", "-o", "-n", "-E", ESCAPED_RE, ref, "--", ".", ...EXCLUDE); } catch (e) { if (e.status !== 1) throw e; }
+  // files of the migration-history glob that drop something are NOT exempt (they count like any other file)
+  let dropFiles = new Set();
+  try { dropFiles = new Set(git(dir, "grep", "-I", "-i", "-l", "-E", DROP_RE, ref, "--", ":(glob)apps/*/migrations/*.sql", ":(glob)apps/*/migrations/*.ts").split("\n").filter(Boolean).map((l) => l.replace(/^[^:]+:/, ""))); } catch (e) { if (e.status !== 1) throw e; }
   const classes = {}; const tokens = {}; const files = {};
   for (const line of `${out}\n\u0000${esc.split("\n").join("\n\u0000")}`.split("\n")) {
     if (!line) continue;
     const isEsc = line.startsWith("\u0000"); if (isEsc && line.length === 1) continue;
     const m = /^\u0000?[^:]+:(.+?):(\d+):(.*)$/.exec(line); if (!m) continue;
-    const [, path, , raw] = m; const token = raw.replace(/\\u0*78|\\x78|%78|&#x?0*(78|120);/gi, "x").replace(/['"`] *[+.] *['"`]/g, "").replace(/6b696f726578/i, "kiorex"); const cls = isEsc ? "escaped" : classify(path, token);
+    const [, path, , raw] = m; if (isMigrationHistory(path, dropFiles.has(path))) continue; const token = raw.replace(/\\u0*78|\\x78|%78|&#x?0*(78|120);/gi, "x").replace(/['"`] *[+.] *['"`]/g, "").replace(/6b696f726578/i, "kiorex"); const cls = isEsc ? "escaped" : classify(path, token);
     classes[cls] = (classes[cls] ?? 0) + 1;
     const k = `${cls}\t${token}`; tokens[k] = (tokens[k] ?? 0) + 1;
     (files[cls] ??= new Set()).add(path);

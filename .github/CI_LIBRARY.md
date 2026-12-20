@@ -9,7 +9,7 @@ Reusable pieces so every Kiorly repo has the same fast, compliant pipeline in a 
 | changes | `.github/actions/changes` | `code=false` only when every changed file is documentation; fail-safe `true` |
 | aggregate | `.github/actions/aggregate` | One always-running job = the required check; accepts skips only on docs-only changes |
 | flags-default-enabled | `.github/actions/flags-default-enabled` | Founder flag policy fitness check (new product flags enabled by default, owner, unique key) |
-| naming-gate | `.github/actions/naming-gate` | Retired brand word cannot rise above the repo ceiling (default 0) |
+| naming-gate | `.github/actions/naming-gate` | Retired brand word cannot rise above the repo ceiling (default 0). Applied migration history is the only path exemption: `prisma/migrations/**` (D-1) and additive `apps/<app>/migrations/<file>.sql\|ts` (D-2); see the header of `platform/naming/legacy-name-scan.mjs` |
 | kiorly-gitleaks | `.github/workflows/kiorly-gitleaks.yml` | Reusable gitleaks job (PR range or full history), pinned image, redacted |
 | repo template | `_templates/kiorly-repo-template` | Standard `ci.yml`, gitleaks config, PR template, AGENTS pointer, naming ceiling, `bootstrap.sh` |
 

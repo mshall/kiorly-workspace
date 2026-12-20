@@ -44,3 +44,39 @@ test("exceptions file is well formed and nothing is expired", () => {
   const problems = (evaluate({}) as string[]);
   assert.deepEqual(problems, []);
 });
+
+// D-2: migration history under apps/<app>/migrations is exempt ONLY as direct, additive .sql/.ts children (narrowest glob).
+// @ts-expect-error plain ESM script, no types
+import { isMigrationHistory } from "../naming/legacy-name-scan.mjs";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+
+test("D-2 glob: only apps/<app>/migrations/<file>.sql|ts that does not drop anything is history", () => {
+  assert.equal(isMigrationHistory("apps/dental-api/migrations/001_init.sql"), true);
+  assert.equal(isMigrationHistory("apps/api/migrations/020_x.ts"), true);
+  assert.equal(isMigrationHistory("apps/api/migrations/020_x.sql", true), false, "a migration that drops anything counts");
+  for (const p of ["apps/api/src/migrations/001.sql", "apps/api/migrations/sub/001.sql", "apps/api/migrations/001.txt", "apps/api/migrations/001.md", "docs/migrations/001.sql", "migrations/001.sql", "apps/api/db/migrations/001.sql", "apps/api/src/app.ts", "apps/api/migrations.sql"]) {
+    assert.equal(isMigrationHistory(p), false, p);
+  }
+});
+
+test("D-2 scan: migration history is exempt, every other file (same app, look-alike paths, dropping migrations, prisma excluded as before) still counts", () => {
+  const dir = mkdtempSync(join(tmpdir(), "kx-naming-"));
+  const old = ["kio", "rex"].join(""); // built at runtime so this test file itself holds no legacy token
+  const put = (p: string, body: string) => { mkdirSync(join(dir, p, ".."), { recursive: true }); writeFileSync(join(dir, p), body); };
+  put("apps/api/migrations/001_init.sql", `create table t (${old} text);\n`);            // exempt (history)
+  put("apps/api/migrations/002_up.ts", `export const q = "alter table t add ${old}_ref text";\n`); // exempt (history)
+  put("apps/api/migrations/003_drop.sql", `alter table t drop column ${old}_ref; -- ${old}\n`);    // counts (drops)
+  put("apps/api/src/service.ts", `const x = "${old}_ref";\n`);                            // counts (non-migration, same app)
+  put("apps/api/src/migrations/004.sql", `-- ${old}\n`);                                  // counts (outside the glob)
+  put("apps/api/migrations/sub/005.sql", `-- ${old}\n`);                                  // counts (nested)
+  put("apps/api/migrations/006.txt", `${old}\n`);                                         // counts (extension)
+  put("apps/api/prisma/migrations/1/migration.sql", `-- ${old}\n`);                       // still excluded (D-1)
+  const g = (...a: string[]) => execFileSync("git", ["-C", dir, ...a], { stdio: "ignore" });
+  g("init", "-q"); g("add", "-A"); g("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "x");
+  const r = scanRepo(dir, "t");
+  const total = Object.values(r.classes as Record<string, number>).reduce((a, b) => a + b, 0);
+  // 003_drop (2 tokens on one line: the column and the comment), service.ts (1), src/migrations (1), sub (1), .txt (1)
+  assert.equal(total, 6, JSON.stringify(r.classes));
+});
