@@ -1,4 +1,4 @@
-// External-provider layer (ports, runtime, fixture adapters), extracted from kiorex-platform (ADR-100). Framework-free: HTTP, byte-stream and HTTP/2 transports, the
+// External-provider layer (ports, runtime, fixture adapters), extracted from kiorly-platform (ADR-100). Framework-free: HTTP, byte-stream and HTTP/2 transports, the
 // idempotency/audit/replay/OTP stores and the clock are INJECTED; the host supplies real transports and stores. Every adapter is FIXTURE_TESTED, never verified against a real provider.
 export * from "./provider-types.ts";
 export * from "./provider-runtime.ts";

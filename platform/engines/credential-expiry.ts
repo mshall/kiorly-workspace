@@ -1,5 +1,5 @@
 // S12 credential-expiry rule: whether a staff member's licences and certificates allow an act (sign a radiology report, dispense, practise a visit) on a date,
-// and which expiry alerts are due. Shapes follow @kiorly/contracts 1.56.0 types/credential.schema.json; Passport (kiorex-account) carries the credential claim.
+// and which expiry alerts are due. Shapes follow @kiorly/contracts 1.56.0 types/credential.schema.json; Passport (kiorly-account) carries the credential claim.
 // Blocking is a SAFETY control, never a flag (ADR-025): only the alerts sit behind `<vertical>.credential_alerts`. Fail-safe: an unverified, suspended,
 // revoked or expired credential, or a missing one, never grants a right. Verification is recorded by a person, never inferred here.
 import { addDays, assertIsoDate, compareDates, daysBetween } from "./day-math.ts";

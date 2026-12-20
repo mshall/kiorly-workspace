@@ -21,14 +21,14 @@ describe('maps family (FIXTURE_TESTED)', () => {
     expect(a.ft.last().url).toContain('components=country%3AEG');
   });
   it('nominatim: sends the User-Agent, empty array = not found, junk body = BAD_RESPONSE', async () => {
-    const ok = build(fam.vendors.nominatim, { baseUrl: 'https://nominatim.example.test', userAgent: 'KiorexTest/1.0 (ops)' }, [{ url: '/search', reply: { json: [{ lat: '30.0444', lon: '31.2357', addresstype: 'suburb' }] } }]);
-    expect(await geo(ok.adapter)).toMatchObject({ found: true, accuracy: 'DISTRICT' }); expect(ok.ft.last().headers['user-agent']).toBe('KiorexTest/1.0 (ops)');
-    expect(await geo(build(fam.vendors.nominatim, { baseUrl: 'https://n.test', userAgent: 'KiorexTest/1.0' }, [{ url: '/search', reply: { json: [] } }]).adapter)).toEqual({ found: false });
-    await expect(geo(build(fam.vendors.nominatim, { baseUrl: 'https://n.test', userAgent: 'KiorexTest/1.0' }, [{ url: '/search', reply: { json: { error: 'x' } } }]).adapter)).rejects.toMatchObject({ code: 'BAD_RESPONSE' });
+    const ok = build(fam.vendors.nominatim, { baseUrl: 'https://nominatim.example.test', userAgent: 'KiorlyTest/1.0 (ops)' }, [{ url: '/search', reply: { json: [{ lat: '30.0444', lon: '31.2357', addresstype: 'suburb' }] } }]);
+    expect(await geo(ok.adapter)).toMatchObject({ found: true, accuracy: 'DISTRICT' }); expect(ok.ft.last().headers['user-agent']).toBe('KiorlyTest/1.0 (ops)');
+    expect(await geo(build(fam.vendors.nominatim, { baseUrl: 'https://n.test', userAgent: 'KiorlyTest/1.0' }, [{ url: '/search', reply: { json: [] } }]).adapter)).toEqual({ found: false });
+    await expect(geo(build(fam.vendors.nominatim, { baseUrl: 'https://n.test', userAgent: 'KiorlyTest/1.0' }, [{ url: '/search', reply: { json: { error: 'x' } } }]).adapter)).rejects.toMatchObject({ code: 'BAD_RESPONSE' });
   });
   it('health reports ok and failures by code', async () => {
-    expect(await build(fam.vendors.nominatim, { baseUrl: 'https://n.test', userAgent: 'KiorexTest/1.0' }, [{ url: '/search', reply: { json: [{ lat: '30.04', lon: '31.2' }] } }]).adapter.health()).toEqual({ ok: true, code: undefined });
-    expect(await build(fam.vendors.nominatim, { baseUrl: 'https://n.test', userAgent: 'KiorexTest/1.0' }, [{ url: '/search', reply: { status: 401 } }]).adapter.health()).toEqual({ ok: false, code: 'UNAUTHORIZED' });
+    expect(await build(fam.vendors.nominatim, { baseUrl: 'https://n.test', userAgent: 'KiorlyTest/1.0' }, [{ url: '/search', reply: { json: [{ lat: '30.04', lon: '31.2' }] } }]).adapter.health()).toEqual({ ok: true, code: undefined });
+    expect(await build(fam.vendors.nominatim, { baseUrl: 'https://n.test', userAgent: 'KiorlyTest/1.0' }, [{ url: '/search', reply: { status: 401 } }]).adapter.health()).toEqual({ ok: false, code: 'UNAUTHORIZED' });
   });
   it('fixture: deterministic table plus declines, timeouts, flaky, malformed, never reported as live', async () => {
     const rt = fakeRuntime(); const a = fam.fixture.build({ mode: 'simulated' } as never);

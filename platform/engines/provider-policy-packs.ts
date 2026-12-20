@@ -146,7 +146,7 @@ function mergeRow<T extends { verticals?: VerticalKind[] }>(prev: T | undefined,
   return next;
 }
 
-/** Loader for the JSON form (kiorex-contracts `policy-packs/provider-onboarding/<CC>.json`, schema owned by close-platform): `{ layers: PolicyLayer[] }`. */
+/** Loader for the JSON form (kiorly-contracts `policy-packs/provider-onboarding/<CC>.json`, schema owned by close-platform): `{ layers: PolicyLayer[] }`. */
 export function loadPolicyPackJson(json: unknown, into: PolicyPackRegistry = new PolicyPackRegistry()): PolicyPackRegistry {
   const j = json as { layers?: unknown };
   if (!j || typeof j !== "object" || !Array.isArray(j.layers)) bad("INVALID_LAYER", "a policy pack file is { layers: [...] }");
@@ -157,18 +157,18 @@ export function loadPolicyPackJson(json: unknown, into: PolicyPackRegistry = new
 // ─────────────────────────────── Egypt (first market) ───────────────────────────────
 const NCR: RegulatoryReview = "NEEDS_COUNSEL_REVIEW";
 const ENTITY_TYPES: OrganizationType[] = ["SINGLE_BRANCH", "MULTI_BRANCH", "MULTI_VERTICAL", "ENTERPRISE_GROUP", "HOSPITAL", "FRANCHISE"];
-const approved = (version: string, reason: string, reviewNote: string): LayerMeta => ({ version, effectiveFrom: "2026-12-04", status: "APPROVED", approvedBy: ["kiorex-ops-maker", "kiorex-ops-checker"], approvedAt: "2026-12-04T00:00:00Z", changeReason: reason, regulatoryReview: NCR, reviewNote });
+const approved = (version: string, reason: string, reviewNote: string): LayerMeta => ({ version, effectiveFrom: "2026-12-04", status: "APPROVED", approvedBy: ["kiorly-ops-maker", "kiorly-ops-checker"], approvedAt: "2026-12-04T00:00:00Z", changeReason: reason, regulatoryReview: NCR, reviewNote });
 const NOTE = "Regulator mapping drafted from public sources; counsel and regulatory review pending (verification report N-5). Not legal advice.";
 /** Egypt layers. Each health profession has its own syndicate (N-5): medical, dental, nursing, physiotherapy and pharmacists. */
 export const EGYPT_POLICY_LAYERS: readonly PolicyLayer[] = Object.freeze([
   { scope: { country: "EG" }, meta: approved("1.1.0", "Egypt launch pack moved to versioned layers; separate syndicates per profession (N-5)", NOTE), patch: {
-    supports: { verticals: ["CLINIC", "NURSE", "PHYSIO", "PHARMACY", "LAB", "RADIOLOGY", "DENTAL"], organizationTypes: ["INDEPENDENT_PROFESSIONAL", ...ENTITY_TYPES, "DEPARTMENT"], operatingModes: ["KIORLY_STANDALONE", "KIOREX_MARKETPLACE", "COMBINED"] },
+    supports: { verticals: ["CLINIC", "NURSE", "PHYSIO", "PHARMACY", "LAB", "RADIOLOGY", "DENTAL"], organizationTypes: ["INDEPENDENT_PROFESSIONAL", ...ENTITY_TYPES, "DEPARTMENT"], operatingModes: ["KIORLY_STANDALONE", "KIORLY_MARKETPLACE", "COMBINED"] },
     documents: { add: [
       { key: "national_id", kind: "NATIONAL_ID", required: true },
       { key: "commercial_registration", kind: "COMMERCIAL_REGISTRATION", required: true, organizationTypes: ENTITY_TYPES },
       { key: "tax_registration_card", kind: "TAX_REGISTRATION", required: true, organizationTypes: ENTITY_TYPES, evidence: "DOCUMENT_ONLY" },
       { key: "facility_licence", kind: "FACILITY_LICENCE", required: true, organizationTypes: [...ENTITY_TYPES, "DEPARTMENT"] },
-      { key: "bank_proof", kind: "BANK_OWNERSHIP", required: true, operatingModes: ["KIOREX_MARKETPLACE", "COMBINED"] },
+      { key: "bank_proof", kind: "BANK_OWNERSHIP", required: true, operatingModes: ["KIORLY_MARKETPLACE", "COMBINED"] },
     ] },
     credentials: { add: [
       { key: "commercial_registry_entry", kind: "COMMERCIAL_REGISTRATION", required: true, registry: "COMMERCIAL_REGISTRY", organizationTypes: ENTITY_TYPES, evidence: ["commercial_registration"], review: NCR },

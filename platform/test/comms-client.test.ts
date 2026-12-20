@@ -31,7 +31,7 @@ test("signing is byte-identical to @kiorly/contracts signControlPlaneRequest and
   const mine = signCommsRequest({ productKey: "pk", secret: "s3cret", method: "post", path: "/api/v1/comms/v1/requests?x=1", body, timestamp: NOW, nonce: "n-0123456789abcdef" });
   const theirs = signControlPlaneRequest({ productKey: "pk", productSecret: "s3cret", method: "POST", path: "/api/v1/comms/v1/requests", body, timestamp: NOW, nonce: "n-0123456789abcdef" });
   assert.equal(mine["X-Kiorly-Signature"], theirs.signature);
-  assert.equal(mine["X-Kiorex-Product-Key"], "pk");
+  assert.equal(mine["X-Kiorly-Product-Key"], "pk");
   assert.ok(!Object.values(mine).includes("s3cret"));
   assert.equal(verifyControlPlaneRequest({ headers: mine, method: "POST", path: "/api/v1/comms/v1/requests", body, secret: "s3cret", now: NOW }).ok, true);
   assert.equal(verifyControlPlaneRequest({ headers: mine, method: "POST", path: "/api/v1/comms/v1/requests", body: body.replace("10:30", "11:30"), secret: "s3cret", now: NOW }).ok, false);
@@ -95,7 +95,7 @@ test("circuit breaker: opens after consecutive failures, short-circuits without 
   assert.equal(c4.breaker.snapshot().state, "CLOSED");
 });
 
-test("standalone: with Kiorex down the product keeps queueing, keeps every row with jittered backoff, and delivers each exactly once when the hub returns", async () => {
+test("standalone: with Kiorly down the product keeps queueing, keeps every row with jittered backoff, and delivers each exactly once when the hub returns", async () => {
   const clock = { t: NOW }; const store = new MemoryCommsOutbox(); let hubUp = false; const received: string[] = [];
   let downCalls = 0;
   const http: CommsHttp = async (r) => { if (!hubUp) { downCalls++; throw new Error("ECONNREFUSED"); } const k = JSON.parse(r.body!).idempotencyKey; const dup = received.includes(k); received.push(k); return ok(`cm_${k}`, dup ? "DUPLICATE" : "ACCEPTED"); };

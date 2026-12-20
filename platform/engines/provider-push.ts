@@ -59,5 +59,5 @@ const apns: AdapterDef<PushPort> = {
 
 export const pushFamily: FamilyDef<PushPort> = {
   family: 'push', channel: 'push', label: 'Push notifications', fixture, vendors: { fcm, expo, apns }, readOnly: ['health'],
-  probe: (p) => p.send({ idempotencyKey: `probe-${Date.now()}`, token: 'probe-token', title: 'Kiorex test', body: 'Provider probe' }),
+  probe: (p) => p.send({ idempotencyKey: `probe-${Date.now()}`, token: 'probe-token', title: 'Kiorly test', body: 'Provider probe' }),
 };
