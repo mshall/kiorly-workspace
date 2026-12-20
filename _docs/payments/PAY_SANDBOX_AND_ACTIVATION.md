@@ -38,7 +38,7 @@ The catalogue of purposes is `kiorex-platform/apps/api/src/pay/psp-config.ts` `P
 | Bank IPN | `bank-ipn-webhook-secret` | `BANK_IPN_WEBHOOK_SECRET` |
 | Card gateway (neutral) | `cardgw-api-key`, `cardgw-webhook-secret` | `CARDGW_API_KEY`, `CARDGW_WEBHOOK_SECRET` |
 | Stripe | `stripe-secret-key`, `stripe-webhook-secret` | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` |
-| Kiorex Pay HTTP | `kiorexpay-api-key`, `kiorexpay-webhook-secret` | `KIOREXPAY_API_KEY`, `KIOREXPAY_WEBHOOK_SECRET` |
+| Kiorex Pay HTTP | `kiorlypay-api-key`, `kiorlypay-webhook-secret` | `KIORLYPAY_API_KEY`, `KIORLYPAY_WEBHOOK_SECRET` |
 | All | `payment-fingerprint-pepper`, `pay-link-secret` | `PAYMENT_FINGERPRINT_PEPPER`, `PAY_LINK_SECRET` |
 | Kashier (orchestration adapter) | per-account `secretRefs` in the control plane | `KASHIER_MERCHANT_ID`, `KASHIER_PAYMENT_API_KEY`, `KASHIER_SECRET_KEY` (+ `KASHIER_WEBHOOK_URL`, `KASHIER_REDIRECT_URL`) |
 
