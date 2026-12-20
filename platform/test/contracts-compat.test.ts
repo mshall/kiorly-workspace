@@ -25,6 +25,23 @@ function baseTag(): string | null {
 const BASE = baseTag();
 const skip = BASE ? false : "kiorex-contracts or its release tags are not available (CI clones it with tags)";
 
+const PKG_VERSION: string = JSON.parse(readFileSync(join(REPO, "package.json"), "utf8")).version;
+/** A deliberate major break is approved by a version-pinned record (platform/compat/approved-breaking/contracts-<version>.json):
+ *  exact entries only, the previous-release tag must match, and every entry must still occur (a stale record fails). Nothing else is allowlisted. */
+function approvedBreaks(kind: "openapi" | "events"): string[] {
+  const p = join(WORKSPACE, "platform", "compat", "approved-breaking", `contracts-${PKG_VERSION}.json`);
+  if (!existsSync(p)) return [];
+  const r = JSON.parse(readFileSync(p, "utf8"));
+  return r.package === "@kiorly/contracts" && r.version === PKG_VERSION && r.from === BASE ? (r.breaks?.[kind] ?? []) : [];
+}
+function assertOnlyApproved(out: string[], kind: "openapi" | "events"): void {
+  const approved = approvedBreaks(kind);
+  const unapproved = out.filter((x) => !approved.includes(x));
+  assert.deepEqual(unapproved, [], `breaking changes against ${BASE} not in an approved-breaking record`);
+  const stale = approved.filter((x) => !out.includes(x));
+  assert.deepEqual(stale, [], `approved-breaking record contracts-${PKG_VERSION}.json lists breaks that no longer occur - review and update the record`);
+}
+
 const atBase = (rel: string): any | null => { try { return JSON.parse(git("show", `${BASE}:${rel}`)); } catch { return null; } };
 const now = (rel: string): any | null => (existsSync(join(REPO, rel)) ? JSON.parse(readFileSync(join(REPO, rel), "utf8")) : null);
 const listAtBase = (dir: string) => { try { return git("ls-tree", "--name-only", `${BASE}:${dir}`).split("\n").filter(Boolean); } catch { return []; } };
@@ -60,7 +77,7 @@ test(`OpenAPI specs are backward compatible with the previous release`, { skip }
     }
     for (const [n, s] of Object.entries<any>(a.components?.schemas ?? {})) schemaBreaks(`${f}#${n}`, s, b.components?.schemas?.[n], out);
   }
-  assert.deepEqual(out, [], `breaking changes against ${BASE}`);
+  assertOnlyApproved(out, "openapi");
 });
 
 test(`event schemas are backward compatible with the previous release`, { skip }, () => {
@@ -72,7 +89,7 @@ test(`event schemas are backward compatible with the previous release`, { skip }
   }
   const ia = atBase("events/index.json"); const ib = now("events/index.json");
   if (ia && ib) { const types = new Set(ib.events.map((e: any) => e.type)); for (const e of ia.events) if (!types.has(e.type)) out.push(`index: event type ${e.type} removed`); }
-  assert.deepEqual(out, [], `breaking changes against ${BASE}`);
+  assertOnlyApproved(out, "events");
 });
 
 test("the gate itself detects a removal, a type change and a newly required property", () => {
