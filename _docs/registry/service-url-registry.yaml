@@ -533,8 +533,8 @@ oidc_clients:
 native_clients:
   - id: kiorly-mobile
     bundle_id: com.kiorly.app
-    schemes: [kiorly]
-    redirect_paths: ["kiorly://auth/callback"]
+    schemes: [kiorly-patient]
+    redirect_paths: ["kiorly-patient://auth/callback"]
   - id: kiorly
     bundle_id: com.kiorly.business
     schemes: [kiorly]
