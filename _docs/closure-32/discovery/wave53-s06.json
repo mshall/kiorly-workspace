@@ -1,0 +1,212 @@
+{
+  "section": "S06",
+  "worker": "W373",
+  "sectionTitle": "PHARMACY AND HARDWARE",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S06-R002",
+      "gap": "Pharmacy origin/main 2eb16269 is code-identical to merged 9dbad573 (diff is .github/workflows/ci.yml only). POS still has one live cart (`apps/web/src/pages/Pos.tsx:36` `cart` state) and serial park/resume via `apps/api/src/modules/pos/held-carts.service.ts` (resume closes the held record; max 30 held); no two simultaneous live baskets or switch-preserves-lines/customer/totals test. Marketplace V6-F provider-site pharmacy adapter (7ccf0528, PR #413) is a separate storefront/testkit flow, not pharmacy POS baskets."
+    },
+    {
+      "id": "S06-R004",
+      "gap": "No POS/customer inventory reservation with expiry. Dispensing reserves `StockLot.qtyReserved` via ledger RESERVE/RELEASE_RESERVATION and releases only on cancel/re-pick/complete (`apps/api/src/modules/dispensing/dispensing.service.ts:192-196,320-336`); no TTL/expiry sweep restores stock availability. The WP5 expiry in `dispensing/entitlement/entitlement.core.ts:6-10,98-115` is explicitly an ENTITLEMENT reservation (prescription remaining quantity), not an inventory hold, and never changes `StockLot.qtyReserved`/ATP. Marketplace V6-F testkit reservations have `expiresAt: null` (`pharmacy-site.testkit.ts:64-65`) and the real backend's releaseReservation is a no-op (reservation lives in the pharmacy system). No new pharmacy code."
+    },
+    {
+      "id": "S06-R007",
+      "gap": "`Pos.tsx:59` `add()` still silently increments an existing line on a second scan (`qty: x.qty + 1`); no duplicate-scan window, accept-second-unit/undo recovery choice or decision audit. Pharmacy main unchanged from 9dbad573 (only ci.yml differs at 2eb16269); no new test/flow."
+    },
+    {
+      "id": "S06-R008",
+      "gap": "No persisted PENDING sale. Mock mode `sales.service.ts:201-242` calls the PSP and either appends CAPTURED or throws 402 `PAYMENT_DECLINED`; the sale is persisted COMPLETED with CAPTURED payments. The real Kiorly Pay till path (`providers/kiorly-pay.ts`, flag `pharmacy.kiorly_pay` OFF) waits KIORLY_PAY_TILL_WAIT_MS, and when not final in time cancels the intent, marks it ABANDONED and DECLINES the sale with `PAYMENT_PENDING` (test `apps/api/test/kiorly-pay.e2e.test.ts:131-148` asserts 402, cancel call, ABANDONED mirror and a late signed success refunded in full once) — a compensating decline/refund, not a pending sale resolved later. PayLink PENDING is a separate customer pay-link; marketplace V6-F PENDING/reconcile is provider-site online payment, not pharmacy POS."
+    },
+    {
+      "id": "S06-R012",
+      "gap": "`apps/api/src/modules/pos/shifts.service.ts:66-92` computes expected/counted/variance and stores `Shift.variance`/`varianceAlerted` (`schema.prisma` Shift model) but there is no variance-reason field and close accepts only `countedCash`. Owner visibility remains the threshold WhatsApp alert (only when `ownerPhone` set) plus cash-close report; no reason capture, no new code/test."
+    },
+    {
+      "id": "S06-R013",
+      "gap": "Offline-safe actions remain hard-coded: `Pos.tsx:92` refuses non-CASH/CUSTOMER_CREDIT tenders when the network fails, and `sales.service.ts:217,232,236` throws `OFFLINE_METHOD_NOT_SUPPORTED` for other tenders; no explicit configurable per-action offline-safe policy/flag, no listed allowed-action set, no policy fixture. New clinic/marketplace merges since wave 47 (LKG flag cache/circuit breakers 10bfc278, launch gates f74f36e5, V6 provider-site adapters) add no pharmacy offline-action policy. Pharmacy code unchanged at 2eb16269."
+    },
+    {
+      "id": "S06-R015",
+      "gap": "POS displays only `queuedCount` / a `Sync (N)` button (`Pos.tsx:138,164`); there is no per-item list of unsynced operations with per-item state. `sync()` calls `removeQueued` for every returned result after any `/pos/sync` response (including CONFLICT), and conflicts are shown only in a separate manager modal (`pos.sync/conflicts`) with reason/actions, not an unsynced queue view that keeps items until confirmed. No per-item state test; pharmacy code unchanged."
+    },
+    {
+      "id": "S06-R018",
+      "gap": "`StockMovement` still persists only lotId/branchId/qtyDelta/type/reason/reasonCode/ref/performedBy/occurredAt (`schema.prisma` StockMovement) with no drugId or unit-cost snapshot; product and cost come from the current `StockLot` relation. `GET /inventory/movements` accepts branchId/type/reasonCode/from/to/q but no lotId filter (`inventory-suite.controller.ts:64-70`, `inventory-analytics.service.ts:73-79`), so the per-batch ledger is not directly queryable; no new code at 2eb16269 (code identical to 9dbad573)."
+    },
+    {
+      "id": "S06-R020",
+      "gap": "FEFO works when no `lotId` is supplied and `lot-guard.node.test.ts`/`pos.e2e.test.ts` verify pick order, but an explicit `lotId` in `CartLineDto` (`pos.controller.ts:28`; `sales.service.ts:81-85`) bypasses FEFO with no authorised-override record or audit, so the 'unless an explicit authorized override is recorded' clause is unmet. Partial only; pharmacy code unchanged at 2eb16269."
+    },
+    {
+      "id": "S06-R022",
+      "gap": "No bonus/free-goods field or flow: `receiving.service.ts` accepts only quantity/unitCost/lot/expiry per line and `GoodsReceiptLine`/`StockLot` schema has no free/bonus quantity; no bonus cost allocation or test. Pharmacy code unchanged from 9dbad573; marketplace V6-F pharmacy storefront adds none."
+    },
+    {
+      "id": "S06-R023",
+      "gap": "Rebates remain only a quote-comparison input (`apps/api/src/modules/profit-center/profit-center.core.ts:17-19,55-56` `rebatePct` counted only when `rebateConfirmed`; profit-center node tests only). No supplier rebate record, earned/accrued reporting, period reconciliation or treatment that keeps historical purchase costs; pharmacy code unchanged."
+    },
+    {
+      "id": "S06-R024",
+      "gap": "Supplier returns do post `RETURN_CREDIT` to `SupplierLedgerEntry` and decrement the supplier balance/aging at return time (`inventory.service.ts:183-195`), but a supplier credit note itself is not posted: `purchasing.service.ts:66-84 recordCreditNote` only stores `creditNoteNo/Date/Amount` on the SupplierReturn and reports `creditDifference` for a person to settle. `SupplierReturn` links to supplier+lot only (no direct purchase/PO link), and no new test/code exists at 2eb16269."
+    },
+    {
+      "id": "S06-R025",
+      "gap": "`StockLot` has no consignment owner/flag field; `reports.service.ts:68-75 stockValuation` sums all `qtyOnHand * unitCost` regardless of ownership, and there is no owner-liability settlement flow or test. Pharmacy code unchanged from 9dbad573."
+    },
+    {
+      "id": "S06-R027",
+      "gap": "`StockLot.qtyReserved` still has no expiry/TTL path: stock is reserved/released only through dispensing create/cancel/re-pick/complete (`dispensing.service.ts:192-196,320-336`), and the WP5 entitlement expiry explicitly is NOT inventory reservation (`dispensing/entitlement/entitlement.core.ts:6-10`). Marketplace V6-F testkit reservation exposes `expiresAt: null` (`pharmacy-site.testkit.ts:64-65`) and its real backend delegates to pharmacy (`releaseReservation` no-op, `marketplace-pharmacy-backend.ts:126-127`). Pharmacy code unchanged at 2eb16269."
+    },
+    {
+      "id": "S06-R029",
+      "gap": "No dedicated expiry-return workflow/endpoint/UI with expired-lot eligibility, batch selection or expiry credit/refund document. The generic `POST /inventory/returns-to-supplier` (`inventory.service.ts:183-195`) posts SupplierReturn + RETURN_TO_SUPPLIER + RETURN_CREDIT and decrements stock for any lot with a supplier, but tests only use a near-expiry (non-expired) lot with reason text (`inventory.e2e.test.ts:86`, `purchasing-finance.e2e.test.ts:109`); no expired-stock return test or expiry flow; pharmacy code unchanged."
+    },
+    {
+      "id": "S06-R030",
+      "gap": "Recall (`apps/api/src/modules/suppliers/recall/recall.service.ts enter`) marks matching lots RECALLED across branches in one transaction, blocks sell/dispense, writes `lot.recall_block`/`recall.enter` audit and optionally sends the owner a WhatsApp notice. It identifies no affected sales/customers, creates no follow-up tasks/notifications to them and has no such test; pharmacy code unchanged at 2eb16269."
+    },
+    {
+      "id": "S06-R032",
+      "gap": "`GoodsReceiptLine`/`StockLot` still carry purchase `unitCost` only (`receiving.service.ts:114-156`; schema has no freight/duty/fee or landed-cost field); no attributable freight/duties/fees are allocated on receipt and no landed-cost code/test exists. D-11 approval adds no implementation; pharmacy code unchanged."
+    },
+    {
+      "id": "S06-R033",
+      "gap": "Valuation/COGS still uses per-lot `StockLot.unitCost` (valuation query, sale lines and margin report 'Cost = unit cost of the lot sold'); there is no weighted-average field or calculation and no hand-calculation fixture (pharmacy grep for weightedAverage/weighted_avg returns none). D-11 approval is decision-only; pharmacy code unchanged."
+    },
+    {
+      "id": "S06-R034",
+      "gap": "`apps/api/src/modules/reports/reports.service.ts:68-75 stockValuation` is still a current-time product-level `SUM(qtyOnHand * unitCost)` query (retail price resolved at `now()`) with no stated as-of point, no per-batch or per-branch breakdown (only optional branch filter), no reconciliation to the inventory ledger and no numeric valuation assertion; pharmacy code unchanged."
+    },
+    {
+      "id": "S06-R035",
+      "gap": "The `dead-stock` report (`reports-extra.ts:100-107`) derives its window from the report period (7-365 days) and defines DEAD via `inventory-analytics.service.ts` movers as no net sale in that window; the intelligence metric `dead_stock_cost` (`intelligence/metrics.service.ts:80-87`) hard-codes a 90-day `since` with `deadStockRows` drill-down but no stored/configurable age threshold, and the dead-stock report shows the period note, not a configured threshold/config source. Reports/inventory-suite/fi-integrity tests only assert rows/counts for those fixed windows; pharmacy code unchanged."
+    },
+    {
+      "id": "S06-R037",
+      "gap": "No supplier-comparison view built from receipts. `POST /profit-center/compare-quotes` is a stateless RFQ quote comparator (`profit-center.core.ts compareQuotes`), and `reports-extra.ts cost-variance` lists receipt lines with supplier/qty/unit cost/PO/prev cost only (no per-product supplier comparison computing differences across suppliers). Pharmacy code unchanged from 9dbad573."
+    },
+    {
+      "id": "S06-R040",
+      "gap": "`apps/api/src/modules/inventory/counts.service.ts start()` snapshots `qtyExpected` at count start and `approve()` posts COUNT_VARIANCE = qtyCounted - that stale snapshot with no reconciliation of movements during an open count; no during-trading count test or adjustment of expected stock. Pharmacy code unchanged."
+    },
+    {
+      "id": "S06-R042",
+      "gap": "No shrinkage view classifying unexplained loss (count variance, write-off/expiry, classified loss) with value and reconciliation to adjustments. Only `reports-extra.ts stock-adjustments` lists ADJUSTMENT/EXPIRY_WRITE_OFF/RECALL_WRITE_OFF/COUNT_VARIANCE/RETURN_TO_SUPPLIER movements with value at current lot cost; no shrinkage report/endpoint/test. Pharmacy code unchanged."
+    },
+    {
+      "id": "S06-R045",
+      "gap": "Return (`pos.service.ts returnItems`) restocks the exact original `line.lotId` and refunds at net unit price, but there is no COGS posting or reversal at the original sale cost (sales post no cost ledger; valuation uses current lot.unitCost) and no weighted-average costing. No fixture asserts a numeric COGS reversal at original cost; pharmacy code unchanged at 2eb16269."
+    },
+    {
+      "id": "S06-R046",
+      "gap": "`apps/api/test/e26-stock-concurrency.e2e.test.ts` still runs 8 parallel sales of 1 unit against a lot of 5 (5 succeed, 3 refused), not two simultaneous checkouts of the last unit; refused `INSUFFICIENT_STOCK` throws before any `StockMovement`/audit write (`stock-ledger.service.ts post`, `sales.service.ts checkout`), so both attempts are not audited. Marketplace V6-F 'last item' tests (`pharmacy-site.unit.spec.ts:327-363`) are sequential in-memory testkit scenarios for the provider-site adapter, not pharmacy POS concurrency or attempt audit; pharmacy code unchanged."
+    },
+    {
+      "id": "S06-R049",
+      "gap": "No interrupted/crash/restart in-transit transfer scenario. `apps/api/src/modules/inventory/transfers.service.ts` allows dispatch REQUESTED->IN_TRANSIT and receive IN_TRANSIT->RECEIVED, but cancel is only from REQUESTED; there is no resume/reverse/reconciliation path for a stale IN_TRANSIT transfer and no such test. Pharmacy code unchanged at 2eb16269."
+    },
+    {
+      "id": "S06-R050",
+      "gap": "No mid-shift cashier handover/change flow or reconciliation test: `shifts.service.ts` allows one OPEN shift per branch (DB trigger), close takes only countedCash and a new shift must be opened; sales carry per-sale `soldBy` and shifts openedBy/closedBy only. No handover route/code/test; pharmacy code unchanged."
+    },
+    {
+      "id": "S06-R051",
+      "gap": "No reprint audit action/marker and no dedicated test that charge count stays one after reprint. `GET /pos/sales/:id/receipt` and `.html` (`pos.controller.ts:153-157`) are read-only by inspection; only emailed receipts audit `sale.receipt_sent` (`paylinks.service.ts:182`); the pos-suite receipt test only renders 80mm/A4 AR/EN. Marketplace V6-F `printReceipt` counter (`pharmacy-site.testkit.ts:184-185`) is an in-memory testkit for provider-site receipts, not POS reprint and not audit-marked; pharmacy code unchanged."
+    },
+    {
+      "id": "S06-R052",
+      "gap": "Pharmacy still has no device/adapter compatibility registry keyed on OS/model/driver/SDK/firmware (no firmware/printer/device-registry files or endpoints in kiorly-pharmacy origin/main 2eb16269; grep for firmware=0). Marketplace qualification `DeviceModel` stores manufacturer/model/free-text firmware only; clinic `apps/api/src/ops-depth/pos-device-picker.core.ts` evaluates a caller-supplied snapshot and `_docs/enterprise-launch-v2/08F_POS_HARDWARE_BLOCKED.md` says physical device lab BLOCKED and 'hardware certified' FORBIDDEN. No registry contract or evidence levels; no new code since wave 47."
+    },
+    {
+      "id": "S06-R053",
+      "gap": "No OS dimension/table/endpoint, supported-OS values or unsupported-OS rejection in pharmacy. Clinic `pos-device-picker.core.ts` DeviceKind/DeviceHealth carries no OS field or matching; marketplace DeviceModel has no compatibility matcher; pharmacy code unchanged at 2eb16269."
+    },
+    {
+      "id": "S06-R054",
+      "gap": "No pharmacy device-model compatibility registry or matching. Marketplace qualification `DeviceModel` rows have no compatibility matcher and are provider qualification, not pharmacy hardware; clinic picker takes `vendorModel` as free text without a registry match. D-10 approval adds no code; unchanged."
+    },
+    {
+      "id": "S06-R055",
+      "gap": "No driver/version-range data, version matcher or out-of-range rejection in pharmacy; clinic pos-device-picker has no driver dimension and takes a gateway device snapshot; D-10 adds no driver dimension; pharmacy code unchanged."
+    },
+    {
+      "id": "S06-R056",
+      "gap": "No SDK/version compatibility data or matcher used to decide supported status in pharmacy; clinic picker `capabilities` are capability tokens (e.g. PRINT_RECEIPT/SALE), not SDK version matching; pharmacy code unchanged."
+    },
+    {
+      "id": "S06-R057",
+      "gap": "No firmware-range matching/rejection in pharmacy (grep firmware=0). Marketplace qualification `DeviceModel` stores a free-text firmware string with a unique constraint only (`schema.prisma:6884-6899`, qualification.service.ts), not a firmware-range matcher; unchanged."
+    },
+    {
+      "id": "S06-R058",
+      "gap": "Pharmacy still has only browser print (`apps/web/src/lib/print.ts` / `Pos.tsx` printHtml) and server HTML/A4 receipts; no approved-adapter registry/selection or fail-closed unapproved-adapter refusal/report. Clinic `ops-depth` terminal dispatch guard authorises a caller-supplied device snapshot for clinic shifts (`ops-depth-terminal-dispatch.service.ts`), not pharmacy device adapters; pharmacy code unchanged."
+    },
+    {
+      "id": "S06-R059",
+      "gap": "No paired local bridge, explicit pairing or device/action/branch-scoped bridge credential in pharmacy (no bridge/pairing code or endpoint). Clinic ops-depth picker/terminal dispatch is an authorization guard over a gateway-supplied snapshot with no bridge; pharmacy code unchanged at 2eb16269."
+    },
+    {
+      "id": "S06-R060",
+      "gap": "Pharmacy printer settings remain a manual free-text tenant-level list (`apps/web/src/pages/settings/SettingsMore.tsx:62-87` `ReceiptTab` name/kind rows) with no discovered-device picker or per-device connected/offline/unsupported status. Clinic `pos-device-picker.core.ts listSelectable` + `POST /ops-depth/fixtures/pos-devices` evaluate a caller-supplied snapshot only (no discovery, no pharmacy UI, pre-existing since d99d0e54/d841a13e); unchanged since wave 47."
+    },
+    {
+      "id": "S06-R061",
+      "gap": "Printers/receipt settings remain tenant-level only (`settings.receipt`, `settings.printers` saved via SaveSettings in `SettingsMore.tsx:63-87`) with no branch-scoped default device storage or no-silent-fallback test. Clinic picker `defaultByCashier` is a per-cashier kind default inside a supplied snapshot, not a persisted branch default; unchanged."
+    },
+    {
+      "id": "S06-R062",
+      "gap": "No device connection/session object or reconnect action in pharmacy. Clinic `DeviceHealth` states include CONNECTED/PAIRED/REMEMBERED/OFFLINE/BUSY/INCOMPATIBLE/SIMULATED but define no reconnect operation and are not wired to pharmacy; pharmacy code unchanged."
+    },
+    {
+      "id": "S06-R063",
+      "gap": "No device test-print action in pharmacy; only a static Settings receipt preview (`SettingsMore.tsx:89`) and the browser print window after a sale (`Pos.tsx` printHtml). No labelled test receipt, success/failure timestamp or never-recorded-as-sale test; pharmacy code unchanged."
+    },
+    {
+      "id": "S06-R064",
+      "gap": "No device connection-check or diagnostic endpoint in pharmacy. Clinic terminal-dispatch authorisation (`POST /ops-depth/pos/terminal-dispatch/authorize`) is a payment dispatch guard, not a reachability check with diagnostic detail/timestamp and has no business-side-effect test for a device connection check; pharmacy code unchanged."
+    },
+    {
+      "id": "S06-R065",
+      "gap": "Receipt templates remain tenant-level settings only: header/footer/logoText/showVat/showLicence and paper 80mm|a4 (`SettingsMore.tsx:63-79`), not selectable per branch/device, and no template-change immutability test. Thermal 80mm/A4 rendering (`receipt-template.ts`) unchanged; no new work at 2eb16269."
+    },
+    {
+      "id": "S06-R066",
+      "gap": "No pharmacy device diagnostics surface/endpoint (device status, last error, compatibility match, bridge status, redacted logs). Clinic ops-depth terminal-dispatch audit records dispatch decisions, not a device diagnostics view; marketplace wallet diagnostics cover patient wallet shares, not pharmacy devices; pharmacy code unchanged."
+    },
+    {
+      "id": "S06-R067",
+      "gap": "No pharmacy device print job/queue/failure state or documented/tested safe fallback (queue/retry/alternate path) that preserves the sale exactly once and prevents double charging. Browser print remains an after-sale window (`Pos.tsx` printHtml) with no failure/queue state; pharmacy code unchanged."
+    },
+    {
+      "id": "S06-R068",
+      "gap": "No pharmacy device discovery or registry-match concept, so no explicit not-discovered/unsupported UI state and no registry-gated supported claim. Clinic `pos-device-picker.core.ts` filters INCOMPATIBLE and returns explicit codes (NO_DEVICE/DEVICE_INCOMPATIBLE/SIMULATION_FORBIDDEN) on a supplied snapshot, but it is not wired to pharmacy and has no registry; unchanged."
+    },
+    {
+      "id": "S06-R069",
+      "gap": "No pharmacy device/adapter support records exposing simulated/hardware-tested/certified evidence levels. Clinic `DeviceHealth.SIMULATED` plus 08F doc ('simulator must never be reported as hardware proof'; hardware lab BLOCKED, certified FORBIDDEN) is a pre-existing clinic runtime-health guard with no evidence-level record; marketplace qualification `DEVICE_LEVELS = FIXTURE|REAL_DEVICE|CERTIFIED` (`qualification-core.ts`) qualifies provider devices, not pharmacy device support; pharmacy code unchanged at 2eb16269."
+    },
+    {
+      "id": "S06-R070",
+      "gap": "Pharmacy receipts remain 80mm thermal (`receipt-template.ts:51` `@page{size:80mm auto}` body width 74mm) or A4, and Settings paper options are only 80mm|a4 (`SettingsMore.tsx:77`); no 58mm option or printable-width fixture. Workspace `platform/engines/thermal-width.ts` (58/80mm column helper, last changed 0644975a on 16 Dec) is not imported by pharmacy; pharmacy code unchanged at 2eb16269."
+    },
+    {
+      "id": "S06-R071",
+      "gap": "Arabic receipts set `dir=\"rtl\"` and align amounts left (`receipt-template.ts:48-55`), and tests assert HTML only (`receipt-template.node.test.ts`, `receipt-template-fr-es.node.test.ts`, `pos-suite.e2e.test.ts` checks `dir=\"rtl\"`/Arabic labels); there is no printer-supported RTL output verification (hardware/printable-width fixture) and no clipped/reversed-text check. Pharmacy code unchanged at 2eb16269."
+    },
+    {
+      "id": "S06-R072",
+      "gap": "Browser-print only: no print-job state, printer connection, unplug-mid-print scenario or print-failure recovery state in pharmacy; no test proves the sale stays committed exactly once while showing print-failure and allowing reprint/queue without a second charge. Marketplace V6-F 'print retry' is a testkit receipt counter for provider-site receipts, not POS printing; pharmacy code unchanged."
+    },
+    {
+      "id": "S06-R073",
+      "gap": "No card-terminal uncertain-response reconciliation to a pending payment/capture: mock PSP returns CAPTURED or 402 `PAYMENT_DECLINED` synchronously (`sales.service.ts:238-240`). The real Kiorly Pay till (`psp.adapter.ts:26-89`) waits then cancels/declines with `PAYMENT_PENDING`, marks the intent ABANDONED and refunds a late signed success in full (`kiorly-pay-events.service.ts:117-119`; test `kiorly-pay.e2e.test.ts:131-148`), not a persisted pending payment resolved to exactly one capture by provider reference. Clinic `ops-depth/terminal-retry-guard.core.ts` is a pure clinic core not imported by pharmacy; pharmacy code unchanged at 2eb16269."
+    },
+    {
+      "id": "S06-R075",
+      "gap": "`apps/api/test/dashboard-sales-trend-cairo-day.e2e.test.ts` still derives every fixture from `marketDay(new Date())`/today's Cairo boundary only and never spans a DST transition; `reports-sales-day.node.test.ts` checks the SQL string and the `marketDay()` helper across a 2027 DST boundary, but no seeded transaction fixture spans Cairo midnight and a DST change asserting old/new chart day counts and sums against UTC source transactions. Pharmacy code unchanged at 2eb16269."
+    }
+  ]
+}
