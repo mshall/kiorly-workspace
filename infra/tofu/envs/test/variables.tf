@@ -176,3 +176,26 @@ variable "api_host_aliases" {
   default     = {}
   description = "Additional canonical API hosts (registry id => backend api service id). See modules/stack."
 }
+
+variable "directory_rewrite_file" {
+  type        = string
+  default     = ""
+  description = "Set when running from a git worktree: file in the sibling repo (single source)."
+}
+variable "spa_rewrite_file" {
+  type        = string
+  default     = ""
+  description = "Set when running from a git worktree: file in the sibling repo (single source)."
+}
+
+variable "retired_services" {
+  type        = list(string)
+  default     = []
+  description = "Services whose legacy host is decommissioned: still valid as backend ids (api_host_aliases values, api_service header), but no distribution, DNS record or bucket is managed for them."
+}
+
+variable "extra_ci_site_buckets" {
+  type        = list(string)
+  default     = []
+  description = "Site buckets outside this stack that the CI role may still sync to (for example the retired site buckets until the deploy workflow stops using them, and the Kiorly marketplace bucket)."
+}

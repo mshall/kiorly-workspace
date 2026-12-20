@@ -8,7 +8,7 @@ resource "huaweicloud_obs_bucket" "site" {
   storage_class = "STANDARD"
   versioning    = true
   force_destroy = false
-  tags          = merge(var.tags, { Service = each.key })
+  tags          = merge(var.tags, { Service = replace(each.key, "kiorex", "kiorly") })
   website {
     index_document = "index.html"
     error_document = "index.html"

@@ -126,5 +126,5 @@ resource "aws_cloudfront_distribution" "this" {
     minimum_protocol_version       = local.custom ? "TLSv1.2_2021" : null
   }
 
-  tags = merge(var.tags, { Name = "${var.name_prefix}-${each.key}", Service = each.key })
+  tags = merge(var.tags, { Name = "${var.name_prefix}-${each.key}", Service = replace(each.key, "kiorex", "kiorly") })
 }
