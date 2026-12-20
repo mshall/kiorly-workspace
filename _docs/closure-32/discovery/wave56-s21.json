@@ -1,0 +1,132 @@
+{
+  "section": "S21",
+  "worker": "W386",
+  "sectionTitle": "REGIONAL PORTABILITY",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S21-R001",
+      "gap": "No versioned regional deployment contract artifact for Egypt/UAE/Saudi and no check that fails on an undefined or mismatched contract version: workspace infra/tofu is unchanged since wave48 (2c6734a4..e37b1809 touches no infra/tofu file); clinic platform/data-cells.json is unchanged (version 1, frankfurt + cairo prepared-not-deployed, only marketProductionBinding.EG); clinic provider-site TLS/EDGE matrix PR #336 is an unversioned edge/TLS slice with UAE not built and Saudi not decided; the new workspace Huawei readiness package is open unmerged PR #390 (head e09e492a)."
+    },
+    {
+      "id": "S21-R003",
+      "gap": "Workspace infra/tofu/envs is unchanged since wave48: envs/test is applied/deployed on AWS, Huawei envs/prod still carries REPLACE_AFTER_REGION_VERIFICATION / REPLACE_RDS_FLAVOR / empty origin_allow_cidrs, so no Huawei Cairo environment renders a plan and no plan output is linked. The only new Huawei IaC is unmerged workspace PR #390 (envs/prod-huawei-split + modules/huawei_split, mock-provider only); clinic demo env PR #365 (b95d12ec) is an additional Frankfurt AWS Test stack, not Huawei Cairo."
+    },
+    {
+      "id": "S21-R004",
+      "gap": "Secrets stay per environment (test/pilot/prod prefixes), not per region; no IaC/repository check asserts no shared cross-region secret references (scenario J J2/J4/J6 only check neutral/pinned refs and identical aws/huawei interfaces); Huawei secret store never provisioned; no regional contract; the Huawei split modules/CSMS in workspace PR #390 are unmerged and mock-only."
+    },
+    {
+      "id": "S21-R005",
+      "gap": "No regional contract and no IaC check/test showing no cross-market shared database connection. Marketplace PR #421 8cc80bbc (Docs/DATA_SEPARATION_PLAN.md, apps/api/scripts/data-split.mjs) splits into three service databases (MARKETPLACE/PROVIDER/PLATFORM) with D1-D6 checks, but by service zone, not by market/region; clinic data-cells/residency tests are unchanged (one live EG cell, cairo prepared-not-deployed, only tenant/market binding assertions); Huawei rds_split is unmerged PR #390."
+    },
+    {
+      "id": "S21-R006",
+      "gap": "Keys remain per-environment KMS/DEW; no encryption test shows a record encrypted under one region key cannot be decrypted with another region key; Huawei keys are validated only and never applied; no regional contract; the new Huawei key/DEW config in workspace PR #390 is unmerged."
+    },
+    {
+      "id": "S21-R007",
+      "gap": "Backups share the AWS account/region with the primary and no separate per-region backup destinations are applied; no restore drill restores only from a target-region backup (kx-restore-drill is same-host scratch, cairo prepared-not-deployed); workspace commits since wave48 add only DS-1 separation drill specifications (BLOCKED, no evidence artifacts), not regional backups; clinic launch-gates G17 backup-restore/fault drills are NOT_RUN."
+    },
+    {
+      "id": "S21-R008",
+      "gap": "Retention is still per-environment tfvars knobs (test 7/30, prod 14/90 snapshot/backup) plus clinic per-market/record-type retention with disposal disabled. Closest new merged artefact: clinic D-15 data-use matrix f6e28791 (Docs/D15_DATA_USE_MATRIX.md, matrix 2026-12-19.1) declares proposed retention per data category M1-M16, but every row is PENDING_COUNSEL_DPO_APPROVAL with approvedMonths null and decideRetention returns RETAIN; not per regional data store and no automated enforcement of approved periods."
+    },
+    {
+      "id": "S21-R010",
+      "gap": "No regional dashboard and no synthetic check appearing on one with an alert route; monitoring_alarms is unchanged (AWS host/backup/CDN/DB alarms, payment_alarms AWS-only, Huawei SMN + one CES CPU alarm, budget manual) and Huawei modules validate only; clinic provider-site-edge adds only an AWS ACM-expiry alarm; Huawei audit_logging/LTS is unmerged workspace PR #390."
+    },
+    {
+      "id": "S21-R011",
+      "gap": "No cost report attributes spend to each region/market: EnvTag is env-level and not activated in Billing and COSTS.md is modeled; marketplace FinOps cost engine/cost-lines/cost-records and the provider cost engine (#380) have no region/market dimension (tags product+environment, live ingestion BLOCKED_EXTERNAL, cost lines default market EG, Huawei Cairo ELB price UNKNOWN=0); no new marketplace cost or region allocation code since 31b3c9e6."
+    },
+    {
+      "id": "S21-R012",
+      "gap": "No documented drill shows Egyptian core operations continue when foreign control-plane access is removed and no observed maximum tolerable outage/fallback is stated; ENVIRONMENTS.md section 10 is unchanged with no second-region failover and prod Huawei is plan-only; clinic LKG flag-cache control-plane-down unit test (10bfc278) is offline flags only, not Egyptian core operations, and states no tolerable outage; clinic launch-gates G17 NOT_RUN and G18 BLOCKED; workspace PR #390 is unmerged and prepare-only."
+    },
+    {
+      "id": "S21-R013",
+      "gap": "No inventory enumerates every external dependency with its offline/degraded behaviour and no check fails on an unlisted runtime dependency; the payment register D01-D34, adapter catalogue and S20 F1-F12 are partial; clinic LKG doc lists Clinic-to-marketplace runtime calls with timeout/class/protection but omits other external dependencies and has no unlisted-dependency check; new marketplace provider-site adapters add none."
+    },
+    {
+      "id": "S21-R014",
+      "gap": "No synthetic remote-control-outage simulation records degraded behaviour, user impact, duration and recovery with evidence. Closest new merged test: clinic ff-lkg-cache.node.test.ts 'control-plane-down drill' (10bfc278) is offline stubbed-fetch/Prisma flags only (cache serves, 24 h staleness bound, recovery) and explicitly not run against live marketplace/kx-test; workspace DS-1 G12 control-center outage drill is BLOCKED with no evidence artifact; clinic launch-gates G17 NOT_RUN."
+    },
+    {
+      "id": "S21-R015",
+      "gap": "No DNS-failure simulation records fallback/cached behaviour and recovery steps with no data loss; ENVIRONMENTS.md section 10 zone-recreation plan and clinic TLS/edge DNS-failover paragraph are design only; no new merged DNS drill since wave48."
+    },
+    {
+      "id": "S21-R016",
+      "gap": "No simulation makes messaging unavailable and shows core tasks still complete with bounded retry/queue and honest status; messaging providers remain launch-locked OFF; workspace DS-1 G11 event chaos/queue interruption drill is a BLOCKED specification only; clinic launch-gates G10/G17 NOT_RUN."
+    },
+    {
+      "id": "S21-R017",
+      "gap": "No simulated delayed configuration sync shows stale configuration detected/blocked and convergence measured. Closest new merged test: clinic ff-lkg-cache.node.test.ts (10bfc278) simulates control-plane down and asserts cache state STALE/EXPIRED, launch-locked OFF beyond 24 h and recovery to FRESH, but there is no delayed-sync scenario, no convergence measurement, flags only and offline; marketplace D-37 flag hierarchy is deterministic evaluation; workspace DS-1 G12 is BLOCKED."
+    },
+    {
+      "id": "S21-R018",
+      "gap": "Cross-border/residency denials still return/throw without an audit record and no negative test attempts cross-market failover or protected-record read showing denial plus audit; clinic D-15 wires only the acquisition-invite purpose gate (403 EXTERNAL_APPROVAL_PENDING) and D-51 export field authorization; marketplace data-split D2 checks no cross-database FK between service databases, not cross-market failover; D-47 record-share default-deny and R11-02 market-scoped reports are adjacent authorization controls only."
+    },
+    {
+      "id": "S21-R019",
+      "gap": "No merged AWS TEST vs Huawei Cairo gap-matrix deliverable with dated evidence source, verified/unverified status and owner for compute; S21 baseline section 2.3 is observation only; clinic TLS/edge per-region table and v4-d geography model are narrow models; the open unmerged workspace PR #390 (head e09e492a, _docs/huawei-readiness/01_GAP_ANALYSIS.md) contains a Huawei service map with compute statuses but is not merged and cannot count."
+    },
+    {
+      "id": "S21-R020",
+      "gap": "No merged gap-matrix deliverable (dated source, verified/unverified status, owner) for identity; baseline observation only; D-43 Keycloak is not implemented in clinic/marketplace main and remains founder direction; Huawei identity plan-only; open workspace PR #390 includes Huawei readiness notes but is unmerged."
+    },
+    {
+      "id": "S21-R021",
+      "gap": "No merged gap-matrix deliverable with owner/dated status for managed DB; baseline observation only; Huawei RDS is plan-only with REPLACE_RDS_FLAVOR/REPLACE_AFTER_REGION_VERIFICATION, never applied; D-41 is policy direction only; open workspace PR #390 rds_split is unmerged mock-provider plan-only."
+    },
+    {
+      "id": "S21-R022",
+      "gap": "No merged gap-matrix deliverable for storage; baseline observation only; Huawei OBS/CDN/imaging/backup modules are never applied; clinic provider-site-edge is AWS CloudFront/ACM only; open workspace PR #390 is unmerged."
+    },
+    {
+      "id": "S21-R023",
+      "gap": "No merged AWS TEST vs Huawei Cairo gap-matrix deliverable for networking with per-row owner, dated evidence and verified/unverified status; baseline observation only; clinic TLS_EDGE_CONTRACT.md section 4 matrix is a provider-site edge/TLS slice (AWS TEST built/tested, Huawei Cairo contract only, UAE not built, Saudi undecided, no owner column, nothing applied); open workspace PR #390 elb_edge is unmerged."
+    },
+    {
+      "id": "S21-R024",
+      "gap": "No merged gap-matrix deliverable for queues; baseline observation only; no external broker/queue module exists on either cloud (single platform-jobs container replica 1); workspace DS-1 G11 queue-interruption drill is BLOCKED; open workspace PR #390 notes the current outbox/inbox shape but is unmerged."
+    },
+    {
+      "id": "S21-R025",
+      "gap": "No merged gap-matrix deliverable for observability with the required fields; baseline observation only; Huawei remains SMN + one CES CPU alarm, payment_alarms AWS-only, no AOM/CTS verification; clinic provider-site-edge adds only an AWS ACM-expiry alarm; open workspace PR #390 audit_logging/LTS is unmerged."
+    },
+    {
+      "id": "S21-R026",
+      "gap": "No merged gap-matrix deliverable for recovery with the required fields; baseline observation only; Huawei EVS/CBR/OBS plan-only with no restore or cross-region copy and RPO/RTO unapproved; D-40 DR objectives are planning-only; actual Huawei restore unverified; clinic launch-gates G17 backup/restore NOT_RUN; open workspace PR #390 is unmerged."
+    },
+    {
+      "id": "S21-R028",
+      "gap": "No validation run in the allowlisted authorized AWS TEST environment naming TEST account, region and run ID; scenario J is local wire-level fakes only; clinic launch-gates manifest (f74f36e5) shows G17 NOT_RUN, G18 BLOCKED with no integrated candidate, G06-G13 separation drills BLOCKED, and no portable-interface TEST run; provider-site adapters remain flag OFF."
+    },
+    {
+      "id": "S21-R029",
+      "gap": "No plan-only outputs (e.g. Terraform plan) for target regions produced or linked in evidence; workspace infra/tofu is unchanged; only tfvars/modules exist, Huawei placeholders deliberately prevent a plan, tofu validate is not a plan; clinic provider-site-edge mock-provider tofu test is not a regional plan; open workspace PR #390 prod-huawei-split plan.tftest.hcl mock-provider test is unmerged."
+    },
+    {
+      "id": "S21-R030",
+      "gap": "No cloud audit or plan evidence confirms zero live resources were created while producing plan-only regional configurations (which do not exist as merged plan outputs); AWS kx-test already holds resources provisioned from 27 Nov and no audit-trail artefact is linked; open workspace PR #390 is prepare-only in claim but unmerged."
+    },
+    {
+      "id": "S21-R031",
+      "gap": "No merged gap-matrix deliverable marks actual Huawei restore unverified; the discovery baseline is observation only, no dated Huawei restore evidence exists; clinic launch-gates G17 NOT_RUN and G18 BLOCKED; open workspace PR #390 is unmerged."
+    },
+    {
+      "id": "S21-R032",
+      "gap": "No merged gap-matrix deliverable marking provider approval unverified; PAY_EXTERNAL_DEPENDENCIES.md D24 is a payments dependency register only and no provider/Huawei approval evidence exists; open workspace PR #390 is unmerged."
+    },
+    {
+      "id": "S21-R033",
+      "gap": "No merged gap-matrix deliverable marking Saudi selection unverified; baseline only; clinic TLS/edge per-region table and v4-d geography model still record Saudi as not decided/undecided (hosting is a label) with no dated selection evidence; open workspace PR #390 is unmerged."
+    },
+    {
+      "id": "S21-R034",
+      "gap": "No merged gap-matrix deliverable marking local compliance decisions unverified; founder/counsel verification is still open in infra/tofu/README.md, envs/prod/terraform.tfvars and clinic data-cells legalGate; D-41 policy direction, clinic v4-d geography docs and D-15 matrix pending statuses are planning/UNVERIFIED notes, not the gap matrix; open workspace PR #390 is unmerged."
+    }
+  ]
+}
