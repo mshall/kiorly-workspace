@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { kiorly, kiorex, staffLogin, q, waitFor, sleep } from '../../src/clients.js';
 import { tokens, providerBySpecialty, pickSlot, hold, confirm, type Provider } from '../../src/fixtures.js';
 import { kiorlyMarketplace } from '../../src/hmac.js';
-import { KIOREX_API, MKT, MKT_KEY, MKT_SECRET, WEBHOOK_SECRET } from '../../src/env.js';
+import { KIORLY_API, MKT, MKT_KEY, MKT_SECRET, WEBHOOK_SECRET } from '../../src/env.js';
 import { XP, clinicEvent, count, rad, radToken, signed } from '../../src/xp.js';
 
 /**
@@ -35,8 +35,8 @@ describe.skipIf(!XP)('xp-07 failure injection: malformed, stale, replayed, outag
     expect((await clinicEvent('APPOINTMENT_CONFIRMED', 'Appointment', `apt_xp_${tag}`, {}, `xp_wrong_${tag}`, { secret: 'not-the-secret-0000000000' })).status).toBe(401);
     const raw = JSON.stringify({ eventId: `xp_t_${tag}`, type: 'APPOINTMENT_CONFIRMED', aggregateType: 'Appointment', aggregateId: 'a', target: 'KIOREX', occurredAt: new Date().toISOString(), data: {} });
     const h = signed(WEBHOOK_SECRET, raw, 'APPOINTMENT_CONFIRMED', `xp_t_${tag}`);
-    expect((await fetch(`${KIOREX_API}/webhooks/kiorly`, { method: 'POST', headers: h, body: raw.replace('"data":{}', '"data":{"x":1}') })).status).toBe(401);
-    expect((await fetch(`${KIOREX_API}/webhooks/kiorly`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: raw })).status).toBe(401);
+    expect((await fetch(`${KIORLY_API}/webhooks/kiorly`, { method: 'POST', headers: h, body: raw.replace('"data":{}', '"data":{"x":1}') })).status).toBe(401);
+    expect((await fetch(`${KIORLY_API}/webhooks/kiorly`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: raw })).status).toBe(401);
     expect(await count('kiorex_platform', `select 1 from "WebhookReceipt"`)).toBe(before);
   });
 

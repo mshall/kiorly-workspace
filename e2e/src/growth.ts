@@ -1,5 +1,5 @@
 import { createHash, createHmac, randomBytes, randomInt } from 'node:crypto';
-import { WEBHOOK_SECRET, KIOREX, KIOREX_API } from './env.js';
+import { WEBHOOK_SECRET, KIOREX, KIORLY_API } from './env.js';
 import { kiorex, q, staffLogin, kiorly, opsLogin, waitFor } from './clients.js';
 import { loginWithPhone } from './passport.js';
 import { resetOtpLimits } from './db.js';
@@ -69,7 +69,7 @@ export function signedHeaders(method: string, fullPath: string, secret = WEBHOOK
   const sig = createHmac('sha256', secret).update(`${ts}\n${nonce}\n${method.toUpperCase()}\n${fullPath}\n${sha}`).digest('base64url');
   return { 'x-kiorly-client-key': key, 'x-kiorly-timestamp': ts, 'x-kiorly-nonce': nonce, 'x-kiorly-signature': sig };
 }
-export { staffLogin, KIOREX_API };
+export { staffLogin, KIORLY_API };
 
 // ---- GRW-P1-M fixtures shared by 27 and 28 ----
 export const KXDEV_ADMIN = { id: 'e2e_growth_admin', email: 'e2e.growth.admin@kiorly.dev', slug: 'e2e-kxdev-zamalek' };

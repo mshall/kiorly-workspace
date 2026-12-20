@@ -7,7 +7,7 @@ import { pharmacy, pharmacyStaff, lab, labStaff } from '../src/verticals.js';
 
 /**
  * LG-COM-19 / LG-COM-20 chain on the REAL services (private stack, mock providers): a commission claim whose tender is a CASH_TRANSFER (InstaPay at the clinic, cash-type for netting but its own kind)
- * -> the Kiorex settlement statement of the organisation (ops route) -> the SAME figures on the signed partner route that Pharmacy and Lab call (KIOREX_MODE=real) -> their statement screens' API.
+ * -> the Kiorex settlement statement of the organisation (ops route) -> the SAME figures on the signed partner route that Pharmacy and Lab call (KIORLY_MODE=real) -> their statement screens' API.
  * The claim is raised for the demo Pharmacy and Lab registrations (org ref = PartnerRegistration id) through the Clinic-signed charge events, exactly as a charge would arrive; all amounts are TEST placeholders
  * and the rows are removed again (claim, charge events), so the dev stack's books are unchanged.
  */

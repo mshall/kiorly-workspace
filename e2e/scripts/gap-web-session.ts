@@ -1,7 +1,7 @@
 /**
  * Mints what a REAL-STACK Playwright run needs against the private stack (`gap-stack.sh`): a real Passport access token of a fresh patient (OTP login against the shared dev IdP, read only) written as the
  * oidc-client-ts session JSON, and the DEV-ONLY gate rows of the launch-locked flags the pages need ('DEV-TEST-FIXTURE-NOT-A-REAL-GATE', recorded on the PRIVATE Kiorex database only; `--release` removes
- * them again). Never run against the shared stack. Usage (from e2e/): E2E_KIOREX_URL=http://localhost:4139 npx tsx scripts/gap-web-session.ts [--release] > session.json
+ * them again). Never run against the shared stack. Usage (from e2e/): E2E_KIORLY_URL=http://localhost:4139 npx tsx scripts/gap-web-session.ts [--release] > session.json
  */
 import { randomInt } from 'node:crypto';
 import { loginWithPhone } from '../src/passport.js';
@@ -10,7 +10,7 @@ import { recordDevGate, releaseDevGate, setFlag } from '../src/verticals.js';
 import { resetOtpLimits } from '../src/db.js';
 
 const FLAGS = ['growth.rewards', 'growth.patient_referral', 'growth.loyalty', 'growth.corporate'];
-if (!(process.env.E2E_KIOREX_URL ?? '').includes(':4139')) throw new Error('refusing to run: E2E_KIOREX_URL is not the private stack (:4139)');
+if (!(process.env.E2E_KIORLY_URL ?? '').includes(':4139')) throw new Error('refusing to run: E2E_KIORLY_URL is not the private stack (:4139)');
 const ops = (await opsLogin()).accessToken;
 if (process.argv.includes('--release')) { for (const k of FLAGS) await releaseDevGate(ops, k).catch(() => undefined); process.exit(0); }
 for (const k of FLAGS) { await setFlag(ops, k, 'ON').catch(() => undefined); await recordDevGate(ops, k); }

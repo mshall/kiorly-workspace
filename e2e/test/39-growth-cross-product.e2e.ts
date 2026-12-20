@@ -11,7 +11,7 @@ import { WEBHOOK_SECRET } from '../src/env.js';
  * The Clinic is played by the signed webhook (as 04-pharmacy.e2e.ts does; the Clinic itself is covered by 03-booking-golden), the clinic booking and its decision are written to the lane's own database.
  * The launch-locked package flag gets the DEV-ONLY gate evidence for this database and loses it again in afterAll. Nothing here is a real approval.
  */
-const STACK = !!process.env.E2E_FULL_STACK || process.env.E2E_KIOREX_URL?.includes(':4103');
+const STACK = !!process.env.E2E_FULL_STACK || process.env.E2E_KIORLY_URL?.includes(':4103');
 const d = STACK ? describe : describe.skip; // never runs against the shared stack (it does not carry this lane's build)
 const sha = (s: string) => createHash('sha256').update(s).digest('hex');
 d('39. Cross-product journeys: clinic visit to Pharmacy and Lab on the real private stack', () => {

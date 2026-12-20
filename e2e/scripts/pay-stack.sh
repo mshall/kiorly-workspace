@@ -3,11 +3,11 @@
 # (kiorex-v2-pay/kiorex-platform, branch pay-ready), builds that worktree's API into dist-pay and boots it on :4393. Passport :4400 is shared (read-only use). No Clinic, Pharmacy or Lab is started and nothing on
 # the shared stack (:3010 :4000 :4400 :3100 :3200) or on :3000 :5173 :5175 is stopped or written.
 #   scripts/pay-stack.sh up | down
-# Run:  E2E_KIOREX_URL=http://localhost:4393 E2E_DB_MAP=kiorex_platform=pay_kiorex_platform npx vitest run test/38-market-zy.e2e.ts
+# Run:  E2E_KIORLY_URL=http://localhost:4393 E2E_DB_MAP=kiorex_platform=pay_kiorex_platform npx vitest run test/38-market-zy.e2e.ts
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"; LOGS="$ROOT/.e2e/logs"; PIDS="$ROOT/.e2e/pids"; mkdir -p "$LOGS" "$PIDS"
 export PATH="/Users/postgres/bin:$PATH" PGPASSWORD=postgres
-PSQL="psql -q -h 127.0.0.1 -p 5433 -U postgres"; TAG=pay; KPORT=${KIOREX_PORT:-4398}; WT="${WT:-$ROOT/../kiorex-v2-pay/kiorex-platform}"; DBN=${TAG}_kiorex_platform
+PSQL="psql -q -h 127.0.0.1 -p 5433 -U postgres"; TAG=pay; KPORT=${KIORLY_PORT:-4398}; WT="${WT:-$ROOT/../kiorex-v2-pay/kiorex-platform}"; DBN=${TAG}_kiorex_platform
 DB() { echo "postgresql://postgres:postgres@127.0.0.1:5433/$1?schema=public"; }
 case "${1:-}" in
   up)

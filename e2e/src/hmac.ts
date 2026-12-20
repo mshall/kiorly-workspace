@@ -1,5 +1,5 @@
 import { createHash, createHmac, randomUUID } from 'node:crypto';
-import { MKT, KIORLY, MKT_KEY, MKT_SECRET, KIOREX_API } from './env.js';
+import { MKT, KIORLY, MKT_KEY, MKT_SECRET, KIORLY_API } from './env.js';
 
 const sha = (b?: string) => createHash('sha256').update(b ?? '').digest('hex');
 
@@ -43,7 +43,7 @@ export async function kiorexWebhook(secret: string, path: string, envelope: Reco
   const raw = JSON.stringify(envelope);
   const ts = String(Math.floor(Date.now() / 1000));
   const sig = `sha256=${createHmac('sha256', secret).update(`${ts}.${raw}`).digest('hex')}`;
-  const res = await fetch(`${KIOREX_API}${path}`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-kiorly-timestamp': ts, 'x-kiorly-signature': sig, 'x-kiorly-event': String(envelope.type), 'x-kiorly-event-id': String(envelope.eventId), ...headers }, body: raw });
+  const res = await fetch(`${KIORLY_API}${path}`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-kiorly-timestamp': ts, 'x-kiorly-signature': sig, 'x-kiorly-event': String(envelope.type), 'x-kiorly-event-id': String(envelope.eventId), ...headers }, body: raw });
   const text = await res.text();
   let json: any; try { json = JSON.parse(text); } catch { json = text; }
   return { status: res.status, body: json };

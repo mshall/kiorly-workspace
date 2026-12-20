@@ -1,8 +1,8 @@
 export const PASSPORT = process.env.E2E_PASSPORT_URL ?? 'http://localhost:4400';
 export const KIORLY = process.env.E2E_KIORLY_URL ?? 'http://localhost:3010';
-export const KIOREX = process.env.E2E_KIOREX_URL ?? 'http://localhost:4000';
+export const KIOREX = process.env.E2E_KIORLY_URL ?? 'http://localhost:4000';
 export const KIORLY_API = `${KIORLY}/api/v1`;
-export const KIOREX_API = `${KIOREX}/api/v1`;
+export const KIORLY_API = `${KIOREX}/api/v1`;
 export const MKT = `${KIORLY}/marketplace/v1`;
 /** E2E_SEC_STACK=1 points every DB helper at the throw-away sec_* clones (scripts/sec-stack.sh) used by the destructive security suite. */
 /** E2E_DB_MAP="kiorex_platform=my_clone,kiorly=other" points single helpers at private clones (a lane running its own API instance); it wins over the sec_ prefix. */

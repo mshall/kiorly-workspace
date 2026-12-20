@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { createHmac, randomUUID } from 'node:crypto';
-import { KIOREX_API, KIORLY_API, WEBHOOK_SECRET, FLAGS_SECRET, PHARMACY, LAB, PH_PARTNER, LAB_PARTNER, MKT } from '../src/env.js';
+import { KIORLY_API, KIORLY_API, WEBHOOK_SECRET, FLAGS_SECRET, PHARMACY, LAB, PH_PARTNER, LAB_PARTNER, MKT } from '../src/env.js';
 import { kiorlyMarketplace, partnerCall } from '../src/hmac.js';
 
 /**
@@ -28,18 +28,18 @@ describe('q. HMAC raw-body signature verification (Nest 12 / Express 5)', () => 
   it('Kiorly -> Kiorex webhook: pretty-printed Arabic body verifies, a tampered signature and a tampered body are 401', async () => {
     const eventId = `e2e-raw-${randomUUID()}`;
     const raw = pretty({ eventId, type: 'SLOTS_CHANGED', aggregateType: 'Clinician', aggregateId: 'e2e_none', occurredAt: new Date().toISOString(), target: 'KIOREX', data: { clinicianId: 'e2e_none', note: 'مرحبا é "quoted" \\ back' } });
-    const ok = await post(`${KIOREX_API}/webhooks/kiorly`, raw, WEBHOOK_SECRET, { 'x-kiorly-event': 'SLOTS_CHANGED', 'x-kiorly-event-id': eventId });
+    const ok = await post(`${KIORLY_API}/webhooks/kiorly`, raw, WEBHOOK_SECRET, { 'x-kiorly-event': 'SLOTS_CHANGED', 'x-kiorly-event-id': eventId });
     expect(ok.status, JSON.stringify(ok.body)).toBe(200);
-    const dup = await post(`${KIOREX_API}/webhooks/kiorly`, raw, WEBHOOK_SECRET, { 'x-kiorly-event': 'SLOTS_CHANGED', 'x-kiorly-event-id': eventId });
+    const dup = await post(`${KIORLY_API}/webhooks/kiorly`, raw, WEBHOOK_SECRET, { 'x-kiorly-event': 'SLOTS_CHANGED', 'x-kiorly-event-id': eventId });
     expect(dup.body).toMatchObject({ status: 'DUPLICATE' });
-    const bad = await post(`${KIOREX_API}/webhooks/kiorly`, raw, WEBHOOK_SECRET, {}, true);
+    const bad = await post(`${KIORLY_API}/webhooks/kiorly`, raw, WEBHOOK_SECRET, {}, true);
     expect(bad.status).toBe(401);
     // signed over one body, sent another (whitespace only): must be rejected
     const ts = String(Math.floor(Date.now() / 1000));
-    const res = await fetch(`${KIOREX_API}/webhooks/kiorly`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-kiorly-timestamp': ts, 'x-kiorly-signature': sign(WEBHOOK_SECRET, ts, raw) }, body: raw.replace('\r\n', '\n') });
+    const res = await fetch(`${KIORLY_API}/webhooks/kiorly`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-kiorly-timestamp': ts, 'x-kiorly-signature': sign(WEBHOOK_SECRET, ts, raw) }, body: raw.replace('\r\n', '\n') });
     expect(res.status).toBe(401);
     // wrong secret
-    expect((await post(`${KIOREX_API}/webhooks/kiorly`, raw, 'not-the-secret')).status).toBe(401);
+    expect((await post(`${KIORLY_API}/webhooks/kiorly`, raw, 'not-the-secret')).status).toBe(401);
   });
 
   it('Kiorex -> Kiorly flag.changed push: the same raw-body scheme (flags secret)', async () => {
@@ -77,9 +77,9 @@ describe('q. HMAC raw-body signature verification (Nest 12 / Express 5)', () => 
       const eventId = `e2e-raw-${path}-${randomUUID()}`;
       const raw = pretty({ eventId, type: 'OrderReady', aggregateType: 'PharmacyOrder', aggregateId: 'e2e_none', occurredAt: new Date().toISOString(), target: 'KIOREX', data: { orderId: 'e2e_none', note: 'جاهز' } });
       const h = { 'x-kiorly-client-key': p.key, 'x-kiorly-event': 'OrderReady', 'x-kiorly-event-id': eventId };
-      const ok = await post(`${KIOREX_API}/webhooks/${path}`, raw, p.webhookSecret, h);
+      const ok = await post(`${KIORLY_API}/webhooks/${path}`, raw, p.webhookSecret, h);
       expect(ok.status, `${path} ${JSON.stringify(ok.body)}`).toBe(200); // unknown order -> acknowledged, never 401
-      expect((await post(`${KIOREX_API}/webhooks/${path}`, raw, p.webhookSecret, h, true)).status).toBe(401);
+      expect((await post(`${KIORLY_API}/webhooks/${path}`, raw, p.webhookSecret, h, true)).status).toBe(401);
     }
   });
 });

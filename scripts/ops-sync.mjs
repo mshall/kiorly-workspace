@@ -3,7 +3,7 @@
 // and triggers `POST /admin/providers/sync?full=true` on the local Kiorex API so the demo doctors become Providers.
 import { createHash, createHmac, randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-const PASSPORT = process.env.PASSPORT_URL ?? 'http://localhost:4400', KIOREX = process.env.KIOREX_URL ?? 'http://localhost:4000/api/v1';
+const PASSPORT = process.env.PASSPORT_URL ?? 'http://localhost:4400', KIOREX = process.env.KIORLY_URL ?? 'http://localhost:4000/api/v1';
 const PHONE_SUPER = '+201000000099', PHONE = PHONE_SUPER, TOTP_SECRET = process.env.OPS_TOTP_SEED ?? JSON.parse(readFileSync(new URL('../kiorex-account/.local/totp-secrets.json', import.meta.url), 'utf8')).secrets[PHONE_SUPER], // local-only, generated per machine
   REDIRECT = 'http://localhost:5181/auth/callback';
 function totp(secret, at = Date.now()) {

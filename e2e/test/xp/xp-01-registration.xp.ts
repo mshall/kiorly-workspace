@@ -8,7 +8,7 @@ import { recordDevGate } from '../../src/verticals.js';
 /**
  * F1 Registration across products (master prompt 5.1) on the xp stack: QR self-registration into the reception inbox, idempotent resubmission, a duplicate person that only a
  * human may link (name, phone and date of birth never auto-merge), reject, a parallel double accept, the Clinic events reaching Kiorex without PHI, cross-tenant refusal, and the
- * Kiorex Health Passport redeemed by the Clinic through the REAL signed partner route (KIOREX_PASSPORT_MODE=real on this stack), including token replay.
+ * Kiorex Health Passport redeemed by the Clinic through the REAL signed partner route (KIORLY_PASSPORT_MODE=real on this stack), including token replay.
  * Staff fixtures are synthetic users added to synthetic tenants of this private database (the seeded demo tenant named after the pilot group is never used).
  * Since the founder decisions of 3 Dec 2026: the whole inbox is run by a RECEPTIONIST (G-XP-04, 5A) and the identity events leave the Clinic with the product default,
  * no PATIENT_IDENTITY_EVENTS_OUTBOX override on this stack (G-XP-03, 4A).
