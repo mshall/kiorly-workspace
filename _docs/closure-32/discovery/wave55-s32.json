@@ -1,0 +1,144 @@
+{
+  "section": "S32",
+  "worker": "W381",
+  "sectionTitle": "FOUNDER DECISIONS AND DELIVERY CLOSURE",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S32-R001",
+      "gap": "No closure time-boxed-experiment register exists. The 19 Dec founder directive (workspace PR #383, 701b7c17abf7f557c73712ae9886de92c1a9db4b) only marks D-83 APPROVED_IMPLEMENTATION, and the directive backlog (PR #385, 0c05a35d43474450047667ee77267f15718a392e) still lists creating `_docs/closure-32/decisions/STRATEGIC_HYPOTHESIS_REGISTER_2026-12-19.md` as a new-file task with S32 rows as candidates; no experiment with a stated time box, output artifact and test is recorded. Only generic MEASUREMENT_AND_EXPERIMENTS section 4 and pilot plans exist."
+    },
+    {
+      "id": "S32-R002",
+      "gap": "No S32 time-boxed experiment with pre-declared exit criteria exists. D-83's APPROVED_IMPLEMENTATION (701b7c17) authorises a strategic hypothesis register only; backlog PR #385 still lists the register + validation test as pending tasks and S32-R002 as candidate NOT_STARTED. Only generic experiment stopping rules, the rubric and the V5 pilot scope freeze exist."
+    },
+    {
+      "id": "S32-R003",
+      "gap": "No outcome evidence exists to cite: no pilot and no live usage/revenue/retention actuals (paying counts UNKNOWN); the founder directive and backlog (701b7c17 / 0c05a35d) are decision records only. No capability decision cites usage/outcome metrics rather than feature counts."
+    },
+    {
+      "id": "S32-R004",
+      "gap": "Independent-verification rules exist (qualification rubric, qualification-2026-12-11 README, V6 register), but no S32 record of independently verified agent-delivered workflows or speed claims with assertions separate from the implementation; the directive approvals add none."
+    },
+    {
+      "id": "S32-R005",
+      "gap": "The 19 Dec founder directive (701b7c17, PR #383) records D-82 APPROVED_POLICY_DIRECTION naming 'small and medium-sized private outpatient clinics in Egypt' as primary initial commercial launch segment (secondary Dental/Pharmacy/Laboratory/Radiology/Nursing; owner Mohamed Shall), and the open-decisions register marks D-82 APPROVED. However no closure plan or published launch-segment decision record exists: backlog PR #385 task 1 still says 'Publish the launch-segment decision record ... review date' and lists S32-R005 as candidate NOT_STARTED; approval text is not the plan deliverable."
+    },
+    {
+      "id": "S32-R006",
+      "gap": "No published short list of active bets with explicit bounded count, owner and stop criteria exists. D-83 APPROVED_IMPLEMENTATION (701b7c17) authorises a short versioned strategic hypothesis register, but backlog PR #385 still lists creating STRATEGIC_HYPOTHESIS_REGISTER_2026-12-19.md and its validation test as pending; S29 SPECULATIVE_EXPANSION_DECISION_REGISTER is deferrals, not an active-bets list."
+    },
+    {
+      "id": "S32-R007",
+      "gap": "No active-bets list exists, so no per-bet pre-declared stop criteria. D-83 approval (701b7c17) is a decision record only; backlog PR #385 lists S32-R007 as candidate NOT_STARTED. Only the S29 deferral register, experiment guardrails and pilot scope freeze exist."
+    },
+    {
+      "id": "S32-R008",
+      "gap": "No executive decision memo for the first-100-paying-customers or later-300-active-paying-institutions checkpoints exists. D-84 is only an 18 Dec approval action (recorded in the decisions register log; it is not among the 63 directive decisions in 701b7c17); neither definitions nor a memo template are in-tree; the founder-report/ledger refresh (PR #401, 693bc7dbdc0a26a24ccfe41af0c98fb3b523fc65) only refreshes counts; the backlog PR #385 lists S32-R008 as a candidate NOT_STARTED row."
+    },
+    {
+      "id": "S32-R009",
+      "gap": "No memo defines the first checkpoint as 100 paying customers or counts evidenced paying accounts. D-84 approval only authorised defining 'paying customer' and authoring the memo template; no definition, template, count or paid evidence exists and the paid count remains UNKNOWN."
+    },
+    {
+      "id": "S32-R010",
+      "gap": "No memo defines the later checkpoint as 300 active paying institutions (with maturity window) or counts evidenced active paying institutions. D-84 approval (18 Dec) authorised definitions only; none are authored, and no count or evidence exists (UNKNOWN)."
+    },
+    {
+      "id": "S32-R011",
+      "gap": "No executive decision memo reports actual usage with value, source, period and evidence timestamp; no observed usage value is recorded. S24 instruments (e.g. D-65 active-usage definitions) are metric machinery, not a memo actual; the directive and the PR #401 founder-report refresh add none."
+    },
+    {
+      "id": "S32-R012",
+      "gap": "No executive decision memo reports actual margin with value, COGS calculation basis, period and evidence timestamp; only BUILT_DRAFT/UNVERIFIED FI.MARGIN.GROSS and FI.MARGIN.CONTRIBUTION definitions exist and no actual or explicit COGS is recorded."
+    },
+    {
+      "id": "S32-R013",
+      "gap": "No executive decision memo reports actual retention with cohort definition, observation window, value and evidence timestamp; no provider 30/60/90-day retention metric or value exists (D-71 health score is not cohort retention) and no memo reports one."
+    },
+    {
+      "id": "S32-R014",
+      "gap": "No executive decision memo reports referral share with numerator, denominator, period and evidence timestamp; no referral-share definition, value or outcome tracker is recorded."
+    },
+    {
+      "id": "S32-R015",
+      "gap": "No executive decision memo reports support load with definition, period, value and evidence timestamp. D-73 and the backlog list S32-R015 only as a candidate row; no unified support-stack actual or per-institution ticket figure is reported in a memo, and D-73 support-workload code is not an executive memo value."
+    },
+    {
+      "id": "S32-R016",
+      "gap": "No executive decision memo reports current risks with severity, owner and status or links to a top-ten list. Existing risk registers (S02 XR-01..XR-10, RISK_REGISTER R01-R12, residual registers) are other-scope inputs only, and D-87's approval does not author the top-ten register or a memo risks section."
+    },
+    {
+      "id": "S32-R017",
+      "gap": "No S32 executive decision memo explicitly marks every unproven assumption with its evidence status and validation path. The convention exists only in other documents (MEASUREMENT_AND_EXPERIMENTS.md, V5 pilot plan); the directive approvals add no memo or assumptions list."
+    },
+    {
+      "id": "S32-R018",
+      "gap": "No S32 memo or report exists to hold the prohibition: no workspace document outside the prompt/manifest presents 100 paying customers or 300 active paying institutions as achieved (the founder-report refresh keeps the counts UNKNOWN), so the assertion is satisfied only by absence, with no artefact enforcing it."
+    },
+    {
+      "id": "S32-R019",
+      "gap": "No prioritized top-ten list of remaining risks with ten ranked items and an accountable owner exists. D-87 APPROVED_IMPLEMENTATION (701b7c17) only authorises one; backlog PR #385 still lists creating `_docs/closure-32/decisions/TOP_TEN_RESIDUAL_RISKS_2026-12-19.md` (new) plus a validation test as pending tasks and S32-R019 as candidate NOT_STARTED. Existing registers are programme/category scoped, not a ranked closure top ten."
+    },
+    {
+      "id": "S32-R020",
+      "gap": "No prioritized top-ten list records a severity rating on a stated scale; the D-87 register is not authored (backlog PR #385 pending) and existing other-scope registers use differing scales (P0-P2 / Sev / Level / CRITICAL-HIGH)."
+    },
+    {
+      "id": "S32-R021",
+      "gap": "No prioritized top-ten list records the affected customer group per risk; the D-87 register is not authored and existing registers carry only product/area/workstream fields."
+    },
+    {
+      "id": "S32-R022",
+      "gap": "No prioritized top-ten list records an estimated frequency or occurrence rate; the D-87 register is not authored; RISK_REGISTER likelihood is qualitative and KX-15 LxI scores are a different reference scope."
+    },
+    {
+      "id": "S32-R023",
+      "gap": "No prioritized top-ten list records financial and/or safety impact per risk; the D-87 register is not authored and existing registers carry combined severity prose only."
+    },
+    {
+      "id": "S32-R024",
+      "gap": "No prioritized top-ten list records a remedy per risk; D-87's approved register (mitigation field) is not authored; mitigation/currentControl fields exist only in other-scope registers."
+    },
+    {
+      "id": "S32-R025",
+      "gap": "No prioritized top-ten list records a dependency per risk; the D-87 register is not authored; externalApproval/workstreams/Prerequisite fields exist only on other-scope registers."
+    },
+    {
+      "id": "S32-R026",
+      "gap": "No prioritized top-ten list records an accountable owner per risk; D-87's register is not authored, and existing owners are role strings or TO BE APPOINTED (S02 register). The D-42 interim-owner policy direction (approved 19 Dec, 701b7c17) does not populate a top-ten list."
+    },
+    {
+      "id": "S32-R027",
+      "gap": "No prioritized top-ten list records the next verification step per risk; the D-87 register and its validation test are still pending per backlog PR #385; testMeasurement/nextAction fields exist only on other-scope registers."
+    },
+    {
+      "id": "S32-R028",
+      "gap": "No closure capability verdict register assigns exactly one of KEEP/SIMPLIFY/FIX/TEST/DEFER/RETIRE_WITH_REVIEW per capability. D-86 APPROVED_IMPLEMENTATION (701b7c17) only approves a register (and its directive wording says RETIRE_WITH_REASON, not RETIRE_WITH_REVIEW); backlog PR #385 still lists creating `_docs/closure-32/decisions/CAPABILITY_VERDICT_REGISTER_2026-12-19.md` (new) + validation test as pending tasks and S32-R028 as candidate NOT_STARTED. Prior vocabularies differ (CONDITIONAL_GO, L0-L5, manifest states)."
+    },
+    {
+      "id": "S32-R029",
+      "gap": "No capability verdict register reports a separate engineering-ready status distinct from hosted, pilot and commercial status. D-86's register is not authored (backlog PR #385 pending); the S31 scorecard's engineeringStatus counts manifest rows, not capability verdicts."
+    },
+    {
+      "id": "S32-R030",
+      "gap": "No capability verdict register reports an AWS TEST verified status backed by hosted isolated TEST evidence; no capability is recorded as AWS TEST verified at closure level and D-86's register is not authored."
+    },
+    {
+      "id": "S32-R031",
+      "gap": "No capability verdict register reports a controlled pilot eligible status backed by its own evidence and authorization; no controlled pilot has started or been authorised (the directive preserves that separation) and D-86's register is not authored."
+    },
+    {
+      "id": "S32-R032",
+      "gap": "No capability verdict register reports a commercial launch proven status backed by field or commercial evidence; no field or commercial evidence exists and D-86's register is not authored."
+    },
+    {
+      "id": "S32-R033",
+      "gap": "No S32 capability verdict register exists to enforce that a green engineering result cannot imply controlled pilot eligible; only generic principles exist (rubric L5 'not attainable from synthetic evidence', V6 register 'A readiness check never closes a business journey'). D-86's register + validation test remain pending per backlog PR #385."
+    },
+    {
+      "id": "S32-R034",
+      "gap": "No S32 capability verdict register exists to enforce that a green engineering result cannot imply commercial launch proven. D-86's register + validation test are not authored (backlog PR #385 pending); the S31 scorecard's claims.provenCommercialReadiness derives from field-target statuses, not per-capability verdicts with separate field evidence."
+    }
+  ]
+}
