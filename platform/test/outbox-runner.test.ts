@@ -4,7 +4,7 @@ import { MemoryOutboxStore, OutboxContractViolation, deliverDue, enqueueOnce, re
 
 let n = 0; const newId = () => `ev${++n}`;
 const ok = () => ({ valid: true });
-const input = (o: Partial<EnqueueInput> = {}): EnqueueInput => ({ orgId: "o1", type: "OrderReady", aggregateType: "PharmacyOrder", aggregateId: "a1", target: "KIOREX", dedupeKey: "k1", data: { x: 1 }, ...o });
+const input = (o: Partial<EnqueueInput> = {}): EnqueueInput => ({ orgId: "o1", type: "OrderReady", aggregateType: "PharmacyOrder", aggregateId: "a1", target: "KIORLY", dedupeKey: "k1", data: { x: 1 }, ...o });
 const clock = () => { let t = Date.parse("2026-12-03T10:00:00Z"); return { now: () => new Date(t), advance: (ms: number) => { t += ms; } }; };
 
 test("enqueue is once per (orgId, dedupeKey); another org with the same key is a separate row", async () => {
@@ -23,7 +23,7 @@ test("a contract violation writes nothing (fail closed)", async () => {
 test("a concurrent enqueue that loses the unique race returns the winner's row", async () => {
   const s = new MemoryOutboxStore(); const orig = s.findByDedupe.bind(s); let first = true;
   s.findByDedupe = async (o, k) => { if (first) { first = false; return null; } return orig(o, k); };
-  await s.insert({ id: "winner", orgId: "o1", type: "OrderReady", aggregateType: "PharmacyOrder", aggregateId: "a1", target: "KIOREX", dedupeKey: "k1", payload: {} as never });
+  await s.insert({ id: "winner", orgId: "o1", type: "OrderReady", aggregateType: "PharmacyOrder", aggregateId: "a1", target: "KIORLY", dedupeKey: "k1", payload: {} as never });
   const r = await enqueueOnce(s, input(), { validate: ok, newId });
   assert.deepEqual(r, { id: "winner", created: false });
 });

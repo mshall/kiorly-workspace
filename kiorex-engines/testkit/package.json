@@ -1,5 +1,5 @@
 {
- "name": "@kiorex/engines-testkit",
+ "name": "@kiorly/engines-testkit",
  "private": true,
  "main": "../dist/testkit/index.js",
  "types": "../dist/testkit/index.d.ts"

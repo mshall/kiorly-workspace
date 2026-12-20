@@ -9,7 +9,7 @@ import {
 import { defaultPolicyRegistry, EGYPT_POLICY_LAYERS, loadPolicyPackJson, PolicyPackError, PolicyPackRegistry, type PolicyLayer } from "../engines/provider-policy-packs.ts";
 import { apply, createRecord, MemoryOnboardingStore, migrate, OnboardingWorkflow, toDraft, WORKFLOW_V1, WorkflowError, type Envelope, type OnboardingRecord, type WorkflowDefinition } from "../engines/provider-onboarding-workflow.ts";
 import { analyseDocument, documentIntelligenceFamily, DocumentRefused, routeAnalysis, sha256Hex } from "../engines/provider-ocr.ts";
-import { assessProviderRisk, blindIndex, DEFAULT_RISK_CONFIG, toDraftSignals, type KiorexRiskRecords } from "../engines/provider-risk-signals.ts";
+import { assessProviderRisk, blindIndex, DEFAULT_RISK_CONFIG, toDraftSignals, type KiorlyRiskRecords } from "../engines/provider-risk-signals.ts";
 import { sanctionsFamily } from "../engines/provider-sanctions.ts";
 import { capabilityRestrictions, expiryAlerts, ONBOARDING_REMINDER_DAYS, type Credential } from "../engines/credential-expiry.ts";
 import type { BuildCtx } from "../engines/provider-family.ts";
@@ -142,14 +142,14 @@ const pol = (verticals: VerticalKind[] = ["CLINIC"], mode: "COMBINED" | "KIORLY_
 const newRec = (verificationMode: "PRODUCTION" | "FIXTURE" = "PRODUCTION", verticals: VerticalKind[] = ["CLINIC"]) => createRecord({ applicationId: "app1", orgRef: "org1", countryCode: "EG", verticals, organizationType: "SINGLE_BRANCH", operatingMode: "COMBINED", verificationMode, at: T0, by: "applicant" }, pol(verticals));
 let n = 0; const env = (command: Envelope["command"], by = "ops-1", at = T0, key?: string): Envelope => ({ idempotencyKey: key ?? `k${++n}`, at, by, command });
 const step = (r: OnboardingRecord, c: Envelope["command"], by?: string, at?: string) => apply(r, env(c, by, at), pol(r.verticals));
-/** Submit, verify every mandatory task by a person (documents first, then credentials), set the Kiorex facts, walk to READY_FOR_ACTIVATION. */
+/** Submit, verify every mandatory task by a person (documents first, then credentials), set the Kiorly facts, walk to READY_FOR_ACTIVATION. */
 function toReady(r0: OnboardingRecord): OnboardingRecord {
   let r = step(r0, { type: "TRANSITION", to: "SUBMITTED" });
   for (const path of ["AWAITING_VERIFICATION", "VERIFICATION_IN_PROGRESS"] as const) r = step(r, { type: "TRANSITION", to: path });
   const order = Object.values(r.tasks).filter((t) => t.mandatory).sort((a, b) => a.dependsOn.length - b.dependsOn.length);
   for (const t of order) { r = step(r, { type: "TASK", taskKey: t.key, to: "SUBMITTED", evidenceRef: `obj/${t.key}` }); r = step(r, { type: "TASK", taskKey: t.key, to: "PROCESSING" }); r = step(r, { type: "TASK", taskKey: t.key, to: "VERIFIED", verifier: { kind: "PERSON", ref: "ops-2" }, expiresOn: "2027-06-30" }); }
-  r = step(r, { type: "FACT", source: "KIOREX", facts: { agreementsSigned: true, subscriptionReady: true, payReady: true, workspaceProvisioned: true, marketplaceEligible: true } });
-  r = step(r, { type: "RISK", source: "KIOREX", riskSignals: [], duplicateScore: 0, ocrConfidenceMin: 0.97 });
+  r = step(r, { type: "FACT", source: "KIORLY", facts: { agreementsSigned: true, subscriptionReady: true, payReady: true, workspaceProvisioned: true, marketplaceEligible: true } });
+  r = step(r, { type: "RISK", source: "KIORLY", riskSignals: [], duplicateScore: 0, ocrConfidenceMin: 0.97 });
   for (const s of ["AWAITING_AGREEMENT", "PROVISIONING", "AWAITING_READINESS", "READY_FOR_ACTIVATION"] as const) r = step(r, { type: "TRANSITION", to: s });
   return r;
 }
@@ -164,7 +164,7 @@ test("workflow: parallel tasks with dependencies, person-only verification, idem
   for (const kind of ["OCR", "AI", "FIXTURE", "REGISTRY"] as const) assert.throws(() => step(r, { type: "TASK", taskKey: "national_id", to: "VERIFIED", verifier: { kind, ref: "x" } }), (e: unknown) => e instanceof WorkflowError && e.code === "NOT_HUMAN_VERIFIED", kind);
   const e1 = env({ type: "TASK", taskKey: "national_id", to: "VERIFIED", verifier: { kind: "PERSON", ref: "ops-2" } });
   const v1 = apply(r, e1, pol()); const v2 = apply(v1, e1, pol()); assert.equal(v2, v1, "same key: no-op"); assert.equal(v1.revision, r.revision + 1);
-  assert.throws(() => step(r, { type: "FACT", source: "PARTNER" as "KIOREX", facts: { payReady: true } }), /Kiorex-held/);
+  assert.throws(() => step(r, { type: "FACT", source: "PARTNER" as "KIORLY", facts: { payReady: true } }), /Kiorly-held/);
   const ready = toReady(newRec());
   const gatesShut = { ...ready, tasks: { ...ready.tasks, ems_licence: { ...ready.tasks.ems_licence!, status: "INCONCLUSIVE" as const } } };
   assert.throws(() => step(gatesShut, { type: "TRANSITION", to: "ACTIVATED" }), (e: unknown) => e instanceof WorkflowError && e.code === "ACTIVATION_GATES_CLOSED" && JSON.stringify(e.details.reasons).includes("MANDATORY_UNMET"));
@@ -224,8 +224,8 @@ test("property: random command sequences never activate without every mandatory 
       const x = rnd(); const k = keys[Math.floor(rnd() * keys.length)]!;
       const cmd: Envelope["command"] = x < 0.35 ? { type: "TRANSITION", to: statuses[Math.floor(rnd() * statuses.length)]! }
         : x < 0.8 ? { type: "TASK", taskKey: k, to: (["SUBMITTED", "PROCESSING", "VERIFIED", "REJECTED", "INCONCLUSIVE"] as const)[Math.floor(rnd() * 5)]!, verifier: { kind: (["PERSON", "OCR", "AI"] as const)[Math.floor(rnd() * 3)]!, ref: "v" } }
-        : x < 0.9 ? { type: "FACT", source: "KIOREX", facts: { agreementsSigned: rnd() < 0.7, subscriptionReady: rnd() < 0.8, payReady: rnd() < 0.8, workspaceProvisioned: rnd() < 0.8, marketplaceEligible: rnd() < 0.8 } }
-        : x < 0.95 ? { type: "RISK", source: "KIOREX", riskSignals: rnd() < 0.2 ? ["SANCTIONS_HIT"] : [], ocrConfidenceMin: 0.97, duplicateScore: 0 }
+        : x < 0.9 ? { type: "FACT", source: "KIORLY", facts: { agreementsSigned: rnd() < 0.7, subscriptionReady: rnd() < 0.8, payReady: rnd() < 0.8, workspaceProvisioned: rnd() < 0.8, marketplaceEligible: rnd() < 0.8 } }
+        : x < 0.95 ? { type: "RISK", source: "KIORLY", riskSignals: rnd() < 0.2 ? ["SANCTIONS_HIT"] : [], ocrConfidenceMin: 0.97, duplicateScore: 0 }
         : { type: "CREDENTIAL_LAPSED", taskKey: k, to: "EXPIRED" };
       const before = r.revision;
       try { r = apply(r, env(cmd), pol(r.verticals)); } catch (e) { assert.ok(e instanceof WorkflowError, String(e)); continue; }
@@ -241,10 +241,10 @@ test("property: random command sequences never activate without every mandatory 
 });
 
 // ───────────── risk engine ─────────────
-test("risk engine: Kiorex-held inputs only, explainable reasons, configurable tiers; fixture screening is never a clearance; blind indexes fold scripts", () => {
-  const rec = (o: Partial<KiorexRiskRecords> = {}): KiorexRiskRecords => ({ source: "KIOREX", applicationId: "a1", nationalIdMatches: [], licenceNumberMatches: [], documentHashReuse: [], inconsistencies: [], expiredCredentials: [], failedAttempts: { verification: 0, login: 0 }, bankHolderMatchesEntity: true, bankAccountSharedWith: [], sanctions: { screened: "VENDOR", outcome: "NO_MATCH", listsChecked: ["UN"], reference: "r", realProviderVerified: false }, documentConfidenceMin: 0.97, verificationMode: "PRODUCTION", ...o });
+test("risk engine: Kiorly-held inputs only, explainable reasons, configurable tiers; fixture screening is never a clearance; blind indexes fold scripts", () => {
+  const rec = (o: Partial<KiorlyRiskRecords> = {}): KiorlyRiskRecords => ({ source: "KIORLY", applicationId: "a1", nationalIdMatches: [], licenceNumberMatches: [], documentHashReuse: [], inconsistencies: [], expiredCredentials: [], failedAttempts: { verification: 0, login: 0 }, bankHolderMatchesEntity: true, bankAccountSharedWith: [], sanctions: { screened: "VENDOR", outcome: "NO_MATCH", listsChecked: ["UN"], reference: "r", realProviderVerified: false }, documentConfidenceMin: 0.97, verificationMode: "PRODUCTION", ...o });
   assert.deepEqual([assessProviderRisk(rec()).tier, assessProviderRisk(rec()).reasons], ["LOW", []]);
-  assert.throws(() => assessProviderRisk({ ...rec(), source: "PARTNER" } as unknown as KiorexRiskRecords), /Kiorex-held/);
+  assert.throws(() => assessProviderRisk({ ...rec(), source: "PARTNER" } as unknown as KiorlyRiskRecords), /Kiorly-held/);
   const dup = assessProviderRisk(rec({ nationalIdMatches: ["a1", "a9"], documentHashReuse: [{ documentKey: "national_id", otherApplicationId: "a7" }] }));
   assert.deepEqual([dup.tier, dup.reasons.map((x) => `${x.code}:${x.evidence.join("|")}`)], ["BLOCK", ["DUPLICATE_NATIONAL_ID:a9", "DOCUMENT_REUSED:national_id@a7"]], "its own id is not a duplicate");
   assert.equal(assessProviderRisk(rec({ sanctions: { screened: "VENDOR", outcome: "MATCH", listsChecked: ["UN"], reference: "s1", realProviderVerified: false } })).tier, "BLOCK");
@@ -263,7 +263,7 @@ test("risk engine: Kiorex-held inputs only, explainable reasons, configurable ti
 });
 
 // ───────────── OB-06 shared advice ─────────────
-test("OB-06 adviceFor: one helper for every product; Kiorex-held verification only; fixture never opens a gate; multi-vertical union", () => {
+test("OB-06 adviceFor: one helper for every product; Kiorly-held verification only; fixture never opens a gate; multi-vertical union", () => {
   const a = adviceFor({ verticals: ["CLINIC"], market: "EG", organizationType: "SINGLE_BRANCH", operatingMode: "COMBINED" });
   assert.deepEqual(a.documents.map((d) => d.key).sort(), requirementsFor(EGYPT_POLICY_PACK_V1, { verticals: ["CLINIC"], organizationType: "SINGLE_BRANCH", operatingMode: "COMBINED" }).documents.map((d) => d.key).sort());
   assert.ok(Object.values(a.activationGates).every((g) => !g)); assert.equal(a.risk.forceManualReview, true); assert.equal(a.decisionRequired, true);

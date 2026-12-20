@@ -1,5 +1,5 @@
 // Kiorly Pay acceptance scenario J (mandate 37): provider execution and payment configuration are not coupled to AWS-specific secrets or services.
-// Checks run against the sibling repos next to this workspace (kiorex-platform, kiorex-pay-contract) and this workspace's infra and engines.
+// Checks run against the sibling repos next to this workspace (kiorex-platform, kiorly-pay-contract) and this workspace's infra and engines.
 // Open couplings are a RATCHET (KNOWN_OPEN): a new coupling fails; a fixed one fails until it is removed from the list, so the list only shrinks.
 // WRITE_EVIDENCE=1 writes platform/ops/results/pay-scenario-j.json (the evidence recorded in _docs/payments/PAY_SCENARIO_J_EVIDENCE.md).
 import { test } from "node:test";
@@ -12,7 +12,7 @@ import type { HttpRequest } from "../engines/provider-transport.ts";
 
 const WS = join(import.meta.dirname, "..", "..");
 const PLATFORM = join(WS, "kiorex-platform", "apps", "api", "src");
-const PAY_CONTRACT = join(WS, "kiorex-pay-contract", "src");
+const PAY_CONTRACT = join(WS, "kiorly-pay-contract", "src");
 const TOFU = join(WS, "infra", "tofu");
 const havePlatform = existsSync(join(PLATFORM, "pay", "psp-config.ts"));
 
@@ -58,30 +58,30 @@ test("J1 provider execution code has no AWS SDK, AWS endpoint, AWS signing, AWS 
 test("J2 payment configuration references are neutral (secret: or env:) and match the IaC containers on both clouds", { skip: !havePlatform }, () => {
   const purposes = pspPurposes();
   assert.ok(purposes.length >= 10, "PSP_SECRETS not found");
-  for (const p of purposes) { const r = neutralRef("kiorex", "prod", p); assert.ok(parseSecretRef(r) && !isCloudPinned(r), r); }
+  for (const p of purposes) { const r = neutralRef("kiorly", "prod", p); assert.ok(parseSecretRef(r) && !isCloudPinned(r), r); }
   assert.ok(!/aws-sm:|huawei-csms:/.test(read(join(PLATFORM, "pay", "psp-config.ts"))), "psp-config pins a cloud");
   for (const cloud of ["aws", "huawei"] as const) { const missing = purposes.filter((p) => !modulePurposes(cloud).includes(p)); assert.deepEqual(missing, [], `${cloud} module lacks containers for ${missing}`); }
-  for (const p of purposes) assert.ok(HuaweiCsmsStore.secretName(`/kiorex/prod/${p}`).length <= 64, p);
-  // Per-account references (WS2 control plane, ProviderAccount.secretRefs) are written `secret:/kiorex/<env>/<name>`: neutral, bound by SECRET_STORE.
+  for (const p of purposes) assert.ok(HuaweiCsmsStore.secretName(`/kiorly/prod/${p}`).length <= 64, p);
+  // Per-account references (WS2 control plane, ProviderAccount.secretRefs) are written `secret:/kiorly/<env>/<name>`: neutral, bound by SECRET_STORE.
   // The engine still parses a bare path as bound (compatibility), but platform payment code refuses it (J6): a reference must name its store.
-  for (const r of ["secret:/kiorex/prod/kashier-api-key", "secret:/kiorex/test/synthetic-acct-01-hmac", "env:KASHIER_API_KEY"]) assert.equal(isCloudPinned(r), false, r);
-  for (const r of ["aws-sm:/kiorex/prod/kashier-api-key", "huawei-csms:/kiorex/prod/kashier-api-key"]) assert.equal(isCloudPinned(r), true, r);
-  record("J2", `PASS ${purposes.length} PSP secret purposes neutral; containers on AWS and Huawei; CSMS names within 64; per-account refs secret:/kiorex/<env>/<name> neutral`);
+  for (const r of ["secret:/kiorly/prod/kashier-api-key", "secret:/kiorly/test/synthetic-acct-01-hmac", "env:KASHIER_API_KEY"]) assert.equal(isCloudPinned(r), false, r);
+  for (const r of ["aws-sm:/kiorly/prod/kashier-api-key", "huawei-csms:/kiorly/prod/kashier-api-key"]) assert.equal(isCloudPinned(r), true, r);
+  record("J2", `PASS ${purposes.length} PSP secret purposes neutral; containers on AWS and Huawei; CSMS names within 64; per-account refs secret:/kiorly/<env>/<name> neutral`);
 });
 
 test("J3 the same payment configuration resolves unchanged through AWS Secrets Manager, Huawei CSMS and the local store (wire-level fakes, no network)", { skip: !havePlatform }, async () => {
   const purposes = pspPurposes();
   const value = (p: string) => `fixture-${p}-value`; // fixture only, never a real credential
   const awsT = async (r: HttpRequest) => { const id = JSON.parse(r.body ?? "{}").SecretId as string; return { status: 200, headers: {}, body: JSON.stringify({ SecretString: value(id.split("/")[2]), VersionId: "aws-v1" }) }; };
-  const hwT = async (r: HttpRequest) => { const name = /\/secrets\/([^/]+)\/versions\/latest$/.exec(r.url)![1]; return { status: 200, headers: {}, body: JSON.stringify({ version: { version_metadata: { id: "v1" }, secret_string: value(name.replace(/^kiorex-prod-/, "")) } }) }; };
-  const seed = Object.fromEntries(purposes.map((p) => [`/kiorex/prod/${p}`, value(p)]));
+  const hwT = async (r: HttpRequest) => { const name = /\/secrets\/([^/]+)\/versions\/latest$/.exec(r.url)![1]; return { status: 200, headers: {}, body: JSON.stringify({ version: { version_metadata: { id: "v1" }, secret_string: value(name.replace(/^kiorly-prod-/, "")) } }) }; };
+  const seed = Object.fromEntries(purposes.map((p) => [`/kiorly/prod/${p}`, value(p)]));
   const resolvers = {
     "aws-sm": createSecretResolver({ store: "aws-sm", environment: "prod", productionClass: true, aws: { region: "eu-central-1" } }, { transport: awsT, awsCredentials: async () => ({ accessKeyId: "AKIDEXAMPLE", secretAccessKey: "fixture" }) }),
     "huawei-csms": createSecretResolver({ store: "huawei-csms", environment: "prod", productionClass: true, huawei: { endpoint: "https://csms.example.invalid", projectId: "p1" } }, { transport: hwT, huaweiToken: async () => "fixture-token" }),
     local: createSecretResolver({ store: "local", environment: "prod", productionClass: false }, { transport: awsT, localSeed: seed }),
   };
   for (const [store, r] of Object.entries(resolvers)) for (const p of purposes) {
-    const h = await r.resolve(neutralRef("kiorex", "prod", p));
+    const h = await r.resolve(neutralRef("kiorly", "prod", p));
     assert.equal(h.reveal(), value(p), `${store} ${p}`); assert.equal(h.store, store);
   }
   record("J3", `PASS ${purposes.length} references x 3 stores resolved from one configuration`);
@@ -122,7 +122,7 @@ test("J6 a payment secret reference must name its store: bare paths and cloud-pi
 
 test("evidence file (WRITE_EVIDENCE=1)", { skip: process.env.WRITE_EVIDENCE !== "1" || !havePlatform }, () => {
   const rev = (d: string) => { try { return execFileSync("git", ["-C", d, "rev-parse", "--short", "HEAD"], { encoding: "utf8" }).trim(); } catch { return "unknown"; } };
-  evidence.scanned = { "kiorex-platform": rev(join(WS, "kiorex-platform")), "kiorex-pay-contract": rev(join(WS, "kiorex-pay-contract")), workspace: rev(WS) };
+  evidence.scanned = { "kiorex-platform": rev(join(WS, "kiorex-platform")), "kiorly-pay-contract": rev(join(WS, "kiorly-pay-contract")), workspace: rev(WS) };
   evidence.result = (evidence.open as unknown[]).length ? "PARTIAL: no AWS service or SDK coupling in provider execution; open configuration couplings listed" : "PASS";
   writeFileSync(join(WS, "platform", "ops", "results", "pay-scenario-j.json"), JSON.stringify(evidence, null, 2) + "\n");
 });
