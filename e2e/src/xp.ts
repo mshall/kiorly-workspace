@@ -6,7 +6,7 @@
 import { createHmac, randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { q } from './db.js';
-import { KIOREX_API, KIORLY, KIOREX, PHARMACY, LAB, WEBHOOK_SECRET } from './env.js';
+import { KIORLY_API, KIORLY, KIOREX, PHARMACY, LAB, WEBHOOK_SECRET } from './env.js';
 
 export const RADIOLOGY = process.env.E2E_RADIOLOGY_URL ?? 'http://localhost:4956';
 const XP_PORTS = /:(49[5-9]\d)\b/;
@@ -57,7 +57,7 @@ export function signed(secret: string, raw: string, type: string, eventId: strin
 /** A Clinic event straight into the Kiorex consumer (the same scheme the Clinic outbox uses), for injected duplicates, late and out-of-order deliveries. */
 export async function clinicEvent(type: string, aggregateType: string, aggregateId: string, data: Record<string, unknown>, eventId = `xp_${randomUUID()}`, opts: { secret?: string; ts?: number; rawOverride?: string } = {}) {
   const raw = opts.rawOverride ?? JSON.stringify({ eventId, type, aggregateType, aggregateId, target: 'KIOREX', occurredAt: new Date().toISOString(), data });
-  const res = await fetch(`${KIOREX_API}/webhooks/kiorly`, { method: 'POST', headers: signed(opts.secret ?? WEBHOOK_SECRET, raw, type, eventId, {}, opts.ts), body: raw });
+  const res = await fetch(`${KIORLY_API}/webhooks/kiorly`, { method: 'POST', headers: signed(opts.secret ?? WEBHOOK_SECRET, raw, type, eventId, {}, opts.ts), body: raw });
   const text = await res.text(); let json: any; try { json = JSON.parse(text); } catch { json = text; }
   return { status: res.status, body: json, eventId };
 }
@@ -94,8 +94,8 @@ export async function clinicMoneyInvariants(): Promise<Violation[]> {
   const v: Violation[] = [];
   const cols = new Set((await q('kiorly', `select column_name from information_schema.columns where table_name = 'PatientDeposit'`)).map((r: any) => r.column_name));
   if (!cols.size) return [{ invariant: 'C0-schema', detail: 'PatientDeposit table not found' }];
-  for (const r of await q('kiorly', `select "externalRef", count(*)::int n from "PatientDeposit" where "externalRef" is not null and source = 'KIOREX_PAY' group by 1 having count(*) > 1`)) v.push({ invariant: 'C1-one-deposit-per-payment', detail: `${r.externalRef} x${r.n}` });
-  for (const r of await q('kiorly', `select "appointmentId", count(*)::int n from "PatientDeposit" where "appointmentId" is not null and source = 'KIOREX_PAY' and status <> 'REFUNDED' group by 1 having count(*) > 1`)) v.push({ invariant: 'C1-one-live-deposit-per-appointment', detail: `${r.appointmentId} x${r.n}` });
+  for (const r of await q('kiorly', `select "externalRef", count(*)::int n from "PatientDeposit" where "externalRef" is not null and source = 'KIORLY_PAY' group by 1 having count(*) > 1`)) v.push({ invariant: 'C1-one-deposit-per-payment', detail: `${r.externalRef} x${r.n}` });
+  for (const r of await q('kiorly', `select "appointmentId", count(*)::int n from "PatientDeposit" where "appointmentId" is not null and source = 'KIORLY_PAY' and status <> 'REFUNDED' group by 1 having count(*) > 1`)) v.push({ invariant: 'C1-one-live-deposit-per-appointment', detail: `${r.appointmentId} x${r.n}` });
   for (const r of await q('kiorly', `select id, amount from "PatientDeposit" where amount < 0`)) v.push({ invariant: 'C2-no-negative-deposit', detail: r.id });
   return v;
 }

@@ -66,7 +66,7 @@ describe.skipIf(!XP)('xp-22 Kiorly Pay Pharmacy: till card payment, return refun
     expect(a.body.link.route).toBe('KIORLY_PAY');
     expect(await bal(), 'creating the link pays nothing').toBe(100);
     const token = new URL(a.body.link.payUrl).pathname.split('/').pop()!;
-    const co = await fetch(`${process.env.E2E_KIOREX_URL ?? 'http://localhost:4953'}/api/v1/pay/l/${token}/checkout`, { method: 'POST' });
+    const co = await fetch(`${process.env.E2E_KIORLY_URL ?? 'http://localhost:4953'}/api/v1/pay/l/${token}/checkout`, { method: 'POST' });
     const cb: any = await co.json();
     expect(co.ok, JSON.stringify(cb)).toBe(true);
     const pid = cb.paymentId ?? cb.id;

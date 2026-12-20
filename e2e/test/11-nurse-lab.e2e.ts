@@ -11,7 +11,7 @@ import { LAB, LAB_PARTNER } from '../src/env.js';
  * on the Kiorly Nurse channel -> LabOrderStatusChanged / LabResultReleased -> Kiorex -> status + sanitized custody + secure link back to the nurse's clinic.
  *
  * Run against the ISOLATED stack (scripts/nurse-lab-stack.sh up; own databases, so no other outbox worker can steal its events):
- *   E2E_NURSE_STACK=1 E2E_KIORLY_URL=http://localhost:3012 E2E_KIOREX_URL=http://localhost:4002 E2E_LAB_URL=http://localhost:3202 npm test -- test/11-nurse-lab.e2e.ts
+ *   E2E_NURSE_STACK=1 E2E_KIORLY_URL=http://localhost:3012 E2E_KIORLY_URL=http://localhost:4002 E2E_LAB_URL=http://localhost:3202 npm test -- test/11-nurse-lab.e2e.ts
  * or against the standard stack (scripts/up.sh --build --seed --restart; needs `npm run db:seed:nurse -w api`, a Pro nurse tenant and the dev KIORLY_NURSE lab client).
  * Fixtures are inserted in the E2E databases only (a synthetic patient and a home visit for the seeded demo nurse); no launch gate is involved: the hand-off is
  * clinic.lab_order_handoff (a Module flag, effective by default), and nothing here records or fakes a human gate.

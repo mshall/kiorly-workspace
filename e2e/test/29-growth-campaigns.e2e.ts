@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { tokens, providerBySpecialty, type Provider } from '../src/fixtures.js';
 import { kiorex, q } from '../src/clients.js';
-import { KIOREX_API } from '../src/env.js';
+import { KIORLY_API } from '../src/env.js';
 import { bookWith, freshPatient, secondSuperAdmin } from '../src/growth.js';
 import { CAMPAIGNS, approvedSpend, approveCampaign, campaignBody, createCampaign, getCampaign, purgeCampaigns, runScheduler, seedCampaignTouch } from '../src/growth-p2.js';
 
@@ -111,6 +111,6 @@ describe('growth campaigns: plan, approval, schedule, run, budget pause, guardra
     expect(hist).toEqual(['DRAFT>PENDING_APPROVAL', 'PENDING_APPROVAL>SCHEDULED', 'SCHEDULED>ACTIVE', 'ACTIVE>PAUSED', 'PAUSED>COMPLETED', 'COMPLETED>ARCHIVED']);
     const audit = (await q('kiorex_platform', `select action from "AuditLog" where "resourceId" = $1 and action like 'growth.campaign.%'`, [k.id])).map((r: any) => r.action);
     for (const x of ['create', 'approval.request', 'approval.approved', 'transition.scheduled', 'transition.active', 'transition.paused', 'transition.completed', 'transition.archived']) expect(audit).toContain(`growth.campaign.${x}`);
-    expect(await fetch(`${KIOREX_API}/admin/growth/campaigns`).then((r) => r.status)).toBe(401);
+    expect(await fetch(`${KIORLY_API}/admin/growth/campaigns`).then((r) => r.status)).toBe(401);
   });
 });

@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { tokens, providerBySpecialty, kiorlyAppointmentFor, freeSlots, type Provider } from '../src/fixtures.js';
 import { kiorex, q, staffLogin, waitFor } from '../src/clients.js';
-import { KIOREX_API, WEBHOOK_SECRET } from '../src/env.js';
+import { KIORLY_API, WEBHOOK_SECRET } from '../src/env.js';
 import { bookWith, clinicCharges, clinicDecision, completeVisit, decisionOf, evidenceAsClinic, freshPatient, newLinkCode, seedTouch, signClinicLt, signedHeaders } from '../src/growth.js';
 
 /**
@@ -132,11 +132,11 @@ describe('growth booking integration: decision at hold, signed acquisition block
     expect((await q('kiorly', `select count(*)::int c from "Appointment" where "externalReference" = $1`, [b.id]))[0].c).toBe(1);
     // the evidence endpoint: the same signed request twice is refused the second time (one-time nonce); an edited path fails the signature
     const path = `/api/v1/growth/v1/evidence/${b.id}`; const h = { ...signedHeaders('GET', path), 'x-kiorly-org-ref': org };
-    const first = await fetch(`${KIOREX_API.replace('/api/v1', '')}${path}`, { headers: h }); const second = await fetch(`${KIOREX_API.replace('/api/v1', '')}${path}`, { headers: h });
+    const first = await fetch(`${KIORLY_API.replace('/api/v1', '')}${path}`, { headers: h }); const second = await fetch(`${KIORLY_API.replace('/api/v1', '')}${path}`, { headers: h });
     expect(first.status).toBe(200); expect(second.status).toBe(401);
-    const edited = await fetch(`${KIOREX_API.replace('/api/v1', '')}/api/v1/growth/v1/evidence/${b.id}x`, { headers: { ...signedHeaders('GET', path), 'x-kiorly-org-ref': org } });
+    const edited = await fetch(`${KIORLY_API.replace('/api/v1', '')}/api/v1/growth/v1/evidence/${b.id}x`, { headers: { ...signedHeaders('GET', path), 'x-kiorly-org-ref': org } });
     expect(edited.status).toBe(401);
-    const wrongSecret = await fetch(`${KIOREX_API.replace('/api/v1', '')}${path}`, { headers: { ...signedHeaders('GET', path, 'wrong-secret'), 'x-kiorly-org-ref': org } });
+    const wrongSecret = await fetch(`${KIORLY_API.replace('/api/v1', '')}${path}`, { headers: { ...signedHeaders('GET', path, 'wrong-secret'), 'x-kiorly-org-ref': org } });
     expect(wrongSecret.status).toBe(401);
     expect(WEBHOOK_SECRET).toBeTruthy();
   });
