@@ -31,3 +31,6 @@ New repo: `bash _templates/kiorly-repo-template/bootstrap.sh <cloned-empty-repo-
 - `[skip ci]` in a commit message makes GitHub skip the run entirely (no check is reported, not even a green one). The aggregate job cannot report in that case. Only a problem if branch protection with required checks is turned on.
 - Composite actions cannot call `hashFiles()`; digests are computed in shell.
 - Self-test: `.github/workflows/ci-library-selftest.yml` runs when the library changes.
+
+## gitleaks pin and guard
+The blocking scanner is pinned to 8.21.2. It reads only the legacy `[allowlist]` table; `[[allowlists]]` (8.25+) is silently ignored, so `kiorly-gitleaks.yml` fails a repo whose `.gitleaks.toml` uses it while the pin is below 8.25. The weekly scan also runs a non-blocking `gitleaks-next` job (8.30.1) that writes counts per rule to the job summary only (no artifact, no locations; callers may be public). The pin moves only after every repo is at 0 new findings without any widened allowlist or baseline.
