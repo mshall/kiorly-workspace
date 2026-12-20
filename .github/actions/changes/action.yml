@@ -1,0 +1,44 @@
+# Kiorly CI library: change detection. Outputs code=false only when EVERY changed file matches docs-regex.
+# Fail-safe: anything unknown (no diff available, dispatch, schedule, error) gives code=true.
+# Requires actions/checkout to have run first (depth 1 is enough). Needs no token beyond the default read access.
+name: Kiorly changes
+description: Detect docs-only changes so heavy jobs can skip while the aggregate check still reports
+
+inputs:
+  docs-regex:
+    description: Extended regex (grep -E) of paths that are documentation only. A path that tests, builds or generators read must NOT match.
+    required: false
+    default: '(^|/)[^/]+\.md$|^docs?/|^_docs/'
+
+outputs:
+  code:
+    description: "true when at least one changed file is not documentation (or detection failed)"
+    value: ${{ steps.detect.outputs.code }}
+  docs-only:
+    description: inverse of code
+    value: ${{ steps.detect.outputs.docs_only }}
+
+runs:
+  using: composite
+  steps:
+    - id: detect
+      shell: bash
+      env:
+        EVENT: ${{ github.event_name }}
+        PR_BASE: ${{ github.event.pull_request.base.sha }}
+        PUSH_BEFORE: ${{ github.event.before }}
+        DOCS_REGEX: ${{ inputs.docs-regex }}
+      run: |
+        set -uo pipefail
+        emit() { echo "code=$1" >> "$GITHUB_OUTPUT"; [ "$1" = true ] && echo "docs_only=false" >> "$GITHUB_OUTPUT" || echo "docs_only=true" >> "$GITHUB_OUTPUT"; echo "changes: code=$1 ($2)"; }
+        case "$EVENT" in
+          pull_request|pull_request_target) base="$PR_BASE" ;;
+          push) base="$PUSH_BEFORE" ;;
+          *) emit true "event $EVENT always runs everything"; exit 0 ;;
+        esac
+        if [ -z "$base" ] || [ "$base" = 0000000000000000000000000000000000000000 ]; then emit true "no base commit"; exit 0; fi
+        git fetch --no-tags --depth=1 origin "$base" >/dev/null 2>&1 || { emit true "base not fetchable"; exit 0; }
+        files="$(git diff --name-only "$base" HEAD 2>/dev/null)" || { emit true "diff failed"; exit 0; }
+        if [ -z "$files" ]; then emit true "empty diff"; exit 0; fi
+        other="$(printf '%s\n' "$files" | grep -Ev "$DOCS_REGEX" || true)"
+        if [ -n "$other" ]; then emit true "$(printf '%s\n' "$other" | wc -l | tr -d ' ') non-doc file(s), e.g. $(printf '%s\n' "$other" | head -1)"; else emit false "$(printf '%s\n' "$files" | wc -l | tr -d ' ') doc-only file(s)"; fi

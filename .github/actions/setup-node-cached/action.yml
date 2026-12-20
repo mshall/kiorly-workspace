@@ -1,0 +1,92 @@
+# Kiorly CI library: Node setup with npm download cache, optional exact-key node_modules cache and a retrying install.
+# Standard runners only (zero spend). Public: no secrets are read or written here.
+name: Kiorly setup-node-cached
+description: setup-node with npm cache, optional node_modules restore, install with retries
+
+inputs:
+  node-version:
+    description: Node.js version (ignored when node-version-file is set and exists)
+    required: false
+    default: "26"
+  node-version-file:
+    description: Path to .nvmrc / .node-version / package.json (empty = use node-version)
+    required: false
+    default: ""
+  working-directory:
+    description: Directory that holds package-lock.json
+    required: false
+    default: "."
+  install:
+    description: Run the install step ("true" or "false")
+    required: false
+    default: "true"
+  install-command:
+    description: Install command (run on a node_modules cache miss)
+    required: false
+    default: "npm ci --no-audit --no-fund"
+  node-modules-cache:
+    description: Also cache node_modules by exact lockfile hash (skips npm ci on a hit). Leave false when install scripts must always run.
+    required: false
+    default: "false"
+  node-modules-paths:
+    description: Newline separated paths cached when node-modules-cache is true
+    required: false
+    default: "node_modules"
+
+outputs:
+  cache-hit:
+    description: true when node_modules was restored from cache
+    value: ${{ steps.nm.outputs.cache-hit }}
+
+runs:
+  using: composite
+  steps:
+    - name: Resolve lockfile digest
+      id: lock
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: |
+        set -euo pipefail
+        if [ ! -f package-lock.json ]; then echo "::error::package-lock.json missing in ${{ inputs.working-directory }}"; exit 1; fi
+        # hashFiles() is not available in composite actions: hash in shell. The Node version (file or input) is part of the key.
+        vf="${{ inputs.node-version-file }}"
+        if [ -n "$vf" ] && [ -f "$vf" ]; then ver="$(cat "$vf")"; else ver="${{ inputs.node-version }}"; fi
+        echo "digest=$( { cat package-lock.json; printf '%s' "$ver"; } | sha256sum | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+
+    - name: Setup Node (version from file)
+      if: ${{ inputs.node-version-file != '' }}
+      uses: actions/setup-node@v7
+      with:
+        node-version-file: ${{ inputs.node-version-file }}
+        cache: npm
+        cache-dependency-path: ${{ inputs.working-directory }}/package-lock.json
+
+    - name: Setup Node (explicit version)
+      if: ${{ inputs.node-version-file == '' }}
+      uses: actions/setup-node@v7
+      with:
+        node-version: ${{ inputs.node-version }}
+        cache: npm
+        cache-dependency-path: ${{ inputs.working-directory }}/package-lock.json
+
+    - name: Restore node_modules (exact lockfile key)
+      id: nm
+      if: ${{ inputs.node-modules-cache == 'true' }}
+      uses: actions/cache@v6
+      with:
+        path: ${{ inputs.node-modules-paths }}
+        # Exact key only, no restore-keys: never reuse a module tree from a different lockfile.
+        key: nm-${{ runner.os }}-${{ runner.arch }}-${{ steps.lock.outputs.digest }}
+
+    - name: Install dependencies (retry up to 3 times)
+      if: ${{ inputs.install == 'true' && steps.nm.outputs.cache-hit != 'true' }}
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: |
+        set -uo pipefail
+        for attempt in 1 2 3; do
+          if NPM_CONFIG_LOGLEVEL=error ${{ inputs.install-command }}; then exit 0; fi
+          echo "install attempt ${attempt}/3 failed"
+          [ "$attempt" -lt 3 ] && { npm cache clean --force || true; sleep $((attempt * 5)); }
+        done
+        exit 1

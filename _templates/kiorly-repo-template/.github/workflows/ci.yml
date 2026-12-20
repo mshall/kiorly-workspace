@@ -1,0 +1,60 @@
+# Standard Kiorly CI (fast pipeline). Check names: `changes`, `test`, `ci` (the aggregate; make `ci` the required check).
+# KIORLY_CI_SHA is replaced by bootstrap.sh with a pinned commit of mshall/kiorly-workspace.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Superseded PR runs are cancelled. In-flight main runs are never cancelled (deploys can hang off them).
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.c.outputs.code }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 1 }
+      - id: c
+        uses: mshall/kiorly-workspace/.github/actions/changes@KIORLY_CI_SHA
+
+  test:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: mshall/kiorly-workspace/.github/actions/setup-node-cached@KIORLY_CI_SHA
+        with:
+          node-version-file: .nvmrc
+      - run: npm run lint --if-present
+      - run: npm run typecheck --if-present
+      - run: npm test --if-present
+      - run: npm run build --if-present
+      - uses: mshall/kiorly-workspace/.github/actions/naming-gate@KIORLY_CI_SHA
+      - uses: mshall/kiorly-workspace/.github/actions/flags-default-enabled@KIORLY_CI_SHA
+
+  gitleaks:
+    uses: mshall/kiorly-workspace/.github/workflows/kiorly-gitleaks.yml@KIORLY_CI_SHA
+
+  # Always runs; this is the required check. Passes when everything passed, or when the change was docs-only.
+  ci:
+    if: always()
+    needs: [changes, test, gitleaks]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: mshall/kiorly-workspace/.github/actions/aggregate@KIORLY_CI_SHA
+        with:
+          needs: ${{ toJSON(needs) }}
+          docs-only: ${{ needs.changes.outputs.code != 'true' }}
