@@ -8,7 +8,9 @@
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const root = path.join(__dirname, "..");
 const check = process.argv.includes("--check");
-const R = JSON.parse(fs.readFileSync(path.join(root, "registry.json"), "utf8"));
+const argAfter = (f) => { const i = process.argv.indexOf(f); return i > 0 ? process.argv[i + 1] : null; };
+const gateOnly = process.argv.includes("--gate-only"); // evaluate the colour gate (optionally on --registry <file>) and write nothing
+const R = JSON.parse(fs.readFileSync(argAfter("--registry") || path.join(root, "registry.json"), "utf8"));
 const read = (f) => fs.readFileSync(path.join(root, "source", f), "utf8");
 const sha = (s) => crypto.createHash("sha256").update(s).digest("hex");
 
@@ -22,7 +24,8 @@ const hex = (c) => "#" + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).
 const lum = (h) => { const [r, g, b] = rgb(h).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 const mix = (a, b, t) => hex(rgb(a).map((v, i) => v + (rgb(b)[i] - v) * t));
-// Text-safe variant: darken (light) or lighten (dark) toward black/white until >= 4.5:1 on the theme background.
+// Accent-dependent colours are DERIVED and GATED in scripts/color.cjs (OKLCH lightness shift, hue and chroma kept); see docs/COLOUR-SYSTEM.md.
+const COLOR = require("./color.cjs");
 function textSafe(accent, bg, dir) { let c = accent, t = 0; while (contrast(c, bg) < 4.5 && t < 1) { t += 0.02; c = mix(accent, dir === "darken" ? "#000000" : "#FFFFFF", t); } return c; }
 
 // ---- source integrity and structural recolour ----
@@ -42,6 +45,7 @@ const relabel = (svg, label) => svg.replace(/aria-label="[^"]*"/, `aria-label="$
 // Dark icon is derived from the light icon: indigo bars -> dark indigo, accent bars -> dark accent (the founder supplied no dark icon).
 const iconDarkBase = () => SRC.icon.split(`<g fill="${INDIGO.light}">`).join(`<g fill="${INDIGO.dark}">`);
 
+const gateFailures = [];
 const pids = Object.keys(R.products);
 const out = {}; // filename -> content
 const manifest = { generatedFrom: Object.fromEntries(Object.entries(SRC).map(([k, v]) => [k, sha(v)])), files: {} };
@@ -58,13 +62,21 @@ for (const id of pids) {
     [`${prefix}-icon-dark.svg`, relabel(recolor(iconDarkBase(), OCEAN.light, darkAccent), label + " Icon")],
   ];
   for (const [f, c] of variants) { out["dist/svg/" + f] = c; manifest.files["dist/svg/" + f] = sha(c); }
+  const surf = (m) => ({ bg: R.surfaces[m].bg, surface: R.surfaces[m].surface, surfaceSecondary: R.surfaces[m]["surface-secondary"], ink: m === "light" ? R.surfaces.light.text : R.surfaces.dark.bg });
+  const ov = p.overrides || {};
+  const dl = COLOR.deriveAccent(lightAccent, "light", surf("light"), Object.fromEntries(Object.entries(ov).filter(([, v]) => v.light).map(([k, v]) => [k, v.light])));
+  const dd = COLOR.deriveAccent(darkAccent, "dark", surf("dark"), Object.fromEntries(Object.entries(ov).filter(([, v]) => v.dark).map(([k, v]) => [k, v.dark])));
+  gateFailures.push(...COLOR.gateAccent(id, "light", dl, surf("light")), ...COLOR.gateAccent(id, "dark", dd, surf("dark")));
+  const pick = (k) => ({ light: dl[k], dark: dd[k] });
+  const { overrides: _o, ...pPublic } = p;
   resolved.products[id] = {
-    ...p,
-    accent: { light: lightAccent, dark: darkAccent },
-    accentText: { light: textSafe(lightAccent, R.surfaces.light.bg, "darken"), dark: textSafe(darkAccent, R.surfaces.dark.bg, "lighten") },
-    accentSoft: { light: mix(lightAccent, "#FFFFFF", 0.9), dark: mix(darkAccent, R.surfaces.dark.bg, 0.82) },
+    ...pPublic,
+    accent: pick("accent"), accentText: pick("accentText"), accentSoft: pick("accentSoft"),
+    accentSolid: pick("accentSolid"), accentHover: pick("accentHover"), onAccent: pick("onAccent"),
   };
 }
+if (gateFailures.length) { console.error("COLOUR GATE FAILED (brand registry):\n" + gateFailures.join("\n")); process.exit(1); }
+if (gateOnly) { console.log(`colour gate ok: ${pids.length} products x 2 modes`); process.exit(0); }
 // Identity guarantee: core/business/radiology share Ocean, so their output must equal the founder files byte for byte (except the label).
 if (out["dist/svg/kiorly-logo.svg"] !== SRC.logo) throw new Error("core light logo is not identical to the founder source");
 if (out["dist/svg/kiorly-logo-dark.svg"] !== SRC.logoDark) throw new Error("core dark logo is not identical to the founder source");
