@@ -176,3 +176,14 @@ variable "api_host_aliases" {
   default     = {}
   description = "Additional canonical API hosts (registry id => backend api service id). See modules/stack."
 }
+
+variable "directory_rewrite_file" {
+  type        = string
+  default     = ""
+  description = "Set when running from a git worktree: file in the sibling repo (single source)."
+}
+variable "spa_rewrite_file" {
+  type        = string
+  default     = ""
+  description = "Set when running from a git worktree: file in the sibling repo (single source)."
+}

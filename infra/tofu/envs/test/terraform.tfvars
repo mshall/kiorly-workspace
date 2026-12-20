@@ -16,9 +16,9 @@ services = {
   "kiorly.pharmacies"  = { type = "static", with_api = true, api_paths = ["/marketplace/*"] }           # signed Kiorex partner API (outside /api/v1 by contract)
   "kiorly.labs"        = { type = "static", with_api = true, api_paths = ["/marketplace/*"] }
   "kiorly.marketing"   = { type = "static", with_api = true, api_service = "kiorex.marketplace", rewrite = "spa-prerender" } # test.kiorly.com is the PATIENT site (11 Dec 2026): the same build as kiorex.marketplace, SPA + /api/* to the platform. Business moved to business.test
-  "kiorly.business"    = { type = "static", with_api = false, rewrite = "directory" }             # Landing V3: the same site on business.test.kiorly.com
-  "kiorly.admin"       = { type = "static", with_api = true, api_service = "kiorex.admin" }       # CANONICAL admin origin (admin.test.kiorly.com): one Control Center build, three workspace entry routes /global /marketplace /business; /api/* to the platform API
-  "kiorly.app"         = { type = "static", with_api = false, idp_proxy = true }                  # apps/kiorly-home (ADR-038): SPA fallback to /index.html for /signin and /signin/<product>; /idp/* proxied to Passport (workspaces call has no CORS); product APIs directly (CORS)
+  "kiorly.business"    = { type = "static", with_api = false, rewrite = "directory" }                                        # Landing V3: the same site on business.test.kiorly.com
+  "kiorly.admin"       = { type = "static", with_api = true, api_service = "kiorex.admin" }                                  # CANONICAL admin origin (admin.test.kiorly.com): one Control Center build, three workspace entry routes /global /marketplace /business; /api/* to the platform API
+  "kiorly.app"         = { type = "static", with_api = false, idp_proxy = true }                                             # apps/kiorly-home (ADR-038): SPA fallback to /index.html for /signin and /signin/<product>; /idp/* proxied to Passport (workspaces call has no CORS); product APIs directly (CORS)
   # 3 Dec 2026 (founder approval): Radiology and Dental on kx-test. Type api: the web container serves /app/ and proxies its own API, so every path
   # goes to the origin. Covered by the existing *.test.kiorly.com certificate; no S3 site bucket. The Orthanc image archive stays off.
   "kiorly.radiology" = { type = "api" }

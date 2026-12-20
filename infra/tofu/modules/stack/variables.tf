@@ -191,3 +191,12 @@ variable "api_host_aliases" {
     error_message = "api_host_aliases keys must not be deployed services and every value must be a deployed api service."
   }
 }
+
+variable "directory_rewrite_file" {
+  type    = string
+  default = ""
+}
+variable "spa_rewrite_file" {
+  type    = string
+  default = ""
+}

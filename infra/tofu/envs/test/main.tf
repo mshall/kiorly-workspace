@@ -6,6 +6,9 @@ locals {
 module "stack" {
   source = "../../modules/stack"
 
+  directory_rewrite_file = var.directory_rewrite_file
+  spa_rewrite_file       = var.spa_rewrite_file
+
   providers = {
     aws           = aws
     aws.us_east_1 = aws.us_east_1
