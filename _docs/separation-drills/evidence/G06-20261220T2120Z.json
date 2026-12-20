@@ -1,0 +1,79 @@
+{
+  "gate": "G06",
+  "title": "Marketplace down while Provider Services keep operating",
+  "kind": "REAL_TEST",
+  "mockOnly": false,
+  "environment": "AWS TEST",
+  "buildId": "51d23e7d653e49a79477f2e09903f3829834fca9",
+  "startedAt": "2026-12-20T21:20:14Z",
+  "finishedAt": "2026-12-20T21:20:39Z",
+  "artifact": "_docs/separation-drills/evidence/G06-20261220T2120Z.json",
+  "injection": "AWS SSM AWS-RunShellScript on kx-test-host-0: sudo docker stop kx-test-platform-api-1 -> Exited (1); restored with sudo docker start kx-test-platform-api-1",
+  "checks": [
+    {
+      "name": "preflight build-id (admin.test.kiorly.com/build-id.json)",
+      "observed": "51d23e7d653e49a79477f2e09903f3829834fca9",
+      "ok": true
+    },
+    {
+      "name": "before: marketplace api.test health/ready",
+      "observed": "200",
+      "ok": true
+    },
+    {
+      "name": "injection: kx-test-platform-api-1 state",
+      "observed": "Exited (1)",
+      "ok": true
+    },
+    {
+      "name": "marketplace absent: api.test /api/v1/health/ready",
+      "observed": "502",
+      "ok": true
+    },
+    {
+      "name": "provider pharmacy: pharmacies.test /api/v1/health/ready",
+      "observed": "200",
+      "ok": true
+    },
+    {
+      "name": "provider lab: labs.test /api/v1/health/ready",
+      "observed": "200",
+      "ok": true
+    },
+    {
+      "name": "provider dental: dental.test /healthz",
+      "observed": "200",
+      "ok": true
+    },
+    {
+      "name": "provider radiology: radiology.test /healthz",
+      "observed": "200",
+      "ok": true
+    },
+    {
+      "name": "passport: .well-known/openid-configuration",
+      "observed": "200",
+      "ok": true
+    },
+    {
+      "name": "restore: marketplace api.test health/ready",
+      "observed": "200",
+      "ok": true
+    },
+    {
+      "name": "restore: build-id unchanged",
+      "observed": "51d23e7d653e49a79477f2e09903f3829834fca9",
+      "ok": true
+    }
+  ],
+  "verdict": "PARTIAL",
+  "notExercised": [
+    "business flows beyond health endpoints (CLINIC_LINK booking, provider widget, vertical backends, provider onboarding)",
+    "0 requests to Marketplace in provider-service logs (not measured)",
+    "attribution events queued in the outbox instead of failing (not measured)"
+  ],
+  "cleanup": [
+    "kx-test-platform-api-1 restarted; api.test health 200 and build-id 51d23e7d verified at 21:20:39Z"
+  ],
+  "notes": "G06 health-level re-run on TEST build 51d23e7d (21:04Z) after Passport was restored to 200 (first attempt at 21:10Z saw passport OIDC 502 before and after injection; reported CONFLICT c2eb1efa). Earlier PARTIAL runs: bdf86560, c78ad58f, afcf0ffe, cd571ca1, 527b454c. Health-level only -> PARTIAL; spec G06 stays BLOCKED."
+}
