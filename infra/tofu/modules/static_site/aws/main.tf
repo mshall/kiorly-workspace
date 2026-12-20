@@ -9,7 +9,7 @@ locals {
 resource "aws_s3_bucket" "site" {
   for_each = var.sites
   bucket   = "${var.name_prefix}-site-${replace(each.key, ".", "-")}-${local.account_id}"
-  tags     = merge(var.tags, { Service = each.key })
+  tags     = merge(var.tags, { Service = replace(each.key, "kiorex", "kiorly") })
 }
 resource "aws_s3_bucket_public_access_block" "site" {
   for_each                = var.sites
@@ -68,7 +68,7 @@ resource "aws_cloudfront_function" "spa" {
 # and /.well-known/ is never redirected (app link files are not followed through redirects). /api/* is a separate behaviour.
 resource "aws_cloudfront_function" "redirect" {
   for_each = { for k, s in var.sites : k => s if s.redirect_host != "" }
-  name     = "${var.name_prefix}-redirect-${replace(each.key, ".", "-")}"
+  name     = "${var.name_prefix}-redirect-${replace(replace(each.key, "kiorex", "kiorly"), ".", "-")}"
   runtime  = "cloudfront-js-2.0"
   publish  = true
   code     = <<-JS
@@ -95,7 +95,7 @@ resource "aws_cloudfront_function" "directory" {
   name    = "${var.name_prefix}-directory-index-rewrite"
   runtime = "cloudfront-js-2.0"
   publish = true
-  code    = file("${path.module}/../../../../../kiorex-account/apps/kiorly-site/deploy/cloudfront-index-rewrite.js")
+  code    = file(var.directory_rewrite_file != "" ? var.directory_rewrite_file : "${path.module}/../../../../../kiorex-account/apps/kiorly-site/deploy/cloudfront-index-rewrite.js")
 }
 
 # Patient web SPA with per-language link previews (rewrite = "spa-prerender"): the shells under /prerender/<lang>/ are chosen from the URL (/ar, /en, ?lang=)
@@ -108,7 +108,7 @@ resource "aws_cloudfront_function" "spa_prerender" {
   name    = "${var.name_prefix}-spa-prerender-rewrite"
   runtime = "cloudfront-js-2.0"
   publish = true
-  code    = file("${path.module}/../../../../../kiorex-platform/apps/web/edge/spa-rewrite.js")
+  code    = file(var.spa_rewrite_file != "" ? var.spa_rewrite_file : "${path.module}/../../../../../kiorex-platform/apps/web/edge/spa-rewrite.js")
 }
 
 # Same-origin Passport path for Kiorly Home: /idp/token becomes /token on the Passport origin. Only sites with idp_proxy get the behaviour.
@@ -347,7 +347,7 @@ resource "aws_cloudfront_distribution" "site" {
     minimum_protocol_version       = local.custom ? "TLSv1.2_2021" : null
   }
 
-  tags = merge(var.tags, { Name = "${var.name_prefix}-${each.key}", Service = each.key })
+  tags = merge(var.tags, { Name = "${var.name_prefix}-${each.key}", Service = replace(each.key, "kiorex", "kiorly") })
 }
 
 data "aws_iam_policy_document" "site" {

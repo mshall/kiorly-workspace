@@ -1,0 +1,36 @@
+# Release of kiorly-provider-services to AWS TEST only. Manual or tag trigger; production is NOT wired (no prod role exists, none is requested).
+# Disabled until the founder enables it: set repository variable PROVIDER_RELEASE_ENABLED=true. Free plan private repo: no environment protection rules, so the
+# gate is (a) the variable, (b) the exact-subject OIDC trust (main branch or the release tag only), (c) the coordinator checking ci-required on the SAME sha.
+name: release-test
+on:
+  workflow_dispatch: { inputs: { sha: { description: "commit sha (must be on main with ci-required green)", required: true } } }
+concurrency: { group: release-test, cancel-in-progress: false }   # serialise deploys; never cancel a running release
+permissions: { contents: read, id-token: write }
+env: { AWS_REGION: eu-central-1 }
+jobs:
+  release:
+    if: ${{ vars.PROVIDER_RELEASE_ENABLED == 'true' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { ref: "${{ inputs.sha }}", fetch-depth: 0 }
+      - name: sha is on main and ci-required passed for exactly this sha
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git merge-base --is-ancestor "${{ inputs.sha }}" origin/main
+          gh api "repos/${{ github.repository }}/commits/${{ inputs.sha }}/check-runs" --jq '[.check_runs[]|select(.name=="ci-required")|.conclusion]|first' | grep -qx success
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with: { node-version: 26, cache: npm }
+      - run: npm ci --ignore-scripts --no-audit --no-fund && npm run build -w apps/api
+      - uses: aws-actions/configure-aws-credentials@v6          # same tag as the marketplace workflows; pin to the full commit sha when enabling
+        with: { role-to-assume: "${{ vars.AWS_PROVIDER_TEST_DEPLOY_ROLE_ARN }}", aws-region: "${{ env.AWS_REGION }}" }
+      - name: build + push image, write immutable manifest
+        run: |
+          IMAGE="${{ vars.PROVIDER_ECR_REPO }}"; TAG="${{ inputs.sha }}"
+          docker build -f apps/api/Dockerfile -t "$IMAGE:$TAG" .
+          docker push "$IMAGE:$TAG"; DIGEST="$(docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE:$TAG")"
+          node -e "console.log(JSON.stringify({service:'provider-services',sha:'$TAG',image:'$DIGEST',lockSha256:require('crypto').createHash('sha256').update(require('fs').readFileSync('package-lock.json')).digest('hex'),contracts:require('./apps/api/package.json').dependencies['@kiorly/contracts'],portContractVersion:process.env.PORT_CONTRACT_VERSION||'unset',builtAt:new Date().toISOString()},null,2))" > release-manifest.json
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with: { name: release-manifest, path: release-manifest.json, retention-days: 14 }   # bounded retention keeps the 500 MB Free storage cap safe
+      # Deploy + canary + parity check + rollback-to-previous-digest steps are added in the cutover PR (RUNBOOK 5). The previous manifest stays available for rollback.

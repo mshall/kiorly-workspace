@@ -1,0 +1,92 @@
+{
+  "section": "S09",
+  "worker": "W355",
+  "sectionTitle": "RADIOLOGY AND COST",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S09-R001",
+      "gap": "Unchanged: department context persists and is permission-tested, but the staff UI still shows only me.org.name (ris-ui.js:46) and examDetail/lists return no department field, so department context is not shown in the UI; radiology code/tests are unchanged and the new clinic/marketplace commits add no radiology department UI."
+    },
+    {
+      "id": "S09-R010",
+      "gap": "Unchanged: study_refs reports received seriesCount/instance_count but there is no expected-vs-received series rule, no missing-series flag/hold in the worklist and no test arrives a study short of series; the exam links IMAGES_RECEIVED on accession+patient match."
+    },
+    {
+      "id": "S09-R013",
+      "gap": "Unchanged: only a non-persisting readingAssignmentProposal/proposeReaders proposal exists; there is no remote-reading assignment record (reader, time, report), no route persists one, and radiology.teleradiology stays launch-locked OFF/PLANNED."
+    },
+    {
+      "id": "S09-R016",
+      "gap": "Unchanged: referral intake handles inbound EXTERNAL_PAPER as UNVERIFIED_EXTERNAL plus manual confirm/announced Clinic referral; ReferralDocument still has no destination field, no outbound referral status lifecycle and no explicit unavailable state for unsupported external integrations."
+    },
+    {
+      "id": "S09-R019",
+      "gap": "Unchanged: no late-arrival rule/flag, clock assertion or test shows a study arriving after its scheduled window is accepted/flagged without duplicate or lost records; archive/outage tests are not late-study tests."
+    },
+    {
+      "id": "S09-R020",
+      "gap": "Unchanged: apps/api/migrations/001_init.sql:76 still makes exams.accession globally unique and no test lets two facilities use the same local identifier; D-92 was founder-approved 18 Dec 2026 as a decision only and no radiology implementation or migration exists."
+    },
+    {
+      "id": "S09-R021",
+      "gap": "Unchanged: backend fails closed (viewerLaunch VIEWER_NOT_CONFIGURED, HTTP 409) and UI catches errors into toast/status, but no test opens the study screen with the DICOM viewer unavailable and asserts a clear degraded/error state while metadata stays accessible."
+    },
+    {
+      "id": "S09-R023",
+      "gap": "Unchanged: no lifecycle archive tier (R032) and no archive-tier retrieval request with recorded request/retrieval status and time distinct from general viewer/proxy handling; managed-archive retrieval and outage recovery do not record a retrieval-request pending/failure state."
+    },
+    {
+      "id": "S09-R025",
+      "gap": "Unchanged: radiology cost-inputs.ts has only readingFeeMinor/equipmentCostMinor/downtimeCostPerHourMinor and FI profitability adds only consumable cost; no management-cost category, rate, computation or report with source and period exists."
+    },
+    {
+      "id": "S09-R027",
+      "gap": "Unchanged: the managed archive stores objects in S3-compatible storage but there is no storage-cost metering, rate, category or report; new cost sheets/categories in other repos are not radiology cost reporting."
+    },
+    {
+      "id": "S09-R028",
+      "gap": "Unchanged: archive retrieval exists (viewer proxy/WADO) without metering; no archive-retrieval cost category, rate or report exists."
+    },
+    {
+      "id": "S09-R029",
+      "gap": "Unchanged: no egress tracking, rate, category or report exists in radiology; new clinic/marketplace billing and provider-site cost work adds none to radiology cost reporting."
+    },
+    {
+      "id": "S09-R030",
+      "gap": "Unchanged: PACS connections exist but no external-PACS cost category, rate or report exists; cost inputs carry no external-PACS key."
+    },
+    {
+      "id": "S09-R032",
+      "gap": "Unchanged: no lifecycle/storage tier code or config exists in radiology (archive_tier/lifecycleTier/storageTier absent) and no tier can be assigned, persisted, shown in study metadata or reported in cost reporting."
+    },
+    {
+      "id": "S09-R033",
+      "gap": "Unchanged: retention_rules are stored and evaluated into erasurePlanFor/retentionReview (automaticDeletion:false, disposal never executes) and holds win, but no configured expiry action is executed; clinic legal-hold/disposal changes are clinic-side and do not change radiology."
+    },
+    {
+      "id": "S09-R037",
+      "gap": "Unchanged: no radiology imaging storage quota/plan limit with current usage vs limit, source and period exists; only Google Drive QUOTA_EXCEEDED retry handling exists, and clinic's atomic storage quota covers clinic files, not radiology imaging."
+    },
+    {
+      "id": "S09-R039",
+      "gap": "Unchanged: FI profitability shows per-exam-code group totals (examinations, knownCostMinor/fee/equipment) and partial direct cost; no cost-per-study metric or display computes total cost divided by counted studies with definition and period."
+    },
+    {
+      "id": "S09-R040",
+      "gap": "Unchanged: no study/report delete route exists (only DELETE /v1/integrations/secrets/:name) and no attempt to delete retention-protected or held study data for cost savings is modelled, denied and audited; a review-only erasure plan is not a tested denial plus audit."
+    },
+    {
+      "id": "S09-R041",
+      "gap": "Unchanged: no seeded high-volume single-branch simulation recording counts, latency and cost and reconciling to an independent oracle exists; business-simulation reconciles revenue only and new support/workload metrics are unrelated."
+    },
+    {
+      "id": "S09-R042",
+      "gap": "Unchanged: fiSimulate accepts SUPPLIER_COST and recomputes scenario margin, and fi_thresholds detectors exist, but no seeded cost-spike simulation raises a configured alert/flag and reconciles the cost view to a fixture oracle."
+    },
+    {
+      "id": "S09-R044",
+      "gap": "Unchanged: no 'unlimited' text was found in radiology, but copy does not state finite imaging storage limits or metered terms and no human content/pricing review record exists; the S29 SE-08 freeze and other new docs are not product copy or a human review."
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { opsLogin, q, waitFor } from '../../src/clients.js';
-import { KIOREX_API, PHARMACY_API, LAB_API } from '../../src/env.js';
+import { KIORLY_API, PHARMACY_API, LAB_API } from '../../src/env.js';
 import { recordDevGate, releaseDevGate, setFlag, waitPartnerFlags, lab, labStaff, pharmacy, pharmacyStaff } from '../../src/verticals.js';
 import { XP } from '../../src/xp.js';
 
@@ -13,7 +13,7 @@ import { XP } from '../../src/xp.js';
  * Flags ON only on this private stack with DEV-ONLY gate evidence: pharmacy.supplier_order_link, lab.supplier_order_link, the comms_via_hub flags, kiorly.comms_ingress.
  */
 const TOKEN_RE = /\/supplier-orders\/(sl1[A-Za-z0-9_-]{20,})/;
-const dev = () => fetch(`${KIOREX_API}/dev/messaging/outbox?limit=200`).then((r) => r.json()).then((b: any) => (b.items ?? []) as any[]);
+const dev = () => fetch(`${KIORLY_API}/dev/messaging/outbox?limit=200`).then((r) => r.json()).then((b: any) => (b.items ?? []) as any[]);
 const pub = (base: string, method: string, path: string, body?: unknown) => fetch(`${base}/public/supplier-orders/${path}`, { method, headers: { 'content-type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) })
   .then(async (r) => ({ status: r.status, headers: r.headers, body: await r.json().catch(() => null) }));
 /** the token the supplier received: the delivered hub message for this order (the product's own message copy is redacted) */

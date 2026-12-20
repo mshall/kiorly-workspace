@@ -1,0 +1,24 @@
+{
+  "gate": "G10",
+  "title": "Payment outage and late callback",
+  "owner": "separation QA (DeepSeek DS-1 harness)",
+  "environment": "AWS TEST only; synthetic data only; never the live pilot or production",
+  "status": "BLOCKED",
+  "blocker": "Sandbox payment outage/late-callback suite not run on TEST: Pay port returns 501 PORT_OP_NOT_WIRED and the sandbox provider outage switch is not available to this harness.",
+  "precondition": [
+    "AWS TEST only; synthetic data only",
+    "Kiorly Pay sandbox (no real charges)",
+    "a synthetic booking requiring a deposit and a free flow"
+  ],
+  "injectedFailure": "Take the payment provider offline during checkout; deliver the callback late (after the booking window).",
+  "expectedBehaviour": [
+    "deposit-required bookings blocked with a typed error; free flows continue",
+    "0 duplicate charges; uncertain status preserved until verified",
+    "reconciled outcomes; no real side effects"
+  ],
+  "evidenceArtifact": "_docs/separation-drills/evidence/G10-<utc>.json (produced only by a real TEST run of the runner; no mock-only evidence counts)",
+  "cleanup": [
+    "restore provider; reconcile the synthetic charges; record artifact"
+  ],
+  "sourceGate": "Clinic launch-gates/launch-manifest.json (read-only; G06-G13 all BLOCKED/NOT_RUN, evidence null at 2026-12-19)"
+}

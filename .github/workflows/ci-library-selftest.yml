@@ -1,0 +1,78 @@
+# Self-test for the Kiorly CI library (actions under .github/actions, workflow kiorly-gitleaks.yml, template folder).
+# Runs only when the library changes. Standard runner, no secrets.
+name: ci-library-selftest
+
+on:
+  pull_request:
+    paths:
+      - ".github/actions/**"
+      - ".github/workflows/kiorly-gitleaks.yml"
+      - ".github/workflows/ci-library-selftest.yml"
+      - "_templates/kiorly-repo-template/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-library-selftest-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - id: changes
+        uses: ./.github/actions/changes
+      - name: changes reported code=true (this PR edits workflow files)
+        run: test "${{ steps.changes.outputs.code }}" = true
+      - name: changes classifies a docs-only diff
+        run: |
+          set -euo pipefail
+          printf 'a/README.md\ndocs/x.md\n' > /tmp/files
+          if grep -Ev '(^|/)[^/]+\.md$|^docs?/|^_docs/' /tmp/files; then echo "regex must treat these as docs"; exit 1; fi
+          printf 'src/a.ts\n' | grep -Ev '(^|/)[^/]+\.md$|^docs?/|^_docs/' >/dev/null
+      - name: aggregate passes when all needs succeeded
+        uses: ./.github/actions/aggregate
+        with:
+          needs: '{"a":{"result":"success"},"b":{"result":"success"}}'
+      - name: aggregate accepts skipped only when docs-only
+        uses: ./.github/actions/aggregate
+        with:
+          needs: '{"a":{"result":"success"},"b":{"result":"skipped"}}'
+          docs-only: "true"
+      - name: aggregate rejects skipped on a code change
+        id: rej1
+        continue-on-error: true
+        uses: ./.github/actions/aggregate
+        with:
+          needs: '{"a":{"result":"success"},"b":{"result":"skipped"}}'
+      - name: aggregate rejects failure
+        id: rej2
+        continue-on-error: true
+        uses: ./.github/actions/aggregate
+        with:
+          needs: '{"a":{"result":"failure"}}'
+          docs-only: "true"
+      - name: both rejections really failed
+        run: test "${{ steps.rej1.outcome }}" = failure && test "${{ steps.rej2.outcome }}" = failure
+      - name: naming gate passes on the workspace library paths only (script self-check)
+        run: |
+          set -euo pipefail
+          d="$(mktemp -d)"; cd "$d"; git init -q; echo ok > a.txt; git add .
+          CEILING_FILE=none EXCLUDE_REGEX='^$' node "$GITHUB_WORKSPACE/.github/actions/naming-gate/check.mjs"
+          w="$(node -e 'console.log(["ki","orex"].join(""))')"; echo "$w" > b.txt; git add .
+          if CEILING_FILE=none EXCLUDE_REGEX='^$' node "$GITHUB_WORKSPACE/.github/actions/naming-gate/check.mjs"; then echo "gate should have failed"; exit 1; fi
+      - name: flags check passes and fails as designed
+        run: |
+          set -euo pipefail
+          d="$(mktemp -d)"
+          echo '{"flags":[{"key":"a.b","product":"p","class":"Module"},{"key":"k.lock","product":"p","defaultEnabled":false,"launchLocked":true}]}' > "$d/ok.json"
+          echo '{"flags":[{"key":"a.b","product":"p","defaultEnabled":false,"class":"Module"}]}' > "$d/bad.json"
+          CATALOGUE="$d/ok.json" EXEMPT_CLASSES=Security node .github/actions/flags-default-enabled/check.mjs
+          if CATALOGUE="$d/bad.json" EXEMPT_CLASSES=Security node .github/actions/flags-default-enabled/check.mjs; then echo "should have failed"; exit 1; fi
+      - name: template pins resolve (bootstrap.sh dry run into a temp dir)
+        run: |
+          set -euo pipefail
+          bash _templates/kiorly-repo-template/bootstrap.sh "$(mktemp -d)/repo" "$GITHUB_SHA"

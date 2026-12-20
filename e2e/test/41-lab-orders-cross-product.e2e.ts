@@ -13,7 +13,7 @@ import { lab, labStaff, recordDevGate, releaseDevGate, setFlag, waitPartnerFlags
  * wallet and the Clinic), N (the lab's operating-mode switch). What the stack cannot do is named in the last test and in LAB_CONTINUATION.md (Integration stream).
  *
  *   scripts/up.sh --only=passport; scripts/clinic-clone.sh; scripts/lab-orders-stack.sh up
- *   E2E_LAB_ORDERS_STACK=1 E2E_KIORLY_URL=http://localhost:3014 E2E_KIOREX_URL=http://localhost:4004 E2E_LAB_URL=http://localhost:3204 \
+ *   E2E_LAB_ORDERS_STACK=1 E2E_KIORLY_URL=http://localhost:3014 E2E_KIORLY_URL=http://localhost:4004 E2E_LAB_URL=http://localhost:3204 \
  *   E2E_DB_MAP="kiorly=kiorly_e2e12,kiorex_platform=kiorex_e2e12,kiorly_lab=kiorly_lab_e2e12" npx vitest run test/41-lab-orders-cross-product.e2e.ts
  */
 const ON = !!process.env.E2E_LAB_ORDERS_STACK;

@@ -6,7 +6,7 @@ import { kiorex, q, sleep } from '../src/clients.js';
 import { tokens } from '../src/fixtures.js';
 import { secondSuperAdmin } from '../src/growth.js';
 import { unlockForRun } from '../src/growth-p3.js';
-import { KIOREX_API } from '../src/env.js';
+import { KIORLY_API } from '../src/env.js';
 import { resetRateLimits } from '../src/db.js';
 
 /**
@@ -26,9 +26,9 @@ describe('34. growth experiments: assignment, SRM, stop, ship-winner via maker-c
   const visitor = (i: number) => `kxv_e2e34${RUN}${String(i).padStart(14, '0')}`;
   let calls = 0; const pace = async () => { if (++calls % 40 === 0) await resetRateLimits(); }; // the public endpoints are rate limited per network and minute; the suite resets the shared buckets between batches
   const serve = async (i: number) => { await pace(); return serve_(i); };
-  const serve_ = (i: number) => fetch(`${KIOREX_API}${PUB}/assignments`, { headers: { 'x-kx-consent': 'analytics', cookie: `kxv=${visitor(i)}` } }).then(async (r) => ({ status: r.status, body: await r.json() as any, setCookie: r.headers.get('set-cookie') }));
+  const serve_ = (i: number) => fetch(`${KIORLY_API}${PUB}/assignments`, { headers: { 'x-kx-consent': 'analytics', cookie: `kxv=${visitor(i)}` } }).then(async (r) => ({ status: r.status, body: await r.json() as any, setCookie: r.headers.get('set-cookie') }));
   const expose = async (i: number, key: string) => { await pace(); return expose_(i, key); };
-  const expose_ = (i: number, key: string) => fetch(`${KIOREX_API}${PUB}/exposures`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-kx-consent': 'analytics', cookie: `kxv=${visitor(i)}` }, body: JSON.stringify({ experiment: key }) }).then((r) => r.json() as Promise<any>);
+  const expose_ = (i: number, key: string) => fetch(`${KIORLY_API}${PUB}/exposures`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-kx-consent': 'analytics', cookie: `kxv=${visitor(i)}` }, body: JSON.stringify({ experiment: key }) }).then((r) => r.json() as Promise<any>);
   /** Dev-database time travel: backdate a started experiment and its exposures by `days`, with the immutability triggers off for ONE transaction. */
   async function backdate(id: string, days: number) {
     const c = new pg.Client({ connectionString: DB('kiorex_platform') }); await c.connect();
@@ -55,7 +55,7 @@ describe('34. growth experiments: assignment, SRM, stop, ship-winner via maker-c
 
   it('a landing-copy experiment at 50/50: stable assignment, consent matrix, exposure idempotent; after the minimum days a valid interval and the winner; ship-winner is a proposal only', async () => {
     const e = await start({ minSample: 50 });
-    expect((await fetch(`${KIOREX_API}${PUB}/assignments`)).status).toBe(200); expect(((await (await fetch(`${KIOREX_API}${PUB}/assignments`)).json()) as any).assignments).toEqual([]); // no consent: control, nothing recorded
+    expect((await fetch(`${KIORLY_API}${PUB}/assignments`)).status).toBe(200); expect(((await (await fetch(`${KIORLY_API}${PUB}/assignments`)).json()) as any).assignments).toEqual([]); // no consent: control, nothing recorded
     const arm: Record<string, string> = {}; for (let i = 0; i < 160; i++) { const r = await serve(i); expect(r.status).toBe(200); expect(r.setCookie).toMatch(/kxe=/); arm[visitor(i)] = r.body.assignments[0].variant; }
     for (let i = 0; i < 160; i += 20) expect((await serve(i)).body.assignments[0].variant).toBe(arm[visitor(i)]); // stickiness
     for (let i = 0; i < 160; i++) { const r = await expose(i, e.key); expect(r.recorded).toBe(true); expect((await expose(i, e.key)).recorded).toBe(false); }

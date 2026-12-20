@@ -15,7 +15,7 @@ import { resetOtpLimits } from '../src/db.js';
  *   - CARE_PLAN_SUGGESTED (the real route) makes the home-visit prompt of the same visit.
  * The launch-locked package flag gets the DEV-ONLY gate evidence for the PRIVATE database and loses it again in afterAll. Nothing here is a real approval.
  */
-const STACK = process.env.E2E_KIOREX_URL?.includes(':4139');
+const STACK = process.env.E2E_KIORLY_URL?.includes(':4139');
 const d = STACK ? describe : describe.skip; // never runs against the shared stack (it does not carry this build)
 d('40. Cross-product on the real Clinic: appointment id, visit times, care plan suggestion', () => {
   let ops: string; let patient: string; let staff: string; let sub = ''; let bookingId = ''; let apt: any; let encId = '';

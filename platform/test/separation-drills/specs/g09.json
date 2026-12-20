@@ -1,0 +1,24 @@
+{
+  "gate": "G09",
+  "title": "Last-slot booking concurrency: exactly one winner, no double booking",
+  "owner": "separation QA (DeepSeek DS-1 harness)",
+  "environment": "AWS TEST only; synthetic data only; never the live pilot or production",
+  "status": "BLOCKED",
+  "blocker": "Last-slot concurrency test on TEST not run: booking ports return 501 PORT_OP_NOT_WIRED; the concurrent multi-channel test harness (website, reception, app, Marketplace) is not deployed on TEST.",
+  "precondition": [
+    "AWS TEST only; synthetic data only",
+    "a synthetic slot with one remaining capacity",
+    "four channels: website, reception, app, Marketplace"
+  ],
+  "injectedFailure": "Fire N concurrent reservation attempts for the last slot across the four channels; replay one request; then cancel.",
+  "expectedBehaviour": [
+    "exactly 1 accepted reservation",
+    "all other attempts get a typed conflict/unavailable outcome",
+    "replay is idempotent; cancellation consistent"
+  ],
+  "evidenceArtifact": "_docs/separation-drills/evidence/G09-<utc>.json (produced only by a real TEST run of the runner; no mock-only evidence counts)",
+  "cleanup": [
+    "release the synthetic slot; verify 0 residual reservations; record artifact"
+  ],
+  "sourceGate": "Clinic launch-gates/launch-manifest.json (read-only; G06-G13 all BLOCKED/NOT_RUN, evidence null at 2026-12-19)"
+}

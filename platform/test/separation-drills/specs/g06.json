@@ -1,0 +1,26 @@
+{
+  "gate": "G06",
+  "title": "Marketplace down while Provider Services keep operating",
+  "owner": "separation QA (DeepSeek DS-1 harness)",
+  "environment": "AWS TEST only; synthetic data only; never the live pilot or production",
+  "status": "BLOCKED",
+  "blocker": "Provider Services is not yet an independently deployable service (stage 4 runtime split #420/#427 unmerged; ports still 501 PORT_OP_NOT_WIRED) — cannot stop Marketplace alone on AWS TEST. Also no TEST deployment of the split services.",
+  "precondition": [
+    "AWS TEST only; synthetic data only",
+    "Provider Services and Marketplace run as independently deployable services (stage 4 runtime split)",
+    "ports wired for booking/provider-directory/patient-identity/pay/notify",
+    "named TEST hosts for both services"
+  ],
+  "injectedFailure": "Stop the Marketplace runtime (and block its endpoints at the TEST network boundary) while provider operations continue.",
+  "expectedBehaviour": [
+    "Provider sites, CLINIC_LINK booking, widget, vertical backends and onboarding succeed with Marketplace absent from the network",
+    "0 requests to Marketplace in the provider-service logs",
+    "attribution events queue in the outbox instead of failing"
+  ],
+  "evidenceArtifact": "_docs/separation-drills/evidence/G06-<utc>.json (produced only by a real TEST run of the runner; no mock-only evidence counts)",
+  "cleanup": [
+    "restore Marketplace runtime and unblock endpoints",
+    "drain/verify the outbox; reconcile and record the artifact"
+  ],
+  "sourceGate": "Clinic launch-gates/launch-manifest.json (read-only; G06-G13 all BLOCKED/NOT_RUN, evidence null at 2026-12-19)"
+}

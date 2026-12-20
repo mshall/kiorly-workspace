@@ -3530,17 +3530,22 @@
     "risk": "Unsafe release, gaming metrics, hiding a failing vertical behind aggregates, or claiming commercial readiness without field evidence.",
     "dependency": "S27 performance and integrity gates; S30 cohort measurement and observation windows; independent verification evidence.",
     "owner": "lead",
-    "repoPath": "TBD — not yet mapped to an implementation path",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Inspect the executable checks and human-readable scorecard for this metric, gate or field record; currently expected absent until implemented.",
     "acceptanceAssertion": "A metric tracks reopen rates with numerator, denominator and reported value.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/ops/support-workload.unit.spec.ts",
+      "apps/api/src/ops/control-center-p12-support-workload.unit.spec.ts",
+      "apps/api/src/enterprise-ops/support-queues-workload.unit.spec.ts",
+      "apps/api/src/ops/support-workload.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave47-s31.md",
+    "pr": "407",
+    "sha": "31b3c9e647ee017000dca5c50b33f1569af190ed",
     "deployedBuild": "",
     "rollback": "No runtime change yet; revert the scorecard or gate configuration change under normal review; no production deployment or live change is involved.",
-    "result": "NOT_STARTED",
-    "nextAction": "Define, implement and run the check or scorecard record for 'Track reopen rates' with raw counts, definitions frozen before evaluation, and linked evidence."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Marketplace PR #407 (31b3c9e647ee017000dca5c50b33f1569af190ed, merged to origin/main 19 Dec 2026) adds D-73 apps/api/src/ops/support-workload.ts v2026-12-19.v1: measureSupportWorkload derives reopen {reopenedTickets (numerator), everResolvedTickets (denominator), reopenRate = reopenedTickets/everResolvedTickets rounded 4 dp, status MEASURED} from persisted ControlCenterSupportTicket.reopenCount; PATCH of a support ticket persists an atomic reopenCount increment on RESOLVED/CLOSED -> OPEN/IN_PROGRESS (audited on internal.support_ticket_updated), and the existing OPS-06 GET admin/internal/control-center/enterprise-ops/support/queues response reports workload.reopen over the same scoped ticket rows (max 1000 rows, PARTIAL_SAMPLE on truncation, rate withheld below 10 ever-resolved tickets). 30 new unit tests (support-workload.unit.spec.ts 21, control-center-p12-support-workload.unit.spec.ts 6, support-queues-workload.unit.spec.ts 3). Residuals: BUILT/FIXTURE_TESTED per Docs/CONTROL_CENTER.md; no ops UI renders the workload block yet (API + tests only); reopen tracking is forward-only from the additive migration (no backfill of historical reopens); point-in-time snapshot with no time-series/rolling windows; sample below 10 yields reopenRate null; Marketplace main ci run 50488318871 at 31b3c9e6 was still in_progress at evaluation time (tests read in merged tree, not executed here). Next: render the reopen metric in the ops board and record a hosted TEST observed value. MERGED = merged code + in-tree tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S31-R042",

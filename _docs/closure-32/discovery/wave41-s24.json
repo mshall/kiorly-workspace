@@ -1,0 +1,266 @@
+{
+  "section": "S24",
+  "worker": "W286",
+  "sectionTitle": "ACQUISITION THROUGH RETAINED USAGE",
+  "advances": [
+    {
+      "id": "S24-R024",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave41-s24.md",
+      "testIds": [
+        "apps/api/test/control-center-r11-09-followup-scheduler.int.spec.ts",
+        "apps/api/src/ops/provider-followup-scheduler.unit.spec.ts",
+        "apps/api/test/control-center-r11-05-followup-facts.int.spec.ts",
+        "apps/api/test/control-center-customer-success.int.spec.ts",
+        "apps/api/src/ops/control-center-customer-success.unit.spec.ts"
+      ],
+      "pr": "360",
+      "sha": "70fbe86dd661c728a2c0e4ae0e3c7c7b7847f314",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. Merged marketplace PR #360 R11-09 durable provider follow-up scheduler at 70fbe86d: for a LIVE organisation with no ACTIVATED provider application (SoR registrationComplete=false, i.e. registration/onboarding incomplete), an enabled REGISTRATION_INCOMPLETE INTERNAL_TASK rule evaluates via loadAuthoritativeFollowupFacts and creates exactly one persisted customerSuccessTask (run EXECUTED, taskId set; double-run idempotent; cooldown blocks a second fire; flag OFF creates no run/task; unavailable facts create no task). The task is a standard customerSuccessTask that the CS task PATCH can complete (OPEN -> IN_PROGRESS -> DONE with closedAt) and that path writes customer_success.task_updated audit rows (CS int test asserts the audit count); executeRunInternal writes provider_followup.run_executed audit on creation. Recorded CI: PR #360 head 10553ba0 run 50334849287 log shows PASS integration test/control-center-r11-09-followup-scheduler.int.spec.ts (776 passed / 1 unrelated passport-v2-g4 failure in that shard), PASS integration test/control-center-r11-05-followup-facts.int.spec.ts (green shard 155272075478), PASS integration test/control-center-customer-success.int.spec.ts (green shard 155272075507), and api unit job 155272074913 PASS provider-followup-scheduler.unit.spec.ts, provider-followup.unit.spec.ts, control-center-customer-success.unit.spec.ts; marketplace main run 50371434734 at e6616794 api unit job 155399420642 passed provider-followup-scheduler.unit.spec.ts and provider-followup.unit.spec.ts (api-integration still in progress at report time). Residuals: flags CONTROL_CENTER_PROVIDER_FOLLOWUP_AUTOMATION_ENABLED and JOBS_ENABLED default OFF; no hosted run, no live external messaging, no financial mutation, not deployed; no single end-to-end test completes the scheduler-created task and asserts provider_followup.run_executed plus customer_success.task_updated audit rows; scheduler test target is a LIVE connection with no activated application, not a signup-form draft. Next: add that end-to-end completion+audit test and exercise under the normal flag gate on a deployed TEST build. MERGED is merged code+recorded-test evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    }
+  ],
+  "negatives": [
+    {
+      "id": "S24-R001",
+      "gap": "Merged CRM #356 creates a prospect with source and one PROSPECT history row, but a lead is not linked to an organization until conversion (linkedOrgRef null at creation) and no test asserts a timestamped lead funnel event linked to organization and acquisition source."
+    },
+    {
+      "id": "S24-R002",
+      "gap": "CRM #356 writes a GrowthProviderProspectHistory row with toStage/actor/at when a synthetic prospect is marked QUALIFIED, but the r11-11 history assertion maps and checks stage names only (not the QUALIFIED entry, timestamp or actor) and there is no dedicated qualified funnel event test."
+    },
+    {
+      "id": "S24-R003",
+      "gap": "No signup funnel event or assertion of exactly one signup event per organization; clinic signup unchanged since bee12e70; CRM REGISTERED is a manual prospect PATCH."
+    },
+    {
+      "id": "S24-R004",
+      "gap": "No verification funnel event with timestamp and duplicate-dedup test; task VERIFIED status/audit and clinic verification remain task states, not funnel events."
+    },
+    {
+      "id": "S24-R005",
+      "gap": "No configuration funnel event linked to organization and actor; CRM ONBOARDING stage is a manual prospect PATCH history row; clinic ON-04 checklist unchanged."
+    },
+    {
+      "id": "S24-R006",
+      "gap": "#370 projects Migration Hub job stage/readiness per organization (COMPLETED, NOT_STARTED, fail-closed UNKNOWN), but emits no migration start/completion funnel events and has no greenfield-bypass event test."
+    },
+    {
+      "id": "S24-R007",
+      "gap": "No first-real-transaction event exactly once per organization; CRM ACTIVATED PATCH and migration job stage are not recorded transaction completions."
+    },
+    {
+      "id": "S24-R008",
+      "gap": "No weekly-active computation recordable per published definition with cohort-week recompute; provider-360 activityStatus/activity-policy thresholds are per-org recency classification only."
+    },
+    {
+      "id": "S24-R009",
+      "gap": "No paying funnel event recorded only on actual paid evidence and timestamped per organization; provider-360 subscriptionStatus is a status projection."
+    },
+    {
+      "id": "S24-R010",
+      "gap": "No retention status recorded per cohort/window from events with recompute; #354 app-growth retention is patient-subject; clinic PA-05 same-month buckets unchanged."
+    },
+    {
+      "id": "S24-R011",
+      "gap": "No expanded event with before/after evidence; #364 commercial lifecycle verbs operate the plan/offer catalogue, not per-provider expansion events."
+    },
+    {
+      "id": "S24-R012",
+      "gap": "No provider referral event linking referring and referred organizations; CRM has no referral link event and patient referrals are not provider referrals."
+    },
+    {
+      "id": "S24-R013",
+      "gap": "CRM history API returns at/actor, but the r11-11 test maps only to-stage names; no test reads back an immutable provider funnel-event timestamp."
+    },
+    {
+      "id": "S24-R014",
+      "gap": "CRM prospect source is not carried on history rows; no test traces a provider signup back to its acquisition source; clinic signup attribution unchanged."
+    },
+    {
+      "id": "S24-R015",
+      "gap": "Reason/note remains optional on CRM prospect and application transitions (#356 note is optional); no test asserts every recorded transition preserves a stored readable reason."
+    },
+    {
+      "id": "S24-R016",
+      "gap": "CRM history rows carry actor, but the r11-11 history test casts {to} only and never asserts actor; no test asserts the actor recorded on funnel events."
+    },
+    {
+      "id": "S24-R017",
+      "gap": "No consent snapshot on provider funnel/record events; CRM prospect history has no consent field; clinic signup legal acceptances and patient consent unchanged."
+    },
+    {
+      "id": "S24-R018",
+      "gap": "CRM prospect history rows precede linkedOrgRef and are not keyed to a unique organization; #356 no-duplicate test checks conversion produces no new org, not funnel-event org reference/dedupe."
+    },
+    {
+      "id": "S24-R019",
+      "gap": "No test asserting the signup required-field set is minimal and documented; clinic signup DTO and ON-01 tests unchanged since bee12e70; applicant portal untouched by 18 Dec merges."
+    },
+    {
+      "id": "S24-R020",
+      "gap": "No partial-signup save/resume with restored data and test in new merged evidence; clinic signup remains OTP then atomic complete; marketplace applicant portal untouched."
+    },
+    {
+      "id": "S24-R023",
+      "gap": "No reviewer approve/reject submitted document with stored and read-back reason; workspace provider-onboarding-workflow and clinic verification unchanged; #356/#370 do not touch document review."
+    },
+    {
+      "id": "S24-R025",
+      "gap": "No provider-visible rejection reason read-back test; clinic verification unchanged; CRM LOST requires lostReason but that is a prospect loss, not an application rejection shown to the provider."
+    },
+    {
+      "id": "S24-R026",
+      "gap": "No linked resubmission attempt history; clinic prver unchanged; CRM RE_ENGAGING is lead re-engagement, not a provider resubmitting corrected documents after rejection."
+    },
+    {
+      "id": "S24-R028",
+      "gap": "No system-recorded end-to-end first successful task; CRM ACTIVATED is a manual prospect PATCH in #356, not a completed encounter/sale/order; clinic ON-04 unchanged."
+    },
+    {
+      "id": "S24-R029",
+      "gap": "No greenfield signup test asserting no forced migration step or blocker; clinic import remains optional; #370 migration jobs do not assert greenfield bypass."
+    },
+    {
+      "id": "S24-R030",
+      "gap": "No Clinic completed-encounter usage count that counts only completed encounters (not in-progress) with a synthetic test in new merged evidence."
+    },
+    {
+      "id": "S24-R031",
+      "gap": "No Pharmacy completed-sale usage definition/counter and no synthetic confirm-only-completed-sales test in new merged evidence."
+    },
+    {
+      "id": "S24-R032",
+      "gap": "No Lab processed-order usage definition/counter and no synthetic confirm-only-processed-orders test in new merged evidence."
+    },
+    {
+      "id": "S24-R033",
+      "gap": "No Dental recorded-treatment-stage usage definition/counter and no synthetic confirm-only-recorded-stage test in new merged evidence."
+    },
+    {
+      "id": "S24-R034",
+      "gap": "No Radiology completed-examination/report usage definition/counter and no synthetic test in new merged evidence."
+    },
+    {
+      "id": "S24-R035",
+      "gap": "No Nursing completed-visit usage definition/counter and no synthetic test in new merged evidence."
+    },
+    {
+      "id": "S24-R036",
+      "gap": "No provider active-usage count to exclude logins from and no published definition; #361 activity-signal meaningful-usage kind exclusions (refresh/health/poll/M2M) are not a login-exclusion count test."
+    },
+    {
+      "id": "S24-R037",
+      "gap": "No synthetic/demo tenant exclusion from reported provider metrics, published definition or test; #371 only generates SYN- fixtures and guards the DB target."
+    },
+    {
+      "id": "S24-R038",
+      "gap": "No provider usage-event dedupe rule/test; #354 duplicate exclusion applies to patient app-growth events, not provider usage counts."
+    },
+    {
+      "id": "S24-R039",
+      "gap": "No provider void-exclusion definition or test in new merged evidence."
+    },
+    {
+      "id": "S24-R040",
+      "gap": "No versioned published definition listing logins, synthetic tenants, duplicates and voids linked from an active-usage metric; #361 docs cover activity-signal kinds only."
+    },
+    {
+      "id": "S24-R041",
+      "gap": "Provider 360 still exposes activityStatus plus lastLogin/lastMeaningfulUsage timestamps; no report field for currently active separate from last active with distinct fixture values (#361/#358 added no such field)."
+    },
+    {
+      "id": "S24-R042",
+      "gap": "No per-stage provider funnel conversion rate with explicit numerator and denominator matching a fixture; #354 funnel is patient-app subject; clinic PA-05 unchanged."
+    },
+    {
+      "id": "S24-R043",
+      "gap": "No verification-latency metric from application to verified timestamp with fixed-clock fixture; clinic PA-03 unchanged; #361 added no such metric."
+    },
+    {
+      "id": "S24-R044",
+      "gap": "No first-value timing/value computed from recorded provider events with fixture; CRM ACTIVATED is manual; clinic CR-01 activation unchanged."
+    },
+    {
+      "id": "S24-R045",
+      "gap": "No provider first booking/invoice milestone metric with timestamp, explicit definition and fixture; #354 first bookings are patient-side; OB-19 unchanged."
+    },
+    {
+      "id": "S24-R046",
+      "gap": "#370 maps a Migration Hub job COMPLETED stage to readiness only; no migration completion rate computed from initiated vs completed with explicit denominator and fixture."
+    },
+    {
+      "id": "S24-R047",
+      "gap": "No active-staff-ratio computation as active staff over eligible staff with explicit denominator and fixture."
+    },
+    {
+      "id": "S24-R048",
+      "gap": "No matured-trial actual-paid conversion metric/fixture; #361 subscription projection is status classification, not trial-to-paid."
+    },
+    {
+      "id": "S24-R049",
+      "gap": "No 30-day provider cohort retention from cohort dates with explicit denominator and fixture; #354 D7/D30 retention is patient app-install cohorts."
+    },
+    {
+      "id": "S24-R050",
+      "gap": "No 60-day provider cohort retention computation or fixture in new merged evidence."
+    },
+    {
+      "id": "S24-R051",
+      "gap": "No 90-day provider cohort retention computation or fixture; #354 D90 retention is patient-subject."
+    },
+    {
+      "id": "S24-R052",
+      "gap": "No revenue churn metric computed from cohort revenue with explicit numerator/denominator and fixture in new merged evidence."
+    },
+    {
+      "id": "S24-R053",
+      "gap": "No CAC metric computed as acquisition cost over new customers with explicit period/source and fixture in new merged evidence."
+    },
+    {
+      "id": "S24-R054",
+      "gap": "No support-cost-per-activation metric from support cost and activated cohort count at a declared window with fixture."
+    },
+    {
+      "id": "S24-R055",
+      "gap": "No payback-period metric computed from CAC and contribution/retention inputs with fixture in new merged evidence."
+    },
+    {
+      "id": "S24-R056",
+      "gap": "#356 adds CRM RE_ENGAGING transition rules but no synthetic test reactivates a dormant provider; no cohort handling and no duplicate-organization confirmation for reactivation."
+    },
+    {
+      "id": "S24-R057",
+      "gap": "No synthetic provider pause test confirming active/inactive and retention denominators; #364 pauseNewSales is a plan/offer catalogue verb, not a provider pause."
+    },
+    {
+      "id": "S24-R058",
+      "gap": "No synthetic multi-branch organization activity test counting per organization without inflating unique organizations."
+    },
+    {
+      "id": "S24-R059",
+      "gap": "No immature-cohort not-yet-mature labelling and exclusion from maturity-dependent metrics; #354 maturity is patient app-growth."
+    },
+    {
+      "id": "S24-R060",
+      "gap": "No provider missing-source handling test reporting explicit unknown rather than dropping; #356 tests always pass OUTBOUND/INBOUND and CRM history has no source field."
+    },
+    {
+      "id": "S24-R061",
+      "gap": "No provider late-correction attributed to the correct cohort/date with recomputation matching expected result in new merged evidence."
+    },
+    {
+      "id": "S24-R062",
+      "gap": "No provider cohort metric fixture keyed to cohort date rather than report date; #354 is patient-subject; clinic PA-05 UTC-month buckets unchanged."
+    },
+    {
+      "id": "S24-R063",
+      "gap": "No provider rate exposing numerator and denominator with zero/ineligible denominators shown explicitly and tested; #356 lifecycle has no such rate."
+    },
+    {
+      "id": "S24-R064",
+      "gap": "No synthetic free-account test asserting paying funnel metrics exclude it; clinic PAID_STATUSES unchanged; #361 subscriptionStatus classification is not a paying funnel test."
+    }
+  ]
+}

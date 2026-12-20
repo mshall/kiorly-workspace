@@ -3261,17 +3261,21 @@
     "risk": "medium",
     "dependency": "S19 flag inventory; S26 engineering governance",
     "owner": "lead",
-    "repoPath": "TBD — locate feature flag definitions and evaluator during discovery",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Not yet reproduced (NOT_STARTED). Use a seeded synthetic flag/tenant fixture and execute the acceptance assertion in isolated TEST.",
     "acceptanceAssertion": "Every flag row has a named owner; flags without an owner are listed as gaps.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/control-plane/flag-governance.unit.spec.ts",
+      "apps/api/src/control-plane/flag-governance.ts",
+      "apps/api/src/control-plane/flags.service.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave44-s19.md",
+    "pr": "397",
+    "sha": "d146f35190dc13cfd22179db01df29d2c849d88b",
     "deployedBuild": "",
     "rollback": "Set the affected flag OFF and revert the flag-config/code change; no production/live change permitted.",
-    "result": "NOT_STARTED",
-    "nextAction": "Inspect the flag registry and evaluator, then capture actual evaluated values per environment/market/plan/role."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. D-34 flag-governance register merged in Marketplace main: flagGovernanceOf/buildFlagRegister give every FLAG_CATALOGUE row an owner (explicit for the 24 S19 flags, else derived from the owning console via flagOwner(product)); unit tests assert owner is non-empty on every register row and auditFlagGovernance reports OWNERLESS for a blank owner; GET /admin/flags carries read-only governance.owner. Residuals: owner is an accountable team label ('Platform / marketplace team' / 'Business products team'), not a named individual; register covers Marketplace FLAG_CATALOGUE rows only (Clinic registry/env-var flags not reconciled); no HTTP integration assertion or hosted TEST read; main CI run 50430059539 for d146f351 was still pending with no jobs at evaluation time (tests read in-tree, not executed here). Next: name individual accountable owners per team/flag and read GET /admin/flags on hosted TEST with synthetic data. MERGED = merged code + in-tree tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S19-R007",
@@ -3288,17 +3292,21 @@
     "risk": "medium",
     "dependency": "S19 flag inventory; S26 engineering governance",
     "owner": "lead",
-    "repoPath": "TBD — locate feature flag definitions and evaluator during discovery",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Not yet reproduced (NOT_STARTED). Use a seeded synthetic flag/tenant fixture and execute the acceptance assertion in isolated TEST.",
     "acceptanceAssertion": "Every flag row states its purpose.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/control-plane/flag-governance.unit.spec.ts",
+      "apps/api/src/control-plane/flag-governance.ts",
+      "apps/api/src/control-plane/flags.service.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave44-s19.md",
+    "pr": "397",
+    "sha": "d146f35190dc13cfd22179db01df29d2c849d88b",
     "deployedBuild": "",
     "rollback": "Set the affected flag OFF and revert the flag-config/code change; no production/live change permitted.",
-    "result": "NOT_STARTED",
-    "nextAction": "Inspect the flag registry and evaluator, then capture actual evaluated values per environment/market/plan/role."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. D-34 flag-governance register merged in Marketplace main: every FLAG_CATALOGUE row resolves a purpose (bespoke text for the 24 explicit S19 flags; policy-default 'Capability behind <key>: when OFF, <whenOff>' for the rest), unit tests assert purpose is non-empty and not equal to the key on every register row, and auditFlagGovernance reports PURPOSE_MISSING for empty/key-only purpose; GET /admin/flags carries read-only governance.purpose. Residuals: bespoke purpose only for the 24, the rest are templated policy defaults derived from the catalogue whenOff text; register covers Marketplace FLAG_CATALOGUE rows only (env-var/other-repo flags excluded); no HTTP integration assertion or hosted TEST read; main CI run 50430059539 for d146f351 was still pending with no jobs at evaluation time (tests read in-tree, not executed here). Next: hand-written purpose for material non-explicit flags and hosted read. MERGED = merged code + in-tree tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S19-R008",
@@ -3504,17 +3512,21 @@
     "risk": "medium",
     "dependency": "S19-R001..R014",
     "owner": "lead",
-    "repoPath": "TBD — locate feature flag definitions and evaluator during discovery",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Not yet reproduced (NOT_STARTED). Use a seeded synthetic flag/tenant fixture and execute the acceptance assertion in isolated TEST.",
     "acceptanceAssertion": "In isolated TEST, a synthetic completed ordinary UX flag with no administrator override evaluates ON for eligible tenants; the evaluator test confirms the default.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/flag-off.contract.int.spec.ts",
+      "apps/api/test/growth-flags.int.spec.ts",
+      "apps/api/test/control-plane.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave42-s19.md",
+    "pr": "307",
+    "sha": "3750568ec490bc6fc3bf01f845e6b4cc10c025d9",
     "deployedBuild": "",
     "rollback": "Set the affected flag OFF and revert the flag-config/code change; no production/live change permitted.",
-    "result": "NOT_STARTED",
-    "nextAction": "Inspect the flag registry and evaluator, then capture actual evaluated values per environment/market/plan/role."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Residuals: default-ON is asserted in the isolated Jest/Postgres test stack with synthetic fixtures for Kiorly-owned non-launch-locked flags (flag-off contract before-action assertion for every guarded flag, growth-flags direct evaluator default, public effective endpoint kiorly.marketplace ON), not in the hosted TEST deployment where admin/org value rows remain unverified; Clinic-only flags rely on their own suites. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S19-R016",
@@ -3531,17 +3543,19 @@
     "risk": "medium",
     "dependency": "S19-R001..R014",
     "owner": "lead",
-    "repoPath": "TBD — locate feature flag definitions and evaluator during discovery",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Not yet reproduced (NOT_STARTED). Use a seeded synthetic flag/tenant fixture and execute the acceptance assertion in isolated TEST.",
     "acceptanceAssertion": "In isolated TEST, a synthetic completed reporting-capability flag with no administrator override evaluates ON; the evaluator test confirms the default.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/flag-off.contract.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave42-s19.md",
+    "pr": "307",
+    "sha": "3750568ec490bc6fc3bf01f845e6b4cc10c025d9",
     "deployedBuild": "",
     "rollback": "Set the affected flag OFF and revert the flag-config/code change; no production/live change permitted.",
-    "result": "NOT_STARTED",
-    "nextAction": "Inspect the flag registry and evaluator, then capture actual evaluated values per environment/market/plan/role."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Residuals: reporting capabilities covered are the Kiorly reporting/dashboard flags kiorly.onboarding_kpis (onboarding funnel dashboard) and kiorly.provider_success (evaluation and dashboard), both MODULE and non-launch-locked, asserted ON with no override and OFF->403 FEATURE_DISABLED->ON reversible in the isolated test stack; product-specific analytics flags are not covered by this suite and hosted TEST state is unverified. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S19-R017",
@@ -3885,17 +3899,21 @@
     "risk": "medium",
     "dependency": "S19-R001..R024; S27 qualification",
     "owner": "lead",
-    "repoPath": "TBD — locate feature flag definitions and evaluator during discovery",
+    "repoPath": "mshall/kiorly-clinic",
     "reproduction": "Not yet reproduced (NOT_STARTED). Use a seeded synthetic flag/tenant fixture and execute the acceptance assertion in isolated TEST.",
     "acceptanceAssertion": "After a flag change, evaluation sees the new value within the declared propagation bound; a synthetic stale-cache scenario returns the correct current value or a documented staleness handling, never a wrong-tenant value.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/feature-flags/ff-lkg-cache.node.test.ts",
+      "apps/api/src/feature-flags/kiorly-flag-snapshot.service.ts",
+      "apps/api/src/feature-flags/feature-flags.service.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave55-s19.md",
+    "pr": "366",
+    "sha": "10bfc2783c3a53a5282fd4256449df1aabdd23d0",
     "deployedBuild": "",
     "rollback": "Set the affected flag OFF and revert the flag-config/code change; no production/live change permitted.",
-    "result": "NOT_STARTED",
-    "nextAction": "Inspect the flag registry and evaluator, then capture actual evaluated values per environment/market/plan/role."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged clinic PR #366 at 10bfc278: last-known-good flag cache hardening adds a declared staleness bound KIORLY_FLAGS_MAX_STALE_MS (default 24 h, 0 = unbounded), cache states UNMANAGED/COLD/FRESH/STALE/EXPIRED, cache metrics (servedStaleReads, consecutiveFailures, breakerOpen, launchLockedHeldOff, refreshOk/refreshFailed, maxStaleSeconds) and signature verification of the persisted cache. Test 'control-plane-down drill: cache serves, bound expires launch-locked only, recovery restores' (apps/api/src/feature-flags/ff-lkg-cache.node.test.ts) stubs the control plane with ECONNREFUSED: a 1 h old persisted snapshot is STALE and launch-locked clinic.enterprise_org and ordinary clinic.ops_depth_v4 still evaluate effective with servedStaleReads>0; a 25 h old cache beyond the 24 h bound is EXPIRED and launch-locked evaluates false while ordinary stays true; the bound is configurable; recovery refresh returns true -> FRESH, version 8, consecutiveFailures 0 and launch-locked effective true; the persisted tampered cache is ignored (COLD); 'the gate bit still comes from the snapshot' refuses a gate-unsatisfied snapshot; the poll breaker opens after 3 failures and closes on success. Docs _docs/service-separation/LKG_FLAG_CACHE_AND_MARKETPLACE_CALLS.md declare the bounded staleness and label the drill FIXTURE_TESTED (not DEPLOYED_TEST/VERIFIED_TEST). Residuals: offline drill with stubbed fetch/Prisma, Clinic service only (one consumer, not all nodes); no wrong-tenant stale-read probe (tenant scoping unchanged); within the default 24 h bound a short outage serves last-known values; no hosted TEST run. Next: run the control-plane-down drill on hosted AWS TEST with synthetic tenants and add a wrong-tenant stale-cache probe. MERGED = merged code + in-tree tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S19-R030",
@@ -3968,17 +3986,21 @@
     "risk": "medium",
     "dependency": "S19-R001..R024; S27 qualification",
     "owner": "lead",
-    "repoPath": "TBD — locate feature flag definitions and evaluator during discovery",
+    "repoPath": "mshall/kiorly-clinic",
     "reproduction": "Not yet reproduced (NOT_STARTED). Use a seeded synthetic flag/tenant fixture and execute the acceptance assertion in isolated TEST.",
     "acceptanceAssertion": "When the flag provider dependency is unavailable, flags fall back to a safe documented default (high-impact OFF) and the app still works; the synthetic outage test passes.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/feature-flags/ff-lkg-cache.node.test.ts",
+      "apps/api/src/feature-flags/kiorly-flag-snapshot.service.ts",
+      "apps/api/src/feature-flags/feature-flags.service.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave55-s19.md",
+    "pr": "366",
+    "sha": "10bfc2783c3a53a5282fd4256449df1aabdd23d0",
     "deployedBuild": "",
     "rollback": "Set the affected flag OFF and revert the flag-config/code change; no production/live change permitted.",
-    "result": "NOT_STARTED",
-    "nextAction": "Inspect the flag registry and evaluator, then capture actual evaluated values per environment/market/plan/role."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged clinic PR #366 at 10bfc278: Clinic last-known-good flag cache hardening with a synthetic control-plane-down outage drill. Test 'managed cold start with no snapshot and no cache: launch-locked stays OFF (not widened by the unmanaged unlock)' asserts a managed deployment cold-starts COLD with launchLockedHeldOff true, evaluate('t1', clinic.enterprise_org).effective false and isSpecialtyTemplateVisible false; 'control-plane-down drill: cache serves, bound expires launch-locked only, recovery restores' stubs fetch with ECONNREFUSED: the persisted snapshot keeps serving while STALE, beyond KIORLY_FLAGS_MAX_STALE_MS (default 24 h) the cache is EXPIRED so launch-locked/high-impact flags evaluate OFF while ordinary clinic.ops_depth_v4 keeps its last value and stays effective (the app still works), and recovery (refresh true, version 8) restores the launch-locked flag to effective true; a persisted cache failing signature verification is ignored as COLD with launch-locked OFF; the poll circuit breaker backs off after 3 failures and closes on success. Docs _docs/service-separation/LKG_FLAG_CACHE_AND_MARKETPLACE_CALLS.md document the states, bounded staleness and fail-closed defaults and label the control-plane-down drill FIXTURE_TESTED (offline, not run against live marketplace or kx-test). Residuals: high-impact/launch-locked flags are held OFF only once the cache is COLD or older than the declared bound (default 24 h; KIORLY_FLAGS_MAX_STALE_MS=0 disables the bound), so a shorter outage still serves last-known launch-locked values; offline stub drill in Clinic only; no marketplace/control-plane outage drill; no hosted TEST outage run. Next: founder-approved TEST bound and a hosted TEST control-plane-down smoke with synthetic data. MERGED = merged code + in-tree tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S19-R033",
@@ -4022,17 +4044,20 @@
     "risk": "medium",
     "dependency": "S19-R001..R024; S27 qualification",
     "owner": "lead",
-    "repoPath": "TBD — locate feature flag definitions and evaluator during discovery",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Not yet reproduced (NOT_STARTED). Use a seeded synthetic flag/tenant fixture and execute the acceptance assertion in isolated TEST.",
     "acceptanceAssertion": "A synthetic drift between declared flag configuration and actual evaluated state is detected and reported; reconciliation restores expected values.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/flag-definition-sync.int.spec.ts",
+      "apps/api/src/control-plane/flag-definition-sync.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave42-s19.md",
+    "pr": "346",
+    "sha": "8041a1c6780c2e7b0d175bc2d2d1bf4a29e584d3",
     "deployedBuild": "",
     "rollback": "Set the affected flag OFF and revert the flag-config/code change; no production/live change permitted.",
-    "result": "NOT_STARTED",
-    "nextAction": "Inspect the flag registry and evaluator, then capture actual evaluated values per environment/market/plan/role."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Residuals: the drift guard compares the code catalogue FLAG_CATALOGUE with the FlagDefinition rows the evaluator loads and repairs definitions only - never FlagValue or gate evidence; runtime orphan rows are reported, not deleted; boot sync is disabled under NODE_ENV=test (specs call syncNow()); hosted GET /admin/flags/definition-drift and /health/ready flagDefinitions not run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S19-R035",
@@ -4138,17 +4163,19 @@
     "risk": "high",
     "dependency": "S16 permissions/consent; S14 payment readiness; S19-R025..R034",
     "owner": "lead",
-    "repoPath": "TBD — locate feature flag definitions and evaluator during discovery",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Not yet reproduced (NOT_STARTED). Use a seeded synthetic flag/tenant fixture and execute the acceptance assertion in isolated TEST.",
     "acceptanceAssertion": "With the flag ON, missing or withdrawn record consent still blocks access; the flag cannot bypass consent.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/diagnostics-wallet.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave42-s19.md",
+    "pr": "298",
+    "sha": "bc4d7815af72ff3086149a3e463827d1be009f38",
     "deployedBuild": "",
     "rollback": "Set the affected flag OFF and revert the flag-config/code change; no production/live change permitted.",
-    "result": "NOT_STARTED",
-    "nextAction": "Inspect the flag registry and evaluator, then capture actual evaluated values per environment/market/plan/role."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Residuals: the fixture records the kiorly.diagnostic_wallet gate directly in the database and covers LAB_RESULTS record consent for this one flag-gated capability, not every flag; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S19-R039",
@@ -4165,17 +4192,19 @@
     "risk": "high",
     "dependency": "S16 permissions/consent; S14 payment readiness; S19-R025..R034",
     "owner": "lead",
-    "repoPath": "TBD — locate feature flag definitions and evaluator during discovery",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Not yet reproduced (NOT_STARTED). Use a seeded synthetic flag/tenant fixture and execute the acceptance assertion in isolated TEST.",
     "acceptanceAssertion": "With the flag ON, an unpaid or not-ready payment state still blocks the paid capability; the flag cannot bypass payment readiness.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/passport-finance-write.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave42-s19.md",
+    "pr": "334",
+    "sha": "80fae59ab78f6306c9615e4feae60e0e39b87e97",
     "deployedBuild": "",
     "rollback": "Set the affected flag OFF and revert the flag-config/code change; no production/live change permitted.",
-    "result": "NOT_STARTED",
-    "nextAction": "Inspect the flag registry and evaluator, then capture actual evaluated values per environment/market/plan/role."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Residuals: the ON switch is the env feature flag KX_PAY_ORCHESTRATION (the spec's 'flag off/on'); the blocked paid capability is a Passport instalment pay-link for a seller without an active Kiorly Pay merchant (409 SELLER_NOT_ENABLED_FOR_PAY, zero payment intents) - seller-merchant readiness only, not every paid capability or registry flag; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S19-R040",
@@ -4381,17 +4410,21 @@
     "risk": "medium",
     "dependency": "S19-R015..R024; S27 qualification Q14",
     "owner": "lead",
-    "repoPath": "TBD — locate feature flag definitions and evaluator during discovery",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Not yet reproduced (NOT_STARTED). Use a seeded synthetic flag/tenant fixture and execute the acceptance assertion in isolated TEST.",
     "acceptanceAssertion": "Synthetic old-client requests (previous API/contract version) receive compatible or safe degradation (update prompt or graceful unsupported state) and never corrupt data or hang.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/test/passport-v3-g2.int.spec.ts",
+      "apps/api/src/passport-v3-g2/stage-core.unit.spec.ts",
+      "apps/mobile/src/__tests__/stage-nav.test.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave42-s19.md",
+    "pr": "355",
+    "sha": "8ada23d1d112c90eb8b1956d6994266173ff46e7",
     "deployedBuild": "",
     "rollback": "Set the affected flag OFF and revert the flag-config/code change; no production/live change permitted.",
-    "result": "NOT_STARTED",
-    "nextAction": "Inspect the flag registry and evaluator, then capture actual evaluated values per environment/market/plan/role."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Residuals: the old client is an old/missing app build (build=0 or absent) requesting the Passport V3 stage-navigation route behind PASSPORT_V3_NAVIGATION_ENABLED / PASSPORT_V3_COMING_SOON_ENABLED env switches (code default OFF, kx-test template true); it is not a previous version of the core REST API/contract, and the mobile cached-nav fallback covers stale/corrupt/older-contract answers; no hosted run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S19-R048",
@@ -4408,17 +4441,26 @@
     "risk": "medium",
     "dependency": "S19-R015..R024; S27 qualification Q14",
     "owner": "lead",
-    "repoPath": "TBD — locate feature flag definitions and evaluator during discovery",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Not yet reproduced (NOT_STARTED). Use a seeded synthetic flag/tenant fixture and execute the acceptance assertion in isolated TEST.",
     "acceptanceAssertion": "Current clients degrade safely when a flag-gated capability is OFF or unavailable: the feature is hidden/disabled with a clear state and no errors or broken flows.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/mobile/src/__tests__/stage-nav.test.ts",
+      "apps/api/src/passport-v3-g2/stage-core.unit.spec.ts",
+      "apps/api/test/passport-v3-g2.int.spec.ts",
+      "apps/web/src/__tests__/components.test.tsx",
+      "apps/mobile/src/__tests__/components.test.tsx",
+      "apps/mobile/src/__tests__/features.test.tsx",
+      "apps/web/src/__tests__/referral.test.tsx",
+      "apps/api/test/flag-off.contract.int.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave42-s19.md",
+    "pr": "355",
+    "sha": "8ada23d1d112c90eb8b1956d6994266173ff46e7",
     "deployedBuild": "",
     "rollback": "Set the affected flag OFF and revert the flag-config/code change; no production/live change permitted.",
-    "result": "NOT_STARTED",
-    "nextAction": "Inspect the flag registry and evaluator, then capture actual evaluated values per environment/market/plan/role."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Residuals: flag-OFF UI states are covered by marketplace web/mobile tests for the 403 FEATURE_DISABLED contract (temporarily unavailable / launch-approval copy, never a broken page) and the new PR #355 stage-navigation tests cover PAUSED/unavailable safe states and in-flight preservation; the Passport V3 routes sit behind env switches (code default OFF) and the flag-OFF contract is API + client-unit evidence, not a hosted end-to-end run. MERGED is merged code + recorded tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S20-R001",
@@ -5002,17 +5044,17 @@
     "risk": "medium",
     "dependency": "S20-R001; runtime/infra discovery",
     "owner": "lead",
-    "repoPath": "TBD — locate infrastructure and architecture sources during discovery",
+    "repoPath": "mshall/kiorly-clinic",
     "reproduction": "Not yet reproduced (NOT_STARTED). Ground the artifact in runtime/repository evidence and verify against the acceptance assertion.",
     "acceptanceAssertion": "The inventory records the cost source and cost figure per item where available, with source and period or explicitly 'unknown'.",
     "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "evidenceUri": "_docs/closure-32/discovery/wave43-s20.md",
+    "pr": "336",
+    "sha": "c307b55177836d5729d3c7ebf980583f1eb03f11",
     "deployedBuild": "",
     "rollback": "Revert documentation or infra-config change; runtime changes stay behind flags with compatible migrations; no destructive rollback.",
-    "result": "NOT_STARTED",
-    "nextAction": "Collect runtime/repository evidence and produce the architecture/unit-cost artifact for review."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged Clinic PR #336 (c307b55177836d5729d3c7ebf980583f1eb03f11, 18 Dec 2026, [skip ci]) adds the provider-sites cost sheet plus versioned price file and generator: _docs/provider-domains/COST_SHEET.md section 1 separates 12 cost lines, each with a cost basis/figure and status (VERIFIED official vendor page read 2026-12-18, ASSUMPTION, UNKNOWN or not allocated); _docs/provider-domains/cost-model/prices.v1.json declares version v1 and asOf 2026-12-18 and gives a source URL for each VERIFIED price; UNKNOWN is explicitly listed and modelled as 0, never hidden; _docs/provider-domains/cost-model/SCENARIOS.generated.md is reproducible with node cost-model/model.mjs. This supplies per-item cost source, figure and period/as-of (or explicit UNKNOWN) alongside the estate cost-artifact inventory in the merged S20 baseline section 5.1-5.2. Residuals: scoped to provider-site edge/TLS cost lines (CloudFront/ACM/Route53/renderer/logs/support/registration), no invoice-backed actuals and no cloud billing ingestion (Marketplace LIVE_INGESTION remains BLOCKED_EXTERNAL), other estate cost lines remain MODELLED in _docs/closure-32/discovery/S20_ARCHITECTURE_COST_BASELINE_2026-12-17.md section 5.2, the PR was merged [skip ci] so there is no recorded CI run, and tofu tests were fixture/mock only (not re-run here). MERGED is merged documentation plus fixture-consistent generator evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S20-R023",
@@ -6223,17 +6265,21 @@
     "risk": "medium",
     "dependency": "S20-R054..R064",
     "owner": "lead",
-    "repoPath": "TBD — locate infrastructure and architecture sources during discovery",
+    "repoPath": "mshall/kiorly-marketplace",
     "reproduction": "Not yet reproduced (NOT_STARTED). Ground the artifact in runtime/repository evidence and verify against the acceptance assertion.",
     "acceptanceAssertion": "Every cost figure is labelled as modeled estimate or invoice-backed; modeled estimates are never presented as invoiced amounts.",
-    "testIds": [],
-    "evidenceUri": "",
-    "pr": "",
-    "sha": "",
+    "testIds": [
+      "apps/api/src/ops/control-center-cost-lines.unit.spec.ts",
+      "apps/api/src/ops/control-center-contribution.unit.spec.ts",
+      "apps/api/src/ops/control-center-cost-records.unit.spec.ts"
+    ],
+    "evidenceUri": "_docs/closure-32/discovery/wave43-s20.md",
+    "pr": "304",
+    "sha": "5c2cbf337ed17306345e72bafb99e2d2ec131dfb",
     "deployedBuild": "",
     "rollback": "Revert documentation or infra-config change; runtime changes stay behind flags with compatible migrations; no destructive rollback.",
-    "result": "NOT_STARTED",
-    "nextAction": "Collect runtime/repository evidence and produce the architecture/unit-cost artifact for review."
+    "result": "MERGED",
+    "nextAction": "Owner review pending. Merged Marketplace PR #304 (5c2cbf337ed17306345e72bafb99e2d2ec131dfb; recorded green CI run 49714534762, all 13 jobs success; wired to the flag-OFF Control Center unit-economics routes by PR #307 3750568ec490bc6fc3bf01f845e6b4cc10c025d9, run 49778635075 all 13 jobs success) makes every cost line carry a source class: ACTUAL_INVOICED, ACTUAL_ACCRUED, ALLOCATED, ESTIMATED, FORECAST or UNAVAILABLE (control-center-cost-lines.ts:9); validateCostLine refuses unknown classes and requires an invoice/import sourceRef for ACTUAL_INVOICED (INVOICE_REFERENCE_REQUIRED, line 82), UNAVAILABLE carries no amount (line 75); the contribution view excludes FORECAST (FORECAST_NOT_ACTUAL, control-center-contribution.ts:104), downgrades basis to ESTIMATED when any counted cost is ALLOCATED or ESTIMATED (lines 100-111), never labels the margin net profit, and treats missing cost as UNAVAILABLE; normalized CSV records preserve sourceClass (control-center-cost-records.ts:23,99-115). Unit tests assert SOURCE_CLASS_INVALID and INVOICE_REFERENCE_REQUIRED (control-center-cost-lines.unit.spec.ts:19,23), 'labelled estimated and not net profit' and FORECAST_NOT_ACTUAL (control-center-contribution.unit.spec.ts:48,56), and ACTUAL vs ESTIMATED basis (line 81-84). Residuals: the labelling discipline applies to manual/normalized cost lines inside the CONTROL_CENTER_UNIT_ECONOMICS_ENABLED flag-OFF Console module; there is no live cloud billing ingestion (LIVE_INGESTION BLOCKED_EXTERNAL), no hosted run and no real invoice-backed figure; the clinic provider-sites COST_SHEET uses a separate VERIFIED/ASSUMPTION/UNKNOWN taxonomy; older docs outside these modules were not re-audited for labels. MERGED is merged code plus unit-test evidence only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED."
   },
   {
     "id": "S20-R066",

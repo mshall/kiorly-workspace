@@ -1,0 +1,200 @@
+{
+  "section": "S24",
+  "worker": "W374",
+  "sectionTitle": "ACQUISITION THROUGH RETAINED USAGE",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S24-R001",
+      "gap": "No timestamped provider Lead funnel event linked to organisation and acquisition source, and no test. CRM PR #356 still opens a prospect with linkedOrgRef null at creation (only a PROSPECT history row); wave53's V6 provider-site adapters (#408/#410/#413/#411/#412/#414) are patient-booking adapters and emit no lead event."
+    },
+    {
+      "id": "S24-R002",
+      "gap": "No qualified provider funnel event with timestamp and actor, and no test asserting one emission. CRM prospect PATCH writes GrowthProviderProspectHistory but has no dedicated qualified-event read-back test; wave53 new merges add no funnel event."
+    },
+    {
+      "id": "S24-R003",
+      "gap": "No provider signup funnel event exactly once per organisation and no test. Clinic signup/auth code is unchanged for S24 by wave53 (Passport phone sign-in 844550a4 is launch-locked authentication); V7-J signup events are patient Passport subjects; new provider-site adapters do not sign up providers."
+    },
+    {
+      "id": "S24-R004",
+      "gap": "No provider verification funnel event with timestamp and duplicate-dedupe test. OB-19 timeToVerify is a pre-existing aggregate, not an event; D-67's applicant rejection token is not a verification event; wave53's provider-site adapters add no provider verification event."
+    },
+    {
+      "id": "S24-R005",
+      "gap": "No configuration funnel event linked to organisation and actor. Readiness steps/ON-04 are unchanged; wave53's D-15 register, D-55 watermark, launch gates, flag/auth changes and provider-site adapters emit no configuration event."
+    },
+    {
+      "id": "S24-R006",
+      "gap": "No migration start/completion funnel events and no record that greenfield providers bypass migration. Migration Hub origin/main e38c88b5 is unchanged (job journal/fencing/rehearsal evidence only); no provider-site or clinic wave53 merge adds onboarding migration events."
+    },
+    {
+      "id": "S24-R007",
+      "gap": "No emitted first-real-transaction funnel event exactly once per organisation. D-65 counts completion records only in memory and emits nothing; wave53's V6 adapters complete patient bookings/visits/sales but add no provider first-transaction event or test."
+    },
+    {
+      "id": "S24-R008",
+      "gap": "D-65 still supplies only a deterministic 7/30/90-day active-usage evaluator/snapshot on supplied records; no recordable weekly-active funnel status recomputed per cohort week and no test. No wave53 merge changes active-usage or adds weekly-active status."
+    },
+    {
+      "id": "S24-R009",
+      "gap": "No paying funnel event timestamped per organisation on actual paid evidence. D-65 active usage is not paying; wave53's provider-site payment references/orders are patient payments and add no provider paying funnel event; clinic subscription status lists are unchanged."
+    },
+    {
+      "id": "S24-R010",
+      "gap": "No retention status recorded per cohort/window from events with recompute. D-65 trailing windows and D-71's CS retention dimension are not event-derived cohort retention; clinic PA-05 same-month buckets are pre-existing partial and unchanged by wave53; new provider-site adapters add no retention status."
+    },
+    {
+      "id": "S24-R011",
+      "gap": "No expanded funnel event with before/after evidence. D-61 downgrade credit is billing-only; wave53's provider-site adapters and plan/flag changes add no per-provider expansion event or test."
+    },
+    {
+      "id": "S24-R012",
+      "gap": "No provider referral event linking referring and referred organisations. Patient referrals/rewards only; wave53's clinic D-15 M9 acquisition invitation (MARKETPLACE_ACQUISITION) gates clinic marketplace invitation permission and records no provider referral event."
+    },
+    {
+      "id": "S24-R013",
+      "gap": "No provider funnel-event store with immutable timestamp read-back test. D-65 evaluates caller-supplied occurredAt without persisting; wave53 adds no funnel store (provider-site tables are patient booking records; D-15 register stores no events)."
+    },
+    {
+      "id": "S24-R014",
+      "gap": "No acquisition source preserved on provider funnel events and no test tracing signup back to its source. D-65 records carry no source; wave53's provider-site adapters, D-15 register and D-55 export watermark add none."
+    },
+    {
+      "id": "S24-R015",
+      "gap": "No stored/readable reason on every provider stage transition; D-67 covers applicant rejection reason only, and CRM transition reasons remain optional. Wave53's provider-site decline/rejection/refund reasons are patient-journey states, not provider funnel transition reasons."
+    },
+    {
+      "id": "S24-R016",
+      "gap": "No test asserting the actor is recorded on every provider funnel event. D-65 inputs carry no actor; OB-19 application history has 'by' but no funnel-event actor test; wave53 adds no provider funnel event/actor test."
+    },
+    {
+      "id": "S24-R017",
+      "gap": "No consent snapshot stored with provider funnel/record events. Wave53 clinic D-15 data-use matrix f6e28791 (v2026-12-19.1, 22 tests) enforces consent rules at decision time (e.g. M1/M5/M9) but is a register/gate, not a consent snapshot on recorded funnel data; dental media-consent checks are patient media rights; D-65/D-67 have no consent field."
+    },
+    {
+      "id": "S24-R018",
+      "gap": "No persisted funnel events keyed to a unique organisation or repeat-event duplicate-organisation test. D-65 ignores foreign-org rows in memory; wave53's provider-site tables key patient booking records, not provider funnel events; no new dedupe test."
+    },
+    {
+      "id": "S24-R019",
+      "gap": "No minimal-required-field oracle/assertion for provider signup. D-67 and the applicant flow are unchanged; wave53's provider-site adapters are post-onboarding patient booking, not provider signup; clinic signup unchanged."
+    },
+    {
+      "id": "S24-R020",
+      "gap": "No partial-signup save/resume restored-data test. D-67 does not change autosave; clinic signup stays atomic; wave53's provider-site adapters add no provider signup draft persistence."
+    },
+    {
+      "id": "S24-R023",
+      "gap": "No document-level review state with stored/read-back reviewer reason. D-67 records only application-level rejection reason; wave53's lab service-request review (resolveLine/approveRequest/declineRequest) is a patient lab-order request workflow, not provider onboarding document review."
+    },
+    {
+      "id": "S24-R026",
+      "gap": "Resubmission remains unimplemented: D-67 makes rejection terminal, and provider-rejection.int.spec asserts POST resubmit -> 409 NOTHING_TO_RESUBMIT and document upload -> 409 APPLICATION_LOCKED; no wave53 merge changes the application flow or links a new attempt to prior history."
+    },
+    {
+      "id": "S24-R028",
+      "gap": "No system-recorded end-to-end first successful task for a new provider. D-65 counts completions in memory; OB-19 timeToFirstValue is latency only; wave53's patient-booking provider-site adapters do not record a provider's first successful task/milestone."
+    },
+    {
+      "id": "S24-R029",
+      "gap": "No greenfield-migration negative test showing greenfield signup completes without a forced migration step. D-65/D-67 do not touch migration onboarding; Migration Hub #10 has no greenfield bypass test; wave53 adds no such test."
+    },
+    {
+      "id": "S24-R041",
+      "gap": "No report with currently-active and last-active as separate fields showing distinct fixture values. D-65 exposes active-usage booleans/counts per 7/30/90-day window; Provider 360 still exposes activityStatus plus lastLogin/lastMeaningfulUsage timestamps; wave53 adds no report change."
+    },
+    {
+      "id": "S24-R042",
+      "gap": "No provider per-stage funnel conversion report with explicit numerator/denominator per stage and a matching fixture. OB-19 is pre-existing partial evidence (aggregate started/completed/abandoned/activated percentages, not explicit per-stage numerator/denominator pairs); D-65 adoption counts are not conversion; V7-J funnel is patient-subject; wave53 adds none."
+    },
+    {
+      "id": "S24-R043",
+      "gap": "No new provider verification-latency metric. OB-19 timeToVerify is pre-existing partial evidence measuring SUBMITTED->last mandatory VERIFIED median/p90 hours, not application-creation->verified as acceptance states; D-67/D-71/V7-J add none; no wave53 merge computes it."
+    },
+    {
+      "id": "S24-R044",
+      "gap": "No new provider first-value metric/fixture. OB-19 timeToFirstValue (activation->first confirmed booking) is pre-existing partial evidence only; V7-J time-to-value/first-task is patient-subject; D-65 counts window totals; wave53 adds no provider first-value computation or test."
+    },
+    {
+      "id": "S24-R045",
+      "gap": "No new provider first-booking or first-invoice milestone metric with timestamp and explicit definition. OB-19's first-booking use is pre-existing partial input to time-to-first-value (no standalone milestone/timestamp metric); V7-J direct_rebooking/first_task are patient-subject; wave53 adds none."
+    },
+    {
+      "id": "S24-R046",
+      "gap": "No migration completion rate from initiated vs completed migrations with explicit denominator and fixture. Migration Hub e38c88b5 (durable job journal/fencing/rehearsal evidence) is unchanged; no wave53 merge adds a migration-completion metric."
+    },
+    {
+      "id": "S24-R047",
+      "gap": "No active-staff-ratio computation with explicit eligible-staff denominator and fixture; OB-19 explicitly reports staffActivation as not available; D-71 adoption dimension is a CS health score; clinic D-53 is authorization, not a ratio; wave53 adds none."
+    },
+    {
+      "id": "S24-R048",
+      "gap": "No matured-trial actual-paid conversion metric/fixture. Clinic PA-05 paid count/same-month paidRate is pre-existing partial and not matured-trial actual-paid evidence; D-61/D-62 add credit/fee kernels; D-71 trial_window is CS health status; wave53 adds none."
+    },
+    {
+      "id": "S24-R049",
+      "gap": "No provider 30-day cohort retention from cohort dates with explicit denominator and fixture. V7-J return_d30 is patient first-value subjects; D-65's 30-day window is active usage, not cohort retention; OB-19/PA-05 are pre-existing partial; wave53 adds none."
+    },
+    {
+      "id": "S24-R050",
+      "gap": "No provider 60-day cohort retention computation/fixture; V7-J measures D7/D30/D90 patient returns, not 60-day provider retention; wave53 adds no cohort retention metric."
+    },
+    {
+      "id": "S24-R051",
+      "gap": "No provider 90-day cohort retention computation/fixture; V7-J return_d90 is patient-subject; D-65's 90-day active-usage window is not cohort retention; wave53 adds no cohort retention metric."
+    },
+    {
+      "id": "S24-R052",
+      "gap": "No revenue churn metric from cohort revenue with explicit numerator/denominator and fixture. Pre-existing control-center monthlyChurn is logo/org churn (lostOrgs/orgsAtStart), not revenue churn; D-61 credit ledger and D-73 support workload are not churn; wave53 adds none."
+    },
+    {
+      "id": "S24-R053",
+      "gap": "No provider CAC with explicit period and source matching a fixture. Pre-existing partials are control-center cacPaid/cacBlended (flag-OFF pure slice, revenue feed not connected, inputs carry no explicit period/source) and growth-analytics blendedCac/paidCac (patient attended-new-patient acquisition); wave53 adds no provider CAC."
+    },
+    {
+      "id": "S24-R054",
+      "gap": "No support-cost-per-activation metric from support cost and activated-cohort count at a declared window with fixture. D-73 measures ticket workload/reopen/resolution quality and D-71 support_burden is a health indicator; no cost input; wave53 adds none."
+    },
+    {
+      "id": "S24-R055",
+      "gap": "No provider payback metric from CAC plus contribution/retention provider facts. Pre-existing control-center paybackMonths is a flag-OFF pure helper (CAC / monthly contribution per org) in the revenue-feed-not-connected slice; no new merged payback computation/fixture or retention input in wave53."
+    },
+    {
+      "id": "S24-R056",
+      "gap": "No synthetic test reactivating a dormant provider with cohort handling and no duplicate organisation. D-67 keeps rejected applications terminal (not reactivation); CRM RE_ENGAGING is a stage only; wave53 adds no reactivation test."
+    },
+    {
+      "id": "S24-R057",
+      "gap": "No provider pause test with active/inactive and retention denominators. V5-E entitlement/plan matrix and D-65 have no provider pause semantics; wave53's provider-site adapters/flags add no pause flow or test."
+    },
+    {
+      "id": "S24-R058",
+      "gap": "No synthetic multi-branch organisation activity test counting per organisation without inflating unique-org counts. D-65 has no multi-branch fixture; wave53's pharmacy/dental provider-site multi-branch tests are patient booking isolation/scheduling, not active-usage unique-organisation counting."
+    },
+    {
+      "id": "S24-R059",
+      "gap": "No provider immature-cohort not-yet-mature labelling/exclusion test. V7-J maturity is patient-subject; D-71 has no cohort maturity computation; OB-19 min-cell suppression is not cohort maturity; wave53 adds none."
+    },
+    {
+      "id": "S24-R060",
+      "gap": "No provider missing-acquisition-source handling test reporting explicit unknown without silently dropping. D-65 records have no source; D-67 invalid reason codes are not source handling; wave53's adapter/consent/export changes add none."
+    },
+    {
+      "id": "S24-R061",
+      "gap": "No provider late-event/correction attributed to correct cohort/date with recomputation fixture. D-65 deterministic recompute with fixed now is not a late-correction test; patient growth rollup reconciliation is patient-subject; wave53 adds none."
+    },
+    {
+      "id": "S24-R062",
+      "gap": "No provider cohort metric keyed to cohort date with a fixture showing cohort-date not report-date grouping. D-65 windows are trailing [now-days, now]; V7-J is patient-subject; clinic PA-05 month buckets are pre-existing partial and unchanged; wave53 adds none."
+    },
+    {
+      "id": "S24-R063",
+      "gap": "No provider rate exposing its numerator and denominator with zero/ineligible denominators explicit. D-65 emits counts/excluded rows not rates; V7-J numerator/denominator is patient-subject; D-71 is a score; clinic PA-05 returns 0 for zero signups; OB-19 percentages suppress small cells; wave53 adds none."
+    },
+    {
+      "id": "S24-R064",
+      "gap": "No synthetic free-account test showing the paying funnel excludes it. D-65 active usage is not paying; D-62 zero-default direct-booking fees are not a paying funnel; wave53's provider-site patient payments add no paying-funnel exclusion test."
+    }
+  ]
+}

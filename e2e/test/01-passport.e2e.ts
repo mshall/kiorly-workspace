@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { PASSPORT, PATIENT_1, KIOREX_API } from '../src/env.js';
+import { PASSPORT, PATIENT_1, KIORLY_API } from '../src/env.js';
 import { patientLogin, kiorex } from '../src/clients.js';
 import { loginWithPhone } from '../src/passport.js';
 import { resetOtpLimits } from '../src/db.js';

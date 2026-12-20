@@ -1,0 +1,316 @@
+{
+  "section": "S04",
+  "worker": "W330",
+  "sectionTitle": "UX THAT SURVIVES A BUSY SHIFT",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S04-R001",
+      "gap": "Still no complete cross-product route inventory with product, path and owning area: the 10 Dec routes.tsv (603 rows, stale SHAs, 0 Passport rows, no owning area, no marketplace/Control Center) and clinic Docs/guides/clinic/inventory/routes.json (151 entries, clinic-only, unchanged at clinic origin/main 5a9cefa2) do not cover every surface; new clinic routes from #348/#349 (/settings/page-preview) and #353 (/mfa-setup) are in no cross-product inventory."
+    },
+    {
+      "id": "S04-R002",
+      "gap": "No consolidated dashboard-card inventory with product, position and data source: clinic dashboard-registry.ts is unchanged at 5a9cefa2 (16 tiles, header comment No data here), shared _brand/cards is unchanged in workspace at 2c6734a4, marketplace feature-inventory only names Control Center role dashboards."
+    },
+    {
+      "id": "S04-R003",
+      "gap": "No sidebar-entry inventory with product, target route and role visibility: clinic nav-policy.ts is unchanged since 3a363f3f and AppNavLinks is code (new portal-preview link added by #348/#349 is admin-only code), marketplace feature-inventory sidebar entries carry no role visibility."
+    },
+    {
+      "id": "S04-R004",
+      "gap": "No tab inventory with parent screen and purpose: clinic ui-actions.json is unchanged (1,772 rows, 52 TabsTrigger rows with i18n label keys only) and marketplace feature-inventory tab entries are Ops-only values."
+    },
+    {
+      "id": "S04-R005",
+      "gap": "No filter inventory listing each filter with screen, options and default state; grep at clinic 5a9cefa2 and marketplace 31b3c9e6 still returns no savedFilter/saved-filter/saved_filter, and command-filter.ts is only an engine."
+    },
+    {
+      "id": "S04-R006",
+      "gap": "No action inventory with screen, effect and reversibility: clinic ui-actions.json is unchanged (1,772 entries, no effect/reversibility fields, clinic-only) and marketplace feature-inventory has aggregate counts plus API operations only; new clinic/marketplace controls are unclassified."
+    },
+    {
+      "id": "S04-R007",
+      "gap": "No duplicate-CTA register: only the 25-row premium-experience ledger.tsv with two kiorex-web hero findings (L001, L004); nothing merged since flags every duplicate call-to-action with the controls it duplicates."
+    },
+    {
+      "id": "S04-R008",
+      "gap": "No product has a list of exactly 20 top tasks, evidence-based or explicitly labelled provisional; grep of clinic 5a9cefa2 and marketplace 31b3c9e6 docs finds none and COMPETITIVE_BENCHMARK_2026-12-12 still says task timing is unknown for every product."
+    },
+    {
+      "id": "S04-R009",
+      "gap": "No baseline click counts per top task with method and date; existing baseline metrics.json is page-load/LCP/axe captures only and no top-20 tasks exist."
+    },
+    {
+      "id": "S04-R010",
+      "gap": "No human active-seconds measurement per task; premium-experience BASELINE.md still says task-success timing not done and Playwright/Lighthouse timings are not active task time."
+    },
+    {
+      "id": "S04-R011",
+      "gap": "No per-task wait time captured with wait causes; only public page-load proxies (throttled lab proxy, LCP) exist."
+    },
+    {
+      "id": "S04-R012",
+      "gap": "No trained-user task error rate/type baseline; automated console-error audits and UI review findings are not trained-user task errors."
+    },
+    {
+      "id": "S04-R013",
+      "gap": "No baseline help-request count per task with source recorded; HelpDrawer, /help and /guide exist but no measurement was merged."
+    },
+    {
+      "id": "S04-R014",
+      "gap": "No reviewed action/confirmation list classifying reversible vs safety/legal/financial confirmations and no redundant confirmation removed; clinic confirm dialogs are unchanged since baseline and founder directive D-76 (approved implementation, not started) still lists R014 as a candidate task."
+    },
+    {
+      "id": "S04-R015",
+      "gap": "Cannot prove every safety/legal/financial review remains present and unbypassable: the tagged action inventory does not exist, D-76 is backlog only, and new clinic auth controls (forced MFA enrollment #353, D-51 exports, D-53 capability matrix #362) are not an audited UX-change review of the confirmation taxonomy."
+    },
+    {
+      "id": "S04-R016",
+      "gap": "Typography standard DESIGN_SYSTEM.md is not verified current across all licensed assets and no deviations list/justification exists; workspace _brand is unchanged at 2c6734a4 and no typography change merged in clinic/marketplace since 18 Dec."
+    },
+    {
+      "id": "S04-R017",
+      "gap": "Density is still only per-browser comfortable/compact (kx-density) in ShellKit; no shared density standard applied across all licensed assets with deviations listed/justified and no presentation presets."
+    },
+    {
+      "id": "S04-R018",
+      "gap": "Spacing standard is documented (4 px scale) but no cross-product audit or justified deviations list evidences it across all licensed assets; unchanged."
+    },
+    {
+      "id": "S04-R019",
+      "gap": "Master tokens exist but doc-vs-token drift (DESIGN_SYSTEM.md dark values vs tokens.json) and per-product vendored copies without a central revision registry remain; workspace _brand is unchanged at 2c6734a4 and no deviations list exists."
+    },
+    {
+      "id": "S04-R020",
+      "gap": "Forms Paper migration is not started/complete across assets (twinlit PHASE_A_AUDIT); no evidence one forms standard applies across all licensed assets with deviations listed."
+    },
+    {
+      "id": "S04-R021",
+      "gap": "Tables Paper migration is not started (twinlit PHASE_A_AUDIT); only isolated Lab target remediations exist, not a shared tables standard with justified deviations."
+    },
+    {
+      "id": "S04-R022",
+      "gap": "Charts remain product-local or planned (Pharmacy own charts.tsx, twinlit charts PLANNED); no unified charts standard/component demonstrated across licensed assets."
+    },
+    {
+      "id": "S04-R023",
+      "gap": "Headers are not unified across all products (top-bar search still missing in platform web, Ops, Radiology and Dental per 10 Dec audit; plan/package missing in Radiology/Dental); no deviations list and no new header work merged."
+    },
+    {
+      "id": "S04-R024",
+      "gap": "Shared ShellKit exists but not all products are on one navigation standard and deviations are not listed/justified; clinic changes since 3a363f3f add only an admin portal-preview nav link and the MFA route."
+    },
+    {
+      "id": "S04-R025",
+      "gap": "Only a documented empty-state rule and isolated fixes exist; no exhaustive per-route audit evidences one empty-state standard across all licensed assets."
+    },
+    {
+      "id": "S04-R026",
+      "gap": "Only a documented error-recovery rule exists; no cross-product error-recovery audit with justified deviations was merged."
+    },
+    {
+      "id": "S04-R027",
+      "gap": "No UX review confirms screens are built from unified licensed components and tokens rather than a template patchwork; premium-experience rights say templates PENDING and signed-in products unscored; the @kiorly/premium 0.9.0 pin bump (clinic #345, marketplace #386) changes only the private build version."
+    },
+    {
+      "id": "S04-R028",
+      "gap": "Licences are still not all recorded and preserved: template rights FOUNDER_ATTESTED (no receipt, not vendor-verified), F3 BodyParts3D licence conflict open, attribution pending, vendor-file/dependency licence check not in product CI (SBOM failed); premium 0.9.0 pin does not close any of these."
+    },
+    {
+      "id": "S04-R029",
+      "gap": "No verification of key tasks on a low-cost Android device/profile with acceptable measured performance and no blocked flows; BASELINE.md says real phones not done and the new marketplace mobile work has no device-profile measurement."
+    },
+    {
+      "id": "S04-R030",
+      "gap": "No keyboard-only completion of every desktop task with visible focus and no keyboard trap; only partial Playwright keyboard passes and clinic shortcuts exist, and the new clinic screens (MFA enrollment, portal preview) and marketplace screens have no keyboard-only audit."
+    },
+    {
+      "id": "S04-R031",
+      "gap": "No touch-target/touch-only audit across all surfaces and key tasks; only isolated Lab and kiorex-web fixes are recorded and new screens are not measured."
+    },
+    {
+      "id": "S04-R032",
+      "gap": "No key tasks are shown completing under a throttled slow-connection profile with clear loading and no data loss; only public page-load proxies exist."
+    },
+    {
+      "id": "S04-R033",
+      "gap": "No signed-in key-task verification at narrow mobile/small viewport widths with no clipped controls or horizontal overflow; only partial public/kiorex-web/Lab evidence exists and new screens (MFA enrollment, portal preview, My Website, organizer) are unaudited."
+    },
+    {
+      "id": "S04-R034",
+      "gap": "No large-text/zoom run exists (28 Nov UI review: no 200 percent zoom run); nothing merged since adds one."
+    },
+    {
+      "id": "S04-R035",
+      "gap": "No per-criterion, per-screen pass/fail mapping of automated and manual results to every applicable WCAG 2.2 A/AA criterion; manual results are absent and automated coverage is not every screen."
+    },
+    {
+      "id": "S04-R036",
+      "gap": "Automated accessibility checks are still not run for each surface in recorded CI: clinic axe-check.mjs is still not wired into apps/web scripts or the CI workflow, marketplace ci.yml changes since fec4dbd2 only renamed checkout paths/sharded integration and keep hermetic Playwright jobs, and new UI commits add no axe run results or triaged fixes for every surface."
+    },
+    {
+      "id": "S04-R037",
+      "gap": "No recorded manual keyboard, screen-reader or zoom/large-text checks per surface with attached results; 28 Nov review noted no screen-reader run, no real device and no 200 percent zoom run, and nothing new was merged."
+    },
+    {
+      "id": "S04-R038",
+      "gap": "Clinic nav-policy.ts is unchanged since 3a363f3f: receptionist role still emits /patients via defaultHomeForRole and no logged-in landing evidence/test leads with the live queue and bookings."
+    },
+    {
+      "id": "S04-R039",
+      "gap": "Clinician landing unchanged: physician role still resolves to /patients via HOME_PRIORITY, and no evidence/test shows the current encounter and waiting patients leading the landing."
+    },
+    {
+      "id": "S04-R040",
+      "gap": "Nurse landing unchanged (nurse still resolves to /patients); the new D-53 capability matrix (clinic #362) changes authorization evaluation only and adds no assignment-led landing or test."
+    },
+    {
+      "id": "S04-R041",
+      "gap": "Clinic roles.ts still has no cashier role (13 DemoRole values, unchanged at 5a9cefa2) and no unpaid-invoice landing exists or is tested."
+    },
+    {
+      "id": "S04-R042",
+      "gap": "No pharmacist sale/search-led landing was merged in clinic or marketplace since baseline; the pharmacy dashboard remains KPI-first per baseline and no new pharmacy evidence exists."
+    },
+    {
+      "id": "S04-R043",
+      "gap": "No evidence a technician landing leads with the worklist; nothing merged in clinic or marketplace addresses Lab technician landing priority."
+    },
+    {
+      "id": "S04-R044",
+      "gap": "Owner landing unchanged: branch_manager/clinic_admin are FULL and defaultHomeForRole returns the / dashboard; capability-gated money tiles are not landing prioritisation and D-53 does not reorder landing."
+    },
+    {
+      "id": "S04-R045",
+      "gap": "Accountant landing unchanged: finance_officer resolves to the / dashboard and no reconciliation-led landing or test exists."
+    },
+    {
+      "id": "S04-R046",
+      "gap": "Manager landing unchanged: branch_manager resolves to the / dashboard and no branch-performance-led landing or test exists."
+    },
+    {
+      "id": "S04-R047",
+      "gap": "No Essential presentation preset exists: grep at clinic 5a9cefa2 and marketplace 31b3c9e6 finds no presentationPreset or per-role/per-branch preference storage; D-49 and D-76 are approved-implementation backlog tasks only (not merged code) and density remains per-browser."
+    },
+    {
+      "id": "S04-R048",
+      "gap": "No Professional presentation preset or per-role/per-branch preference persistence exists; only per-browser density kx-density and the unstarted D-49/D-76 backlog tasks."
+    },
+    {
+      "id": "S04-R049",
+      "gap": "No Advanced presentation preset or per-role/per-branch preference persistence exists; only per-browser density kx-density and the unstarted D-49/D-76 backlog tasks."
+    },
+    {
+      "id": "S04-R050",
+      "gap": "Essential/Professional/Advanced presets do not exist, so permission-invariance across presets cannot be tested or claimed; D-49 task 2 (presets never change privileges) is backlog only and density only sets data-density."
+    },
+    {
+      "id": "S04-R051",
+      "gap": "Presets do not exist and no test shows required warnings remain visible in every preset; D-76 task 3 (presets never hide warnings) is backlog only."
+    },
+    {
+      "id": "S04-R052",
+      "gap": "No global task search reachable from anywhere returning role-permitted tasks with direct navigation: clinic still has only Ctrl/Cmd+K patient search and a nav palette of currently visible sidebar links, and marketplace Ops search is category/entity search in Control Center only."
+    },
+    {
+      "id": "S04-R053",
+      "gap": "No merged audit or tests show keyboard shortcuts cannot trigger privileged/destructive actions without the normal guardrails; the clinic cheat sheet still omits check-in/board/action keys and no new shortcut code or safety test was merged in clinic since 3a363f3f or in marketplace."
+    },
+    {
+      "id": "S04-R054",
+      "gap": "No permission-filtered recent items in the busy-shift workspace: clinic still has no recents store (grep at 5a9cefa2), marketplace recent.ts is public doctors on-device (max 6) and mobile private-recents is only an Android recents-screenshot opt-out; D-49 task 3 is backlog only."
+    },
+    {
+      "id": "S04-R055",
+      "gap": "No saved filters: grep at clinic 5a9cefa2 and marketplace 31b3c9e6 for savedFilter/saved-filter/saved_filter returns none; D-76 task 2 is backlog only."
+    },
+    {
+      "id": "S04-R056",
+      "gap": "Undo is still limited to clinic check-in (state-based, no stated time window, no test referencing undo-check-in) and the dashboard layout editor; marketplace patient-organizer undo of merge/link reversal (V7-B #391) is patient-data-specific with no stated window, and no audit shows reversible actions expose a windowed undo while irreversible ones do not."
+    },
+    {
+      "id": "S04-R057",
+      "gap": "No exhaustive per-view evidence/tests that every async view shows an explicit loading state until data resolves and never a false empty state; newly added screens/pages do not prove the universal claim and D-76 is backlog only."
+    },
+    {
+      "id": "S04-R058",
+      "gap": "Clinic offline chip covers only onboarding drafts and has no last-sync timestamp/state (offline-store lastSynced is internal only); no UI reports synced/pending/offline/error sync status across the workspace and nothing changed at 5a9cefa2."
+    },
+    {
+      "id": "S04-R059",
+      "gap": "Clinic help-drawer still opens links to /help, /guide#section and a sample patient with close-only handlers and no captured origin/return path; no return-to-original-record evidence or test was merged, and marketplace help-capabilities (Control Center) is a different product."
+    },
+    {
+      "id": "S04-R060",
+      "gap": "No recents list exists in the clinic workspace to revalidate after role/permission changes (grep at 5a9cefa2 finds none); D-49 task 3 (revalidate nav/recents/permissions on role/branch/tenant/help transitions) is approved backlog, not merged code, and marketplace recents are not role-gated."
+    },
+    {
+      "id": "S04-R061",
+      "gap": "No trained-user P50 from an explicit start event to a verified outcome event on a defined sample; COMPETITIVE_BENCHMARK_2026-12-12 still marks task timing unknown and no timing records were merged in clinic or marketplace since baseline."
+    },
+    {
+      "id": "S04-R062",
+      "gap": "No trained-user P90 from explicit start to verified outcome exists; same absence of human timing records as R061."
+    },
+    {
+      "id": "S04-R063",
+      "gap": "No measured trained-user existing patient search value reported from explicit start to verified outcome against the 3 s target."
+    },
+    {
+      "id": "S04-R064",
+      "gap": "No measured trained-user arrival value reported from explicit start to verified outcome against the 5 s target."
+    },
+    {
+      "id": "S04-R065",
+      "gap": "No measured trained-user existing patient booking value reported from explicit start to verified outcome against the 15 s target."
+    },
+    {
+      "id": "S04-R066",
+      "gap": "No measured trained-user basic registration value reported from explicit start to verified outcome against the 30 s target."
+    },
+    {
+      "id": "S04-R067",
+      "gap": "No measured trained-user ready invoice collection value reported from explicit start to verified outcome against the 10 s target."
+    },
+    {
+      "id": "S04-R068",
+      "gap": "No measured trained-user reprint value reported from explicit start to verified outcome against the 5 s target."
+    },
+    {
+      "id": "S04-R069",
+      "gap": "No measured trained-user barcode add value reported from explicit start to verified outcome against the 2 s target."
+    },
+    {
+      "id": "S04-R070",
+      "gap": "No measured trained-user result retrieval value reported from explicit start to verified outcome against the 10 s target."
+    },
+    {
+      "id": "S04-R071",
+      "gap": "Help opens in one click from the clinic shell header (unchanged), but no interaction-count measurement from main workspaces exists and no branch switcher was added to Clinic web reachable within two interactions; the new portal-preview and MFA routes add no branch switching."
+    },
+    {
+      "id": "S04-R072",
+      "gap": "No task timing report or UI shows active time and total elapsed time separately with external delays and mandatory checks included in total; unchanged since baseline."
+    },
+    {
+      "id": "S04-R073",
+      "gap": "No timing runs exist in which identity checks remain mandatory and no audit proves task flows or performance optimisations never bypass patient identity checks; the new forced MFA enrollment screen (#353, D-52/D-53) is an authentication control, not a flow timing audit."
+    },
+    {
+      "id": "S04-R074",
+      "gap": "No before/after task recordings delivered; BASELINE.md still says interaction video not done and no .mp4/.webm/.mov evidence was merged."
+    },
+    {
+      "id": "S04-R075",
+      "gap": "Only partial screenshots exist (_docs/design/screens 35 PNGs, premium baseline 4 JPGs, kiorex-web and lab before/after pairs); no linked before/after set covering the key tasks and screens across products, signed-in products remain unscored and premium after-captures pending."
+    },
+    {
+      "id": "S04-R076",
+      "gap": "No task scorecards reporting baseline versus after timings, clicks, errors and waits; premium-experience SCORECARD.md is unscored and the closure scorecard tracks programme rows, not tasks."
+    },
+    {
+      "id": "S04-R077",
+      "gap": "No task scorecards or human timing figures exist to verify that scorecard figures come from trained-user runs; the discipline is only a non-claim, so the acceptance assertion is not positively satisfied."
+    }
+  ]
+}

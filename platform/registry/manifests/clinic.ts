@@ -27,7 +27,7 @@ export const clinicManifest: VerticalManifest = {
   ],
   featureFlags: flagsFor("kiorly-clinic", "clinic", STATUS),
   // Clinic is the base product: no master switch; the listing flag is its marketplace switch.
-  flagBindings: { enabled: null, marketplace: "clinic.kiorex_listing" },
+  flagBindings: { enabled: null, marketplace: "clinic.kiorly_listing" },
   navigation: [],
   dashboardWidgets: [],
   serviceCatalogTypes: ["consultation", "telemedicine_consultation", "home_visit"],

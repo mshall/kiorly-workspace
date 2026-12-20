@@ -1,0 +1,171 @@
+{
+  "section": "S19",
+  "worker": "W311",
+  "sectionTitle": "FEATURE FLAGS AND SAFETY",
+  "advances": [
+    {
+      "id": "S19-R006",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave44-s19.md",
+      "testIds": [
+        "apps/api/src/control-plane/flag-governance.unit.spec.ts",
+        "apps/api/src/control-plane/flag-governance.ts",
+        "apps/api/src/control-plane/flags.service.ts"
+      ],
+      "pr": "397",
+      "sha": "d146f35190dc13cfd22179db01df29d2c849d88b",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. D-34 flag-governance register merged in Marketplace main: flagGovernanceOf/buildFlagRegister give every FLAG_CATALOGUE row an owner (explicit for the 24 S19 flags, else derived from the owning console via flagOwner(product)); unit tests assert owner is non-empty on every register row and auditFlagGovernance reports OWNERLESS for a blank owner; GET /admin/flags carries read-only governance.owner. Residuals: owner is an accountable team label ('Platform / marketplace team' / 'Business products team'), not a named individual; register covers Marketplace FLAG_CATALOGUE rows only (Clinic registry/env-var flags not reconciled); no HTTP integration assertion or hosted TEST read; main CI run 50430059539 for d146f351 was still pending with no jobs at evaluation time (tests read in-tree, not executed here). Next: name individual accountable owners per team/flag and read GET /admin/flags on hosted TEST with synthetic data. MERGED = merged code + in-tree tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    },
+    {
+      "id": "S19-R007",
+      "result": "MERGED",
+      "evidenceUri": "_docs/closure-32/discovery/wave44-s19.md",
+      "testIds": [
+        "apps/api/src/control-plane/flag-governance.unit.spec.ts",
+        "apps/api/src/control-plane/flag-governance.ts",
+        "apps/api/src/control-plane/flags.service.ts"
+      ],
+      "pr": "397",
+      "sha": "d146f35190dc13cfd22179db01df29d2c849d88b",
+      "repoPath": "mshall/kiorly-marketplace",
+      "nextAction": "Owner review pending. D-34 flag-governance register merged in Marketplace main: every FLAG_CATALOGUE row resolves a purpose (bespoke text for the 24 explicit S19 flags; policy-default 'Capability behind <key>: when OFF, <whenOff>' for the rest), unit tests assert purpose is non-empty and not equal to the key on every register row, and auditFlagGovernance reports PURPOSE_MISSING for empty/key-only purpose; GET /admin/flags carries read-only governance.purpose. Residuals: bespoke purpose only for the 24, the rest are templated policy defaults derived from the catalogue whenOff text; register covers Marketplace FLAG_CATALOGUE rows only (env-var/other-repo flags excluded); no HTTP integration assertion or hosted TEST read; main CI run 50430059539 for d146f351 was still pending with no jobs at evaluation time (tests read in-tree, not executed here). Next: hand-written purpose for material non-explicit flags and hosted read. MERGED = merged code + in-tree tests only, not DEPLOYED_TEST/VERIFIED_TEST/ACCEPTED.",
+      "deployedBuild": ""
+    }
+  ],
+  "negatives": [
+    {
+      "id": "S19-R001",
+      "gap": "D-34 adds a static discovery guard (scanFlagUsage in flag-governance.unit.spec.ts: literal/named-constant flag keys passed to isEnabled/assertEnabled/evaluate in non-test Marketplace apps/api source must be in FLAG_CATALOGUE; tests assert unregistered=[], unresolved=[], checked>=100) and buildFlagRegister dedups catalogue keys, but it is not a complete inventory reconciled to a full source scan: dynamic identifiers and object-property maps built from @kiorly/contracts constants are explicitly not resolved, env/config flags and Clinic ff01 PENDING_CONTRACT_FLAG_KEYS entries (e.g. clinic.overpayment_policy_v1, clinic.terminal_dispatch_guard_v1, clinic.queue_display_v2, clinic.prearrival_checkin) are not scanned or reconciled cross-repo, the workspace _docs/flags inventory is stale/duplicated, and no inventory count is reconciled to the scan."
+    },
+    {
+      "id": "S19-R002",
+      "gap": "No actual evaluated values per environment: Marketplace D inventory explicitly marks the real effective value in kx-test/pilot/prod UNVERIFIED and computes only code-default and local-dev-seed scenarios; tests read one isolated TEST stack, not dev/test/stage/prod; D-34 adds no evaluated value."
+    },
+    {
+      "id": "S19-R003",
+      "gap": "No recorded per-market evaluated value for every inventoried flag: control-plane.int.spec samples effective state/source for flags at EG vs SA and flag-gate-parity.int.spec compares evaluator outputs, but D inventory only labels market scope and records no evaluated value per market for each flag; D-34 governance is static metadata, not per-market evaluation."
+    },
+    {
+      "id": "S19-R004",
+      "gap": "No per-plan evaluated values inventory: plan entitlement is Clinic-side (ff02/pl03 plan rule) and the Marketplace evaluator has no plan context in recorded outputs; D inventory scenarios are code-default/local-dev only; D-34 adds no plan dimension."
+    },
+    {
+      "id": "S19-R005",
+      "gap": "No user/role scope in either evaluator (Marketplace EvalContext is market/orgId/cohort; Clinic resolveFlag has no role input), so no values by role exist to record; D-34 is catalogue metadata only."
+    },
+    {
+      "id": "S19-R008",
+      "gap": "No per-flag expiry/removal date or explicit 'no expiry' with reason: D-34 reviewBy (2027-03-31 explicit / 2027-06-30 policy default, REVIEW_OVERDUE audit) is a date by which the owner must re-confirm or clean up, so re-confirmation keeps the flag alive; it is neither an expiry/removal date nor an explicit 'no expiry' with reason; FlagValue.expiresAt is only optional OFF-override expiry."
+    },
+    {
+      "id": "S19-R009",
+      "gap": "Dependencies were already recorded for catalogue/contract flags and D-34 re-exposes them unchanged as dependsOn on each register row (asserted equal to FlagDef.dependsOn); env-flag rows in D_ENV_FLAGS.csv still have no dependency field, service dependencies are not modelled, and Clinic registry entries are not reconciled by one record, so the complete metadata record is not met."
+    },
+    {
+      "id": "S19-R010",
+      "gap": "No per-flag override-precedence order recorded: the D-34 governance record has no precedence field; the evaluator remains any-OFF-wins global->market->org (+cohort) and Docs/FLAG_REGISTRY.md states overrides behave as before; Clinic ff02 precedence is implementation rules, not a recorded metadata field."
+    },
+    {
+      "id": "S19-R011",
+      "gap": "No per-flag kill-switch mechanism/how-to recorded: D-34 adds lifecycle, defaultBehavior and cleanupCriteria but no per-flag kill-switch field or operation; the doc sentence that DEPRECATED/RETIRED still keep their kill switch until cleanup is approved is prose, not a per-row mechanism/how-to."
+    },
+    {
+      "id": "S19-R012",
+      "gap": "No exposure data (tenants/users/percentage) per flag from evaluated data: D-34 adds only static governance metadata; evaluator output is effective/reason/scope only and no usage/exposure telemetry per flag was found."
+    },
+    {
+      "id": "S19-R013",
+      "gap": "No per-flag telemetry/observability record for the flag's effect: D-34 auditFlagGovernance is a CI completeness audit of governance records, not runtime exposure/effect telemetry; flagAudit history, snapshot propagation status and the D inventory test-reference count are unchanged."
+    },
+    {
+      "id": "S19-R014",
+      "gap": "No cleanup date per flag: D-34 adds cleanupCriteria (removal conditions/plan: what must be true before the flag can be removed) and reviewBy, but reviewBy is a re-confirm-or-clean-up review deadline (audit fails after it), not a cleanup date after rollout; no row records an actual cleanup date."
+    },
+    {
+      "id": "S19-R017",
+      "gap": "No test shows an explicit administrator override persisting across a process restart and evaluating as set: D-34's 'the register is metadata only' test only asserts existing in-process any-OFF-wins/org/cohort override semantics are unchanged; control-plane.int.spec and flag-off.contract read DB-backed values within one process, flag-rename.int.spec copies GLOBAL/MARKET values through migration and evaluates after invalidate (not a restart); no user/role scope."
+    },
+    {
+      "id": "S19-R018",
+      "gap": "No per-flag runtime proof that all external-service integrations reachable from flag-gated flows are sandbox/simulator in TEST: locked-flags.int.spec keeps assistant turns mock while growth.assistant_real_model is locked, but no test asserts every flag-gated external integration (money/messaging/AI) is sandboxed or that a synthetic call never hits a live provider; D-34 touches no integration configuration."
+    },
+    {
+      "id": "S19-R019",
+      "gap": "No flag-evaluation fixture-dataset scan evidencing no real PHI/credentials/live contacts: tests use synthetic fixtures and the R11 synthetic guard (tools/synthetic/guard.ts, c58a70a9) refuses non-test load targets for Control Center synthetic fixtures, but that is not a flag-evaluation fixture dataset scan and no automated check exists; D-34 adds no fixture scan."
+    },
+    {
+      "id": "S19-R020",
+      "gap": "No TEST flag-scoped bulk-deletion restriction or synthetic default-block/explicit-authorization test: Marketplace flag machinery deleteMany calls are gate-evidence/test cleanup only and Clinic patients.softDeleteMany has no TEST flag scope or authorization test found; D-34 has no bulk-deletion change."
+    },
+    {
+      "id": "S19-R021",
+      "gap": "Launch-lock + gate evidence + PR #377 launch-gate registry give every launch-locked flag a defined gate and growth.experiments is blocked by growth.analytics_visitor, but unfinished experiment flags are not confined to isolated TEST scope/tenants (gates are recorded per flag/organisation in any environment) and no test proves a non-TEST tenant/market cannot evaluate such a flag ON; D-34 lifecycle metadata does not confine anything."
+    },
+    {
+      "id": "S19-R022",
+      "gap": "No unclassified-high-impact fail-closed control or test: D-34 assigns classification from FLAG_CATALOGUE and audits lifecycle/default mismatches, but the evaluator is untouched and an unknown/unclassified flag key still evaluates ON (reason UNKNOWN_FLAG); fail-closed exists only for launch-locked keys missing a DB row and the gate registry; no synthetic unclassified-high-impact denial on every channel."
+    },
+    {
+      "id": "S19-R026",
+      "gap": "No separate region layer: evaluator scopes are GLOBAL/MARKET/ORG (+COHORT) and any-OFF-wins means a lower-scope ON never overrides a higher OFF; control-plane.int.spec and flag-gate-parity.int.spec show any-OFF-wins, not region-overrides-global precedence; D-34 adds no region layer."
+    },
+    {
+      "id": "S19-R027",
+      "gap": "Tenant/ORG OFF wins only (org_7 false, org_8 true) and a tenant ON cannot re-enable against a global OFF (control-plane.int.spec); no user-level layer above tenant exists, so the region->tenant->user hierarchy is not met; D-34 adds no scope layer."
+    },
+    {
+      "id": "S19-R028",
+      "gap": "No user-level or role scope in the Marketplace evaluator (EvalContext market/orgId/cohort) or Clinic resolveFlag; user-level precedence cannot be asserted; D-34 adds no user/role scope."
+    },
+    {
+      "id": "S19-R029",
+      "gap": "No declared propagation bound or synthetic stale-cache scenario: flag-approval-tickets.int.spec shows gate evidence visible on the very next read (no stale cache) and control-plane.int.spec shows expiry/scheduled transitions after invalidate plus OP-11 versionsBehind/IN_SYNC, but no test returns the correct current value within a declared bound or proves no wrong-tenant value under a stale cache; D-34 changes no cache/snapshot path."
+    },
+    {
+      "id": "S19-R030",
+      "gap": "control-plane.int.spec OP-11 proves a flag.changed HMAC webhook push and propagation status for the single test-registered product kiorly-clinic (NEVER_FETCHED->IN_SYNC, versionsBehind 1 after change), but no test shows all consumer services/nodes receiving and reporting the new effective value within a declared bound; D-34 governance is not propagated to nodes."
+    },
+    {
+      "id": "S19-R032",
+      "gap": "Fail-static last-known snapshot (Clinic ff03) can keep high-impact flags ON, and no Marketplace/control-plane synthetic provider-outage test asserts high-impact-OFF safe defaults with the app still working; D-34 adds no outage fallback."
+    },
+    {
+      "id": "S19-R033",
+      "gap": "flag-off.contract.int.spec and growth-flags.int.spec toggle OFF then ON and restore the evaluated value in the same isolated process, and control-plane.int.spec covers expiry sweep/ON; no rollback test restores prior values everywhere within a declared bound with no stale value across services/nodes; D-34 lifecycle metadata is not a rollback mechanism."
+    },
+    {
+      "id": "S19-R037",
+      "gap": "availability.int.spec shows a PUBLIC_PRELAUNCH availability policy keeps booking closed and a non-approved district stays closed while the market flag is live, but no test forces a capability flag ON and asserts an unapproved market still cannot access the capability; marketplace-access is not linked to flag evaluation and D-34 adds no such link."
+    },
+    {
+      "id": "S19-R040",
+      "gap": "No delivery-status to evaluated-flag reconciliation: the PR #377 launch-gate registry, D inventory awsTestRecommendation and flag-OFF help copy are gating/inventory docs; D-34 lifecycle/defaultBehavior metadata is not a delivery report, and no report or mechanism marks an OFF flag's feature as not delivered to end users or joins delivery claims to evaluated flag state."
+    },
+    {
+      "id": "S19-R041",
+      "gap": "D inventory's i18n section lists platform.i18n_fr/es effective OFF in both code-level scenarios (reason AWAITING_GATE) and i18n-flags-effective / security-regression tests evaluate them OFF, but the real TEST value is explicitly UNVERIFIED (no admin/pilot read; public effective endpoint lacks the i18n flags); D-34 policy-default governance is metadata, not actual TEST evaluation, so no report whose values match actual TEST evaluation exists."
+    },
+    {
+      "id": "S19-R042",
+      "gap": "D inventory gives the code-scenario reason AWAITING_GATE for platform.i18n_fr/es and gate registry PLATFORM-LANGUAGE-ROLLOUT gives the gate/native-review condition, but no written locale/capability report states the reason for each French/Spanish capability's actual effective value in TEST (real value unverified); D-34 provides no per-capability reason report."
+    },
+    {
+      "id": "S19-R043",
+      "gap": "D inventory lists enabling requirements (founder-recorded gate plus a value; gate registry: founder enables per environment TEST first, text a machine draft until native review) but no locale/capability blocker report per unavailable French/Spanish capability tied to actual TEST state exists; D-34 cleanupCriteria is a removal condition, not a capability blocker report."
+    },
+    {
+      "id": "S19-R044",
+      "gap": "No structured report of effective values for earlier requested capabilities with evidence: D inventory gives code-default/local-dev-seed scenarios for 331 catalogue flags and explicitly marks kx-test/pilot/prod UNVERIFIED; D-34 is a governance register, not a capability report, and the S19 discovery mismatch/unlisted list is not a capability report."
+    },
+    {
+      "id": "S19-R045",
+      "gap": "No per-capability reason report for earlier requested capabilities tied to actual evaluation; D inventory has only code-scenario reasons for catalogue flags and D-34 defaultBehavior/lifecycle metadata is not an evaluated reason."
+    },
+    {
+      "id": "S19-R046",
+      "gap": "No per-capability blocker list for earlier requested capabilities that are not delivered; D inventory awsTestRecommendation is a recommendation and D-34 cleanupCriteria is a removal condition, not a delivery blocker report."
+    }
+  ]
+}

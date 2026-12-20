@@ -12,8 +12,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"; LOGS="$ROOT/.e2e/logs"; PIDS="$ROOT/.e2e/pids"; mkdir -p "$LOGS" "$PIDS"
 export PATH="$HOME/.local/node-26/node-v26.13.1-darwin-arm64/bin:/Users/postgres/bin:$PATH" PGPASSWORD=postgres
 TAG=${TAG:-gol}; PORT_BASE=${PORT_BASE:-4950}; SKIP_BUILD=${SKIP_BUILD:-0}
-P_PASSPORT=$PORT_BASE; P_UPSTREAM=$((PORT_BASE+1)); P_CLINIC=$((PORT_BASE+2)); P_KIOREX=$((PORT_BASE+3)); P_PHARMACY=$((PORT_BASE+4)); P_LAB=$((PORT_BASE+5)) # unused here, kept so the ports stay reserved
-for p in $P_PASSPORT $P_UPSTREAM $P_CLINIC $P_KIOREX; do case $p in 3000|5173|5175|3010|4000|4400|3100|3200) echo "refusing shared port $p"; exit 3;; esac; done
+P_PASSPORT=$PORT_BASE; P_UPSTREAM=$((PORT_BASE+1)); P_CLINIC=$((PORT_BASE+2)); P_KIORLY=$((PORT_BASE+3)); P_PHARMACY=$((PORT_BASE+4)); P_LAB=$((PORT_BASE+5)) # unused here, kept so the ports stay reserved
+for p in $P_PASSPORT $P_UPSTREAM $P_CLINIC $P_KIORLY; do case $p in 3000|5173|5175|3010|4000|4400|3100|3200) echo "refusing shared port $p"; exit 3;; esac; done
 PSQL="psql -q -h 127.0.0.1 -p 5433 -U postgres"
 DB() { echo "postgresql://postgres:postgres@127.0.0.1:5433/$1?schema=public&connection_limit=6"; }
 DIST=dist-$TAG; IDP_CFG="$ROOT/.e2e/$TAG-idp.json"
@@ -21,7 +21,7 @@ port_pid() { lsof -nP -iTCP:"$1" -sTCP:LISTEN -t 2>/dev/null | head -1 || true; 
 case "${1:-}" in
   env)
     cat <<EOF
-export E2E_PASSPORT_URL=http://localhost:$P_PASSPORT E2E_KIORLY_URL=http://localhost:$P_CLINIC E2E_KIOREX_URL=http://localhost:$P_KIOREX E2E_PHARMACY_URL=http://localhost:$P_PHARMACY E2E_LAB_URL=http://localhost:$P_LAB
+export E2E_PASSPORT_URL=http://localhost:$P_PASSPORT E2E_KIORLY_URL=http://localhost:$P_CLINIC E2E_KIORLY_URL=http://localhost:$P_KIORLY E2E_PHARMACY_URL=http://localhost:$P_PHARMACY E2E_LAB_URL=http://localhost:$P_LAB
 export E2E_DB_MAP=kiorex_platform=${TAG}_kiorex_platform,kiorly=${TAG}_kiorly,kiorly_pharmacy=${TAG}_kiorly_pharmacy,kiorly_lab=${TAG}_kiorly_lab,kiorex_account=${TAG}_kiorex_account
 export E2E_PASSPORT_LOG=$LOGS/$TAG-passport.log E2E_OPS_CACHE=$ROOT/e2e/.cache/ops-login-$TAG.json E2E_FULL_STACK=1 E2E_STACK_SCRIPT=reg-stack.sh LAB_PUBLIC_BASE_URL=http://localhost:5193
 export PATH="$HOME/.local/node-26/node-v26.13.1-darwin-arm64/bin:\$PATH"
@@ -29,8 +29,8 @@ EOF
     exit 0 ;;
   down)
     for f in "$PIDS"/$TAG-*.pid; do [ -f "$f" ] && kill "$(cat "$f")" 2>/dev/null || true; rm -f "$f"; done
-    for p in $P_PASSPORT $P_UPSTREAM $P_CLINIC $P_KIOREX; do pid=$(port_pid $p); [ -n "$pid" ] && { kill "$pid" 2>/dev/null || true; }; done; sleep 2
-    for p in $P_PASSPORT $P_UPSTREAM $P_CLINIC $P_KIOREX; do pid=$(port_pid $p); [ -n "$pid" ] && kill -9 "$pid" 2>/dev/null || true; done
+    for p in $P_PASSPORT $P_UPSTREAM $P_CLINIC $P_KIORLY; do pid=$(port_pid $p); [ -n "$pid" ] && { kill "$pid" 2>/dev/null || true; }; done; sleep 2
+    for p in $P_PASSPORT $P_UPSTREAM $P_CLINIC $P_KIORLY; do pid=$(port_pid $p); [ -n "$pid" ] && kill -9 "$pid" 2>/dev/null || true; done
     for d in kiorly kiorex_platform kiorex_account; do $PSQL -d postgres -c "drop database if exists ${TAG}_$d" 2>/dev/null || true; done
     for r in kiorex-platform; do rm -rf "$ROOT/$r/apps/api/$DIST" "$ROOT/$r/apps/api/tsconfig.build.$TAG.json"; done
     rm -f "$IDP_CFG" "$ROOT/e2e/.cache/ops-login-$TAG.json"; exit 0 ;;
@@ -40,14 +40,14 @@ EOF
     [ -n "$(port_pid $P_CLINIC)" ] && exit 0
     ENTRY="dist/src/main.js"
     (cd "$ROOT/clinics-management/apps/api" && nohup env NODE_ENV=development SIGNIN_DEFAULT_METHOD=PASSPORT PORT=$P_CLINIC OUTBOX_POLL_INTERVAL_MS=1000 APP_WEB_URL=http://localhost:5174 DATABASE_URL="$(DB ${TAG}_kiorly)" \
-      KIOREX_OUTBOX_WEBHOOK_URL="http://localhost:$P_KIOREX/api/v1/webhooks/kiorly" KIOREX_OUTBOX_WEBHOOK_SECRET=kx_dev_webhook_secret KIOREX_CONTROL_PLANE_URL="http://localhost:$P_KIOREX" \
-      KIOREX_FLAGS_PRODUCT_KEY=ff_kiorly-clinic_dev KIOREX_FLAGS_SECRET=ff_dev_secret_change_me KIOREX_OIDC_ISSUER="http://localhost:$P_PASSPORT" node --enable-source-maps "$ENTRY" < /dev/null >> "$LOGS/$TAG-clinic.log" 2>&1 &)
+      KIORLY_OUTBOX_WEBHOOK_URL="http://localhost:$P_KIORLY/api/v1/webhooks/kiorly" KIORLY_OUTBOX_WEBHOOK_SECRET=kx_dev_webhook_secret KIORLY_CONTROL_PLANE_URL="http://localhost:$P_KIORLY" \
+      KIORLY_FLAGS_PRODUCT_KEY=ff_kiorly-clinic_dev KIORLY_FLAGS_SECRET=ff_dev_secret_change_me KIOREX_OIDC_ISSUER="http://localhost:$P_PASSPORT" node --enable-source-maps "$ENTRY" < /dev/null >> "$LOGS/$TAG-clinic.log" 2>&1 &)
     for i in $(seq 1 90); do curl -fs -m3 "http://localhost:$P_CLINIC/api/v1/health/ready" >/dev/null 2>&1 && exit 0; sleep 1; done; exit 1 ;;
   up) ;;
   *) echo "usage: $0 up | down | env | clinic-stop | clinic-start"; exit 2 ;;
 esac
 
-for p in $P_PASSPORT $P_UPSTREAM $P_CLINIC $P_KIOREX; do [ -n "$(port_pid $p)" ] && { echo "port $p busy - run '$0 down' first"; exit 1; }; done
+for p in $P_PASSPORT $P_UPSTREAM $P_CLINIC $P_KIORLY; do [ -n "$(port_pid $p)" ] && { echo "port $p busy - run '$0 down' first"; exit 1; }; done
 fail() { echo "!! $1 FAILED, last lines of $2:" >&2; tail -40 "$2" >&2; exit 1; }
 
 # ---- 1. databases: clone the dev databases (they carry the demo seeds and the dev partner registrations), then bring every one to the head of the CURRENT trees
@@ -92,23 +92,23 @@ fi
 entry() { local d="$ROOT/$1/apps/api/$DIST"; if [ -f "$d/src/main.js" ]; then echo "$DIST/src/main.js"; else echo "$DIST/main.js"; fi; }
 
 # ---- 3. private Passport: the committed idp.json with every local URL moved to the private ports (the back-channel logout must reach the PRIVATE Kiorex)
-sed -e "s#localhost:5181#localhost:${OPS_WEB_PORT:-4960}#g" -e "s#localhost:5180#localhost:${PATIENT_WEB_PORT:-4961}#g" -e "s#localhost:3010#localhost:$P_CLINIC#g" -e "s#localhost:3100#localhost:$P_PHARMACY#g" -e "s#localhost:3200#localhost:$P_LAB#g" -e "s#localhost:4000#localhost:$P_KIOREX#g" -e "s#localhost:4400#localhost:$P_PASSPORT#g" -e "s#localhost:4401#localhost:$P_UPSTREAM#g" "$ROOT/kiorex-account/config/idp.json" > "$IDP_CFG"
+sed -e "s#localhost:5181#localhost:${OPS_WEB_PORT:-4960}#g" -e "s#localhost:5180#localhost:${PATIENT_WEB_PORT:-4961}#g" -e "s#localhost:3010#localhost:$P_CLINIC#g" -e "s#localhost:3100#localhost:$P_PHARMACY#g" -e "s#localhost:3200#localhost:$P_LAB#g" -e "s#localhost:4000#localhost:$P_KIORLY#g" -e "s#localhost:4400#localhost:$P_PASSPORT#g" -e "s#localhost:4401#localhost:$P_UPSTREAM#g" "$ROOT/kiorex-account/config/idp.json" > "$IDP_CFG"
 start() { local name=$1 cwd=$2; shift 2; (cd "$cwd" && exec nohup "$@" > "$LOGS/$TAG-$name.log" 2>&1) & echo $! > "$PIDS/$TAG-$name.pid"; }
 start passport "$ROOT/kiorex-account/apps/dev-idp" env NODE_ENV=development PORT=$P_PASSPORT KX_FAKE_UPSTREAM_PORT=$P_UPSTREAM KX_IDP_CONFIG="$IDP_CFG" DATABASE_URL="$(DB ${TAG}_kiorex_account)" npx tsx src/index.ts
 
 # ---- 4. the four APIs (wiring as scripts/up.sh, ports moved)
 start clinic "$ROOT/clinics-management/apps/api" env NODE_ENV=development SIGNIN_DEFAULT_METHOD=PASSPORT PORT=$P_CLINIC OUTBOX_POLL_INTERVAL_MS=1000 APP_WEB_URL=http://localhost:5174 DATABASE_URL="$(DB ${TAG}_kiorly)" \
-  KIOREX_OUTBOX_WEBHOOK_URL="http://localhost:$P_KIOREX/api/v1/webhooks/kiorly" KIOREX_OUTBOX_WEBHOOK_SECRET=kx_dev_webhook_secret \
-  KIOREX_CONTROL_PLANE_URL="http://localhost:$P_KIOREX" KIOREX_FLAGS_PRODUCT_KEY=ff_kiorly-clinic_dev KIOREX_FLAGS_SECRET=ff_dev_secret_change_me \
+  KIORLY_OUTBOX_WEBHOOK_URL="http://localhost:$P_KIORLY/api/v1/webhooks/kiorly" KIORLY_OUTBOX_WEBHOOK_SECRET=kx_dev_webhook_secret \
+  KIORLY_CONTROL_PLANE_URL="http://localhost:$P_KIORLY" KIORLY_FLAGS_PRODUCT_KEY=ff_kiorly-clinic_dev KIORLY_FLAGS_SECRET=ff_dev_secret_change_me \
   KIOREX_OIDC_ISSUER="http://localhost:$P_PASSPORT" node --enable-source-maps "dist/src/main.js"
 ( set -a; . "$ROOT/kiorex-platform/apps/api/.env.example"; set +a
-  export NODE_ENV=development PORT=$P_KIOREX OUTBOX_POLL_INTERVAL_MS=1000 DATABASE_URL="$(DB ${TAG}_kiorex_platform)" JOBS_ENABLED=true PSP_MODE=sandbox-fake MESSAGING_MODE=log AI_PROVIDER=fake IMPORT_TARGET_MODE=kiorly SANDBOX_PAYMENTS_ALLOWED=true \
+  export NODE_ENV=development PORT=$P_KIORLY OUTBOX_POLL_INTERVAL_MS=1000 DATABASE_URL="$(DB ${TAG}_kiorex_platform)" JOBS_ENABLED=true PSP_MODE=sandbox-fake MESSAGING_MODE=log AI_PROVIDER=fake IMPORT_TARGET_MODE=kiorly SANDBOX_PAYMENTS_ALLOWED=true \
     OIDC_ISSUER="http://localhost:$P_PASSPORT" KIORLY_BASE_URL="http://localhost:$P_CLINIC/marketplace/v1" \
-    KIOREX_PAY_LINK_BASE_URL="http://localhost:$P_KIOREX/api/v1/pay/links" PUBLIC_BASE_URL="http://localhost:$P_KIOREX"
+    KIORLY_PAY_LINK_BASE_URL="http://localhost:$P_KIORLY/api/v1/pay/links" PUBLIC_BASE_URL="http://localhost:$P_KIORLY"
   start kiorex "$ROOT/kiorex-platform/apps/api" node "$(entry kiorex-platform)" )
 
 wait_ready() { for i in $(seq 1 120); do curl -fs -m3 "$2" >/dev/null 2>&1 && { echo "$1 ready"; return 0; }; sleep 1; done; echo "$1 NOT ready - see $LOGS/$TAG-$1.log"; return 1; }
 wait_ready passport "http://localhost:$P_PASSPORT/.well-known/openid-configuration"
 wait_ready clinic "http://localhost:$P_CLINIC/api/v1/health/ready"
-wait_ready kiorex "http://localhost:$P_KIOREX/api/v1/health/ready"
-echo "private stack $TAG: passport :$P_PASSPORT clinic :$P_CLINIC kiorex :$P_KIOREX"
+wait_ready kiorex "http://localhost:$P_KIORLY/api/v1/health/ready"
+echo "private stack $TAG: passport :$P_PASSPORT clinic :$P_CLINIC kiorex :$P_KIORLY"

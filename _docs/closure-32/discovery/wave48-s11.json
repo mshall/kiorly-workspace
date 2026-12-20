@@ -1,0 +1,144 @@
+{
+  "section": "S11",
+  "worker": "W347",
+  "sectionTitle": "MARKETPLACE LIQUIDITY, TRUST AND REPEAT USE",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S11-R002",
+      "gap": "supply-core.ts and supply.service.ts are unchanged at Marketplace 31b3c9e6; still no seeded multi-specialty useful-supply/denominator fixture (groupBy 'specialty' only asserts demand is withheld)."
+    },
+    {
+      "id": "S11-R003",
+      "gap": "supply-core.ts unchanged at 31b3c9e6; each cell still reports only priceRange {min,max}, with no price-band grouping/dimension or seeded price-range supply fixture in any post-e6616794 merge."
+    },
+    {
+      "id": "S11-R004",
+      "gap": "supply-core.ts unchanged at 31b3c9e6; the report still carries one observationPeriod and a single count per cell, with no time-window bucketing or per-window supply fixture."
+    },
+    {
+      "id": "S11-R005",
+      "gap": "No seeded fixture with a registered-but-unverified or PAUSED/unbookable provider asserting exclusion from useful supply; supply.service.ts and its integration seed (all LIVE/verified/bookable) are unchanged by any post-e6616794 merge."
+    },
+    {
+      "id": "S11-R006",
+      "gap": "No dense-local-rollout vs dispersed-supply comparison: new V7-J growth-metrics (138fe88f) defines only cohortKind INDEPENDENT/PROVIDER_INVITED/HOUSEHOLD_DELEGATE; provider-sites, My Website and website domains are provider publishing surfaces, not dense vs dispersed supply cohorts."
+    },
+    {
+      "id": "S11-R007",
+      "gap": "New V7-J growth-metrics has no search/slot events or rollout cohort (closed event list has no search-to-slot metric); supply-core and v2-g6 search-core are unchanged, so no search-to-slot comparison exists."
+    },
+    {
+      "id": "S11-R008",
+      "gap": "V7-J growth-metrics adds no zero-result rate; v2-g6 search evaluate/supply fixtures are unchanged and no zero-result split by dense vs dispersed rollout pattern exists."
+    },
+    {
+      "id": "S11-R009",
+      "gap": "No time-to-next-appointment comparison for rollout patterns: supply-core waitHoursMedian/readiness metrics are unchanged and V7-J time_to_value_hours is signup-to-first-task, not wait time."
+    },
+    {
+      "id": "S11-R010",
+      "gap": "New V7-J growth-metrics adds direct_rebooking/repeat_observed_need only over its own cohort kinds, not dense-vs-dispersed rollout patterns; no confirmed-booking count/rate for two rollout patterns or independent fixture, and producer wiring is not built."
+    },
+    {
+      "id": "S11-R011",
+      "gap": "No provider-cancellation count/rate for rollout patterns: V7-J's closed event list has no provider-cancellation event and D-73 reopen/resolution metrics are support-ticket measures, not provider cancellations."
+    },
+    {
+      "id": "S11-R012",
+      "gap": "No actual wait error from synthetic booked-vs-seen timestamps against an independent clock oracle: trust-core WAIT_ACCURACY and booking/supply code are unchanged; new V7-J metrics contain no wait-error or rollout comparison."
+    },
+    {
+      "id": "S11-R013",
+      "gap": "No synthetic provider profile displaying credential verification status, source and date: new D-67 provider-application rejection reasons are applicant-facing, provider-sites site-model refuses credential-like fields, and DoctorProfilePage's boolean verified badge is unchanged."
+    },
+    {
+      "id": "S11-R015",
+      "gap": "No assertion that displayed cancellation terms match the provider policy at booking: new provider-sites site-model cancellationRuleRef and adapter Quote.cancellationTerms are provider-website fields with no marketplace booking-time snapshot/display test; DoctorProfilePage and components tests are unchanged."
+    },
+    {
+      "id": "S11-R016",
+      "gap": "FiltersSheet is unchanged; the CI-run search-availability.spec.ts only clicks filters and fills fields (functional test using ARIA roles), with no keyboard-only, screen-reader or axe/WCAG assertion on FiltersSheet; the only new axe check covers the patient-organizer first-run page."
+    },
+    {
+      "id": "S11-R018",
+      "gap": "Zero-result search still offers only empty-clear-filters (asserted in search-availability.spec.ts); SearchStateViews and v2-g6 search-core are unchanged, with no distance/timing alternative or no-fabricated-listings assertion, and new EarlyAccess/My Website pages are not search alternatives."
+    },
+    {
+      "id": "S11-R019",
+      "gap": "No seeded listing/search urgency audit: listing/search/profile copy is unchanged; the new patient-notice forbidden-word guard covers patient notices only, and no content check asserts absence of fabricated scarcity/countdown/unverified urgency claims in listing/search."
+    },
+    {
+      "id": "S11-R025",
+      "gap": "No booking confirmation-SLA breach flag to operations: confirmationDueAt and booking.service are unchanged; new D-73 support workload/reopen/resolution-quality metrics measure support tickets, not the booking confirmationDueAt."
+    },
+    {
+      "id": "S11-R026",
+      "gap": "No persisted per-slot confidence/source indicator visible to consumers: search availability remains FRESH/STALE/MISSING for the result only; new V5-F ProviderBookingAttribution records booking channel/commission, not slot confidence."
+    },
+    {
+      "id": "S11-R027",
+      "gap": "No simulated slot/bookings outage recovery with audit trail: new V5-F provider-site-booking tests cover slot race/release/refund reversal, and provider-sites registry reconcile is publication sync, not slot-truth outage recovery with an audit assertion."
+    },
+    {
+      "id": "S11-R029",
+      "gap": "No provider-calendar-offline marketplace scenario: new V5-F slot claims/releases are online race tests; D-72 THIRD_PARTY_OUTAGE is a support root-cause code, not offline provider-calendar availability and reconciliation."
+    },
+    {
+      "id": "S11-R030",
+      "gap": "New V5-F provider-site-booking releaseBooking frees a slot on cancel/expiry/reschedule and a released slot is re-bookable, but no abandoned-checkout expiry test asserts no charge plus an audit record (booking/payment code unchanged)."
+    },
+    {
+      "id": "S11-R032",
+      "gap": "No alternate-slot acceptance test: new V5-F only returns SLOT_TAKEN with alternativesRequired; no test accepts an offered alternate with new slot confirmed, old reservation released and notifications persisted (booking/reschedule code unchanged)."
+    },
+    {
+      "id": "S11-R033",
+      "gap": "New V7-I PatientNoticeService queues nine notice kinds including booking confirmation via EngagementService/MessagingHub test sinks with dedupe and withdrawal guards, but persists no provider delivery receipt; no test shows failed notification retry/error with no invented receipt."
+    },
+    {
+      "id": "S11-R036",
+      "gap": "No assigned unified review/booking dispute tracked to resolution: new D-72 support root-cause taxonomy, recurring-issue defect links and D-73 reopen/resolution-quality metrics operate on support tickets, not a review/booking dispute visible to involved parties; no new dispute case model exists."
+    },
+    {
+      "id": "S11-R038",
+      "gap": "New V7-E patient-expenses (1f64d4d1) is a private manual ledger with patient-entered REFUND entries explicitly never fed by provider invoices or settled payments; no refund progress derived from actual refund state and updating when state changes."
+    },
+    {
+      "id": "S11-R039",
+      "gap": "No patient-scoped past-and-upcoming appointment-history test matching seeded bookings: new V7-D family-hub overview lists only next-60-day permitted appointments from seeded upcoming visits, and V7-B patient-organizer appointments are manual PERSONAL_ENTRY rows creating no provider booking (T06)."
+    },
+    {
+      "id": "S11-R040",
+      "gap": "Umbrella still unmet: new V7-D family hub, V7-B organizer/personal appointments, V7-I notices, V7-E expenses and V7-J permitted-data metrics add pieces, but recurring appointment series do not exist and no single seeded patient exercises every listed feature; producer wiring for V7-J is not built."
+    },
+    {
+      "id": "S11-R043",
+      "gap": "No recurring appointment-series request/persistence/history: V7-B organizer T06 asserts personal appointments are never confirmed reservations and create no provider booking; V7-J direct_rebooking/repeat_observed_need are measurement only; 'recurr' hits remain billing/support wording."
+    },
+    {
+      "id": "S11-R044",
+      "gap": "New D-69 diagnostic wallet-share adds explicit LAB_RESULTS opt-in, declared profile/record scope and redacted public share read-back, but it is a share-link view (share-flow audit is wallet.share_created at creation; openShare increments accessCount/lastAccessAt) with no access-audit entry/test tied to a patient result view; Clinic D-47 governs outbox delivery only."
+    },
+    {
+      "id": "S11-R045",
+      "gap": "No organisation-document access test: V7-B organizer content() writes patient_organizer.file_viewed audit for patient-uploaded/imported items, but tests assert only another account's 404 and the export audit, not file_viewed or denial of another organisation's documents."
+    },
+    {
+      "id": "S11-R046",
+      "gap": "No prescription-history read-back from a second authorized session: V7-B organizer only lets a patient store a PRESCRIPTION_IMAGE as an UNVERIFIED personal upload; Clinic D-47 wires prescription share scopes only to outbox delivery; records/prescriptions read-back tests are unchanged."
+    },
+    {
+      "id": "S11-R048",
+      "gap": "No patient invoice list tied to bookings with ledger-matching statuses: V7-E patient-expenses explicitly never feeds or reads provider invoices/settled payments and new V7-I/D-69 code adds no invoice history; finance-documents/patient-pay code is unchanged."
+    },
+    {
+      "id": "S11-R051",
+      "gap": "No dedicated test that a synthetic patient books another provider and leaves a prior provider without penalty: V5-F D08 'direct entry works while the Marketplace listing is paused' is a provider booking channel, not patient switching; no contractual or UI lock-in evidence was added."
+    },
+    {
+      "id": "S11-R052",
+      "gap": "Still no rendered/API direct-contact check for marketplace patients: new V6-C My Website shareAssets.whatsappLink and provider-site-seo telephone JSON-LD are provider-website features, and V7-B doctor phones are patient-entered private contacts; DoctorProfilePage/AppointmentPage tel: links and catalogue phone code are unchanged."
+    }
+  ]
+}

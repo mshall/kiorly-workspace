@@ -1,0 +1,23 @@
+# Kiorly CI library: naming gate. Counts occurrences of the retired brand word in git-tracked files and fails when the count rises
+# above the repo's ceiling file (default ceiling 0, so a new repo can never introduce it). Ceilings only shrink; no exception list.
+name: Kiorly naming-gate
+description: Fail when the retired brand word appears in tracked files above the repo ceiling
+
+inputs:
+  ceiling-file:
+    description: JSON file {"ceiling": N}. Missing file = ceiling 0.
+    required: false
+    default: ".kiorly-naming-ceiling.json"
+  exclude-regex:
+    description: Extended regex of tracked paths to ignore (lockfiles are ignored by default)
+    required: false
+    default: '(^|/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml)$'
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        CEILING_FILE: ${{ inputs.ceiling-file }}
+        EXCLUDE_REGEX: ${{ inputs.exclude-regex }}
+      run: node "$GITHUB_ACTION_PATH/check.mjs"

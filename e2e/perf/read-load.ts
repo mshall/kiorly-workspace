@@ -5,13 +5,13 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import os from 'node:os';
 import pg from 'pg';
-import { KIOREX_API, KIORLY_API, PHARMACY_API, LAB_API } from '../src/env.js';
+import { KIORLY_API, KIORLY_API, PHARMACY_API, LAB_API } from '../src/env.js';
 import { staffLogin } from '../src/clients.js';
 import { pharmacyStaff, labStaff, patientToken } from '../src/verticals.js';
 
 const SECONDS = Number(process.argv[2] ?? 60), LEVELS = (process.argv[3] ?? '1,10,25').split(',').map(Number);
 const ROUTES: Record<string, [string, () => Promise<string>, string[]]> = {
-  kiorex: [KIOREX_API, patientToken, ['/me/profile', '/me/prescriptions', '/me/notifications', '/me/lab-orders', '/me/wallet/reports', '/pharmacy/pharmacies', '/lab/tests', '/specialties', '/bookings']],
+  kiorex: [KIORLY_API, patientToken, ['/me/profile', '/me/prescriptions', '/me/notifications', '/me/lab-orders', '/me/wallet/reports', '/pharmacy/pharmacies', '/lab/tests', '/specialties', '/bookings']],
   clinic: [KIORLY_API, () => staffLogin('physician@kiorly.com'), ['/auth/me', '/clinics', '/patients?pageSize=50', '/appointments?pageSize=50', '/mobile/bootstrap', '/users', '/feature-flags/effective']],
   pharmacy: [PHARMACY_API, () => pharmacyStaff('owner'), ['/auth/me', '/catalogue/drugs', '/prescriptions', '/dispensings', '/inventory/stock', '/kiorex-orders', '/kiorex-orders/settings', '/growth/performance?days=7']],
   lab: [LAB_API, () => labStaff('owner'), ['/auth/me', '/orders', '/catalogue/tests', '/instruments', '/qc/materials', '/patients']],

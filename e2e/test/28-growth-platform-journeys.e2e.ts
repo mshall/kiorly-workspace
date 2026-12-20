@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { randomInt } from 'node:crypto';
 import { tokens, providerBySpecialty, kiorlyAppointmentFor, type Provider } from '../src/fixtures.js';
 import { kiorex, kiorly, opsLogin, q, waitFor } from '../src/clients.js';
-import { KIOREX, KIOREX_API, PASSPORT } from '../src/env.js';
+import { KIOREX, KIORLY_API, PASSPORT } from '../src/env.js';
 import { bookWith, decisionOf, freshPatient, kxdevGrowthTenant, newLinkCode, seedTouch, secondSuperAdmin, signClinicLt } from '../src/growth.js';
 import { resetRateLimits } from '../src/db.js';
 
@@ -33,9 +33,9 @@ describe('growth platform journeys: consent, widget, deep links, SSR and sitemap
       expect(f).toMatchObject({ launchLocked: true }); expect(f.effective?.global).toBe(false);
       const before = await touchCount();
       const body = { landingKind: 'HOME', utm: { source: 'google', medium: 'cpc', campaign: 'e2e-eg' } };
-      const none = await fetch(`${KIOREX_API}/growth/v1/touch`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+      const none = await fetch(`${KIORLY_API}/growth/v1/touch`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
       expect(none.status).toBe(202); expect(await none.json()).toEqual({ accepted: true, visitorKeySet: false }); expect(none.headers.get('set-cookie')).toBeNull();
-      const consented = await fetch(`${KIOREX_API}/growth/v1/touch`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-kx-consent': 'analytics' }, body: JSON.stringify(body) });
+      const consented = await fetch(`${KIORLY_API}/growth/v1/touch`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-kx-consent': 'analytics' }, body: JSON.stringify(body) });
       expect(consented.status).toBe(202); expect((await consented.json() as any).visitorKeySet).toBe(false); expect(consented.headers.get('set-cookie')).toBeNull();
       expect(await touchCount()).toBe(before);
       // personal data in a tracking parameter is refused outright, consent or not
@@ -49,7 +49,7 @@ describe('growth platform journeys: consent, widget, deep links, SSR and sitemap
       const before = Number((await q('kiorex_platform', `select count(*)::int c from "GrowthVisitorConsent"`))[0].c);
       const yes = await kiorex(undefined, 'POST', '/growth/v1/consent', { analytics: true, marketing: false, textVersion: versions.analytics, source: 'web' });
       expect(yes.status).toBe(201);
-      const no = await fetch(`${KIOREX_API}/growth/v1/consent`, { method: 'POST', headers: { 'content-type': 'application/json', cookie: 'kxv=kxv_e2eexamplekey0000000000' }, body: JSON.stringify({ analytics: false, marketing: false, textVersion: versions.analytics, source: 'web' }) });
+      const no = await fetch(`${KIORLY_API}/growth/v1/consent`, { method: 'POST', headers: { 'content-type': 'application/json', cookie: 'kxv=kxv_e2eexamplekey0000000000' }, body: JSON.stringify({ analytics: false, marketing: false, textVersion: versions.analytics, source: 'web' }) });
       expect(no.status).toBe(201); expect(no.headers.get('set-cookie')).toMatch(/kxv=;.*Max-Age=0/);
       expect(Number((await q('kiorex_platform', `select count(*)::int c from "GrowthVisitorConsent"`))[0].c) - before).toBe(2);
       const cols = (await q('kiorex_platform', `select column_name from information_schema.columns where table_name = 'GrowthVisitorConsent'`)).map((r: any) => r.column_name);
@@ -88,7 +88,7 @@ describe('growth platform journeys: consent, widget, deep links, SSR and sitemap
     });
 
     it('a session is issued only to the allowed origin; another origin gets 403 GROWTH_WIDGET_ORIGIN_NOT_ALLOWED and the refusal is audited', async () => {
-      const call = (parentOrigin: string, org_: string = slug) => fetch(`${KIOREX_API}/widget/v1/session`, { method: 'POST', headers: { 'content-type': 'application/json', origin: KIOREX }, body: JSON.stringify({ org: org_, parentOrigin }) });
+      const call = (parentOrigin: string, org_: string = slug) => fetch(`${KIORLY_API}/widget/v1/session`, { method: 'POST', headers: { 'content-type': 'application/json', origin: KIOREX }, body: JSON.stringify({ org: org_, parentOrigin }) });
       const good = await call(OK_ORIGIN); expect(good.status).toBe(200);
       const g = await good.json() as any; token = g.token; expect(token).toBeTruthy(); expect(g.org).toBe(clinicId);
       const bad = await call(BAD_ORIGIN); expect(bad.status).toBe(403); expect((await bad.json() as any).code).toBe('GROWTH_WIDGET_ORIGIN_NOT_ALLOWED');
@@ -96,16 +96,16 @@ describe('growth platform journeys: consent, widget, deep links, SSR and sitemap
       const audit = (await kiorex(ops, 'GET', `/widget/v1/ops/audit?org=${clinicId}`)).body as any[];
       expect(audit.some((a) => JSON.stringify(a).includes(BAD_ORIGIN))).toBe(true);
       // the token is not a general credential
-      const own = (path: string) => fetch(`${KIOREX_API}${path}`, { headers: { 'x-kx-widget': token, origin: KIOREX } });
+      const own = (path: string) => fetch(`${KIORLY_API}${path}`, { headers: { 'x-kx-widget': token, origin: KIOREX } });
       expect((await own('/widget/v1/config')).status).toBe(200);
-      const stolen = await fetch(`${KIOREX_API}/me/sessions`, { headers: { authorization: `Bearer ${(await tokens()).p1}`, 'x-kx-widget': token, origin: KIOREX } });
+      const stolen = await fetch(`${KIORLY_API}/me/sessions`, { headers: { authorization: `Bearer ${(await tokens()).p1}`, 'x-kx-widget': token, origin: KIOREX } });
       expect(stolen.status).toBe(403); expect((await stolen.json() as any).code).toBe('WIDGET_ROUTE_NOT_ALLOWED');
     });
 
     it('a patient books through the widget: the booking is forced to the clinic channel, decision PROVIDER_LED, attended, no commission', async () => {
       patient = await freshPatient('Widget Patient');
       await resetRateLimits();
-      const cfg = await (await fetch(`${KIOREX_API}/widget/v1/config`, { headers: { 'x-kx-widget': token, origin: KIOREX } })).json() as any;
+      const cfg = await (await fetch(`${KIORLY_API}/widget/v1/config`, { headers: { 'x-kx-widget': token, origin: KIOREX } })).json() as any;
       expect(cfg.providers.length).toBeGreaterThan(0);
       const prov = cfg.providers.find((x: any) => x.id === p.id) ?? cfg.providers[0];
       const via = { ...p, id: prov.id, defaultTypeId: prov.fees?.[0]?.typeId ?? p.defaultTypeId } as Provider;
@@ -118,7 +118,7 @@ describe('growth platform journeys: consent, widget, deep links, SSR and sitemap
     it('revocation is immediate: after the origin is removed the same token is refused, and a session for it cannot be issued', async () => {
       expect((await kiorly(admin, 'PUT', '/growth/widget', { clinicId, enabled: true, allowedOrigins: [] })).status).toBe(200);
       await waitFor('origin removed in Kiorex', async () => { const rows = (await kiorex(ops, 'GET', '/widget/v1/ops/registrations')).body as any[]; return !rows.find((r) => r.orgRef === clinicId)?.origins.includes(OK_ORIGIN); });
-      const r = await fetch(`${KIOREX_API}/widget/v1/config`, { headers: { 'x-kx-widget': token, origin: KIOREX } });
+      const r = await fetch(`${KIORLY_API}/widget/v1/config`, { headers: { 'x-kx-widget': token, origin: KIOREX } });
       expect([401, 403]).toContain(r.status);
     });
   });

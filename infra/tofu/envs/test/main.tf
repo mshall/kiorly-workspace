@@ -6,6 +6,11 @@ locals {
 module "stack" {
   source = "../../modules/stack"
 
+  retired_services       = var.retired_services
+  extra_ci_site_buckets  = var.extra_ci_site_buckets
+  directory_rewrite_file = var.directory_rewrite_file
+  spa_rewrite_file       = var.spa_rewrite_file
+
   providers = {
     aws           = aws
     aws.us_east_1 = aws.us_east_1

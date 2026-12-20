@@ -3,7 +3,7 @@
 #   AWS:    AWS_PROFILE or AWS_ACCESS_KEY_ID/AWS_SECRET_ACCESS_KEY (CI uses GitHub OIDC)
 #   Huawei: HW_ACCESS_KEY, HW_SECRET_KEY (and HW_REGION_NAME is not needed: huawei_region is set here)
 locals {
-  aws_tags = { ManagedBy = "opentofu", Project = "kiorex" }
+  aws_tags = { ManagedBy = "opentofu", Project = "kiorly" }
 }
 
 provider "aws" {
