@@ -11,7 +11,7 @@ provider "aws" {
   skip_requesting_account_id  = !local.on_aws
   skip_metadata_api_check     = !local.on_aws
   default_tags {
-    tags = { Project = "kiorex", ManagedBy = "opentofu", Stack = "tofu-bootstrap", DataClass = "iac-state" }
+    tags = { Project = "kiorly", ManagedBy = "opentofu", Stack = "tofu-bootstrap", DataClass = "iac-state" }
   }
 }
 

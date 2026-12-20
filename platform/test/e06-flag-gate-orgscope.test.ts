@@ -1,4 +1,4 @@
-// E06 parity with @kiorex/contracts evaluateFlag over the whole 1.57.0 catalogue, including the 1.56.0 orgScope rule (Nurse edition and physiotherapy pack
+// E06 parity with @kiorly/contracts evaluateFlag over the whole 1.57.0 catalogue, including the 1.56.0 orgScope rule (Nurse edition and physiotherapy pack
 // flags are OFF for general clinics and for a call with no organisation context). Contracts source is read from kiorex-contracts commit fbc3b47 (1.57.0).
 import test from "node:test";
 import assert from "node:assert/strict";

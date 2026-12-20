@@ -43,8 +43,8 @@ describe.skipIf(!XP)('xp-06 F6 payment: deposit -> capture -> release -> payout 
     expect(await count('kiorex_platform', `select 1 from "LedgerTx" where kind = 'CAPTURE' and "paymentId" = $1`, [paymentId])).toBe(1);
     expect((await balance(`HELD:${clinicId}`)) - heldBefore).toBe(DEPOSIT * 100);
     const apt = await kiorlyAppointmentFor(b.id);
-    await waitFor('Clinic deposit', async () => (await q('kiorly', `select 1 from "PatientDeposit" where "appointmentId" = $1 and source = 'KIOREX_PAY'`, [apt.id])).length > 0, 30_000);
-    expect(await count('kiorly', `select 1 from "PatientDeposit" where "appointmentId" = $1 and source = 'KIOREX_PAY'`, [apt.id])).toBe(1);
+    await waitFor('Clinic deposit', async () => (await q('kiorly', `select 1 from "PatientDeposit" where "appointmentId" = $1 and source = 'KIORLY_PAY'`, [apt.id])).length > 0, 30_000);
+    expect(await count('kiorly', `select 1 from "PatientDeposit" where "appointmentId" = $1 and source = 'KIORLY_PAY'`, [apt.id])).toBe(1);
     pspRef = (await q('kiorex_platform', `select coalesce("pspRef", id) r from "PaymentIntent" where id = $1`, [paymentId]))[0].r;
   });
 

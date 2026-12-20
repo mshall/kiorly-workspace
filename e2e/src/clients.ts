@@ -1,4 +1,4 @@
-import { KIOREX_API, KIORLY_API } from './env.js';
+import { KIORLY_API, KIORLY_API } from './env.js';
 import { loginWithPhone, type Login } from './passport.js';
 import { q, resetOtpLimits } from './db.js';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -16,7 +16,7 @@ async function call(base: string, method: string, path: string, token?: string, 
   let json: any; try { json = text ? JSON.parse(text) : null; } catch { json = text; }
   return { status: res.status, body: json, headers: res.headers };
 }
-export const kiorex = (token: string | undefined, method: string, path: string, body?: unknown, headers?: Record<string, string>) => call(KIOREX_API, method, path, token, body, headers);
+export const kiorex = (token: string | undefined, method: string, path: string, body?: unknown, headers?: Record<string, string>) => call(KIORLY_API, method, path, token, body, headers);
 export const kiorly = (token: string | undefined, method: string, path: string, body?: unknown, headers?: Record<string, string>) => call(KIORLY_API, method, path, token, body, headers);
 
 export async function staffLogin(email: string, password = 'demo'): Promise<string> {

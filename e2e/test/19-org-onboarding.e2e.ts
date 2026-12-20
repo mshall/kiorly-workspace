@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { localTotpSecret } from '../src/local-totp.js';
-import { KIOREX_API, PATIENT_1 } from '../src/env.js';
+import { KIORLY_API, PATIENT_1 } from '../src/env.js';
 import { kiorex, opsLogin, patientLogin, q } from '../src/clients.js';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -13,7 +13,7 @@ import { buildSample } from '../../kiorex-platform/apps/api/src/onboarding-impor
  * r. Organization onboarding (ops console): a messy legacy SQL dump + 20 patient files are uploaded into quarantine, scanned, mapped, every
  * ambiguity is resolved through the task API (the same calls the console makes), then a SECOND super admin approves (two-person rule), the commit is
  * crash-resumable/idempotent and finally rolled back. Real Passport tokens: ops_admin +201000009001 prepares, super_admin +201000000099 approves.
- * Needs a Kiorex API that includes the onboarding module (E2E_KIOREX_URL). The stack (scripts/up.sh) runs the Kiorex API with IMPORT_TARGET_MODE=kiorly, so the commit really lands in Kiorly Clinic over the HMAC path (E2E_IMPORT_TARGET_MODE=mock for a stack started with the mock adapter).
+ * Needs a Kiorex API that includes the onboarding module (E2E_KIORLY_URL). The stack (scripts/up.sh) runs the Kiorex API with IMPORT_TARGET_MODE=kiorly, so the commit really lands in Kiorly Clinic over the HMAC path (E2E_IMPORT_TARGET_MODE=mock for a stack started with the mock adapter).
  */
 const B = '/admin/onboarding/imports';
 const MODE = process.env.E2E_IMPORT_TARGET_MODE ?? 'kiorly';
@@ -47,7 +47,7 @@ describe('r. Organization onboarding: scan, resolve, two-person approval, commit
   };
   const call = (t: string, method: string, path: string, body?: unknown) => kiorex(t, method, `${B}${path}`, body);
   const upload = async (t: string, name: string, bytes: Buffer) => {
-    const r = await fetch(`${KIOREX_API}${B}/${id}/files?name=${encodeURIComponent(name)}`, { method: 'POST', headers: { authorization: `Bearer ${t}`, 'content-type': 'application/octet-stream' }, body: new Uint8Array(bytes) });
+    const r = await fetch(`${KIORLY_API}${B}/${id}/files?name=${encodeURIComponent(name)}`, { method: 'POST', headers: { authorization: `Bearer ${t}`, 'content-type': 'application/octet-stream' }, body: new Uint8Array(bytes) });
     return { status: r.status, body: await r.json() as any };
   };
   beforeAll(async () => {

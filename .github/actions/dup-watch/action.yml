@@ -1,0 +1,49 @@
+# Kiorly CI library: dup-watch. Fails when a repo gains duplicated code above its committed baseline caps (counts only).
+# Offline and deterministic: runs scripts/dup-watch.mjs from this repo, no network, no secrets, no dependencies (Node on the runner).
+# Rule behind it: anything used in more than one place lives once in kiorly-ui-components / kiorly-backend-components; contracts in kiorly-contracts.
+name: Kiorly dup-watch
+description: Duplicate-code gate against a committed baseline (caps only, allowlist may only shrink)
+
+inputs:
+  baseline:
+    description: "Baseline JSON (caps and allowlist, no paths for other repos). Missing file means report-only."
+    required: false
+    default: ".dup-watch.baseline.json"
+  threshold:
+    description: Redundant lines a class may rise above its cap before the check fails
+    required: false
+    default: "40"
+  count-threshold:
+    description: Count metrics (families, duplicated exports, near-duplicate functions) may rise by this much
+    required: false
+    default: "2"
+  name:
+    description: "Repo name used in the report (default is the checkout folder name)"
+    required: false
+    default: ""
+  reference:
+    description: Optional newline-separated name=path of already checked-out shared libraries; code that copies them is counted as duplicated
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        BASELINE: ${{ inputs.baseline }}
+        THRESHOLD: ${{ inputs.threshold }}
+        COUNT_THRESHOLD: ${{ inputs.count-threshold }}
+        REPO_NAME: ${{ inputs.name }}
+        REFERENCE: ${{ inputs.reference }}
+      run: |
+        set -euo pipefail
+        args=(check --baseline "$BASELINE" --threshold "$THRESHOLD" --count-threshold "$COUNT_THRESHOLD" --out "$RUNNER_TEMP/dup-watch")
+        if [ -n "$REPO_NAME" ]; then args+=(--name "$REPO_NAME"); fi
+        while IFS= read -r line; do
+          if [ -n "$line" ]; then args+=(--reference "$line"); fi
+        done <<< "$REFERENCE"
+        status=0
+        node "$GITHUB_ACTION_PATH/../../../scripts/dup-watch.mjs" "${args[@]}" || status=$?
+        if [ -f "$RUNNER_TEMP/dup-watch/dup-watch.md" ]; then cat "$RUNNER_TEMP/dup-watch/dup-watch.md" >> "$GITHUB_STEP_SUMMARY"; fi
+        exit $status

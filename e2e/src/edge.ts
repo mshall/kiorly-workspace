@@ -1,5 +1,5 @@
 import { createHmac, randomUUID } from 'node:crypto';
-import { KIOREX_API, FLAGS_SECRET } from './env.js';
+import { KIORLY_API, FLAGS_SECRET } from './env.js';
 import { partnerCall } from './hmac.js';
 import { kiorex, q } from './clients.js';
 
@@ -15,7 +15,7 @@ export interface PspEvent { eventId: string; type: 'payment.captured' | 'payment
 export async function pspDeliver(psp: string, ev: PspEvent | Record<string, unknown>, opts: { badSig?: boolean; raw?: string; sendRaw?: string } = {}) {
   const raw = opts.raw ?? JSON.stringify(ev);
   const sig = createHmac('sha256', PSP_FAKE_SECRET).update(raw).digest('hex');
-  const res = await fetch(`${KIOREX_API}/pay/webhooks/${psp}`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-psp-signature': opts.badSig ? sig.replace(/.$/, sig.endsWith('0') ? '1' : '0') : sig }, body: opts.sendRaw ?? raw });
+  const res = await fetch(`${KIORLY_API}/pay/webhooks/${psp}`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-psp-signature': opts.badSig ? sig.replace(/.$/, sig.endsWith('0') ? '1' : '0') : sig }, body: opts.sendRaw ?? raw });
   const text = await res.text(); let body: any; try { body = JSON.parse(text); } catch { body = text; }
   return { status: res.status, body };
 }
@@ -24,7 +24,7 @@ export const pspEvent = (p: { id: string; pspRef: string; amountMinor: number },
 
 /** Kiorly Clinic registers a pay link at Kiorex (product-key HMAC, as the real clinic does). */
 export async function registerPayLink(i: { token: string; clinicId: string; amountMinor: number; currency?: string; externalRef?: string }) {
-  return partnerCall(KIOREX_API.replace(/\/api\/v1$/, ''), { key: 'ff_kiorly-clinic_dev', secret: FLAGS_SECRET }, 'POST', '/api/v1/pay/links', i, { 'x-kiorex-product-key': 'ff_kiorly-clinic_dev' });
+  return partnerCall(KIORLY_API.replace(/\/api\/v1$/, ''), { key: 'ff_kiorly-clinic_dev', secret: FLAGS_SECRET }, 'POST', '/api/v1/pay/links', i, { 'x-kiorex-product-key': 'ff_kiorly-clinic_dev' });
 }
 export async function payLinkIntent(prefix: string, amountMinor = 10_000) {
   const token = `${prefix}_${randomUUID().slice(0, 8)}`; const clinicId = `${prefix}_clinic`;

@@ -10,10 +10,11 @@ locals {
   prefix   = local.env_tag
   sec_pfx  = "/kx/${var.env_id}"
   acct     = local.is_aws ? data.aws_caller_identity.current[0].account_id : "hw"
-  all_tags = merge({ Env = var.env_id, EnvTag = local.env_tag, ManagedBy = "opentofu", Project = "kiorex", CostCenter = "kiorex-platform", DataClass = module.registry.env.data_class }, var.tags)
+  all_tags = merge({ Env = var.env_id, EnvTag = local.env_tag, ManagedBy = "opentofu", Project = "kiorly", CostCenter = "kiorly-platform", DataClass = module.registry.env.data_class }, var.tags)
 
-  api_services    = { for id, s in var.services : id => s if s.type == "api" }
-  static_services = { for id, s in var.services : id => s if s.type == "static" }
+  # retired_services: service ids kept only as backend ids (X-Kx-Service) or origin names; they get no distribution, DNS record or bucket from this stack.
+  api_services    = { for id, s in var.services : id => s if s.type == "api" && !contains(var.retired_services, id) }
+  static_services = { for id, s in var.services : id => s if s.type == "static" && !contains(var.retired_services, id) }
 
   deploy_bucket = local.is_aws ? "${local.prefix}-deploy-${local.acct}" : "${local.prefix}-deploy"
   backup_bucket = local.is_aws ? "${local.prefix}-backups-${local.acct}" : "${local.prefix}-backups"
@@ -55,7 +56,7 @@ locals {
       fqdn          = h.fqdn
       target        = local.cdn_targets[id].domain_name
       alias_zone_id = local.cdn_targets[id].hosted_zone_id
-    }
+    } if !contains(var.retired_services, id)
     }, {
     for id, h in module.registry_api_hosts.hosts : id => {
       zone_key      = h.domain_key
@@ -142,7 +143,7 @@ module "container_registry_aws" {
   create_github_oidc_provider  = var.create_github_oidc_provider
   deploy_bucket_name           = local.deploy_bucket
   deploy_document_name         = "${local.prefix}-deploy"
-  site_bucket_names            = [for id, s in local.static_sites_out : s.bucket]
+  site_bucket_names            = concat([for id, s in local.static_sites_out : s.bucket], var.extra_ci_site_buckets)
   cloudfront_distribution_arns = concat([for id, d in local.edge_distributions : d.arn], [for id, s in local.static_sites_out : s.arn])
 }
 module "container_registry_huawei" {
@@ -392,19 +393,21 @@ check "admin_alias_needs_canonical_host" {
 
 # ---------------------------------------------------------------- CDN: static web apps (+ same-origin /api/*)
 module "static_site_aws" {
-  count                 = local.is_aws ? 1 : 0
-  source                = "../static_site/aws"
-  name_prefix           = local.prefix
-  tags                  = local.all_tags
-  sites                 = { for id, s in local.static_services : id => { fqdn = local.hosts[id].fqdn, certificate_key = local.hosts[id].domain_key, api_service = s.with_api ? (s.api_service != "" ? s.api_service : id) : "", api_paths = s.api_paths, rewrite = s.rewrite, redirect_host = s.redirect_to_service == "" ? "" : local.hosts[s.redirect_to_service].fqdn, idp_proxy = s.idp_proxy, indexable = s.indexable } }
-  origin_domains        = local.origin_domains
-  origin_port           = local.origin_port
-  origin_secret         = random_password.origin.result
-  enable_custom_domains = var.enable_custom_domains
-  certificate_arns      = local.certificate_arns
-  price_class           = var.edge.price_class
-  noindex               = var.edge.noindex
-  web_acl_arn           = local.waf_acl_arn
+  count                  = local.is_aws ? 1 : 0
+  source                 = "../static_site/aws"
+  directory_rewrite_file = var.directory_rewrite_file
+  spa_rewrite_file       = var.spa_rewrite_file
+  name_prefix            = local.prefix
+  tags                   = local.all_tags
+  sites                  = { for id, s in local.static_services : id => { fqdn = local.hosts[id].fqdn, certificate_key = local.hosts[id].domain_key, api_service = s.with_api ? (s.api_service != "" ? s.api_service : id) : "", api_paths = s.api_paths, rewrite = s.rewrite, redirect_host = s.redirect_to_service == "" ? "" : local.hosts[s.redirect_to_service].fqdn, idp_proxy = s.idp_proxy, indexable = s.indexable } }
+  origin_domains         = local.origin_domains
+  origin_port            = local.origin_port
+  origin_secret          = random_password.origin.result
+  enable_custom_domains  = var.enable_custom_domains
+  certificate_arns       = local.certificate_arns
+  price_class            = var.edge.price_class
+  noindex                = var.edge.noindex
+  web_acl_arn            = local.waf_acl_arn
   # Report-only CSP for every static site (F-CSP-1, 28 Nov 2026): the app hosts of this environment may be called, nothing else; one hash per app for its small inline theme/language bootstrap script in index.html (patient web, ops and Kiorly admin, Kiorly Home, Pharmacy and Lab); a changed inline script changes the hash and shows up as a report-only violation (spec 26); inline styles are allowed (Radix and Tailwind set style attributes)
   csp_report_only = "default-src 'self'; script-src 'self' 'sha256-0x26hiqbe0HUCbOEFOuR6rMzACT+uZlbpOB+fxBWp1I=' 'sha256-UXdNpzP2j1/01bpwNUgq+jroK7XWgLlzvwvxlKbwj5E=' 'sha256-4fj90AIZL8gVuUTb+UCQbQaYOv+jzAx+ClISBOZzSdI=' 'sha256-Xgh8HXHt2VD5/DB6k0ZXEnT+t/9xTWzyJvjoLG9Yx9s=' 'sha256-MvaStFbYFJOwWKS0/8HF1GgV6TMAH6TLWH8ZuLRLh+I='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ${join(" ", distinct([for h in local.hosts : "https://${h.fqdn}"]))}; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self' ${join(" ", distinct([for h in local.hosts : "https://${h.fqdn}"]))}"
 }

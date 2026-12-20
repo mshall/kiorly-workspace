@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { localTotpSecret } from '../src/local-totp.js';
-import { KIOREX_API, KIORLY_API, PHARMACY_API, PHARMACY, LAB_API } from '../src/env.js';
+import { KIORLY_API, KIORLY_API, PHARMACY_API, PHARMACY, LAB_API } from '../src/env.js';
 import { kiorex, kiorly, opsLogin, q, waitFor, syncProviders } from '../src/clients.js';
 import { loginWithPhone } from '../src/passport.js';
 import { purgeTenant, resetOtpLimits, resetRateLimits } from '../src/db.js';
@@ -28,7 +28,7 @@ async function enrol(kind: string, extra: Record<string, unknown> = {}) {
   expect(r.status, JSON.stringify(r.body)).toBe(201); createdEnrolments.push(r.body.id); return r.body.code as string;
 }
 const createdEnrolments: string[] = [];
-const intake = (body: string, secret: string, enrolmentCode?: string, ts?: number) => fetch(`${KIOREX_API}/partners/v1/connection-requests`, { method: 'POST', headers: signIntakeRequest({ secret, body, timestamp: ts, enrolmentCode }), body });
+const intake = (body: string, secret: string, enrolmentCode?: string, ts?: number) => fetch(`${KIORLY_API}/partners/v1/connection-requests`, { method: 'POST', headers: signIntakeRequest({ secret, body, timestamp: ts, enrolmentCode }), body });
 const stepOf = (view: any, key: string) => view.steps.find((s: any) => s.key === key);
 async function connectionId(kind: string, orgRef: string) {
   const id = await waitFor(`connection ${kind}`, async () => (await q('kiorex_platform', `select id from "PartnerConnection" where kind = $1 and "orgRef" = $2`, [kind, orgRef]))[0]?.id, 20_000, 400);
@@ -312,7 +312,7 @@ describe('s. Connect a standalone organisation to Kiorex (ADR-040)', () => {
   });
 
   it('rate limit: a burst from one address answers 429 RATE_LIMITED with Retry-After, then recovers (runs last: it fills the per-minute window)', async () => {
-    const url = `${KIOREX_API}/partners/v1/connection-requests`; let hit: Response | undefined;
+    const url = `${KIORLY_API}/partners/v1/connection-requests`; let hit: Response | undefined;
     for (let i = 0; i < 45 && !hit; i++) { const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }); if (r.status === 429) hit = r; else expect(r.status).toBe(400); }
     expect(hit, 'expected 429 within 45 requests').toBeTruthy();
     expect((await hit!.json()).code).toBe('RATE_LIMITED'); const wait = Number(hit!.headers.get('retry-after')); expect(wait).toBeGreaterThan(0); expect(wait).toBeLessThanOrEqual(60);

@@ -18,7 +18,7 @@ PIDs change on restart; `.e2e/pids/*.pid` holds the last recorded ones. Logs: `.
 scripts/up.sh [--build] [--seed] [--restart] [--only=a,b] [--web]   # whole stack (--build rebuilds the four Nest APIs; needed after API source changes)
 #   --only=pharmacy[,lab,kiorex,kiorly,passport] restarts just those services (shared stack: do not bounce what you do not need)
 #   --web  also starts the Kiorly Pharmacy staff web on :5192
-#   Pharmacy runs KIOREX_MODE=real + FLAGS_POLL_ENABLED=true here; standalone: `npm run dev:kiorex -w api` in kiorly-pharmacy. In mock mode its outbox marks events SENT without calling Kiorly, so patient orders stop at SUBMITTED (it now logs a warning).
+#   Pharmacy runs KIORLY_MODE=real + FLAGS_POLL_ENABLED=true here; standalone: `npm run dev:kiorex -w api` in kiorly-pharmacy. In mock mode its outbox marks events SENT without calling Kiorly, so patient orders stop at SUBMITTED (it now logs a warning).
 scripts/svc.sh kiorly stop|start               # Kiorly Clinic only
 scripts/down.sh                                # stop by port (never :3000)
 npm test                                       # 15 files (11 skipped here), 62 tests + 5 skipped, ~3 min, files in name order (global teardown cancels the slots it booked)
@@ -32,12 +32,12 @@ Notes
 - The dev DB has no Kiorly commission rate and no deposit amount (NEEDS_HUMAN, KX-12): 06/07 insert throw-away test values and remove them.
 
 - Every service pools at most 10 connections by default (`DB_POOL_MAX`, or `connection_limit=N` in `DATABASE_URL`): five APIs + Passport + the isolated nurse stack stay well under `max_connections=100`. Seeds use `connection_limit=3`.
-- Stop stale dev servers of this workspace before a run (`nest start --watch`, `start:swc` pharmacy on :3101 ...): a second API on the same DB runs its own outbox worker (in `KIOREX_MODE=mock` it marks events SENT without delivering them: this caused a false 04-pharmacy timeout).
+- Stop stale dev servers of this workspace before a run (`nest start --watch`, `start:swc` pharmacy on :3101 ...): a second API on the same DB runs its own outbox worker (in `KIORLY_MODE=mock` it marks events SENT without delivering them: this caused a false 04-pharmacy timeout).
 - `13-home-visit` leaves CHECKED_IN visits on Mona's calendar for days +2..+9; `14-care-plan` therefore starts at +10 days. 10-resilience books slots directly on Kiorly, so 12-waitlist reads slots with `freeSlots(..., {fresh:true})` (bypasses Kiorly's 60 s slot cache).
 
 ## Private real-Clinic stack (gap closure, 25 Nov 2026)
 
-`CLINIC_WT=<clinics-management worktree> KIOREX_WT=<kiorex-platform worktree> scripts/gap-stack.sh up|down|drop` starts the REAL Kiorly Clinic (:3139) and a Kiorly API (:4139) from the given worktrees on databases cloned from the shared dev ones (`kiorly_e2e40`, `kiorex_e2e40`; run the Kiorly seed once for the flag definitions). The shared Passport (:4400) is only read. Then `E2E_KIORLY_URL=http://localhost:3139 E2E_KIOREX_URL=http://localhost:4139 E2E_DB_MAP="kiorly=kiorly_e2e40,kiorex_platform=kiorex_e2e40" npx vitest run test/40-cross-product-real-clinic.e2e.ts`. `scripts/gap-web-session.ts` mints a real Passport session and the DEV-ONLY gate rows for `apps/web/e2e/real-stack.spec.ts` (private Vite on :5139). Never against the shared stack.
+`CLINIC_WT=<clinics-management worktree> KIORLY_WT=<kiorex-platform worktree> scripts/gap-stack.sh up|down|drop` starts the REAL Kiorly Clinic (:3139) and a Kiorly API (:4139) from the given worktrees on databases cloned from the shared dev ones (`kiorly_e2e40`, `kiorex_e2e40`; run the Kiorly seed once for the flag definitions). The shared Passport (:4400) is only read. Then `E2E_KIORLY_URL=http://localhost:3139 E2E_KIORLY_URL=http://localhost:4139 E2E_DB_MAP="kiorly=kiorly_e2e40,kiorex_platform=kiorex_e2e40" npx vitest run test/40-cross-product-real-clinic.e2e.ts`. `scripts/gap-web-session.ts` mints a real Passport session and the DEV-ONLY gate rows for `apps/web/e2e/real-stack.spec.ts` (private Vite on :5139). Never against the shared stack.
 
 ## Laboratory orders, cross-product (contracts 1.18.0)
 

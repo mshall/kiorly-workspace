@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { createHmac, randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { kiorex, waitFor, type Res } from './clients.js';
-import { KIOREX_API } from './env.js';
+import { KIORLY_API } from './env.js';
 import { q } from './db.js';
 import { secondSuperAdmin } from './growth.js';
 
@@ -102,7 +102,7 @@ export async function providerWebhook(type: 'payment.captured' | 'payment.failed
   const p = await intent(paymentId);
   if (!p) throw new Error(`no payment ${paymentId}`);
   const ev = JSON.stringify({ eventId: o.eventId ?? `${type}_${paymentId}_${randomUUID().slice(0, 8)}`, type, pspRef: o.pspRef ?? p.pspRef, paymentId, amountMinor: o.amountMinor ?? p.amountMinor, currency: p.currency, occurredAt: new Date().toISOString() });
-  const res = await fetch(`${KIOREX_API}/pay/webhooks/${p.psp}`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-synthetic-signature': createHmac('sha256', SYNTH_SECRET).update(ev).digest('hex') }, body: ev });
+  const res = await fetch(`${KIORLY_API}/pay/webhooks/${p.psp}`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-synthetic-signature': createHmac('sha256', SYNTH_SECRET).update(ev).digest('hex') }, body: ev });
   const text = await res.text(); let body: any; try { body = JSON.parse(text); } catch { body = text; }
   return { status: res.status, body, headers: res.headers };
 }
@@ -161,7 +161,7 @@ export async function renewalReadiness(product: 'lab' | 'clinic'): Promise<{ blo
 /** The payer opens a Kiorly Pay payment link (the URL the product handed out): the platform redeems the token and starts the link's own payment at the provider. */
 export async function payerOpensLink(url: string): Promise<string> {
   const token = new URL(url).pathname.split('/').filter(Boolean).pop()!;
-  const r = await fetch(`${KIOREX_API}/pay/l/${token}/checkout`, { method: 'POST' });
+  const r = await fetch(`${KIORLY_API}/pay/l/${token}/checkout`, { method: 'POST' });
   const b: any = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(`link checkout ${r.status} ${JSON.stringify(b)}`);
   return b.paymentId ?? b.id;

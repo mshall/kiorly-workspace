@@ -7,7 +7,7 @@ import { providerBySpecialty, tokens, waitStatus, type Provider } from '../src/f
  * GRW-P2-D on the real local stack: the WhatsApp AI booking assistant with the MOCK model and the mock WhatsApp inbox (no vendor, no network). A real patient (Passport login) books a real
  * Clinic slot by pressing the Confirm button, cancels it by button, hits the emergency, human hand-off and prompt-injection paths, and the ops console reads the redacted result. The two
  * launch-locked flags get DEV TEST FIXTURE gate evidence for this run only and are put back at the end (never a real safety review). Needs the Kiorex API to run this branch: the stack on :4000 does
- * after `scripts/up.sh --build --restart --only=kiorex`; or point `E2E_KIOREX_URL` at another instance of the same code.
+ * after `scripts/up.sh --build --restart --only=kiorex`; or point `E2E_KIORLY_URL` at another instance of the same code.
  */
 const KEY = 'kiorly.whatsapp_ai_assistant'; const GATE = 'DEV-TEST-FIXTURE-NOT-A-REAL-GATE'; const ADM = '/admin/growth/assistant';
 
