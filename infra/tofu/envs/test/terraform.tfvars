@@ -61,7 +61,7 @@ edge = {
   noindex     = true
 }
 
-alert_emails       = ["admin@kiorex.com"] # role address (Google Group), not personal; budget and alarm notifications
+alert_emails       = ["admin@kiorly.com"] # role address (Google Group), not personal; budget and alarm notifications
 monthly_budget_usd = 60
 budget_scope       = "tag" # needs the EnvTag cost allocation tag activated once in Billing (founder step), else use "account"
 
