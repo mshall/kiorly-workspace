@@ -45,11 +45,11 @@ export function parseOru(raw: string): LabResultMessage {
   if (!sampleId || !SAFE.test(sampleId) || !results.length) throw new ProviderCallError('BAD_RESPONSE');
   return { messageControlId: id, sampleId, instrument: f[2]?.split(cs)[0] || undefined, results };
 }
-export const buildAck = (controlId: string, code: 'AA' | 'AE' | 'AR', now = new Date()) => `MSH|^~\\&|KIOREX|LAB|||${now.toISOString().replace(/\D/g, '').slice(0, 14)}||ACK|${controlId}-A|P|2.5\rMSA|${code}|${controlId}\r`;
+export const buildAck = (controlId: string, code: 'AA' | 'AE' | 'AR', now = new Date()) => `MSH|^~\\&|KIORLY|LAB|||${now.toISOString().replace(/\D/g, '').slice(0, 14)}||ACK|${controlId}-A|P|2.5\rMSA|${code}|${controlId}\r`;
 export const buildOrm = (i: OrderInput, controlId: string, now = new Date()) => {
   if (!SAFE.test(i.sampleId) || !i.testCodes.length || !i.testCodes.every((c) => SAFE.test(c))) throw new ProviderCallError('INVALID_REQUEST');
   const ts = now.toISOString().replace(/\D/g, '').slice(0, 14);
-  return `MSH|^~\\&|KIOREX|LAB|ANALYSER|LAB|${ts}||ORM^O01|${controlId}|P|2.5\rORC|NW|${i.sampleId}\r${i.testCodes.map((c, n) => `OBR|${n + 1}|${i.sampleId}|${i.sampleId}|${c}^^L|||${ts}|||||||||||||||||||${i.priority ?? 'R'}`).join('\r')}\r`;
+  return `MSH|^~\\&|KIORLY|LAB|ANALYSER|LAB|${ts}||ORM^O01|${controlId}|P|2.5\rORC|NW|${i.sampleId}\r${i.testCodes.map((c, n) => `OBR|${n + 1}|${i.sampleId}|${i.sampleId}|${c}^^L|||${ts}|||||||||||||||||||${i.priority ?? 'R'}`).join('\r')}\r`;
 };
 export const parseAck = (raw: string): string => { const m = raw.replace(/\n/g, '\r').split('\r').find((x) => x.startsWith('MSA|')); const code = m?.split('|')[1]; if (!code || !/^(AA|AE|AR|CA|CE|CR)$/.test(code)) throw new ProviderCallError('BAD_RESPONSE'); return code; };
 
@@ -83,7 +83,7 @@ const astm: AdapterDef<AnalyserPort> = {
     async ingestResult(i) { const message = parseAstm(i.raw); return { message, ack: '\x06' }; },
     async sendOrder(i) {
       if (!SAFE.test(i.sampleId) || !i.testCodes.length || !i.testCodes.every((t) => SAFE.test(t))) throw new ProviderCallError('INVALID_REQUEST');
-      const recs = ['H|\\^&|||KIOREX|||||||P|1', 'P|1', `O|1|${i.sampleId}||${i.testCodes.map((t) => `^^^${t}`).join('\\')}|${i.priority ?? 'R'}`, 'L|1|N'];
+      const recs = ['H|\\^&|||KIORLY|||||||P|1', 'P|1', `O|1|${i.sampleId}||${i.testCodes.map((t) => `^^^${t}`).join('\\')}|${i.priority ?? 'R'}`, 'L|1|N'];
       const payload = Buffer.from(`\x05${recs.map((r, n) => astmFrame(n + 1, r)).join('')}\x04`, 'latin1');
       const reply = await c.stream({ host: c.values.host, port: Number(c.values.port), payload, timeoutMs: 8000 }); const ok = reply.includes(0x06) && !reply.includes(0x15);
       return { accepted: ok, ackCode: ok ? 'ACK' : 'NAK' };

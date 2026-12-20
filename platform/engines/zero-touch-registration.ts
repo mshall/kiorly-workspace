@@ -1,5 +1,5 @@
 // V5.1 zero-touch patient registration and digital check-in (Parts 8, 40-43). Reuses the Universal Healthcare Identity Framework THROUGH A PORT: the product binds the
-// kiorex-patient-identity package (candidate search, assurance, relationships); this file only decides what may happen automatically. Pure, I/O-free (ADR-100).
+// kiorly-patient-identity package (candidate search, assurance, relationships); this file only decides what may happen automatically. Pure, I/O-free (ADR-100).
 // Hard rules: never merge or bind on demographic similarity; an OTP proves control of a contact, not legal identity; a guardian needs current evidence; consent is
 // asked, never assumed; a marketplace account is never required to receive care; every uncertain case goes to Identity Resolution, not a guess.
 export type AssuranceLevel = "NONE" | "CONTACT_VERIFIED" | "DOCUMENT_VERIFIED" | "STRONG";

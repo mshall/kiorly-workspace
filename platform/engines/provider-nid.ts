@@ -7,7 +7,7 @@ import { assertSignedWebhook, type InboundEvent } from "./provider-webhook.ts";
 import type { WebhookCapable } from "./provider-webhook-port.ts";
 
 /**
- * National ID verification port (Egypt: 14 digits). The structural check runs HERE, before any vendor call, so malformed numbers never leave Kiorex. The number travels only in the request body
+ * National ID verification port (Egypt: 14 digits). The structural check runs HERE, before any vendor call, so malformed numbers never leave Kiorly. The number travels only in the request body
  * to the configured partner; it is never written to audit, logs or idempotency keys. A MATCH means "the partner confirmed the number and details", never legal identity proof by itself.
  */
 export type NidResult = 'MATCH' | 'NO_MATCH' | 'NOT_FOUND' | 'INVALID_FORMAT';
@@ -37,7 +37,7 @@ const fixture: AdapterDef<NidPort> = {
 };
 
 const partner: AdapterDef<NidPort> = {
-  meta: adapterMeta('identity_nid', 'nid_partner', 'National-ID verification partner (neutral contract)', 'vendor', "Kiorex's neutral partner contract: POST /v1/verifications {nationalId, fullName?, dateOfBirth?} with x-api-key and an HMAC-SHA256 body signature; reply {id, status: MATCH|NO_MATCH|NOT_FOUND}. No public Egyptian NID API exists, so the real partner mapping is pending a contract"),
+  meta: adapterMeta('identity_nid', 'nid_partner', 'National-ID verification partner (neutral contract)', 'vendor', "Kiorly's neutral partner contract: POST /v1/verifications {nationalId, fullName?, dateOfBirth?} with x-api-key and an HMAC-SHA256 body signature; reply {id, status: MATCH|NO_MATCH|NOT_FOUND}. No public Egyptian NID API exists, so the real partner mapping is pending a contract"),
   build: (c) => {
     const sign = (body: string) => createHmac('sha256', c.values.signingSecret).update(body).digest('hex');
     const call = vendorHttp({ transport: c.transport, baseUrl: c.values.baseUrl, headers: () => ({ 'x-api-key': c.values.apiKey }) });

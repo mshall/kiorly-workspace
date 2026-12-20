@@ -4,12 +4,12 @@ import type { HttpTransport } from './provider-transport.ts';
 /**
  * Cloud-neutral secret store (Kiorly Pay mandate sections 27 and 28, gap G15, acceptance scenario J).
  *
- * Configuration only ever holds a secret REFERENCE, never a value. The reference grammar is a superset of kiorex-platform `channel-config/secret-ref.ts`, so existing references keep working:
- *   secret:/kiorex/prod/stripe-secret-key        NEUTRAL: resolved by the store bound to this environment (AWS, Huawei or local). Use this in provider and payment configuration.
- *   /kiorex/prod/stripe-secret-key               bare path: same as `secret:` (the environment's bound store; NOT hard-wired to AWS)
- *   aws-sm:/kiorex/prod/stripe-secret-key        pinned to AWS Secrets Manager (secret id = path without the leading "/")
- *   huawei-csms:/kiorex/prod/stripe-secret-key   pinned to Huawei Cloud CSMS (secret name = path with "/" replaced by "-", max 64 chars, [A-Za-z0-9_-])
- *   local:/kiorex/dev/stripe-secret-key          local development store (refused in staging and production)
+ * Configuration only ever holds a secret REFERENCE, never a value. The reference grammar is a superset of kiorly-platform `channel-config/secret-ref.ts`, so existing references keep working:
+ *   secret:/kiorly/prod/stripe-secret-key        NEUTRAL: resolved by the store bound to this environment (AWS, Huawei or local). Use this in provider and payment configuration.
+ *   /kiorly/prod/stripe-secret-key               bare path: same as `secret:` (the environment's bound store; NOT hard-wired to AWS)
+ *   aws-sm:/kiorly/prod/stripe-secret-key        pinned to AWS Secrets Manager (secret id = path without the leading "/")
+ *   huawei-csms:/kiorly/prod/stripe-secret-key   pinned to Huawei Cloud CSMS (secret name = path with "/" replaced by "-", max 64 chars, [A-Za-z0-9_-])
+ *   local:/kiorly/dev/stripe-secret-key          local development store (refused in staging and production)
  *   env:STRIPE_SECRET_KEY                         a variable the runtime injected (ECS / CCE secret injection)
  *   ...#jsonKey                                   picks one key of a JSON secret (not with env:)
  * Path convention `/{product}/{env}/{purpose}`, identical to `pay/psp-config.ts` `secretRef`.
@@ -260,7 +260,7 @@ export class AwsSecretsManagerStore implements SecretStorePort {
  *   GET {endpoint}/v1/{project_id}/secrets/{secret_name}/versions/latest   header X-Auth-Token (IAM token of the workload's agency, from `token()`)
  *   200 { version: { version_metadata: { id, create_time (ms), expire_time (ms), version_stages }, secret_string } }   404 = not found
  * Source: support.huaweicloud.com/intl/en-us/api-dew/ShowSecretVersion.html (read 3 Dec 2026). secret_name must match ^[a-zA-Z0-9_-]{1,64}$.
- * `/kiorex/prod/stripe-secret-key` is stored as `kiorex-prod-stripe-secret-key` (same mapping as infra/tofu/modules/secrets/huawei and the platform resolver).
+ * `/kiorly/prod/stripe-secret-key` is stored as `kiorly-prod-stripe-secret-key` (same mapping as infra/tofu/modules/secrets/huawei and the platform resolver).
  * The endpoint host is NOT defaulted: it comes from the region's official endpoint list (founder action, verify on the Huawei "Regions and Endpoints" page); without it the store fails closed.
  * Previous version: ShowSecretStage `GET .../secrets/{name}/stages/{stage}` then ShowSecretVersion for that id; only when `previousStage` is configured (no stage name is assumed).
  */

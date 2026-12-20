@@ -1,5 +1,5 @@
 // Surgical Care & Medical Travel — coordinated domain state machines + derived journey status.
-// Product ownership: kiorex-platform surgical-care domain (not a new shared logical engine number).
+// Product ownership: kiorly-platform surgical-care domain (not a new shared logical engine number).
 // Reuses pathway patterns; does NOT replace clinical SoR in Clinic/Dental/Hospital systems.
 // Safety: commercial acceptance, payment success, and AI output never advance clinical readiness.
 // No I/O. Money stays in Kiorly Pay / product ledgers.

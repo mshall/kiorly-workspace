@@ -3,7 +3,7 @@ import { astmFrame, buildAck, buildOrm, labAnalyserFamily as fam, mllpUnwrap, ml
 import { build, fakeRuntime, run, T1 } from '../../engines/provider-harness.ts';
 import type { StreamRequest } from '../../engines/provider-transport.ts';
 
-const ORU = ['MSH|^~\\&|CHEM1|LABA|KIOREX|LAB|20261201101500||ORU^R01|MSG0001|P|2.5', 'PID|1||MRN123||Never^Shown^Name', 'OBR|1|ORD1|SMP2026120101|GLU^Glucose^L', 'OBX|1|NM|GLU^Glucose^L||5.6|mmol/L|3.9-6.1|N|||F|||20261201101000', 'OBX|2|NM|K^Potassium^L||6.8|mmol/L|3.5-5.1|HH|||P'].join('\r') + '\r';
+const ORU = ['MSH|^~\\&|CHEM1|LABA|KIORLY|LAB|20261201101500||ORU^R01|MSG0001|P|2.5', 'PID|1||MRN123||Never^Shown^Name', 'OBR|1|ORD1|SMP2026120101|GLU^Glucose^L', 'OBX|1|NM|GLU^Glucose^L||5.6|mmol/L|3.9-6.1|N|||F|||20261201101000', 'OBX|2|NM|K^Potassium^L||6.8|mmol/L|3.5-5.1|HH|||P'].join('\r') + '\r';
 const stream = (reply: Buffer, seen: StreamRequest[] = []) => async (r: StreamRequest) => { seen.push(r); return reply; };
 
 describe('lab analyser family (FIXTURE_TESTED)', () => {
