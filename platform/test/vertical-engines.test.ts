@@ -368,7 +368,7 @@ test("S17 QR encoder: Reed-Solomon, format and version bits match the published 
   assert.equal(formatBits(0).toString(2).padStart(15, "0"), "101010000010010"); assert.equal(formatBits(1).toString(2).padStart(15, "0"), "101000100100101");
   assert.equal(versionBits(7).toString(2).padStart(18, "0"), "000111110010010100");
   assert.deepEqual([1, 4, 10].map(capacityBytes), [14, 62, 213]);
-  const q = encodeQr("https://verify.kiorex.com/d/KX7Q2M4P"); assert.deepEqual([q.version, q.size], [3, 29]);
+  const q = encodeQr("https://verify.kiorly.com/d/KX7Q2M4P"); assert.deepEqual([q.version, q.size], [3, 29]);
   const finder = (x: number, y: number) => [0, 1, 2, 3, 4, 5, 6].every((i) => q.modules[y]![x + i] && q.modules[y + 6]![x + i] && q.modules[y + i]![x] && q.modules[y + i]![x + 6]);
   assert.ok(finder(0, 0) && finder(22, 0) && finder(0, 22)); assert.ok(q.modules[21]![8], "dark module");
   assert.equal(encodeQr("x".repeat(150)).version, 8); assert.throws(() => encodeQr("x".repeat(214)), /exceeds QR version 10/);
@@ -449,7 +449,7 @@ test("S17 seal footer: on A4 and A5, in both directions, no text overlaps the QR
 const SYSTEM_ARABIC_FONT = "/System/Library/Fonts/Supplemental/Arial Unicode.ttf";
 test("S17 with a real Arabic TrueType font (local only: uses the font when this machine has it)", { skip: existsSync(SYSTEM_ARABIC_FONT) ? false : "no system Arabic TrueType font on this machine" }, () => {
   const f = parseTrueType(readFileSync(SYSTEM_ARABIC_FONT), "ArialUnicodeMS");
-  const pdf = renderPdf({ direction: "rtl", title: "فاتورة", createdAt: "2026-12-04T10:00:00Z", blocks: [{ kind: "title", text: "فاتورة رقم INV-2026-0042" }, { kind: "paragraph", text: "شكراً لزيارتكم، المبلغ 2,100.00 ج.م" }] }, f, { seal: { verificationCode: "KX7Q-2M4P", verifyUrl: "https://verify.kiorex.com/d/KX7Q2M4P" } });
+  const pdf = renderPdf({ direction: "rtl", title: "فاتورة", createdAt: "2026-12-04T10:00:00Z", blocks: [{ kind: "title", text: "فاتورة رقم INV-2026-0042" }, { kind: "paragraph", text: "شكراً لزيارتكم، المبلغ 2,100.00 ج.م" }] }, f, { seal: { verificationCode: "KX7Q-2M4P", verifyUrl: "https://verify.kiorly.com/d/KX7Q2M4P" } });
   assert.ok(pdf.length < 200_000, `subset keeps the file small (${pdf.length} bytes from a ${f.bytes.length}-byte font)`);
 });
 

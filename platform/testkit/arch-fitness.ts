@@ -1,10 +1,10 @@
 // Architecture fitness (ADR-100): the rules that keep every vertical a loosely coupled modular monolith with NO engine code repeated.
 //   E1  engines import nothing but other engines and an allow-list of std-lib modules (no framework, ORM, HTTP, fs, env)
-//   P1  products reach engines only through the package index (`@kiorex/engines`, `@kiorex/engines/testkit`), never a deep path or a relative path into the engine sources
+//   P1  products reach engines only through the package index (`@kiorly/engines`, `@kiorly/engines/testkit`), never a deep path or a relative path into the engine sources
 //   M1  a module of a product talks to another module only through that module's public surface (index.ts, *.module.ts, *.service.ts, *.port.ts, *.types.ts, *.contract.ts)
 //   D1  no source file contains a function whose body matches a known engine function (token-hash, and identifier-erased structure hash)
 // Rules E1/P1/M1/D1 return violation lists; `ratchet` compares them with a checked-in baseline so a NEW violation fails while old ones stay visible until fixed.
-// Run it from any repo: see README of @kiorex/engines. Needs `typescript` only for D1 (every product already has it).
+// Run it from any repo: see README of @kiorly/engines. Needs `typescript` only for D1 (every product already has it).
 import { createRequire } from "node:module";
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
@@ -54,12 +54,12 @@ export function productSources(p: ProductScan): string[] {
   }
   return p.includeTests ? files : files.filter((f) => !isTestFile(f));
 }
-const ALLOWED_ENGINE_SPECIFIERS = new Set(["@kiorex/engines", "@kiorex/engines/testkit"]);
+const ALLOWED_ENGINE_SPECIFIERS = new Set(["@kiorly/engines", "@kiorly/engines/testkit"]);
 export function engineImportViolations(files: string[], root: string): string[] {
   const out: string[] = [];
   for (const f of files) for (const i of importsOf(stripComments(readFileSync(f, "utf8")))) {
-    if (i.startsWith("@kiorex/engines") && !ALLOWED_ENGINE_SPECIFIERS.has(i)) out.push(`${posix(relative(root, f))}: deep import "${i}" (use "@kiorex/engines")`);
-    else if (i.startsWith(".") && /(^|\/)(platform\/engines|kiorex-engines)(\/|$)/.test(i)) out.push(`${posix(relative(root, f))}: relative import into the engine sources "${i}"`);
+    if (i.startsWith("@kiorly/engines") && !ALLOWED_ENGINE_SPECIFIERS.has(i)) out.push(`${posix(relative(root, f))}: deep import "${i}" (use "@kiorly/engines")`);
+    else if (i.startsWith(".") && /(^|\/)(platform\/engines|kiorex-engines|kiorly-engines)(\/|$)/.test(i)) out.push(`${posix(relative(root, f))}: relative import into the engine sources "${i}"`);
   }
   return out.sort();
 }
@@ -140,7 +140,7 @@ export function duplicateViolations(files: string[], root: string, known: Finger
     if (!/function|=>|\)\s*\{/.test(src)) continue;
     for (const fp of functionFingerprints(src, f, searchFrom)) {
       const hit = byHash.get(fp.hash) ?? (fp.tokens >= MIN_SHAPE_TOKENS ? byShape.get(fp.shape) : undefined);
-      if (hit) out.push(`${posix(relative(root, f))}: ${fp.name} repeats engine ${hit.engine}.${hit.name} (${byHash.has(fp.hash) ? "same tokens" : "same structure"}); import it from "@kiorex/engines" instead`);
+      if (hit) out.push(`${posix(relative(root, f))}: ${fp.name} repeats engine ${hit.engine}.${hit.name} (${byHash.has(fp.hash) ? "same tokens" : "same structure"}); import it from "@kiorly/engines" instead`);
     }
   }
   return [...new Set(out)].sort();
@@ -159,17 +159,17 @@ export interface ProductFitnessConfig {
   root: string;                      // repo root
   sourceDirs?: string[];             // default ["apps","packages"]
   moduleRoots?: Array<string | { dir: string; kernel?: string[] }>; // directories (relative to root) whose children are modules
-  fingerprints?: string;             // path to dist/fingerprints.json (default: node_modules/@kiorex/engines/dist/fingerprints.json under root or apps/*/)
+  fingerprints?: string;             // path to dist/fingerprints.json (default: node_modules/@kiorly/engines/dist/fingerprints.json under root or apps/*/)
   baseline?: { engineImports?: string[]; modules?: string[]; duplicates?: string[] };
   typescriptFrom?: string[];
 }
 export function productFitness(c: ProductFitnessConfig) {
   const files = productSources({ root: c.root, sourceDirs: c.sourceDirs });
-  const fpCandidates = [c.fingerprints, ...["", ...["apps", "packages"].flatMap((g) => (existsSync(join(c.root, g)) ? readdirSync(join(c.root, g)).map((a) => join(g, a)) : []))].map((d) => join(c.root, d, "node_modules/@kiorex/engines/dist/fingerprints.json"))].filter(Boolean) as string[];
+  const fpCandidates = [c.fingerprints, ...["", ...["apps", "packages"].flatMap((g) => (existsSync(join(c.root, g)) ? readdirSync(join(c.root, g)).map((a) => join(g, a)) : []))].map((d) => join(c.root, d, "node_modules/@kiorly/engines/dist/fingerprints.json"))].filter(Boolean) as string[];
   const fpFile = fpCandidates.find((p) => existsSync(p));
   const engineImports = engineImportViolations(files, c.root);
   const modules = (c.moduleRoots ?? []).flatMap((m) => (typeof m === "string" ? moduleViolations(join(c.root, m), c.root) : moduleViolations(join(c.root, m.dir), c.root, { kernel: m.kernel })));
-  const duplicates = fpFile ? duplicateViolations(files, c.root, loadFingerprints(fpFile), c.typescriptFrom ?? [c.root, ...fpCandidates.map((p) => dirname(dirname(dirname(dirname(p)))))]) : [`(no fingerprints.json found; install @kiorex/engines >= 0.2.0)`];
+  const duplicates = fpFile ? duplicateViolations(files, c.root, loadFingerprints(fpFile), c.typescriptFrom ?? [c.root, ...fpCandidates.map((p) => dirname(dirname(dirname(dirname(p)))))]) : [`(no fingerprints.json found; install @kiorly/engines >= 0.2.0)`];
   const b = c.baseline ?? {};
   return {
     files: files.length,

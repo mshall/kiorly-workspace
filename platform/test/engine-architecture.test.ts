@@ -43,7 +43,7 @@ test("P1/M1 rules bite: deep engine import, relative import into engine sources,
   const d = mkdtempSync(join(tmpdir(), "mod-")); const m = join(d, "apps", "api", "src", "modules");
   mkdirSync(join(m, "pos"), { recursive: true }); mkdirSync(join(m, "stock", "internal"), { recursive: true });
   writeFileSync(join(m, "stock", "stock.service.ts"), "export class StockService {}\n"); writeFileSync(join(m, "stock", "internal", "repo.ts"), "export const r = 1;\n"); writeFileSync(join(m, "stock", "stock-math.ts"), "export const q = 1;\n");
-  writeFileSync(join(m, "pos", "pos.service.ts"), 'import { StockService } from "../stock/stock.service";\nimport { r } from "../stock/internal/repo";\nimport { q } from "../stock/stock-math";\nimport { audit } from "@kiorex/engines/dist/audit-chain";\nimport { slo } from "@kiorex/engines";\nimport "../../../../../platform/engines/slo";\n');
+  writeFileSync(join(m, "pos", "pos.service.ts"), 'import { StockService } from "../stock/stock.service";\nimport { r } from "../stock/internal/repo";\nimport { q } from "../stock/stock-math";\nimport { audit } from "@kiorly/engines/dist/audit-chain";\nimport { slo } from "@kiorly/engines";\nimport "../../../../../platform/engines/slo";\n');
   const files = a.productSources({ root: d });
   assert.deepEqual(a.moduleViolations(m, d).map((x) => x.replace(/^.*?: /, "")), ["pos -> stock/internal/repo (not a public surface of stock)", "pos -> stock/stock-math (not a public surface of stock)"]);
   assert.equal(a.engineImportViolations(files, d).length, 2);

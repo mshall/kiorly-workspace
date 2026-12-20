@@ -42,9 +42,9 @@ const twilio: AdapterDef<OtpPort> = {
 const TTL_MS = 5 * 60_000; const MAX_ATTEMPTS = 5;
 const hmac = (pepper: string, v: string) => createHmac('sha256', pepper).update(v).digest('hex');
 const same = (a: string, b: string) => { const x = Buffer.from(a); const y = Buffer.from(b); return x.length === y.length && timingSafeEqual(x, y); };
-/** Kiorex-generated codes: 6 digits from a CSPRNG, stored only as a peppered hash bound to the phone, 5 minutes, 5 attempts then locked, single use. Sent through the existing SMS channel (`extra.sendSms`). Tenant comes from the stored ledger scope. */
+/** Kiorly-generated codes: 6 digits from a CSPRNG, stored only as a peppered hash bound to the phone, 5 minutes, 5 attempts then locked, single use. Sent through the existing SMS channel (`extra.sendSms`). Tenant comes from the stored ledger scope. */
 const smsOtp: AdapterDef<OtpPort> = {
-  meta: adapterMeta('identity_otp', 'sms_otp', 'Kiorex-generated OTP over the SMS channel', 'vendor', 'Own implementation: CSPRNG code, peppered hash at rest, expiry, attempt lock, single use; delivery through the configured SMS channel'),
+  meta: adapterMeta('identity_otp', 'sms_otp', 'Kiorly-generated OTP over the SMS channel', 'vendor', 'Own implementation: CSPRNG code, peppered hash at rest, expiry, attempt lock, single use; delivery through the configured SMS channel'),
   build: (c) => {
     const store = c.extra.otpStore ?? new MemoryOtpStore(); const pepper = c.values.otpPepper; const scope = 'otp';
     return {
@@ -52,7 +52,7 @@ const smsOtp: AdapterDef<OtpPort> = {
         need(E164.test(i.phoneE164)); if (!c.extra.sendSms) throw new ProviderCallError('NOT_CONFIGURED');
         const ref = `otp_${randomUUID()}`; const code = String(randomInt(0, 1_000_000)).padStart(6, '0');
         await store.create(scope, hmac(pepper, ref), { phoneHash: hmac(pepper, i.phoneE164), codeHash: hmac(pepper, `${ref}:${code}`), attempts: 0, state: 'PENDING', expiresAt: c.now() + TTL_MS });
-        await c.extra.sendSms(i.phoneE164, i.locale === 'ar' ? `رمز التحقق من كيوركس: ${code}` : `Your Kiorex verification code: ${code}`, i.idempotencyKey);
+        await c.extra.sendSms(i.phoneE164, i.locale === 'ar' ? `رمز التحقق من كيورلي: ${code}` : `Your Kiorly verification code: ${code}`, i.idempotencyKey);
         return { verificationRef: ref, expiresInSec: TTL_MS / 1000 };
       },
       async checkOtp(i) {
