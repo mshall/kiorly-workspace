@@ -1,0 +1,70 @@
+{
+  "record": "approved-breaking-change",
+  "schemaVersion": 1,
+  "package": "@kiorly/contracts",
+  "version": "2.0.0",
+  "from": "v1.24.0",
+  "recordedAt": "2026-12-20",
+  "approvedBy": "Founder rule 12 Dec 2026: Kiorly names only, no aliases and no alias window. Coordinator reply 2026-12-20T22:30Z: contracts 2.0.0 is an INTENTIONAL BREAK, pass by this explicit record, not by weakening the gate and not by aliases.",
+  "reason": "Legacy brand spelling removed from every wire name (contracts 2.0.0, MAJOR, BREAKING). Spelling only: behaviour, class, scope, lock, default and gates unchanged.",
+  "sources": [
+    "kiorex-contracts CHANGELOG.md 2.0.0 mapping table",
+    "_private-findings/provider-extraction/CONTRACTS_RELEASE_PLAN_2026-12-20.md"
+  ],
+  "baseline": {
+    "previous": "v1.24.0",
+    "line": "2.0.0"
+  },
+  "renames": {
+    "openapiFiles": "openapi/kiorex-*.v1.openapi.json -> openapi/kiorly-*.v1.openapi.json (removed: the five kiorex-*.v1 specs are gone; same content under kiorly-*)",
+    "headers": "X-Kiorex-* -> X-Kiorly-*",
+    "wireEnums": "KIOREX_* -> KIORLY_* (booking source, channels, issuer kind, source, ops)",
+    "flagKeys": "kiorex.<name> -> kiorly.<name>; clinic.kiorex_listing -> clinic.kiorly_listing; pharmacy.kiorex_orders -> pharmacy.kiorly_orders; lab.kiorex_bookings -> lab.kiorly_bookings; nurse.individual_kiorex_listing -> nurse.individual_kiorly_listing",
+    "identifiers": "kiorexPatientRef/kiorexReviewId/kiorexRef/kiorexStatus/KiorexReview -> kiorly*/Kiorly*",
+    "schemaIdHost": "contracts.kiorex.com -> contracts.kiorly.com",
+    "productValues": "kiorex, kiorex-account -> kiorly, kiorly-account"
+  },
+  "breaks": {
+    "openapi": [
+      "kiorex-control-plane.v1.openapi.json: spec removed",
+      "kiorex-growth.v1.openapi.json: spec removed",
+      "kiorex-partner-intake.v1.openapi.json: spec removed",
+      "kiorex-reference-catalogue.v1.openapi.json: spec removed",
+      "kiorex-webhooks.v1.openapi.json: spec removed",
+      "kiorly-lab.v1.openapi.json#InboundLabOrder.consentChannels[]: enum value \"KIOREX_VAULT\" removed",
+      "kiorly-pharmacy.v1.openapi.json#OrderIntent.prescription.source: enum value \"KIOREX_VAULT\" removed"
+    ],
+    "events": [
+      "APPOINTMENT_CONFIRMED.schema.json.data.bookingSource: enum value \"KIOREX_MARKETPLACE\" removed",
+      "APPOINTMENT_CONFIRMED.schema.json.data.bookingSource: enum value \"KIOREX_WHATSAPP\" removed",
+      "CANCELLED_BY_CLINIC.schema.json.data.bookingSource: enum value \"KIOREX_MARKETPLACE\" removed",
+      "CANCELLED_BY_CLINIC.schema.json.data.bookingSource: enum value \"KIOREX_WHATSAPP\" removed",
+      "CANCELLED_BY_PATIENT.schema.json.data.bookingSource: enum value \"KIOREX_MARKETPLACE\" removed",
+      "CANCELLED_BY_PATIENT.schema.json.data.bookingSource: enum value \"KIOREX_WHATSAPP\" removed",
+      "CHECKED_IN.schema.json.data.bookingSource: enum value \"KIOREX_MARKETPLACE\" removed",
+      "CHECKED_IN.schema.json.data.bookingSource: enum value \"KIOREX_WHATSAPP\" removed",
+      "CHECK_IN_REVERTED.schema.json.data.bookingSource: enum value \"KIOREX_MARKETPLACE\" removed",
+      "CHECK_IN_REVERTED.schema.json.data.bookingSource: enum value \"KIOREX_WHATSAPP\" removed",
+      "COMPLETED.schema.json.data.bookingSource: enum value \"KIOREX_MARKETPLACE\" removed",
+      "COMPLETED.schema.json.data.bookingSource: enum value \"KIOREX_WHATSAPP\" removed",
+      "LabCriticalAcknowledged.schema.json.data.channel: enum value \"KIOREX_APP\" removed",
+      "LabOrderCreated.schema.json.data.source: enum value \"KIOREX_BOOKING\" removed",
+      "LabOrderIssued.schema.json.data.issuerKind: enum value \"KIOREX_TELEMEDICINE\" removed",
+      "LabOrderStatusChanged.schema.json.data.source: enum value \"KIOREX_BOOKING\" removed",
+      "LabResultReleased.schema.json.data.channels[]: enum value \"KIOREX_VAULT\" removed",
+      "LabStructuredResultsShared.schema.json.data.consentEvidence.channel: enum value \"KIOREX_VAULT\" removed",
+      "LabStructuredResultsShared.schema.json.data.consentEvidence.scope[]: enum value \"KIOREX_VAULT\" removed",
+      "NO_SHOW.schema.json.data.bookingSource: enum value \"KIOREX_MARKETPLACE\" removed",
+      "NO_SHOW.schema.json.data.bookingSource: enum value \"KIOREX_WHATSAPP\" removed",
+      "ProviderVerificationDecided.schema.json.data.kiorexRef: removed",
+      "REVIEW_INVITATION_ELIGIBLE.schema.json.data.bookingSource: enum value \"KIOREX_MARKETPLACE\" removed",
+      "REVIEW_INVITATION_ELIGIBLE.schema.json.data.bookingSource: enum value \"KIOREX_WHATSAPP\" removed",
+      "REVIEW_REPLY_POSTED.schema.json.aggregateType: const KiorexReview -> KiorlyReview",
+      "REVIEW_REPLY_POSTED.schema.json.data: property kiorlyReviewId newly required",
+      "REVIEW_REPLY_POSTED.schema.json.data.kiorexReviewId: removed",
+      "SAFETY_ALERT_RAISED.schema.json.data.deliverTo[]: enum value \"KIOREX_OPS\" removed",
+      "flag.changed.schema.json.data.product: enum value \"kiorex\" removed",
+      "flag.changed.schema.json.data.product: enum value \"kiorex-account\" removed"
+    ]
+  }
+}
