@@ -1,0 +1,36 @@
+{
+  "section": "S29",
+  "worker": "W397",
+  "sectionTitle": "STOP AND DEFER RULES",
+  "advances": [],
+  "negatives": [
+    {
+      "id": "S29-R015",
+      "gap": "No cross-stream audit or enforcement evidence merged showing that no speculative-expansion item was started, funded or shipped anywhere in the KIORLY_CLOSURE_32 assignment. SPECULATIVE_EXPANSION_DECISION_REGISTER.md v1.0 is unchanged (only commit a52bcf2be805886dc6ccacfafea311f9c3079d15) and remains PROPOSED: §4 records the freeze rule and its compliance note says the register does not by itself prove compliance; §5 reopen log is empty. At workspace origin/main e37b180959ec071bf454151516cfb74adc00207a (20 Dec 2026; remote main re-checked equal) only docs/ledger/wave/discovery/separation readiness+drill files changed since wave 49; S04/S29 manifest rows unchanged. D-74/D-85/D-86 remain APPROVED_IMPLEMENTATION backlog entries in _docs/closure-32/decisions/DIRECTIVE_IMPLEMENTATION_BACKLOG_2026-12-19.md (no FOUNDER_DECISION_REGISTER / CAPABILITY_VERDICT_REGISTER file in the decisions dir). Clinic origin/main ab846a39bb7de2a63da83d7983abafacbb817764 (new: D-55 watermark ef4ee67a, launch-gates f74f36e5, D-15 matrix, V6 lane commits, mailbox docs) and Marketplace origin/main c3cfe97e22f2fa2b88caf9940dd795b24d8b5115 (95 commits since wave 49: V6 provider-site verticals, service ports, data-split, boundary docs/separation design) contain no speculative-expansion audit or freeze enforcement; account 487ae666, dental 05f826af and radiology 80e75c75 origin/main likewise no hit for speculative expansion / S29-R015 / D-74 / D-86 / freeze-rule audit. Static rule only; stays NOT_STARTED."
+    },
+    {
+      "id": "S29-R016",
+      "gap": "No assignment-wide regression/preservation check merged showing existing approved functionality and data remain intact. Register v1.0 §4 states the preservation rule only (same sole commit a52bcf2b; compliance note disclaims proof). Since wave 49 the workspace (e37b1809) added only closure32 discovery/ledger, separation-products READINESS.md (read-only DS-2 readiness scan of product repos), separation-drills specs/runner (all 8 drills BLOCKED) and V6 acceptance register updates; Clinic ab846a39 added D-55 export watermark ef4ee67a, launch-gates G01-G20 evaluator/deploy guard f74f36e5 (deploy-boundary gates, not preservation regression), D-15 data-use matrix work and V6 lane commits; Marketplace c3cfe97e added provider-site vertical features, service-ports/data-split refactors, CI and separation design docs. None records a merged cross-assignment preservation regression result or data-integrity check; the tests that exist are feature/fix suites, and no artifact states the assignment-wide outcome. Stays NOT_STARTED."
+    },
+    {
+      "id": "S29-R017",
+      "gap": "No independent assignment-wide verification or audit merged showing no other agent was terminated, cancelled or deactivated. Register v1.0 §4 states the rule only (a52bcf2b, unchanged); its own compliance note says static text cannot prove the outcome. No merged audit artifact, agent-lifecycle report or termination/removal log exists in workspace origin/main e37b1809 or in the scanned sibling origin/main tips (clinic ab846a39, marketplace c3cfe97e, account 487ae666, dental 05f826af, radiology 80e75c75); grep for termination/assignment-wide audit terms returns no artifact. Stays NOT_STARTED."
+    },
+    {
+      "id": "S29-R018",
+      "gap": "No independent product-inventory, decommission audit or capability-verdict record merged showing no existing product was removed or decommissioned by the assignment. Register v1.0 §4 states the rule only (a52bcf2b, unchanged). D-86 capability verdict register (KEEP/SIMPLIFY/FIX/TEST/DEFER/RETIRE_WITH_REASON, with RETIRE_WITH_REASON requiring explicit founder authorization) remains a pending backlog task in DIRECTIVE_IMPLEMENTATION_BACKLOG_2026-12-19.md; no CAPABILITY_VERDICT_REGISTER_2026-12-19.md or JSON exists under _docs/closure-32/decisions (only the 5 pre-existing files). New Clinic/Marketplace commits since wave 49 add provider-site capabilities and refactors; none is a removal/decommission audit or product registry change. Stays NOT_STARTED."
+    },
+    {
+      "id": "S29-R026",
+      "gap": "No documented simplification check confirming a critical task is preserved merged; no critical-task list exists. Register v1.0 §6 states the rule and records 'Check status as of v1.0 (17 Dec 2026): NOT COMPLETED' (line 237; file unchanged since a52bcf2b), and S04_BASELINE_2026-12-17.md still records S04-R008 top-20 tasks per product as MISSING (S04 manifest 0 MERGED / 77 NOT_STARTED at e37b1809). D-76 is still only an APPROVED_IMPLEMENTATION backlog entry: task 1 (reusable simplification verification gate/template) and task 3 (tests) are not started; no gate/template file exists in workspace platform/ or _docs/closure-32/decisions, and git grep across workspace e37b1809 plus clinic ab846a39, marketplace c3cfe97e, account 487ae666, dental 05f826af, radiology 80e75c75 origin/main for 'simplification', 'critical task', 'accessibility alternative', 'contractual entitlement', 'D-76' finds no implementation or completed check record (only manifest/status/register/backlog text and incidental i18n/commission strings). Stays NOT_STARTED."
+    },
+    {
+      "id": "S29-R027",
+      "gap": "No accessibility-alternatives inventory and no documented simplification check confirming an accessibility alternative is preserved merged. Register v1.0 §6 remains NOT COMPLETED (a52bcf2b, unchanged); accessibility evidence in S04 is still partial (no WCAG 2.2 AA manual result; S04 0 MERGED / 77 NOT_STARTED at e37b1809). D-76 backlog task 1 (gate/template requiring an accessible alternative exists) and task 3 are plan only; no accessibility-alternatives register, preservation check record or simplification-check code/tests exists in workspace origin/main e37b1809 or the scanned sibling origin/main trees (clinic ab846a39, marketplace c3cfe97e, account 487ae666, dental 05f826af, radiology 80e75c75); the new Clinic launch-gates are deploy guards, not accessibility checks. Stays NOT_STARTED."
+    },
+    {
+      "id": "S29-R028",
+      "gap": "No contractual-entitlement-to-simplification mapping and no documented simplification check confirming a contractual entitlement is preserved merged. Register v1.0 §6 remains NOT COMPLETED (a52bcf2b, unchanged); S23 plan entitlements are not mapped to simplifications and S23 stays 17 MERGED / 57 NOT_STARTED at e37b1809. D-76 backlog tasks remain plan only (no gate/template, no check record, no tests); grep for 'contractual entitlement' / 'entitlement' simplification artifacts across workspace e37b1809, clinic ab846a39, marketplace c3cfe97e, account 487ae666, dental 05f826af and radiology 80e75c75 origin/main finds no merged entitlement-preservation check. New commits since wave 49 (Clinic D-55 watermark ef4ee67a, launch-gates f74f36e5; Marketplace V6 verticals, ports, data-split) add none. Stays NOT_STARTED."
+    }
+  ]
+}
