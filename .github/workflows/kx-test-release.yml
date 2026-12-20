@@ -60,6 +60,9 @@ jobs:
           ref: ${{ inputs.workspace_ref }}
           path: workspace
 
+      - name: Launch block (fail closed, V20 G19/G20)
+        run: node workspace/scripts/launch-block/launch-guard.mjs --target kx-test:release-host --repo kiorly-workspace --sha "$(git rev-parse HEAD 2>/dev/null || echo unknown)" --resources "$DEPLOY_BUCKET $SSM_DOCUMENT $KX_REGISTRY"
+
       - name: Configure AWS (OIDC)
         uses: aws-actions/configure-aws-credentials@v6
         with:
