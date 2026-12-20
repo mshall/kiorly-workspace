@@ -19,7 +19,7 @@ const die = (code: string, m: string): never => { throw new DocumentError(code, 
 
 // ───────────────────────────── TrueType reading ─────────────────────────────
 export interface Font { bytes: Buffer; tables: Map<string, { offset: number; length: number }>; unitsPerEm: number; ascender: number; descender: number; bbox: [number, number, number, number]; numGlyphs: number; longLoca: boolean; advances: number[]; cmap: Map<number, number>; name: string }
-export function parseTrueType(bytes: Buffer, name = "KiorexDocFont"): Font {
+export function parseTrueType(bytes: Buffer, name = "KiorlyDocFont"): Font {
   if (bytes.length < 12) die("FONT_INVALID", "not a font file");
   const tag = bytes.toString("latin1", 0, 4); if (tag === "OTTO") die("FONT_UNSUPPORTED", "CFF-based OpenType fonts are not supported; use a TrueType-outline font");
   if (bytes.readUInt32BE(0) !== 0x00010000 && tag !== "true") die("FONT_INVALID", "not a TrueType font (a .ttc collection must be split first)");
@@ -30,7 +30,7 @@ export function parseTrueType(bytes: Buffer, name = "KiorexDocFont"): Font {
   const numGlyphs = bytes.readUInt16BE(maxp + 4); const nh = bytes.readUInt16BE(hhea + 34);
   const advances: number[] = []; for (let g = 0; g < numGlyphs; g++) advances.push(bytes.readUInt16BE(hmtx + 4 * Math.min(g, nh - 1)));
   return { bytes, tables, unitsPerEm: bytes.readUInt16BE(head + 18), ascender: bytes.readInt16BE(hhea + 4), descender: bytes.readInt16BE(hhea + 6),
-    bbox: [bytes.readInt16BE(head + 36), bytes.readInt16BE(head + 38), bytes.readInt16BE(head + 40), bytes.readInt16BE(head + 42)], numGlyphs, longLoca: bytes.readInt16BE(head + 50) === 1, advances, cmap: tables.has("cmap") ? readCmap(bytes, tables.get("cmap")!.offset) : new Map<number, number>(), name: name.replace(/[^A-Za-z0-9-]/g, "") || "KiorexDocFont" };
+    bbox: [bytes.readInt16BE(head + 36), bytes.readInt16BE(head + 38), bytes.readInt16BE(head + 40), bytes.readInt16BE(head + 42)], numGlyphs, longLoca: bytes.readInt16BE(head + 50) === 1, advances, cmap: tables.has("cmap") ? readCmap(bytes, tables.get("cmap")!.offset) : new Map<number, number>(), name: name.replace(/[^A-Za-z0-9-]/g, "") || "KiorlyDocFont" };
 }
 /** Unicode -> glyph id from the best cmap subtable: (3,10) format 12, else (3,1)/(0,x) format 4. */
 export function readCmap(b: Buffer, at: number): Map<number, number> {
@@ -296,7 +296,7 @@ function writePdf(spec: DocumentSpec, fonts: Font[], pages: PageOps[], usedBy: A
   if (add(`<< /Type /Pages /Kids [${pageIds.map((i) => `${i} 0 R`).join(" ")}] /Count ${pageIds.length} >>`) !== pagesId) die("DOC_INTERNAL", "page tree id");
   const d = new Date(spec.createdAt); if (!Number.isFinite(d.getTime())) die("DOC_BAD_DATE", "createdAt must be an instant");
   const pdfDate = `D:${d.toISOString().replace(/[-:T]/g, "").slice(0, 14)}Z`;
-  const info = add(`<< /Title ${pdfHexText(spec.title)} /Producer (Kiorex document engine) /CreationDate (${pdfDate}) >>`);
+  const info = add(`<< /Title ${pdfHexText(spec.title)} /Producer (Kiorly document engine) /CreationDate (${pdfDate}) >>`);
   const catalog = add(`<< /Type /Catalog /Pages ${pagesId} 0 R /Lang (${pdfLang(spec)}) /ViewerPreferences << /Direction /${spec.direction === "rtl" ? "R2L" : "L2R"} >> >>`);
   const parts: Buffer[] = [Buffer.from("%PDF-1.7\n%\xE2\xE3\xCF\xD3\n", "latin1")]; const offsets: number[] = []; let len = parts[0]!.length;
   objs.forEach((o, i) => { offsets.push(len); const b = Buffer.concat([Buffer.from(`${i + 1} 0 obj\n`, "latin1"), typeof o === "string" ? Buffer.from(o, "latin1") : o, Buffer.from("\nendobj\n", "latin1")]); parts.push(b); len += b.length; });

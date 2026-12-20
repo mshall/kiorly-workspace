@@ -1,5 +1,5 @@
 // Compiles ../platform/engines/*.ts (the single source, tested by ../platform/test) and ../platform/testkit/*.ts to CommonJS + .d.ts so Nest products can require them.
-// Output: dist/<engine>.js, dist/testkit/*.js (import "@kiorex/engines/testkit" through the testkit/ stub), dist/fingerprints.json (D1 duplicate detector, ADR-100).
+// Output: dist/<engine>.js, dist/testkit/*.js (import "@kiorly/engines/testkit" through the testkit/ stub), dist/fingerprints.json (D1 duplicate detector, ADR-100).
 import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -27,5 +27,5 @@ const tsBase = dirname(dirname(w.stdout.trim()));
 const { writeFingerprints } = createRequire(import.meta.url)("./dist/testkit/arch-fitness.js");
 writeFingerprints("../platform/engines", "dist/fingerprints.json", [join(tsBase, "x")]);
 mkdirSync("testkit", { recursive: true });
-writeFileSync("testkit/package.json", JSON.stringify({ name: "@kiorex/engines-testkit", private: true, main: "../dist/testkit/index.js", types: "../dist/testkit/index.d.ts" }, null, 1) + "\n");
+writeFileSync("testkit/package.json", JSON.stringify({ name: "@kiorly/engines-testkit", private: true, main: "../dist/testkit/index.js", types: "../dist/testkit/index.d.ts" }, null, 1) + "\n");
 console.log("built", names.join(", "), "| testkit", kit.join(", "));

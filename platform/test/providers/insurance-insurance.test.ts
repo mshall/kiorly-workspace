@@ -2,7 +2,7 @@ import { describe, it, expect } from './jest-shim.ts';
 import { decimalToMinor, insuranceFamily as fam, minorToDecimal } from '../../engines/provider-insurance.ts';
 import { build, fakeRuntime, run, T1 } from '../../engines/provider-harness.ts';
 
-const v = { baseUrl: 'https://fhir.payer.example.test/r4', tokenUrl: 'https://auth.payer.example.test/token', clientId: 'kiorex-test', clientSecret: 'FAKE-SECRET' };
+const v = { baseUrl: 'https://fhir.payer.example.test/r4', tokenUrl: 'https://auth.payer.example.test/token', clientId: 'kiorly-test', clientSecret: 'FAKE-SECRET' };
 const TOKEN = { url: 'auth.payer.example.test/token', reply: { json: { access_token: 'fake-at', expires_in: 600 } } };
 const claim = { idempotencyKey: 'k', payerRef: 'PAYER-1', memberId: 'M-100', claimRef: 'CLM-1', currency: 'EGP' as const, serviceDate: '2026-12-01', items: [{ code: 'CONS-01', amountMinor: 25_050 }, { code: 'LAB-02', amountMinor: 10_000 }] };
 
