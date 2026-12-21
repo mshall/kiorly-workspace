@@ -1245,7 +1245,7 @@
    "riskTier": "low",
    "guideId": "g.clinic.reset-password.index",
    "stepId": "s01",
-   "deepLink": "/",
+   "deepLink": "/reset",
    "screenshotIds": [],
    "contentOwner": "team:clinic-docs",
    "sourceVersion": {
@@ -1260,7 +1260,7 @@
     "result": "NOT_RUN",
     "evidenceLabel": "UNVERIFIED"
    },
-   "status": "PLANNED_PRIVATE"
+   "status": "AVAILABLE"
   },
   {
    "rowId": "CLN.TELEHEALTH:index|web|en",
