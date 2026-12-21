@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 1,
+ "guideId": "g.clinic.check-in.index",
+ "taskId": "CLN.CHECK-IN:index",
+ "featureId": "CLN.CHECK-IN",
+ "product": "clinic",
+ "locale": "en",
+ "devices": [
+  "web"
+ ],
+ "reviewStatus": "MACHINE_DRAFT",
+ "outcome": {
+  "title": "Open the Kiorly Clinic check-in page",
+  "purpose": "Use this when your clinic sent you a check-in link and you want to confirm your visit details before you arrive.",
+  "who": "Patients who received a check-in link from their clinic.",
+  "canDo": [
+   "Open the check-in page from your clinic's link",
+   "Confirm that your name and phone number are correct"
+  ],
+  "expectedResult": "You see your visit details on the check-in page and your details are confirmed."
+ },
+ "start": {
+  "breadcrumb": [
+   "Check in before you arrive"
+  ],
+  "openShortcut": {
+   "deepLink": "/check-in",
+   "requires": "flag:clinic.prearrival_checkin"
+  },
+  "mobileAlternative": "Open the same check-in link in the browser on your phone.",
+  "desktopOnlyHandoff": "Open the check-in link in a desktop browser if you cannot use it on your phone."
+ },
+ "prerequisites": [
+  {
+   "id": "pc-link",
+   "text": "You have the check-in link your clinic sent you.",
+   "unmetState": "Ask your clinic to check you in at the desk when you arrive."
+  },
+  {
+   "id": "pc-enabled",
+   "text": "Your clinic has check-in before arrival switched on.",
+   "unmetState": "If the link is not valid, check in at the clinic desk instead."
+  }
+ ],
+ "steps": [
+  {
+   "stepId": "s01",
+   "action": "Open the check-in link your clinic sent you.",
+   "exactLabel": "Check in before you arrive",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.check-in.index.s01.web.en.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "The check-in page opens.",
+   "recognise": "You see your first name, your visit time and the check-in options."
+  },
+  {
+   "stepId": "s02",
+   "action": "Confirm that your name and phone number are correct.",
+   "exactLabel": "My name and phone are correct",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.check-in.index.s02.web.en.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "Your details are confirmed for your visit.",
+   "recognise": "The button shows Details confirmed."
+  }
+ ],
+ "branches": [],
+ "confirmation": {
+  "text": "The check-in page shows your visit details and that your details are confirmed.",
+  "verifyAt": {
+   "breadcrumb": [
+    "Check in before you arrive"
+   ]
+  }
+ },
+ "recovery": {
+  "actions": [
+   {
+    "kind": "escalate",
+    "text": "Contact your clinic if the check-in link does not open or you need to change your visit.",
+    "escalateTo": "Clinic front desk"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "errorId": "e-link-invalid",
+   "whatYouSee": "This check-in link is not valid. The clinic can check you in at the desk.",
+   "likelyReason": "The link is incomplete, has expired, or the visit is no longer booked.",
+   "safeNextStep": "Ask the clinic to check you in at the desk when you arrive."
+  },
+  {
+   "errorId": "e-not-saved",
+   "whatYouSee": "That could not be saved. Try again, or check in at the desk.",
+   "likelyReason": "The page could not save your confirmation.",
+   "safeNextStep": "Reload the page and try again. If it still does not save, check in at the desk."
+  }
+ ],
+ "closing": {
+  "related": [],
+  "faq": [],
+  "accessibilityAlternative": "Use Tab to move between the check-in options and Enter to activate the selected button.",
+  "lastVerifiedVersion": "1.0.0",
+  "feedback": {
+   "enabled": true,
+   "channelKey": "guides.feedback"
+  }
+ }
+}
