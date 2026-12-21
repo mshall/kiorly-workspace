@@ -1,0 +1,32 @@
+{
+  "gate": "G10",
+  "title": "Payment outage and late callback",
+  "kind": "REAL_TEST",
+  "mockOnly": true,
+  "environment": "AWS TEST",
+  "buildId": "f5bd4484fa3e4761da26024d9cf83092040216bf",
+  "startedAt": "2026-12-21T02:42:00Z",
+  "finishedAt": "2026-12-21T02:51:00Z",
+  "setup": "synthetic TEST data: gave the LIVE synthetic provider cmwz8mp23000943l885zkhuqr its Consultation fee appointmentTypeId cmwz8motm000343l8hkjeqsnp a depositAmount 150 (platform.Provider.raw, DB-only, synthetic). Synthetic patient 01HZKXD0000000000000001001 via Passport OIDC (client kiorly-web, OTP via kx-test-otp.sh --last).",
+  "normalPath": {
+    "booking": "kx_bk_mxwo4y2h4f457d4709b1cdbe", "depositStatus": "REQUIRED", "depositAmountMinor": 15000,
+    "depositCheckoutOnHeld": "409 BOOKING_NOT_PAYABLE (Booking is HELD)",
+    "confirm": "CONFIRMED", "depositCheckout": "200 payment pay_mxwo54rwe616e6290ec70c29 checkoutUrl fake-checkout, orchestrated:false, 15000 EGP",
+    "fakeCheckoutCompletePay": "200 status CAPTURED",
+    "bookingAfter": { "status": "CONFIRMED", "depositStatus": "PAID" }
+  },
+  "failurePath": {
+    "booking": "kx_bk_mxwog298bc671cc0b23d7e84", "slot": "2026-12-21T07:30:00.000Z",
+    "payment": "pay_mxwog35ge9d1d4ed7d2d2f93",
+    "fakeCheckoutCompleteFail": "200 status FAILED_RECORDED",
+    "bookingAfter": { "status": "CONFIRMED", "depositStatus": "REQUIRED", "failureCode": null }
+  },
+  "verdict": "PARTIAL",
+  "notExercised": [
+    "payment provider offline during checkout (no sanctioned way to take the in-process mock PSP offline without stopping platform-api)",
+    "late callback delivered after the booking window",
+    "free flow continues while deposit-required is blocked",
+    "0 duplicate charges / reconciliation measurement"
+  ],
+  "notes": "G10 PARTIAL: deposit-required booking + mock-PSP deposit checkout exercised end to end on TEST f5bd4484 (pay → CAPTURED, depositStatus PAID; fail → FAILED_RECORDED, depositStatus stays REQUIRED so the money state is not falsely marked paid). Outage/late-callback injections not exercised -> spec G10 stays BLOCKED."
+}
