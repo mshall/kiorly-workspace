@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 1,
+ "guideId": "g.clinic.invite.index",
+ "taskId": "CLN.INVITE:index",
+ "featureId": "CLN.INVITE",
+ "product": "clinic",
+ "locale": "en",
+ "devices": [
+  "web"
+ ],
+ "reviewStatus": "MACHINE_DRAFT",
+ "outcome": {
+  "title": "Invite a team member to Kiorly Clinic",
+  "purpose": "Use this when a colleague needs access to your clinic workspace and you want to invite them to join your team.",
+  "who": "Clinic owners and admins who invite staff to their clinic workspace.",
+  "canDo": [
+   "Open the invite page",
+   "Invite a team member to your clinic workspace"
+  ],
+  "expectedResult": "The invitation is sent and the invite page shows your team member with an invitation pending."
+ },
+ "start": {
+  "breadcrumb": [
+   "Invite"
+  ],
+  "openShortcut": {
+   "deepLink": "/invite",
+   "requires": "perm:authenticated"
+  },
+  "mobileAlternative": "Open the same page in the browser on your phone.",
+  "desktopOnlyHandoff": "Open the invite page from a desktop browser."
+ },
+ "prerequisites": [
+  {
+   "id": "pc-account",
+   "text": "You are signed in to your clinic workspace.",
+   "unmetState": "Sign in to your clinic workspace first."
+  },
+  {
+   "id": "pc-contact",
+   "text": "You have the contact details of the colleague you want to invite.",
+   "unmetState": "Ask your colleague for their contact details before you open the invite page."
+  }
+ ],
+ "steps": [
+  {
+   "stepId": "s01",
+   "action": "Open the invite page from your clinic workspace.",
+   "exactLabel": "Invite",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.invite.index.s01.web.en.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "The invite page opens.",
+   "recognise": "You see the invite form with a field for the team member's contact details and a role."
+  },
+  {
+   "stepId": "s02",
+   "action": "Enter the team member's contact details and role, then send the invitation.",
+   "exactLabel": "Send invitation",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.invite.index.s02.web.en.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "Kiorly sends the invitation to your team member.",
+   "recognise": "The invite page shows the team member with an invitation pending."
+  }
+ ],
+ "branches": [],
+ "confirmation": {
+  "text": "The invite page shows your team member with an invitation pending.",
+  "verifyAt": {
+   "breadcrumb": [
+    "Invite"
+   ]
+  }
+ },
+ "recovery": {
+  "actions": [
+   {
+    "kind": "escalate",
+    "text": "Contact Kiorly support if you cannot send an invitation or need to change an invitation you already sent.",
+    "escalateTo": "Kiorly support"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "errorId": "e-invalid-contact",
+   "whatYouSee": "Enter a valid phone number.",
+   "likelyReason": "The contact details are incomplete or the format is not correct.",
+   "safeNextStep": "Check the phone number and enter it again."
+  },
+  {
+   "errorId": "e-not-sent",
+   "whatYouSee": "The invitation could not be sent. Try again.",
+   "likelyReason": "The page could not send the invitation.",
+   "safeNextStep": "Check the contact details and try again. If the invitation still does not send, contact Kiorly support."
+  }
+ ],
+ "closing": {
+  "related": [],
+  "faq": [],
+  "accessibilityAlternative": "Use Tab to move between the invite fields and Enter to send the invitation.",
+  "lastVerifiedVersion": "1.0.0",
+  "feedback": {
+   "enabled": true,
+   "channelKey": "guides.feedback"
+  }
+ }
+}

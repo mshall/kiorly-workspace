@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 1,
+ "guideId": "g.clinic.invite.index",
+ "taskId": "CLN.INVITE:index",
+ "featureId": "CLN.INVITE",
+ "product": "clinic",
+ "locale": "es",
+ "devices": [
+  "web"
+ ],
+ "reviewStatus": "MACHINE_DRAFT",
+ "outcome": {
+  "title": "Invitar a un miembro del equipo a Kiorly Clinic",
+  "purpose": "Úselo cuando un colega necesite acceso al espacio de su clínica y quiera invitarlo a unirse a su equipo.",
+  "who": "Propietarios y administradores de clínica que invitan al personal a su espacio de clínica.",
+  "canDo": [
+   "Abrir la página de invitación",
+   "Invitar a un miembro del equipo a su espacio de clínica"
+  ],
+  "expectedResult": "La invitación se envía y la página de invitación muestra a su miembro del equipo con una invitación pendiente."
+ },
+ "start": {
+  "breadcrumb": [
+   "Invitar"
+  ],
+  "openShortcut": {
+   "deepLink": "/invite",
+   "requires": "perm:authenticated"
+  },
+  "mobileAlternative": "Abra la misma página en el navegador de su teléfono.",
+  "desktopOnlyHandoff": "Abra la página de invitación en un navegador de escritorio."
+ },
+ "prerequisites": [
+  {
+   "id": "pc-account",
+   "text": "Ha iniciado sesión en el espacio de su clínica.",
+   "unmetState": "Inicie sesión en el espacio de su clínica primero."
+  },
+  {
+   "id": "pc-contact",
+   "text": "Tiene los datos de contacto del colega que quiere invitar.",
+   "unmetState": "Pida al colega sus datos de contacto antes de abrir la página de invitación."
+  }
+ ],
+ "steps": [
+  {
+   "stepId": "s01",
+   "action": "Abra la página de invitación desde el espacio de su clínica.",
+   "exactLabel": "Invitar",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.invite.index.s01.web.es.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "Se abre la página de invitación.",
+   "recognise": "Ve el formulario de invitación con un campo para los datos de contacto del miembro del equipo y un rol."
+  },
+  {
+   "stepId": "s02",
+   "action": "Escriba los datos de contacto y el rol del miembro del equipo y envíe la invitación.",
+   "exactLabel": "Enviar invitación",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.invite.index.s02.web.es.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "Kiorly envía la invitación a su miembro del equipo.",
+   "recognise": "La página de invitación muestra al miembro del equipo con una invitación pendiente."
+  }
+ ],
+ "branches": [],
+ "confirmation": {
+  "text": "La página de invitación muestra a su miembro del equipo con una invitación pendiente.",
+  "verifyAt": {
+   "breadcrumb": [
+    "Invitar"
+   ]
+  }
+ },
+ "recovery": {
+  "actions": [
+   {
+    "kind": "escalate",
+    "text": "Contacte con el soporte de Kiorly si no puede enviar una invitación o si necesita cambiar una invitación que ya envió.",
+    "escalateTo": "Soporte de Kiorly"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "errorId": "e-invalid-contact",
+   "whatYouSee": "Escriba un número de teléfono válido.",
+   "likelyReason": "Los datos de contacto están incompletos o el formato no es correcto.",
+   "safeNextStep": "Revise el número de teléfono y escríbalo de nuevo."
+  },
+  {
+   "errorId": "e-not-sent",
+   "whatYouSee": "No se pudo enviar la invitación. Inténtelo de nuevo.",
+   "likelyReason": "La página no pudo enviar la invitación.",
+   "safeNextStep": "Revise los datos de contacto e inténtelo de nuevo. Si la invitación sigue sin enviarse, contacte con el soporte de Kiorly."
+  }
+ ],
+ "closing": {
+  "related": [],
+  "faq": [],
+  "accessibilityAlternative": "Use Tab para moverse entre los campos de invitación e Intro para enviar la invitación.",
+  "lastVerifiedVersion": "1.0.0",
+  "feedback": {
+   "enabled": true,
+   "channelKey": "guides.feedback"
+  }
+ }
+}

@@ -1155,7 +1155,7 @@
    "riskTier": "low",
    "guideId": "g.clinic.invite.index",
    "stepId": "s01",
-   "deepLink": "/",
+   "deepLink": "/invite",
    "screenshotIds": [],
    "contentOwner": "team:clinic-docs",
    "sourceVersion": {
@@ -1170,7 +1170,7 @@
     "result": "NOT_RUN",
     "evidenceLabel": "UNVERIFIED"
    },
-   "status": "PLANNED_PRIVATE"
+   "status": "AVAILABLE"
   },
   {
    "rowId": "CLN.FORGOT-PASSWORD:index|web|en",
@@ -10200,7 +10200,7 @@
    "riskTier": "low",
    "guideId": "g.clinic.invite.index",
    "stepId": "s01",
-   "deepLink": "/",
+   "deepLink": "/invite",
    "screenshotIds": [],
    "contentOwner": "team:clinic-docs",
    "sourceVersion": {
@@ -10215,7 +10215,7 @@
     "result": "NOT_RUN",
     "evidenceLabel": "UNVERIFIED"
    },
-   "status": "PLANNED_PRIVATE"
+   "status": "AVAILABLE"
   },
   {
    "rowId": "CLN.INVITE:index|web|fr",
@@ -10245,7 +10245,7 @@
    "riskTier": "low",
    "guideId": "g.clinic.invite.index",
    "stepId": "s01",
-   "deepLink": "/",
+   "deepLink": "/invite",
    "screenshotIds": [],
    "contentOwner": "team:clinic-docs",
    "sourceVersion": {
@@ -10260,7 +10260,7 @@
     "result": "NOT_RUN",
     "evidenceLabel": "UNVERIFIED"
    },
-   "status": "PLANNED_PRIVATE"
+   "status": "AVAILABLE"
   },
   {
    "rowId": "CLN.INVITE:index|web|es",
@@ -10290,7 +10290,7 @@
    "riskTier": "low",
    "guideId": "g.clinic.invite.index",
    "stepId": "s01",
-   "deepLink": "/",
+   "deepLink": "/invite",
    "screenshotIds": [],
    "contentOwner": "team:clinic-docs",
    "sourceVersion": {
@@ -10305,7 +10305,7 @@
     "result": "NOT_RUN",
     "evidenceLabel": "UNVERIFIED"
    },
-   "status": "PLANNED_PRIVATE"
+   "status": "AVAILABLE"
   },
   {
    "rowId": "CLN.FORGOT-PASSWORD:index|web|ar",
