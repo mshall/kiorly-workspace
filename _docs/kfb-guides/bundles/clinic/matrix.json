@@ -10335,7 +10335,7 @@
    "riskTier": "low",
    "guideId": "g.clinic.forgot-password.index",
    "stepId": "s01",
-   "deepLink": "/",
+   "deepLink": "/sign-in",
    "screenshotIds": [],
    "contentOwner": "team:clinic-docs",
    "sourceVersion": {
@@ -10350,7 +10350,7 @@
     "result": "NOT_RUN",
     "evidenceLabel": "UNVERIFIED"
    },
-   "status": "PLANNED_PRIVATE"
+   "status": "AVAILABLE"
   },
   {
    "rowId": "CLN.FORGOT-PASSWORD:index|web|fr",
@@ -10380,7 +10380,7 @@
    "riskTier": "low",
    "guideId": "g.clinic.forgot-password.index",
    "stepId": "s01",
-   "deepLink": "/",
+   "deepLink": "/sign-in",
    "screenshotIds": [],
    "contentOwner": "team:clinic-docs",
    "sourceVersion": {
@@ -10395,7 +10395,7 @@
     "result": "NOT_RUN",
     "evidenceLabel": "UNVERIFIED"
    },
-   "status": "PLANNED_PRIVATE"
+   "status": "AVAILABLE"
   },
   {
    "rowId": "CLN.FORGOT-PASSWORD:index|web|es",
@@ -10425,7 +10425,7 @@
    "riskTier": "low",
    "guideId": "g.clinic.forgot-password.index",
    "stepId": "s01",
-   "deepLink": "/",
+   "deepLink": "/sign-in",
    "screenshotIds": [],
    "contentOwner": "team:clinic-docs",
    "sourceVersion": {
@@ -10440,7 +10440,7 @@
     "result": "NOT_RUN",
     "evidenceLabel": "UNVERIFIED"
    },
-   "status": "PLANNED_PRIVATE"
+   "status": "AVAILABLE"
   },
   {
    "rowId": "CLN.RESET-PASSWORD:index|web|ar",
