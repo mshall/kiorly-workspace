@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "guideId": "g.clinic.switch.index",
+ "taskId": "CLN.SWITCH:index",
+ "featureId": "CLN.SWITCH",
+ "product": "clinic",
+ "locale": "ar",
+ "devices": [
+  "web"
+ ],
+ "reviewStatus": "MACHINE_DRAFT",
+ "outcome": {
+  "title": "افتح مركز الترحيل Kiorly Switch",
+  "purpose": "استخدم هذا عندما ترغب عيادتك في الانتقال من نظام آخر إلى Kiorly.",
+  "who": "مالك العيادة أو المسؤول.",
+  "canDo": [
+   "افتح مركز الترحيل",
+   "ابدأ مهمة ترحيل"
+  ],
+  "expectedResult": "يُفتح مركز الترحيل Kiorly Switch لعيادتك."
+ },
+ "start": {
+  "breadcrumb": [
+   "Switch"
+  ],
+  "openShortcut": {
+   "deepLink": "/switch",
+   "requires": "perm:authenticated"
+  },
+  "mobileAlternative": "افتح الصفحة نفسها في متصفح الهاتف.",
+  "desktopOnlyHandoff": "افتح مركز الترحيل من متصفح سطح المكتب."
+ },
+ "prerequisites": [
+  {
+   "id": "pc-account",
+   "text": "حساب عيادتك نشط.",
+   "unmetState": "سجّل الدخول أولاً إلى مساحة عمل عيادتك."
+  }
+ ],
+ "steps": [
+  {
+   "stepId": "s01",
+   "action": "افتح صفحة Switch من مساحة عمل عيادتك.",
+   "exactLabel": "Switch",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.switch.index.s01.web.ar.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "يُفتح مركز الترحيل Kiorly Switch.",
+   "recognise": "ترى مركز الترحيل مع مهام ترحيل عيادتك."
+  },
+  {
+   "stepId": "s02",
+   "action": "اتبع خطوات الترحيل المعروضة لعيادتك.",
+   "exactLabel": "متابعة",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.switch.index.s02.web.ar.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "تتقدّم عملية الترحيل.",
+   "recognise": "يعرض المركز الخطوة التالية من الترحيل."
+  }
+ ],
+ "branches": [],
+ "confirmation": {
+  "text": "يعرض مركز الترحيل الحالة الحالية لترحيلك.",
+  "verifyAt": {
+   "breadcrumb": [
+    "Switch"
+   ]
+  }
+ },
+ "recovery": {
+  "actions": [
+   {
+    "kind": "escalate",
+    "text": "تواصل مع دعم Kiorly إذا لم تستطع بدء ترحيل.",
+    "escalateTo": "دعم Kiorly"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "errorId": "e-not-eligible",
+   "whatYouSee": "لا يمكن لهذه العيادة بدء الترحيل بعد",
+   "likelyReason": "العيادة غير مؤهلة للترحيل.",
+   "safeNextStep": "تواصل مع دعم Kiorly للتحقق من الأهلية."
+  }
+ ],
+ "closing": {
+  "related": [],
+  "faq": [],
+  "accessibilityAlternative": "استخدم Tab للتنقل بين عناصر التحكم وEnter للتنشيط.",
+  "lastVerifiedVersion": "1.0.0",
+  "feedback": {
+   "enabled": true,
+   "channelKey": "guides.feedback"
+  }
+ }
+}

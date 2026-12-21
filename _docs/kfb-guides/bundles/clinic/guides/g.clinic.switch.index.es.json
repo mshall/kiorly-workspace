@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "guideId": "g.clinic.switch.index",
+ "taskId": "CLN.SWITCH:index",
+ "featureId": "CLN.SWITCH",
+ "product": "clinic",
+ "locale": "es",
+ "devices": [
+  "web"
+ ],
+ "reviewStatus": "MACHINE_DRAFT",
+ "outcome": {
+  "title": "Abrir el centro de migración Kiorly Switch",
+  "purpose": "Úselo cuando su clínica quiera pasar de otro sistema a Kiorly.",
+  "who": "Propietario o administrador de la clínica.",
+  "canDo": [
+   "Abrir el centro de migración",
+   "Iniciar una migración"
+  ],
+  "expectedResult": "El centro de migración Kiorly Switch se abre para su clínica."
+ },
+ "start": {
+  "breadcrumb": [
+   "Switch"
+  ],
+  "openShortcut": {
+   "deepLink": "/switch",
+   "requires": "perm:authenticated"
+  },
+  "mobileAlternative": "Abra la misma página en el navegador de un teléfono.",
+  "desktopOnlyHandoff": "Abra el centro de migración desde un navegador de escritorio."
+ },
+ "prerequisites": [
+  {
+   "id": "pc-account",
+   "text": "La cuenta de su clínica está activa.",
+   "unmetState": "Inicie sesión primero en el espacio de trabajo de su clínica."
+  }
+ ],
+ "steps": [
+  {
+   "stepId": "s01",
+   "action": "Abra la página Switch desde el espacio de trabajo de su clínica.",
+   "exactLabel": "Switch",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.switch.index.s01.web.es.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "Se abre el centro de migración Kiorly Switch.",
+   "recognise": "Ve el centro de migración con las migraciones de su clínica."
+  },
+  {
+   "stepId": "s02",
+   "action": "Siga los pasos de migración que se muestran para su clínica.",
+   "exactLabel": "Continuar",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.switch.index.s02.web.es.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "Su migración avanza.",
+   "recognise": "El centro muestra el siguiente paso de su migración."
+  }
+ ],
+ "branches": [],
+ "confirmation": {
+  "text": "El centro de migración muestra el estado actual de su migración.",
+  "verifyAt": {
+   "breadcrumb": [
+    "Switch"
+   ]
+  }
+ },
+ "recovery": {
+  "actions": [
+   {
+    "kind": "escalate",
+    "text": "Contacte con el soporte de Kiorly si no puede iniciar una migración.",
+    "escalateTo": "Soporte de Kiorly"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "errorId": "e-not-eligible",
+   "whatYouSee": "Esta clínica aún no puede iniciar una migración",
+   "likelyReason": "La clínica no es elegible para la migración.",
+   "safeNextStep": "Contacte con el soporte de Kiorly para comprobar la elegibilidad."
+  }
+ ],
+ "closing": {
+  "related": [],
+  "faq": [],
+  "accessibilityAlternative": "Use Tab para moverse entre controles y Enter para activar.",
+  "lastVerifiedVersion": "1.0.0",
+  "feedback": {
+   "enabled": true,
+   "channelKey": "guides.feedback"
+  }
+ }
+}
