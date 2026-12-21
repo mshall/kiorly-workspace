@@ -2,6 +2,8 @@
 services:
   platform-api: { mem_limit: 640m, environment: { LOG_LEVEL: debug } }
   platform-jobs: { mem_limit: 512m }
+  # provider-only split (Caddyfile @provider_split): TEST only; set off (or remove) to roll back. Falls back to platform-api when platform-provider is down.
+  caddy: { environment: { KX_PROVIDER_SPLIT: "on" } }
   passport: { mem_limit: 384m }
   pharmacy-api: { mem_limit: 384m }
   lab-api: { mem_limit: 384m }

@@ -41,6 +41,32 @@
 	@nonprod expression `"{$KX_ENV:test}" != "prod"`
 	header @nonprod ?X-Robots-Tag "noindex, nofollow"
 
+	# Provider-only split (TEST): provider-owned API paths go to the independent provider service (platform-provider:4020), everything else stays on the monolith.
+	# OFF unless KX_PROVIDER_SPLIT=on on the caddy container (compose test override), so pilot and prod never route here. Rollback: set KX_PROVIDER_SPLIT=off (or remove
+	# this block) and recreate caddy. If platform-provider is down or absent the request falls back to platform-api (lb_policy first, 2s try window).
+	# The path list is copied from kiorly-marketplace infra/kx-test-services/Caddyfile.services.snippet (generated; paths owned by both zones are NOT split).
+	@provider_split {
+		expression `"{$KX_PROVIDER_SPLIT:off}" == "on"`
+		header_regexp X-Kx-Service ^(kiorex\.api|kiorex\.marketplace|kiorex\.admin)$
+		path_regexp provider ^/api/v1/(admin/enterprise-onboarding|admin/imaging|admin/kiorly-offers|admin/kiorly-plans|admin/lab/bookings|admin/lab/facility-review/[^/]+|admin/lab/facility-review/proposals|admin/onboarding|admin/onboarding-kpis|admin/pharmacy|admin/provider-domains|admin/provider-ops|admin/provider-signals|admin/provider-subdomains|admin/provider-success|admin/provisioning|admin/safety|admin/waitlist|applicant|booking-policy|bookings/[^/]+/calendar\.ics|bookings/[^/]+/cancel|bookings/[^/]+/confirm|bookings/[^/]+/deposit-checkout|bookings/[^/]+/family-shares|bookings/[^/]+/queue-estimate|bookings/[^/]+/release|bookings/[^/]+/report-problem|bookings/[^/]+/reschedule|bookings/[^/]+/safety-card|care-plans|care-types|home|imaging|lab/bookings|lab/slots|lab/tests|me/care/bookings|me/care/family|me/care/forms|me/care/holds|me/care/plans|me/care/programmes|me/care/providers|me/dental|me/imaging|onboarding|partners/v1/connection-requests|partners/v1/provider-applications|pharmacy|professional|provider-applications|provider/my-website|provider/website|providers/[^/]+/slots|providers/[^/]+/view|public/plans|public/provider-sites|public/visit-status|search|site-redirects|specialties|surveys|telemedicine/clinician/bookings/[^/]+/end|telemedicine/clinician/bookings/[^/]+/token|telemedicine/providers|telemedicine/sessions|telemedicine/visits|vertical/grants|vertical/provider-success|waitlist|widget)(/.*)?$
+	}
+	handle @provider_split {
+		@viewer header_regexp viewer X-Forwarded-For (?:^|[,\s])([0-9A-Fa-f.:]+)\s*$
+		reverse_proxy @viewer platform-provider:4020 platform-api:4000 {
+			lb_policy first
+			lb_try_duration 2s
+			fail_duration 10s
+			header_up X-Forwarded-For {re.viewer.1}
+			header_up X-Forwarded-Proto https
+		}
+		reverse_proxy platform-provider:4020 platform-api:4000 {
+			lb_policy first
+			lb_try_duration 2s
+			fail_duration 10s
+			header_up X-Forwarded-Proto https
+		}
+	}
+
 	# the patient web and the ops console call /api/* on their own CDN host, so those two CDN hosts also reach the platform API
 	@platform header_regexp X-Kx-Service ^(kiorex\.api|kiorex\.marketplace|kiorex\.admin)$
 	handle @platform {
