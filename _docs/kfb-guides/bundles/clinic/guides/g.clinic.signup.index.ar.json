@@ -44,7 +44,7 @@
    "exactLabel": "إنشاء حساب",
    "imageRefs": [
     {
-     "screenshotId": "ss.clinic.signup.index.s01.web.ar.desktop",
+     "screenshotId": "ss.clinic.signup.index.s01.web.ar.desktop-rtl",
      "device": "web",
      "calloutIds": [
       1
@@ -61,7 +61,7 @@
    "exactLabel": "إنشاء الحساب",
    "imageRefs": [
     {
-     "screenshotId": "ss.clinic.signup.index.s02.web.ar.desktop",
+     "screenshotId": "ss.clinic.signup.index.s02.web.ar.desktop-rtl",
      "device": "web",
      "calloutIds": [
       1

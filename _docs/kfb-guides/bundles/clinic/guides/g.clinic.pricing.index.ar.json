@@ -44,7 +44,7 @@
    "exactLabel": "الأسعار",
    "imageRefs": [
     {
-     "screenshotId": "ss.clinic.pricing.index.s01.web.ar.desktop",
+     "screenshotId": "ss.clinic.pricing.index.s01.web.ar.desktop-rtl",
      "device": "web",
      "calloutIds": [
       1
@@ -61,7 +61,7 @@
    "exactLabel": "تواصل مع المبيعات",
    "imageRefs": [
     {
-     "screenshotId": "ss.clinic.pricing.index.s02.web.ar.desktop",
+     "screenshotId": "ss.clinic.pricing.index.s02.web.ar.desktop-rtl",
      "device": "web",
      "calloutIds": [
       1

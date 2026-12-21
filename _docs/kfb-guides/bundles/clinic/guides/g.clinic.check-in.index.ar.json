@@ -49,7 +49,7 @@
    "exactLabel": "تسجيل الوصول قبل الحضور",
    "imageRefs": [
     {
-     "screenshotId": "ss.clinic.check-in.index.s01.web.ar.desktop",
+     "screenshotId": "ss.clinic.check-in.index.s01.web.ar.desktop-rtl",
      "device": "web",
      "calloutIds": [
       1
@@ -66,7 +66,7 @@
    "exactLabel": "اسمي وهاتفي صحيحان",
    "imageRefs": [
     {
-     "screenshotId": "ss.clinic.check-in.index.s02.web.ar.desktop",
+     "screenshotId": "ss.clinic.check-in.index.s02.web.ar.desktop-rtl",
      "device": "web",
      "calloutIds": [
       1
