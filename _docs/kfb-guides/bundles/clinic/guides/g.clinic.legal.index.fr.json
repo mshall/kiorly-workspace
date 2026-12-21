@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "guideId": "g.clinic.legal.index",
+ "taskId": "CLN.LEGAL:index",
+ "featureId": "CLN.LEGAL",
+ "product": "clinic",
+ "locale": "fr",
+ "devices": [
+  "web"
+ ],
+ "reviewStatus": "MACHINE_DRAFT",
+ "outcome": {
+  "title": "Lire les pages juridiques de Kiorly Clinic",
+  "purpose": "À utiliser lorsque vous avez besoin des conditions, de la confidentialité ou des informations sur le traitement des données de Kiorly Clinic.",
+  "who": "Personnel de la clinique qui consulte les informations juridiques.",
+  "canDo": [
+   "Ouvrir les pages juridiques",
+   "Consulter les conditions et la confidentialité"
+  ],
+  "expectedResult": "Vous voyez les pages juridiques de Kiorly Clinic."
+ },
+ "start": {
+  "breadcrumb": [
+   "Juridique"
+  ],
+  "openShortcut": {
+   "deepLink": "/legal",
+   "requires": "perm:authenticated"
+  },
+  "mobileAlternative": "Ouvrez la même page dans le navigateur d’un téléphone.",
+  "desktopOnlyHandoff": "Lisez les pages juridiques depuis un navigateur d’ordinateur."
+ },
+ "prerequisites": [
+  {
+   "id": "pc-account",
+   "text": "Vous disposez d’un compte Kiorly.",
+   "unmetState": "Demandez l’accès à l’administrateur de votre clinique."
+  }
+ ],
+ "steps": [
+  {
+   "stepId": "s01",
+   "action": "Ouvrez la page Juridique depuis l’espace de travail de la clinique.",
+   "exactLabel": "Juridique",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.legal.index.s01.web.fr.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "Les pages juridiques s’ouvrent.",
+   "recognise": "Vous voyez les sections des conditions et de la confidentialité."
+  },
+  {
+   "stepId": "s02",
+   "action": "Choisissez la section dont vous avez besoin et lisez-la.",
+   "exactLabel": "Confidentialité",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.legal.index.s02.web.fr.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "La section choisie s’affiche.",
+   "recognise": "Vous voyez le texte de la section choisie."
+  }
+ ],
+ "branches": [],
+ "confirmation": {
+  "text": "Les pages juridiques affichent les conditions et les informations de confidentialité en vigueur.",
+  "verifyAt": {
+   "breadcrumb": [
+    "Legal"
+   ]
+  }
+ },
+ "recovery": {
+  "actions": [
+   {
+    "kind": "escalate",
+    "text": "Contactez le support Kiorly si vous avez une question sur les pages juridiques.",
+    "escalateTo": "Support Kiorly"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "errorId": "e-not-available",
+   "whatYouSee": "Les pages juridiques ne sont pas disponibles pour le moment",
+   "likelyReason": "La page n’a pas pu être chargée.",
+   "safeNextStep": "Réessayez plus tard."
+  }
+ ],
+ "closing": {
+  "related": [],
+  "faq": [],
+  "accessibilityAlternative": "Utilisez Tab pour passer d’un lien à l’autre et Entrée pour ouvrir une section.",
+  "lastVerifiedVersion": "1.0.0",
+  "feedback": {
+   "enabled": true,
+   "channelKey": "guides.feedback"
+  }
+ }
+}
