@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "guideId": "g.clinic.pricing.index",
+ "taskId": "CLN.PRICING:index",
+ "featureId": "CLN.PRICING",
+ "product": "clinic",
+ "locale": "ar",
+ "devices": [
+  "web"
+ ],
+ "reviewStatus": "MACHINE_DRAFT",
+ "outcome": {
+  "title": "راجع أسعار Kiorly Clinic",
+  "purpose": "استخدم هذا عندما تريد فهم خطط Kiorly Clinic وأسعارها.",
+  "who": "مالك العيادة أو المسؤول الذي يقيّم Kiorly.",
+  "canDo": [
+   "افتح صفحة الأسعار",
+   "راجع الخطط"
+  ],
+  "expectedResult": "ترى خطط أسعار Kiorly Clinic."
+ },
+ "start": {
+  "breadcrumb": [
+   "الأسعار"
+  ],
+  "openShortcut": {
+   "deepLink": "/pricing",
+   "requires": "perm:authenticated"
+  },
+  "mobileAlternative": "افتح الصفحة نفسها في متصفح الهاتف.",
+  "desktopOnlyHandoff": "راجع الأسعار من متصفح سطح المكتب."
+ },
+ "prerequisites": [
+  {
+   "id": "pc-account",
+   "text": "لديك حساب Kiorly.",
+   "unmetState": "تواصل مع فريق مبيعات Kiorly للحصول على عرض سعر."
+  }
+ ],
+ "steps": [
+  {
+   "stepId": "s01",
+   "action": "افتح صفحة الأسعار من التنقل العلوي.",
+   "exactLabel": "الأسعار",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.pricing.index.s01.web.ar.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "تُفتح صفحة الأسعار.",
+   "recognise": "ترى الخطط المتاحة."
+  },
+  {
+   "stepId": "s02",
+   "action": "قارن الخطط واختر الأنسب لعيادتك.",
+   "exactLabel": "تواصل مع المبيعات",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.pricing.index.s02.web.ar.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "يُفتح نموذج التواصل مع المبيعات.",
+   "recognise": "ترى نموذج التواصل."
+  }
+ ],
+ "branches": [],
+ "confirmation": {
+  "text": "لقد راجعت خطط الأسعار لعيادتك.",
+  "verifyAt": {
+   "breadcrumb": [
+    "Pricing"
+   ]
+  }
+ },
+ "recovery": {
+  "actions": [
+   {
+    "kind": "escalate",
+    "text": "تواصل مع دعم Kiorly إذا كان لديك سؤال حول الأسعار.",
+    "escalateTo": "دعم Kiorly"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "errorId": "e-not-found",
+   "whatYouSee": "صفحة الأسعار غير متاحة",
+   "likelyReason": "تعذّر تحميل الصفحة.",
+   "safeNextStep": "حاول مرة أخرى لاحقاً."
+  }
+ ],
+ "closing": {
+  "related": [],
+  "faq": [],
+  "accessibilityAlternative": "استخدم Tab للتنقل بين الخطط وEnter لفتح خطة.",
+  "lastVerifiedVersion": "1.0.0",
+  "feedback": {
+   "enabled": true,
+   "channelKey": "guides.feedback"
+  }
+ }
+}

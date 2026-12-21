@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "guideId": "g.clinic.pricing.index",
+ "taskId": "CLN.PRICING:index",
+ "featureId": "CLN.PRICING",
+ "product": "clinic",
+ "locale": "fr",
+ "devices": [
+  "web"
+ ],
+ "reviewStatus": "MACHINE_DRAFT",
+ "outcome": {
+  "title": "Consulter les tarifs de Kiorly Clinic",
+  "purpose": "À utiliser lorsque vous souhaitez comprendre les offres et les tarifs de Kiorly Clinic.",
+  "who": "Propriétaire ou administrateur de la clinique qui évalue Kiorly.",
+  "canDo": [
+   "Ouvrir la page des tarifs",
+   "Consulter les offres"
+  ],
+  "expectedResult": "Vous voyez les offres tarifaires de Kiorly Clinic."
+ },
+ "start": {
+  "breadcrumb": [
+   "Tarifs"
+  ],
+  "openShortcut": {
+   "deepLink": "/pricing",
+   "requires": "perm:authenticated"
+  },
+  "mobileAlternative": "Ouvrez la même page dans le navigateur d’un téléphone.",
+  "desktopOnlyHandoff": "Consultez les tarifs depuis un navigateur d’ordinateur."
+ },
+ "prerequisites": [
+  {
+   "id": "pc-account",
+   "text": "Vous disposez d’un compte Kiorly.",
+   "unmetState": "Contactez l’équipe commerciale Kiorly pour un devis."
+  }
+ ],
+ "steps": [
+  {
+   "stepId": "s01",
+   "action": "Ouvrez la page Tarifs depuis la navigation supérieure.",
+   "exactLabel": "Tarifs",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.pricing.index.s01.web.fr.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "La page des tarifs s’ouvre.",
+   "recognise": "Vous voyez les offres disponibles."
+  },
+  {
+   "stepId": "s02",
+   "action": "Comparez les offres et choisissez celle qui convient à votre clinique.",
+   "exactLabel": "Contacter l’équipe commerciale",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.pricing.index.s02.web.fr.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "Le formulaire de contact commercial s’ouvre.",
+   "recognise": "Vous voyez le formulaire de contact."
+  }
+ ],
+ "branches": [],
+ "confirmation": {
+  "text": "Vous avez consulté les offres tarifaires pour votre clinique.",
+  "verifyAt": {
+   "breadcrumb": [
+    "Pricing"
+   ]
+  }
+ },
+ "recovery": {
+  "actions": [
+   {
+    "kind": "escalate",
+    "text": "Contactez le support Kiorly si vous avez une question sur les tarifs.",
+    "escalateTo": "Support Kiorly"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "errorId": "e-not-found",
+   "whatYouSee": "La page des tarifs n’est pas disponible",
+   "likelyReason": "La page n’a pas pu être chargée.",
+   "safeNextStep": "Réessayez plus tard."
+  }
+ ],
+ "closing": {
+  "related": [],
+  "faq": [],
+  "accessibilityAlternative": "Utilisez Tab pour passer d’une offre à l’autre et Entrée pour ouvrir une offre.",
+  "lastVerifiedVersion": "1.0.0",
+  "feedback": {
+   "enabled": true,
+   "channelKey": "guides.feedback"
+  }
+ }
+}
