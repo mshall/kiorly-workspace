@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 1,
+ "guideId": "g.clinic.invite.index",
+ "taskId": "CLN.INVITE:index",
+ "featureId": "CLN.INVITE",
+ "product": "clinic",
+ "locale": "fr",
+ "devices": [
+  "web"
+ ],
+ "reviewStatus": "MACHINE_DRAFT",
+ "outcome": {
+  "title": "Inviter un membre de l’équipe sur Kiorly Clinic",
+  "purpose": "À utiliser lorsqu’un collègue a besoin d’accéder à l’espace de votre clinique et que vous souhaitez l’inviter à rejoindre votre équipe.",
+  "who": "Propriétaires et administrateurs de clinique qui invitent le personnel dans l’espace de leur clinique.",
+  "canDo": [
+   "Ouvrir la page d’invitation",
+   "Inviter un membre de l’équipe dans l’espace de votre clinique"
+  ],
+  "expectedResult": "L’invitation est envoyée et la page d’invitation affiche votre membre de l’équipe avec une invitation en attente."
+ },
+ "start": {
+  "breadcrumb": [
+   "Inviter"
+  ],
+  "openShortcut": {
+   "deepLink": "/invite",
+   "requires": "perm:authenticated"
+  },
+  "mobileAlternative": "Ouvrez la même page dans le navigateur de votre téléphone.",
+  "desktopOnlyHandoff": "Ouvrez la page d’invitation depuis un navigateur d’ordinateur."
+ },
+ "prerequisites": [
+  {
+   "id": "pc-account",
+   "text": "Vous êtes connecté à l’espace de votre clinique.",
+   "unmetState": "Connectez-vous d’abord à l’espace de votre clinique."
+  },
+  {
+   "id": "pc-contact",
+   "text": "Vous disposez des coordonnées du collègue que vous voulez inviter.",
+   "unmetState": "Demandez au collègue ses coordonnées avant d’ouvrir la page d’invitation."
+  }
+ ],
+ "steps": [
+  {
+   "stepId": "s01",
+   "action": "Ouvrez la page d’invitation depuis l’espace de votre clinique.",
+   "exactLabel": "Inviter",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.invite.index.s01.web.fr.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "La page d’invitation s’ouvre.",
+   "recognise": "Vous voyez le formulaire d’invitation avec un champ pour les coordonnées du membre de l’équipe et un rôle."
+  },
+  {
+   "stepId": "s02",
+   "action": "Saisissez les coordonnées et le rôle du membre de l’équipe, puis envoyez l’invitation.",
+   "exactLabel": "Envoyer l’invitation",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.invite.index.s02.web.fr.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "Kiorly envoie l’invitation à votre membre de l’équipe.",
+   "recognise": "La page d’invitation affiche le membre de l’équipe avec une invitation en attente."
+  }
+ ],
+ "branches": [],
+ "confirmation": {
+  "text": "La page d’invitation affiche votre membre de l’équipe avec une invitation en attente.",
+  "verifyAt": {
+   "breadcrumb": [
+    "Inviter"
+   ]
+  }
+ },
+ "recovery": {
+  "actions": [
+   {
+    "kind": "escalate",
+    "text": "Contactez le support Kiorly si vous ne pouvez pas envoyer une invitation ou si vous devez modifier une invitation déjà envoyée.",
+    "escalateTo": "Support Kiorly"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "errorId": "e-invalid-contact",
+   "whatYouSee": "Saisissez un numéro de téléphone valide.",
+   "likelyReason": "Les coordonnées sont incomplètes ou leur format est incorrect.",
+   "safeNextStep": "Vérifiez le numéro de téléphone et saisissez-le à nouveau."
+  },
+  {
+   "errorId": "e-not-sent",
+   "whatYouSee": "L’invitation n’a pas pu être envoyée. Réessayez.",
+   "likelyReason": "La page n’a pas pu envoyer l’invitation.",
+   "safeNextStep": "Vérifiez les coordonnées et réessayez. Si l’invitation ne s’envoie toujours pas, contactez le support Kiorly."
+  }
+ ],
+ "closing": {
+  "related": [],
+  "faq": [],
+  "accessibilityAlternative": "Utilisez Tab pour passer d’un champ d’invitation à l’autre et Entrée pour envoyer l’invitation.",
+  "lastVerifiedVersion": "1.0.0",
+  "feedback": {
+   "enabled": true,
+   "channelKey": "guides.feedback"
+  }
+ }
+}

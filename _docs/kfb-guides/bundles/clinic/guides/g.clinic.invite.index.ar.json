@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 1,
+ "guideId": "g.clinic.invite.index",
+ "taskId": "CLN.INVITE:index",
+ "featureId": "CLN.INVITE",
+ "product": "clinic",
+ "locale": "ar",
+ "devices": [
+  "web"
+ ],
+ "reviewStatus": "MACHINE_DRAFT",
+ "outcome": {
+  "title": "ادعُ عضوًا في الفريق إلى Kiorly Clinic",
+  "purpose": "استخدم هذا عندما يحتاج زميل إلى الوصول إلى مساحة عيادتك وتريد دعوته للانضمام إلى فريقك.",
+  "who": "مالكو العيادة ومسؤولوها الذين يدعون الموظفين إلى مساحة عيادتهم.",
+  "canDo": [
+   "افتح صفحة الدعوة",
+   "ادعُ عضوًا في الفريق إلى مساحة عيادتك"
+  ],
+  "expectedResult": "تُرسَل الدعوة وتعرض صفحة الدعوة عضو الفريق مع دعوة معلّقة."
+ },
+ "start": {
+  "breadcrumb": [
+   "دعوة"
+  ],
+  "openShortcut": {
+   "deepLink": "/invite",
+   "requires": "perm:authenticated"
+  },
+  "mobileAlternative": "افتح الصفحة نفسها في متصفح هاتفك.",
+  "desktopOnlyHandoff": "افتح صفحة الدعوة من متصفح سطح المكتب."
+ },
+ "prerequisites": [
+  {
+   "id": "pc-account",
+   "text": "أنت مسجّل الدخول إلى مساحة عيادتك.",
+   "unmetState": "سجّل الدخول إلى مساحة عيادتك أولًا."
+  },
+  {
+   "id": "pc-contact",
+   "text": "لديك بيانات اتصال الزميل الذي تريد دعوته.",
+   "unmetState": "اطلب من الزميل بيانات اتصاله قبل فتح صفحة الدعوة."
+  }
+ ],
+ "steps": [
+  {
+   "stepId": "s01",
+   "action": "افتح صفحة الدعوة من مساحة عيادتك.",
+   "exactLabel": "دعوة",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.invite.index.s01.web.ar.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "تُفتح صفحة الدعوة.",
+   "recognise": "ترى نموذج الدعوة مع حقل لبيانات اتصال عضو الفريق ودور."
+  },
+  {
+   "stepId": "s02",
+   "action": "أدخل بيانات اتصال عضو الفريق والدور ثم أرسل الدعوة.",
+   "exactLabel": "إرسال الدعوة",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.invite.index.s02.web.ar.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "يرسل Kiorly الدعوة إلى عضو الفريق.",
+   "recognise": "تعرض صفحة الدعوة عضو الفريق مع دعوة معلّقة."
+  }
+ ],
+ "branches": [],
+ "confirmation": {
+  "text": "تعرض صفحة الدعوة عضو الفريق مع دعوة معلّقة.",
+  "verifyAt": {
+   "breadcrumb": [
+    "دعوة"
+   ]
+  }
+ },
+ "recovery": {
+  "actions": [
+   {
+    "kind": "escalate",
+    "text": "تواصل مع دعم Kiorly إذا لم تتمكن من إرسال دعوة أو إذا احتجت إلى تغيير دعوة أرسلتها.",
+    "escalateTo": "دعم Kiorly"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "errorId": "e-invalid-contact",
+   "whatYouSee": "أدخل رقم هاتف صحيحًا.",
+   "likelyReason": "بيانات الاتصال غير مكتملة أو تنسيقها غير صحيح.",
+   "safeNextStep": "تحقق من رقم الهاتف وأدخله مرة أخرى."
+  },
+  {
+   "errorId": "e-not-sent",
+   "whatYouSee": "تعذّر إرسال الدعوة. أعد المحاولة.",
+   "likelyReason": "تعذّر على الصفحة إرسال الدعوة.",
+   "safeNextStep": "تحقق من بيانات الاتصال وحاول مرة أخرى. إذا لم تُرسَل الدعوة، تواصل مع دعم Kiorly."
+  }
+ ],
+ "closing": {
+  "related": [],
+  "faq": [],
+  "accessibilityAlternative": "استخدم Tab للتنقل بين حقول الدعوة وEnter لإرسال الدعوة.",
+  "lastVerifiedVersion": "1.0.0",
+  "feedback": {
+   "enabled": true,
+   "channelKey": "guides.feedback"
+  }
+ }
+}
