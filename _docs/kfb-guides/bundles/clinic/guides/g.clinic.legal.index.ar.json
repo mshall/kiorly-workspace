@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "guideId": "g.clinic.legal.index",
+ "taskId": "CLN.LEGAL:index",
+ "featureId": "CLN.LEGAL",
+ "product": "clinic",
+ "locale": "ar",
+ "devices": [
+  "web"
+ ],
+ "reviewStatus": "MACHINE_DRAFT",
+ "outcome": {
+  "title": "اقرأ الصفحات القانونية لـ Kiorly Clinic",
+  "purpose": "استخدم هذا عندما تحتاج إلى الشروط أو الخصوصية أو معلومات معالجة البيانات الخاصة بـ Kiorly Clinic.",
+  "who": "موظفو العيادة الذين يراجعون المعلومات القانونية.",
+  "canDo": [
+   "افتح الصفحات القانونية",
+   "راجع الشروط ومعلومات الخصوصية"
+  ],
+  "expectedResult": "ترى الصفحات القانونية لـ Kiorly Clinic."
+ },
+ "start": {
+  "breadcrumb": [
+   "قانوني"
+  ],
+  "openShortcut": {
+   "deepLink": "/legal",
+   "requires": "perm:authenticated"
+  },
+  "mobileAlternative": "افتح الصفحة نفسها في متصفح الهاتف.",
+  "desktopOnlyHandoff": "اقرأ الصفحات القانونية من متصفح سطح المكتب."
+ },
+ "prerequisites": [
+  {
+   "id": "pc-account",
+   "text": "لديك حساب Kiorly.",
+   "unmetState": "اطلب الوصول من مسؤول عيادتك."
+  }
+ ],
+ "steps": [
+  {
+   "stepId": "s01",
+   "action": "افتح صفحة الشؤون القانونية من مساحة عمل العيادة.",
+   "exactLabel": "قانوني",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.legal.index.s01.web.ar.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "تُفتح الصفحات القانونية.",
+   "recognise": "ترى أقسام الشروط والخصوصية."
+  },
+  {
+   "stepId": "s02",
+   "action": "اختر القسم الذي تحتاجه واقرأه.",
+   "exactLabel": "الخصوصية",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.legal.index.s02.web.ar.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "يُعرض القسم المختار.",
+   "recognise": "ترى نص القسم المختار."
+  }
+ ],
+ "branches": [],
+ "confirmation": {
+  "text": "تعرض الصفحات القانونية الشروط ومعلومات الخصوصية الحالية.",
+  "verifyAt": {
+   "breadcrumb": [
+    "Legal"
+   ]
+  }
+ },
+ "recovery": {
+  "actions": [
+   {
+    "kind": "escalate",
+    "text": "تواصل مع دعم Kiorly إذا كان لديك سؤال حول الصفحات القانونية.",
+    "escalateTo": "دعم Kiorly"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "errorId": "e-not-available",
+   "whatYouSee": "الصفحات القانونية غير متاحة الآن",
+   "likelyReason": "تعذّر تحميل الصفحة.",
+   "safeNextStep": "حاول مرة أخرى لاحقاً."
+  }
+ ],
+ "closing": {
+  "related": [],
+  "faq": [],
+  "accessibilityAlternative": "استخدم Tab للتنقل بين الروابط وEnter لفتح قسم.",
+  "lastVerifiedVersion": "1.0.0",
+  "feedback": {
+   "enabled": true,
+   "channelKey": "guides.feedback"
+  }
+ }
+}

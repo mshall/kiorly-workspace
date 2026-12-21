@@ -7905,7 +7905,7 @@
    "riskTier": "low",
    "guideId": "g.clinic.legal.index",
    "stepId": "s01",
-   "deepLink": "/",
+   "deepLink": "/legal",
    "screenshotIds": [],
    "contentOwner": "team:clinic-docs",
    "sourceVersion": {
@@ -7920,7 +7920,7 @@
     "result": "NOT_RUN",
     "evidenceLabel": "UNVERIFIED"
    },
-   "status": "PLANNED_PRIVATE"
+   "status": "AVAILABLE"
   },
   {
    "rowId": "CLN.LEGAL:index|web|fr",
@@ -7950,7 +7950,7 @@
    "riskTier": "low",
    "guideId": "g.clinic.legal.index",
    "stepId": "s01",
-   "deepLink": "/",
+   "deepLink": "/legal",
    "screenshotIds": [],
    "contentOwner": "team:clinic-docs",
    "sourceVersion": {
@@ -7965,7 +7965,7 @@
     "result": "NOT_RUN",
     "evidenceLabel": "UNVERIFIED"
    },
-   "status": "PLANNED_PRIVATE"
+   "status": "AVAILABLE"
   },
   {
    "rowId": "CLN.LEGAL:index|web|es",
@@ -7995,7 +7995,7 @@
    "riskTier": "low",
    "guideId": "g.clinic.legal.index",
    "stepId": "s01",
-   "deepLink": "/",
+   "deepLink": "/legal",
    "screenshotIds": [],
    "contentOwner": "team:clinic-docs",
    "sourceVersion": {
@@ -8010,7 +8010,7 @@
     "result": "NOT_RUN",
     "evidenceLabel": "UNVERIFIED"
    },
-   "status": "PLANNED_PRIVATE"
+   "status": "AVAILABLE"
   },
   {
    "rowId": "CLN.R:index|web|ar",
