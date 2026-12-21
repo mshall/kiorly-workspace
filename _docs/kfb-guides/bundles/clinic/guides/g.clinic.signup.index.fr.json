@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "guideId": "g.clinic.signup.index",
+ "taskId": "CLN.SIGNUP:index",
+ "featureId": "CLN.SIGNUP",
+ "product": "clinic",
+ "locale": "fr",
+ "devices": [
+  "web"
+ ],
+ "reviewStatus": "MACHINE_DRAFT",
+ "outcome": {
+  "title": "Créer un compte Kiorly Clinic",
+  "purpose": "À utiliser lorsque votre clinique n’a pas encore de compte Kiorly.",
+  "who": "Propriétaire ou administrateur de la clinique.",
+  "canDo": [
+   "Saisir les informations de votre clinique",
+   "Créer votre compte"
+  ],
+  "expectedResult": "Le compte de votre clinique est créé et vous pouvez vous connecter."
+ },
+ "start": {
+  "breadcrumb": [
+   "S’inscrire"
+  ],
+  "openShortcut": {
+   "deepLink": "/signup",
+   "requires": "perm:authenticated"
+  },
+  "mobileAlternative": "Ouvrez la même page dans le navigateur d’un téléphone.",
+  "desktopOnlyHandoff": "Inscrivez-vous depuis un navigateur d’ordinateur."
+ },
+ "prerequisites": [
+  {
+   "id": "pc-details",
+   "text": "Vous disposez des informations d’inscription de votre clinique.",
+   "unmetState": "Contactez le support Kiorly pour recevoir une invitation."
+  }
+ ],
+ "steps": [
+  {
+   "stepId": "s01",
+   "action": "Ouvrez la page d’inscription de Kiorly Clinic.",
+   "exactLabel": "S’inscrire",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.signup.index.s01.web.fr.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "Le formulaire d’inscription s’affiche.",
+   "recognise": "Vous voyez le formulaire d’inscription."
+  },
+  {
+   "stepId": "s02",
+   "action": "Renseignez les informations de votre clinique et de votre compte, puis envoyez le formulaire.",
+   "exactLabel": "Créer un compte",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.signup.index.s02.web.fr.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "Votre compte est créé.",
+   "recognise": "Vous êtes dirigé vers l’espace de travail de votre clinique."
+  }
+ ],
+ "branches": [],
+ "confirmation": {
+  "text": "L’espace de travail de votre clinique s’ouvre.",
+  "verifyAt": {
+   "breadcrumb": [
+    "Home"
+   ]
+  }
+ },
+ "recovery": {
+  "actions": [
+   {
+    "kind": "escalate",
+    "text": "Contactez le support Kiorly si l’inscription échoue.",
+    "escalateTo": "Support Kiorly"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "errorId": "e-email-exists",
+   "whatYouSee": "Cette adresse e-mail possède déjà un compte",
+   "likelyReason": "Vous vous êtes déjà inscrit.",
+   "safeNextStep": "Connectez-vous plutôt."
+  }
+ ],
+ "closing": {
+  "related": [],
+  "faq": [],
+  "accessibilityAlternative": "Utilisez Tab pour passer d’un champ à l’autre et Entrée pour envoyer.",
+  "lastVerifiedVersion": "1.0.0",
+  "feedback": {
+   "enabled": true,
+   "channelKey": "guides.feedback"
+  }
+ }
+}
