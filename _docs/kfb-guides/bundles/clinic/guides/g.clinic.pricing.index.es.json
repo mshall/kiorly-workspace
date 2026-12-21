@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "guideId": "g.clinic.pricing.index",
+ "taskId": "CLN.PRICING:index",
+ "featureId": "CLN.PRICING",
+ "product": "clinic",
+ "locale": "es",
+ "devices": [
+  "web"
+ ],
+ "reviewStatus": "MACHINE_DRAFT",
+ "outcome": {
+  "title": "Revisar los precios de Kiorly Clinic",
+  "purpose": "Úselo cuando quiera entender los planes y precios de Kiorly Clinic.",
+  "who": "Propietario o administrador de la clínica que evalúa Kiorly.",
+  "canDo": [
+   "Abrir la página de precios",
+   "Revisar los planes"
+  ],
+  "expectedResult": "Ve los planes de precios de Kiorly Clinic."
+ },
+ "start": {
+  "breadcrumb": [
+   "Precios"
+  ],
+  "openShortcut": {
+   "deepLink": "/pricing",
+   "requires": "perm:authenticated"
+  },
+  "mobileAlternative": "Abra la misma página en el navegador de un teléfono.",
+  "desktopOnlyHandoff": "Revise los precios desde un navegador de escritorio."
+ },
+ "prerequisites": [
+  {
+   "id": "pc-account",
+   "text": "Tiene una cuenta de Kiorly.",
+   "unmetState": "Contacte con el equipo de ventas de Kiorly para una cotización."
+  }
+ ],
+ "steps": [
+  {
+   "stepId": "s01",
+   "action": "Abra la página de Precios desde la navegación superior.",
+   "exactLabel": "Precios",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.pricing.index.s01.web.es.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "Se abre la página de precios.",
+   "recognise": "Ve los planes disponibles."
+  },
+  {
+   "stepId": "s02",
+   "action": "Compare los planes y elija el que mejor se adapte a su clínica.",
+   "exactLabel": "Contactar con ventas",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.pricing.index.s02.web.es.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "Se abre el formulario de contacto de ventas.",
+   "recognise": "Ve el formulario de contacto."
+  }
+ ],
+ "branches": [],
+ "confirmation": {
+  "text": "Ha revisado los planes de precios para su clínica.",
+  "verifyAt": {
+   "breadcrumb": [
+    "Pricing"
+   ]
+  }
+ },
+ "recovery": {
+  "actions": [
+   {
+    "kind": "escalate",
+    "text": "Contacte con el soporte de Kiorly si tiene una pregunta sobre los precios.",
+    "escalateTo": "Soporte de Kiorly"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "errorId": "e-not-found",
+   "whatYouSee": "La página de precios no está disponible",
+   "likelyReason": "La página no se pudo cargar.",
+   "safeNextStep": "Inténtelo de nuevo más tarde."
+  }
+ ],
+ "closing": {
+  "related": [],
+  "faq": [],
+  "accessibilityAlternative": "Use Tab para moverse entre planes y Enter para abrir un plan.",
+  "lastVerifiedVersion": "1.0.0",
+  "feedback": {
+   "enabled": true,
+   "channelKey": "guides.feedback"
+  }
+ }
+}
