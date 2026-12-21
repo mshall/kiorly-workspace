@@ -1,0 +1,665 @@
+{
+  "schema": "kiorly.service-attribution.v1",
+  "kind": "REAL_TEST",
+  "mockOnly": false,
+  "evidenceLabel": "VERIFIED_TEST",
+  "title": "TEST attribution of api.test.kiorly.com routes to platform-provider vs platform-api by per-container eth0 counter differential",
+  "environment": "AWS TEST",
+  "aws": {
+    "accountId": "990597228737",
+    "region": "eu-central-1",
+    "instanceId": "i-0823d9ef0bcda4a52",
+    "ssmDocument": "AWS-RunShellScript",
+    "ssmCommandId": "82646c70-5370-4f91-9441-30f4adbf37b9",
+    "ssmInvocationStatus": "Success"
+  },
+  "artifact": "_docs/separation-drills/evidence/attribution-20261221T165029Z.json",
+  "markdownArtifact": "_docs/separation-drills/evidence/attribution-20261221T165029Z.md",
+  "buildId": "9417b7081526547817271e177df7507bfb583d4e",
+  "builtAt": "2026-12-21T09:25:48.541Z",
+  "buildIdBefore": "9417b7081526547817271e177df7507bfb583d4e",
+  "buildIdAfter": "9417b7081526547817271e177df7507bfb583d4e",
+  "buildIdSource": "https://admin.test.kiorly.com/build-id.json",
+  "buildUnchanged": true,
+  "releaseTags": {
+    "PLATFORM_MARKETPLACE_TAG": "47c38c44-marketplace",
+    "PLATFORM_TAG": "9417b708",
+    "PLATFORM_PROVIDER_TAG": "85e0c3cf-provider-svc"
+  },
+  "containerImages": {
+    "kx-test-platform-provider-1": "990597228737.dkr.ecr.eu-central-1.amazonaws.com/kx-test/platform:85e0c3cf-provider-svc",
+    "kx-test-platform-api-1": "990597228737.dkr.ecr.eu-central-1.amazonaws.com/kx-test/platform:9417b708"
+  },
+  "startedAt": "2026-12-21T16:50:29Z",
+  "finishedAt": "2026-12-21T16:50:51Z",
+  "method": "Read-only GET probes via https://api.test.kiorly.com with unique cache-busting ?cb= query; per-container eth0 rx/tx byte counters read inside each container network namespace via SSM (docker exec <container> cat /proc/net/dev; lo excluded). Snapshot before burst, 10 requests, snapshot after; quiet baseline and quiet gaps measure background drift. No tcpdump or packet capture was run for this artifact (no background capture).",
+  "targetHost": "api.test.kiorly.com",
+  "containers": [
+    "kx-test-platform-provider-1",
+    "kx-test-platform-api-1"
+  ],
+  "baselineQuietWindow": {
+    "label": "base_start -> base_end",
+    "fromUtc": "2026-12-21T16:50:29Z",
+    "toUtc": "2026-12-21T16:50:35Z",
+    "requestsSent": 0,
+    "containers": {
+      "kx-test-platform-provider-1": {
+        "rxBefore": 8028388,
+        "rxAfter": 8028454,
+        "rxDelta": 66,
+        "txBefore": 2188803,
+        "txAfter": 2189006,
+        "txDelta": 203
+      },
+      "kx-test-platform-api-1": {
+        "rxBefore": 21450297,
+        "rxAfter": 21452183,
+        "rxDelta": 1886,
+        "txBefore": 14243921,
+        "txAfter": 14246539,
+        "txDelta": 2618
+      }
+    }
+  },
+  "routes": [
+    {
+      "route": "/api/v1/specialties",
+      "urlTemplate": "https://api.test.kiorly.com/api/v1/specialties?cb=<random>",
+      "expectedAnswerer": "platform-provider",
+      "observedAnswerer": "kx-test-platform-provider-1",
+      "attributionVerdict": "PASS",
+      "counts": {
+        "requests": 10,
+        "http200": 10,
+        "cacheMiss": 10,
+        "bodyBytesEach": 2813,
+        "totalBodyBytes": 28130
+      },
+      "window": {
+        "snapshotBefore": "base_end",
+        "snapshotAfter": "specialties_after",
+        "fromUtc": "2026-12-21T16:50:35Z",
+        "toUtc": "2026-12-21T16:50:35Z"
+      },
+      "containers": {
+        "kx-test-platform-provider-1": {
+          "interface": "eth0",
+          "rxDelta": 6595,
+          "txDelta": 34230,
+          "rxBefore": 8028454,
+          "rxAfter": 8035049,
+          "txBefore": 2189006,
+          "txAfter": 2223236,
+          "txDeltaBytesPerRequest": 3423.0
+        },
+        "kx-test-platform-api-1": {
+          "interface": "eth0",
+          "rxDelta": 74,
+          "txDelta": 0,
+          "rxBefore": 21452183,
+          "rxAfter": 21452257,
+          "txBefore": 14246539,
+          "txAfter": 14246539,
+          "txDeltaBytesPerRequest": 0.0
+        }
+      },
+      "requests": [
+        {
+          "index": 1,
+          "path": "/api/v1/specialties",
+          "cb": "r21-1797871835301124445-1-ed8627",
+          "httpCode": 200,
+          "bytes": 2813,
+          "timeTotal": 0.065171,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 2,
+          "path": "/api/v1/specialties",
+          "cb": "r21-1797871835384671181-2-22e930",
+          "httpCode": 200,
+          "bytes": 2813,
+          "timeTotal": 0.040898,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 3,
+          "path": "/api/v1/specialties",
+          "cb": "r21-1797871835443474995-3-956692",
+          "httpCode": 200,
+          "bytes": 2813,
+          "timeTotal": 0.04057,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 4,
+          "path": "/api/v1/specialties",
+          "cb": "r21-1797871835501473225-4-a98f19",
+          "httpCode": 200,
+          "bytes": 2813,
+          "timeTotal": 0.041535,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 5,
+          "path": "/api/v1/specialties",
+          "cb": "r21-1797871835561879692-5-cf79c2",
+          "httpCode": 200,
+          "bytes": 2813,
+          "timeTotal": 0.04195,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 6,
+          "path": "/api/v1/specialties",
+          "cb": "r21-1797871835621943880-6-07ae83",
+          "httpCode": 200,
+          "bytes": 2813,
+          "timeTotal": 0.042512,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 7,
+          "path": "/api/v1/specialties",
+          "cb": "r21-1797871835682765768-7-bd0537",
+          "httpCode": 200,
+          "bytes": 2813,
+          "timeTotal": 0.042728,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 8,
+          "path": "/api/v1/specialties",
+          "cb": "r21-1797871835744085858-8-d92693",
+          "httpCode": 200,
+          "bytes": 2813,
+          "timeTotal": 0.041126,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 9,
+          "path": "/api/v1/specialties",
+          "cb": "r21-1797871835803625218-9-33eac2",
+          "httpCode": 200,
+          "bytes": 2813,
+          "timeTotal": 0.043358,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 10,
+          "path": "/api/v1/specialties",
+          "cb": "r21-1797871835864969759-10-ed427f",
+          "httpCode": 200,
+          "bytes": 2813,
+          "timeTotal": 0.041725,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        }
+      ]
+    },
+    {
+      "route": "/api/v1/care-types",
+      "urlTemplate": "https://api.test.kiorly.com/api/v1/care-types?cb=<random>",
+      "expectedAnswerer": "platform-provider",
+      "observedAnswerer": "kx-test-platform-provider-1",
+      "attributionVerdict": "PASS",
+      "counts": {
+        "requests": 10,
+        "http200": 10,
+        "cacheMiss": 10,
+        "bodyBytesEach": 479,
+        "totalBodyBytes": 4790
+      },
+      "window": {
+        "snapshotBefore": "pre_care_types",
+        "snapshotAfter": "care_types_after",
+        "fromUtc": "2026-12-21T16:50:41Z",
+        "toUtc": "2026-12-21T16:50:42Z"
+      },
+      "containers": {
+        "kx-test-platform-provider-1": {
+          "interface": "eth0",
+          "rxDelta": 230079,
+          "txDelta": 26176,
+          "rxBefore": 8035049,
+          "rxAfter": 8265128,
+          "txBefore": 2223236,
+          "txAfter": 2249412,
+          "txDeltaBytesPerRequest": 2617.6
+        },
+        "kx-test-platform-api-1": {
+          "interface": "eth0",
+          "rxDelta": 0,
+          "txDelta": 0,
+          "rxBefore": 21459617,
+          "rxAfter": 21459617,
+          "txBefore": 14250836,
+          "txAfter": 14250836,
+          "txDeltaBytesPerRequest": 0.0
+        }
+      },
+      "requests": [
+        {
+          "index": 1,
+          "path": "/api/v1/care-types",
+          "cb": "r21-1797871841240151283-1-50f80b",
+          "httpCode": 200,
+          "bytes": 479,
+          "timeTotal": 0.10619,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 2,
+          "path": "/api/v1/care-types",
+          "cb": "r21-1797871841363430097-2-a32e83",
+          "httpCode": 200,
+          "bytes": 479,
+          "timeTotal": 0.048733,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 3,
+          "path": "/api/v1/care-types",
+          "cb": "r21-1797871841431463791-3-074fa4",
+          "httpCode": 200,
+          "bytes": 479,
+          "timeTotal": 0.044578,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 4,
+          "path": "/api/v1/care-types",
+          "cb": "r21-1797871841506773351-4-2ca8e4",
+          "httpCode": 200,
+          "bytes": 479,
+          "timeTotal": 0.064151,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 5,
+          "path": "/api/v1/care-types",
+          "cb": "r21-1797871841602863336-5-23697c",
+          "httpCode": 200,
+          "bytes": 479,
+          "timeTotal": 0.069293,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 6,
+          "path": "/api/v1/care-types",
+          "cb": "r21-1797871841705927612-6-57ceb7",
+          "httpCode": 200,
+          "bytes": 479,
+          "timeTotal": 0.046497,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 7,
+          "path": "/api/v1/care-types",
+          "cb": "r21-1797871841769350403-7-8c33c9",
+          "httpCode": 200,
+          "bytes": 479,
+          "timeTotal": 0.042627,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 8,
+          "path": "/api/v1/care-types",
+          "cb": "r21-1797871841828950170-8-487fc0",
+          "httpCode": 200,
+          "bytes": 479,
+          "timeTotal": 0.04194,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 9,
+          "path": "/api/v1/care-types",
+          "cb": "r21-1797871841888317295-9-aaab71",
+          "httpCode": 200,
+          "bytes": 479,
+          "timeTotal": 0.041972,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 10,
+          "path": "/api/v1/care-types",
+          "cb": "r21-1797871841947035086-10-9273db",
+          "httpCode": 200,
+          "bytes": 479,
+          "timeTotal": 0.042136,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        }
+      ]
+    },
+    {
+      "route": "/api/v1/health/ready",
+      "urlTemplate": "https://api.test.kiorly.com/api/v1/health/ready?cb=<random>",
+      "expectedAnswerer": "platform-api (control)",
+      "observedAnswerer": "kx-test-platform-api-1",
+      "attributionVerdict": "PASS",
+      "counts": {
+        "requests": 10,
+        "http200": 10,
+        "cacheMiss": 10,
+        "bodyBytesEach": 18,
+        "totalBodyBytes": 180
+      },
+      "window": {
+        "snapshotBefore": "pre_health_ready",
+        "snapshotAfter": "health_ready_after",
+        "fromUtc": "2026-12-21T16:50:47Z",
+        "toUtc": "2026-12-21T16:50:48Z"
+      },
+      "containers": {
+        "kx-test-platform-provider-1": {
+          "interface": "eth0",
+          "rxDelta": 66,
+          "txDelta": 132,
+          "rxBefore": 8265128,
+          "rxAfter": 8265194,
+          "txBefore": 2249412,
+          "txAfter": 2249544,
+          "txDeltaBytesPerRequest": 13.2
+        },
+        "kx-test-platform-api-1": {
+          "interface": "eth0",
+          "rxDelta": 7851,
+          "txDelta": 7710,
+          "rxBefore": 21469658,
+          "rxAfter": 21477509,
+          "txBefore": 14263993,
+          "txAfter": 14271703,
+          "txDeltaBytesPerRequest": 771.0
+        }
+      },
+      "requests": [
+        {
+          "index": 1,
+          "path": "/api/v1/health/ready",
+          "cb": "r21-1797871847392847080-1-a87b4c",
+          "httpCode": 200,
+          "bytes": 18,
+          "timeTotal": 0.0449,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 2,
+          "path": "/api/v1/health/ready",
+          "cb": "r21-1797871847456962471-2-37a50b",
+          "httpCode": 200,
+          "bytes": 18,
+          "timeTotal": 0.049688,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 3,
+          "path": "/api/v1/health/ready",
+          "cb": "r21-1797871847531280213-3-579ea6",
+          "httpCode": 200,
+          "bytes": 18,
+          "timeTotal": 0.045049,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 4,
+          "path": "/api/v1/health/ready",
+          "cb": "r21-1797871847593961124-4-03499a",
+          "httpCode": 200,
+          "bytes": 18,
+          "timeTotal": 0.043562,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 5,
+          "path": "/api/v1/health/ready",
+          "cb": "r21-1797871847654537784-5-3d3e67",
+          "httpCode": 200,
+          "bytes": 18,
+          "timeTotal": 0.043455,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 6,
+          "path": "/api/v1/health/ready",
+          "cb": "r21-1797871847715521166-6-3769a9",
+          "httpCode": 200,
+          "bytes": 18,
+          "timeTotal": 0.046243,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 7,
+          "path": "/api/v1/health/ready",
+          "cb": "r21-1797871847779349301-7-5e6f3f",
+          "httpCode": 200,
+          "bytes": 18,
+          "timeTotal": 0.055175,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 8,
+          "path": "/api/v1/health/ready",
+          "cb": "r21-1797871847855315768-8-0dd0e5",
+          "httpCode": 200,
+          "bytes": 18,
+          "timeTotal": 0.052606,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 9,
+          "path": "/api/v1/health/ready",
+          "cb": "r21-1797871847930045254-9-18aee9",
+          "httpCode": 200,
+          "bytes": 18,
+          "timeTotal": 0.051428,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        },
+        {
+          "index": 10,
+          "path": "/api/v1/health/ready",
+          "cb": "r21-1797871847999416115-10-e2eb58",
+          "httpCode": 200,
+          "bytes": 18,
+          "timeTotal": 0.047682,
+          "contentType": "application/json; charset=utf-8",
+          "xCache": "Miss from cloudfront"
+        }
+      ]
+    }
+  ],
+  "quietGapDrift": [
+    {
+      "label": "after specialties burst (5 s quiet)",
+      "deltaBytes": {
+        "kx-test-platform-provider-1": {
+          "rxDelta": 0,
+          "txDelta": 0
+        },
+        "kx-test-platform-api-1": {
+          "rxDelta": 7360,
+          "txDelta": 4297
+        }
+      }
+    },
+    {
+      "label": "after care-types burst (5 s quiet)",
+      "deltaBytes": {
+        "kx-test-platform-provider-1": {
+          "rxDelta": 0,
+          "txDelta": 0
+        },
+        "kx-test-platform-api-1": {
+          "rxDelta": 10041,
+          "txDelta": 13157
+        }
+      }
+    },
+    {
+      "label": "after health/ready burst (3 s quiet)",
+      "deltaBytes": {
+        "kx-test-platform-provider-1": {
+          "rxDelta": 562,
+          "txDelta": 1107
+        },
+        "kx-test-platform-api-1": {
+          "rxDelta": 0,
+          "txDelta": 0
+        }
+      }
+    }
+  ],
+  "snapshots": {
+    "base_start": {
+      "provider": {
+        "ts": "2026-12-21T16:50:29Z",
+        "rx": 8028388,
+        "tx": 2188803
+      },
+      "api": {
+        "ts": "2026-12-21T16:50:29Z",
+        "rx": 21450297,
+        "tx": 14243921
+      }
+    },
+    "base_end": {
+      "provider": {
+        "ts": "2026-12-21T16:50:35Z",
+        "rx": 8028454,
+        "tx": 2189006
+      },
+      "api": {
+        "ts": "2026-12-21T16:50:35Z",
+        "rx": 21452183,
+        "tx": 14246539
+      }
+    },
+    "specialties_after": {
+      "provider": {
+        "ts": "2026-12-21T16:50:35Z",
+        "rx": 8035049,
+        "tx": 2223236
+      },
+      "api": {
+        "ts": "2026-12-21T16:50:35Z",
+        "rx": 21452257,
+        "tx": 14246539
+      }
+    },
+    "pre_care_types": {
+      "provider": {
+        "ts": "2026-12-21T16:50:41Z",
+        "rx": 8035049,
+        "tx": 2223236
+      },
+      "api": {
+        "ts": "2026-12-21T16:50:41Z",
+        "rx": 21459617,
+        "tx": 14250836
+      }
+    },
+    "care_types_after": {
+      "provider": {
+        "ts": "2026-12-21T16:50:42Z",
+        "rx": 8265128,
+        "tx": 2249412
+      },
+      "api": {
+        "ts": "2026-12-21T16:50:42Z",
+        "rx": 21459617,
+        "tx": 14250836
+      }
+    },
+    "pre_health_ready": {
+      "provider": {
+        "ts": "2026-12-21T16:50:47Z",
+        "rx": 8265128,
+        "tx": 2249412
+      },
+      "api": {
+        "ts": "2026-12-21T16:50:47Z",
+        "rx": 21469658,
+        "tx": 14263993
+      }
+    },
+    "health_ready_after": {
+      "provider": {
+        "ts": "2026-12-21T16:50:48Z",
+        "rx": 8265194,
+        "tx": 2249544
+      },
+      "api": {
+        "ts": "2026-12-21T16:50:48Z",
+        "rx": 21477509,
+        "tx": 14271703
+      }
+    },
+    "post_quiet": {
+      "provider": {
+        "ts": "2026-12-21T16:50:51Z",
+        "rx": 8265756,
+        "tx": 2250651
+      },
+      "api": {
+        "ts": "2026-12-21T16:50:51Z",
+        "rx": 21477509,
+        "tx": 14271703
+      }
+    }
+  },
+  "conclusion": {
+    "summary": "All 10 cache-busted GET /api/v1/specialties and all 10 cache-busted GET /api/v1/care-types were answered by kx-test-platform-provider-1; the 10 cache-busted GET /api/v1/health/ready control requests were answered by kx-test-platform-api-1.",
+    "verdict": "PASS",
+    "evidenceLabel": "VERIFIED_TEST",
+    "specialties": {
+      "observedAnswerer": "kx-test-platform-provider-1",
+      "providerTxDelta": 34230,
+      "apiTxDelta": 0
+    },
+    "careTypes": {
+      "observedAnswerer": "kx-test-platform-provider-1",
+      "providerTxDelta": 26176,
+      "apiTxDelta": 0
+    },
+    "healthReadyControl": {
+      "observedAnswerer": "kx-test-platform-api-1",
+      "apiTxDelta": 7710,
+      "providerTxDelta": 132
+    }
+  },
+  "requestCountTotal": 30,
+  "caveats": [
+    "eth0 counters include all container traffic, not only the probed HTTP requests. The provider also talks to Postgres, flags and marketplace; hence care-types provider rx is ~230 KB per 10 requests while tx is ~26 KB. Attribution is judged by the target container tx magnitude plus the other container staying within baseline drift.",
+    "Background drift exists on both containers: baseline quiet window provider tx +203 / api tx +2618; quiet gaps show api tx +4297 and +13157 with no requests sent by this probe. During the specialties burst api tx delta is 0 while provider tx delta is +34230; during care-types both api rx and tx deltas are 0; during the control burst provider tx delta is +132 (baseline drift) while api tx delta is +7710.",
+    "All 30 responses were HTTP 200 with x-cache: Miss from cloudfront, so every request reached the origin. A CloudFront Hit would not be attributable.",
+    "Read-only: GET requests only; docker exec cat /proc/net/dev and read-only reads; no config, flag, container or data changes."
+  ]
+}
