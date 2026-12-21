@@ -1,0 +1,18 @@
+{
+  "gate": "G10",
+  "title": "Payment outage and late callback — addendum: late success after a failed deposit payment",
+  "kind": "REAL_TEST",
+  "mockOnly": true,
+  "environment": "AWS TEST",
+  "buildId": "f5bd4484fa3e4761da26024d9cf83092040216bf",
+  "checkedAt": "2026-12-21T03:17:00Z",
+  "scenario": "Payment pay_mxwog35ge9d1d4ed7d2d2f93 was FAILED_RECORDED (fake-checkout complete outcome=fail) on booking kx_bk_mxwog298bc671cc0b23d7e84 (CONFIRMED, depositStatus REQUIRED). Later the same complete URL was called with outcome=pay.",
+  "observed": {
+    "lateCompletePay": "200 {\"status\":\"CAPTURED\"}",
+    "bookingAfter": { "status": "CONFIRMED", "depositStatus": "PAID", "failureCode": null },
+    "paymentIntents": { "kx_bk_mxwog298bc671cc0b23d7e84": "1 CAPTURED", "kx_bk_mxwo4y2h4f457d4709b1cdbe": "1 CAPTURED" }
+  },
+  "reading": "A late success callback reconciled the previously failed payment to CAPTURED and the booking's deposit to PAID; no second PaymentIntent was created (0 duplicate charges).",
+  "limits": ["no actual provider outage was injected (fake PSP is in-process)", "not a formal reconciliation run — row counts read directly from PaymentIntent"],
+  "verdict": "PARTIAL"
+}
