@@ -1,0 +1,1372 @@
+{
+ "schemaVersion": 1,
+ "product": "clinic",
+ "appVersion": "1.0.0",
+ "derivedFrom": [
+  {
+   "kind": "route-table",
+   "path": "Docs/guides/clinic/inventory/routes.json"
+  }
+ ],
+ "tasks": [
+  {
+   "taskId": "CLN.LOGIN:index",
+   "featureId": "CLN.LOGIN",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.AUTH:callback",
+   "featureId": "CLN.AUTH",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.SIGNUP:index",
+   "featureId": "CLN.SIGNUP",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.MARKETING:index",
+   "featureId": "CLN.MARKETING",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.PRICING:index",
+   "featureId": "CLN.PRICING",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.SWITCH:index",
+   "featureId": "CLN.SWITCH",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.MIGRATION:index",
+   "featureId": "CLN.MIGRATION",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.SWITCH:migrate",
+   "featureId": "CLN.SWITCH",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.LEGAL:index",
+   "featureId": "CLN.LEGAL",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.R:index",
+   "featureId": "CLN.R",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.V:index",
+   "featureId": "CLN.V",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.PAY:l",
+   "featureId": "CLN.PAY",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.PAY:index",
+   "featureId": "CLN.PAY",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.B:index",
+   "featureId": "CLN.B",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.REGISTER:index",
+   "featureId": "CLN.REGISTER",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.KIOSK:index",
+   "featureId": "CLN.KIOSK",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.Q:index",
+   "featureId": "CLN.Q",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.RX:index",
+   "featureId": "CLN.RX",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.LAB-ORDER:index",
+   "featureId": "CLN.LAB-ORDER",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.F:index",
+   "featureId": "CLN.F",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.OUTCOME:index",
+   "featureId": "CLN.OUTCOME",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.HEP:index",
+   "featureId": "CLN.HEP",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.FORM:index",
+   "featureId": "CLN.FORM",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.CHECK-IN:index",
+   "featureId": "CLN.CHECK-IN",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.DEV:inbox",
+   "featureId": "CLN.DEV",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.INVITE:index",
+   "featureId": "CLN.INVITE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.FORGOT-PASSWORD:index",
+   "featureId": "CLN.FORGOT-PASSWORD",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.RESET-PASSWORD:index",
+   "featureId": "CLN.RESET-PASSWORD",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.TELEHEALTH:index",
+   "featureId": "CLN.TELEHEALTH",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.REP:index",
+   "featureId": "CLN.REP",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.REP:crm",
+   "featureId": "CLN.REP",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.REP:partners",
+   "featureId": "CLN.REP",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.REP:cs",
+   "featureId": "CLN.REP",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.REP:migration-ops",
+   "featureId": "CLN.REP",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.ROOT:index",
+   "featureId": "CLN.ROOT",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.ONBOARDING:index",
+   "featureId": "CLN.ONBOARDING",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.ONBOARDING:import",
+   "featureId": "CLN.ONBOARDING",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.OFFLINE:today",
+   "featureId": "CLN.OFFLINE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.TEAM:index",
+   "featureId": "CLN.TEAM",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.PATIENTS:index",
+   "featureId": "CLN.PATIENTS",
+   "module": "patients",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.PATIENTS:emergency-reconciliation",
+   "featureId": "CLN.PATIENTS",
+   "module": "patients",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.PATIENTS:onboarding-analytics",
+   "featureId": "CLN.PATIENTS",
+   "module": "patients",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.PATIENTS:registration-requests",
+   "featureId": "CLN.PATIENTS",
+   "module": "patients",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.PATIENTS:duplicates",
+   "featureId": "CLN.PATIENTS",
+   "module": "patients",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.PATIENTS:index-2",
+   "featureId": "CLN.PATIENTS",
+   "module": "patients",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.PATIENTS:health-twin",
+   "featureId": "CLN.PATIENTS",
+   "module": "patients",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.ENCOUNTERS:index",
+   "featureId": "CLN.ENCOUNTERS",
+   "module": "encounters",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.LAB-ORDERS:index",
+   "featureId": "CLN.LAB-ORDERS",
+   "module": "encounters",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.COMMAND-CENTER:index",
+   "featureId": "CLN.COMMAND-CENTER",
+   "module": "reports",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.OPS-DEPTH:index",
+   "featureId": "CLN.OPS-DEPTH",
+   "module": "reports",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.LAB-ORDERS:policy",
+   "featureId": "CLN.LAB-ORDERS",
+   "module": "encounters",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.LAB-ORDERS:index-2",
+   "featureId": "CLN.LAB-ORDERS",
+   "module": "encounters",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.ENCOUNTERS:index-2",
+   "featureId": "CLN.ENCOUNTERS",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.CLINICAL:templates",
+   "featureId": "CLN.CLINICAL",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.ENCOUNTERS:demo",
+   "featureId": "CLN.ENCOUNTERS",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.APPOINTMENTS:index",
+   "featureId": "CLN.APPOINTMENTS",
+   "module": "appointments",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.APPOINTMENTS:session-plans",
+   "featureId": "CLN.APPOINTMENTS",
+   "module": "appointments",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.APPOINTMENTS:index-2",
+   "featureId": "CLN.APPOINTMENTS",
+   "module": "appointments",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.FRONT-DESK:board",
+   "featureId": "CLN.FRONT-DESK",
+   "module": "appointments",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.FRONT-DESK:cash-drawer",
+   "featureId": "CLN.FRONT-DESK",
+   "module": "appointments",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.FRONT-DESK:installments",
+   "featureId": "CLN.FRONT-DESK",
+   "module": "appointments",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.FRONT-DESK:claims",
+   "featureId": "CLN.FRONT-DESK",
+   "module": "appointments",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.MESSAGING:ai-receptionist",
+   "featureId": "CLN.MESSAGING",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.FRONT-DESK:agency-requests",
+   "featureId": "CLN.FRONT-DESK",
+   "module": "appointments",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.FRONT-DESK:waiting-room",
+   "featureId": "CLN.FRONT-DESK",
+   "module": "appointments",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.OPERATIONS:index",
+   "featureId": "CLN.OPERATIONS",
+   "module": "operations",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.CLINICS:index",
+   "featureId": "CLN.CLINICS",
+   "module": "clinics",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.CLINICS:index-2",
+   "featureId": "CLN.CLINICS",
+   "module": "clinics",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.CLINICS:profile",
+   "featureId": "CLN.CLINICS",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.KIORLY:index",
+   "featureId": "CLN.KIORLY",
+   "module": "clinics",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.KIORLY:connect",
+   "featureId": "CLN.KIORLY",
+   "module": "clinics",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.KIORLY:growth",
+   "featureId": "CLN.KIORLY",
+   "module": "clinics",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.KIORLY:index-2",
+   "featureId": "CLN.KIORLY",
+   "module": "clinics",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.KIORLY:connect-2",
+   "featureId": "CLN.KIORLY",
+   "module": "clinics",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.KIORLY:growth-2",
+   "featureId": "CLN.KIORLY",
+   "module": "clinics",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.PLAN:index",
+   "featureId": "CLN.PLAN",
+   "module": "admin",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.KIORLY-COMMISSIONS:index",
+   "featureId": "CLN.KIORLY-COMMISSIONS",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.KIORLY-COMMISSIONS:index-2",
+   "featureId": "CLN.KIORLY-COMMISSIONS",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.PAY:index-2",
+   "featureId": "CLN.PAY",
+   "module": "revenue",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.CREDIT:index",
+   "featureId": "CLN.CREDIT",
+   "module": "admin",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.PROMOTIONS:index",
+   "featureId": "CLN.PROMOTIONS",
+   "module": "admin",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.EXPENSES:index",
+   "featureId": "CLN.EXPENSES",
+   "module": "expenses",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.REVENUE:index",
+   "featureId": "CLN.REVENUE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.CLINIC-REVENUE:index",
+   "featureId": "CLN.CLINIC-REVENUE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.DOCTOR-REVENUE:index",
+   "featureId": "CLN.DOCTOR-REVENUE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.PROFILE:index",
+   "featureId": "CLN.PROFILE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.PROFILE:availability",
+   "featureId": "CLN.PROFILE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.HOME-VISITS:today",
+   "featureId": "CLN.HOME-VISITS",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.NURSE:care-plans",
+   "featureId": "CLN.NURSE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.NURSE:care-plans-2",
+   "featureId": "CLN.NURSE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.NURSE:visits",
+   "featureId": "CLN.NURSE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.NURSE:mar",
+   "featureId": "CLN.NURSE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.NURSE:mar-2",
+   "featureId": "CLN.NURSE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.NURSE:services",
+   "featureId": "CLN.NURSE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.NURSE:dispatch",
+   "featureId": "CLN.NURSE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.NURSE:operations",
+   "featureId": "CLN.NURSE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.NURSE:shifts",
+   "featureId": "CLN.NURSE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.NURSE:safety",
+   "featureId": "CLN.NURSE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.NURSE:inbox",
+   "featureId": "CLN.NURSE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.NURSE:family",
+   "featureId": "CLN.NURSE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.NURSE:reports",
+   "featureId": "CLN.NURSE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.NURSE:onboarding",
+   "featureId": "CLN.NURSE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.NURSE:lab",
+   "featureId": "CLN.NURSE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.NURSE:lab-2",
+   "featureId": "CLN.NURSE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.NURSE:incidents",
+   "featureId": "CLN.NURSE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.NURSE:wounds",
+   "featureId": "CLN.NURSE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.NURSE:shift-offers",
+   "featureId": "CLN.NURSE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.NURSE:checklists",
+   "featureId": "CLN.NURSE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.NURSE:wounds-2",
+   "featureId": "CLN.NURSE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.PHYSIO:index",
+   "featureId": "CLN.PHYSIO",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.PHYSIO:exercises",
+   "featureId": "CLN.PHYSIO",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.PHYSIO:groups",
+   "featureId": "CLN.PHYSIO",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.QUALITY:feedback",
+   "featureId": "CLN.QUALITY",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.QUALITY:licences",
+   "featureId": "CLN.QUALITY",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.QUALITY:data-requests",
+   "featureId": "CLN.QUALITY",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.QUALITY:insurance",
+   "featureId": "CLN.QUALITY",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.QUALITY:forms",
+   "featureId": "CLN.QUALITY",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.QUALITY:fill",
+   "featureId": "CLN.QUALITY",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.SETTINGS:opening-hours",
+   "featureId": "CLN.SETTINGS",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.SETTINGS:operating",
+   "featureId": "CLN.SETTINGS",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.ORGANIZATION:enterprise",
+   "featureId": "CLN.ORGANIZATION",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.QUALITY:insurance-plans",
+   "featureId": "CLN.QUALITY",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.QUALITY:retention",
+   "featureId": "CLN.QUALITY",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.PHYSIO:letter",
+   "featureId": "CLN.PHYSIO",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.PRIVACY:index",
+   "featureId": "CLN.PRIVACY",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.PROFILE:verification",
+   "featureId": "CLN.PROFILE",
+   "module": "profile",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.HR:index",
+   "featureId": "CLN.HR",
+   "module": "hr",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.HR:employees",
+   "featureId": "CLN.HR",
+   "module": "hr",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.HR:profile",
+   "featureId": "CLN.HR",
+   "module": "hr",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.REPORTS:index",
+   "featureId": "CLN.REPORTS",
+   "module": "reports",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.REPORTS:ar-aging",
+   "featureId": "CLN.REPORTS",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.REPORTS:branch-pl",
+   "featureId": "CLN.REPORTS",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.CUSTOMER-SUPPORT:index",
+   "featureId": "CLN.CUSTOMER-SUPPORT",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.PLATFORM:index",
+   "featureId": "CLN.PLATFORM",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.MARKETS:index",
+   "featureId": "CLN.MARKETS",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.ORGANIZATIONS:index",
+   "featureId": "CLN.ORGANIZATIONS",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.ORGANIZATIONS:index-2",
+   "featureId": "CLN.ORGANIZATIONS",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.USERS:index",
+   "featureId": "CLN.USERS",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.CLINICS:index-3",
+   "featureId": "CLN.CLINICS",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.INSIGHTS:index",
+   "featureId": "CLN.INSIGHTS",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.DRUG-DATASETS:index",
+   "featureId": "CLN.DRUG-DATASETS",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.PLANS:index",
+   "featureId": "CLN.PLANS",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.SUBSCRIPTIONS:index",
+   "featureId": "CLN.SUBSCRIPTIONS",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.KIORLY-RATES:index",
+   "featureId": "CLN.KIORLY-RATES",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.KIORLY-RATES:index-2",
+   "featureId": "CLN.KIORLY-RATES",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.VERIFICATIONS:index",
+   "featureId": "CLN.VERIFICATIONS",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.DISPUTES:index",
+   "featureId": "CLN.DISPUTES",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.ADMIN:index",
+   "featureId": "CLN.ADMIN",
+   "module": "admin",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.GUIDE:index",
+   "featureId": "CLN.GUIDE",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.HELP:index",
+   "featureId": "CLN.HELP",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  },
+  {
+   "taskId": "CLN.ROOT:index-2",
+   "featureId": "CLN.ROOT",
+   "module": "Other",
+   "status": "AVAILABLE",
+   "devices": [
+    "web"
+   ]
+  }
+ ]
+}
