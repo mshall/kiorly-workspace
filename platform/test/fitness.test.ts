@@ -73,6 +73,8 @@ const ALLOWED_CROSS_PACKAGES = [
   /^@kiorex\/erx-core(\/|$)/, /^@kiorly\/erx-core(\/|$)/,
   /^@kiorex\/engines$/, /^@kiorly\/engines$/,
   /^@kiorly\/vertical-framework$/, /^@kior(ex|ly)\/health-twin(\/|$)/, /^@kiorly\/mobile-foundation$/,
+  // shared backend platform package (kiorly-backend-components, 20 Dec 2026 founder rule): consumed by pinned version, subpaths /core /pay /comms /identity /test-kit
+  /^@kiorly\/platform(\/|$)/, /^@kiorex\/platform(\/|$)/,
 ];
 test("R2: cross-product package imports are limited to published contract and kernel packages", { skip }, () => {
   const own: Record<string, RegExp> = { "kiorly-radiology": /^@kiorly\/(radiology|vertical-framework|edge-gateway|interop-fhir)/, "kiorly-dental": /^@kiorly\/(dental|vertical-framework)/ };
