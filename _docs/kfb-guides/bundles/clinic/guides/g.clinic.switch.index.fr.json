@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "guideId": "g.clinic.switch.index",
+ "taskId": "CLN.SWITCH:index",
+ "featureId": "CLN.SWITCH",
+ "product": "clinic",
+ "locale": "fr",
+ "devices": [
+  "web"
+ ],
+ "reviewStatus": "MACHINE_DRAFT",
+ "outcome": {
+  "title": "Ouvrir le hub de migration Kiorly Switch",
+  "purpose": "À utiliser lorsque votre clinique souhaite passer d’un autre système à Kiorly.",
+  "who": "Propriétaire ou administrateur de la clinique.",
+  "canDo": [
+   "Ouvrir le hub de migration",
+   "Démarrer une migration"
+  ],
+  "expectedResult": "Le hub de migration Kiorly Switch s’ouvre pour votre clinique."
+ },
+ "start": {
+  "breadcrumb": [
+   "Switch"
+  ],
+  "openShortcut": {
+   "deepLink": "/switch",
+   "requires": "perm:authenticated"
+  },
+  "mobileAlternative": "Ouvrez la même page dans le navigateur d’un téléphone.",
+  "desktopOnlyHandoff": "Ouvrez le hub de migration depuis un navigateur d’ordinateur."
+ },
+ "prerequisites": [
+  {
+   "id": "pc-account",
+   "text": "Le compte de votre clinique est actif.",
+   "unmetState": "Connectez-vous d’abord à l’espace de travail de votre clinique."
+  }
+ ],
+ "steps": [
+  {
+   "stepId": "s01",
+   "action": "Ouvrez la page Switch depuis l’espace de travail de votre clinique.",
+   "exactLabel": "Switch",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.switch.index.s01.web.fr.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "Le hub de migration Kiorly Switch s’ouvre.",
+   "recognise": "Vous voyez le hub de migration avec les migrations de votre clinique."
+  },
+  {
+   "stepId": "s02",
+   "action": "Suivez les étapes de migration affichées pour votre clinique.",
+   "exactLabel": "Continuer",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.switch.index.s02.web.fr.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "Votre migration progresse.",
+   "recognise": "Le hub affiche l’étape suivante de votre migration."
+  }
+ ],
+ "branches": [],
+ "confirmation": {
+  "text": "Le hub de migration affiche l’état actuel de votre migration.",
+  "verifyAt": {
+   "breadcrumb": [
+    "Switch"
+   ]
+  }
+ },
+ "recovery": {
+  "actions": [
+   {
+    "kind": "escalate",
+    "text": "Contactez le support Kiorly si vous ne pouvez pas démarrer une migration.",
+    "escalateTo": "Support Kiorly"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "errorId": "e-not-eligible",
+   "whatYouSee": "Cette clinique ne peut pas encore démarrer une migration",
+   "likelyReason": "La clinique n’est pas éligible à la migration.",
+   "safeNextStep": "Contactez le support Kiorly pour vérifier l’éligibilité."
+  }
+ ],
+ "closing": {
+  "related": [],
+  "faq": [],
+  "accessibilityAlternative": "Utilisez Tab pour passer d’un contrôle à l’autre et Entrée pour l’activer.",
+  "lastVerifiedVersion": "1.0.0",
+  "feedback": {
+   "enabled": true,
+   "channelKey": "guides.feedback"
+  }
+ }
+}
