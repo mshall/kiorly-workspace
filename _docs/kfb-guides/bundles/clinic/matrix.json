@@ -255,7 +255,7 @@
    "riskTier": "low",
    "guideId": "g.clinic.switch.index",
    "stepId": "s01",
-   "deepLink": "/",
+   "deepLink": "/switch",
    "screenshotIds": [],
    "contentOwner": "team:clinic-docs",
    "sourceVersion": {
@@ -270,7 +270,7 @@
     "result": "NOT_RUN",
     "evidenceLabel": "UNVERIFIED"
    },
-   "status": "PLANNED_PRIVATE"
+   "status": "AVAILABLE"
   },
   {
    "rowId": "CLN.MIGRATION:index|web|en",
