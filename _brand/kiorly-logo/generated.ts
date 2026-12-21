@@ -270,6 +270,18 @@ export const REGISTRY = {
       "accentSoft": {
         "light": "#E6F0F6",
         "dark": "#173249"
+      },
+      "accentSolid": {
+        "light": "#0369A1",
+        "dark": "#38BDF8"
+      },
+      "accentHover": {
+        "light": "#005A8C",
+        "dark": "#65CCFF"
+      },
+      "onAccent": {
+        "light": "#FFFFFF",
+        "dark": "#101322"
       }
     },
     "business": {
@@ -289,6 +301,18 @@ export const REGISTRY = {
       "accentSoft": {
         "light": "#E6F0F6",
         "dark": "#173249"
+      },
+      "accentSolid": {
+        "light": "#0369A1",
+        "dark": "#38BDF8"
+      },
+      "accentHover": {
+        "light": "#005A8C",
+        "dark": "#65CCFF"
+      },
+      "onAccent": {
+        "light": "#FFFFFF",
+        "dark": "#101322"
       }
     },
     "clinic": {
@@ -302,12 +326,24 @@ export const REGISTRY = {
         "dark": "#2DD4BF"
       },
       "accentText": {
-        "light": "#0B7F75",
+        "light": "#007A70",
         "dark": "#2DD4BF"
       },
       "accentSoft": {
         "light": "#E7F4F3",
         "dark": "#15363E"
+      },
+      "accentSolid": {
+        "light": "#0D9488",
+        "dark": "#2DD4BF"
+      },
+      "accentHover": {
+        "light": "#2CA497",
+        "dark": "#47E5CF"
+      },
+      "onAccent": {
+        "light": "#111827",
+        "dark": "#101322"
       }
     },
     "pharmacy": {
@@ -321,12 +357,24 @@ export const REGISTRY = {
         "dark": "#4ADE80"
       },
       "accentText": {
-        "light": "#15803D",
+        "light": "#0D7C3A",
         "dark": "#4ADE80"
       },
       "accentSoft": {
         "light": "#E8F2EC",
         "dark": "#1A3833"
+      },
+      "accentSolid": {
+        "light": "#15803D",
+        "dark": "#4ADE80"
+      },
+      "accentHover": {
+        "light": "#007031",
+        "dark": "#5EEF90"
+      },
+      "onAccent": {
+        "light": "#FFFFFF",
+        "dark": "#101322"
       }
     },
     "laboratory": {
@@ -346,6 +394,18 @@ export const REGISTRY = {
       "accentSoft": {
         "light": "#F2EBFD",
         "dark": "#2B2949"
+      },
+      "accentSolid": {
+        "light": "#7C3AED",
+        "dark": "#A78BFA"
+      },
+      "accentHover": {
+        "light": "#6F24DB",
+        "dark": "#B59FFF"
+      },
+      "onAccent": {
+        "light": "#FFFFFF",
+        "dark": "#101322"
       }
     },
     "radiology": {
@@ -365,6 +425,18 @@ export const REGISTRY = {
       "accentSoft": {
         "light": "#E6F0F6",
         "dark": "#173249"
+      },
+      "accentSolid": {
+        "light": "#0369A1",
+        "dark": "#38BDF8"
+      },
+      "accentHover": {
+        "light": "#005A8C",
+        "dark": "#65CCFF"
+      },
+      "onAccent": {
+        "light": "#FFFFFF",
+        "dark": "#101322"
       }
     },
     "dental": {
@@ -378,12 +450,24 @@ export const REGISTRY = {
         "dark": "#22D3EE"
       },
       "accentText": {
-        "light": "#077D99",
+        "light": "#007692",
         "dark": "#22D3EE"
       },
       "accentSoft": {
         "light": "#E6F4F7",
         "dark": "#133647"
+      },
+      "accentSolid": {
+        "light": "#0891B2",
+        "dark": "#22D3EE"
+      },
+      "accentHover": {
+        "light": "#2AA1C2",
+        "dark": "#40E4FF"
+      },
+      "onAccent": {
+        "light": "#111827",
+        "dark": "#101322"
       }
     },
     "nurse": {
@@ -397,12 +481,24 @@ export const REGISTRY = {
         "dark": "#F472B6"
       },
       "accentText": {
-        "light": "#D72675",
+        "light": "#CD106C",
         "dark": "#F472B6"
       },
       "accentSoft": {
         "light": "#FBE9F1",
         "dark": "#39243D"
+      },
+      "accentSolid": {
+        "light": "#DA2676",
+        "dark": "#F472B6"
+      },
+      "accentHover": {
+        "light": "#C80168",
+        "dark": "#FF88C4"
+      },
+      "onAccent": {
+        "light": "#FFFFFF",
+        "dark": "#101322"
       }
     },
     "surgical": {
@@ -422,6 +518,18 @@ export const REGISTRY = {
       "accentSoft": {
         "light": "#ECEBFA",
         "dark": "#2B3049"
+      },
+      "accentSolid": {
+        "light": "#4338CA",
+        "dark": "#A5B4FC"
+      },
+      "accentHover": {
+        "light": "#3825B9",
+        "dark": "#B9C6FF"
+      },
+      "onAccent": {
+        "light": "#FFFFFF",
+        "dark": "#101322"
       }
     },
     "medical-travel": {
@@ -435,12 +543,24 @@ export const REGISTRY = {
         "dark": "#7DD3FC"
       },
       "accentText": {
-        "light": "#0279B7",
+        "light": "#0072AD",
         "dark": "#7DD3FC"
       },
       "accentSoft": {
         "light": "#E6F3F9",
         "dark": "#243649"
+      },
+      "accentSolid": {
+        "light": "#007BBB",
+        "dark": "#7DD3FC"
+      },
+      "accentHover": {
+        "light": "#006CA5",
+        "dark": "#A4E1FF"
+      },
+      "onAccent": {
+        "light": "#FFFFFF",
+        "dark": "#101322"
       }
     }
   }
