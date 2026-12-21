@@ -6840,7 +6840,7 @@
     "result": "NOT_RUN",
     "evidenceLabel": "UNVERIFIED"
    },
-   "status": "PLANNED_PRIVATE"
+   "status": "AVAILABLE"
   },
   {
    "rowId": "CLN.LOGIN:index|web|fr",
@@ -6885,7 +6885,7 @@
     "result": "NOT_RUN",
     "evidenceLabel": "UNVERIFIED"
    },
-   "status": "PLANNED_PRIVATE"
+   "status": "AVAILABLE"
   },
   {
    "rowId": "CLN.LOGIN:index|web|es",
@@ -6930,7 +6930,7 @@
     "result": "NOT_RUN",
     "evidenceLabel": "UNVERIFIED"
    },
-   "status": "PLANNED_PRIVATE"
+   "status": "AVAILABLE"
   },
   {
    "rowId": "CLN.AUTH:callback|web|ar",
