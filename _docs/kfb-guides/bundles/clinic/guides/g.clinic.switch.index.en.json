@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "guideId": "g.clinic.switch.index",
+ "taskId": "CLN.SWITCH:index",
+ "featureId": "CLN.SWITCH",
+ "product": "clinic",
+ "locale": "en",
+ "devices": [
+  "web"
+ ],
+ "reviewStatus": "MACHINE_DRAFT",
+ "outcome": {
+  "title": "Open the Kiorly Switch migration hub",
+  "purpose": "Use this when your clinic wants to move from another system to Kiorly.",
+  "who": "Clinic owner or admin.",
+  "canDo": [
+   "Open the migration hub",
+   "Start a migration job"
+  ],
+  "expectedResult": "The Kiorly Switch migration hub opens for your clinic."
+ },
+ "start": {
+  "breadcrumb": [
+   "Switch"
+  ],
+  "openShortcut": {
+   "deepLink": "/switch",
+   "requires": "perm:authenticated"
+  },
+  "mobileAlternative": "Open the same page in the browser on a phone.",
+  "desktopOnlyHandoff": "Open the migration hub from a desktop browser."
+ },
+ "prerequisites": [
+  {
+   "id": "pc-account",
+   "text": "Your clinic account is active.",
+   "unmetState": "Sign in to your clinic workspace first."
+  }
+ ],
+ "steps": [
+  {
+   "stepId": "s01",
+   "action": "Open the Switch page from your clinic workspace.",
+   "exactLabel": "Switch",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.switch.index.s01.web.en.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "The Kiorly Switch migration hub opens.",
+   "recognise": "You see the migration hub with your clinic migration jobs."
+  },
+  {
+   "stepId": "s02",
+   "action": "Follow the migration steps shown for your clinic.",
+   "exactLabel": "Continue",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.switch.index.s02.web.en.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "Your migration job advances.",
+   "recognise": "The hub shows the next step of your migration."
+  }
+ ],
+ "branches": [],
+ "confirmation": {
+  "text": "The migration hub shows the current status of your migration job.",
+  "verifyAt": {
+   "breadcrumb": [
+    "Switch"
+   ]
+  }
+ },
+ "recovery": {
+  "actions": [
+   {
+    "kind": "escalate",
+    "text": "Contact Kiorly support if you cannot start a migration.",
+    "escalateTo": "Kiorly support"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "errorId": "e-not-eligible",
+   "whatYouSee": "This clinic cannot start a migration yet",
+   "likelyReason": "The clinic is not eligible for migration.",
+   "safeNextStep": "Contact Kiorly support to check eligibility."
+  }
+ ],
+ "closing": {
+  "related": [],
+  "faq": [],
+  "accessibilityAlternative": "Use Tab to move between controls and Enter to activate.",
+  "lastVerifiedVersion": "1.0.0",
+  "feedback": {
+   "enabled": true,
+   "channelKey": "guides.feedback"
+  }
+ }
+}
