@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "guideId": "g.clinic.legal.index",
+ "taskId": "CLN.LEGAL:index",
+ "featureId": "CLN.LEGAL",
+ "product": "clinic",
+ "locale": "en",
+ "devices": [
+  "web"
+ ],
+ "reviewStatus": "MACHINE_DRAFT",
+ "outcome": {
+  "title": "Read the Kiorly Clinic legal pages",
+  "purpose": "Use this when you need the terms, privacy or data-processing information for Kiorly Clinic.",
+  "who": "Clinic staff reviewing legal information.",
+  "canDo": [
+   "Open the legal pages",
+   "Review the terms and privacy information"
+  ],
+  "expectedResult": "You see the legal pages for Kiorly Clinic."
+ },
+ "start": {
+  "breadcrumb": [
+   "Legal"
+  ],
+  "openShortcut": {
+   "deepLink": "/legal",
+   "requires": "perm:authenticated"
+  },
+  "mobileAlternative": "Open the same page in the browser on a phone.",
+  "desktopOnlyHandoff": "Read the legal pages from a desktop browser."
+ },
+ "prerequisites": [
+  {
+   "id": "pc-account",
+   "text": "You have a Kiorly account.",
+   "unmetState": "Ask your clinic admin for access."
+  }
+ ],
+ "steps": [
+  {
+   "stepId": "s01",
+   "action": "Open the Legal page from the clinic workspace.",
+   "exactLabel": "Legal",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.legal.index.s01.web.en.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "The legal pages open.",
+   "recognise": "You see the terms and privacy sections."
+  },
+  {
+   "stepId": "s02",
+   "action": "Choose the section you need and read it.",
+   "exactLabel": "Privacy",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.legal.index.s02.web.en.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "The chosen legal section is shown.",
+   "recognise": "You see the text of the section you chose."
+  }
+ ],
+ "branches": [],
+ "confirmation": {
+  "text": "The legal pages show the current terms and privacy information.",
+  "verifyAt": {
+   "breadcrumb": [
+    "Legal"
+   ]
+  }
+ },
+ "recovery": {
+  "actions": [
+   {
+    "kind": "escalate",
+    "text": "Contact Kiorly support if you have a question about the legal pages.",
+    "escalateTo": "Kiorly support"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "errorId": "e-not-available",
+   "whatYouSee": "The legal pages are not available right now",
+   "likelyReason": "The page could not be loaded.",
+   "safeNextStep": "Try again later."
+  }
+ ],
+ "closing": {
+  "related": [],
+  "faq": [],
+  "accessibilityAlternative": "Use Tab to move between links and Enter to open a section.",
+  "lastVerifiedVersion": "1.0.0",
+  "feedback": {
+   "enabled": true,
+   "channelKey": "guides.feedback"
+  }
+ }
+}
