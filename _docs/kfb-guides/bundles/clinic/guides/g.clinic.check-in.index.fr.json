@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 1,
+ "guideId": "g.clinic.check-in.index",
+ "taskId": "CLN.CHECK-IN:index",
+ "featureId": "CLN.CHECK-IN",
+ "product": "clinic",
+ "locale": "fr",
+ "devices": [
+  "web"
+ ],
+ "reviewStatus": "MACHINE_DRAFT",
+ "outcome": {
+  "title": "Ouvrir la page d’enregistrement avant votre arrivée",
+  "purpose": "À utiliser lorsque votre clinique vous a envoyé un lien d’enregistrement et que vous souhaitez confirmer les détails de votre visite avant votre arrivée.",
+  "who": "Patients ayant reçu un lien d’enregistrement de leur clinique.",
+  "canDo": [
+   "Ouvrir la page d’enregistrement depuis le lien de votre clinique",
+   "Confirmer que votre nom et votre numéro de téléphone sont corrects"
+  ],
+  "expectedResult": "Vous voyez les détails de votre visite sur la page d’enregistrement et vos informations sont confirmées."
+ },
+ "start": {
+  "breadcrumb": [
+   "Enregistrement avant votre arrivée"
+  ],
+  "openShortcut": {
+   "deepLink": "/check-in",
+   "requires": "flag:clinic.prearrival_checkin"
+  },
+  "mobileAlternative": "Ouvrez le même lien d’enregistrement dans le navigateur de votre téléphone.",
+  "desktopOnlyHandoff": "Ouvrez le lien d’enregistrement dans un navigateur d’ordinateur si vous ne pouvez pas l’utiliser sur votre téléphone."
+ },
+ "prerequisites": [
+  {
+   "id": "pc-link",
+   "text": "Vous disposez du lien d’enregistrement envoyé par votre clinique.",
+   "unmetState": "Demandez à votre clinique d’enregistrer votre arrivée à l’accueil le jour de votre visite."
+  },
+  {
+   "id": "pc-enabled",
+   "text": "Votre clinique a activé l’enregistrement avant votre arrivée.",
+   "unmetState": "Si le lien n’est pas valide, présentez-vous à l’accueil de la clinique pour enregistrer votre arrivée."
+  }
+ ],
+ "steps": [
+  {
+   "stepId": "s01",
+   "action": "Ouvrez le lien d’enregistrement envoyé par votre clinique.",
+   "exactLabel": "Enregistrement avant votre arrivée",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.check-in.index.s01.web.fr.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "La page d’enregistrement s’ouvre.",
+   "recognise": "Vous voyez votre prénom, l’heure de votre visite et les options d’enregistrement."
+  },
+  {
+   "stepId": "s02",
+   "action": "Confirmez que votre nom et votre numéro de téléphone sont corrects.",
+   "exactLabel": "Mon nom et mon téléphone sont corrects",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.check-in.index.s02.web.fr.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "Vos informations sont confirmées pour votre visite.",
+   "recognise": "Le bouton affiche Informations confirmées."
+  }
+ ],
+ "branches": [],
+ "confirmation": {
+  "text": "La page d’enregistrement affiche les détails de votre visite et indique que vos informations sont confirmées.",
+  "verifyAt": {
+   "breadcrumb": [
+    "Enregistrement avant votre arrivée"
+   ]
+  }
+ },
+ "recovery": {
+  "actions": [
+   {
+    "kind": "escalate",
+    "text": "Contactez votre clinique si le lien d’enregistrement ne s’ouvre pas ou si vous devez modifier votre visite.",
+    "escalateTo": "Accueil de la clinique"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "errorId": "e-link-invalid",
+   "whatYouSee": "Ce lien d’enregistrement n’est pas valide. La clinique peut enregistrer votre arrivée à l’accueil.",
+   "likelyReason": "Le lien est incomplet, a expiré ou la visite n’est plus réservée.",
+   "safeNextStep": "Demandez à la clinique d’enregistrer votre arrivée à l’accueil le jour de votre visite."
+  },
+  {
+   "errorId": "e-not-saved",
+   "whatYouSee": "L’enregistrement a échoué. Réessayez ou présentez-vous à l’accueil.",
+   "likelyReason": "La page n’a pas pu enregistrer votre confirmation.",
+   "safeNextStep": "Rechargez la page et réessayez. Si l’enregistrement échoue encore, présentez-vous à l’accueil."
+  }
+ ],
+ "closing": {
+  "related": [],
+  "faq": [],
+  "accessibilityAlternative": "Utilisez Tab pour passer d’une option d’enregistrement à l’autre et Entrée pour activer le bouton sélectionné.",
+  "lastVerifiedVersion": "1.0.0",
+  "feedback": {
+   "enabled": true,
+   "channelKey": "guides.feedback"
+  }
+ }
+}

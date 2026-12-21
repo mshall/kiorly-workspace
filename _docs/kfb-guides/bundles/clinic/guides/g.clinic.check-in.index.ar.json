@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 1,
+ "guideId": "g.clinic.check-in.index",
+ "taskId": "CLN.CHECK-IN:index",
+ "featureId": "CLN.CHECK-IN",
+ "product": "clinic",
+ "locale": "ar",
+ "devices": [
+  "web"
+ ],
+ "reviewStatus": "MACHINE_DRAFT",
+ "outcome": {
+  "title": "افتح صفحة تسجيل الوصول قبل الحضور في Kiorly Clinic",
+  "purpose": "استخدم هذا عندما ترسل إليك عيادتك رابط تسجيل الوصول وتريد تأكيد بيانات زيارتك قبل الحضور.",
+  "who": "المرضى الذين تلقّوا رابط تسجيل الوصول من عيادتهم.",
+  "canDo": [
+   "افتح صفحة تسجيل الوصول من رابط عيادتك",
+   "أكّد أن اسمك ورقم هاتفك صحيحان"
+  ],
+  "expectedResult": "ترى بيانات زيارتك في صفحة تسجيل الوصول ويتم تأكيد بياناتك."
+ },
+ "start": {
+  "breadcrumb": [
+   "تسجيل الوصول قبل الحضور"
+  ],
+  "openShortcut": {
+   "deepLink": "/check-in",
+   "requires": "flag:clinic.prearrival_checkin"
+  },
+  "mobileAlternative": "افتح رابط تسجيل الوصول نفسه في متصفح هاتفك.",
+  "desktopOnlyHandoff": "افتح رابط تسجيل الوصول من متصفح سطح المكتب إذا تعذّر استخدامه على هاتفك."
+ },
+ "prerequisites": [
+  {
+   "id": "pc-link",
+   "text": "لديك رابط تسجيل الوصول الذي أرسلته إليك عيادتك.",
+   "unmetState": "اطلب من عيادتك تسجيل وصولك عند الاستقبال عند حضورت."
+  },
+  {
+   "id": "pc-enabled",
+   "text": "خدمة تسجيل الوصول قبل الحضور مفعّلة لدى عيادتك.",
+   "unmetState": "إذا ظهر أن الرابط غير صالح، سجّل وصولك عند استقبال العيادة."
+  }
+ ],
+ "steps": [
+  {
+   "stepId": "s01",
+   "action": "افتح رابط تسجيل الوصول الذي أرسلته إليك عيادتك.",
+   "exactLabel": "تسجيل الوصول قبل الحضور",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.check-in.index.s01.web.ar.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "تُفتح صفحة تسجيل الوصول.",
+   "recognise": "ترى اسمك الأول ووقت زيارتك وخيارات تسجيل الوصول."
+  },
+  {
+   "stepId": "s02",
+   "action": "أكّد أن اسمك ورقم هاتفك صحيحان.",
+   "exactLabel": "اسمي وهاتفي صحيحان",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.check-in.index.s02.web.ar.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "يتم تأكيد بياناتك لزيارتك.",
+   "recognise": "يعرض الزر «تم تأكيد البيانات»."
+  }
+ ],
+ "branches": [],
+ "confirmation": {
+  "text": "تعرض صفحة تسجيل الوصول بيانات زيارتك وتظهر أن بياناتك مؤكدة.",
+  "verifyAt": {
+   "breadcrumb": [
+    "تسجيل الوصول قبل الحضور"
+   ]
+  }
+ },
+ "recovery": {
+  "actions": [
+   {
+    "kind": "escalate",
+    "text": "تواصل مع عيادتك إذا لم يُفتح رابط تسجيل الوصول أو إذا احتجت إلى تغيير زيارتك.",
+    "escalateTo": "استقبال العيادة"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "errorId": "e-link-invalid",
+   "whatYouSee": "رابط تسجيل الوصول غير صالح. يمكن للعيادة تسجيلك عند الاستقبال.",
+   "likelyReason": "الرابط غير مكتمل أو انتهت صلاحيته أو لم تعد الزيارة محجوزة.",
+   "safeNextStep": "اطلب من العيادة تسجيل وصولك عند الاستقبال عند حضورك."
+  },
+  {
+   "errorId": "e-not-saved",
+   "whatYouSee": "تعذّر الحفظ. أعد المحاولة، أو سجّل وصولك عند الاستقبال.",
+   "likelyReason": "تعذّر على الصفحة حفظ تأكيدك.",
+   "safeNextStep": "أعد تحميل الصفحة وحاول مرة أخرى. إذا لم يتم الحفظ، سجّل وصولك عند الاستقبال."
+  }
+ ],
+ "closing": {
+  "related": [],
+  "faq": [],
+  "accessibilityAlternative": "استخدم Tab للتنقل بين خيارات تسجيل الوصول وEnter لتنشيط الزر المحدد.",
+  "lastVerifiedVersion": "1.0.0",
+  "feedback": {
+   "enabled": true,
+   "channelKey": "guides.feedback"
+  }
+ }
+}

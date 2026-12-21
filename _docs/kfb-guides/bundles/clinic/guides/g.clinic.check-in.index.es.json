@@ -1,0 +1,123 @@
+{
+ "schemaVersion": 1,
+ "guideId": "g.clinic.check-in.index",
+ "taskId": "CLN.CHECK-IN:index",
+ "featureId": "CLN.CHECK-IN",
+ "product": "clinic",
+ "locale": "es",
+ "devices": [
+  "web"
+ ],
+ "reviewStatus": "MACHINE_DRAFT",
+ "outcome": {
+  "title": "Abrir la página de registro antes de su llegada",
+  "purpose": "Úselo cuando su clínica le haya enviado un enlace de registro y quiera confirmar los datos de su visita antes de llegar.",
+  "who": "Pacientes que recibieron un enlace de registro de su clínica.",
+  "canDo": [
+   "Abrir la página de registro desde el enlace de su clínica",
+   "Confirmar que su nombre y su número de teléfono son correctos"
+  ],
+  "expectedResult": "Ve los datos de su visita en la página de registro y sus datos quedan confirmados."
+ },
+ "start": {
+  "breadcrumb": [
+   "Regístrese antes de llegar"
+  ],
+  "openShortcut": {
+   "deepLink": "/check-in",
+   "requires": "flag:clinic.prearrival_checkin"
+  },
+  "mobileAlternative": "Abra el mismo enlace de registro en el navegador de su teléfono.",
+  "desktopOnlyHandoff": "Abra el enlace de registro en un navegador de escritorio si no puede usarlo en su teléfono."
+ },
+ "prerequisites": [
+  {
+   "id": "pc-link",
+   "text": "Tiene el enlace de registro que le envió su clínica.",
+   "unmetState": "Pida a su clínica que registre su llegada en la recepción cuando llegue."
+  },
+  {
+   "id": "pc-enabled",
+   "text": "Su clínica tiene activado el registro antes de llegar.",
+   "unmetState": "Si el enlace no es válido, registre su llegada en la recepción de la clínica."
+  }
+ ],
+ "steps": [
+  {
+   "stepId": "s01",
+   "action": "Abra el enlace de registro que le envió su clínica.",
+   "exactLabel": "Regístrese antes de llegar",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.check-in.index.s01.web.es.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "Se abre la página de registro.",
+   "recognise": "Ve su nombre, la hora de su visita y las opciones de registro."
+  },
+  {
+   "stepId": "s02",
+   "action": "Confirme que su nombre y su número de teléfono son correctos.",
+   "exactLabel": "Mi nombre y mi teléfono son correctos",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.check-in.index.s02.web.es.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "Sus datos quedan confirmados para su visita.",
+   "recognise": "El botón muestra Datos confirmados."
+  }
+ ],
+ "branches": [],
+ "confirmation": {
+  "text": "La página de registro muestra los datos de su visita e indica que sus datos están confirmados.",
+  "verifyAt": {
+   "breadcrumb": [
+    "Regístrese antes de llegar"
+   ]
+  }
+ },
+ "recovery": {
+  "actions": [
+   {
+    "kind": "escalate",
+    "text": "Contacte con su clínica si el enlace de registro no se abre o si necesita cambiar su visita.",
+    "escalateTo": "Recepción de la clínica"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "errorId": "e-link-invalid",
+   "whatYouSee": "Este enlace de registro no es válido. La clínica puede registrar su llegada en la recepción.",
+   "likelyReason": "El enlace está incompleto, ha caducado o la visita ya no está reservada.",
+   "safeNextStep": "Pida a la clínica que registre su llegada en la recepción cuando llegue."
+  },
+  {
+   "errorId": "e-not-saved",
+   "whatYouSee": "No se pudo guardar. Inténtelo de nuevo o regístrese en la recepción.",
+   "likelyReason": "La página no pudo guardar su confirmación.",
+   "safeNextStep": "Recargue la página e inténtelo de nuevo. Si no se guarda, registre su llegada en la recepción."
+  }
+ ],
+ "closing": {
+  "related": [],
+  "faq": [],
+  "accessibilityAlternative": "Use Tab para moverse entre las opciones de registro e Intro para activar el botón seleccionado.",
+  "lastVerifiedVersion": "1.0.0",
+  "feedback": {
+   "enabled": true,
+   "channelKey": "guides.feedback"
+  }
+ }
+}
