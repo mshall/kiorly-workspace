@@ -5,7 +5,7 @@
  "derivedFrom": [
   {
    "kind": "route-table",
-   "path": "Docs/guides/clinic/inventory/routes.json"
+   "path": "apps/web/src/app/router.tsx"
   }
  ],
  "tasks": [
