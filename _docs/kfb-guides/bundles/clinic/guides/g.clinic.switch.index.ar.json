@@ -44,7 +44,7 @@
    "exactLabel": "Switch",
    "imageRefs": [
     {
-     "screenshotId": "ss.clinic.switch.index.s01.web.ar.desktop",
+     "screenshotId": "ss.clinic.switch.index.s01.web.ar.desktop-rtl",
      "device": "web",
      "calloutIds": [
       1
@@ -61,7 +61,7 @@
    "exactLabel": "متابعة",
    "imageRefs": [
     {
-     "screenshotId": "ss.clinic.switch.index.s02.web.ar.desktop",
+     "screenshotId": "ss.clinic.switch.index.s02.web.ar.desktop-rtl",
      "device": "web",
      "calloutIds": [
       1

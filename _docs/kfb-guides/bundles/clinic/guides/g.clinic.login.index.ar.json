@@ -44,7 +44,7 @@
    "exactLabel": "تسجيل الدخول",
    "imageRefs": [
     {
-     "screenshotId": "ss.clinic.login.index.s01.web.ar.desktop",
+     "screenshotId": "ss.clinic.login.index.s01.web.ar.desktop-rtl",
      "device": "web",
      "calloutIds": [
       1
@@ -61,7 +61,7 @@
    "exactLabel": "تسجيل الدخول",
    "imageRefs": [
     {
-     "screenshotId": "ss.clinic.login.index.s02.web.ar.desktop",
+     "screenshotId": "ss.clinic.login.index.s02.web.ar.desktop-rtl",
      "device": "web",
      "calloutIds": [
       1
