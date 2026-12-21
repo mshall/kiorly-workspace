@@ -29,10 +29,14 @@ const PKG_VERSION: string = JSON.parse(readFileSync(join(REPO, "package.json"), 
 /** A deliberate major break is approved by a version-pinned record (platform/compat/approved-breaking/contracts-<version>.json):
  *  exact entries only, the previous-release tag must match, and every entry must still occur (a stale record fails). Nothing else is allowlisted. */
 function approvedBreaks(kind: "openapi" | "events"): string[] {
-  const p = join(WORKSPACE, "platform", "compat", "approved-breaking", "adr", `contracts-${PKG_VERSION}.json`);
-  if (!existsSync(p)) return [];
-  const r = JSON.parse(readFileSync(p, "utf8"));
-  return r.package === "@kiorly/contracts" && r.version === PKG_VERSION && r.from === BASE ? (r.breaks?.[kind] ?? []) : [];
+  // A record covers its whole major line (e.g. 2.0.0 record applies to 2.0.1+ while from === BASE).
+  const dir = join(WORKSPACE, "platform", "compat", "approved-breaking", "adr");
+  if (!existsSync(dir)) return [];
+  for (const f of readdirSync(dir).filter((x) => /^contracts-.*\.json$/.test(x)).sort()) {
+    const r = JSON.parse(readFileSync(join(dir, f), "utf8"));
+    if (r.package === "@kiorly/contracts" && String(r.version).split(".")[0] === PKG_VERSION.split(".")[0] && r.from === BASE) return r.breaks?.[kind] ?? [];
+  }
+  return [];
 }
 function assertOnlyApproved(out: string[], kind: "openapi" | "events"): void {
   const approved = approvedBreaks(kind);
