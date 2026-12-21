@@ -1,0 +1,26 @@
+{
+  "gate": "G11",
+  "title": "Event chaos: delayed, duplicated, reordered, replayed events; queue interruption",
+  "kind": "REAL_TEST",
+  "mockOnly": false,
+  "environment": "AWS TEST",
+  "buildId": "f5bd4484fa3e4761da26024d9cf83092040216bf",
+  "checkedAt": "2026-12-21T02:17:00Z",
+  "verdict": "BLOCKED",
+  "precondition": "outbox/inbox transport on TEST + a synthetic producer/consumer for one event type",
+  "measured": {
+    "OutboxEvent": { "total": 60, "SENT": 53, "DEAD": 7 },
+    "deadTypes": [ { "type": "kiorly.commission_rate", "count": 4, "attempts": 8, "lastError": "network: fetch failed" }, { "type": "kiorly.payout_recorded", "count": 3, "attempts": 8, "lastError": "Kiorly 404" } ],
+    "InboxEvent": 0,
+    "InboundEventInbox": { "database": "PLATFORM", "rows": 0, "cols": "id, orgId, consumer, eventId, eventType, state, attempts, nextAttemptAt, lastError, payloadEnc, createdAt, updatedAt" },
+    "PayWebhookInbox": 0,
+    "ChannelDeadLetter": 0
+  },
+  "blockers": [
+    "No synthetic producer/consumer for one event type exists on TEST — the precondition is unmet (I did not fabricate business events in a live-shaped inbox without a sanctioned consumer to observe dedupe).",
+    "The supported DLQ replay is OutboxService.replay(id) exposed at POST /api/v1/ops/outbox/:id/replay (ops.controller.ts:104) — OpsOnly + TOTP step-up (privileged login). Per the coordinator rule I did not bypass TOTP; DLQ recovery is BLOCKED waiting on a sanctioned ops session.",
+    "InboundEventInbox (dedupe by unique (consumer, eventId), upsert / P2002) is EMPTY and no consumer is registered on TEST for a synthetic event; the queue worker is kx-test-platform-jobs."
+  ],
+  "notExercised": ["delayed/duplicated/reordered/replayed events", "queue interruption + restart", "DLQ recovery", "0 lost work / 0 duplicate effects measurement"],
+  "notes": "G11 cannot be executed with the current TEST state without either (a) a sanctioned synthetic producer/consumer harness, or (b) a coordinator-approved plan for a TEST-DB-only synthetic inbox injection. Evidence recorded as BLOCKED; spec G11 stays BLOCKED."
+}
