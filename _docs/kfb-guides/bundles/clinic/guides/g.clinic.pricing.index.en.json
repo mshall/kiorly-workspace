@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "guideId": "g.clinic.pricing.index",
+ "taskId": "CLN.PRICING:index",
+ "featureId": "CLN.PRICING",
+ "product": "clinic",
+ "locale": "en",
+ "devices": [
+  "web"
+ ],
+ "reviewStatus": "MACHINE_DRAFT",
+ "outcome": {
+  "title": "Review Kiorly Clinic pricing",
+  "purpose": "Use this when you want to understand the Kiorly Clinic plans and pricing.",
+  "who": "Clinic owner or admin evaluating Kiorly.",
+  "canDo": [
+   "Open the pricing page",
+   "Review the plans"
+  ],
+  "expectedResult": "You see the Kiorly Clinic pricing plans."
+ },
+ "start": {
+  "breadcrumb": [
+   "Pricing"
+  ],
+  "openShortcut": {
+   "deepLink": "/pricing",
+   "requires": "perm:authenticated"
+  },
+  "mobileAlternative": "Open the same page in the browser on a phone.",
+  "desktopOnlyHandoff": "Review pricing from a desktop browser."
+ },
+ "prerequisites": [
+  {
+   "id": "pc-account",
+   "text": "You have a Kiorly account.",
+   "unmetState": "Contact Kiorly sales for a quote."
+  }
+ ],
+ "steps": [
+  {
+   "stepId": "s01",
+   "action": "Open the Pricing page from the top navigation.",
+   "exactLabel": "Pricing",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.pricing.index.s01.web.en.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "The pricing page opens.",
+   "recognise": "You see the available plans."
+  },
+  {
+   "stepId": "s02",
+   "action": "Compare the plans and choose the one that fits your clinic.",
+   "exactLabel": "Contact sales",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.pricing.index.s02.web.en.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "The sales contact form opens.",
+   "recognise": "You see the contact form."
+  }
+ ],
+ "branches": [],
+ "confirmation": {
+  "text": "You have reviewed the pricing plans for your clinic.",
+  "verifyAt": {
+   "breadcrumb": [
+    "Pricing"
+   ]
+  }
+ },
+ "recovery": {
+  "actions": [
+   {
+    "kind": "escalate",
+    "text": "Contact Kiorly support if you have a question about pricing.",
+    "escalateTo": "Kiorly support"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "errorId": "e-not-found",
+   "whatYouSee": "The pricing page is not available",
+   "likelyReason": "The page could not be loaded.",
+   "safeNextStep": "Try again later."
+  }
+ ],
+ "closing": {
+  "related": [],
+  "faq": [],
+  "accessibilityAlternative": "Use Tab to move between plans and Enter to open a plan.",
+  "lastVerifiedVersion": "1.0.0",
+  "feedback": {
+   "enabled": true,
+   "channelKey": "guides.feedback"
+  }
+ }
+}
