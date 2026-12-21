@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "guideId": "g.clinic.login.index",
+ "taskId": "CLN.LOGIN:index",
+ "featureId": "CLN.LOGIN",
+ "product": "clinic",
+ "locale": "fr",
+ "devices": [
+  "web"
+ ],
+ "reviewStatus": "MACHINE_DRAFT",
+ "outcome": {
+  "title": "Se connecter à Kiorly Clinic",
+  "purpose": "Utilisez ceci lorsque vous devez accéder à l’espace de travail de la clinique.",
+  "who": "Personnel de la clinique disposant d’un compte Kiorly.",
+  "canDo": [
+   "Saisir votre e-mail et votre mot de passe",
+   "Accéder à l’espace de travail de votre clinique"
+  ],
+  "expectedResult": "Vous arrivez sur la page d’accueil de votre clinique."
+ },
+ "start": {
+  "breadcrumb": [
+   "Se connecter"
+  ],
+  "openShortcut": {
+   "deepLink": "/login",
+   "requires": "perm:authenticated"
+  },
+  "mobileAlternative": "Ouvrez la même page dans le navigateur d’un téléphone.",
+  "desktopOnlyHandoff": "Connectez-vous depuis un navigateur d’ordinateur."
+ },
+ "prerequisites": [
+  {
+   "id": "pc-account",
+   "text": "Vous disposez d’un compte Kiorly Clinic.",
+   "unmetState": "Demandez l’accès à l’administrateur de votre clinique."
+  }
+ ],
+ "steps": [
+  {
+   "stepId": "s01",
+   "action": "Ouvrez la page de connexion de Kiorly Clinic.",
+   "exactLabel": "Se connecter",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.login.index.s01.web.fr.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "Le formulaire de connexion s’affiche.",
+   "recognise": "Vous voyez le formulaire avec les champs e-mail et mot de passe."
+  },
+  {
+   "stepId": "s02",
+   "action": "Saisissez votre e-mail et votre mot de passe, puis validez le formulaire.",
+   "exactLabel": "Se connecter",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.login.index.s02.web.fr.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "Vous êtes connecté.",
+   "recognise": "La page d’accueil de votre clinique s’ouvre."
+  }
+ ],
+ "branches": [],
+ "confirmation": {
+  "text": "La page d’accueil de votre clinique affiche votre nom.",
+  "verifyAt": {
+   "breadcrumb": [
+    "Home"
+   ]
+  }
+ },
+ "recovery": {
+  "actions": [
+   {
+    "kind": "escalate",
+    "text": "Contactez l’administrateur de votre clinique si vous ne pouvez pas vous connecter.",
+    "escalateTo": "Administrateur de la clinique"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "errorId": "e-invalid-credentials",
+   "whatYouSee": "L’e-mail ou le mot de passe est incorrect",
+   "likelyReason": "Une faute de frappe ou un ancien mot de passe.",
+   "safeNextStep": "Saisissez à nouveau vos identifiants ou réinitialisez votre mot de passe."
+  }
+ ],
+ "closing": {
+  "related": [],
+  "faq": [],
+  "accessibilityAlternative": "Utilisez Tab pour passer d’un champ à l’autre et Entrée pour valider.",
+  "lastVerifiedVersion": "1.0.0",
+  "feedback": {
+   "enabled": true,
+   "channelKey": "guides.feedback"
+  }
+ }
+}

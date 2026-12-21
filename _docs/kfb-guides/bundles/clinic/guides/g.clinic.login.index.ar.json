@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "guideId": "g.clinic.login.index",
+ "taskId": "CLN.LOGIN:index",
+ "featureId": "CLN.LOGIN",
+ "product": "clinic",
+ "locale": "ar",
+ "devices": [
+  "web"
+ ],
+ "reviewStatus": "MACHINE_DRAFT",
+ "outcome": {
+  "title": "تسجيل الدخول إلى Kiorly Clinic",
+  "purpose": "استخدم هذا عندما تحتاج إلى الوصول إلى مساحة عمل العيادة.",
+  "who": "موظفو العيادة الذين لديهم حساب Kiorly.",
+  "canDo": [
+   "أدخل بريدك الإلكتروني وكلمة المرور",
+   "انتقل إلى مساحة عمل عيادتك"
+  ],
+  "expectedResult": "تصل إلى الصفحة الرئيسية لعيادتك."
+ },
+ "start": {
+  "breadcrumb": [
+   "تسجيل الدخول"
+  ],
+  "openShortcut": {
+   "deepLink": "/login",
+   "requires": "perm:authenticated"
+  },
+  "mobileAlternative": "افتح الصفحة نفسها في متصفح الهاتف.",
+  "desktopOnlyHandoff": "سجّل الدخول من متصفح سطح المكتب."
+ },
+ "prerequisites": [
+  {
+   "id": "pc-account",
+   "text": "لديك حساب في Kiorly Clinic.",
+   "unmetState": "اطلب الوصول من مسؤول عيادتك."
+  }
+ ],
+ "steps": [
+  {
+   "stepId": "s01",
+   "action": "افتح صفحة تسجيل الدخول إلى Kiorly Clinic.",
+   "exactLabel": "تسجيل الدخول",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.login.index.s01.web.ar.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "يظهر نموذج تسجيل الدخول.",
+   "recognise": "ترى النموذج مع حقلي البريد الإلكتروني وكلمة المرور."
+  },
+  {
+   "stepId": "s02",
+   "action": "أدخل بريدك الإلكتروني وكلمة المرور ثم أرسل النموذج.",
+   "exactLabel": "تسجيل الدخول",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.login.index.s02.web.ar.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "تم تسجيل دخولك.",
+   "recognise": "تُفتح الصفحة الرئيسية لعيادتك."
+  }
+ ],
+ "branches": [],
+ "confirmation": {
+  "text": "تعرض الصفحة الرئيسية لعيادتك اسمك.",
+  "verifyAt": {
+   "breadcrumb": [
+    "Home"
+   ]
+  }
+ },
+ "recovery": {
+  "actions": [
+   {
+    "kind": "escalate",
+    "text": "تواصل مع مسؤول عيادتك إذا تعذّر تسجيل الدخول.",
+    "escalateTo": "مسؤول العيادة"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "errorId": "e-invalid-credentials",
+   "whatYouSee": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+   "likelyReason": "خطأ مطبعي أو كلمة مرور قديمة.",
+   "safeNextStep": "أعد إدخال بياناتك أو أعد تعيين كلمة المرور."
+  }
+ ],
+ "closing": {
+  "related": [],
+  "faq": [],
+  "accessibilityAlternative": "استخدم Tab للتنقل بين الحقول وEnter للإرسال.",
+  "lastVerifiedVersion": "1.0.0",
+  "feedback": {
+   "enabled": true,
+   "channelKey": "guides.feedback"
+  }
+ }
+}

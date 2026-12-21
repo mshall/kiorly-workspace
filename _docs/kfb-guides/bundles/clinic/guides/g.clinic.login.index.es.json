@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "guideId": "g.clinic.login.index",
+ "taskId": "CLN.LOGIN:index",
+ "featureId": "CLN.LOGIN",
+ "product": "clinic",
+ "locale": "es",
+ "devices": [
+  "web"
+ ],
+ "reviewStatus": "MACHINE_DRAFT",
+ "outcome": {
+  "title": "Iniciar sesión en Kiorly Clinic",
+  "purpose": "Úselo cuando necesite acceder al espacio de trabajo de la clínica.",
+  "who": "Personal de la clínica con una cuenta de Kiorly.",
+  "canDo": [
+   "Introducir su correo electrónico y contraseña",
+   "Acceder al espacio de trabajo de su clínica"
+  ],
+  "expectedResult": "Llega a la página de inicio de su clínica."
+ },
+ "start": {
+  "breadcrumb": [
+   "Iniciar sesión"
+  ],
+  "openShortcut": {
+   "deepLink": "/login",
+   "requires": "perm:authenticated"
+  },
+  "mobileAlternative": "Abra la misma página en el navegador de un teléfono.",
+  "desktopOnlyHandoff": "Inicie sesión desde un navegador de escritorio."
+ },
+ "prerequisites": [
+  {
+   "id": "pc-account",
+   "text": "Tiene una cuenta de Kiorly Clinic.",
+   "unmetState": "Pida acceso al administrador de su clínica."
+  }
+ ],
+ "steps": [
+  {
+   "stepId": "s01",
+   "action": "Abra la página de inicio de sesión de Kiorly Clinic.",
+   "exactLabel": "Iniciar sesión",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.login.index.s01.web.es.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "Aparece el formulario de inicio de sesión.",
+   "recognise": "Ve el formulario con los campos de correo y contraseña."
+  },
+  {
+   "stepId": "s02",
+   "action": "Introduzca su correo electrónico y contraseña y envíe el formulario.",
+   "exactLabel": "Iniciar sesión",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.login.index.s02.web.es.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "Ha iniciado sesión.",
+   "recognise": "Se abre la página de inicio de su clínica."
+  }
+ ],
+ "branches": [],
+ "confirmation": {
+  "text": "La página de inicio de su clínica muestra su nombre.",
+  "verifyAt": {
+   "breadcrumb": [
+    "Home"
+   ]
+  }
+ },
+ "recovery": {
+  "actions": [
+   {
+    "kind": "escalate",
+    "text": "Contacte con el administrador de su clínica si no puede iniciar sesión.",
+    "escalateTo": "Administrador de la clínica"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "errorId": "e-invalid-credentials",
+   "whatYouSee": "El correo electrónico o la contraseña son incorrectos",
+   "likelyReason": "Una errata o una contraseña antigua.",
+   "safeNextStep": "Vuelva a introducir sus credenciales o restablezca su contraseña."
+  }
+ ],
+ "closing": {
+  "related": [],
+  "faq": [],
+  "accessibilityAlternative": "Use Tab para moverse entre campos y Enter para enviar.",
+  "lastVerifiedVersion": "1.0.0",
+  "feedback": {
+   "enabled": true,
+   "channelKey": "guides.feedback"
+  }
+ }
+}
