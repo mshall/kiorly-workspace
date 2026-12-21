@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "guideId": "g.clinic.login.index",
+ "taskId": "CLN.LOGIN:index",
+ "featureId": "CLN.LOGIN",
+ "product": "clinic",
+ "locale": "en",
+ "devices": [
+  "web"
+ ],
+ "reviewStatus": "MACHINE_DRAFT",
+ "outcome": {
+  "title": "Sign in to Kiorly Clinic",
+  "purpose": "Use this when you need to access the clinic workspace.",
+  "who": "Clinic staff with a Kiorly account.",
+  "canDo": [
+   "Enter your email and password",
+   "Continue to your clinic workspace"
+  ],
+  "expectedResult": "You land on your clinic home page."
+ },
+ "start": {
+  "breadcrumb": [
+   "Sign in"
+  ],
+  "openShortcut": {
+   "deepLink": "/login",
+   "requires": "perm:authenticated"
+  },
+  "mobileAlternative": "Open the same page in the browser on a phone.",
+  "desktopOnlyHandoff": "Sign in from a desktop browser."
+ },
+ "prerequisites": [
+  {
+   "id": "pc-account",
+   "text": "You have a Kiorly Clinic account.",
+   "unmetState": "Ask your clinic admin for access."
+  }
+ ],
+ "steps": [
+  {
+   "stepId": "s01",
+   "action": "Open the Kiorly Clinic sign-in page.",
+   "exactLabel": "Sign in",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.login.index.s01.web.en.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "The sign-in form appears.",
+   "recognise": "You see the sign-in form with email and password fields."
+  },
+  {
+   "stepId": "s02",
+   "action": "Enter your email and password, then submit the form.",
+   "exactLabel": "Sign in",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.login.index.s02.web.en.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "You are signed in.",
+   "recognise": "Your clinic home page opens."
+  }
+ ],
+ "branches": [],
+ "confirmation": {
+  "text": "Your clinic home page shows your name.",
+  "verifyAt": {
+   "breadcrumb": [
+    "Home"
+   ]
+  }
+ },
+ "recovery": {
+  "actions": [
+   {
+    "kind": "escalate",
+    "text": "Contact your clinic admin if you cannot sign in.",
+    "escalateTo": "Clinic admin"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "errorId": "e-invalid-credentials",
+   "whatYouSee": "The email or password is incorrect",
+   "likelyReason": "A typo or an old password.",
+   "safeNextStep": "Re-enter your credentials or reset your password."
+  }
+ ],
+ "closing": {
+  "related": [],
+  "faq": [],
+  "accessibilityAlternative": "Use Tab to move between fields and Enter to submit.",
+  "lastVerifiedVersion": "1.0.0",
+  "feedback": {
+   "enabled": true,
+   "channelKey": "guides.feedback"
+  }
+ }
+}
