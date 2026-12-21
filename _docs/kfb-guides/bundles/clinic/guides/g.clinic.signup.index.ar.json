@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "guideId": "g.clinic.signup.index",
+ "taskId": "CLN.SIGNUP:index",
+ "featureId": "CLN.SIGNUP",
+ "product": "clinic",
+ "locale": "ar",
+ "devices": [
+  "web"
+ ],
+ "reviewStatus": "MACHINE_DRAFT",
+ "outcome": {
+  "title": "إنشاء حساب Kiorly Clinic",
+  "purpose": "استخدم هذا عندما لا تملك عيادتك حساب Kiorly بعد.",
+  "who": "مالك العيادة أو المسؤول.",
+  "canDo": [
+   "إدخال بيانات عيادتك",
+   "إنشاء حسابك"
+  ],
+  "expectedResult": "يتم إنشاء حساب عيادتك ويمكنك تسجيل الدخول."
+ },
+ "start": {
+  "breadcrumb": [
+   "إنشاء حساب"
+  ],
+  "openShortcut": {
+   "deepLink": "/signup",
+   "requires": "perm:authenticated"
+  },
+  "mobileAlternative": "افتح الصفحة نفسها في متصفح الهاتف.",
+  "desktopOnlyHandoff": "أنشئ الحساب من متصفح سطح المكتب."
+ },
+ "prerequisites": [
+  {
+   "id": "pc-details",
+   "text": "لديك بيانات تسجيل عيادتك.",
+   "unmetState": "تواصل مع دعم Kiorly للحصول على دعوة."
+  }
+ ],
+ "steps": [
+  {
+   "stepId": "s01",
+   "action": "افتح صفحة إنشاء الحساب في Kiorly Clinic.",
+   "exactLabel": "إنشاء حساب",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.signup.index.s01.web.ar.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "يظهر نموذج إنشاء الحساب.",
+   "recognise": "ترى نموذج إنشاء الحساب."
+  },
+  {
+   "stepId": "s02",
+   "action": "أدخل بيانات عيادتك وحسابك ثم أرسل النموذج.",
+   "exactLabel": "إنشاء الحساب",
+   "imageRefs": [
+    {
+     "screenshotId": "ss.clinic.signup.index.s02.web.ar.desktop",
+     "device": "web",
+     "calloutIds": [
+      1
+     ]
+    }
+   ],
+   "requirement": "mandatory",
+   "whatChanges": "تم إنشاء حسابك.",
+   "recognise": "يتم توجيهك إلى مساحة عمل عيادتك."
+  }
+ ],
+ "branches": [],
+ "confirmation": {
+  "text": "تُفتح مساحة عمل عيادتك.",
+  "verifyAt": {
+   "breadcrumb": [
+    "Home"
+   ]
+  }
+ },
+ "recovery": {
+  "actions": [
+   {
+    "kind": "escalate",
+    "text": "تواصل مع دعم Kiorly إذا فشل إنشاء الحساب.",
+    "escalateTo": "دعم Kiorly"
+   }
+  ]
+ },
+ "errors": [
+  {
+   "errorId": "e-email-exists",
+   "whatYouSee": "هذا البريد الإلكتروني لديه حساب بالفعل",
+   "likelyReason": "لقد سجّلت من قبل.",
+   "safeNextStep": "سجّل الدخول بدلاً من ذلك."
+  }
+ ],
+ "closing": {
+  "related": [],
+  "faq": [],
+  "accessibilityAlternative": "استخدم Tab للتنقل بين الحقول وEnter للإرسال.",
+  "lastVerifiedVersion": "1.0.0",
+  "feedback": {
+   "enabled": true,
+   "channelKey": "guides.feedback"
+  }
+ }
+}
