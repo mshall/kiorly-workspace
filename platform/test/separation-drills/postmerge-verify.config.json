@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "kit": "postmerge-verify",
+  "title": "Post-merge verification kit — provider zone removed from the marketplace (read-only)",
+  "environment": "AWS TEST",
+  "readOnly": true,
+  "trigger": {
+    "announcement": "PROVIDER ZONE REMOVED",
+    "posted": false,
+    "reference": null,
+    "marketplaceSha": null,
+    "providerSha": null,
+    "note": "Run only after the coordinator posts `PROVIDER ZONE REMOVED | <marketplace-sha>` with an evidence reference. marketplaceSha is the merged marketplace commit under test; providerSha is the provider main commit (default provider main addcd9c at the p5 refresh). Read-only until then."
+  },
+  "expected": {
+    "crossRepo": {
+      "violations": 0,
+      "byRule": { "X1": 0, "X2": 0, "X3": 0, "X4": 0, "X5": 0 },
+      "scannedFloors": { "marketplaceFiles": 857, "providerFiles": 335 },
+      "referenceScanned": { "marketplaceFiles": 1087, "providerFiles": 457, "providerOwnedFilesJudged": 443 },
+      "oldRows": {
+        "source": "clinic _docs/service-separation/phase2-55-split-2026-12-21.md §4 (55 rows: X3 47, X5 8; class J 30, F 2, H 23)",
+        "total": 55,
+        "byRule": { "X3": 47, "X5": 8 },
+        "expectedRemaining": 0
+      },
+      "preMergeReference": {
+        "marketplaceSha": "b409e0c2ce3bba556fa80a5e17a062d8e1af5a99",
+        "providerSha": "addcd9cbf6ebf03da33d23e04b2dba11c6f2c9e7",
+        "asOfUtc": "2026-12-22T16:10Z",
+        "violations": 4,
+        "byRule": { "X1": 1, "X3": 0, "X5": 3 },
+        "residuals": [
+          "X1 provider module kiorly exists in NEITHER repo (lost source, would read as zero violations)",
+          "X5 apps/api/src/partner-onboarding/partner-onboarding.service.ts touches marketplace-owned table partnerIntakeNonce",
+          "X5 apps/api/src/partner-onboarding/partner-onboarding.service.ts touches marketplace-owned table partnerIntakeNonce",
+          "X5 apps/api/src/partner-onboarding/partner-onboarding.service.ts touches marketplace-owned table partnerIntakeNonce"
+        ],
+        "pathToZero": [
+          "Drop `kiorly` from scripts/provider-extraction/new-repo/extraction-manifest.json providerModules (module was renamed kiorly-link and moved to @kiorly/platform in kiorly-backend-components 2bf7432; the workspace manifest at cac2fa45 still lists 36 providerModules including kiorly -> X1 would persist).",
+          "Provider lane (ab6e41e2): switch the 3 partnerIntakeNonce accesses in apps/api/src/partner-onboarding/partner-onboarding.service.ts (provider e7d9bfb lines 98, 204, 205) to the marketplace-owned port/API."
+        ]
+      }
+    },
+    "registry": {
+      "classification": {
+        "totalModules": 87,
+        "zones": { "MARKETPLACE": 41, "SHARED": 46, "PROVIDER": 0, "UNCLASSIFIED": 0 },
+        "marketplaceSrcDirs": 59,
+        "packageDirs": 48,
+        "providerModulesExpected": 0,
+        "note": "classification.json modules{} has 0 PROVIDER entries; apps/api/src has 59 dirs = MARKETPLACE 41 + SHARED 18; the 4 prefixRules (provider-, provider-site-, patient-, passport-v) remain as guard rules, not modules."
+      },
+      "ownershipRegistry": {
+        "dirsTotal": 89,
+        "dirsInMarketplaceSrc": 59,
+        "dirsInPackage": 48,
+        "dirsExplicitlyClassified": 89,
+        "sharedDirs": 48,
+        "sharedDirsWithClass": 48,
+        "moduleRoots": 102,
+        "moduleRootsOwned": 102,
+        "filesScannedMin": 1597,
+        "filesScannedReference": [1597, 1598],
+        "modelsMapped": 590,
+        "crossZoneBridges": 0,
+        "entriesTotal": 89,
+        "entryZones": { "MARKETPLACE": 41, "SHARED": 48, "PROVIDER": 0 },
+        "providerTargetEntries": 0,
+        "bridges": 0,
+        "exclusions": 0,
+        "note": "Coverage as measured on PR #465 heads: filesScanned 1597 at b409e0c2, 1598 at 7f073ed2; all other numbers identical. The check asserts filesScanned >= 1597 and exact matches for the rest."
+      },
+      "moduleZones": {
+        "totalRoots": 102,
+        "zones": { "MARKETPLACE": 57, "SHARED": 45, "PROVIDER": 0 }
+      }
+    },
+    "routing": {
+      "host": "api.test.kiorly.com",
+      "method": "eth0-rx-tx-differential",
+      "interface": "eth0",
+      "requestsPerBurst": 10,
+      "requiredCacheHeader": "Miss from cloudfront",
+      "containers": {
+        "provider": "kx-test-platform-provider-1",
+        "marketplace": "kx-test-platform-api-1"
+      },
+      "acceptance": {
+        "minTargetTxBytesPerRequest": 300,
+        "otherTxMaxBytesPerRequest": 50,
+        "quietBaselineDriftMargin": 2.0,
+        "requireQuietBaseline": true,
+        "requireCacheMissEveryRequest": true
+      },
+      "routingNote": "Caddy `handle @provider_split` matches a path list plus an `X-Kx-Service` regex (specialties, care-types). `X-Kx-Service` is an ingress match hint, not a response header and not proof. `lb_policy first` tries platform-provider:4020 then falls back to platform-api:4000 within lb_try_duration 2s; both upstreams return byte-identical bodies for specialties/care-types, so a public 200 proves nothing. attribution = per-container eth0 rx/tx byte counters (docker exec <container> cat /proc/net/dev via SSM; exclude lo), quiet baseline, and `x-cache: Miss from cloudfront` on every cache-busted GET. Container stdout is not request evidence (Nest route dump at boot only; Caddy has no access log). Never paste raw Caddy error lines (they embed X-Origin-Secret); do not run host tcpdump (AppArmor orphan caveat).",
+      "families": [
+        {
+          "id": "provider-catalogue",
+          "route": "/api/v1/specialties",
+          "expectedAnswerer": "provider",
+          "expectedContainer": "kx-test-platform-provider-1",
+          "expectedStatus": 200,
+          "referenceBodyBytes": 2813,
+          "referenceBodySha256": "3a9c5151ff78764bfb21dbea98023fc1d3fe6077ea5a1f1e8d67072ebd0d8186",
+          "required": true
+        },
+        {
+          "id": "provider-care-types",
+          "route": "/api/v1/care-types",
+          "expectedAnswerer": "provider",
+          "expectedContainer": "kx-test-platform-provider-1",
+          "expectedStatus": 200,
+          "referenceBodyBytes": 479,
+          "referenceBodySha256": "ad92299284d9bae8492031c5918c5e5f29b598da508804f7bb287bb9ac1282a7",
+          "required": true
+        },
+        {
+          "id": "control-health-ready",
+          "route": "/api/v1/health/ready",
+          "expectedAnswerer": "marketplace",
+          "expectedContainer": "kx-test-platform-api-1",
+          "expectedStatus": 200,
+          "referenceBodyBytes": 18,
+          "required": true,
+          "note": "control path validates the counter method: platform-api tx rises, provider stays flat"
+        },
+        {
+          "id": "provider-slots",
+          "route": "/api/v1/providers/cmwz8mp23000943l885zkhuqr/slots?typeId=cmwz8motm000343l8hkjeqsnp",
+          "expectedAnswerer": "provider",
+          "expectedContainer": "kx-test-platform-provider-1",
+          "expectedStatus": 200,
+          "required": false,
+          "note": "synthetic provider/type ids recorded in the TEST verification matrix; exercise only while the synthetic fixture still exists"
+        },
+        {
+          "id": "provider-sites-robots",
+          "route": "/api/v1/public/provider-sites/robots.txt",
+          "expectedAnswerer": "provider",
+          "expectedContainer": "kx-test-platform-provider-1",
+          "expectedStatus": 403,
+          "expectedErrorCode": "FEATURE_DISABLED",
+          "blockedByFlag": "PROVIDER_SITES_ENABLED",
+          "required": false,
+          "note": "founder-gated flag off -> record BLOCKED (flag), never PASS; do not enable the flag"
+        },
+        {
+          "id": "bookings-clinic-link",
+          "route": "/api/v1/bookings",
+          "expectedAnswerer": "marketplace",
+          "expectedContainer": "kx-test-platform-api-1",
+          "expectedStatus": [200, 201],
+          "required": false,
+          "deferred": "CLINIC_LINK write path needs a synthetic session; later stage, not part of this read-only kit",
+          "note": "marketplace writes -> provider via port"
+        },
+        {
+          "id": "widget",
+          "expectedAnswerer": "provider",
+          "expectedContainer": "kx-test-platform-provider-1",
+          "required": false,
+          "deferred": "widget endpoints; pass when answered by provider",
+          "note": "synthetic only"
+        },
+        {
+          "id": "onboarding",
+          "expectedAnswerer": "provider",
+          "expectedContainer": "kx-test-platform-provider-1",
+          "required": false,
+          "deferred": "provider applications / onboarding; synthetic only",
+          "note": "pass when answered by provider"
+        }
+      ]
+    },
+    "testMatrix": {
+      "buildId": {
+        "url": "https://admin.test.kiorly.com/build-id.json",
+        "mustBe40Hex": true,
+        "mustBeUnchangedBeforeAfter": true,
+        "expectedPrefix": null,
+        "note": "expectedPrefix null -> the TEST buildId must start with trigger.marketplaceSha (the merged marketplace commit under test). --expect <sha-prefix> overrides. Live read is authoritative; never reuse a stale number.",
+        "currentAtBuildTime": {
+          "observedAtUtc": "2026-12-22T18:18Z",
+          "buildId": "78a453b4aebfede3f0f10e0f4e1c3fadce17c975",
+          "builtAt": "2026-12-21T20:45:21.172Z",
+          "note": "pre-merge TEST build read live while building this kit; not the post-merge build"
+        }
+      },
+      "health": [
+        { "id": "api-health-ready", "product": "clinic/marketplace", "url": "https://api.test.kiorly.com/api/v1/health/ready", "expectedStatus": 200 },
+        { "id": "pharmacies-health-ready", "product": "pharmacy", "url": "https://pharmacies.test.kiorly.com/api/v1/health/ready", "expectedStatus": 200 },
+        { "id": "labs-health-ready", "product": "lab", "url": "https://labs.test.kiorly.com/api/v1/health/ready", "expectedStatus": 200 },
+        { "id": "dental-healthz", "product": "dental", "url": "https://dental.test.kiorly.com/healthz", "expectedStatus": 200 },
+        { "id": "radiology-healthz", "product": "radiology", "url": "https://radiology.test.kiorly.com/healthz", "expectedStatus": 200 },
+        { "id": "passport-openid-configuration", "product": "passport", "url": "https://passport.test.kiorly.com/.well-known/openid-configuration", "expectedStatus": 200 }
+      ],
+      "smoke": [
+        { "id": "smoke-specialties", "url": "https://api.test.kiorly.com/api/v1/specialties", "expectedStatus": 200, "expectedAnswerer": "provider", "attributionFamily": "provider-catalogue" },
+        { "id": "smoke-care-types", "url": "https://api.test.kiorly.com/api/v1/care-types", "expectedStatus": 200, "expectedAnswerer": "provider", "attributionFamily": "provider-care-types" },
+        { "id": "smoke-health-ready", "url": "https://api.test.kiorly.com/api/v1/health/ready", "expectedStatus": 200, "expectedAnswerer": "marketplace", "attributionFamily": "control-health-ready" }
+      ]
+    }
+  },
+  "notes": [
+    "BUILT (scripts/docs), read-only: this kit never stops/starts containers, never calls SSM/docker, never flips flags, never writes to TEST. Read-only GETs and counter reads are operator-collected; --record validates them against this config and computes the static checks (cross-repo scan, registry) from the supplied checkouts.",
+    "A DRY_RUN never claims PASS. A RECORD run claims PASS only when the trigger is posted, the checkouts match the announced shas, the cross-repo scan is 0 X1/X2/X3/X4/X5 with floors met, the registry shows 0 PROVIDER modules with the configured coverage, and REAL_TEST observations satisfy the build-id, health, smoke and eth0-attribution checks.",
+    "If any pre-merge residual persists (manifest still lists `kiorly`, provider still touches partnerIntakeNonce, or TEST build != merged marketplace sha), the verdict is FAIL or BLOCKED — never a relaxed PASS."
+  ]
+}

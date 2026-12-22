@@ -1,0 +1,103 @@
+{
+  "_doc": "TEMPLATE / FIXTURE ONLY — NOT real observations. Fill from read-only GET probes and SSM eth0 counter reads, then set kind to REAL_TEST and mockOnly to false. postmerge-verify.mjs rejects this file as-is (kind OBSERVATION_TEMPLATE, mockOnly true). Never paste tokens, Authorization headers or raw Caddy log lines (they embed X-Origin-Secret).",
+  "kind": "OBSERVATION_TEMPLATE",
+  "mockOnly": true,
+  "environment": "AWS TEST",
+  "collectedAt": "REPLACE_ISO_UTC_TIMESTAMP",
+  "collector": "operator name + SSM command ids",
+  "buildIdBefore": "REPLACE_WITH_40_HEX_BUILD_ID",
+  "buildIdAfter": "REPLACE_WITH_40_HEX_BUILD_ID",
+  "builtAt": "REPLACE_WITH_BUILT_AT_FROM_build-id.json",
+  "buildIdSource": "https://admin.test.kiorly.com/build-id.json",
+  "health": {
+    "api-health-ready": { "status": 0, "bytes": 0 },
+    "pharmacies-health-ready": { "status": 0, "bytes": 0 },
+    "labs-health-ready": { "status": 0, "bytes": 0 },
+    "dental-healthz": { "status": 0, "bytes": 0 },
+    "radiology-healthz": { "status": 0, "bytes": 0 },
+    "passport-openid-configuration": { "status": 0, "bytes": 0 }
+  },
+  "smoke": {
+    "smoke-specialties": { "status": 0, "bytes": 0 },
+    "smoke-care-types": { "status": 0, "bytes": 0 },
+    "smoke-health-ready": { "status": 0, "bytes": 0 }
+  },
+  "routing": {
+    "method": "eth0-rx-tx-differential",
+    "interface": "eth0",
+    "collectedVia": "SSM RunShellScript on i-0823d9ef0bcda4a52 (eu-central-1, account 990597228737): docker exec <container> cat /proc/net/dev (eth0 only; lo excluded)",
+    "quietBaseline": {
+      "window": { "fromUtc": "REPLACE_QUIET_START_UTC", "toUtc": "REPLACE_QUIET_END_UTC" },
+      "before": { "kx-test-platform-provider-1": { "rxBytes": 0, "txBytes": 0 }, "kx-test-platform-api-1": { "rxBytes": 0, "txBytes": 0 } },
+      "after": { "kx-test-platform-provider-1": { "rxBytes": 0, "txBytes": 0 }, "kx-test-platform-api-1": { "rxBytes": 0, "txBytes": 0 } }
+    },
+    "bursts": [
+      {
+        "family": "provider-catalogue",
+        "route": "/api/v1/specialties",
+        "_note": "10 unique cache-busted GETs ?cb=<unique>; every request MUST be x-cache: Miss from cloudfront; expected container kx-test-platform-provider-1",
+        "requests": [
+          { "index": 1, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 2, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 3, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 4, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 5, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 6, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 7, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 8, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 9, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 10, "status": 0, "xCache": "REPLACE", "bytes": 0 }
+        ],
+        "window": { "fromUtc": "REPLACE_BURST_START_UTC", "toUtc": "REPLACE_BURST_END_UTC" },
+        "counters": {
+          "before": { "kx-test-platform-provider-1": { "rxBytes": 0, "txBytes": 0 }, "kx-test-platform-api-1": { "rxBytes": 0, "txBytes": 0 } },
+          "after": { "kx-test-platform-provider-1": { "rxBytes": 0, "txBytes": 0 }, "kx-test-platform-api-1": { "rxBytes": 0, "txBytes": 0 } }
+        }
+      },
+      {
+        "family": "provider-care-types",
+        "route": "/api/v1/care-types",
+        "_note": "expected container kx-test-platform-provider-1",
+        "requests": [
+          { "index": 1, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 2, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 3, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 4, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 5, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 6, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 7, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 8, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 9, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 10, "status": 0, "xCache": "REPLACE", "bytes": 0 }
+        ],
+        "window": { "fromUtc": "REPLACE_BURST_START_UTC", "toUtc": "REPLACE_BURST_END_UTC" },
+        "counters": {
+          "before": { "kx-test-platform-provider-1": { "rxBytes": 0, "txBytes": 0 }, "kx-test-platform-api-1": { "rxBytes": 0, "txBytes": 0 } },
+          "after": { "kx-test-platform-provider-1": { "rxBytes": 0, "txBytes": 0 }, "kx-test-platform-api-1": { "rxBytes": 0, "txBytes": 0 } }
+        }
+      },
+      {
+        "family": "control-health-ready",
+        "route": "/api/v1/health/ready",
+        "_note": "control path; expected container kx-test-platform-api-1 (platform-api)",
+        "requests": [
+          { "index": 1, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 2, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 3, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 4, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 5, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 6, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 7, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 8, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 9, "status": 0, "xCache": "REPLACE", "bytes": 0 },
+          { "index": 10, "status": 0, "xCache": "REPLACE", "bytes": 0 }
+        ],
+        "window": { "fromUtc": "REPLACE_BURST_START_UTC", "toUtc": "REPLACE_BURST_END_UTC" },
+        "counters": {
+          "before": { "kx-test-platform-provider-1": { "rxBytes": 0, "txBytes": 0 }, "kx-test-platform-api-1": { "rxBytes": 0, "txBytes": 0 } },
+          "after": { "kx-test-platform-provider-1": { "rxBytes": 0, "txBytes": 0 }, "kx-test-platform-api-1": { "rxBytes": 0, "txBytes": 0 } }
+        }
+      }
+    ]
+  }
+}
