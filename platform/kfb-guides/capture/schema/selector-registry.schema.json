@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kfb-guides/capture/selector-registry",
+  "title": "KFB data-kfb-id selector registry: additive element ids a product surfaces for guide capture",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "product", "status", "selectors"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "product": { "$ref": "common.schema.json#/$defs/product" },
+    "status": { "enum": ["proposed", "present"], "description": "proposed = planned hooks not yet verified in the product; present = product exposes them" },
+    "generatedAt": { "type": "string" },
+    "note": { "type": "string", "maxLength": 2000 },
+    "selectors": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["elementId", "taskId", "guideId", "stepId", "role", "selector", "presentInProduct"],
+        "properties": {
+          "elementId": { "$ref": "common.schema.json#/$defs/elementId" },
+          "taskId": { "$ref": "common.schema.json#/$defs/taskId" },
+          "guideId": { "$ref": "common.schema.json#/$defs/guideId" },
+          "stepId": { "$ref": "common.schema.json#/$defs/stepId" },
+          "role": { "enum": ["target", "annotation", "field", "button", "control", "region", "status"] },
+          "selector": { "type": "string", "pattern": "^\\[data-kfb-id=\"[^\"]+\"\\]$", "description": "Must equal [data-kfb-id=\"<elementId>\"]; the loader enforces it." },
+          "presentInProduct": { "type": "boolean", "description": "true only once the product build actually exposes the hook; proposals stay false" },
+          "note": { "type": "string", "maxLength": 500 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 1,
+  "product": "clinic",
+  "note": "Supplied delivery contexts for the Clinic pilot guides (g.clinic.invite.index, g.clinic.login.index). Each ctx is merged over the acceptance base context and restricted to its locale on the web surface. States exercised: ok, readOnly, pendingReview, wrongContext, unavailable.",
+  "knownGaps": {
+    "unmetPrerequisite": "All 604 Clinic matrix rows declare preconditions: []; deliverGuide can only return unmetPrerequisite when a row precondition predicate fails. G15 therefore reports unmetPrerequisite as not exercised until the docs/matrix lane adds a precondition predicate (see _docs/kfb-guides/plans/capture-feasibility.md B5, section 5.5). Native cells have no Clinic guides yet, so G15 cannot be satisfied there either."
+  },
+  "contexts": [
+    {
+      "name": "en-ok",
+      "ctx": {
+        "device": "web",
+        "grantedPermissions": [
+          "authenticated"
+        ],
+        "branchId": "br-clinic-main",
+        "enabledFlags": [
+          "clinic.prearrival_checkin"
+        ],
+        "workflow": {},
+        "locale": "en"
+      },
+      "expect": {
+        "g.clinic.invite.index": "ok",
+        "g.clinic.login.index": "ok"
+      }
+    },
+    {
+      "name": "en-readonly",
+      "ctx": {
+        "device": "web",
+        "grantedPermissions": [
+          "authenticated"
+        ],
+        "branchId": "br-clinic-main",
+        "enabledFlags": [
+          "clinic.prearrival_checkin"
+        ],
+        "workflow": {
+          "readOnly": true
+        },
+        "locale": "en"
+      },
+      "expect": {
+        "g.clinic.invite.index": "readOnly",
+        "g.clinic.login.index": "readOnly"
+      }
+    },
+    {
+      "name": "en-pending",
+      "ctx": {
+        "device": "web",
+        "grantedPermissions": [
+          "authenticated"
+        ],
+        "branchId": "br-clinic-main",
+        "enabledFlags": [
+          "clinic.prearrival_checkin"
+        ],
+        "workflow": {
+          "pendingApproval": true
+        },
+        "locale": "en"
+      },
+      "expect": {
+        "g.clinic.invite.index": "pendingReview",
+        "g.clinic.login.index": "pendingReview"
+      }
+    },
+    {
+      "name": "en-wrong-context",
+      "ctx": {
+        "device": "web",
+        "grantedPermissions": [
+          "authenticated"
+        ],
+        "branchId": null,
+        "enabledFlags": [
+          "clinic.prearrival_checkin"
+        ],
+        "workflow": {},
+        "locale": "en"
+      },
+      "expect": {
+        "g.clinic.invite.index": "wrongContext",
+        "g.clinic.login.index": "wrongContext"
+      }
+    },
+    {
+      "name": "en-hidden",
+      "ctx": {
+        "device": "web",
+        "branchId": "br-clinic-main",
+        "grantedPermissions": [],
+        "workflow": {},
+        "locale": "en"
+      },
+      "expect": {
+        "g.clinic.invite.index": "unavailable",
+        "g.clinic.login.index": "unavailable"
+      }
+    },
+    {
+      "name": "ar-ok",
+      "ctx": {
+        "device": "web",
+        "grantedPermissions": [
+          "authenticated"
+        ],
+        "branchId": "br-clinic-main",
+        "enabledFlags": [
+          "clinic.prearrival_checkin"
+        ],
+        "workflow": {},
+        "locale": "ar"
+      },
+      "expect": {
+        "g.clinic.invite.index": "ok",
+        "g.clinic.login.index": "ok"
+      }
+    },
+    {
+      "name": "ar-readonly",
+      "ctx": {
+        "device": "web",
+        "grantedPermissions": [
+          "authenticated"
+        ],
+        "branchId": "br-clinic-main",
+        "enabledFlags": [
+          "clinic.prearrival_checkin"
+        ],
+        "workflow": {
+          "readOnly": true
+        },
+        "locale": "ar"
+      },
+      "expect": {
+        "g.clinic.invite.index": "readOnly",
+        "g.clinic.login.index": "readOnly"
+      }
+    },
+    {
+      "name": "ar-pending",
+      "ctx": {
+        "device": "web",
+        "grantedPermissions": [
+          "authenticated"
+        ],
+        "branchId": "br-clinic-main",
+        "enabledFlags": [
+          "clinic.prearrival_checkin"
+        ],
+        "workflow": {
+          "pendingApproval": true
+        },
+        "locale": "ar"
+      },
+      "expect": {
+        "g.clinic.invite.index": "pendingReview",
+        "g.clinic.login.index": "pendingReview"
+      }
+    },
+    {
+      "name": "ar-wrong-context",
+      "ctx": {
+        "device": "web",
+        "grantedPermissions": [
+          "authenticated"
+        ],
+        "branchId": null,
+        "enabledFlags": [
+          "clinic.prearrival_checkin"
+        ],
+        "workflow": {},
+        "locale": "ar"
+      },
+      "expect": {
+        "g.clinic.invite.index": "wrongContext",
+        "g.clinic.login.index": "wrongContext"
+      }
+    },
+    {
+      "name": "ar-hidden",
+      "ctx": {
+        "device": "web",
+        "branchId": "br-clinic-main",
+        "grantedPermissions": [],
+        "workflow": {},
+        "locale": "ar"
+      },
+      "expect": {
+        "g.clinic.invite.index": "unavailable",
+        "g.clinic.login.index": "unavailable"
+      }
+    },
+    {
+      "name": "fr-ok",
+      "ctx": {
+        "device": "web",
+        "grantedPermissions": [
+          "authenticated"
+        ],
+        "branchId": "br-clinic-main",
+        "enabledFlags": [
+          "clinic.prearrival_checkin"
+        ],
+        "workflow": {},
+        "locale": "fr"
+      },
+      "expect": {
+        "g.clinic.invite.index": "ok",
+        "g.clinic.login.index": "ok"
+      }
+    },
+    {
+      "name": "fr-readonly",
+      "ctx": {
+        "device": "web",
+        "grantedPermissions": [
+          "authenticated"
+        ],
+        "branchId": "br-clinic-main",
+        "enabledFlags": [
+          "clinic.prearrival_checkin"
+        ],
+        "workflow": {
+          "readOnly": true
+        },
+        "locale": "fr"
+      },
+      "expect": {
+        "g.clinic.invite.index": "readOnly",
+        "g.clinic.login.index": "readOnly"
+      }
+    },
+    {
+      "name": "fr-pending",
+      "ctx": {
+        "device": "web",
+        "grantedPermissions": [
+          "authenticated"
+        ],
+        "branchId": "br-clinic-main",
+        "enabledFlags": [
+          "clinic.prearrival_checkin"
+        ],
+        "workflow": {
+          "pendingApproval": true
+        },
+        "locale": "fr"
+      },
+      "expect": {
+        "g.clinic.invite.index": "pendingReview",
+        "g.clinic.login.index": "pendingReview"
+      }
+    },
+    {
+      "name": "fr-wrong-context",
+      "ctx": {
+        "device": "web",
+        "grantedPermissions": [
+          "authenticated"
+        ],
+        "branchId": null,
+        "enabledFlags": [
+          "clinic.prearrival_checkin"
+        ],
+        "workflow": {},
+        "locale": "fr"
+      },
+      "expect": {
+        "g.clinic.invite.index": "wrongContext",
+        "g.clinic.login.index": "wrongContext"
+      }
+    },
+    {
+      "name": "fr-hidden",
+      "ctx": {
+        "device": "web",
+        "branchId": "br-clinic-main",
+        "grantedPermissions": [],
+        "workflow": {},
+        "locale": "fr"
+      },
+      "expect": {
+        "g.clinic.invite.index": "unavailable",
+        "g.clinic.login.index": "unavailable"
+      }
+    },
+    {
+      "name": "es-ok",
+      "ctx": {
+        "device": "web",
+        "grantedPermissions": [
+          "authenticated"
+        ],
+        "branchId": "br-clinic-main",
+        "enabledFlags": [
+          "clinic.prearrival_checkin"
+        ],
+        "workflow": {},
+        "locale": "es"
+      },
+      "expect": {
+        "g.clinic.invite.index": "ok",
+        "g.clinic.login.index": "ok"
+      }
+    },
+    {
+      "name": "es-readonly",
+      "ctx": {
+        "device": "web",
+        "grantedPermissions": [
+          "authenticated"
+        ],
+        "branchId": "br-clinic-main",
+        "enabledFlags": [
+          "clinic.prearrival_checkin"
+        ],
+        "workflow": {
+          "readOnly": true
+        },
+        "locale": "es"
+      },
+      "expect": {
+        "g.clinic.invite.index": "readOnly",
+        "g.clinic.login.index": "readOnly"
+      }
+    },
+    {
+      "name": "es-pending",
+      "ctx": {
+        "device": "web",
+        "grantedPermissions": [
+          "authenticated"
+        ],
+        "branchId": "br-clinic-main",
+        "enabledFlags": [
+          "clinic.prearrival_checkin"
+        ],
+        "workflow": {
+          "pendingApproval": true
+        },
+        "locale": "es"
+      },
+      "expect": {
+        "g.clinic.invite.index": "pendingReview",
+        "g.clinic.login.index": "pendingReview"
+      }
+    },
+    {
+      "name": "es-wrong-context",
+      "ctx": {
+        "device": "web",
+        "grantedPermissions": [
+          "authenticated"
+        ],
+        "branchId": null,
+        "enabledFlags": [
+          "clinic.prearrival_checkin"
+        ],
+        "workflow": {},
+        "locale": "es"
+      },
+      "expect": {
+        "g.clinic.invite.index": "wrongContext",
+        "g.clinic.login.index": "wrongContext"
+      }
+    },
+    {
+      "name": "es-hidden",
+      "ctx": {
+        "device": "web",
+        "branchId": "br-clinic-main",
+        "grantedPermissions": [],
+        "workflow": {},
+        "locale": "es"
+      },
+      "expect": {
+        "g.clinic.invite.index": "unavailable",
+        "g.clinic.login.index": "unavailable"
+      }
+    }
+  ]
+}

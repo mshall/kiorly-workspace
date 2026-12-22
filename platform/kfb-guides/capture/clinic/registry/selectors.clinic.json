@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "product": "clinic",
+  "status": "proposed",
+  "generatedAt": "2026-12-22",
+  "note": "Additive data-kfb-id selector registry for the Clinic guides. Covers the pilot guides (g.clinic.invite.index, g.clinic.login.index) and every other visible Clinic guide step. Every entry is a proposal: presentInProduct is false until the Clinic web training build actually exposes the hook. The Clinic product repo is not in this worktree, so none of these hooks is verified present in the product.",
+  "selectors": [
+    { "elementId": "auth.sign-in-button", "taskId": "CLN.LOGIN:index", "guideId": "g.clinic.login.index", "stepId": "s01", "role": "target", "selector": "[data-kfb-id=\"auth.sign-in-button\"]", "presentInProduct": false, "note": "Exact label: Sign in" },
+    { "elementId": "auth.email", "taskId": "CLN.LOGIN:index", "guideId": "g.clinic.login.index", "stepId": "s02", "role": "field", "selector": "[data-kfb-id=\"auth.email\"]", "presentInProduct": false },
+    { "elementId": "auth.password", "taskId": "CLN.LOGIN:index", "guideId": "g.clinic.login.index", "stepId": "s02", "role": "field", "selector": "[data-kfb-id=\"auth.password\"]", "presentInProduct": false },
+    { "elementId": "auth.sign-in-button", "taskId": "CLN.LOGIN:index", "guideId": "g.clinic.login.index", "stepId": "s02", "role": "target", "selector": "[data-kfb-id=\"auth.sign-in-button\"]", "presentInProduct": false, "note": "Exact label: Sign in" },
+
+    { "elementId": "auth.sign-up-link", "taskId": "CLN.SIGNUP:index", "guideId": "g.clinic.signup.index", "stepId": "s01", "role": "target", "selector": "[data-kfb-id=\"auth.sign-up-link\"]", "presentInProduct": false, "note": "Exact label: Sign up" },
+    { "elementId": "signup.clinic-name", "taskId": "CLN.SIGNUP:index", "guideId": "g.clinic.signup.index", "stepId": "s02", "role": "field", "selector": "[data-kfb-id=\"signup.clinic-name\"]", "presentInProduct": false },
+    { "elementId": "signup.email", "taskId": "CLN.SIGNUP:index", "guideId": "g.clinic.signup.index", "stepId": "s02", "role": "field", "selector": "[data-kfb-id=\"signup.email\"]", "presentInProduct": false },
+    { "elementId": "signup.password", "taskId": "CLN.SIGNUP:index", "guideId": "g.clinic.signup.index", "stepId": "s02", "role": "field", "selector": "[data-kfb-id=\"signup.password\"]", "presentInProduct": false },
+    { "elementId": "signup.submit", "taskId": "CLN.SIGNUP:index", "guideId": "g.clinic.signup.index", "stepId": "s02", "role": "target", "selector": "[data-kfb-id=\"signup.submit\"]", "presentInProduct": false, "note": "Exact label: Create account" },
+
+    { "elementId": "pricing.plans", "taskId": "CLN.PRICING:index", "guideId": "g.clinic.pricing.index", "stepId": "s01", "role": "target", "selector": "[data-kfb-id=\"pricing.plans\"]", "presentInProduct": false, "note": "Exact label: Pricing" },
+    { "elementId": "pricing.contact-sales", "taskId": "CLN.PRICING:index", "guideId": "g.clinic.pricing.index", "stepId": "s02", "role": "target", "selector": "[data-kfb-id=\"pricing.contact-sales\"]", "presentInProduct": false, "note": "Exact label: Contact sales" },
+
+    { "elementId": "switch.open", "taskId": "CLN.SWITCH:index", "guideId": "g.clinic.switch.index", "stepId": "s01", "role": "target", "selector": "[data-kfb-id=\"switch.open\"]", "presentInProduct": false, "note": "Exact label: Switch" },
+    { "elementId": "switch.continue", "taskId": "CLN.SWITCH:index", "guideId": "g.clinic.switch.index", "stepId": "s02", "role": "target", "selector": "[data-kfb-id=\"switch.continue\"]", "presentInProduct": false, "note": "Exact label: Continue" },
+
+    { "elementId": "legal.section-nav", "taskId": "CLN.LEGAL:index", "guideId": "g.clinic.legal.index", "stepId": "s01", "role": "target", "selector": "[data-kfb-id=\"legal.section-nav\"]", "presentInProduct": false, "note": "Exact label: Legal" },
+    { "elementId": "legal.privacy-section", "taskId": "CLN.LEGAL:index", "guideId": "g.clinic.legal.index", "stepId": "s02", "role": "target", "selector": "[data-kfb-id=\"legal.privacy-section\"]", "presentInProduct": false, "note": "Exact label: Privacy" },
+
+    { "elementId": "checkin.arrival-link", "taskId": "CLN.CHECK-IN:index", "guideId": "g.clinic.check-in.index", "stepId": "s01", "role": "target", "selector": "[data-kfb-id=\"checkin.arrival-link\"]", "presentInProduct": false, "note": "Exact label: Check in before you arrive" },
+    { "elementId": "checkin.confirm", "taskId": "CLN.CHECK-IN:index", "guideId": "g.clinic.check-in.index", "stepId": "s02", "role": "target", "selector": "[data-kfb-id=\"checkin.confirm\"]", "presentInProduct": false, "note": "Exact label: My name and phone are correct" },
+
+    { "elementId": "auth.forgot-password-link", "taskId": "CLN.FORGOT-PASSWORD:index", "guideId": "g.clinic.forgot-password.index", "stepId": "s01", "role": "target", "selector": "[data-kfb-id=\"auth.forgot-password-link\"]", "presentInProduct": false, "note": "Exact label: Forgot password" },
+    { "elementId": "auth.email", "taskId": "CLN.FORGOT-PASSWORD:index", "guideId": "g.clinic.forgot-password.index", "stepId": "s02", "role": "field", "selector": "[data-kfb-id=\"auth.email\"]", "presentInProduct": false },
+    { "elementId": "auth.send-reset", "taskId": "CLN.FORGOT-PASSWORD:index", "guideId": "g.clinic.forgot-password.index", "stepId": "s02", "role": "target", "selector": "[data-kfb-id=\"auth.send-reset\"]", "presentInProduct": false, "note": "Exact label: Send reset link" },
+    { "elementId": "auth.new-password", "taskId": "CLN.FORGOT-PASSWORD:index", "guideId": "g.clinic.forgot-password.index", "stepId": "s03", "role": "field", "selector": "[data-kfb-id=\"auth.new-password\"]", "presentInProduct": false },
+    { "elementId": "auth.reset-password-submit", "taskId": "CLN.FORGOT-PASSWORD:index", "guideId": "g.clinic.forgot-password.index", "stepId": "s03", "role": "target", "selector": "[data-kfb-id=\"auth.reset-password-submit\"]", "presentInProduct": false, "note": "Exact label: Reset password" },
+
+    { "elementId": "auth.reset-link-state", "taskId": "CLN.RESET-PASSWORD:index", "guideId": "g.clinic.reset-password.index", "stepId": "s01", "role": "target", "selector": "[data-kfb-id=\"auth.reset-link-state\"]", "presentInProduct": false, "note": "Exact label: Reset password" },
+    { "elementId": "auth.new-password", "taskId": "CLN.RESET-PASSWORD:index", "guideId": "g.clinic.reset-password.index", "stepId": "s02", "role": "field", "selector": "[data-kfb-id=\"auth.new-password\"]", "presentInProduct": false },
+    { "elementId": "auth.confirm-password", "taskId": "CLN.RESET-PASSWORD:index", "guideId": "g.clinic.reset-password.index", "stepId": "s02", "role": "field", "selector": "[data-kfb-id=\"auth.confirm-password\"]", "presentInProduct": false },
+    { "elementId": "auth.save-password", "taskId": "CLN.RESET-PASSWORD:index", "guideId": "g.clinic.reset-password.index", "stepId": "s02", "role": "target", "selector": "[data-kfb-id=\"auth.save-password\"]", "presentInProduct": false, "note": "Exact label: Save password" },
+
+    { "elementId": "invite.form", "taskId": "CLN.INVITE:index", "guideId": "g.clinic.invite.index", "stepId": "s01", "role": "target", "selector": "[data-kfb-id=\"invite.form\"]", "presentInProduct": false, "note": "Exact label: Invite" },
+    { "elementId": "invite.contact", "taskId": "CLN.INVITE:index", "guideId": "g.clinic.invite.index", "stepId": "s02", "role": "field", "selector": "[data-kfb-id=\"invite.contact\"]", "presentInProduct": false },
+    { "elementId": "invite.role", "taskId": "CLN.INVITE:index", "guideId": "g.clinic.invite.index", "stepId": "s02", "role": "field", "selector": "[data-kfb-id=\"invite.role\"]", "presentInProduct": false },
+    { "elementId": "invite.send", "taskId": "CLN.INVITE:index", "guideId": "g.clinic.invite.index", "stepId": "s02", "role": "target", "selector": "[data-kfb-id=\"invite.send\"]", "presentInProduct": false, "note": "Exact label: Send invitation" },
+    { "elementId": "invite.pending-row", "taskId": "CLN.INVITE:index", "guideId": "g.clinic.invite.index", "stepId": "s02", "role": "status", "selector": "[data-kfb-id=\"invite.pending-row\"]", "presentInProduct": false, "note": "Confirmation state: team member shown with an invitation pending" }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kfb-guides/capture/routes",
+  "title": "KFB product route table input (acceptance --routes): either a raw array of route patterns or { routes: [...] }",
+  "oneOf": [
+    {
+      "type": "array", "minItems": 1,
+      "items": { "type": "string", "pattern": "^/[A-Za-z0-9/_:{}\\-.?=&]*$", "maxLength": 300 }
+    },
+    {
+      "type": "object", "required": ["routes"], "additionalProperties": true,
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "product": { "$ref": "common.schema.json#/$defs/product" },
+        "routes": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^/[A-Za-z0-9/_:{}\\-.?=&]*$", "maxLength": 300 } }
+      }
+    }
+  ]
+}

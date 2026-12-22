@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "product": "clinic",
+  "source": "Keys declared by the Clinic guide bundle (matrix.json + guides/*.json) on 2026-12-22. They are the product permission/flag keys the bundle's predicates already use. The Clinic product repo is not in this worktree, so this registry is NOT yet cross-checked against it.",
+  "verifiedAgainstProductRepo": false,
+  "permissions": ["authenticated"],
+  "entitlements": [],
+  "flags": ["clinic.prearrival_checkin"]
+}

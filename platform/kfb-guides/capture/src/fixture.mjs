@@ -10,6 +10,10 @@ import { scanText } from "./privacy.mjs";
 export const CAPTURE_SCHEMA_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..", "schema");
 export const schemaPath = (n) => join(CAPTURE_SCHEMA_DIR, n);
 const SYNTHETIC_NAME = /\b(demo|test|training|تجريبي|démo|prueba)\b/i;
+// Synthetic login state (storageState) rules: local/.test domains only and explicit synthetic-* values; real tokens never pass validation.
+const SYNTHETIC_COOKIE_DOMAIN = /^\.?(localhost|127\.0\.0\.1|.*\.test)$/i;
+const SYNTHETIC_ORIGIN = /^https?:\/\/(localhost|127\.0\.0\.1|[a-z0-9-]+(?:\.[a-z0-9-]+)*\.test)(:\d{1,5})?$/i;
+const SYNTHETIC_SESSION_VALUE = /^synthetic[-a-z0-9_.]*$/i;
 
 export function validateFixture(fx) {
   const issues = validate(fx, schemaPath("training-org.schema.json"), schemaHooks()).map((e) => ({ path: e.path, code: e.code, message: e.message }));
@@ -28,6 +32,20 @@ export function validateFixture(fx) {
     for (const b of u.branchIds) if (!branchIds.has(b)) add(p + ".branchIds", "unknownBranch", b);
     const denied = new Set(u.explicitDenials ?? []);
     for (const g of u.permissions) if (denied.has(g)) add(p + ".permissions", "grantedAndDenied", `${g} is both granted and denied (the denial wins; remove one)`);
+    // Synthetic login state: never a real credential or token. Cookie domains must be local/.test; values must be synthetic-* placeholders.
+    const s = u.session;
+    if (s) {
+      for (const [j, c] of (s.cookies ?? []).entries()) {
+        const cp = `${p}.session.cookies[${j}]`;
+        if (!SYNTHETIC_COOKIE_DOMAIN.test(c.domain)) add(cp + ".domain", "nonSyntheticDomain", "session cookies are only allowed on localhost, 127.0.0.1 or *.test domains");
+        if (!SYNTHETIC_SESSION_VALUE.test(c.value)) add(cp + ".value", "nonSyntheticSession", "session cookie values must be explicit synthetic-* placeholders, never real tokens");
+      }
+      for (const [j, o] of (s.origins ?? []).entries()) {
+        const op = `${p}.session.origins[${j}]`;
+        if (!SYNTHETIC_ORIGIN.test(o.origin)) add(op + ".origin", "nonSyntheticOrigin", "storageState origins must be local or *.test origins");
+        for (const [k, item] of o.localStorage.entries()) if (!SYNTHETIC_SESSION_VALUE.test(item.value)) add(`${op}.localStorage[${k}].value`, "nonSyntheticSession", "localStorage session values must be explicit synthetic-* placeholders, never real tokens");
+      }
+    }
   });
   for (const x of scanText(JSON.stringify(fx))) add("$", "privacy", `${x.kind}: ${x.sample}`);
   const fixed = Date.parse(fx.fixedNow);
@@ -43,6 +61,19 @@ export function loadFixture(path) {
 }
 
 export const fixtureHash = (fx) => createHash("sha256").update(JSON.stringify(fx)).digest("hex");
+
+/**
+ * Playwright storageState ({ cookies, origins }) for a fixture user's synthetic session, or undefined when the user has none.
+ * Only values that passed validateFixture() (local/.test domains, synthetic-* placeholders) are emitted. Each browser context still gets its own copy.
+ */
+export function storageStateFor(fx, userKey) {
+  const user = fx.users.find((u) => u.userKey === userKey);
+  if (!user) throw new Error(`unknown user ${userKey}`);
+  if (!user.session) return undefined;
+  const cookies = (user.session.cookies ?? []).map((c) => ({ name: c.name, value: c.value, domain: c.domain, path: c.path ?? "/", expires: c.expires ?? -1, httpOnly: c.httpOnly ?? true, secure: c.secure ?? false, sameSite: c.sameSite ?? "Lax" }));
+  const origins = (user.session.origins ?? []).map((o) => ({ origin: o.origin, localStorage: o.localStorage.map((x) => ({ name: x.name, value: x.value })) }));
+  return { cookies, origins };
+}
 
 /** seed: validates and writes seed.json next to the capture work dir. The product's local test server reads it on /__kfb/reset (hook) or at start-up. */
 export function writeSeed(fx, outDir) {

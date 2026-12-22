@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "fixtureId": "fx.clinic-training.v1",
+  "seedVersion": 1,
+  "fixedNow": "2026-01-15T09:00:00Z",
+  "timezone": "Africa/Cairo",
+  "organisation": {
+    "orgId": "org-clinic-training",
+    "name": "Demo Training Clinic",
+    "market": "EG",
+    "plan": "pro",
+    "branches": [
+      { "branchId": "br-clinic-main", "name": "Demo Main Clinic", "type": "clinic" }
+    ]
+  },
+  "users": [
+    {
+      "userKey": "u-front-desk",
+      "displayName": "Sara Training Demo",
+      "email": "front.desk@training.invalid",
+      "phone": "+999 555 0101",
+      "branchIds": ["br-clinic-main"],
+      "permissions": ["authenticated"],
+      "flags": ["clinic.prearrival_checkin"],
+      "session": {
+        "cookies": [
+          { "name": "kfb_training_session", "value": "synthetic-clinic-training-demo", "domain": "localhost", "path": "/", "httpOnly": true, "secure": false, "sameSite": "Lax" }
+        ],
+        "origins": [
+          { "origin": "http://localhost:3000", "localStorage": [{ "name": "kfbUser", "value": "synthetic-clinic-training-demo" }] }
+        ]
+      }
+    }
+  ],
+  "records": [
+    { "recordKey": "r-invite-1", "kind": "invitation", "label": "Layla Demo, invitation pending", "fields": { "status": "pending" } }
+  ]
+}
