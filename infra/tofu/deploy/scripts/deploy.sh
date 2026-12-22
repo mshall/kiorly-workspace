@@ -40,7 +40,10 @@ trigger() {
       case "$st" in Success)
         # the host writes the id it applied to state/<env>/applied; "Success" alone does not prove the intended release is running
         if [ -n "$want" ]; then
-          got="$(aws s3 cp "$(scheme)/state/$env_id/applied" - 2>/dev/null || echo unknown)"
+          errf="$(mktemp)"
+          got="$(aws s3 cp "$(scheme)/state/$env_id/applied" - 2>"$errf" || echo unknown)"
+          [ -s "$errf" ] && echo "state read failed ($(scheme)/state/$env_id/applied): $(cat "$errf")" >&2
+          rm -f "$errf"
           [ "$got" = "$want" ] || { echo "host reports release $got applied, expected $want" >&2; return 1; }
         fi
         echo "deploy applied${want:+ ($want)}"; return 0;; Failed|Cancelled|TimedOut) aws ssm list-command-invocations --command-id "$cid" --details --query 'CommandInvocations[0].CommandPlugins[0].Output' --output text | tail -40; return 1;; esac
