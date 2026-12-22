@@ -1,0 +1,266 @@
+{
+  "gate": "G08",
+  "title": "G08 synthetic flow probes — proposal A provider-side answerer (CANDIDATE; not coordinator-locked)",
+  "label": "DRY_RUN",
+  "kind": "DRY_RUN",
+  "evidenceLabel": "DRY_RUN",
+  "mockOnly": false,
+  "passClaimed": false,
+  "verdict": "DRY_RUN",
+  "verdictReasons": [
+    "dry-run records current read-only state only — not a G08 drill run, no injection, NOT PASS"
+  ],
+  "verdictNote": "DRY_RUN — current read-only state only. Not a G08 drill run, not PASS; no injection was performed (both services expected up).",
+  "gateRow": {
+    "claimed": false,
+    "owner": "coordinator",
+    "recorded": false,
+    "note": "gate rows are recorded only by the coordinator"
+  },
+  "environment": "AWS TEST",
+  "scope": "Read-only GET probes via https://api.test.kiorly.com; synthetic data only; no injection (operator stops kx-test-platform-api-1 separately).",
+  "mode": "dry-run",
+  "phase": "baseline",
+  "flow": {
+    "name": "proposal-A-provider-side-answerer",
+    "scopeStatus": "CANDIDATE_UNCONFIRMED",
+    "scopeLockConfirmed": false,
+    "reading": "B_PROVIDER_ANSWERER (proposal A, candidate)",
+    "proposalRef": "clinic mailbox e6439836 / aa8b8aa8 (proposal sent; coordinator reply pending)",
+    "configPath": "platform/test/separation-drills/g08-flow.config.json",
+    "note": "Proposal A provider-side probes are candidates only; /api/v1/specialties and /api/v1/care-types are provider-routed catalog routes, not recorded Switch/Hub endpoints. They are G08 evidence only if the coordinator explicitly locks them as the G08 route families."
+  },
+  "scopeLock": {
+    "confirmed": false,
+    "mailboxRef": null,
+    "reading": "B_PROVIDER_ANSWERER (proposal A, candidate)",
+    "flow": "PENDING_COORDINATOR_CONFIRMATION",
+    "endpoints": [
+      "GET /api/v1/specialties",
+      "GET /api/v1/care-types",
+      "GET /api/v1/health/ready"
+    ],
+    "expectedAnswerer": "kx-test-platform-provider-1 for /api/v1/specialties and /api/v1/care-types; none (gateway/edge 502) for /api/v1/health/ready while kx-test-platform-api-1 is stopped",
+    "hosts": [
+      "https://api.test.kiorly.com"
+    ],
+    "stopSet": [
+      "kx-test-platform-api-1"
+    ],
+    "permittedRole": "none — public GET probes; no MFA/TOTP-gated role used",
+    "window": {
+      "startUtc": null,
+      "endUtc": null,
+      "approvedBy": null
+    },
+    "pending": [
+      "flow confirmed? — coordinator scope-lock reply not received; the plan flags the conflict between 'Switch' (provider-side answerer, proposal A) and 'Hub e2e with Clinic stopped' (manifest/DS-1 Reading A)",
+      "endpoints confirmed? — /api/v1/specialties and /api/v1/care-types are provider-routed catalog routes, not recorded Switch/Hub endpoints; /api/v1/health/ready is the marketplace control path (negative control, expect 502 when api is stopped). Catalog routes are not G08 evidence unless the coordinator explicitly locks them as the G08 route families",
+      "stop set confirmed? — proposal: kx-test-platform-api-1 only (plan row 5), restored by the operator; Reading A would instead lock 'Clinic' / Hub hosts",
+      "window confirmed? — startUtc/endUtc/approvedBy missing; one drill at a time; no window assigned",
+      "trigger posted? — 'SEPARATION VERIFIED on TEST | evidence' not recorded as posted",
+      "routing ready? — 'PROVIDER ZONE REMOVED | sha' and 'provider routed on TEST' not recorded as announced",
+      "permitted role/session confirmed? — none needed for the public candidate probes; any bearer step needs a coordinator-named non-MFA synthetic role",
+      "attribution method confirmed? — eth0 counters + container state (or Hub writer signal for Reading A)"
+    ]
+  },
+  "trigger": {
+    "announcement": "SEPARATION VERIFIED on TEST | evidence",
+    "posted": false,
+    "reference": null
+  },
+  "stopSet": [
+    "kx-test-platform-api-1"
+  ],
+  "injection": {
+    "performedByScript": false,
+    "operatorStopConfirmed": null,
+    "attributionConfirmed": false,
+    "note": "Operator stops kx-test-platform-api-1 separately through the approved TEST path and restores it after probing. This script performs no injection: it never stops, starts or restarts any container."
+  },
+  "attribution": {
+    "performedByScript": false,
+    "confirmedByFlag": false,
+    "method": "operator-owned: eth0 rx/tx per-container counters + container state (or locked Hub writer-ownership signal)",
+    "note": "A public 200 does not prove the answerer. Answerer attribution (eth0 rx/tx counters + container state, or Hub writer-ownership signal if Reading A is locked) is collected by the operator and appended before the coordinator records the gate row."
+  },
+  "syntheticSession": {
+    "used": false,
+    "authMode": "none — public GET probes, no token/session needed"
+  },
+  "buildId": "78a453b4aebfede3f0f10e0f4e1c3fadce17c975",
+  "builtAt": "2026-12-21T20:45:21.172Z",
+  "buildIdBefore": "78a453b4aebfede3f0f10e0f4e1c3fadce17c975",
+  "buildIdAfter": "78a453b4aebfede3f0f10e0f4e1c3fadce17c975",
+  "buildUnchanged": true,
+  "buildIdSource": {
+    "url": "https://admin.test.kiorly.com/build-id.json",
+    "before": {
+      "ok": true,
+      "url": "https://admin.test.kiorly.com/build-id.json",
+      "fetchedAt": "2026-12-22T14:16:53Z",
+      "httpStatus": 200,
+      "buildId": "78a453b4aebfede3f0f10e0f4e1c3fadce17c975",
+      "builtAt": "2026-12-21T20:45:21.172Z"
+    },
+    "after": {
+      "ok": true,
+      "url": "https://admin.test.kiorly.com/build-id.json",
+      "fetchedAt": "2026-12-22T14:16:54Z",
+      "httpStatus": 200,
+      "buildId": "78a453b4aebfede3f0f10e0f4e1c3fadce17c975",
+      "builtAt": "2026-12-21T20:45:21.172Z"
+    }
+  },
+  "startedAt": "2026-12-22T14:16:53Z",
+  "finishedAt": "2026-12-22T14:16:55Z",
+  "artifact": "_docs/separation-drills/evidence/G08-dryrun-2026-12-22.json",
+  "checks": [
+    {
+      "name": "provider-routed specialties catalog",
+      "id": "specialties",
+      "consumer": "provider-routed catalog consumer — public GET used by browse/booking UIs that list specialties (synthetic anonymous user; no session)",
+      "request": "GET https://api.test.kiorly.com/api/v1/specialties?cb=mxysf597-0-c92f8796",
+      "method": "GET",
+      "path": "/api/v1/specialties",
+      "routeClass": "provider-routed catalog route (candidate only — not a recorded Switch/Hub endpoint)",
+      "cacheBust": true,
+      "expectedStatus": 200,
+      "observedStatus": 200,
+      "expectedAnswerer": "kx-test-platform-provider-1",
+      "answererAttribution": "not performed by this script — operator eth0 counters/container state (or locked Hub writer signal) required",
+      "observed": "HTTP 200 · 2813 B · sha256 3a9c5151ff78764bfb21dbea98023fc1d3fe6077ea5a1f1e8d67072ebd0d8186 · x-cache: Miss from cloudfront · 2026-12-22T14:16:54Z",
+      "expected": "HTTP 200 · answerer kx-test-platform-provider-1",
+      "ok": true,
+      "bytes": 2813,
+      "sha256": "3a9c5151ff78764bfb21dbea98023fc1d3fe6077ea5a1f1e8d67072ebd0d8186",
+      "xCache": "Miss from cloudfront",
+      "observedAtUtc": "2026-12-22T14:16:54Z",
+      "dateHeader": "Tue, 22 Dec 2026 14:16:54 GMT",
+      "headers": {
+        "date": "Tue, 22 Dec 2026 14:16:54 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": null,
+        "cache-control": null,
+        "x-cache": "Miss from cloudfront",
+        "cf-cache-status": null,
+        "age": null,
+        "server": null,
+        "via": "1.1 Caddy, 1.1 7fd2e53766edf2c95772fedd22bce34e.cloudfront.net (CloudFront)"
+      },
+      "warnings": [],
+      "reference": {
+        "source": "runbook phase2-p4-g08-g12-runbook §1.3 (21 Dec observation) + dry-run 22 Dec",
+        "expectedStatus": 200,
+        "expectedBytes": 2813,
+        "expectedSha256": "3a9c5151ff78764bfb21dbea98023fc1d3fe6077ea5a1f1e8d67072ebd0d8186",
+        "matchesBytes": true,
+        "matchesSha256": true,
+        "note": "informational only — does not change ok; baseline/outage bodies may be dynamic"
+      }
+    },
+    {
+      "name": "provider-routed care-types catalog",
+      "id": "care-types",
+      "consumer": "provider-routed catalog consumer — public GET used by browse/booking UIs that list care types (synthetic anonymous user; no session)",
+      "request": "GET https://api.test.kiorly.com/api/v1/care-types?cb=mxysf597-1-e4cce7a0",
+      "method": "GET",
+      "path": "/api/v1/care-types",
+      "routeClass": "provider-routed catalog route (candidate only — not a recorded Switch/Hub endpoint)",
+      "cacheBust": true,
+      "expectedStatus": 200,
+      "observedStatus": 200,
+      "expectedAnswerer": "kx-test-platform-provider-1",
+      "answererAttribution": "not performed by this script — operator eth0 counters/container state (or locked Hub writer signal) required",
+      "observed": "HTTP 200 · 479 B · sha256 ad92299284d9bae8492031c5918c5e5f29b598da508804f7bb287bb9ac1282a7 · x-cache: Miss from cloudfront · 2026-12-22T14:16:54Z",
+      "expected": "HTTP 200 · answerer kx-test-platform-provider-1",
+      "ok": true,
+      "bytes": 479,
+      "sha256": "ad92299284d9bae8492031c5918c5e5f29b598da508804f7bb287bb9ac1282a7",
+      "xCache": "Miss from cloudfront",
+      "observedAtUtc": "2026-12-22T14:16:54Z",
+      "dateHeader": "Tue, 22 Dec 2026 14:16:54 GMT",
+      "headers": {
+        "date": "Tue, 22 Dec 2026 14:16:54 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "479",
+        "cache-control": null,
+        "x-cache": "Miss from cloudfront",
+        "cf-cache-status": null,
+        "age": null,
+        "server": null,
+        "via": "1.1 Caddy, 1.1 7fd2e53766edf2c95772fedd22bce34e.cloudfront.net (CloudFront)"
+      },
+      "warnings": [],
+      "reference": {
+        "source": "runbook phase2-p4-g08-g12-runbook §1.3 (21 Dec observation) + dry-run 22 Dec",
+        "expectedStatus": 200,
+        "expectedBytes": 479,
+        "expectedSha256": "ad92299284d9bae8492031c5918c5e5f29b598da508804f7bb287bb9ac1282a7",
+        "matchesBytes": true,
+        "matchesSha256": true,
+        "note": "informational only — does not change ok; baseline/outage bodies may be dynamic"
+      }
+    },
+    {
+      "name": "marketplace control health/ready (negative control)",
+      "id": "health-ready",
+      "consumer": "marketplace/ops control consumer — health/ready control path; while kx-test-platform-api-1 is stopped it must stop answering 200, proving the outage is real",
+      "request": "GET https://api.test.kiorly.com/api/v1/health/ready?cb=mxysf597-2-0ff15dcf",
+      "method": "GET",
+      "path": "/api/v1/health/ready",
+      "routeClass": "marketplace-owned control path (monolith); unavailable when kx-test-platform-api-1 is stopped",
+      "cacheBust": true,
+      "expectedStatus": 200,
+      "observedStatus": 200,
+      "expectedAnswerer": "kx-test-platform-api-1 (marketplace control path; confirm the live handler in the window)",
+      "answererAttribution": "not performed by this script — operator eth0 counters/container state (or locked Hub writer signal) required",
+      "observed": "HTTP 200 · 18 B · sha256 31bf75f4c0a97cc1f7b60df824fa390b3be9ba014f29b63c87c698ba63d9a9fd · x-cache: Miss from cloudfront · 2026-12-22T14:16:54Z",
+      "expected": "HTTP 200 · answerer kx-test-platform-api-1 (marketplace control path; confirm the live handler in the window)",
+      "ok": true,
+      "bytes": 18,
+      "sha256": "31bf75f4c0a97cc1f7b60df824fa390b3be9ba014f29b63c87c698ba63d9a9fd",
+      "xCache": "Miss from cloudfront",
+      "observedAtUtc": "2026-12-22T14:16:54Z",
+      "dateHeader": "Tue, 22 Dec 2026 14:16:54 GMT",
+      "headers": {
+        "date": "Tue, 22 Dec 2026 14:16:54 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "18",
+        "cache-control": null,
+        "x-cache": "Miss from cloudfront",
+        "cf-cache-status": null,
+        "age": null,
+        "server": null,
+        "via": "1.1 Caddy, 1.1 54ba4737103cb6263e414e602fbbe752.cloudfront.net (CloudFront)"
+      },
+      "warnings": [],
+      "reference": {
+        "source": "runbook phase2-p4-g08-g12-runbook §1.3 (21 Dec observation: 18 B) + dry-run 22 Dec",
+        "expectedStatus": 200,
+        "expectedBytes": 18,
+        "expectedSha256": "31bf75f4c0a97cc1f7b60df824fa390b3be9ba014f29b63c87c698ba63d9a9fd",
+        "matchesBytes": true,
+        "matchesSha256": true,
+        "note": "informational only — does not change ok; baseline/outage bodies may be dynamic"
+      }
+    }
+  ],
+  "checksSummary": {
+    "total": 3,
+    "matched": 3,
+    "mismatched": 0,
+    "warnings": 0
+  },
+  "checkOutcome": "ALL_EXPECTED",
+  "skipped": [],
+  "gatedSteps": [],
+  "cleanup": [
+    "none — read-only GET probes only; no injection, no container or data change"
+  ],
+  "notes": [
+    "Candidate proposal A (provider-side answerer) — pending coordinator scope lock; no coordinator confirmation, trigger or window is recorded in this file.",
+    "No tokens, cookies, OTP digits, authorization headers or response bodies are recorded; only status, byte size, sha256, x-cache and a safe header subset.",
+    "Answerer attribution is NOT performed by this script: a public 200 alone proves nothing about the answerer."
+  ]
+}
