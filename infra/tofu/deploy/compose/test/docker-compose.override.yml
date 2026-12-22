@@ -14,3 +14,16 @@ services:
   dental-web: { mem_limit: 48m }
   orthanc: { mem_limit: 512m } # dormant (profile pacs); index in PostgreSQL, images in the imaging bucket, so no image bytes on the host disk
   postgres: { mem_limit: 640m }
+
+  # TEST only: the provider calls the marketplace-owned handles over the signed port (SEPARATION_PORT_*_MARKETPLACE_REMOTE/SERVE); defaults stay false everywhere else.
+  platform-marketplace:
+    environment:
+      SEPARATION_PORT_OWNER_READ_MARKETPLACE_SERVE: "true"
+      SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_SERVE: "true"
+      SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_SERVE: "true"
+  platform-provider:
+    environment:
+      SEPARATION_PORT_OWNER_READ_MARKETPLACE_REMOTE: "true"
+      SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_REMOTE: "true"
+      SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_REMOTE: "true"
+      SEPARATION_PEER_MARKETPLACE_URL: "http://platform-marketplace:4010"
