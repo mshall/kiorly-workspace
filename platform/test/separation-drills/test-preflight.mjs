@@ -22,6 +22,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { evaluatePrerequisites, DEFAULT_CONFIG_PATH as G08_CONFIG_PATH } from './g08-flow.mjs';
+import { evaluateGatePrerequisites, Q3B_GATES } from './drill-gating.mjs';
 
 export const BUILD_ID_URL = 'https://admin.test.kiorly.com/build-id.json';
 export const TEST_HOST = 'admin.test.kiorly.com';
@@ -86,7 +87,7 @@ export async function fetchBuildId(url = BUILD_ID_URL, fetchImpl = fetch) {
   return res.json();
 }
 
-export async function preflight({ gate, expect = DS3_COMMIT, url = BUILD_ID_URL, fetchImpl = fetch, g08ConfigPath = G08_CONFIG_PATH } = {}) {
+export async function preflight({ gate, expect = DS3_COMMIT, url = BUILD_ID_URL, fetchImpl = fetch, g08ConfigPath = G08_CONFIG_PATH, gateConfigPath = null, gateConfig = null } = {}) {
   const base = { gate, environment: 'AWS TEST', expect, url };
   if (gate && !GATES.includes(gate)) return { ...base, decision: 'BLOCKED', reason: `unknown gate ${gate}` };
   if (!isTestUrl(url)) return { ...base, decision: 'BLOCKED', reason: `refusing non-TEST url ${url}` };
@@ -109,6 +110,36 @@ export async function preflight({ gate, expect = DS3_COMMIT, url = BUILD_ID_URL,
     }
     if (!chk.ready) return { ...base, decision: 'BLOCKED', buildId: parsed.buildId, builtAt: parsed.builtAt, reason: chk.reason, unmetPrerequisites: [] };
     return { ...base, decision: 'READY', buildId: parsed.buildId, builtAt: parsed.builtAt, reason: `${chk.reason}; ${prereqs.reason}`, unmetPrerequisites: [] };
+  }
+  if (Q3B_GATES.includes(gate)) {
+    // Q3b drill specs (G07/G12/G13): a matching TEST build is not enough — the coordinator trigger
+    // `SEPARATION VERIFIED on TEST | evidence` (with reference) and every applicable prerequisite
+    // must be present, otherwise the drill refuses to run (BLOCKED with the exact ids).
+    const gateState = evaluateGatePrerequisites({ gate, configPath: gateConfigPath, config: gateConfig });
+    const trigger = gateState.trigger ?? null;
+    if (!gateState.ready) {
+      return {
+        ...base,
+        decision: 'BLOCKED',
+        buildId: parsed.buildId,
+        builtAt: parsed.builtAt,
+        reason: `${gateState.reason}${chk.ready ? ` (TEST build ${parsed.buildId.slice(0, 8)} matches DS-3 or newer, but the build alone is not enough)` : `; ${chk.reason}`}`,
+        unmetPrerequisites: gateState.unmet ?? [],
+        trigger,
+      };
+    }
+    if (!chk.ready) {
+      return { ...base, decision: 'BLOCKED', buildId: parsed.buildId, builtAt: parsed.builtAt, reason: chk.reason, unmetPrerequisites: [], trigger };
+    }
+    return {
+      ...base,
+      decision: 'READY',
+      buildId: parsed.buildId,
+      builtAt: parsed.builtAt,
+      reason: `${chk.reason}; ${gateState.reason}`,
+      unmetPrerequisites: [],
+      trigger,
+    };
   }
   return { ...base, decision: chk.ready ? 'READY' : 'BLOCKED', buildId: parsed.buildId, builtAt: parsed.builtAt, reason: chk.reason };
 }

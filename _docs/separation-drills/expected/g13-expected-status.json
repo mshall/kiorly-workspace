@@ -1,0 +1,411 @@
+{
+  "gate": "G13",
+  "title": "G13 — Deployment order and rollback (contracts N and N-1; AWS TEST only; synthetic data only)",
+  "drillKind": "deploy-order-rollback-n-n1",
+  "environment": "AWS TEST",
+  "status": "PREPARED_EXPECTED_STATUS_TABLE — not evidence, no PASS; drill is BLOCKED until the trigger is posted",
+  "trigger": {
+    "announcement": "SEPARATION VERIFIED on TEST | evidence",
+    "posted": false,
+    "reference": null
+  },
+  "phases": [
+    "preflight",
+    "deploy-order-provider-first",
+    "deploy-order-marketplace-first",
+    "rollback-provider",
+    "rollback-marketplace",
+    "restore-known-good"
+  ],
+  "honesty": "Expected-status table only. A drill is PASS only from a real AWS TEST run with a recorded REAL_TEST evidence artifact; dry-run never PASS. PASS requires all required checks ok:true, skipped empty, and the coordinator records the gate row.",
+  "rows": [
+    {
+      "id": "preflight-release-manifest",
+      "phase": "preflight",
+      "family": null,
+      "actor": "operator",
+      "kind": "identity",
+      "request": null,
+      "expectedStatus": null,
+      "expectedAnswerer": null,
+      "expectedBody": null,
+      "expected": "Release identity recorded for marketplace N, marketplace N-1, provider N, provider N-1: sha, buildId (40-hex), imageDigest (sha256:...), tag, timestamp. Provider N-1 image tag/digest is deployable.",
+      "primaryPrerequisite": "G13-P3",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ]
+    },
+    {
+      "id": "preflight-contracts-n-n1",
+      "phase": "preflight",
+      "family": null,
+      "actor": "operator",
+      "kind": "contract",
+      "request": null,
+      "expectedStatus": null,
+      "expectedAnswerer": null,
+      "expectedBody": null,
+      "expected": "Signed port contracts N and N-1 present; marketplace N <-> provider N-1 and marketplace N-1 <-> provider N contract fixtures pass; versioned against the marketplace pin.",
+      "primaryPrerequisite": "G13-P4",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ]
+    },
+    {
+      "id": "preflight-dispatch-and-window",
+      "phase": "preflight",
+      "family": null,
+      "actor": "operator",
+      "kind": "operator",
+      "request": null,
+      "expectedStatus": null,
+      "expectedAnswerer": null,
+      "expectedBody": null,
+      "expected": "Coordinator dispatch reference + approved window recorded; one deploy at a time; expand-and-contract migrations only; synthetic data baseline recorded; no concurrent deploy/drill; buildId before recorded.",
+      "primaryPrerequisite": "G13-P5",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ]
+    },
+    {
+      "id": "preflight-workflow-inputs",
+      "phase": "preflight",
+      "family": null,
+      "actor": "operator",
+      "kind": "operator",
+      "request": null,
+      "expectedStatus": null,
+      "expectedAnswerer": null,
+      "expectedBody": null,
+      "expected": "provider_svc and provider_svc_sha recorded as provider release inputs; marketplace deploy path recorded; per-service rollback runbook recorded; row 10 destructive rollback excluded.",
+      "primaryPrerequisite": "G13-P6",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ]
+    },
+    {
+      "id": "provider-first-provider-deploy-n",
+      "phase": "deploy-order-provider-first",
+      "family": null,
+      "actor": "operator",
+      "kind": "release",
+      "request": null,
+      "expectedStatus": null,
+      "expectedAnswerer": null,
+      "expectedBody": null,
+      "expected": "Provider deployed alone to N at healthy/ready 200; smoke passes against marketplace N-1; kx-test-platform-api-1/marketplace release identity unchanged (sha/buildId/imageDigest/tag equal to N-1 snapshot); N/N-1 contracts compatible.",
+      "primaryPrerequisite": "G13-P2",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ]
+    },
+    {
+      "id": "provider-first-marketplace-deploy-n",
+      "phase": "deploy-order-provider-first",
+      "family": null,
+      "actor": "operator",
+      "kind": "release",
+      "request": null,
+      "expectedStatus": null,
+      "expectedAnswerer": null,
+      "expectedBody": null,
+      "expected": "Marketplace deployed alone to N; both services healthy/ready 200; smoke passes; provider release identity unchanged during marketplace deploy; both services at healthy N.",
+      "primaryPrerequisite": "G13-P2",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ]
+    },
+    {
+      "id": "marketplace-first-marketplace-deploy-n",
+      "phase": "deploy-order-marketplace-first",
+      "family": null,
+      "actor": "operator",
+      "kind": "release",
+      "request": null,
+      "expectedStatus": null,
+      "expectedAnswerer": null,
+      "expectedBody": null,
+      "expected": "Marketplace deployed alone to N at healthy/ready 200; smoke passes against provider N-1; provider release identity unchanged (sha/buildId/imageDigest/tag equal to N-1 snapshot); N/N-1 contracts compatible.",
+      "primaryPrerequisite": "G13-P2",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ]
+    },
+    {
+      "id": "marketplace-first-provider-deploy-n",
+      "phase": "deploy-order-marketplace-first",
+      "family": null,
+      "actor": "operator",
+      "kind": "release",
+      "request": null,
+      "expectedStatus": null,
+      "expectedAnswerer": null,
+      "expectedBody": null,
+      "expected": "Provider deployed alone to N; both services healthy/ready 200; smoke passes; marketplace release identity unchanged during provider deploy; both services at healthy N.",
+      "primaryPrerequisite": "G13-P2",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ]
+    },
+    {
+      "id": "rollback-provider-to-n-minus-1",
+      "phase": "rollback-provider",
+      "family": null,
+      "actor": "operator",
+      "kind": "release",
+      "request": null,
+      "expectedStatus": null,
+      "expectedAnswerer": null,
+      "expectedBody": null,
+      "expected": "Provider rolled back alone to N-1 at healthy/ready 200; smoke passes against marketplace N; marketplace release identity unchanged (sha/buildId/imageDigest/tag equal to N); N-1 provider contracts compatible; expand-and-contract migrations only, no destructive schema rollback; synthetic data undamaged; rollback result recorded.",
+      "primaryPrerequisite": "G13-P7",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ]
+    },
+    {
+      "id": "rollback-provider-restore-n",
+      "phase": "rollback-provider",
+      "family": null,
+      "actor": "operator",
+      "kind": "identity",
+      "request": null,
+      "expectedStatus": null,
+      "expectedAnswerer": null,
+      "expectedBody": null,
+      "expected": "Provider restored to N at healthy/ready 200; both services at N; smoke passes; identities recorded.",
+      "primaryPrerequisite": "G13-P3",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ]
+    },
+    {
+      "id": "rollback-marketplace-to-n-minus-1",
+      "phase": "rollback-marketplace",
+      "family": null,
+      "actor": "operator",
+      "kind": "release",
+      "request": null,
+      "expectedStatus": null,
+      "expectedAnswerer": null,
+      "expectedBody": null,
+      "expected": "Marketplace rolled back alone to N-1 at healthy/ready 200; smoke passes against provider N; provider release identity unchanged (sha/buildId/imageDigest/tag equal to N); N-1 marketplace contracts compatible; expand-and-contract migrations only, no destructive schema rollback; synthetic data undamaged; rollback result recorded.",
+      "primaryPrerequisite": "G13-P7",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ]
+    },
+    {
+      "id": "rollback-marketplace-restore-n",
+      "phase": "rollback-marketplace",
+      "family": null,
+      "actor": "operator",
+      "kind": "identity",
+      "request": null,
+      "expectedStatus": null,
+      "expectedAnswerer": null,
+      "expectedBody": null,
+      "expected": "Marketplace restored to N at healthy/ready 200; both services at N; smoke passes; identities recorded.",
+      "primaryPrerequisite": "G13-P3",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ]
+    },
+    {
+      "id": "final-restored-known-good",
+      "phase": "restore-known-good",
+      "family": null,
+      "actor": "operator",
+      "kind": "observability",
+      "request": null,
+      "expectedStatus": null,
+      "expectedAnswerer": null,
+      "expectedBody": null,
+      "expected": "Known-good release restored: both services healthy/ready 200; smoke passes; buildId after recorded (unchanged unless documented); cleanup/residue recorded; skipped empty.",
+      "primaryPrerequisite": "G13-P8",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ]
+    },
+    {
+      "id": "final-synthetic-data-undamaged",
+      "phase": "restore-known-good",
+      "family": null,
+      "actor": "operator",
+      "kind": "observability",
+      "request": null,
+      "expectedStatus": null,
+      "expectedAnswerer": null,
+      "expectedBody": null,
+      "expected": "Pre/post synthetic fixture reads match (synthetic data undamaged); expand-and-contract migrations only; row-10 destructive schema rollback not performed; no production/Huawei/real data.",
+      "primaryPrerequisite": "G13-P8",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ]
+    }
+  ],
+  "gatedFlows": [
+    {
+      "flow": "Destructive schema rollback / production-like restore (plan row 10)",
+      "gateId": "ROW_10_HELD_GATE",
+      "expected": "BLOCKED — held behind coordinator window and ownership prefix; never run as part of G13; failed rollback recorded as defect, not retried in a loop",
+      "status": "BLOCKED"
+    }
+  ],
+  "notExercised": [
+    {
+      "item": "Full N/N-1 contract matrix across every port op",
+      "reason": "Only the ops actually exercised are proven; coordinator locks the exercised ops",
+      "status": "BLOCKED"
+    }
+  ],
+  "releaseMatrix": {
+    "services": [
+      "marketplace",
+      "provider"
+    ],
+    "current": "N",
+    "previous": "N-1",
+    "deployOrders": [
+      "provider->marketplace",
+      "marketplace->provider"
+    ],
+    "rollbacks": [
+      "provider N->N-1 while marketplace stays N",
+      "marketplace N->N-1 while provider stays N"
+    ],
+    "workflowInputs": [
+      "provider_svc",
+      "provider_svc_sha"
+    ],
+    "constraints": [
+      "one deploy at a time (coordinator owns dispatch)",
+      "each side deploys and rolls back alone in both orders",
+      "the opposite side's release is unchanged (SHA/buildId/imageDigest/tag equal)",
+      "N-1 contracts compatible in both directions",
+      "rollback only safe with expand-and-contract migrations; no destructive schema rollback (plan row 10 held)",
+      "failed rollback is a defect to report, not a retry loop",
+      "synthetic data undamaged; no production/Huawei/real data"
+    ]
+  },
+  "contracts": {
+    "versions": [
+      "N",
+      "N-1"
+    ],
+    "directions": [
+      "marketplace N <-> provider N-1",
+      "marketplace N-1 <-> provider N"
+    ],
+    "compatibleBothDirections": true,
+    "note": "Signed port contracts must be N/N-1 compatible in both directions; compatibility lives in signed port clients, not mutable refs."
+  },
+  "identityFields": [
+    "sha",
+    "buildId",
+    "imageDigest",
+    "tag",
+    "timestamp",
+    "healthReadiness",
+    "smoke",
+    "rollback"
+  ]
+}

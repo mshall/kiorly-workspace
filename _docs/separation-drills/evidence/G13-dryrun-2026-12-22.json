@@ -1,0 +1,903 @@
+{
+  "gate": "G13",
+  "title": "G13 — Deployment order and rollback (contracts N and N-1; AWS TEST only; synthetic data only)",
+  "label": "DRY_RUN",
+  "kind": "DRY_RUN",
+  "evidenceLabel": "DRY_RUN",
+  "mockOnly": false,
+  "passClaimed": false,
+  "verdict": "BLOCKED",
+  "verdictReasons": [
+    "DRY_RUN only — every drill step is evaluated against the trigger+prerequisite registry; unmet ids make dependent steps BLOCKED; no probe call, no injection, no TEST write other than this dry-run file, NOT PASS",
+    "trigger not posted: trigger \"SEPARATION VERIFIED on TEST | evidence\" not posted (trigger.posted !== true); unmet prerequisites: G13-P1 NOT_POSTED; G13-P2 NOT_MET; G13-P3 NOT_MET; G13-P4 NOT_MET; G13-P5 NOT_GRANTED; G13-P6 NOT_MET; G13-P7 NOT_MET; G13-P8 NOT_RUN"
+  ],
+  "verdictNote": "DRY_RUN — configuration-driven drill matrix only: trigger and prerequisites are evaluated from the config registry and every unmet id makes the dependent steps BLOCKED with its exact id. No probe call, no injection, no write on TEST other than this dry-run file; never PASS.",
+  "gateRow": {
+    "claimed": false,
+    "owner": "coordinator",
+    "recorded": false,
+    "note": "gate rows are recorded only by the coordinator"
+  },
+  "environment": "AWS TEST",
+  "drill": {
+    "name": "g13-deploy-order-and-rollback",
+    "kind": "deploy-order-rollback-n-n1",
+    "configVersion": 1,
+    "scopeStatus": "PREPARED_BLOCKED_ON_TRIGGER",
+    "phases": [
+      "preflight",
+      "deploy-order-provider-first",
+      "deploy-order-marketplace-first",
+      "rollback-provider",
+      "rollback-marketplace",
+      "restore-known-good"
+    ],
+    "configPath": "platform/test/separation-drills/g13-deploy-rollback-drill.config.json",
+    "stopSet": [],
+    "expectedTable": "_docs/separation-drills/expected/g13-expected-status.json",
+    "expectedTableInSync": true
+  },
+  "scopeLock": {
+    "confirmed": false,
+    "mailboxRef": null,
+    "stopSet": [],
+    "window": {
+      "startUtc": null,
+      "endUtc": null,
+      "approvedBy": null
+    },
+    "pending": [
+      "trigger posted? — 'SEPARATION VERIFIED on TEST | evidence' not recorded as posted",
+      "two independently deployable images/tags? — provider TEST deploy blocked on missing AWS_DEPLOY_ROLE_ARN + IAM trust; #465 DRAFT d747a448",
+      "N and N-1 artifacts pinned? — provider N-1 release readiness (plan row 8, ab6e41e2) not confirmed",
+      "signed port contracts N/N-1 compatible both directions? — contract fixtures not confirmed",
+      "coordinator dispatch + approved deploy window? — not requested/granted; one deploy at a time",
+      "per-service rollback runbooks? — not yet in place; expand-and-contract only, row 10 held"
+    ]
+  },
+  "trigger": {
+    "announcement": "SEPARATION VERIFIED on TEST | evidence",
+    "posted": false,
+    "reference": null,
+    "effectiveMet": false,
+    "triggerReason": "trigger \"SEPARATION VERIFIED on TEST | evidence\" not posted (trigger.posted !== true)"
+  },
+  "injection": {
+    "performedByScript": false,
+    "executedByScript": false,
+    "stopSet": [],
+    "operatorObservationsOnly": true,
+    "note": "Deploy/rollback actions are dispatched by the coordinator and performed by the approved TEST deploy operator one at a time. Scripts never deploy, roll back, stop/start containers, call SSM/docker or edit release refs; they validate operator-supplied release/observation evidence and never claim PASS without a real TEST run. A failed rollback is a defect, not a retry loop; no destructive schema rollback (row 10 held)."
+  },
+  "attribution": null,
+  "identityFields": [
+    "sha",
+    "buildId",
+    "imageDigest",
+    "tag",
+    "timestamp",
+    "healthReadiness",
+    "smoke",
+    "rollback"
+  ],
+  "releaseMatrix": {
+    "services": [
+      "marketplace",
+      "provider"
+    ],
+    "current": "N",
+    "previous": "N-1",
+    "deployOrders": [
+      "provider->marketplace",
+      "marketplace->provider"
+    ],
+    "rollbacks": [
+      "provider N->N-1 while marketplace stays N",
+      "marketplace N->N-1 while provider stays N"
+    ],
+    "workflowInputs": [
+      "provider_svc",
+      "provider_svc_sha"
+    ],
+    "constraints": [
+      "one deploy at a time (coordinator owns dispatch)",
+      "each side deploys and rolls back alone in both orders",
+      "the opposite side's release is unchanged (SHA/buildId/imageDigest/tag equal)",
+      "N-1 contracts compatible in both directions",
+      "rollback only safe with expand-and-contract migrations; no destructive schema rollback (plan row 10 held)",
+      "failed rollback is a defect to report, not a retry loop",
+      "synthetic data undamaged; no production/Huawei/real data"
+    ]
+  },
+  "contracts": {
+    "versions": [
+      "N",
+      "N-1"
+    ],
+    "directions": [
+      "marketplace N <-> provider N-1",
+      "marketplace N-1 <-> provider N"
+    ],
+    "compatibleBothDirections": true,
+    "note": "Signed port contracts must be N/N-1 compatible in both directions; compatibility lives in signed port clients, not mutable refs."
+  },
+  "flagsPolicy": null,
+  "prerequisites": [
+    {
+      "id": "G13-P1",
+      "kind": "trigger",
+      "chainRow": 7,
+      "label": "Trigger 'SEPARATION VERIFIED on TEST | evidence' posted with evidence ref",
+      "state": "NOT_POSTED",
+      "met": false,
+      "applicable": true,
+      "owner": "coordinator",
+      "evidenceRef": null,
+      "note": "Post-trigger drill; a pre-trigger run is invalid."
+    },
+    {
+      "id": "G13-P2",
+      "kind": "prerequisite",
+      "chainRow": null,
+      "label": "Two independently deployable services on TEST (marketplace + provider images/tags); 'PROVIDER ZONE REMOVED | sha' / 'provider routed on TEST' as applicable",
+      "state": "NOT_MET",
+      "met": false,
+      "applicable": true,
+      "owner": "coordinator + provider/marketplace lanes",
+      "evidenceRef": null,
+      "note": "Manifest/ledger G13 BLOCKED: no independent provider artifact deployed."
+    },
+    {
+      "id": "G13-P3",
+      "kind": "prerequisite",
+      "chainRow": null,
+      "label": "Release N and N-1 artifacts pinned for both services: SHA, buildId 40-hex, imageDigest, tag, timestamp; provider N-1 image tag/digest deployable (plan row 8 readiness)",
+      "state": "NOT_MET",
+      "met": false,
+      "applicable": true,
+      "owner": "ab6e41e2 + release lanes",
+      "evidenceRef": null,
+      "note": null
+    },
+    {
+      "id": "G13-P4",
+      "kind": "prerequisite",
+      "chainRow": null,
+      "label": "Signed port contracts N and N-1 present and compatible in both directions (marketplace N <-> provider N-1 and marketplace N-1 <-> provider N); contract fixtures pass CI and are versioned against the marketplace pin",
+      "state": "NOT_MET",
+      "met": false,
+      "applicable": true,
+      "owner": "ab6e41e2 + coordinator",
+      "evidenceRef": null,
+      "note": "Compatibility must be in signed port clients, not mutable branch refs."
+    },
+    {
+      "id": "G13-P5",
+      "kind": "prerequisite",
+      "chainRow": null,
+      "label": "Coordinator dispatch + approved deploy window; one deploy at a time; dispatch reference recorded; no concurrent deploy/drill",
+      "state": "NOT_GRANTED",
+      "met": false,
+      "applicable": true,
+      "owner": "coordinator",
+      "evidenceRef": null,
+      "note": null
+    },
+    {
+      "id": "G13-P6",
+      "kind": "prerequisite",
+      "chainRow": null,
+      "label": "Release workflow inputs provider_svc and provider_svc_sha present/usable for the provider deploy; marketplace deploy path recorded",
+      "state": "NOT_MET",
+      "met": false,
+      "applicable": true,
+      "owner": "provider lane + coordinator",
+      "evidenceRef": null,
+      "note": null
+    },
+    {
+      "id": "G13-P7",
+      "kind": "prerequisite",
+      "chainRow": null,
+      "label": "Per-service deploy/rollback runbooks present; rollback only with expand-and-contract migrations; no destructive schema rollback (plan row 10 held); failed rollback = defect to report, not a retry loop",
+      "state": "NOT_MET",
+      "met": false,
+      "applicable": true,
+      "owner": "ab6e41e2 + coordinator",
+      "evidenceRef": null,
+      "note": null
+    },
+    {
+      "id": "G13-P8",
+      "kind": "prerequisite",
+      "chainRow": null,
+      "label": "TEST preflight READY (build-id 40-hex before/after); synthetic data baseline recorded; synthetic data undamaged after; no production/Huawei/real data",
+      "state": "NOT_RUN",
+      "met": false,
+      "applicable": true,
+      "owner": "DeepSeek runner",
+      "evidenceRef": null,
+      "note": null
+    }
+  ],
+  "prerequisiteSummary": {
+    "total": 8,
+    "applicable": 8,
+    "met": 0,
+    "unmet": 8,
+    "blockingIds": [
+      "G13-P1",
+      "G13-P2",
+      "G13-P3",
+      "G13-P4",
+      "G13-P5",
+      "G13-P6",
+      "G13-P7",
+      "G13-P8"
+    ],
+    "notApplicableIds": [],
+    "triggerMet": false,
+    "triggerReason": "trigger \"SEPARATION VERIFIED on TEST | evidence\" not posted (trigger.posted !== true)"
+  },
+  "blockingPrerequisiteIds": [
+    "G13-P1",
+    "G13-P2",
+    "G13-P3",
+    "G13-P4",
+    "G13-P5",
+    "G13-P6",
+    "G13-P7",
+    "G13-P8"
+  ],
+  "unmetPrerequisites": [
+    {
+      "id": "G13-P1",
+      "kind": "trigger",
+      "state": "NOT_POSTED",
+      "label": "Trigger 'SEPARATION VERIFIED on TEST | evidence' posted with evidence ref",
+      "owner": "coordinator"
+    },
+    {
+      "id": "G13-P2",
+      "kind": "prerequisite",
+      "state": "NOT_MET",
+      "label": "Two independently deployable services on TEST (marketplace + provider images/tags); 'PROVIDER ZONE REMOVED | sha' / 'provider routed on TEST' as applicable",
+      "owner": "coordinator + provider/marketplace lanes"
+    },
+    {
+      "id": "G13-P3",
+      "kind": "prerequisite",
+      "state": "NOT_MET",
+      "label": "Release N and N-1 artifacts pinned for both services: SHA, buildId 40-hex, imageDigest, tag, timestamp; provider N-1 image tag/digest deployable (plan row 8 readiness)",
+      "owner": "ab6e41e2 + release lanes"
+    },
+    {
+      "id": "G13-P4",
+      "kind": "prerequisite",
+      "state": "NOT_MET",
+      "label": "Signed port contracts N and N-1 present and compatible in both directions (marketplace N <-> provider N-1 and marketplace N-1 <-> provider N); contract fixtures pass CI and are versioned against the marketplace pin",
+      "owner": "ab6e41e2 + coordinator"
+    },
+    {
+      "id": "G13-P5",
+      "kind": "prerequisite",
+      "state": "NOT_GRANTED",
+      "label": "Coordinator dispatch + approved deploy window; one deploy at a time; dispatch reference recorded; no concurrent deploy/drill",
+      "owner": "coordinator"
+    },
+    {
+      "id": "G13-P6",
+      "kind": "prerequisite",
+      "state": "NOT_MET",
+      "label": "Release workflow inputs provider_svc and provider_svc_sha present/usable for the provider deploy; marketplace deploy path recorded",
+      "owner": "provider lane + coordinator"
+    },
+    {
+      "id": "G13-P7",
+      "kind": "prerequisite",
+      "state": "NOT_MET",
+      "label": "Per-service deploy/rollback runbooks present; rollback only with expand-and-contract migrations; no destructive schema rollback (plan row 10 held); failed rollback = defect to report, not a retry loop",
+      "owner": "ab6e41e2 + coordinator"
+    },
+    {
+      "id": "G13-P8",
+      "kind": "prerequisite",
+      "state": "NOT_RUN",
+      "label": "TEST preflight READY (build-id 40-hex before/after); synthetic data baseline recorded; synthetic data undamaged after; no production/Huawei/real data",
+      "owner": "DeepSeek runner"
+    }
+  ],
+  "steps": [
+    {
+      "id": "preflight-release-manifest",
+      "phase": "preflight",
+      "actor": "operator",
+      "kind": "identity",
+      "name": "Pin release manifests for marketplace N/N-1 and provider N/N-1",
+      "expected": "Release identity recorded for marketplace N, marketplace N-1, provider N, provider N-1: sha, buildId (40-hex), imageDigest (sha256:...), tag, timestamp. Provider N-1 image tag/digest is deployable.",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "primaryPrerequisite": "G13-P3",
+      "expectedAnswerer": null,
+      "blockedBy": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "status": "BLOCKED",
+      "passClaimed": false,
+      "executed": false,
+      "blockedReason": "G13-P1 NOT_POSTED, G13-P2 NOT_MET, G13-P3 NOT_MET, G13-P4 NOT_MET, G13-P5 NOT_GRANTED, G13-P6 NOT_MET, G13-P7 NOT_MET, G13-P8 NOT_RUN",
+      "observed": null,
+      "checks": []
+    },
+    {
+      "id": "preflight-contracts-n-n1",
+      "phase": "preflight",
+      "actor": "operator",
+      "kind": "contract",
+      "name": "Verify signed port contracts N and N-1 compatible both directions",
+      "expected": "Signed port contracts N and N-1 present; marketplace N <-> provider N-1 and marketplace N-1 <-> provider N contract fixtures pass; versioned against the marketplace pin.",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "primaryPrerequisite": "G13-P4",
+      "expectedAnswerer": null,
+      "blockedBy": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "status": "BLOCKED",
+      "passClaimed": false,
+      "executed": false,
+      "blockedReason": "G13-P1 NOT_POSTED, G13-P2 NOT_MET, G13-P3 NOT_MET, G13-P4 NOT_MET, G13-P5 NOT_GRANTED, G13-P6 NOT_MET, G13-P7 NOT_MET, G13-P8 NOT_RUN",
+      "observed": null,
+      "checks": []
+    },
+    {
+      "id": "preflight-dispatch-and-window",
+      "phase": "preflight",
+      "actor": "operator",
+      "kind": "operator",
+      "name": "Coordinator dispatch, approved window, one-deploy-at-a-time and synthetic baseline",
+      "expected": "Coordinator dispatch reference + approved window recorded; one deploy at a time; expand-and-contract migrations only; synthetic data baseline recorded; no concurrent deploy/drill; buildId before recorded.",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "primaryPrerequisite": "G13-P5",
+      "expectedAnswerer": null,
+      "blockedBy": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "status": "BLOCKED",
+      "passClaimed": false,
+      "executed": false,
+      "blockedReason": "G13-P1 NOT_POSTED, G13-P2 NOT_MET, G13-P3 NOT_MET, G13-P4 NOT_MET, G13-P5 NOT_GRANTED, G13-P6 NOT_MET, G13-P7 NOT_MET, G13-P8 NOT_RUN",
+      "observed": null,
+      "checks": []
+    },
+    {
+      "id": "preflight-workflow-inputs",
+      "phase": "preflight",
+      "actor": "operator",
+      "kind": "operator",
+      "name": "Release workflow inputs and per-service deploy/rollback runbook recorded",
+      "expected": "provider_svc and provider_svc_sha recorded as provider release inputs; marketplace deploy path recorded; per-service rollback runbook recorded; row 10 destructive rollback excluded.",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "primaryPrerequisite": "G13-P6",
+      "expectedAnswerer": null,
+      "blockedBy": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "status": "BLOCKED",
+      "passClaimed": false,
+      "executed": false,
+      "blockedReason": "G13-P1 NOT_POSTED, G13-P2 NOT_MET, G13-P3 NOT_MET, G13-P4 NOT_MET, G13-P5 NOT_GRANTED, G13-P6 NOT_MET, G13-P7 NOT_MET, G13-P8 NOT_RUN",
+      "observed": null,
+      "checks": []
+    },
+    {
+      "id": "provider-first-provider-deploy-n",
+      "phase": "deploy-order-provider-first",
+      "actor": "operator",
+      "kind": "release",
+      "name": "Deploy order 1 (provider->marketplace): deploy provider N alone while marketplace stays N-1",
+      "expected": "Provider deployed alone to N at healthy/ready 200; smoke passes against marketplace N-1; kx-test-platform-api-1/marketplace release identity unchanged (sha/buildId/imageDigest/tag equal to N-1 snapshot); N/N-1 contracts compatible.",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "primaryPrerequisite": "G13-P2",
+      "expectedAnswerer": null,
+      "blockedBy": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "status": "BLOCKED",
+      "passClaimed": false,
+      "executed": false,
+      "blockedReason": "G13-P1 NOT_POSTED, G13-P2 NOT_MET, G13-P3 NOT_MET, G13-P4 NOT_MET, G13-P5 NOT_GRANTED, G13-P6 NOT_MET, G13-P7 NOT_MET, G13-P8 NOT_RUN",
+      "observed": null,
+      "checks": []
+    },
+    {
+      "id": "provider-first-marketplace-deploy-n",
+      "phase": "deploy-order-provider-first",
+      "actor": "operator",
+      "kind": "release",
+      "name": "Deploy order 1: deploy marketplace N alone while provider N stays",
+      "expected": "Marketplace deployed alone to N; both services healthy/ready 200; smoke passes; provider release identity unchanged during marketplace deploy; both services at healthy N.",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "primaryPrerequisite": "G13-P2",
+      "expectedAnswerer": null,
+      "blockedBy": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "status": "BLOCKED",
+      "passClaimed": false,
+      "executed": false,
+      "blockedReason": "G13-P1 NOT_POSTED, G13-P2 NOT_MET, G13-P3 NOT_MET, G13-P4 NOT_MET, G13-P5 NOT_GRANTED, G13-P6 NOT_MET, G13-P7 NOT_MET, G13-P8 NOT_RUN",
+      "observed": null,
+      "checks": []
+    },
+    {
+      "id": "marketplace-first-marketplace-deploy-n",
+      "phase": "deploy-order-marketplace-first",
+      "actor": "operator",
+      "kind": "release",
+      "name": "Deploy order 2 (marketplace->provider): deploy marketplace N alone while provider stays N-1",
+      "expected": "Marketplace deployed alone to N at healthy/ready 200; smoke passes against provider N-1; provider release identity unchanged (sha/buildId/imageDigest/tag equal to N-1 snapshot); N/N-1 contracts compatible.",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "primaryPrerequisite": "G13-P2",
+      "expectedAnswerer": null,
+      "blockedBy": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "status": "BLOCKED",
+      "passClaimed": false,
+      "executed": false,
+      "blockedReason": "G13-P1 NOT_POSTED, G13-P2 NOT_MET, G13-P3 NOT_MET, G13-P4 NOT_MET, G13-P5 NOT_GRANTED, G13-P6 NOT_MET, G13-P7 NOT_MET, G13-P8 NOT_RUN",
+      "observed": null,
+      "checks": []
+    },
+    {
+      "id": "marketplace-first-provider-deploy-n",
+      "phase": "deploy-order-marketplace-first",
+      "actor": "operator",
+      "kind": "release",
+      "name": "Deploy order 2: deploy provider N alone while marketplace N stays",
+      "expected": "Provider deployed alone to N; both services healthy/ready 200; smoke passes; marketplace release identity unchanged during provider deploy; both services at healthy N.",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "primaryPrerequisite": "G13-P2",
+      "expectedAnswerer": null,
+      "blockedBy": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "status": "BLOCKED",
+      "passClaimed": false,
+      "executed": false,
+      "blockedReason": "G13-P1 NOT_POSTED, G13-P2 NOT_MET, G13-P3 NOT_MET, G13-P4 NOT_MET, G13-P5 NOT_GRANTED, G13-P6 NOT_MET, G13-P7 NOT_MET, G13-P8 NOT_RUN",
+      "observed": null,
+      "checks": []
+    },
+    {
+      "id": "rollback-provider-to-n-minus-1",
+      "phase": "rollback-provider",
+      "actor": "operator",
+      "kind": "release",
+      "name": "Roll back provider N -> N-1 alone while marketplace stays N",
+      "expected": "Provider rolled back alone to N-1 at healthy/ready 200; smoke passes against marketplace N; marketplace release identity unchanged (sha/buildId/imageDigest/tag equal to N); N-1 provider contracts compatible; expand-and-contract migrations only, no destructive schema rollback; synthetic data undamaged; rollback result recorded.",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "primaryPrerequisite": "G13-P7",
+      "expectedAnswerer": null,
+      "blockedBy": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "status": "BLOCKED",
+      "passClaimed": false,
+      "executed": false,
+      "blockedReason": "G13-P1 NOT_POSTED, G13-P2 NOT_MET, G13-P3 NOT_MET, G13-P4 NOT_MET, G13-P5 NOT_GRANTED, G13-P6 NOT_MET, G13-P7 NOT_MET, G13-P8 NOT_RUN",
+      "observed": null,
+      "checks": []
+    },
+    {
+      "id": "rollback-provider-restore-n",
+      "phase": "rollback-provider",
+      "actor": "operator",
+      "kind": "identity",
+      "name": "Restore provider to known-good N after provider rollback",
+      "expected": "Provider restored to N at healthy/ready 200; both services at N; smoke passes; identities recorded.",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "primaryPrerequisite": "G13-P3",
+      "expectedAnswerer": null,
+      "blockedBy": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "status": "BLOCKED",
+      "passClaimed": false,
+      "executed": false,
+      "blockedReason": "G13-P1 NOT_POSTED, G13-P2 NOT_MET, G13-P3 NOT_MET, G13-P4 NOT_MET, G13-P5 NOT_GRANTED, G13-P6 NOT_MET, G13-P7 NOT_MET, G13-P8 NOT_RUN",
+      "observed": null,
+      "checks": []
+    },
+    {
+      "id": "rollback-marketplace-to-n-minus-1",
+      "phase": "rollback-marketplace",
+      "actor": "operator",
+      "kind": "release",
+      "name": "Roll back marketplace N -> N-1 alone while provider stays N",
+      "expected": "Marketplace rolled back alone to N-1 at healthy/ready 200; smoke passes against provider N; provider release identity unchanged (sha/buildId/imageDigest/tag equal to N); N-1 marketplace contracts compatible; expand-and-contract migrations only, no destructive schema rollback; synthetic data undamaged; rollback result recorded.",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "primaryPrerequisite": "G13-P7",
+      "expectedAnswerer": null,
+      "blockedBy": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "status": "BLOCKED",
+      "passClaimed": false,
+      "executed": false,
+      "blockedReason": "G13-P1 NOT_POSTED, G13-P2 NOT_MET, G13-P3 NOT_MET, G13-P4 NOT_MET, G13-P5 NOT_GRANTED, G13-P6 NOT_MET, G13-P7 NOT_MET, G13-P8 NOT_RUN",
+      "observed": null,
+      "checks": []
+    },
+    {
+      "id": "rollback-marketplace-restore-n",
+      "phase": "rollback-marketplace",
+      "actor": "operator",
+      "kind": "identity",
+      "name": "Restore marketplace to known-good N after marketplace rollback",
+      "expected": "Marketplace restored to N at healthy/ready 200; both services at N; smoke passes; identities recorded.",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "primaryPrerequisite": "G13-P3",
+      "expectedAnswerer": null,
+      "blockedBy": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "status": "BLOCKED",
+      "passClaimed": false,
+      "executed": false,
+      "blockedReason": "G13-P1 NOT_POSTED, G13-P2 NOT_MET, G13-P3 NOT_MET, G13-P4 NOT_MET, G13-P5 NOT_GRANTED, G13-P6 NOT_MET, G13-P7 NOT_MET, G13-P8 NOT_RUN",
+      "observed": null,
+      "checks": []
+    },
+    {
+      "id": "final-restored-known-good",
+      "phase": "restore-known-good",
+      "actor": "operator",
+      "kind": "observability",
+      "name": "Final restore verification: known-good release, both services healthy, buildId after recorded",
+      "expected": "Known-good release restored: both services healthy/ready 200; smoke passes; buildId after recorded (unchanged unless documented); cleanup/residue recorded; skipped empty.",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "primaryPrerequisite": "G13-P8",
+      "expectedAnswerer": null,
+      "blockedBy": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "status": "BLOCKED",
+      "passClaimed": false,
+      "executed": false,
+      "blockedReason": "G13-P1 NOT_POSTED, G13-P2 NOT_MET, G13-P3 NOT_MET, G13-P4 NOT_MET, G13-P5 NOT_GRANTED, G13-P6 NOT_MET, G13-P7 NOT_MET, G13-P8 NOT_RUN",
+      "observed": null,
+      "checks": []
+    },
+    {
+      "id": "final-synthetic-data-undamaged",
+      "phase": "restore-known-good",
+      "actor": "operator",
+      "kind": "observability",
+      "name": "Synthetic data undamaged; no destructive rollback performed",
+      "expected": "Pre/post synthetic fixture reads match (synthetic data undamaged); expand-and-contract migrations only; row-10 destructive schema rollback not performed; no production/Huawei/real data.",
+      "requires": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "primaryPrerequisite": "G13-P8",
+      "expectedAnswerer": null,
+      "blockedBy": [
+        "G13-P1",
+        "G13-P2",
+        "G13-P3",
+        "G13-P4",
+        "G13-P5",
+        "G13-P6",
+        "G13-P7",
+        "G13-P8"
+      ],
+      "status": "BLOCKED",
+      "passClaimed": false,
+      "executed": false,
+      "blockedReason": "G13-P1 NOT_POSTED, G13-P2 NOT_MET, G13-P3 NOT_MET, G13-P4 NOT_MET, G13-P5 NOT_GRANTED, G13-P6 NOT_MET, G13-P7 NOT_MET, G13-P8 NOT_RUN",
+      "observed": null,
+      "checks": []
+    }
+  ],
+  "stepsSummary": {
+    "total": 14,
+    "blocked": 14,
+    "notRun": 0,
+    "passed": 0,
+    "failed": 0,
+    "passClaimed": 0
+  },
+  "stepsBlockedByPrimaryPrerequisite": {
+    "G13-P3": 3,
+    "G13-P4": 1,
+    "G13-P5": 1,
+    "G13-P6": 1,
+    "G13-P2": 4,
+    "G13-P7": 2,
+    "G13-P8": 2
+  },
+  "blockedStepIds": [
+    "preflight-release-manifest",
+    "preflight-contracts-n-n1",
+    "preflight-dispatch-and-window",
+    "preflight-workflow-inputs",
+    "provider-first-provider-deploy-n",
+    "provider-first-marketplace-deploy-n",
+    "marketplace-first-marketplace-deploy-n",
+    "marketplace-first-provider-deploy-n",
+    "rollback-provider-to-n-minus-1",
+    "rollback-provider-restore-n",
+    "rollback-marketplace-to-n-minus-1",
+    "rollback-marketplace-restore-n",
+    "final-restored-known-good",
+    "final-synthetic-data-undamaged"
+  ],
+  "gatedFlows": [
+    {
+      "flow": "Destructive schema rollback / production-like restore (plan row 10)",
+      "gateId": "ROW_10_HELD_GATE",
+      "expected": "BLOCKED — held behind coordinator window and ownership prefix; never run as part of G13; failed rollback recorded as defect, not retried in a loop",
+      "status": "BLOCKED"
+    }
+  ],
+  "misclassifiedRoutes": null,
+  "notExercised": [
+    {
+      "item": "Full N/N-1 contract matrix across every port op",
+      "reason": "Only the ops actually exercised are proven; coordinator locks the exercised ops",
+      "status": "BLOCKED"
+    }
+  ],
+  "liveGateMissing": null,
+  "observationsProvided": false,
+  "executedLive": false,
+  "preflight": null,
+  "buildId": "78a453b4aebfede3f0f10e0f4e1c3fadce17c975",
+  "builtAt": "2026-12-21T20:45:21.172Z",
+  "buildIdBefore": "78a453b4aebfede3f0f10e0f4e1c3fadce17c975",
+  "buildIdAfter": "78a453b4aebfede3f0f10e0f4e1c3fadce17c975",
+  "buildUnchanged": true,
+  "build": {
+    "before": {
+      "ok": true,
+      "url": "https://admin.test.kiorly.com/build-id.json",
+      "fetchedAt": "2026-12-22T16:49:26Z",
+      "buildId": "78a453b4aebfede3f0f10e0f4e1c3fadce17c975",
+      "builtAt": "2026-12-21T20:45:21.172Z",
+      "reason": "ok"
+    },
+    "after": {
+      "ok": true,
+      "url": "https://admin.test.kiorly.com/build-id.json",
+      "fetchedAt": "2026-12-22T16:49:27Z",
+      "buildId": "78a453b4aebfede3f0f10e0f4e1c3fadce17c975",
+      "builtAt": "2026-12-21T20:45:21.172Z",
+      "reason": "ok"
+    },
+    "unchanged": true
+  },
+  "expectedTableRef": "_docs/separation-drills/expected/g13-expected-status.json",
+  "cleanup": [
+    "restore known-good release N on both services; verify health/readiness and smoke",
+    "record release identities (SHA, buildId, image digest, tag, timestamps), rollback results and synthetic data check",
+    "record cleanup list and residue; coordinator records the gate row"
+  ],
+  "notes": "Prepared expected-status table + config-driven harness (BUILT). Dry-run only until the trigger is posted; dry-run never PASS. No G13 PASS claimed. Coordinator owns dispatch; one deploy at a time.",
+  "startedAt": "2026-12-22T16:49:26Z",
+  "finishedAt": "2026-12-22T16:49:27Z",
+  "artifact": "_docs/separation-drills/evidence/G13-dryrun-2026-12-22.json"
+}
