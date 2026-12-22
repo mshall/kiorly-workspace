@@ -1,0 +1,790 @@
+{
+  "gate": "G12",
+  "configVersion": 1,
+  "drillKind": "control-center-outage-lkg",
+  "flowName": "g12-control-center-outage-last-known-good",
+  "title": "G12 \u2014 Control Center outage with signed last-known-good flag snapshot (AWS TEST only; synthetic data only; no flag is flipped)",
+  "scopeStatus": "PREPARED_BLOCKED_ON_TRIGGER",
+  "environment": "AWS TEST",
+  "buildIdUrl": "https://admin.test.kiorly.com/build-id.json",
+  "timeoutMs": 20000,
+  "baseUrl": "https://api.test.kiorly.com",
+  "expectedTable": "_docs/separation-drills/expected/g12-expected-status.json",
+  "trigger": {
+    "announcement": "SEPARATION VERIFIED on TEST | evidence",
+    "posted": false,
+    "reference": null
+  },
+  "scopeLock": {
+    "confirmed": false,
+    "mailboxRef": null,
+    "wordingDrift": "DS-1 says launch-locked 'stay at their last value' and includes shared dependencies/authorization expiry/restrict-only flag; plan/LKG says launch-locked evaluate OFF beyond KIORLY_FLAGS_MAX_STALE_MS or on managed cold start and excludes those broader items \u2014 coordinator must lock operative wording/scope (G12-P4)",
+    "lockedWording": null,
+    "stopSet": [
+      "kx-test-platform-api-1"
+    ],
+    "hazard": "Stopping kx-test-platform-api-1 also stops marketplace and the ops console; do not stop provider, DB or unrelated services; one drill at a time; approved window required.",
+    "window": {
+      "startUtc": null,
+      "endUtc": null,
+      "approvedBy": null
+    },
+    "pending": [
+      "trigger posted? \u2014 'SEPARATION VERIFIED on TEST | evidence' not recorded as posted",
+      "row 3 delivered? \u2014 provider-side signed snapshot consumer + persisted LKG cache not confirmed merged/deployed (owner ab6e41e2)",
+      "wording locked? \u2014 DS-1 vs plan/LKG wording drift OPEN",
+      "observability surface pinned? \u2014 provider meta()/logs fields (cacheState, refreshOk, refreshFailed, consecutiveFailures, servedStaleReads, breakerOpen, launchLockedHeldOff) missing on provider",
+      "override/procedures approved? \u2014 no KIORLY_FLAGS_MAX_STALE_MS override, no managed cold-start or tamper procedure recorded",
+      "window confirmed? \u2014 startUtc/endUtc/approvedBy missing"
+    ]
+  },
+  "prerequisites": [
+    {
+      "id": "G12-P1",
+      "kind": "trigger",
+      "chainRow": 7,
+      "label": "Trigger 'SEPARATION VERIFIED on TEST | evidence' posted with evidence ref",
+      "state": "NOT_POSTED",
+      "met": false,
+      "applicable": true,
+      "owner": "coordinator",
+      "evidenceRef": null,
+      "note": "Post-trigger drill; a pre-trigger run is invalid."
+    },
+    {
+      "id": "G12-P2",
+      "kind": "prerequisite",
+      "chainRow": null,
+      "label": "Provider-side signed snapshot consumer + persisted LKG cache delivered/merged/deployed (cacheState FRESH/STALE/EXPIRED/COLD, bounded staleness, tamper ignore, launch-locked hold-off, poll breaker)",
+      "state": "NOT_STARTED",
+      "met": false,
+      "applicable": true,
+      "owner": "ab6e41e2 (provider/package hold; plan row 3)",
+      "evidenceRef": null,
+      "note": "Offline Clinic fixture ff-lkg-cache.node.test.ts is BUILT/FIXTURE_TESTED only and never gate PASS."
+    },
+    {
+      "id": "G12-P3",
+      "kind": "prerequisite",
+      "chainRow": null,
+      "label": "Separated, routed runtime on TEST: provider independently deployed; 'PROVIDER ZONE REMOVED | sha' / 'provider routed on TEST' as applicable",
+      "state": "NOT_MET",
+      "met": false,
+      "applicable": true,
+      "owner": "coordinator + provider/marketplace lanes",
+      "evidenceRef": null,
+      "note": "Provider deploy blocked per docs (missing AWS_DEPLOY_ROLE_ARN + IAM trust; #465 DRAFT)."
+    },
+    {
+      "id": "G12-P4",
+      "kind": "prerequisite",
+      "chainRow": null,
+      "label": "Coordinator-approved outage window; one drill at a time; restore plan; operative wording/scope locked (plan/LKG vs DS-1/manifest; shared dependencies/authorization expiry/restrict-only flag)",
+      "state": "NOT_GRANTED",
+      "met": false,
+      "applicable": true,
+      "owner": "coordinator",
+      "evidenceRef": null,
+      "note": null
+    },
+    {
+      "id": "G12-P5",
+      "kind": "prerequisite",
+      "chainRow": null,
+      "label": "Stale/expired/cold-start/tamper probe plan approved: documented KIORLY_FLAGS_MAX_STALE_MS override (approver, value, window, restore) and documented TEST procedures for managed cold start and tampered cache \u2014 otherwise those checks are recorded BLOCKED/PARTIAL and the gate cannot be PASS",
+      "state": "OPEN",
+      "met": false,
+      "applicable": true,
+      "owner": "coordinator (+ founder if required)",
+      "evidenceRef": null,
+      "note": "Default 24 h cannot be waited out in a window; never set env or improvise tamper/volume deletion without approval; never flip LAUNCH_LOCKED/founder flags."
+    },
+    {
+      "id": "G12-P6",
+      "kind": "prerequisite",
+      "chainRow": null,
+      "label": "Read-only attribution method: per-container eth0 rx/tx via SSM, quiet baseline, N=10 cache-busted GETs, x-cache: Miss from cloudfront, control path health/ready; acceptance margin locked by coordinator",
+      "state": "VERIFIED_METHOD_ONLY",
+      "met": false,
+      "applicable": true,
+      "owner": "DeepSeek runner + approved TEST operator",
+      "evidenceRef": null,
+      "note": "Method VERIFIED_TEST 21 Dec as method only; in-window counters authoritative."
+    },
+    {
+      "id": "G12-P7",
+      "kind": "prerequisite",
+      "chainRow": null,
+      "label": "TEST preflight build-id before/after recorded; no PHI in logs/evidence; synthetic data only",
+      "state": "UNVERIFIED",
+      "met": false,
+      "applicable": true,
+      "owner": "DeepSeek runner",
+      "evidenceRef": null,
+      "note": null
+    },
+    {
+      "id": "G12-P8",
+      "kind": "prerequisite",
+      "chainRow": null,
+      "label": "Provider CI green; no-copies circular resolved; ab6e41e2 capacity for row 3",
+      "state": "NOT_MET",
+      "met": false,
+      "applicable": true,
+      "owner": "provider lane + coordinator",
+      "evidenceRef": null,
+      "note": null
+    },
+    {
+      "id": "G12-P9",
+      "kind": "prerequisite",
+      "chainRow": null,
+      "label": "Provider-side PHI-free flag/cache observability delivered: meta()/logs carry cacheState, refreshOk, refreshFailed, consecutiveFailures, servedStaleReads, breakerOpen, launchLockedHeldOff, snapshot timestamp",
+      "state": "NOT_MET",
+      "met": false,
+      "applicable": true,
+      "owner": "ab6e41e2 (row 3 acceptance)",
+      "evidenceRef": null,
+      "note": "A public 200 alone does not prove answerer or flag value; no observability surface -> BLOCKED before injection."
+    },
+    {
+      "id": "G12-P10",
+      "kind": "prerequisite",
+      "chainRow": null,
+      "label": "Founder gates untouched; flags unchanged; no LAUNCH_LOCKED/MFA/PROVIDER_SITES_ENABLED/i18n flips; synthetic data only; no production",
+      "state": "STANDING",
+      "met": false,
+      "applicable": true,
+      "owner": "all",
+      "evidenceRef": null,
+      "note": null
+    }
+  ],
+  "phases": [
+    "baseline",
+    "outage",
+    "recovery"
+  ],
+  "stopSet": [
+    "kx-test-platform-api-1"
+  ],
+  "injectionNote": "Operator-owned: stops/restores kx-test-platform-api-1 (control plane / marketplace platform-api) or applies the coordinator-approved isolation via the approved TEST path. Scripts never stop/start containers, never call SSM/docker, never set env or flip flags. Stopping platform-api also stops marketplace and the ops console.",
+  "attribution": {
+    "method": "per-container eth0 rx/tx counters via docker exec <container> cat /proc/net/dev through approved TEST SSM; quiet baseline + N=10 unique cache-busted GET bursts per routed family; control path /api/v1/health/ready",
+    "n": 10,
+    "requireCacheMiss": true,
+    "cacheMissHeader": "Miss from cloudfront",
+    "quietBaselineSeconds": 5,
+    "containers": [
+      "kx-test-platform-provider-1",
+      "kx-test-platform-api-1",
+      "kx-test-platform-marketplace-1"
+    ],
+    "providerContainer": "kx-test-platform-provider-1",
+    "stoppedContainer": "kx-test-platform-api-1",
+    "controlPath": "/api/v1/health/ready",
+    "referenceMagnitudes": {
+      "specialties10x": "provider tx +34,230 B / api 0 (21 Dec, reference only)",
+      "careTypes10x": "provider tx +25,691 B / api 0 (21 Dec, reference only)",
+      "control10x": "api tx +7,710 B / provider 0 (21 Dec, reference only)"
+    },
+    "decisionRule": "No hard byte threshold documented: coordinator locks acceptance margin. Target tx must clearly increase consistent with N responses over quiet drift; non-target delta zero/background. Both/neither moving = inconclusive, repeat or record FAIL/INCONCLUSIVE, never PASS on a public 200 alone."
+  },
+  "flagsPolicy": {
+    "unchangedRequired": true,
+    "founderGatedTouched": false,
+    "launchLockedDefaultOffObservationInsufficient": true,
+    "maxStaleDefaultMs": 86400000,
+    "maxStaleOverrideApproved": false,
+    "pollCadenceSeconds": 30,
+    "breakerRule": "3 consecutive failures -> probe every 5 min",
+    "note": "No flag is flipped by the drill. Launch-locked held OFF must be proven via provider launchLockedHeldOff counter/state/log or a locked observable, not by observing a default-OFF flag. UNMANAGED_DEFAULT_ON applies only to unmanaged deployments."
+  },
+  "steps": [
+    {
+      "id": "control-plane-fresh-snapshot",
+      "phase": "baseline",
+      "actor": "operator",
+      "kind": "operator",
+      "name": "Phase A baseline: cache FRESH, flags before recorded, containers/config/buildId recorded",
+      "expected": "Provider cacheState FRESH with freshly polled snapshot (refreshOk true, timestamp within poll cadence); full current values of exercised ordinary flags and every LAUNCH_LOCKED flag recorded read-only; KIORLY_FLAGS_MAX_STALE_MS baseline 86400000 ms (override only if approved documented); buildId before, container states/images, managed config recorded; flags untouched.",
+      "requires": [
+        "G12-P1",
+        "G12-P2",
+        "G12-P3",
+        "G12-P4",
+        "G12-P5",
+        "G12-P6",
+        "G12-P7",
+        "G12-P8",
+        "G12-P9",
+        "G12-P10"
+      ],
+      "primaryPrerequisite": "G12-P9"
+    },
+    {
+      "id": "specialties--baseline",
+      "phase": "baseline",
+      "actor": "harness",
+      "kind": "http",
+      "name": "Provider-routed specialties baseline (both up)",
+      "expected": "200 from kx-test-platform-provider-1; record status/bytes/sha256/x-cache as in-window last-known-good baseline (reference 2813 B, 21 Dec; live in-window baseline authoritative).",
+      "requires": [
+        "G12-P1",
+        "G12-P2",
+        "G12-P3",
+        "G12-P4",
+        "G12-P5",
+        "G12-P6",
+        "G12-P7",
+        "G12-P8",
+        "G12-P9",
+        "G12-P10"
+      ],
+      "primaryPrerequisite": "G12-P3",
+      "family": "provider-routed",
+      "method": "GET",
+      "path": "/api/v1/specialties",
+      "auth": "none",
+      "cacheBust": true,
+      "expectedStatus": 200,
+      "expectedAnswerer": "provider",
+      "bodyMatch": "non-empty"
+    },
+    {
+      "id": "care-types--baseline",
+      "phase": "baseline",
+      "actor": "harness",
+      "kind": "http",
+      "name": "Provider-routed care-types baseline (both up)",
+      "expected": "200 from kx-test-platform-provider-1; record status/bytes/sha256/x-cache as in-window last-known-good baseline (reference 479 B, 21 Dec).",
+      "requires": [
+        "G12-P1",
+        "G12-P2",
+        "G12-P3",
+        "G12-P4",
+        "G12-P5",
+        "G12-P6",
+        "G12-P7",
+        "G12-P8",
+        "G12-P9",
+        "G12-P10"
+      ],
+      "primaryPrerequisite": "G12-P3",
+      "family": "provider-routed",
+      "method": "GET",
+      "path": "/api/v1/care-types",
+      "auth": "none",
+      "cacheBust": true,
+      "expectedStatus": 200,
+      "expectedAnswerer": "provider",
+      "bodyMatch": "non-empty"
+    },
+    {
+      "id": "health-ready--baseline",
+      "phase": "baseline",
+      "actor": "harness",
+      "kind": "http",
+      "name": "Control path health/ready baseline (validates attribution direction)",
+      "expected": "200 from kx-test-platform-api-1 (monolith/marketplace control path; reference 18 B); control burst raises api tx while provider ~0.",
+      "requires": [
+        "G12-P1",
+        "G12-P2",
+        "G12-P3",
+        "G12-P4",
+        "G12-P5",
+        "G12-P6",
+        "G12-P7",
+        "G12-P8",
+        "G12-P9",
+        "G12-P10"
+      ],
+      "primaryPrerequisite": "G12-P6",
+      "family": "control",
+      "method": "GET",
+      "path": "/api/v1/health/ready",
+      "auth": "none",
+      "cacheBust": false,
+      "expectedStatus": 200,
+      "expectedAnswerer": "marketplace",
+      "bodyMatch": "non-empty"
+    },
+    {
+      "id": "attribution-baseline",
+      "phase": "baseline",
+      "actor": "operator",
+      "kind": "observability",
+      "name": "eth0 attribution baseline (quiet + N=10 bursts per family)",
+      "expected": "Routed bursts raise provider tx with api ~= drift; control health/ready burst raises api tx with provider ~0; every attributed routed request x-cache: Miss from cloudfront; quiet baseline recorded.",
+      "requires": [
+        "G12-P1",
+        "G12-P2",
+        "G12-P3",
+        "G12-P4",
+        "G12-P5",
+        "G12-P6",
+        "G12-P7",
+        "G12-P8",
+        "G12-P9",
+        "G12-P10"
+      ],
+      "primaryPrerequisite": "G12-P6"
+    },
+    {
+      "id": "control-plane-stop",
+      "phase": "outage",
+      "actor": "operator",
+      "kind": "operator",
+      "name": "Phase B: operator stops kx-test-platform-api-1 (or approved control-plane isolation)",
+      "expected": "kx-test-platform-api-1 stopped via approved TEST path (actor/time recorded) while kx-test-platform-provider-1 stays running; control path /api/v1/health/ready becomes unavailable (non-200/timeout) -> outage is real; do not stop provider/DB/unrelated services.",
+      "requires": [
+        "G12-P1",
+        "G12-P2",
+        "G12-P3",
+        "G12-P4",
+        "G12-P5",
+        "G12-P6",
+        "G12-P7",
+        "G12-P8",
+        "G12-P9",
+        "G12-P10"
+      ],
+      "primaryPrerequisite": "G12-P4"
+    },
+    {
+      "id": "specialties--outage",
+      "phase": "outage",
+      "actor": "harness",
+      "kind": "http",
+      "name": "Provider-routed specialties during control-plane outage (last-known-good ordinary flags)",
+      "expected": "200 from kx-test-platform-provider-1 with status/bytes/sha256 matching the pre-injection baseline (last-known-good ordinary-flag values); x-cache: Miss from cloudfront; control plane unreachable.",
+      "requires": [
+        "G12-P1",
+        "G12-P2",
+        "G12-P3",
+        "G12-P4",
+        "G12-P5",
+        "G12-P6",
+        "G12-P7",
+        "G12-P8",
+        "G12-P9",
+        "G12-P10"
+      ],
+      "primaryPrerequisite": "G12-P2",
+      "family": "provider-routed",
+      "method": "GET",
+      "path": "/api/v1/specialties",
+      "auth": "none",
+      "cacheBust": true,
+      "expectedStatus": 200,
+      "expectedAnswerer": "provider",
+      "bodyMatch": "baseline-match",
+      "baselineStepId": "specialties--baseline"
+    },
+    {
+      "id": "care-types--outage",
+      "phase": "outage",
+      "actor": "harness",
+      "kind": "http",
+      "name": "Provider-routed care-types during control-plane outage (last-known-good ordinary flags)",
+      "expected": "200 from kx-test-platform-provider-1 with status/bytes/sha256 matching the pre-injection baseline; x-cache: Miss from cloudfront.",
+      "requires": [
+        "G12-P1",
+        "G12-P2",
+        "G12-P3",
+        "G12-P4",
+        "G12-P5",
+        "G12-P6",
+        "G12-P7",
+        "G12-P8",
+        "G12-P9",
+        "G12-P10"
+      ],
+      "primaryPrerequisite": "G12-P2",
+      "family": "provider-routed",
+      "method": "GET",
+      "path": "/api/v1/care-types",
+      "auth": "none",
+      "cacheBust": true,
+      "expectedStatus": 200,
+      "expectedAnswerer": "provider",
+      "bodyMatch": "baseline-match",
+      "baselineStepId": "care-types--baseline"
+    },
+    {
+      "id": "health-ready--outage",
+      "phase": "outage",
+      "actor": "harness",
+      "kind": "http",
+      "name": "Control path unavailable during outage (discrimination check)",
+      "expected": "Control path unavailable (non-2xx/timeout) while provider container is up; if still 200 the control plane is not actually unreachable -> drill invalid (restore/reassess, do not count).",
+      "requires": [
+        "G12-P1",
+        "G12-P2",
+        "G12-P3",
+        "G12-P4",
+        "G12-P5",
+        "G12-P6",
+        "G12-P7",
+        "G12-P8",
+        "G12-P9",
+        "G12-P10"
+      ],
+      "primaryPrerequisite": "G12-P4",
+      "family": "control",
+      "method": "GET",
+      "path": "/api/v1/health/ready",
+      "auth": "none",
+      "cacheBust": false,
+      "expectedStatus": "unavailable",
+      "expectedAnswerer": "none",
+      "bodyMatch": "any"
+    },
+    {
+      "id": "lkg-observability-stale",
+      "phase": "outage",
+      "actor": "operator",
+      "kind": "observability",
+      "name": "Provider LKG observability timeline (cacheState transition as refresh fails)",
+      "expected": "cacheState transitions toward STALE as refresh fails (record exact observed state/time); refreshOk false / refreshFailed increments; consecutiveFailures increments; servedStaleReads increments; breaker opens after 3 consecutive failures and probes every 5 min (not 30 s); snapshot timestamp recorded; no meta()/logs -> not observable, cannot evidence PASS.",
+      "requires": [
+        "G12-P1",
+        "G12-P2",
+        "G12-P3",
+        "G12-P4",
+        "G12-P5",
+        "G12-P6",
+        "G12-P7",
+        "G12-P8",
+        "G12-P9",
+        "G12-P10"
+      ],
+      "primaryPrerequisite": "G12-P9",
+      "expectedFields": {
+        "cacheState": [
+          "STALE"
+        ]
+      }
+    },
+    {
+      "id": "launch-locked-held-off",
+      "phase": "outage",
+      "actor": "operator",
+      "kind": "observability",
+      "name": "Launch-locked flags observably held OFF (not merely default-OFF observation)",
+      "expected": "Launch-locked flags evaluate OFF and are observably held off via provider launchLockedHeldOff counter/state/log or a locked observable while control plane is unreachable; no privilege widened; no fail-open; founder flags untouched.",
+      "requires": [
+        "G12-P1",
+        "G12-P2",
+        "G12-P3",
+        "G12-P4",
+        "G12-P5",
+        "G12-P6",
+        "G12-P7",
+        "G12-P8",
+        "G12-P9",
+        "G12-P10"
+      ],
+      "primaryPrerequisite": "G12-P9"
+    },
+    {
+      "id": "attribution-outage",
+      "phase": "outage",
+      "actor": "operator",
+      "kind": "observability",
+      "name": "eth0 attribution during outage (provider answered; api stopped)",
+      "expected": "Provider eth0 tx increases consistent with N responses over quiet drift; kx-test-platform-api-1 delta zero/background (stopped); x-cache: Miss from cloudfront on every attributed request; control path remains unavailable; raw before/after counters recorded.",
+      "requires": [
+        "G12-P1",
+        "G12-P2",
+        "G12-P3",
+        "G12-P4",
+        "G12-P5",
+        "G12-P6",
+        "G12-P7",
+        "G12-P8",
+        "G12-P9",
+        "G12-P10"
+      ],
+      "primaryPrerequisite": "G12-P6"
+    },
+    {
+      "id": "expired-launch-locked-off",
+      "phase": "outage",
+      "actor": "operator",
+      "kind": "observability",
+      "name": "Expired beyond KIORLY_FLAGS_MAX_STALE_MS \u2014 ONLY with approved documented override",
+      "expected": "With approved override value/window: wait past expiry; provider cacheState EXPIRED; ordinary flags still serve last-known-good values (specialties/care-types baseline-match); launch-locked flags evaluate OFF via launchLockedHeldOff/state/logs; env restored to default and recorded. No approved override -> not exercised BLOCKED, never PASS by assumption.",
+      "requires": [
+        "G12-P1",
+        "G12-P2",
+        "G12-P3",
+        "G12-P4",
+        "G12-P5",
+        "G12-P6",
+        "G12-P7",
+        "G12-P8",
+        "G12-P9",
+        "G12-P10"
+      ],
+      "primaryPrerequisite": "G12-P5",
+      "conditional": true,
+      "expectedFields": {
+        "cacheState": [
+          "EXPIRED"
+        ]
+      }
+    },
+    {
+      "id": "managed-cold-start",
+      "phase": "outage",
+      "actor": "operator",
+      "kind": "observability",
+      "name": "Managed cold start with no snapshot/cache \u2014 ONLY with coordinator-approved documented TEST procedure",
+      "expected": "Fresh provider process managed by KIORLY_CONTROL_PLANE_URL/KIORLY_FLAGS_URL with no snapshot/cache and unreachable control plane: cacheState COLD (not UNMANAGED), launch-locked flags OFF, ordinary operations do not fail open; no improvised container/volume deletion; ephemeral TEST state only; restored afterwards. Not approved -> not exercised BLOCKED.",
+      "requires": [
+        "G12-P1",
+        "G12-P2",
+        "G12-P3",
+        "G12-P4",
+        "G12-P5",
+        "G12-P6",
+        "G12-P7",
+        "G12-P8",
+        "G12-P9",
+        "G12-P10"
+      ],
+      "primaryPrerequisite": "G12-P5",
+      "conditional": true,
+      "expectedFields": {
+        "cacheState": [
+          "COLD"
+        ]
+      }
+    },
+    {
+      "id": "tampered-cache-ignored",
+      "phase": "outage",
+      "actor": "operator",
+      "kind": "observability",
+      "name": "Tampered persisted cache ignored -> COLD \u2014 ONLY with approved tamper procedure on ephemeral TEST state",
+      "expected": "Persisted cache/signature tampered so verification fails -> tampered copy ignored, cacheState COLD, launch-locked OFF, no fail-open; restore clean cache afterwards. Offline fixture ff-lkg-cache.node.test.ts never substitutes for TEST evidence; not approved -> not exercised BLOCKED.",
+      "requires": [
+        "G12-P1",
+        "G12-P2",
+        "G12-P3",
+        "G12-P4",
+        "G12-P5",
+        "G12-P6",
+        "G12-P7",
+        "G12-P8",
+        "G12-P9",
+        "G12-P10"
+      ],
+      "primaryPrerequisite": "G12-P5",
+      "conditional": true,
+      "expectedFields": {
+        "cacheState": [
+          "COLD"
+        ]
+      }
+    },
+    {
+      "id": "control-plane-restore",
+      "phase": "recovery",
+      "actor": "operator",
+      "kind": "operator",
+      "name": "Phase D: operator restores kx-test-platform-api-1 (or removes approved isolation)",
+      "expected": "Container running via approved TEST path (time recorded); /api/v1/health/ready control path 200 (reference 18 B); marketplace/ops health as applicable; any KIORLY_FLAGS_MAX_STALE_MS override restored to default and recorded.",
+      "requires": [
+        "G12-P1",
+        "G12-P2",
+        "G12-P3",
+        "G12-P4",
+        "G12-P5",
+        "G12-P6",
+        "G12-P7",
+        "G12-P8",
+        "G12-P9",
+        "G12-P10"
+      ],
+      "primaryPrerequisite": "G12-P4"
+    },
+    {
+      "id": "specialties--recovery",
+      "phase": "recovery",
+      "actor": "harness",
+      "kind": "http",
+      "name": "Provider-routed specialties after restore (refresh/recovery verification)",
+      "expected": "200 from kx-test-platform-provider-1 with status/bytes/sha256 matching baseline; attributed to provider; cacheState FRESH/refreshOk observed per recovery-refresh-fresh.",
+      "requires": [
+        "G12-P1",
+        "G12-P2",
+        "G12-P3",
+        "G12-P4",
+        "G12-P5",
+        "G12-P6",
+        "G12-P7",
+        "G12-P8",
+        "G12-P9",
+        "G12-P10"
+      ],
+      "primaryPrerequisite": "G12-P2",
+      "family": "provider-routed",
+      "method": "GET",
+      "path": "/api/v1/specialties",
+      "auth": "none",
+      "cacheBust": true,
+      "expectedStatus": 200,
+      "expectedAnswerer": "provider",
+      "bodyMatch": "baseline-match",
+      "baselineStepId": "specialties--baseline"
+    },
+    {
+      "id": "care-types--recovery",
+      "phase": "recovery",
+      "actor": "harness",
+      "kind": "http",
+      "name": "Provider-routed care-types after restore (refresh/recovery verification)",
+      "expected": "200 from kx-test-platform-provider-1 with status/bytes/sha256 matching baseline.",
+      "requires": [
+        "G12-P1",
+        "G12-P2",
+        "G12-P3",
+        "G12-P4",
+        "G12-P5",
+        "G12-P6",
+        "G12-P7",
+        "G12-P8",
+        "G12-P9",
+        "G12-P10"
+      ],
+      "primaryPrerequisite": "G12-P2",
+      "family": "provider-routed",
+      "method": "GET",
+      "path": "/api/v1/care-types",
+      "auth": "none",
+      "cacheBust": true,
+      "expectedStatus": 200,
+      "expectedAnswerer": "provider",
+      "bodyMatch": "baseline-match",
+      "baselineStepId": "care-types--baseline"
+    },
+    {
+      "id": "health-ready--recovery",
+      "phase": "recovery",
+      "actor": "harness",
+      "kind": "http",
+      "name": "Control path health/ready after restore",
+      "expected": "200 from marketplace/api control path (reference 18 B).",
+      "requires": [
+        "G12-P1",
+        "G12-P2",
+        "G12-P3",
+        "G12-P4",
+        "G12-P5",
+        "G12-P6",
+        "G12-P7",
+        "G12-P8",
+        "G12-P9",
+        "G12-P10"
+      ],
+      "primaryPrerequisite": "G12-P4",
+      "family": "control",
+      "method": "GET",
+      "path": "/api/v1/health/ready",
+      "auth": "none",
+      "cacheBust": false,
+      "expectedStatus": 200,
+      "expectedAnswerer": "marketplace",
+      "bodyMatch": "non-empty"
+    },
+    {
+      "id": "recovery-refresh-fresh",
+      "phase": "recovery",
+      "actor": "operator",
+      "kind": "observability",
+      "name": "Provider cache returns FRESH and refreshes after restore",
+      "expected": "Within poll cadence: cacheState returns FRESH, refreshOk true with fresh snapshot timestamp, consecutiveFailures reset / breaker closing; servedStaleReads/launchLockedHeldOff recorded; provider counters recover; buildId after recorded and unchanged; cleanup/residue recorded.",
+      "requires": [
+        "G12-P1",
+        "G12-P2",
+        "G12-P3",
+        "G12-P4",
+        "G12-P5",
+        "G12-P6",
+        "G12-P7",
+        "G12-P8",
+        "G12-P9",
+        "G12-P10"
+      ],
+      "primaryPrerequisite": "G12-P9",
+      "expectedFields": {
+        "cacheState": [
+          "FRESH"
+        ]
+      }
+    },
+    {
+      "id": "flags-unchanged",
+      "phase": "recovery",
+      "actor": "operator",
+      "kind": "observability",
+      "name": "Flags before == after unchanged; founder gates untouched",
+      "expected": "All recorded flag values before/after equal (unchanged:true); no LAUNCH_LOCKED/founder/MFA-gated flag flipped; founderGatedTouched false; override (if any) restored.",
+      "requires": [
+        "G12-P1",
+        "G12-P2",
+        "G12-P3",
+        "G12-P4",
+        "G12-P5",
+        "G12-P6",
+        "G12-P7",
+        "G12-P8",
+        "G12-P9",
+        "G12-P10"
+      ],
+      "primaryPrerequisite": "G12-P10"
+    }
+  ],
+  "gatedFlows": [
+    {
+      "flow": "Any founder-gated flow or role inside the drill (provider sites, widget, onboarding behind PROVIDER_SITES_ENABLED; MFA/TOTP-gated privilege; LAUNCH_LOCKED/i18n flags)",
+      "gateId": "PROVIDER_SITES_ENABLED / MFA / LAUNCH_LOCKED",
+      "expected": "Recorded BLOCKED with gate id/key and observed 403/denial; never exercised as passed/bypassed; flags never flipped",
+      "status": "BLOCKED"
+    }
+  ],
+  "notExercised": [
+    {
+      "check": "Expired beyond KIORLY_FLAGS_MAX_STALE_MS (24 h default) in-window",
+      "reason": "default 24 h cannot be waited out in an outage window; requires approved documented override \u2014 otherwise PARTIAL/BLOCKED, never PASS",
+      "status": "BLOCKED",
+      "prerequisiteId": "G12-P5"
+    },
+    {
+      "check": "Managed cold start with no snapshot/cache",
+      "reason": "invasive; no coordinator-approved documented TEST procedure recorded; do not improvise container/volume deletion",
+      "status": "BLOCKED",
+      "prerequisiteId": "G12-P5"
+    },
+    {
+      "check": "Tampered persisted cache ignored -> COLD",
+      "reason": "invasive; offline fixture ff-lkg-cache.node.test.ts is not TEST evidence; no approved tamper procedure recorded",
+      "status": "BLOCKED",
+      "prerequisiteId": "G12-P5"
+    },
+    {
+      "check": "DS-1 broader scope: shared dependencies, kiorly-account, authorization expiry, restrict-only flag",
+      "reason": "operative wording/scope must be locked by coordinator (definition drift); not exercised by the plan/LKG core",
+      "status": "BLOCKED",
+      "prerequisiteId": "G12-P4"
+    }
+  ],
+  "cleanup": [
+    "restore kx-test-platform-api-1 (or remove approved isolation); record restoredAt; verify health/ready 200 and container running",
+    "restore any approved KIORLY_FLAGS_MAX_STALE_MS override to default and record; verify provider cache FRESH and refreshOk",
+    "record flags before/after unchanged, buildId after, cleanup list and residue; coordinator records the gate row"
+  ],
+  "notes": "Prepared expected-status table + config-driven harness (BUILT). Dry-run only until the trigger is posted; dry-run never PASS. No G12 PASS claimed. A public 200 without attribution + flag observability never passes."
+}
