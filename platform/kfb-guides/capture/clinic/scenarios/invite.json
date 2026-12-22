@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "scenarioId": "sc.clinic.invite",
+  "product": "clinic",
+  "taskId": "CLN.INVITE:index",
+  "fixtureId": "fx.clinic-training.v1",
+  "userKey": "u-front-desk",
+  "device": "web",
+  "locales": ["en", "ar", "fr", "es"],
+  "layouts": ["desktop"],
+  "startPath": "/invite",
+  "steps": [
+    {
+      "stepId": "s01",
+      "sourceView": "InvitePage",
+      "capture": {
+        "targetElementId": "invite.form",
+        "annotations": [
+          { "n": 1, "elementId": "invite.form", "caption": { "en": "Invite form", "ar": "نموذج الدعوة", "fr": "Formulaire d'invitation", "es": "Formulario de invitación" } }
+        ],
+        "altText": {
+          "en": "Invite page showing the invite form with a field for the team member's contact details and a role.",
+          "ar": "صفحة الدعوة تعرض نموذج الدعوة مع حقل لبيانات اتصال عضو الفريق والدور.",
+          "fr": "Page d'invitation affichant le formulaire avec un champ pour les coordonnées du collègue et un rôle.",
+          "es": "Página de invitación que muestra el formulario con un campo para los datos de contacto del colega y un rol."
+        },
+        "expectedControls": ["invite.form"],
+        "allowedControls": ["invite.form", "invite.contact", "invite.role", "invite.send"]
+      }
+    },
+    {
+      "stepId": "s02",
+      "sourceView": "InvitePage.Form",
+      "actions": [
+        { "type": "fill", "target": "invite.contact", "value": "new.colleague@training.invalid" },
+        { "type": "fill", "target": "invite.role", "value": "Front desk" }
+      ],
+      "capture": {
+        "targetElementId": "invite.send",
+        "annotations": [
+          { "n": 1, "elementId": "invite.send", "caption": { "en": "Send invitation button", "ar": "زر إرسال الدعوة", "fr": "Bouton Envoyer l'invitation", "es": "Botón Enviar invitación" } }
+        ],
+        "altText": {
+          "en": "Invite form filled with a demo colleague's contact details and role, with the Send invitation button highlighted.",
+          "ar": "نموذج الدعوة معبأ ببيانات اتصال زميل تجريبي ودوره، مع تمييز زر إرسال الدعوة.",
+          "fr": "Formulaire d'invitation rempli avec les coordonnées et le rôle d'un collègue de démonstration, bouton Envoyer l'invitation mis en évidence.",
+          "es": "Formulario de invitación relleno con los datos y el rol de un colega de demostración, con el botón Enviar invitación resaltado."
+        },
+        "waitFor": ["invite.send"],
+        "expectedControls": ["invite.send"],
+        "allowedControls": ["invite.form", "invite.contact", "invite.role", "invite.send", "invite.pending-row"]
+      }
+    }
+  ]
+}

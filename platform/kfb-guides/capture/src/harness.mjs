@@ -5,11 +5,11 @@ import { createHash } from "node:crypto";
 import { join, dirname } from "node:path";
 import { decode, regionStats } from "./png.mjs";
 import { scanSnapshot, scanPng, SENSITIVE_SELECTORS } from "./privacy.mjs";
-import { authContextFromFixture } from "./fixture.mjs";
+import { authContextFromFixture, storageStateFor, schemaPath } from "./fixture.mjs";
 import { signatureFor, visibilitySignature } from "../../delivery/filter.ts";
 import { validate } from "../../src/jsonschema.mjs";
 import { schemaHooks } from "../../src/validate.mjs";
-import { schemaPath } from "./fixture.mjs";
+import { checkScenarioInputs, checkFixtureAgainstRegistry } from "./inputs.mjs";
 
 const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\]|.*\.localhost|.*\.test)$/i;
 export const LAYOUTS = { desktop: { width: 1280, height: 800 }, tablet: { width: 820, height: 1180 }, phone: { width: 390, height: 844 }, "text-200": { width: 1280, height: 800 } };
@@ -57,7 +57,8 @@ async function settle(page, waitFor = []) {
 }
 
 /**
- * Run one scenario. cfg: { baseUrl, outDir, build:{appVersion,gitSha,sourceHashes?}, fixture, bundle?:{rowsForTask, articleFor}, allowedHosts?, deviceScaleFactor?, evidenceLabel?, hooks?:{resetPath?}, browser? }
+ * Run one scenario. cfg: { baseUrl, outDir, build:{appVersion,gitSha,sourceHashes?}, fixture, bundle?:{rowsForTask, articleFor}, allowedHosts?, deviceScaleFactor?, evidenceLabel?, hooks?:{resetPath?}, browser?,
+ *   registry?, selectorRegistry?, routes? }  (input preflight: selector ids, startPath route, fixture keys against the permission registry)
  * Returns { records, rejected, results }.
  */
 export async function runScenario(scenario, cfg) {
@@ -67,6 +68,12 @@ export async function runScenario(scenario, cfg) {
   const fx = cfg.fixture;
   if (fx.fixtureId !== scenario.fixtureId) throw new Error(`scenario ${scenario.scenarioId} needs fixture ${scenario.fixtureId}, got ${fx.fixtureId}`);
   const user = fx.users.find((u) => u.userKey === scenario.userKey); if (!user) throw new Error(`unknown user ${scenario.userKey}`);
+  // Preflight the inputs the CLI passes through (registry, selector registry, routes) before any browser is launched.
+  const inputIssues = checkScenarioInputs(scenario, { selectorRegistry: cfg.selectorRegistry, routes: cfg.routes });
+  if (cfg.registry) inputIssues.push(...checkFixtureAgainstRegistry(fx, cfg.registry));
+  if (inputIssues.length) throw new Error("scenario input preflight failed: " + inputIssues.join("; "));
+  // Synthetic login state (fixture-level): each isolated context gets its own copy of this user's synthetic storageState, if the fixture defines one.
+  const storageState = storageStateFor(fx, user.userKey);
   const dsf = cfg.deviceScaleFactor ?? 2;
   const pw = await loadPlaywright();
   const browser = cfg.browser ?? (await pw.chromium.launch());
@@ -78,7 +85,7 @@ export async function runScenario(scenario, cfg) {
       const layout = layoutName(base, locale); const vp = LAYOUTS[base];
       // selective regeneration: skip a locale x layout run when none of its frames is in the stale set
       if (cfg.only && !scenario.steps.some((st) => cfg.only.has(shotId(scenario.product, scenario.taskId, st.stepId, "web", locale, layout)))) continue;
-      const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: dsf, locale: LOCALE_TAG[locale], timezoneId: fx.timezone, reducedMotion: "reduce", colorScheme: "light", serviceWorkers: "block", acceptDownloads: false, permissions: [], bypassCSP: false });
+      const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: dsf, locale: LOCALE_TAG[locale], timezoneId: fx.timezone, reducedMotion: "reduce", colorScheme: "light", serviceWorkers: "block", acceptDownloads: false, permissions: [], bypassCSP: false, ...(storageState ? { storageState } : {}) });
       const page = await ctx.newPage();
       const stepErrors = [];
       await ctx.route("**/*", (route) => { const u = new URL(route.request().url()); if (u.protocol === "data:" || u.protocol === "about:" || u.protocol === "blob:") return route.continue(); const h = u.hostname.toLowerCase(); if (LOCAL.test(h) || (cfg.allowedHosts ?? []).includes(h)) return route.continue(); stepErrors.push(`blocked external request ${u.origin}`); return route.abort(); });

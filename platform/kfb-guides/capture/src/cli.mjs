@@ -1,29 +1,57 @@
 #!/usr/bin/env node
-// kfb-capture <seed|capture|compare|inspect|approve|publish|rollback|drift|privacy> [options]
-// Config (kfb.capture.json): { product, bundleDir, fixture, scenarios:[paths], baseUrl, build:{appVersion,gitSha}, sources, allowedHosts?, deviceScaleFactor?, evidenceLabel?, workDir?, hooks?, enabledDependencies? }
+// kfb-capture <seed|capture|compare|inspect|approve|publish|rollback|drift|privacy|inputs|storage-state> [options]
+// Config (kfb.capture.json): { product, bundleDir, fixture, scenarios:[paths], baseUrl, build:{appVersion,gitSha}, sources, allowedHosts?, deviceScaleFactor?, evidenceLabel?, workDir?, hooks?, enabledDependencies?, selectors?, inputs?:{registry,contexts,routes} }
 // Paths in the config are relative to the config file.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync, rmSync, readdirSync, renameSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join, resolve } from "node:path";
-import { loadFixture, writeSeed } from "./fixture.mjs";
+import { loadFixture, writeSeed, storageStateFor } from "./fixture.mjs";
 import { runScenario } from "./harness.mjs";
 import { readJson, writeJson, loadManifest, mergeRecords, bundleReader } from "./manifest.mjs";
 import { computeSourceHashes, hashesFor, detectDrift, markInvalidated } from "./drift.mjs";
 import { decode, diffRatio } from "./png.mjs";
 import { scanPng } from "./privacy.mjs";
 import { validateManifest } from "../../src/validate.mjs";
+import { loadCaptureInputs, checkScenarioInputs } from "./inputs.mjs";
 
 const sha = (b) => createHash("sha256").update(b).digest("hex");
 
 export function loadConfig(path) {
   const root = dirname(resolve(path)); const c = readJson(path);
   const abs = (p) => resolve(root, p);
-  return { ...c, root, fixturePath: abs(c.fixture), bundleAbs: abs(c.bundleDir), scenarioPaths: (c.scenarios ?? []).map(abs), workAbs: abs(c.workDir ?? ".kfb-work"), sourceRoot: abs(c.sourceRoot ?? ".") };
+  const ins = c.inputs ?? {};
+  return { ...c, root, fixturePath: abs(c.fixture), bundleAbs: abs(c.bundleDir), scenarioPaths: (c.scenarios ?? []).map(abs), workAbs: abs(c.workDir ?? ".kfb-work"), sourceRoot: abs(c.sourceRoot ?? "."),
+    selectorsPath: c.selectors ? abs(c.selectors) : undefined,
+    inputPaths: { registry: ins.registry ? abs(ins.registry) : undefined, contexts: ins.contexts ? abs(ins.contexts) : undefined, routes: ins.routes ? abs(ins.routes) : undefined } };
 }
 const manifestPath = (c) => join(c.bundleAbs, "screenshots", "manifest.json");
 const candDir = (c) => join(c.workAbs, "candidates");
 
 export async function cmdSeed({ fixture, out }) { const fx = loadFixture(fixture); return writeSeed(fx, out); }
+
+/** Writes (or returns) the synthetic Playwright storageState of a fixture user; values passed validateFixture (local/.test domains, synthetic-* placeholders). */
+export function cmdStorageState({ fixture, userKey, out }) {
+  const fx = loadFixture(fixture);
+  const state = storageStateFor(fx, userKey);
+  if (!state) throw new Error(`fixture user ${userKey} has no synthetic session`);
+  if (out) { mkdirSync(dirname(resolve(out)), { recursive: true }); writeFileSync(out, JSON.stringify(state, null, 2) + "\n"); }
+  return state;
+}
+
+/** Validate the four inputs (registry, contexts, routes, capture config paths) and preflight scenario selectors/routes. */
+export function cmdInputs(cfg, overrides = {}) {
+  const ins = loadCaptureInputs(cfg, overrides);
+  const scenarios = (cfg.scenarioPaths ?? []).filter((p) => existsSync(p));
+  const scenarioChecks = scenarios.map((sp) => { const sc = readJson(sp); return { scenarioId: sc.scenarioId, issues: checkScenarioInputs(sc, { selectorRegistry: ins.selectorRegistry, routes: ins.routes }) }; });
+  return {
+    paths: ins.paths,
+    registry: ins.registry ? { permissions: ins.registry.permissions.length, entitlements: ins.registry.entitlements.length, flags: ins.registry.flags.length, source: ins.registry.source ?? null, verifiedAgainstProductRepo: ins.registry.verifiedAgainstProductRepo ?? null } : null,
+    contexts: ins.contexts ? { count: ins.contexts.contexts.length } : null,
+    routes: ins.routes ? { count: ins.routes.length } : null,
+    selectors: ins.selectorRegistry ? { entries: ins.selectorRegistry.selectors.length, status: ins.selectorRegistry.status } : null,
+    scenarioChecks,
+  };
+}
 
 export async function cmdDrift(cfg, { mark = false, at = "2026-01-01" } = {}) {
   const manifest = loadManifest(manifestPath(cfg), cfg.product);
@@ -35,7 +63,8 @@ export async function cmdDrift(cfg, { mark = false, at = "2026-01-01" } = {}) {
   return d;
 }
 
-export async function cmdCapture(cfg, { scenario, stale = false, baseUrl, browser } = {}) {
+export async function cmdCapture(cfg, { scenario, stale = false, baseUrl, browser, inputs = null } = {}) {
+  const ins = inputs ?? loadCaptureInputs(cfg);
   const fx = loadFixture(cfg.fixturePath);
   const all = computeSourceHashes(cfg.sources ?? {}, cfg.sourceRoot);
   let only = null;
@@ -46,7 +75,7 @@ export async function cmdCapture(cfg, { scenario, stale = false, baseUrl, browse
   for (const sp of cfg.scenarioPaths) {
     const sc = readJson(sp); if (scenario && sc.scenarioId !== scenario) continue;
     if (only && !only.size) continue;
-    const r = await runScenario(sc, { baseUrl: baseUrl ?? cfg.baseUrl, outDir: out, fixture: fx, build: { ...cfg.build }, sourceHashesFor: (x) => hashesFor(all, x), bundle: reader, allowedHosts: cfg.allowedHosts, deviceScaleFactor: cfg.deviceScaleFactor, evidenceLabel: cfg.evidenceLabel, hooks: cfg.hooks, enabledDependencies: cfg.enabledDependencies, only, browser });
+    const r = await runScenario(sc, { baseUrl: baseUrl ?? cfg.baseUrl, outDir: out, fixture: fx, build: { ...cfg.build }, sourceHashesFor: (x) => hashesFor(all, x), bundle: reader, allowedHosts: cfg.allowedHosts, deviceScaleFactor: cfg.deviceScaleFactor, evidenceLabel: cfg.evidenceLabel, hooks: cfg.hooks, enabledDependencies: cfg.enabledDependencies, only, browser, registry: ins.registry, selectorRegistry: ins.selectorRegistry, routes: ins.routes });
     records.push(...r.records); rejected.push(...r.rejected); results.push(...r.results);
   }
   const prev = existsSync(join(out, "manifest.json")) ? readJson(join(out, "manifest.json")) : { schemaVersion: 1, product: cfg.product, records: [] };
@@ -145,16 +174,19 @@ async function main() {
   const positional = []; for (let k = 0; k < rest.length; k++) { if (rest[k].startsWith("--")) { if (!BOOL.has(rest[k].slice(2))) k++; } else positional.push(rest[k]); }
   try {
     if (cmd === "seed") { const s = await cmdSeed({ fixture: flag("fixture"), out: flag("out") }); console.log(`seeded ${s.fixtureId} hash ${s.fixtureHash.slice(0, 12)}`); return; }
+    if (cmd === "storage-state") { const user = flag("user"); const state = cmdStorageState({ fixture: flag("fixture"), userKey: user, out: flag("out") }); if (flag("out")) console.log(`wrote synthetic storageState for ${user} to ${flag("out")}`); else console.log(JSON.stringify(state, null, 2)); return; }
     if (cmd === "privacy") { const r = cmdPrivacy(positional); r.forEach((x) => console.log(`${x.file}: ${x.findings.length ? x.findings.map((f) => f.kind).join(",") : "OK"}`)); process.exit(r.some((x) => x.findings.length) ? 1 : 0); }
-    const cfg = loadConfig(flag("config") ?? "kfb.capture.json");
-    if (cmd === "capture") { const r = await cmdCapture(cfg, { scenario: flag("scenario"), stale: has("stale"), baseUrl: flag("base-url") }); console.log(`captured ${r.records.length}, rejected ${r.rejected.length}`); r.results.filter((x) => x.result !== "PASS").forEach((x) => console.log(`REJECTED ${x.screenshotId} ${JSON.stringify(x.detail)}`)); process.exit(r.rejected.length ? 1 : 0); }
+    const cfg = loadConfig(flag("capture-config") ?? flag("config") ?? "kfb.capture.json");
+    const overrides = () => ({ registry: flag("registry"), contexts: flag("contexts"), routes: flag("routes"), selectors: flag("selectors") });
+    if (cmd === "inputs" || cmd === "check-inputs") { const r = cmdInputs(cfg, overrides()); console.log(JSON.stringify(r, null, 2)); process.exit(r.scenarioChecks.some((x) => x.issues.length) ? 1 : 0); }
+    if (cmd === "capture") { const r = await cmdCapture(cfg, { scenario: flag("scenario"), stale: has("stale"), baseUrl: flag("base-url"), inputs: loadCaptureInputs(cfg, overrides()) }); console.log(`captured ${r.records.length}, rejected ${r.rejected.length}`); r.results.filter((x) => x.result !== "PASS").forEach((x) => console.log(`REJECTED ${x.screenshotId} ${JSON.stringify(x.detail)}`)); process.exit(r.rejected.length ? 1 : 0); }
     if (cmd === "compare") { const rows = cmdCompare(cfg); rows.forEach((r) => console.log(`${r.status}\t${r.screenshotId}\t${r.diffRatio ?? ""}`)); return; }
     if (cmd === "inspect") { const r = cmdInspect(cfg, positional[0]); console.log(JSON.stringify(r.record, null, 2)); process.exit(r.ok ? 0 : 1); }
     if (cmd === "approve") { console.log(`approved ${cmdApprove(cfg, positional, { approvalRef: flag("approval-ref"), all: has("all") })}`); return; }
     if (cmd === "publish") { const r = cmdPublish(cfg, flag("stamp") ? { stamp: flag("stamp") } : {}); console.log(`published ${r.published} (history ${r.stamp})`); return; }
     if (cmd === "rollback") { console.log(JSON.stringify(cmdRollback(cfg, { to: flag("to") }))); return; }
     if (cmd === "drift") { const d = await cmdDrift(cfg, { mark: has("mark") }); console.log(`drifted ${d.drifted.length}; stale scenarios: ${d.staleScenarios.join(", ") || "none"}`); process.exit(d.drifted.length ? 1 : 0); }
-    console.error("usage: kfb-capture <seed|capture|compare|inspect|approve|publish|rollback|drift|privacy> [--config kfb.capture.json] ..."); process.exit(2);
+    console.error("usage: kfb-capture <seed|capture|compare|inspect|approve|publish|rollback|drift|privacy|inputs|storage-state> [--capture-config kfb.capture.json] [--registry f] [--contexts f] [--routes f] [--selectors f] ..."); process.exit(2);
   } catch (e) { console.error(`error: ${e.message}`); process.exit(1); }
 }
 if (import.meta.url === `file://${process.argv[1]}`) main();

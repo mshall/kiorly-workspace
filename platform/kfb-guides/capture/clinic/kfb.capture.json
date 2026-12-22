@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "product": "clinic",
+  "bundleDir": "../../../../_docs/kfb-guides/bundles/clinic",
+  "fixture": "fixtures/training-clinic.json",
+  "scenarios": ["scenarios/invite.json"],
+  "baseUrl": "http://localhost:3000",
+  "build": { "appVersion": "1.0.0", "gitSha": "0000000000000000000000000000000000000000" },
+  "sources": {},
+  "sourceRoot": ".",
+  "allowedHosts": [],
+  "deviceScaleFactor": 2,
+  "evidenceLabel": "LOCAL_VERIFIED",
+  "workDir": ".work",
+  "hooks": { "resetPath": "/__kfb/reset" },
+  "enabledDependencies": [],
+  "selectors": "registry/selectors.clinic.json",
+  "inputs": {
+    "registry": "inputs/registry.json",
+    "contexts": "inputs/contexts.json",
+    "routes": "inputs/routes.json"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kfb-guides/capture/permission-registry",
+  "title": "KFB permission registry input (acceptance --registry): real permission, entitlement and flag keys",
+  "type": "object",
+  "required": ["permissions", "entitlements", "flags"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "product": { "$ref": "common.schema.json#/$defs/product" },
+    "source": { "type": "string", "maxLength": 500 },
+    "verifiedAgainstProductRepo": { "type": "boolean" },
+    "permissions": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]*$" } },
+    "entitlements": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]*$" } },
+    "flags": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]*$" } }
+  }
+}

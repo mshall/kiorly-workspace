@@ -10,8 +10,7 @@ import { loadBundle, cellView, LOCALES } from "../src/bundle.mjs";
 import { coverageReport } from "../src/coverage.mjs";
 import { validateCoverage, PRODUCTS } from "../src/validate.mjs";
 import { GATES } from "./gates.mjs";
-
-const rj = (p) => JSON.parse(readFileSync(p, "utf8"));
+import { loadPermissionRegistry, loadContexts, loadRoutes } from "../capture/src/inputs.mjs";
 
 export async function runAcceptance({ bundles, outDir, strict = false, locales = LOCALES, surfaces, opts = {}, generatedAt }) {
   const loaded = bundles.map(loadBundle);
@@ -56,11 +55,19 @@ async function main() {
   for (let i = 0; i < a.length; i++) { const k = a[i]; if (k === "--bundle") bundles.push(resolve(a[++i])); else if (k === "--strict") o.strict = true; else if (k.startsWith("--")) o[k.slice(2)] = a[++i]; }
   if (!bundles.length || !o.out) { console.error("usage: run.mjs --bundle <dir>... --out <dir> [--strict] [--locales a,b] [--surfaces web,ios] [--registry f] [--contexts f] [--routes f] [--capture-config f] [--allowed-host h]"); process.exit(2); }
   const opts = {};
-  if (o.registry) opts.registry = rj(o.registry); if (o.contexts) opts.contexts = rj(o.contexts); if (o.routes) opts.routes = rj(o.routes); if (o["allowed-host"]) opts.allowedHosts = [o["allowed-host"]];
+  if (o["allowed-host"]) opts.allowedHosts = [o["allowed-host"]];
+  // --capture-config is the default source for --registry/--contexts/--routes (its "inputs" block, relative to the config file); explicit flags win.
+  // Its sources drive G20 drift; an empty sources map is NOT treated as drift-checked (G20 stays UNVERIFIED until real sources are tracked).
+  let captureCfg;
   if (o["capture-config"]) {
     const { loadConfig } = await import("../capture/src/cli.mjs"); const { computeSourceHashes, detectDrift } = await import("../capture/src/drift.mjs");
-    const cfg = loadConfig(o["capture-config"]); opts.drift = detectDrift(loadBundle(bundles[0]).records, computeSourceHashes(cfg.sources ?? {}, cfg.sourceRoot));
+    captureCfg = loadConfig(o["capture-config"]);
+    const hashes = computeSourceHashes(captureCfg.sources ?? {}, captureCfg.sourceRoot);
+    if (Object.keys(hashes).length) opts.drift = detectDrift(loadBundle(bundles[0]).records, hashes);
   }
+  const regFile = o.registry ?? captureCfg?.inputPaths?.registry; if (regFile) opts.registry = loadPermissionRegistry(regFile);
+  const ctxFile = o.contexts ?? captureCfg?.inputPaths?.contexts; if (ctxFile) opts.contexts = loadContexts(ctxFile);
+  const routesFile = o.routes ?? captureCfg?.inputPaths?.routes; if (routesFile) opts.routes = loadRoutes(routesFile);
   const r = await runAcceptance({ bundles, outDir: resolve(o.out), strict: !!o.strict, locales: o.locales?.split(","), surfaces: o.surfaces?.split(","), opts });
   console.log(`acceptance ${r.report.passed ? "PASS" : "FAIL"}: ${r.report.failedGates.length} failed gate(s), ${r.report.unverifiedGates.length} unverified, coverage gate ${r.coverage.gate.passed ? "PASS" : "FAIL"} (denominator ${r.coverage.totals.denominator}, covered ${r.coverage.totals.covered})`);
   for (const f of r.report.failedGates.slice(0, 40)) console.log(`  FAIL ${f}`);
