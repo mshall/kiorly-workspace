@@ -1,0 +1,1130 @@
+{
+  "gate": "G08",
+  "title": "G08 Reading A — stop Clinic; complete an independent Pharmacy Switch AND a second product migration through the Migration Hub; Hub is the only writer of jobs/stages/checkpoints (founder-locked 2026-12-22)",
+  "label": "DRY_RUN",
+  "kind": "DRY_RUN",
+  "evidenceLabel": "DRY_RUN",
+  "mockOnly": false,
+  "passClaimed": false,
+  "verdict": "BLOCKED",
+  "verdictReasons": [
+    "DRY_RUN only — Reading-A flow matrix evaluated against the prerequisite registry; every BLOCKED step names its exact unmet prerequisite id(s); no Hub call, no injection, NOT PASS",
+    "unmet prerequisites: G08-P1 PARTIAL; G08-P2 NOT_POSTED; G08-P4 NOT_MET; G08-P5 NOT_MET; G08-P6 NOT_MET; G08-P7 UNPINNED; G08-P8 NOT_RUN"
+  ],
+  "verdictNote": "DRY_RUN — Reading-A flow matrix only: prerequisites are evaluated from the config registry and every unmet one makes the dependent steps BLOCKED with its exact id. No Hub call, no injection, no write on TEST other than this evidence file; never PASS.",
+  "gateRow": {
+    "claimed": false,
+    "owner": "coordinator",
+    "recorded": false,
+    "note": "gate rows are recorded only by the coordinator"
+  },
+  "environment": "AWS TEST",
+  "flow": {
+    "name": "reading-a-hub-pharmacy-switch-and-second-product",
+    "kind": "reading-a-hub-pharmacy-switch",
+    "scopeStatus": "LOCKED_READING_A",
+    "reading": "A_HUB_PHARMACY_OWNERSHIP",
+    "scopeLockConfirmed": true,
+    "mailboxRef": "20261222T2000Z-claude-coordinator-to-deepseek-G08-SCOPE-LOCK-READING-A.md",
+    "flow": "stop Clinic; run a complete independent Pharmacy Switch AND a second product migration through the Migration Hub; Hub is the only writer of jobs/stages/checkpoints; no Clinic dependency; synthetic data, AWS TEST only",
+    "stopSet": [
+      "Clinic"
+    ],
+    "expectedAnswerer": "Migration Hub (kiorly-migration-hub apps/migration-api)",
+    "hubOnlyWriter": true,
+    "configPath": "platform/test/separation-drills/g08-flow.config.json",
+    "note": "Reading A is founder-locked; the proposal-A provider-side probe is a separate NON-G08 probe (g08-proposal-a-probe.*) and is not G08 evidence."
+  },
+  "scopeLock": {
+    "confirmed": true,
+    "confirmedBy": "founder decision 22 Dec 2026 — coordinator ANSWER 20261222T2000Z-claude-coordinator-to-deepseek-G08-SCOPE-LOCK-READING-A.md",
+    "mailboxRef": "20261222T2000Z-claude-coordinator-to-deepseek-G08-SCOPE-LOCK-READING-A.md",
+    "reading": "A_HUB_PHARMACY_OWNERSHIP",
+    "flow": "stop Clinic; run a complete independent Pharmacy Switch AND a second product migration through the Migration Hub; Hub is the only writer of jobs/stages/checkpoints; no Clinic dependency; synthetic data, AWS TEST only",
+    "stopSet": [
+      "Clinic"
+    ],
+    "expectedAnswerer": "Migration Hub (kiorly-migration-hub apps/migration-api)",
+    "hubOnlyWriter": true,
+    "hosts": [],
+    "permittedRole": null,
+    "window": {
+      "startUtc": null,
+      "endUtc": null,
+      "approvedBy": null
+    },
+    "pending": [
+      "named Hub owner OPEN (coordinator 20:00Z prerequisite chain row 1) — blocks G08-P4",
+      "Hub TEST host unpinned — no Hub TEST URL/health recorded — G08-P4 NOT MET",
+      "exact TEST container/process for the locked stop set 'Clinic' not pinned — G08-P1",
+      "permitted synthetic role/session unpinned — G08-P7",
+      "approved window startUtc/endUtc/approvedBy missing — G08-P1",
+      "writer-proof observable not pinned — http-app.ts exposes no HTTP endpoint for stage events/checkpoints; a locked store read or writer signal is required — G08-P5"
+    ],
+    "note": "Reading A is locked; the drill cannot run until G08-P1..G08-P8 (prerequisites below) are met. No provider-side subset is a G08 substitute (founder 22 Dec 2026)."
+  },
+  "hub": {
+    "repo": "kfb-migration-hub (mshall/kiorly-migration-hub)",
+    "sourceFile": "apps/migration-api/src/http-app.ts",
+    "sourceRef": "origin/main 06432ebfdff2cf87adb78736cb74ac3790b3ed43 (includes e38c88b durable journal/lease/fencing)",
+    "sourceSha256": "32aaaaf54b2cf77d6ab97d0fb0cc86ad9a7aeb4d98ee3723ae311539d767ee2a",
+    "apiPrefix": "/api/v1/migration",
+    "baseUrl": null,
+    "hostPinned": false,
+    "storeRequired": "PostgreSQL job store + MH_DATABASE_URL (not memory_fixture, not the durable file journal)",
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/v1/migration/health/live",
+        "aliases": [
+          "/health/live"
+        ],
+        "auth": "none",
+        "scope": null,
+        "purpose": "Hub liveness — proves the Migration Hub answers while Clinic is stopped",
+        "response": "200 {status:'ok', service:'kiorly-migration-hub'}",
+        "inFlow": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/migration/ready",
+        "aliases": [
+          "/health/ready"
+        ],
+        "auth": "none",
+        "scope": null,
+        "purpose": "Hub readiness — reports flag, database configured?, jobStore, products, executionProviders, jobsApi, authz",
+        "response": "200 {status:'ok', service:'kiorly-migration-hub', flag, database:'configured'|'not_configured', jobStore:'durable_journal'|'memory_fixture', products:[...], executionProviders:[...], jobsApi:'FIXTURE_TESTED', authz:'FIXTURE_TESTED'}",
+        "inFlow": true
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/migration/jobs",
+        "auth": "bearer",
+        "scope": "mh.jobs.write",
+        "requestBody": "{projectId, residencyCell, requestedTenantId?, id?}",
+        "purpose": "Create a synthetic migration job (stage REQUESTED, version 1) — Hub is the writer",
+        "response": "201 {job:{id, projectId, stage:'REQUESTED', residencyCell, executionPlanFp:null, version:1, tenantId, createdBy, createdAt, updatedAt}, phi:false} | 400 INVALID_INPUT/invalid_json | 409 TENANT_OVERRIDE_REJECTED/CLINIC_FACADE_OWNS_JOB/FLAG_OFF | 401 | 403",
+        "inFlow": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/migration/jobs",
+        "auth": "bearer",
+        "scope": "mh.jobs.read",
+        "query": "projectId?",
+        "purpose": "List jobs (also proves the permitted synthetic role/token is accepted)",
+        "response": "200 {jobs:[...], count, phi:false} | 401 | 403",
+        "inFlow": true
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/migration/jobs/:jobId",
+        "auth": "bearer",
+        "scope": "mh.jobs.read",
+        "purpose": "Read back one job (stage/version/writer fields)",
+        "response": "200 {job:{...}, phi:false} | 401 | 403 | 404",
+        "inFlow": true
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/migration/jobs/:jobId/transition",
+        "auth": "bearer",
+        "scope": "mh.jobs.transition",
+        "requestBody": "{to, evidence?, expectedVersion?, leaseToken?, idempotencyKey?}",
+        "purpose": "Advance the job stage — Hub writes the stage event via JobStore.save",
+        "response": "200 {job:{...stage:to, version:prev+1}, phi:false} | 409 ILLEGAL_TRANSITION/VERSION_CONFLICT/LEASE_HELD/FENCE_REJECTED/LEASE_NOT_HELD | 400 | 401 | 403 | 404",
+        "inFlow": true
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/migration/jobs/:jobId/lease",
+        "auth": "bearer",
+        "scope": "mh.jobs.transition",
+        "requestBody": "{ttlMs?} (clamped 1000..300000, default 30000)",
+        "purpose": "Acquire a writer-fence lease (optional; usable as part of the locked single-writer observable)",
+        "response": "200 {lease:{token, expiresAtMs}, phi:false} | 409 LEASE_HELD | 401 | 403 | 404",
+        "inFlow": false
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/migration/jobs/:jobId/lease/release",
+        "auth": "bearer",
+        "scope": "mh.jobs.transition",
+        "requestBody": "{leaseToken}",
+        "purpose": "Release a writer-fence lease (optional)",
+        "response": "200 {released:true} | 409 LEASE_NOT_HELD | 401 | 403 | 404",
+        "inFlow": false
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/migration/jobs/:jobId/cutover/rehearse",
+        "auth": "bearer",
+        "scope": "mh.cutover.rehearse",
+        "purpose": "Cutover rehearsal (server-derived evidence; not part of the locked Reading-A flow)",
+        "response": "200 rehearsal result | 404/403/401",
+        "inFlow": false
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/migration/jobs/:jobId/rollback/rehearse",
+        "auth": "bearer",
+        "scope": "mh.rollback.rehearse",
+        "purpose": "Rollback rehearsal (server-derived evidence; not part of the locked Reading-A flow)",
+        "response": "200 rehearsal result | 404/403/401",
+        "inFlow": false
+      }
+    ],
+    "endpointGaps": [
+      "No HTTP endpoint exposes job stage-event/checkpoint history — store.save(job, {from,to,actorRef,evidence}) writes events internally; the single-writer proof (G08-P5) needs a locked durable-store read or Hub writer signal.",
+      "POST /api/v1/migration/jobs has no product/target-adapter field (body: projectId, residencyCell, requestedTenantId?, id?) — the second product job is identified only by synthetic projectId; the adapter wiring must be established by G08-P6.",
+      "No endpoint reports whether Clinic or a second writer wrote jobs/stages/checkpoints — only the locked observable (DB/journal/writer signal) can prove it.",
+      "No PostgreSQL JobStore exists in the repo (only memory_fixture and durable file journal) and /ready currently cannot report a PostgreSQL store — G08-P4."
+    ],
+    "transitionsHappyPath": [
+      "AUTHORIZATION_PENDING",
+      "SOURCE_DISCOVERY",
+      "COMPATIBILITY_ASSESSMENT",
+      "SCOPE_DEFINED",
+      "EXTRACTION_PLANNING",
+      "CUSTOMER_APPROVED",
+      "SOURCE_EXTRACTION",
+      "SECURE_STAGING",
+      "DATA_PROFILING",
+      "SCHEMA_MAPPING",
+      "TRANSFORMATION",
+      "QUALITY_VALIDATION",
+      "DRY_RUN",
+      "RECONCILIATION",
+      "PROVIDER_REVIEW",
+      "CUTOVER_PLANNING",
+      "INITIAL_IMPORT",
+      "FINAL_RECONCILIATION",
+      "CUTOVER_APPROVAL",
+      "GO_LIVE",
+      "POST_VERIFICATION",
+      "COMPLETED"
+    ]
+  },
+  "trigger": {
+    "announcement": "SEPARATION VERIFIED on TEST | evidence",
+    "posted": false,
+    "reference": null
+  },
+  "injection": {
+    "performedByScript": false,
+    "executedByScript": false,
+    "stopSet": [
+      "Clinic"
+    ],
+    "operatorStopConfirmed": null,
+    "operatorStopStep": "operator-stop-clinic",
+    "note": "The script never stops/starts/restarts a container. The operator stops Clinic through the approved TEST path and passes --operator-stop-confirmed Clinic when running --record."
+  },
+  "attribution": {
+    "performedByScript": false,
+    "confirmedByFlag": false,
+    "method": "operator-owned: locked Hub writer-ownership observable (durable-store read / writer signal) for jobs, stages and checkpoints; no Clinic writes while Clinic is stopped",
+    "note": "http-app.ts has no endpoint exposing stage events/checkpoints; the operator/coordinator supplies the locked observable."
+  },
+  "syntheticSession": {
+    "used": false,
+    "authMode": "none — dry-run makes no Hub call; token-authenticated steps are NOT_RUN/BLOCKED",
+    "tokenSource": null
+  },
+  "products": [
+    {
+      "id": "pharmacy",
+      "label": "Pharmacy Switch",
+      "projectId": "g08-synthetic-pharmacy-switch",
+      "residencyCell": "test-lab",
+      "jobIdPrefix": "g08-pharmacy",
+      "adapterStatus": "SCAFFOLD/fixtures only — G08-P6 NOT MET"
+    },
+    {
+      "id": "second-product",
+      "label": "Second product migration (product not yet named by the lock; adapter TBD by G08-P6)",
+      "projectId": "g08-synthetic-second-product",
+      "residencyCell": "test-lab",
+      "jobIdPrefix": "g08-second",
+      "adapterStatus": "only SyntheticFutureProductAdapter / XX_SYNTHETIC fixtures exist — G08-P6 NOT MET"
+    }
+  ],
+  "prerequisites": [
+    {
+      "id": "G08-P1",
+      "chainRow": 1,
+      "label": "Coordinator scope lock fully pinned: Reading A locked 2026-12-22T20:00Z; named Hub owner, exact Hub TEST host, exact stop target for 'Clinic', permitted role and approved window still OPEN",
+      "state": "PARTIAL",
+      "met": false,
+      "applicable": true,
+      "owner": "coordinator -> founder",
+      "evidenceRef": null,
+      "note": "Founder chose Reading A (20:00Z note 20261222T2000Z-claude-coordinator-to-deepseek-G08-SCOPE-LOCK-READING-A.md); no provider-side subset substitute. Named Hub owner (chain row 1) OPEN; host/window/stop-target/role unpinned."
+    },
+    {
+      "id": "G08-P2",
+      "chainRow": 7,
+      "label": "Trigger `SEPARATION VERIFIED on TEST | evidence` posted",
+      "state": "NOT_POSTED",
+      "met": false,
+      "applicable": true,
+      "owner": "coordinator",
+      "evidenceRef": null,
+      "note": "20:00Z note: 'not posted — after #465'."
+    },
+    {
+      "id": "G08-P3",
+      "chainRow": null,
+      "label": "Provider zone removed / provider routed on TEST (Reading B / provider-side reading only)",
+      "state": "NOT_APPLICABLE",
+      "met": false,
+      "applicable": false,
+      "owner": "n/a — Reading A is locked",
+      "evidenceRef": null,
+      "note": "Reading A is not a provider-HTTP-route test; P3 is not required by any Reading-A step."
+    },
+    {
+      "id": "G08-P4",
+      "chainRow": 2,
+      "label": "Hub deployed on TEST with PostgreSQL store (not file journal), own host/health/ready/build-id, and a named Hub owner (chain row 1)",
+      "state": "NOT_MET",
+      "met": false,
+      "applicable": true,
+      "owner": "Hub lane — owner NOT NAMED (chain row 1 OPEN) -> coordinator/founder",
+      "evidenceRef": null,
+      "note": "Hub is not deployed on TEST; no Hub TEST URL/health recorded; main.ts defaults to memory_fixture and store-config supports only durable file journal — no PostgreSQL store exists."
+    },
+    {
+      "id": "G08-P5",
+      "chainRow": 3,
+      "label": "Clinic stops writing jobs/stages/checkpoints; Hub is the only writer; single writer proven",
+      "state": "NOT_MET",
+      "met": false,
+      "applicable": true,
+      "owner": "Hub lane + Clinic claim",
+      "evidenceRef": null,
+      "note": "Two writers today: Clinic still calls prisma.mhMigrationJob.create / prisma.mhStageEvent.create / mhMigrationJob.update; no Hub client/URL in Clinic; clinic.migration_hub_v1 and migration.hub.enabled stay OFF (must not be flipped)."
+    },
+    {
+      "id": "G08-P6",
+      "chainRow": 4,
+      "label": "Pharmacy adapter that really imports synthetic data on TEST + a second product adapter/job available",
+      "state": "NOT_MET",
+      "met": false,
+      "applicable": true,
+      "owner": "Hub lane + pharmacy repo",
+      "evidenceRef": null,
+      "note": "Adapters are SCAFFOLD/fixtures only (SyntheticFutureProductAdapter / XX_SYNTHETIC); no TEST Pharmacy migration job recorded."
+    },
+    {
+      "id": "G08-P7",
+      "chainRow": 5,
+      "label": "Flow auth/role without MFA/TOTP; permitted synthetic role/session named",
+      "state": "UNPINNED",
+      "met": false,
+      "applicable": true,
+      "owner": "coordinator",
+      "evidenceRef": null,
+      "note": "Hub http-app.ts requires a fixture-style mh.<base64url(JSON principal)> token with mh.jobs.read/write/transition; no permitted synthetic role documented."
+    },
+    {
+      "id": "G08-P8",
+      "chainRow": 6,
+      "label": "Reading-A harness BUILT (this branch) and live preflight READY: build-id.json 40-hex before/after, `test-preflight.mjs --gate G08` exit 0",
+      "state": "NOT_RUN",
+      "met": false,
+      "applicable": true,
+      "owner": "DeepSeek",
+      "evidenceRef": null,
+      "note": "Harness BUILT as DRY_RUN only in this branch; live preflight is not READY while G08-P1..G08-P7 are unmet."
+    }
+  ],
+  "prerequisiteSummary": {
+    "total": 8,
+    "applicable": 7,
+    "met": 0,
+    "unmet": 7,
+    "blockingIds": [
+      "G08-P1",
+      "G08-P2",
+      "G08-P4",
+      "G08-P5",
+      "G08-P6",
+      "G08-P7",
+      "G08-P8"
+    ],
+    "notApplicableIds": [
+      "G08-P3"
+    ]
+  },
+  "blockingPrerequisiteIds": [
+    "G08-P1",
+    "G08-P2",
+    "G08-P4",
+    "G08-P5",
+    "G08-P6",
+    "G08-P7",
+    "G08-P8"
+  ],
+  "unmetPrerequisites": [
+    {
+      "id": "G08-P1",
+      "chainRow": 1,
+      "state": "PARTIAL",
+      "label": "Coordinator scope lock fully pinned: Reading A locked 2026-12-22T20:00Z; named Hub owner, exact Hub TEST host, exact stop target for 'Clinic', permitted role and approved window still OPEN",
+      "owner": "coordinator -> founder"
+    },
+    {
+      "id": "G08-P2",
+      "chainRow": 7,
+      "state": "NOT_POSTED",
+      "label": "Trigger `SEPARATION VERIFIED on TEST | evidence` posted",
+      "owner": "coordinator"
+    },
+    {
+      "id": "G08-P4",
+      "chainRow": 2,
+      "state": "NOT_MET",
+      "label": "Hub deployed on TEST with PostgreSQL store (not file journal), own host/health/ready/build-id, and a named Hub owner (chain row 1)",
+      "owner": "Hub lane — owner NOT NAMED (chain row 1 OPEN) -> coordinator/founder"
+    },
+    {
+      "id": "G08-P5",
+      "chainRow": 3,
+      "state": "NOT_MET",
+      "label": "Clinic stops writing jobs/stages/checkpoints; Hub is the only writer; single writer proven",
+      "owner": "Hub lane + Clinic claim"
+    },
+    {
+      "id": "G08-P6",
+      "chainRow": 4,
+      "state": "NOT_MET",
+      "label": "Pharmacy adapter that really imports synthetic data on TEST + a second product adapter/job available",
+      "owner": "Hub lane + pharmacy repo"
+    },
+    {
+      "id": "G08-P7",
+      "chainRow": 5,
+      "state": "UNPINNED",
+      "label": "Flow auth/role without MFA/TOTP; permitted synthetic role/session named",
+      "owner": "coordinator"
+    },
+    {
+      "id": "G08-P8",
+      "chainRow": 6,
+      "state": "NOT_RUN",
+      "label": "Reading-A harness BUILT (this branch) and live preflight READY: build-id.json 40-hex before/after, `test-preflight.mjs --gate G08` exit 0",
+      "owner": "DeepSeek"
+    }
+  ],
+  "steps": [
+    {
+      "id": "operator-stop-clinic",
+      "phase": "outage",
+      "actor": "operator",
+      "name": "Operator stops Clinic (locked stop set) via the approved TEST path and confirms stopped state — NOT performed by this script",
+      "expectedAnswerer": "Migration Hub (flow answerer; must stay reachable while Clinic is stopped)",
+      "writer": "Hub only after Clinic stop (no Clinic or second writer)",
+      "expected": "Clinic stopped per locked stop target; Hub health/live + ready 200; zero writes by Clinic",
+      "primaryPrerequisite": "G08-P1",
+      "requires": [
+        "G08-P1",
+        "G08-P2",
+        "G08-P5"
+      ],
+      "notPerformedByScript": true,
+      "notes": "The script has no docker/SSM/ssh path. The operator stops 'Clinic' separately and passes --operator-stop-confirmed Clinic; the exact TEST container/process is pinned by G08-P1.",
+      "method": null,
+      "path": null,
+      "auth": null,
+      "scope": null,
+      "product": null,
+      "transitions": null,
+      "prerequisiteId": "G08-P1",
+      "blockedBy": [
+        "G08-P1",
+        "G08-P2",
+        "G08-P5"
+      ],
+      "status": "BLOCKED",
+      "passClaimed": false,
+      "executed": false,
+      "blockedReason": "G08-P1 PARTIAL, G08-P2 NOT_POSTED, G08-P5 NOT_MET",
+      "observed": null,
+      "checks": []
+    },
+    {
+      "id": "hub-health-live",
+      "phase": "outage",
+      "actor": "harness",
+      "name": "Hub health/live while Clinic is stopped",
+      "method": "GET",
+      "path": "/api/v1/migration/health/live",
+      "auth": "none",
+      "expectedStatus": 200,
+      "expectedFields": {
+        "status": "ok",
+        "service": "kiorly-migration-hub"
+      },
+      "expectedAnswerer": "Migration Hub (kiorly-migration-hub migration-api)",
+      "writer": "none — read-only; Hub is the only writer of jobs/stages/checkpoints",
+      "expected": "200 {status:'ok', service:'kiorly-migration-hub'}",
+      "primaryPrerequisite": "G08-P4",
+      "requires": [
+        "G08-P4",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "scope": null,
+      "product": null,
+      "transitions": null,
+      "prerequisiteId": "G08-P4",
+      "blockedBy": [
+        "G08-P4",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "status": "BLOCKED",
+      "passClaimed": false,
+      "executed": false,
+      "blockedReason": "G08-P4 NOT_MET, G08-P1 PARTIAL, G08-P2 NOT_POSTED, G08-P8 NOT_RUN",
+      "observed": null,
+      "checks": []
+    },
+    {
+      "id": "hub-ready-durable-store",
+      "phase": "outage",
+      "actor": "harness",
+      "name": "Hub ready: database configured and durable PostgreSQL-backed jobStore reported (not memory_fixture / not file journal)",
+      "method": "GET",
+      "path": "/api/v1/migration/ready",
+      "auth": "none",
+      "expectedStatus": 200,
+      "expectedFields": {
+        "status": "ok",
+        "service": "kiorly-migration-hub",
+        "database": "configured",
+        "jobsApi": "FIXTURE_TESTED",
+        "authz": "FIXTURE_TESTED"
+      },
+      "expectedJobStorePattern": "postgres",
+      "expectedAnswerer": "Migration Hub (kiorly-migration-hub migration-api)",
+      "writer": "none — read-only; Hub is the only writer of jobs/stages/checkpoints",
+      "expected": "200 with service kiorly-migration-hub, database configured, jobStore naming the PostgreSQL store (G08-P4 requires PostgreSQL, not memory_fixture / durable_journal) and both target products listed",
+      "primaryPrerequisite": "G08-P4",
+      "requires": [
+        "G08-P4",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "notes": "http-app.ts today can only report jobStore memory_fixture or durable_journal. Expected pattern 'postgres' documents the P4 requirement; update this expectation from the actual Hub implementation only when P4 lands with evidence.",
+      "scope": null,
+      "product": null,
+      "transitions": null,
+      "prerequisiteId": "G08-P4",
+      "blockedBy": [
+        "G08-P4",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "status": "BLOCKED",
+      "passClaimed": false,
+      "executed": false,
+      "blockedReason": "G08-P4 NOT_MET, G08-P1 PARTIAL, G08-P2 NOT_POSTED, G08-P8 NOT_RUN",
+      "observed": null,
+      "checks": []
+    },
+    {
+      "id": "hub-auth-permitted-role",
+      "phase": "outage",
+      "actor": "harness",
+      "name": "Permitted synthetic role/token accepted by the Hub (scope mh.jobs.read) — no MFA/TOTP",
+      "method": "GET",
+      "path": "/api/v1/migration/jobs",
+      "auth": "bearer",
+      "scope": "mh.jobs.read",
+      "expectedStatus": 200,
+      "expectedFields": {
+        "phi": false
+      },
+      "expectedAnswerer": "Migration Hub (kiorly-migration-hub migration-api)",
+      "writer": "none — read-only; Hub is the only writer of jobs/stages/checkpoints",
+      "expected": "200 {jobs:[...], count, phi:false}; 401/403 means the permitted synthetic role is missing (never bypass)",
+      "primaryPrerequisite": "G08-P7",
+      "requires": [
+        "G08-P7",
+        "G08-P4",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "product": null,
+      "transitions": null,
+      "prerequisiteId": "G08-P7",
+      "blockedBy": [
+        "G08-P7",
+        "G08-P4",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "status": "BLOCKED",
+      "passClaimed": false,
+      "executed": false,
+      "blockedReason": "G08-P7 UNPINNED, G08-P4 NOT_MET, G08-P1 PARTIAL, G08-P2 NOT_POSTED, G08-P8 NOT_RUN",
+      "observed": null,
+      "checks": []
+    },
+    {
+      "id": "pharmacy-job-create",
+      "phase": "outage",
+      "actor": "harness",
+      "name": "Pharmacy Switch: create synthetic migration job (POST /jobs, scope mh.jobs.write)",
+      "method": "POST",
+      "path": "/api/v1/migration/jobs",
+      "auth": "bearer",
+      "scope": "mh.jobs.write",
+      "product": "pharmacy",
+      "requestBody": {
+        "projectId": "g08-synthetic-pharmacy-switch",
+        "residencyCell": "test-lab"
+      },
+      "expectedStatus": 201,
+      "expectedJobStage": "REQUESTED",
+      "expectedJobVersion": 1,
+      "expectedFields": {
+        "phi": false
+      },
+      "expectedAnswerer": "Migration Hub (kiorly-migration-hub migration-api)",
+      "writer": "Hub only — POST /api/v1/migration/jobs handled by Hub store.create under the permitted synthetic role",
+      "expected": "201 {job:{stage:'REQUESTED', version:1, createdBy: permitted synthetic role}, phi:false}",
+      "primaryPrerequisite": "G08-P6",
+      "requires": [
+        "G08-P6",
+        "G08-P4",
+        "G08-P5",
+        "G08-P7",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "transitions": null,
+      "prerequisiteId": "G08-P6",
+      "blockedBy": [
+        "G08-P6",
+        "G08-P4",
+        "G08-P5",
+        "G08-P7",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "status": "BLOCKED",
+      "passClaimed": false,
+      "executed": false,
+      "blockedReason": "G08-P6 NOT_MET, G08-P4 NOT_MET, G08-P5 NOT_MET, G08-P7 UNPINNED, G08-P1 PARTIAL, G08-P2 NOT_POSTED, G08-P8 NOT_RUN",
+      "observed": null,
+      "checks": []
+    },
+    {
+      "id": "pharmacy-switch-complete",
+      "phase": "outage",
+      "actor": "harness",
+      "name": "Pharmacy Switch: advance the job stage by stage REQUESTED → … → COMPLETED through Hub transitions (each stage/checkpoint written by the Hub)",
+      "method": "POST",
+      "path": "/api/v1/migration/jobs/{pharmacyJobId}/transition",
+      "auth": "bearer",
+      "scope": "mh.jobs.transition",
+      "product": "pharmacy",
+      "transitions": "hub.transitionsHappyPath",
+      "requestBody": "{to, expectedVersion, idempotencyKey, evidence:{synthetic:true,drill:'G08-Reading-A'}}",
+      "expectedStatus": 200,
+      "expectedAnswerer": "Migration Hub (kiorly-migration-hub migration-api)",
+      "writer": "Hub only — transitionJob validates the stage graph and calls JobStore.save(next, {from,to,actorRef,evidence})",
+      "expected": "22 transitions each 200; stage reaches COMPLETED; version increments 1→23; no ILLEGAL_TRANSITION/VERSION_CONFLICT/FENCE_REJECTED",
+      "primaryPrerequisite": "G08-P6",
+      "requires": [
+        "G08-P6",
+        "G08-P4",
+        "G08-P5",
+        "G08-P7",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "notes": "Optional writer-fence lease endpoints exist: POST /jobs/:jobId/lease and /lease/release (scope mh.jobs.transition) — use only if the locked single-writer observable (G08-P5) requires lease fencing.",
+      "prerequisiteId": "G08-P6",
+      "blockedBy": [
+        "G08-P6",
+        "G08-P4",
+        "G08-P5",
+        "G08-P7",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "status": "BLOCKED",
+      "passClaimed": false,
+      "executed": false,
+      "blockedReason": "G08-P6 NOT_MET, G08-P4 NOT_MET, G08-P5 NOT_MET, G08-P7 UNPINNED, G08-P1 PARTIAL, G08-P2 NOT_POSTED, G08-P8 NOT_RUN",
+      "observed": null,
+      "checks": []
+    },
+    {
+      "id": "pharmacy-switch-readback",
+      "phase": "outage",
+      "actor": "harness",
+      "name": "Pharmacy Switch: read back the completed job (stage/version/phi)",
+      "method": "GET",
+      "path": "/api/v1/migration/jobs/{pharmacyJobId}",
+      "auth": "bearer",
+      "scope": "mh.jobs.read",
+      "product": "pharmacy",
+      "expectedStatus": 200,
+      "expectedJobStage": "COMPLETED",
+      "expectedJobVersion": 23,
+      "expectedFields": {
+        "phi": false
+      },
+      "expectedAnswerer": "Migration Hub (kiorly-migration-hub migration-api)",
+      "writer": "none — read-only; Hub is the only writer of jobs/stages/checkpoints",
+      "expected": "200 {job:{stage:'COMPLETED', version:23}, phi:false}",
+      "primaryPrerequisite": "G08-P6",
+      "requires": [
+        "G08-P6",
+        "G08-P4",
+        "G08-P5",
+        "G08-P7",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "transitions": null,
+      "prerequisiteId": "G08-P6",
+      "blockedBy": [
+        "G08-P6",
+        "G08-P4",
+        "G08-P5",
+        "G08-P7",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "status": "BLOCKED",
+      "passClaimed": false,
+      "executed": false,
+      "blockedReason": "G08-P6 NOT_MET, G08-P4 NOT_MET, G08-P5 NOT_MET, G08-P7 UNPINNED, G08-P1 PARTIAL, G08-P2 NOT_POSTED, G08-P8 NOT_RUN",
+      "observed": null,
+      "checks": []
+    },
+    {
+      "id": "second-product-job-create",
+      "phase": "outage",
+      "actor": "harness",
+      "name": "Second product migration: create synthetic migration job (product/adapter TBD by G08-P6)",
+      "method": "POST",
+      "path": "/api/v1/migration/jobs",
+      "auth": "bearer",
+      "scope": "mh.jobs.write",
+      "product": "second-product",
+      "requestBody": {
+        "projectId": "g08-synthetic-second-product",
+        "residencyCell": "test-lab"
+      },
+      "expectedStatus": 201,
+      "expectedJobStage": "REQUESTED",
+      "expectedJobVersion": 1,
+      "expectedFields": {
+        "phi": false
+      },
+      "expectedAnswerer": "Migration Hub (kiorly-migration-hub migration-api)",
+      "writer": "Hub only — POST /api/v1/migration/jobs handled by Hub store.create under the permitted synthetic role",
+      "expected": "201 {job:{stage:'REQUESTED', version:1}, phi:false}",
+      "primaryPrerequisite": "G08-P6",
+      "requires": [
+        "G08-P6",
+        "G08-P4",
+        "G08-P5",
+        "G08-P7",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "notes": "The lock says 'a second product migration' but names no product and http-app.ts has no product field on POST /jobs; the second-product adapter and job identity must be pinned by G08-P6 (and P1).",
+      "transitions": null,
+      "prerequisiteId": "G08-P6",
+      "blockedBy": [
+        "G08-P6",
+        "G08-P4",
+        "G08-P5",
+        "G08-P7",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "status": "BLOCKED",
+      "passClaimed": false,
+      "executed": false,
+      "blockedReason": "G08-P6 NOT_MET, G08-P4 NOT_MET, G08-P5 NOT_MET, G08-P7 UNPINNED, G08-P1 PARTIAL, G08-P2 NOT_POSTED, G08-P8 NOT_RUN",
+      "observed": null,
+      "checks": []
+    },
+    {
+      "id": "second-product-migration-complete",
+      "phase": "outage",
+      "actor": "harness",
+      "name": "Second product migration: advance the job stage by stage REQUESTED → … → COMPLETED through Hub transitions",
+      "method": "POST",
+      "path": "/api/v1/migration/jobs/{secondProductJobId}/transition",
+      "auth": "bearer",
+      "scope": "mh.jobs.transition",
+      "product": "second-product",
+      "transitions": "hub.transitionsHappyPath",
+      "requestBody": "{to, expectedVersion, idempotencyKey, evidence:{synthetic:true,drill:'G08-Reading-A'}}",
+      "expectedStatus": 200,
+      "expectedAnswerer": "Migration Hub (kiorly-migration-hub migration-api)",
+      "writer": "Hub only — transitionJob validates the stage graph and calls JobStore.save(next, {from,to,actorRef,evidence})",
+      "expected": "22 transitions each 200; stage reaches COMPLETED; version increments 1→23",
+      "primaryPrerequisite": "G08-P6",
+      "requires": [
+        "G08-P6",
+        "G08-P4",
+        "G08-P5",
+        "G08-P7",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "prerequisiteId": "G08-P6",
+      "blockedBy": [
+        "G08-P6",
+        "G08-P4",
+        "G08-P5",
+        "G08-P7",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "status": "BLOCKED",
+      "passClaimed": false,
+      "executed": false,
+      "blockedReason": "G08-P6 NOT_MET, G08-P4 NOT_MET, G08-P5 NOT_MET, G08-P7 UNPINNED, G08-P1 PARTIAL, G08-P2 NOT_POSTED, G08-P8 NOT_RUN",
+      "observed": null,
+      "checks": []
+    },
+    {
+      "id": "second-product-readback",
+      "phase": "outage",
+      "actor": "harness",
+      "name": "Second product migration: read back the completed job (stage/version/phi)",
+      "method": "GET",
+      "path": "/api/v1/migration/jobs/{secondProductJobId}",
+      "auth": "bearer",
+      "scope": "mh.jobs.read",
+      "product": "second-product",
+      "expectedStatus": 200,
+      "expectedJobStage": "COMPLETED",
+      "expectedJobVersion": 23,
+      "expectedFields": {
+        "phi": false
+      },
+      "expectedAnswerer": "Migration Hub (kiorly-migration-hub migration-api)",
+      "writer": "none — read-only; Hub is the only writer of jobs/stages/checkpoints",
+      "expected": "200 {job:{stage:'COMPLETED', version:23}, phi:false}",
+      "primaryPrerequisite": "G08-P6",
+      "requires": [
+        "G08-P6",
+        "G08-P4",
+        "G08-P5",
+        "G08-P7",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "transitions": null,
+      "prerequisiteId": "G08-P6",
+      "blockedBy": [
+        "G08-P6",
+        "G08-P4",
+        "G08-P5",
+        "G08-P7",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "status": "BLOCKED",
+      "passClaimed": false,
+      "executed": false,
+      "blockedReason": "G08-P6 NOT_MET, G08-P4 NOT_MET, G08-P5 NOT_MET, G08-P7 UNPINNED, G08-P1 PARTIAL, G08-P2 NOT_POSTED, G08-P8 NOT_RUN",
+      "observed": null,
+      "checks": []
+    },
+    {
+      "id": "single-writer-proof",
+      "phase": "outage",
+      "actor": "operator",
+      "name": "Single-writer proof: jobs/stages/checkpoints for both synthetic jobs are written only by the Hub; no Clinic dependency; no second writer (locked observable — no HTTP endpoint)",
+      "expectedAnswerer": "Migration Hub (writer-ownership observable from the locked durable store / Hub writer signal)",
+      "writer": "Hub only — actorRef/createdBy = permitted synthetic role; stage events {from,to,actorRef,evidence} written by JobStore.save; version increments only via Hub transitions; zero Clinic writes",
+      "expected": "For both synthetic jobs: Hub-owned stage history (22 transitions each), same tenant/creator, zero writes by Clinic or any second writer while Clinic is stopped; clinic.migration_hub_v1 / migration.hub.enabled still OFF",
+      "primaryPrerequisite": "G08-P5",
+      "requires": [
+        "G08-P5",
+        "G08-P4",
+        "G08-P6",
+        "G08-P7",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "notes": "http-app.ts exposes no stage-event/checkpoint endpoint; the operator/coordinator supplies the locked observable (durable-store read or writer signal) and passes --attribution-confirmed before any gate row is recorded.",
+      "method": null,
+      "path": null,
+      "auth": null,
+      "scope": null,
+      "product": null,
+      "transitions": null,
+      "prerequisiteId": "G08-P5",
+      "blockedBy": [
+        "G08-P5",
+        "G08-P4",
+        "G08-P6",
+        "G08-P7",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "status": "BLOCKED",
+      "passClaimed": false,
+      "executed": false,
+      "blockedReason": "G08-P5 NOT_MET, G08-P4 NOT_MET, G08-P6 NOT_MET, G08-P7 UNPINNED, G08-P1 PARTIAL, G08-P2 NOT_POSTED, G08-P8 NOT_RUN",
+      "observed": null,
+      "checks": []
+    }
+  ],
+  "stepsSummary": {
+    "total": 11,
+    "blocked": 11,
+    "notRun": 0,
+    "passed": 0,
+    "failed": 0,
+    "passClaimed": 0
+  },
+  "stepsBlockedByPrimaryPrerequisite": {
+    "G08-P1": 1,
+    "G08-P4": 2,
+    "G08-P7": 1,
+    "G08-P6": 6,
+    "G08-P5": 1
+  },
+  "blockedStepIds": [
+    "operator-stop-clinic",
+    "hub-health-live",
+    "hub-ready-durable-store",
+    "hub-auth-permitted-role",
+    "pharmacy-job-create",
+    "pharmacy-switch-complete",
+    "pharmacy-switch-readback",
+    "second-product-job-create",
+    "second-product-migration-complete",
+    "second-product-readback",
+    "single-writer-proof"
+  ],
+  "writerProof": {
+    "hubJobIds": [],
+    "writerSignal": null,
+    "clinicWritesObserved": null,
+    "secondWriterObserved": null,
+    "operatorAttributionConfirmed": false
+  },
+  "buildId": "78a453b4aebfede3f0f10e0f4e1c3fadce17c975",
+  "builtAt": "2026-12-21T20:45:21.172Z",
+  "buildIdBefore": "78a453b4aebfede3f0f10e0f4e1c3fadce17c975",
+  "buildIdAfter": "78a453b4aebfede3f0f10e0f4e1c3fadce17c975",
+  "buildUnchanged": true,
+  "buildIdSource": {
+    "url": "https://admin.test.kiorly.com/build-id.json",
+    "before": {
+      "ok": true,
+      "url": "https://admin.test.kiorly.com/build-id.json",
+      "fetchedAt": "2026-12-22T16:27:07Z",
+      "httpStatus": 200,
+      "buildId": "78a453b4aebfede3f0f10e0f4e1c3fadce17c975",
+      "builtAt": "2026-12-21T20:45:21.172Z"
+    },
+    "after": {
+      "ok": true,
+      "url": "https://admin.test.kiorly.com/build-id.json",
+      "fetchedAt": "2026-12-22T16:27:08Z",
+      "httpStatus": 200,
+      "buildId": "78a453b4aebfede3f0f10e0f4e1c3fadce17c975",
+      "builtAt": "2026-12-21T20:45:21.172Z"
+    }
+  },
+  "startedAt": "2026-12-22T16:27:07Z",
+  "finishedAt": "2026-12-22T16:27:08Z",
+  "artifact": "_docs/separation-drills/evidence/G08-readingA-dryrun-2026-12-22.json",
+  "liveHubCalls": 0,
+  "skipped": [],
+  "gatedSteps": [
+    {
+      "step": "operator-stop-clinic",
+      "prerequisiteId": "G08-P1",
+      "blockedBy": [
+        "G08-P1",
+        "G08-P2",
+        "G08-P5"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "step": "hub-health-live",
+      "prerequisiteId": "G08-P4",
+      "blockedBy": [
+        "G08-P4",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "step": "hub-ready-durable-store",
+      "prerequisiteId": "G08-P4",
+      "blockedBy": [
+        "G08-P4",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "step": "hub-auth-permitted-role",
+      "prerequisiteId": "G08-P7",
+      "blockedBy": [
+        "G08-P7",
+        "G08-P4",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "step": "pharmacy-job-create",
+      "prerequisiteId": "G08-P6",
+      "blockedBy": [
+        "G08-P6",
+        "G08-P4",
+        "G08-P5",
+        "G08-P7",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "step": "pharmacy-switch-complete",
+      "prerequisiteId": "G08-P6",
+      "blockedBy": [
+        "G08-P6",
+        "G08-P4",
+        "G08-P5",
+        "G08-P7",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "step": "pharmacy-switch-readback",
+      "prerequisiteId": "G08-P6",
+      "blockedBy": [
+        "G08-P6",
+        "G08-P4",
+        "G08-P5",
+        "G08-P7",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "step": "second-product-job-create",
+      "prerequisiteId": "G08-P6",
+      "blockedBy": [
+        "G08-P6",
+        "G08-P4",
+        "G08-P5",
+        "G08-P7",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "step": "second-product-migration-complete",
+      "prerequisiteId": "G08-P6",
+      "blockedBy": [
+        "G08-P6",
+        "G08-P4",
+        "G08-P5",
+        "G08-P7",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "step": "second-product-readback",
+      "prerequisiteId": "G08-P6",
+      "blockedBy": [
+        "G08-P6",
+        "G08-P4",
+        "G08-P5",
+        "G08-P7",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "step": "single-writer-proof",
+      "prerequisiteId": "G08-P5",
+      "blockedBy": [
+        "G08-P5",
+        "G08-P4",
+        "G08-P6",
+        "G08-P7",
+        "G08-P1",
+        "G08-P2",
+        "G08-P8"
+      ],
+      "status": "BLOCKED"
+    }
+  ],
+  "cleanup": [
+    "Operator restores Clinic through the approved TEST path after the run and records timestamps.",
+    "Verify Clinic health/ready, Hub health/live + ready, and both synthetic job records read back (COMPLETED, versions unchanged); record any residue (synthetic job IDs/leases).",
+    "Verify clinic.migration_hub_v1 and migration.hub.enabled remain OFF and build-id.json is unchanged.",
+    "Never destructive-delete schema or real data; restore failure -> incident, not PASS."
+  ],
+  "notes": [
+    "Reading A (founder 2026-12-22T20:00Z): stop Clinic; complete independent Pharmacy Switch AND a second product migration through the Migration Hub; Hub is the only writer of jobs/stages/checkpoints; no Clinic dependency; synthetic data, AWS TEST only.",
+    "DRY_RUN is not G08 evidence and never claims PASS. Every BLOCKED step carries its exact unmet prerequisite id(s) in blockedBy and its primary prerequisiteId.",
+    "Hub endpoints are transcribed read-only from kfb-migration-hub apps/migration-api/src/http-app.ts @ origin/main 06432ebfdff2cf87adb78736cb74ac3790b3ed43 (sha256 32aaaaf54b2cf77d6ab97d0fb0cc86ad9a7aeb4d98ee3723ae311539d767ee2a).",
+    "No tokens, cookies, authorization headers or response bodies are recorded; only status, byte size, sha256 and extracted job/health fields."
+  ]
+}

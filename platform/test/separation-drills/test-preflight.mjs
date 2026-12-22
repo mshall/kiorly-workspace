@@ -7,18 +7,53 @@
  * carries DS-3 (marketplace commit bdf86560, #439) or a descendant. Nothing here turns a missing
  * prerequisite into a PASS; a READY preflight only means "the deployment is new enough to try".
  *
+ * G08 (Reading A, founder-locked 2026-12-22T20:00Z): a good TEST build-id is not enough. The G08
+ * preflight is READY only when the Reading-A prerequisite gate (G08-P1, P2, P4, P5, P6, P7) is
+ * marked met with evidenceRefs in g08-flow.config.json (P8 is this preflight itself) AND the TEST
+ * build-id matches. Otherwise it reports BLOCKED with the exact unmet prerequisite id(s).
+ *
  * Usage:
  *   node platform/test/separation-drills/test-preflight.mjs --gate G06 [--expect <sha-prefix>] [--json]
+ *   node platform/test/separation-drills/test-preflight.mjs --gate G08 [--json]
  *   node platform/test/separation-drills/test-preflight.mjs --build-id-only
  * Exit codes: 0 READY, 2 BLOCKED (reason on stderr), 1 usage error.
  */
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { evaluatePrerequisites, DEFAULT_CONFIG_PATH as G08_CONFIG_PATH } from './g08-flow.mjs';
 
 export const BUILD_ID_URL = 'https://admin.test.kiorly.com/build-id.json';
 export const TEST_HOST = 'admin.test.kiorly.com';
 export const DS3_COMMIT = 'bdf86560'; // marketplace main after DS-3 (#439) merged — TEST must carry this or a descendant
 export const GATES = ['G06', 'G07', 'G08', 'G09', 'G10', 'G11', 'G12', 'G13'];
+/** Reading-A prerequisites the G08 preflight gates on. G08-P8 is the preflight outcome itself. */
+export const G08_PREFLIGHT_PREREQ_IDS = ['G08-P1', 'G08-P2', 'G08-P4', 'G08-P5', 'G08-P6', 'G08-P7'];
+
+/** Evaluate the Reading-A prerequisite gate from g08-flow.config.json. Never turns a missing id into READY. */
+export function evaluateG08Prerequisites({ configPath = G08_CONFIG_PATH } = {}) {
+  let config;
+  try {
+    config = JSON.parse(readFileSync(configPath, 'utf8'));
+  } catch (e) {
+    return { ready: false, reason: `G08 Reading-A prerequisite gate unreadable: ${e.message}`, unmet: [] };
+  }
+  if (config.gate !== 'G08' || config.flowKind !== 'reading-a-hub-pharmacy-switch') {
+    return { ready: false, reason: 'G08 config is not the Reading-A flow config (g08-flow.config.json)', unmet: [] };
+  }
+  const idx = evaluatePrerequisites(config);
+  const missingIds = G08_PREFLIGHT_PREREQ_IDS.filter((id) => !idx.byId.has(id));
+  if (missingIds.length) return { ready: false, reason: `G08 Reading-A prerequisite registry incomplete: missing ${missingIds.join(', ')}`, unmet: [] };
+  const blocking = G08_PREFLIGHT_PREREQ_IDS.map((id) => idx.byId.get(id)).filter((r) => r.applicable && !r.met);
+  if (blocking.length) {
+    return {
+      ready: false,
+      reason: `G08 Reading-A prerequisites unmet: ${blocking.map((r) => `${r.id} (${r.state})`).join(', ')}`,
+      unmet: blocking.map((r) => ({ id: r.id, state: r.state, owner: r.owner })),
+    };
+  }
+  return { ready: true, reason: 'G08 Reading-A prerequisites G08-P1,P2,P4,P5,P6,P7 are marked met with evidence in g08-flow.config.json', unmet: [] };
+}
 
 /** Parse the build-id.json body. Returns { ok, buildId, builtAt, reason }. */
 export function parseBuildId(body) {
@@ -51,7 +86,7 @@ export async function fetchBuildId(url = BUILD_ID_URL, fetchImpl = fetch) {
   return res.json();
 }
 
-export async function preflight({ gate, expect = DS3_COMMIT, url = BUILD_ID_URL, fetchImpl = fetch } = {}) {
+export async function preflight({ gate, expect = DS3_COMMIT, url = BUILD_ID_URL, fetchImpl = fetch, g08ConfigPath = G08_CONFIG_PATH } = {}) {
   const base = { gate, environment: 'AWS TEST', expect, url };
   if (gate && !GATES.includes(gate)) return { ...base, decision: 'BLOCKED', reason: `unknown gate ${gate}` };
   if (!isTestUrl(url)) return { ...base, decision: 'BLOCKED', reason: `refusing non-TEST url ${url}` };
@@ -60,6 +95,21 @@ export async function preflight({ gate, expect = DS3_COMMIT, url = BUILD_ID_URL,
   const parsed = parseBuildId(body);
   if (!parsed.ok) return { ...base, decision: 'BLOCKED', reason: parsed.reason };
   const chk = checkBuildId(parsed, { expect });
+  if (gate === 'G08') {
+    const prereqs = evaluateG08Prerequisites({ configPath: g08ConfigPath });
+    if (!prereqs.ready) {
+      return {
+        ...base,
+        decision: 'BLOCKED',
+        buildId: parsed.buildId,
+        builtAt: parsed.builtAt,
+        reason: `${prereqs.reason}${chk.ready ? ` (TEST build ${parsed.buildId.slice(0, 8)} matches DS-3 or newer, but the build alone is not enough)` : `; ${chk.reason}`}`,
+        unmetPrerequisites: prereqs.unmet,
+      };
+    }
+    if (!chk.ready) return { ...base, decision: 'BLOCKED', buildId: parsed.buildId, builtAt: parsed.builtAt, reason: chk.reason, unmetPrerequisites: [] };
+    return { ...base, decision: 'READY', buildId: parsed.buildId, builtAt: parsed.builtAt, reason: `${chk.reason}; ${prereqs.reason}`, unmetPrerequisites: [] };
+  }
   return { ...base, decision: chk.ready ? 'READY' : 'BLOCKED', buildId: parsed.buildId, builtAt: parsed.builtAt, reason: chk.reason };
 }
 
