@@ -92,7 +92,7 @@ data "aws_iam_policy_document" "ci" {
   statement {
     sid       = "ReleaseUpload"
     actions   = ["s3:PutObject", "s3:GetObject", "s3:ListBucket", "s3:DeleteObject"]
-    resources = ["arn:aws:s3:::${var.deploy_bucket_name}", "arn:aws:s3:::${var.deploy_bucket_name}/releases/*"]
+    resources = ["arn:aws:s3:::${var.deploy_bucket_name}", "arn:aws:s3:::${var.deploy_bucket_name}/releases/*", "arn:aws:s3:::${var.deploy_bucket_name}/locks/gha-deploy.lock"]
   }
   dynamic "statement" {
     for_each = length(var.site_bucket_names) > 0 ? [1] : []
