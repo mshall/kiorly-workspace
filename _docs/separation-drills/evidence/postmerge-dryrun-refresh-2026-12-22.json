@@ -1,0 +1,387 @@
+{
+  "schema": 1,
+  "kit": "postmerge-verify",
+  "title": "Post-merge verification kit — provider zone removed from the marketplace (read-only)",
+  "label": "DRY_RUN",
+  "kind": "DRY_RUN",
+  "evidenceLabel": "DRY_RUN",
+  "mockOnly": false,
+  "passClaimed": false,
+  "verdict": "BLOCKED",
+  "verdictReasons": [
+    "DRY_RUN only — trigger \"PROVIDER ZONE REMOVED | <sha>\" not posted (trigger.posted !== true); no checkout, registry, probe or network read was made; NOT PASS"
+  ],
+  "verdictNote": "DRY_RUN — configuration-driven expectations only: trigger state is evaluated from the config; no git/filesystem/network read happens, no probe or TEST write; never PASS.",
+  "environment": "AWS TEST",
+  "readOnly": true,
+  "liveReadsPerformed": false,
+  "configPath": "platform/test/separation-drills/postmerge-verify.config.json",
+  "trigger": {
+    "announcement": "PROVIDER ZONE REMOVED",
+    "posted": false,
+    "reference": null,
+    "marketplaceSha": null,
+    "providerSha": null,
+    "note": "Run only after the coordinator posts `PROVIDER ZONE REMOVED | <marketplace-sha>` with an evidence reference. marketplaceSha is the merged marketplace commit under test; providerSha is the provider main commit (default provider main addcd9c at the p5 refresh). Read-only until then.",
+    "effectiveMet": false,
+    "triggerReason": "trigger \"PROVIDER ZONE REMOVED | <sha>\" not posted (trigger.posted !== true)"
+  },
+  "inputs": {
+    "marketplace": null,
+    "provider": null,
+    "manifest": null,
+    "observationsProvided": false,
+    "expectedBuildPrefix": null
+  },
+  "expected": {
+    "crossRepo": {
+      "expectedViolations": 0,
+      "expectedByRule": {
+        "X1": 0,
+        "X2": 0,
+        "X3": 0,
+        "X4": 0,
+        "X5": 0
+      },
+      "scannedFloors": {
+        "marketplaceFiles": 857,
+        "providerFiles": 335
+      },
+      "oldRowsExpectedRemaining": 0,
+      "oldRowsTotal": 55
+    },
+    "registry": {
+      "classificationTotalModules": 87,
+      "classificationZones": {
+        "MARKETPLACE": 41,
+        "SHARED": 46,
+        "PROVIDER": 0,
+        "UNCLASSIFIED": 0
+      },
+      "providerModulesInClassification": 0,
+      "marketplaceSrcDirs": 59,
+      "ownershipCoverage": {
+        "dirsTotal": 89,
+        "dirsInMarketplaceSrc": 59,
+        "dirsInPackage": 48,
+        "sharedDirs": 48,
+        "moduleRoots": 102,
+        "moduleRootsOwned": 102,
+        "filesScannedMin": 1597,
+        "modelsMapped": 590,
+        "crossZoneBridges": 0
+      }
+    },
+    "routing": [
+      {
+        "id": "provider-catalogue",
+        "route": "/api/v1/specialties",
+        "expectedAnswerer": "provider",
+        "expectedContainer": "kx-test-platform-provider-1",
+        "required": true,
+        "blockedByFlag": null,
+        "deferred": null,
+        "note": null
+      },
+      {
+        "id": "provider-care-types",
+        "route": "/api/v1/care-types",
+        "expectedAnswerer": "provider",
+        "expectedContainer": "kx-test-platform-provider-1",
+        "required": true,
+        "blockedByFlag": null,
+        "deferred": null,
+        "note": null
+      },
+      {
+        "id": "control-health-ready",
+        "route": "/api/v1/health/ready",
+        "expectedAnswerer": "marketplace",
+        "expectedContainer": "kx-test-platform-api-1",
+        "required": true,
+        "blockedByFlag": null,
+        "deferred": null,
+        "note": "control path validates the counter method: platform-api tx rises, provider stays flat"
+      },
+      {
+        "id": "provider-slots",
+        "route": "/api/v1/providers/cmwz8mp23000943l885zkhuqr/slots?typeId=cmwz8motm000343l8hkjeqsnp",
+        "expectedAnswerer": "provider",
+        "expectedContainer": "kx-test-platform-provider-1",
+        "required": false,
+        "blockedByFlag": null,
+        "deferred": null,
+        "note": "synthetic provider/type ids recorded in the TEST verification matrix; exercise only while the synthetic fixture still exists"
+      },
+      {
+        "id": "provider-sites-robots",
+        "route": "/api/v1/public/provider-sites/robots.txt",
+        "expectedAnswerer": "provider",
+        "expectedContainer": "kx-test-platform-provider-1",
+        "required": false,
+        "blockedByFlag": "PROVIDER_SITES_ENABLED",
+        "deferred": null,
+        "note": "founder-gated flag off -> record BLOCKED (flag), never PASS; do not enable the flag"
+      },
+      {
+        "id": "bookings-clinic-link",
+        "route": "/api/v1/bookings",
+        "expectedAnswerer": "marketplace",
+        "expectedContainer": "kx-test-platform-api-1",
+        "required": false,
+        "blockedByFlag": null,
+        "deferred": "CLINIC_LINK write path needs a synthetic session; later stage, not part of this read-only kit",
+        "note": "marketplace writes -> provider via port"
+      },
+      {
+        "id": "widget",
+        "route": null,
+        "expectedAnswerer": "provider",
+        "expectedContainer": "kx-test-platform-provider-1",
+        "required": false,
+        "blockedByFlag": null,
+        "deferred": "widget endpoints; pass when answered by provider",
+        "note": "synthetic only"
+      },
+      {
+        "id": "onboarding",
+        "route": null,
+        "expectedAnswerer": "provider",
+        "expectedContainer": "kx-test-platform-provider-1",
+        "required": false,
+        "blockedByFlag": null,
+        "deferred": "provider applications / onboarding; synthetic only",
+        "note": "pass when answered by provider"
+      }
+    ],
+    "routingAcceptance": {
+      "requestsPerBurst": 10,
+      "requiredCacheHeader": "Miss from cloudfront",
+      "minTargetTxBytesPerRequest": 300,
+      "otherTxMaxBytesPerRequest": 50,
+      "quietBaselineDriftMargin": 2,
+      "requireQuietBaseline": true,
+      "requireCacheMissEveryRequest": true
+    },
+    "testMatrix": {
+      "buildId": {
+        "url": "https://admin.test.kiorly.com/build-id.json",
+        "expectedPrefix": null,
+        "mustBeUnchangedBeforeAfter": true
+      },
+      "health": [
+        {
+          "id": "api-health-ready",
+          "product": "clinic/marketplace",
+          "url": "https://api.test.kiorly.com/api/v1/health/ready",
+          "expectedStatus": 200
+        },
+        {
+          "id": "pharmacies-health-ready",
+          "product": "pharmacy",
+          "url": "https://pharmacies.test.kiorly.com/api/v1/health/ready",
+          "expectedStatus": 200
+        },
+        {
+          "id": "labs-health-ready",
+          "product": "lab",
+          "url": "https://labs.test.kiorly.com/api/v1/health/ready",
+          "expectedStatus": 200
+        },
+        {
+          "id": "dental-healthz",
+          "product": "dental",
+          "url": "https://dental.test.kiorly.com/healthz",
+          "expectedStatus": 200
+        },
+        {
+          "id": "radiology-healthz",
+          "product": "radiology",
+          "url": "https://radiology.test.kiorly.com/healthz",
+          "expectedStatus": 200
+        },
+        {
+          "id": "passport-openid-configuration",
+          "product": "passport",
+          "url": "https://passport.test.kiorly.com/.well-known/openid-configuration",
+          "expectedStatus": 200
+        }
+      ],
+      "smoke": [
+        {
+          "id": "smoke-specialties",
+          "url": "https://api.test.kiorly.com/api/v1/specialties",
+          "expectedStatus": 200,
+          "expectedAnswerer": "provider"
+        },
+        {
+          "id": "smoke-care-types",
+          "url": "https://api.test.kiorly.com/api/v1/care-types",
+          "expectedStatus": 200,
+          "expectedAnswerer": "provider"
+        },
+        {
+          "id": "smoke-health-ready",
+          "url": "https://api.test.kiorly.com/api/v1/health/ready",
+          "expectedStatus": 200,
+          "expectedAnswerer": "marketplace"
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "trigger",
+      "section": "trigger",
+      "label": "Coordinator trigger `PROVIDER ZONE REMOVED | <sha>` posted with a non-empty evidence reference",
+      "status": "BLOCKED",
+      "failures": [
+        "trigger \"PROVIDER ZONE REMOVED | <sha>\" not posted (trigger.posted !== true)"
+      ],
+      "observed": null
+    },
+    {
+      "id": "marketplace-checkout",
+      "section": "static",
+      "label": "Marketplace checkout HEAD equals the announced merged marketplace sha",
+      "status": "BLOCKED",
+      "failures": [
+        "dry-run: trigger not posted; no check executed"
+      ],
+      "observed": null
+    },
+    {
+      "id": "provider-checkout",
+      "section": "static",
+      "label": "Provider checkout HEAD recorded (matches trigger.providerSha when announced)",
+      "status": "BLOCKED",
+      "failures": [
+        "dry-run: trigger not posted; no check executed"
+      ],
+      "observed": null
+    },
+    {
+      "id": "cross-repo-scan",
+      "section": "static",
+      "label": "X1/X2/X3/X4/X5 recompute: 0 violations at the merge head, floors met, 55/55 old rows gone",
+      "status": "BLOCKED",
+      "failures": [
+        "dry-run: trigger not posted; no check executed"
+      ],
+      "observed": null
+    },
+    {
+      "id": "registry-classification",
+      "section": "static",
+      "label": "classification.json: 0 PROVIDER modules, 0 UNCLASSIFIED, expected zone totals",
+      "status": "BLOCKED",
+      "failures": [
+        "dry-run: trigger not posted; no check executed"
+      ],
+      "observed": null
+    },
+    {
+      "id": "registry-ownership",
+      "section": "static",
+      "label": "ownership-registry.json: expected coverage, 0 PROVIDER entries, 0 bridges",
+      "status": "BLOCKED",
+      "failures": [
+        "dry-run: trigger not posted; no check executed"
+      ],
+      "observed": null
+    },
+    {
+      "id": "test-build-id",
+      "section": "observations",
+      "label": "TEST build-id is a 40-hex commit, unchanged before/after, carries the announced merge sha",
+      "status": "BLOCKED",
+      "failures": [
+        "dry-run: trigger not posted; no check executed"
+      ],
+      "observed": null
+    },
+    {
+      "id": "health-matrix",
+      "section": "observations",
+      "label": "Per-product health probes match the expected status (build-id, health, smoke)",
+      "status": "BLOCKED",
+      "failures": [
+        "dry-run: trigger not posted; no check executed"
+      ],
+      "observed": null
+    },
+    {
+      "id": "smoke-matrix",
+      "section": "observations",
+      "label": "Routed read-only smoke probes match the expected status",
+      "status": "BLOCKED",
+      "failures": [
+        "dry-run: trigger not posted; no check executed"
+      ],
+      "observed": null
+    },
+    {
+      "id": "routing-attribution",
+      "section": "observations",
+      "label": "Eth0 counter differential + x-cache: Miss attributes every required route family to its expected container",
+      "status": "BLOCKED",
+      "failures": [
+        "dry-run: trigger not posted; no check executed"
+      ],
+      "observed": null
+    }
+  ],
+  "checksSummary": {
+    "total": 10,
+    "passed": 0,
+    "failed": 0,
+    "blocked": 10,
+    "notRun": 0
+  },
+  "crossRepo": null,
+  "registry": null,
+  "testObservations": null,
+  "notExercised": [
+    {
+      "family": "provider-slots",
+      "expectedAnswerer": "provider",
+      "expectedContainer": "kx-test-platform-provider-1",
+      "status": "OPTIONAL",
+      "note": "synthetic provider/type ids recorded in the TEST verification matrix; exercise only while the synthetic fixture still exists"
+    },
+    {
+      "family": "provider-sites-robots",
+      "expectedAnswerer": "provider",
+      "expectedContainer": "kx-test-platform-provider-1",
+      "status": "BLOCKED_FLAG:PROVIDER_SITES_ENABLED",
+      "note": "founder-gated flag off -> record BLOCKED (flag), never PASS; do not enable the flag"
+    },
+    {
+      "family": "bookings-clinic-link",
+      "expectedAnswerer": "marketplace",
+      "expectedContainer": "kx-test-platform-api-1",
+      "status": "DEFERRED",
+      "note": "marketplace writes -> provider via port"
+    },
+    {
+      "family": "widget",
+      "expectedAnswerer": "provider",
+      "expectedContainer": "kx-test-platform-provider-1",
+      "status": "DEFERRED",
+      "note": "synthetic only"
+    },
+    {
+      "family": "onboarding",
+      "expectedAnswerer": "provider",
+      "expectedContainer": "kx-test-platform-provider-1",
+      "status": "DEFERRED",
+      "note": "pass when answered by provider"
+    }
+  ],
+  "cleanup": [
+    "read-only kit: no container, flag, config, database or TEST state changed; GET probes and counter reads only"
+  ],
+  "startedAt": "2026-12-22T21:14:20Z",
+  "finishedAt": "2026-12-22T21:14:20Z",
+  "artifact": "_docs/separation-drills/evidence/postmerge-dryrun-refresh-2026-12-22.json"
+}
