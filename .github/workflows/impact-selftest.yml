@@ -25,6 +25,8 @@ jobs:
           fetch-depth: 0
       - name: unit tests (30+ PR shapes, every fail-safe case, git integration)
         run: node --test tools/impact/test/*.test.mjs
+      - name: import-graph generator tests (aliases, barrels, cycle, dynamic non-literal, type-only)
+        run: node --test tools/impact/graph/test/*.test.mjs
       - name: shadow run on this PR prints JSON and exits 0
         run: |
           set -euo pipefail

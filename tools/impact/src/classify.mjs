@@ -34,12 +34,16 @@ export function compileRules(cfg) {
 /** Validate an import graph: { version: 1, imports: { "a.ts": ["b.ts"] } } meaning a imports b. Throws RulesError. */
 export function compileGraph(g) {
   if (!g || g.version !== 1 || typeof g.imports !== "object" || g.imports === null || Array.isArray(g.imports)) throw new RulesError("graph must be {version:1, imports:{file:[files]}}");
+  if (g.complete === false) throw new RulesError("graph is marked incomplete");
+  const unresolvedFiles = new Set();
+  for (const u of g.unresolved ?? []) { if (!u || typeof u.file !== "string") throw new RulesError("graph.unresolved entries need a file"); unresolvedFiles.add(u.file); }
+  const rootFiles = new Set([...(g.roots?.lockfiles ?? []), ...(g.roots?.generated ?? [])]);
   const importers = new Map();
   for (const [file, deps] of Object.entries(g.imports)) {
     if (!Array.isArray(deps) || deps.some((d) => typeof d !== "string")) throw new RulesError(`graph entry ${file} must be an array of strings`);
     for (const d of deps) { if (!importers.has(d)) importers.set(d, new Set()); importers.get(d).add(file); }
   }
-  return { files: new Set(Object.keys(g.imports)), importers };
+  return { files: new Set(Object.keys(g.imports)), importers, unresolvedFiles, rootFiles };
 }
 
 const unknown = (fallback, detail, extra = {}) => ({ class: "unknown", fullIntegration: true, fallback, reasons: [{ rule: "fail-safe", class: "unknown", detail }], ...extra });
@@ -78,11 +82,14 @@ export function classifyEntries(entries, compiled, graph = null) {
       if (e.status === "D" && rank(cls) < rank("medium")) { cls = "medium"; detail = detail ?? "deletion raises the class to at least medium"; }
       if (graph) {
         if (compiled.graphScope && compiled.graphScope.test(e.path) && !graph.files.has(e.path) && e.status !== "D") { cls = "unknown"; rule = "graph-unmapped"; category = "graph"; detail = "source file missing from import graph"; }
+        if (graph.unresolvedFiles?.has(e.path)) { cls = "unknown"; rule = "graph-unresolved"; category = "graph"; detail = "file has imports the graph generator could not resolve"; }
+        if (graph.rootFiles?.has(e.path) && rank(cls) < rank("high")) { cls = "high"; rule = "graph-root"; category = "lockfile-or-generated"; detail = "lockfile or generated-code root"; }
         const seen = new Set([e.path]); const stack = [e.path];
         while (stack.length) {
           for (const imp of graph.importers.get(stack.pop()) ?? []) {
             if (seen.has(imp)) continue;
             seen.add(imp); stack.push(imp);
+            if (graph.unresolvedFiles?.has(imp)) { cls = "unknown"; rule = "graph-unresolved"; category = "graph"; detail = `importer ${imp} has unresolved imports`; }
             const o = ownClass(imp, compiled);
             const ic = o ? o.class : "unknown";
             if (rank(ic) > rank(cls)) { cls = ic; rule = o ? o.rule : "no-rule"; category = o ? o.category : "unmatched"; detail = `imported (transitively) by ${imp}`; }

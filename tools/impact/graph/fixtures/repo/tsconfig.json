@@ -1,0 +1,7 @@
+{
+  // JSONC on purpose: comments and trailing commas
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": { "@app/*": ["apps/web/src/*"], },
+  },
+}

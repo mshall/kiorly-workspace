@@ -19,3 +19,15 @@ empty or ambiguous input, empty diff, 3000+ files, unusable path (absolute, `..`
 
 ## Known limits (UNVERIFIED / not built)
 Translation and styling cannot be proven safe without content checks (key set, placeholders, `@import url(`), so translation is `medium` here. Dynamic wiring (DI tokens, event topics, DB triggers) is not in a static graph. Generating the graph, wiring into the `changes` job and `ci-required`, and the 20+ PR shadow comparison are separate Phase B/C steps.
+
+## Import-graph generator (`graph/`)
+```
+node tools/impact/graph/bin/impact-graph.mjs --repo <checkout> --out graph.json [--max-files 20000] [--ignore a,b] [--generated-regex RE]
+```
+Zero dependencies, read-only, deterministic (sorted keys, no timestamps or absolute paths; timing goes to stderr). Output feeds `impact.mjs --graph`:
+`{version:1, complete:true, imports:{file:[files]}, packages:{name:{dir,imports:[names]}}, roots:{lockfiles:[], generated:[]}, unresolved:[{file,reason,specifier?}], stats}`.
+- Reads `.ts .tsx .mts .cts .js .jsx .mjs .cjs`: static imports, side-effect imports, re-exports (`export * from`, `export {x} from`), dynamic `import('lit')` and `require('lit')`, template literals without substitutions. `import type`, `import {type X}` (all entries) and `export type` are ignored. Resolves relative paths (including TS-ESM `.js` to `.ts` and directory index), tsconfig `paths`/`baseUrl`/relative `extends` (JSONC), and workspace package names (root `workspaces` globs; entry via `source`/`main`/`module`/`exports`, `dist`/`build`/`lib` mapped to `src`, else `src/index`). Assets (css, json) are edge targets. Bare external packages and `node:` are counted, not edges.
+- Never silently dropped: `unresolved` reasons are `unparseable`, `dynamic-non-literal`, `require-non-literal`, `import-unparsed`, `unresolved-relative`, `unresolved-alias`, `workspace-entry-unresolved`, `too-large` (over 2 MB), `read-error`, `symlink-not-followed`, `tsconfig-error`, `package-json-error`. The classifier answers `unknown` when a changed file, or any file that imports it (transitively), is listed as unresolved, and treats `roots.lockfiles`/`roots.generated` files as at least `high`. A graph with `complete:false` is rejected.
+- `--max-files` exceeded: exit 3, nothing written. The tool is a lexer, not a TypeScript parser: JSX recovery is heuristic and a scan failure becomes `unparseable`, never a guess.
+- Generated code that does not exist yet (for example a Prisma client created by `prisma generate`) shows up as `unresolved-relative`: run the generators before building the graph for a complete result.
+- Known limit: a file with a non-literal dynamic import may import anything; it is flagged, but its unknown targets are not in the graph, so changes to those targets are only caught through the classifier's own path rules.

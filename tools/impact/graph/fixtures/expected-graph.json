@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "complete": true,
+  "generator": "impact-graph/1",
+  "imports": {
+    "apps/web/src/broken.ts": [],
+    "apps/web/src/cycle-a.ts": [
+      "apps/web/src/cycle-b.ts"
+    ],
+    "apps/web/src/cycle-b.ts": [
+      "apps/web/src/cycle-a.ts"
+    ],
+    "apps/web/src/dyn.ts": [
+      "apps/web/src/lazy.ts"
+    ],
+    "apps/web/src/generated/client.ts": [],
+    "apps/web/src/lazy.ts": [],
+    "apps/web/src/main.tsx": [
+      "apps/web/src/cycle-a.ts",
+      "apps/web/src/lazy.ts",
+      "apps/web/src/required.js",
+      "apps/web/src/typeonly.ts",
+      "apps/web/src/util.ts",
+      "packages/core/src/index.ts"
+    ],
+    "apps/web/src/missing.ts": [],
+    "apps/web/src/only-types.ts": [],
+    "apps/web/src/only-types2.ts": [],
+    "apps/web/src/only-types3.ts": [],
+    "apps/web/src/only-types4.ts": [],
+    "apps/web/src/pages/x.ts": [],
+    "apps/web/src/required.js": [],
+    "apps/web/src/typeonly.ts": [],
+    "apps/web/src/util.ts": [],
+    "packages/core/src/barrel/a.ts": [],
+    "packages/core/src/barrel/b.ts": [],
+    "packages/core/src/barrel/c.ts": [],
+    "packages/core/src/barrel/index.ts": [
+      "packages/core/src/barrel/a.ts",
+      "packages/core/src/barrel/b.ts",
+      "packages/core/src/barrel/c.ts"
+    ],
+    "packages/core/src/barrel/types.ts": [],
+    "packages/core/src/index.ts": [
+      "packages/core/src/barrel/index.ts"
+    ]
+  },
+  "packages": {
+    "@fx/core": {
+      "dir": "packages/core",
+      "imports": []
+    },
+    "@fx/web": {
+      "dir": "apps/web",
+      "imports": [
+        "@fx/core"
+      ]
+    },
+    "fx-root": {
+      "dir": ".",
+      "imports": []
+    }
+  },
+  "roots": {
+    "lockfiles": [
+      "package-lock.json"
+    ],
+    "generated": [
+      "apps/web/src/generated/client.ts"
+    ]
+  },
+  "unresolved": [
+    {
+      "file": "apps/web/src/broken.ts",
+      "reason": "unparseable",
+      "specifier": "unterminated string (line 1)"
+    },
+    {
+      "file": "apps/web/src/dyn.ts",
+      "reason": "dynamic-non-literal"
+    },
+    {
+      "file": "apps/web/src/dyn.ts",
+      "reason": "dynamic-non-literal"
+    },
+    {
+      "file": "apps/web/src/dyn.ts",
+      "reason": "require-non-literal"
+    },
+    {
+      "file": "apps/web/src/missing.ts",
+      "reason": "unresolved-alias",
+      "specifier": "@app/nope"
+    },
+    {
+      "file": "apps/web/src/missing.ts",
+      "reason": "unresolved-relative",
+      "specifier": "./nope"
+    }
+  ],
+  "stats": {
+    "files": 22,
+    "edges": 13,
+    "packages": 3,
+    "unresolved": 6,
+    "externalSpecifiers": 2
+  }
+}
