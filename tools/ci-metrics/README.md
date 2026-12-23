@@ -34,3 +34,13 @@ node tools/ci-metrics/collect.mjs --sample-concurrency --minutes 60 --interval 1
 Series row (`series.mjs`): runs, failure, cancelled, superseded_cancel, retries, flaky_suspect, `primary` (P50/P95 of the largest workflow, `sample_ok` false when n < 10), `queue_s`, `queue_by_job`, top workflows,
 `merge_flow` (merged, created-to-merged P50/P95, open, stale > 3 d, closed unmerged), `health` (tracked files, bytes, blobs over 1 MB, largest sizes with extension only, no paths), `method`. No names of people, paths, log text or secrets
 (`assertCountsOnly` rejects token-like or email-like text). Add `--no-health` to skip the PR and tree calls (2 extra API calls per repo).
+
+## Growth budget (N23)
+
+`repo-budget.json` holds per-repo ceilings for tracked files, bytes and blobs over 1 MB (measured 23 Dec 2026 plus about 10 percent). `budget.mjs` compares the newest `health` row of a counts-only series with it (no network, counts only, report-only unless `--strict`):
+
+```
+node tools/ci-metrics/budget.mjs <series.jsonl> [--budget tools/ci-metrics/repo-budget.json] [--strict]
+```
+
+Results per repo: `ok`, `over` (with the metric, value and ceiling), `no-data`, `no-budget`. Test: `node --test tools/ci-metrics/test/*.test.mjs`.
