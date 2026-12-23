@@ -53,16 +53,29 @@ export function findings(file, text) {
     risk: missing.length > 0 && unattended ? (a.hasConcurrency ? 'timeout-gap' : 'timeout-gap+no-concurrency') : (!a.hasConcurrency && unattended ? 'no-concurrency' : 'ok') };
 }
 
-function token() {
+export function token() {
   const t = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
   if (t) return t;
   const r = spawnSync('gh', ['auth', 'token'], { encoding: 'utf8' });
   return r.status === 0 ? r.stdout.trim() : '';
 }
-async function api(p, tok) {
+export async function api(p, tok) {
   const res = await fetch(`https://api.github.com${p}`, { headers: { authorization: `Bearer ${tok}`, accept: 'application/vnd.github+json' } });
   if (!res.ok) throw new Error(`${res.status} ${p}`);
   return res.json();
+}
+
+/** Audit every workflow file of one repo through the API (1 + n calls). */
+export async function auditRepo(repo, tok) {
+  const out = [];
+  try {
+    const list = await api(`/repos/${repo}/contents/.github/workflows`, tok);
+    for (const f of list.filter((x) => /\.ya?ml$/.test(x.name))) {
+      const c = await api(`/repos/${repo}/contents/.github/workflows/${f.name}`, tok);
+      out.push({ repo, ...findings(f.name, Buffer.from(c.content, 'base64').toString('utf8')) });
+    }
+  } catch (e) { out.push({ repo, error: String(e.message ?? e) }); }
+  return out;
 }
 
 async function main() {
@@ -74,14 +87,7 @@ async function main() {
     const tok = token();
     for (let i = 0; i < args.length; i++) {
       if (args[i] !== '--repo') continue;
-      const repo = args[i + 1];
-      try {
-        const list = await api(`/repos/${repo}/contents/.github/workflows`, tok);
-        for (const f of list.filter((x) => /\.ya?ml$/.test(x.name))) {
-          const c = await api(`/repos/${repo}/contents/.github/workflows/${f.name}`, tok);
-          out.push({ repo, ...findings(f.name, Buffer.from(c.content, 'base64').toString('utf8')) });
-        }
-      } catch (e) { out.push({ repo, error: String(e.message ?? e) }); }
+      out.push(...await auditRepo(args[i + 1], tok));
     }
   }
   for (const o of out) console.log(JSON.stringify(o));
