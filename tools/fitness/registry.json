@@ -11,8 +11,8 @@
       "dataSource": [
         {
           "repo": "kiorly-backend-components",
-          "path": "tools/ (Tarjan script, W16 section 4.2)",
-          "status": "NEW"
+          "path": "tools/cycle-gate.mjs + tools/cycle-baseline.json (backend-components #78, 23 Dec)",
+          "status": "EXISTS"
         },
         {
           "repo": "kiorly-marketplace",
@@ -23,7 +23,7 @@
       "baseline": {
         "value": 21,
         "label": "CITED",
-        "unit": "modules in the @kiorly/platform runtime cycle (AH-B5); marketplace boundary baseline is empty (CODE-READ)"
+        "unit": "modules in the baselined @kiorly/platform runtime cycle; the baseline can only shrink (coordinator update 23 Dec 1030Z); marketplace boundary baseline is empty (CODE-READ)"
       },
       "negativeFixture": "fixtures/F-01",
       "runner": {
@@ -60,7 +60,7 @@
       "baseline": {
         "value": 4,
         "label": "CODE-READ",
-        "unit": "declared foreign-write exceptions (provider)"
+        "unit": "declared foreign-write exceptions (provider). Static check only: code is separated but the TEST database is one physical DB (AH-C2 is the programme), so no runtime isolation is assumed"
       },
       "negativeFixture": "fixtures/F-02",
       "runner": {
@@ -156,6 +156,11 @@
           "repo": "kiorly-workspace",
           "path": "tools/fitness (pin-skew reader)",
           "status": "NEW"
+        },
+        {
+          "repo": "kiorly-workspace",
+          "path": "pinned-contracts compat gate (PR #494, open)",
+          "status": "EXTEND"
         }
       ],
       "baseline": {
