@@ -15,8 +15,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: architecture-${{ github.ref }}
-  cancel-in-progress: true
+  # PR runs may be cancelled when superseded; main-push, schedule and workflow_dispatch runs are never cancelled.
+  group: architecture-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   fitness:
