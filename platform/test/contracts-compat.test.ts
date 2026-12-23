@@ -1,4 +1,4 @@
-// Contract compatibility gate (ADR-074 R11, ADR-096 A-P0-3b). Compares kiorex-contracts at HEAD with the previous release tag
+// Contract compatibility gate (ADR-074 R11, ADR-096 A-P0-3b). Compares kiorly-contracts at HEAD with the previous release tag
 // (the highest vX.Y.Z tag below the current package version) and fails on breaking changes: a removed path, method,
 // operationId, component schema, property, enum value or event; a changed property type; or a property newly marked required.
 // Additive changes pass. A deliberate break needs a major version and a founder decision, so it is never allowlisted here.
@@ -8,8 +8,13 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { WORKSPACE } from "../registry/facts.ts";
+// @ts-expect-error plain ESM script
+import { findRepo } from "../compat/repo-names.mjs";
 
-const REPO = join(WORKSPACE, "kiorex-contracts");
+// AH-D2: the gate must RUN. A missing checkout, missing release tags or an unreadable baseline is a failure (see "the gate has its inputs"),
+// never a skip: a skipped compatibility gate looks green while checking nothing.
+const FOUND = findRepo(WORKSPACE, "contracts") as { name: string; dir: string } | null;
+const REPO: string = FOUND?.dir ?? join(WORKSPACE, "kiorly-contracts");
 const git = (...a: string[]) => execFileSync("git", ["-C", REPO, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
 const semver = (v: string) => v.replace(/^v/, "").split(".").map(Number) as [number, number, number];
 const lt = (a: number[], b: number[]) => a[0]! !== b[0]! ? a[0]! < b[0]! : a[1]! !== b[1]! ? a[1]! < b[1]! : a[2]! < b[2]!;
@@ -23,9 +28,13 @@ function baseTag(): string | null {
   return older.at(-1) ?? null;
 }
 const BASE = baseTag();
-const skip = BASE ? false : "kiorex-contracts or its release tags are not available (CI clones it with tags)";
-
-const PKG_VERSION: string = JSON.parse(readFileSync(join(REPO, "package.json"), "utf8")).version;
+const PKG_VERSION: string = FOUND ? JSON.parse(readFileSync(join(REPO, "package.json"), "utf8")).version : "0.0.0";
+/** Throws (fails the test) when the gate cannot compare: it never lets a test pass without a baseline. */
+function requireInputs(): string {
+  assert.ok(FOUND, "kiorly-contracts is not checked out next to the workspace (the architecture workflow clones it with tags)");
+  assert.ok(BASE, `kiorly-contracts has no release tag vX.Y.Z below ${PKG_VERSION} (clone with tags: git fetch --tags --unshallow)`);
+  return BASE;
+}
 /** A deliberate major break is approved by a version-pinned record (platform/compat/approved-breaking/contracts-<version>.json):
  *  exact entries only, the previous-release tag must match, and every entry must still occur (a stale record fails). Nothing else is allowlisted. */
 function approvedBreaks(kind: "openapi" | "events"): string[] {
@@ -64,7 +73,8 @@ function schemaBreaks(path: string, a: any, b: any, out: string[]): void {
   if (a.items) schemaBreaks(`${path}[]`, a.items, b.items, out);
 }
 
-test(`OpenAPI specs are backward compatible with the previous release`, { skip }, () => {
+test(`OpenAPI specs are backward compatible with the previous release`, () => {
+  requireInputs();
   const out: string[] = [];
   for (const f of listAtBase("openapi").filter((x) => x.endsWith(".json"))) {
     const a = atBase(`openapi/${f}`); const b = now(`openapi/${f}`);
@@ -84,7 +94,8 @@ test(`OpenAPI specs are backward compatible with the previous release`, { skip }
   assertOnlyApproved(out, "openapi");
 });
 
-test(`event schemas are backward compatible with the previous release`, { skip }, () => {
+test(`event schemas are backward compatible with the previous release`, () => {
+  requireInputs();
   const out: string[] = [];
   for (const f of listAtBase("events").filter((x) => x.endsWith(".schema.json"))) {
     const a = atBase(`events/${f}`); const b = now(`events/${f}`);
@@ -106,7 +117,8 @@ test("the gate itself detects a removal, a type change and a newly required prop
   assert.deepEqual(ok, [], "an added optional property is not a break");
 });
 
-test("the gate compares against a real release", { skip }, () => {
+test("the gate has its inputs and compares against a real release", () => {
+  requireInputs();
   assert.ok(listAtBase("openapi").length > 0 && listAtBase("events").length > 0, `nothing found at ${BASE}`);
   assert.ok(readdirSync(join(REPO, "events")).length > 0);
 });

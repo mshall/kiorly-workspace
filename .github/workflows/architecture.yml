@@ -32,7 +32,7 @@ jobs:
           cd kiorly-workspace
           : > ../missing-repos.txt
           # kiorly-dental: own repository since ADR-107 (the vertical registry loads its manifest)
-          for r in kiorex-contracts kiorex-platform kiorex-account kiorly-pharmacy kiorly-lab kiorly-radiology kiorly-dental kiorly kiorex-patient-identity kiorex-erx-core; do
+          for r in kiorex-platform kiorex-account kiorly-pharmacy kiorly-lab kiorly-radiology kiorly-dental kiorly kiorex-patient-identity kiorex-erx-core; do
             git clone --quiet --depth 1 "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/$r.git" "$r" || { echo "::warning::could not clone $r (the read token has no access to it)"; echo "$r" >> ../missing-repos.txt; }
           done
           git clone --quiet --depth 1 --branch main "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/kiorly-clinic.git" clinics-management             || git clone --quiet --depth 1 "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/kiorly-clinic.git" clinics-management             || { echo "::warning::could not clone clinics-management"; echo clinics-management >> ../missing-repos.txt; }
@@ -40,8 +40,13 @@ jobs:
           for r in kiorex-pay-contract kiorex-health-twin; do
             git clone --quiet --depth 1 "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/$r.git" "$r" || echo "::warning::optional repository $r could not be cloned (its naming and package checks are skipped)"
           done
-          # the contract compatibility gate compares HEAD with the previous release tag, so contracts needs its tags
-          git -C kiorex-contracts fetch --quiet --tags --unshallow || git -C kiorex-contracts fetch --quiet --tags
+          # the contract compatibility gate (AH-D2) compares HEAD with the previous release tag, so contracts is cloned under its canonical name with full history
+          # and tags. It is mandatory: a clone failure, no tag or an empty baseline fails the gate (the tests no longer skip). Some older tests still read the
+          # retired directory name, so it is kept as a link to the canonical checkout until those tests are renamed.
+          if git clone --quiet "https://x-access-token:${{ secrets.WORKSPACE_READ_TOKEN }}@github.com/mshall/kiorly-contracts.git" kiorly-contracts && git -C kiorly-contracts fetch --quiet --tags; then
+            ln -s kiorly-contracts kiorex-contracts
+            git -C kiorly-contracts tag --list 'v*' | tail -1 | grep -q . || { echo "::error::kiorly-contracts has no release tag: the compatibility gate cannot compare"; echo kiorly-contracts >> ../missing-repos.txt; }
+          else echo "::warning::could not clone kiorly-contracts"; echo kiorly-contracts >> ../missing-repos.txt; fi
           if [ -s ../missing-repos.txt ]; then echo "Missing: $(paste -sd' ' ../missing-repos.txt)"; fi
       - uses: actions/setup-node@v7
         with: { node-version: 26 }
