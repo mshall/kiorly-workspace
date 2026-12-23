@@ -1,4 +1,4 @@
-# Standard Kiorly CI (fast pipeline). Check names: `changes`, `test`, `ci` (the aggregate; make `ci` the required check).
+# Standard Kiorly CI (fast pipeline). Check names: `changes`, `test`, `ci-required` (the aggregate; it is the required check, same name as every other Kiorly repo; scripts/branch-protection/apply.sh defaults to it).
 # KIORLY_CI_SHA is replaced by bootstrap.sh with a pinned commit of mshall/kiorly-workspace.
 name: ci
 
@@ -48,7 +48,7 @@ jobs:
     uses: mshall/kiorly-workspace/.github/workflows/kiorly-gitleaks.yml@KIORLY_CI_SHA
 
   # Always runs; this is the required check. Passes when everything passed, or when the change was docs-only.
-  ci:
+  ci-required:
     if: always()
     needs: [changes, test, gitleaks]
     runs-on: ubuntu-latest
