@@ -1,0 +1,37 @@
+# Report only: weekly table of libs.lock.json pins vs the latest main of each source repo, written to the job summary.
+# Never fails the build, never opens an issue or PR, never changes a repo. Reads public repositories with the default token.
+name: libs-skew-report
+
+on:
+  schedule:
+    - cron: '41 4 * * 1' # Mondays 04:41 UTC
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/actions/libs-skew/**"
+      - ".github/workflows/libs-skew-report.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: libs-skew-report-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Unit tests (fixtures, no network; pull requests only)
+        if: github.event_name == 'pull_request'
+        run: node --test .github/actions/libs-skew/test/*.test.mjs
+      - name: Write the skew table to the job summary
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node .github/actions/libs-skew/report.mjs | tee -a "$GITHUB_STEP_SUMMARY"

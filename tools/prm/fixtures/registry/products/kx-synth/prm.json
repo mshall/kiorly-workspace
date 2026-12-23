@@ -1,0 +1,36 @@
+{
+  "schema": "prm/1",
+  "id": "kx-synth",
+  "owner": "platform-architecture",
+  "status": "SCAFFOLD",
+  "contracts": {
+    "flags": [
+      {
+        "key": "kx-synth.enabled",
+        "default": false,
+        "category": "product",
+        "labels": { "ar": "منتج تجريبي", "en": "Synthetic demo", "fr": "Démo synthétique", "es": "Demo sintética" }
+      }
+    ],
+    "events": ["events/kx-synth-ping.schema.json"]
+  },
+  "comms": { "productKey": "kx-synth", "templates": ["templates/welcome.json"] },
+  "auth": { "audience": "kx-synth", "claims": ["orgId"] },
+  "deploy": {
+    "serviceId": "kx.synth",
+    "images": [{ "name": "kx-synth-api", "repo": "kx-synth" }],
+    "port": 4999,
+    "healthPath": "/health",
+    "route": { "host": "synth.test.invalid", "header": "X-Kx-Service" },
+    "db": { "name": "kx_synth", "appRole": "kx_synth_app" },
+    "memLimit": "256m",
+    "profiles": ["test"],
+    "rollback": { "previousTagsFrom": "release.env" }
+  },
+  "consumers": {},
+  "launch": { "gates": [{ "id": "kx-synth-smoke", "owner": "platform-architecture" }] },
+  "observability": { "alerts": "ops/alerts.yml", "slos": "ops/slos.yml" },
+  "i18n": { "bundles": [] },
+  "brand": { "assets": [] },
+  "regions": [{ "country": "EG", "plans": [{ "id": "kx-synth-test", "price": 0, "currency": "EGP" }] }]
+}

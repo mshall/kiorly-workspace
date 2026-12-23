@@ -78,18 +78,37 @@ const ALLOWED_CROSS_PACKAGES = [
   // generated shared Prisma client package (split-database data access used by the shared backend package)
   /^@kiorly\/prisma-client(\/|$)/,
 ];
+
+/** @kiorly/ui-components is the shared UI library (founder shared-components rule, 20 Dec 2026): UI is written once there and consumed by pinned version.
+ *  It is a library, not another product's source, so R2 allows it, but only inside a web app (apps/web/...). Everywhere else, and for every
+ *  product-to-product import, the ban stays. */
+export const UI_COMPONENTS = /^@kiorly\/ui-components(\/|$)/;
+export function isAllowedCrossImport(spec: string, fileRelToWorkspace: string): boolean {
+  if (ALLOWED_CROSS_PACKAGES.some((r) => r.test(spec))) return true;
+  return UI_COMPONENTS.test(spec) && /^[^/]+\/apps\/web\/src\//.test(fileRelToWorkspace.split(sep).join("/"));
+}
 test("R2: cross-product package imports are limited to published contract and kernel packages", { skip }, () => {
   const own: Record<string, RegExp> = { "kiorly-radiology": /^@kiorly\/(radiology|vertical-framework|edge-gateway|interop-fhir)/, "kiorly-dental": /^@kiorly\/(dental|vertical-framework)/ };
   const bad: string[] = [];
   for (const repo of present) for (const f of sourcesOf(repo)) for (const i of importsOf(readFileSync(f, "utf8"))) {
     if (!/^@(kiorex|kiorly)\//.test(i)) continue;
-    if (ALLOWED_CROSS_PACKAGES.some((r) => r.test(i)) || own[repo]?.test(i)) continue;
+    if (isAllowedCrossImport(i, relative(WORKSPACE, f)) || own[repo]?.test(i)) continue;
     // a product's own workspace packages (for example @kiorly/lab-shared inside kiorly-lab) are fine
     const pkgName = i.split("/").slice(0, 2).join("/");
     const ownPkgs = ["apps", "packages"].flatMap((g) => { const d = join(WORKSPACE, repo, g); return existsSync(d) ? readdirSync(d).map((a) => { try { return JSON.parse(readFileSync(join(d, a, "package.json"), "utf8")).name as string; } catch { return ""; } }) : []; });
     if (!ownPkgs.includes(pkgName)) bad.push(`${relative(WORKSPACE, f)} -> ${i}`);
   }
   assert.deepEqual(bad, []);
+});
+
+test("R2 rule itself: ui-components only in a web app, product-to-product imports still fail", () => {
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/react", "kiorex-platform/apps/web/src/provider-site/ProviderSitePage.tsx"), true);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/tokens.css?inline", "kiorex-platform/apps/web/src/provider-site/document.tsx"), true);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/react", "kiorex-platform/apps/api/src/x.ts"), false);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components-evil", "kiorex-platform/apps/web/src/x.ts"), false);
+  assert.equal(isAllowedCrossImport("@kiorly/lab-shared", "kiorly-pharmacy/apps/web/src/x.ts"), false);
+  assert.equal(isAllowedCrossImport("@kiorly/pharmacy-core", "kiorly-lab/apps/api/src/x.ts"), false);
+  assert.equal(isAllowedCrossImport("@kiorly/contracts", "kiorly-lab/apps/api/src/x.ts"), true);
 });
 
 test("R2: no product's runtime code names another product's database", { skip }, () => {

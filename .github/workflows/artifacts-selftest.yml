@@ -1,0 +1,30 @@
+# Self-test for the artifact manifest tool (tools/artifacts). Runs only when it changes. Standard runner, no secrets, no network.
+name: artifacts-selftest
+
+on:
+  pull_request:
+    paths:
+      - "tools/artifacts/**"
+      - ".github/workflows/artifacts-selftest.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: artifacts-selftest-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: unit tests (generator, verifier, mutable-tag and missing-digest negatives)
+        run: node --test tools/artifacts/test/*.test.mjs
+      - name: committed fixture manifest is reproducible and verifies
+        run: |
+          set -euo pipefail
+          node tools/artifacts/bin/artifact-manifest.mjs generate tools/artifacts/fixtures/build-output.json --out "$RUNNER_TEMP/m.json"
+          diff "$RUNNER_TEMP/m.json" tools/artifacts/fixtures/artifact-manifest.json
+          node tools/artifacts/bin/artifact-manifest.mjs verify "$RUNNER_TEMP/m.json"

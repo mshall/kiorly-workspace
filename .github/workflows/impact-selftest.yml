@@ -1,0 +1,37 @@
+# Self-test for the shadow-mode impact classifier (tools/impact). Runs only when it changes. Standard runner, no secrets, no network.
+# The classifier itself gates nothing; this job only tests the tool.
+name: impact-selftest
+
+on:
+  pull_request:
+    paths:
+      - "tools/impact/**"
+      - ".github/workflows/impact-selftest.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: impact-selftest-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: unit tests (30+ PR shapes, every fail-safe case, git integration)
+        run: node --test tools/impact/test/*.test.mjs
+      - name: import-graph generator tests (aliases, barrels, cycle, dynamic non-literal, type-only)
+        run: node --test tools/impact/graph/test/*.test.mjs
+      - name: replay harness tests (stubbed GitHub API, no network)
+        run: node --test tools/impact/replay/test/*.test.mjs
+      - name: shadow run on this PR prints JSON and exits 0
+        run: |
+          set -euo pipefail
+          git fetch -q origin "${{ github.base_ref }}"
+          node tools/impact/bin/impact.mjs --repo . --base "origin/${{ github.base_ref }}" --head HEAD --rules tools/impact/rules/default-rules.json | tee "$RUNNER_TEMP/impact.json"
+          node -e 'const o=JSON.parse(require("fs").readFileSync(process.argv[1]));if(o.mode!=="shadow"||o.class!=="high")process.exit(1)' "$RUNNER_TEMP/impact.json"

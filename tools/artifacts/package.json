@@ -1,0 +1,9 @@
+{
+  "name": "@kiorly/artifact-manifest",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "artifact-manifest.json schema, generator and verifier (AH-V4). No network, no registry.",
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "engines": { "node": ">=20" }
+}

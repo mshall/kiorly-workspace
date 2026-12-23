@@ -1,0 +1,237 @@
+{
+  "version": 1,
+  "maxFiles": 3000,
+  "graphScope": "^apps/[^/]+/src/.+\\.(ts|tsx|js|mjs)$",
+  "rules": [
+    {
+      "id": "docs-markdown",
+      "class": "no-impact",
+      "category": "documentation",
+      "regex": "\\.md$",
+      "flags": "i"
+    },
+    {
+      "id": "docs-nonmarkdown",
+      "class": "medium",
+      "category": "docs-tree-not-prose",
+      "regex": "^(docs?|_docs)/(?!.*\\.md$)",
+      "flags": "i"
+    },
+    {
+      "id": "docs-generated-or-consumed",
+      "class": "high",
+      "category": "contract",
+      "regex": "(NAMING_INVENTORY|ROUTE_SCAN|ROUTE_INVENTORY|D_AUTHZ_MATRIX|BRIDGE_REGISTER|DATA_OWNERSHIP)",
+      "flags": "i"
+    },
+    {
+      "id": "docs-read-by-tests",
+      "class": "medium",
+      "category": "docs-consumed",
+      "regex": "(^|/)help/(articles|scenarios)/",
+      "flags": "i"
+    },
+    {
+      "id": "translation-unchecked",
+      "class": "medium",
+      "category": "translation",
+      "regex": "(^|/)(i18n|locales)/.*\\.json$",
+      "flags": "i"
+    },
+    {
+      "id": "styling",
+      "class": "low",
+      "category": "styling",
+      "regex": "\\.(css|scss)$",
+      "flags": "i"
+    },
+    {
+      "id": "unit-or-spec-test",
+      "class": "low",
+      "category": "test-only",
+      "regex": "^(?!.*\\.int\\.)(?!apps/api/test/(?!.*\\.unit\\.)).*\\.(spec|test)\\.(ts|tsx|js|mjs)$"
+    },
+    {
+      "id": "gate-spec",
+      "class": "high",
+      "category": "gate",
+      "regex": "(naming|flag|mfa|boundar|authz|money|coverage)[^/]*\\.(spec|test)\\.(ts|tsx|js|mjs)$",
+      "flags": "i"
+    },
+    {
+      "id": "test-harness-and-fixtures",
+      "class": "high",
+      "category": "integration-harness",
+      "regex": "(^|/)(test-two-service|test/(harness|two-service|env-setup|fixtures))"
+    },
+    {
+      "id": "ci-and-workflows",
+      "class": "high",
+      "category": "infrastructure",
+      "regex": "^\\.github/"
+    },
+    {
+      "id": "classifier-self",
+      "class": "high",
+      "category": "infrastructure",
+      "regex": "^tools/impact/"
+    },
+    {
+      "id": "infra-and-docker",
+      "class": "high",
+      "category": "infrastructure",
+      "regex": "(^|/)(infra|platform)/|(^|/)Dockerfile|docker-entrypoint|(^|/)eas\\.json$|(^|/)(deploy|release)[^/]*\\.ya?ml$"
+    },
+    {
+      "id": "lockfiles-and-pins",
+      "class": "high",
+      "category": "dependency",
+      "regex": "(^|/)(package-lock\\.json|libs\\.lock\\.json|yarn\\.lock|pnpm-lock\\.yaml|package\\.json)$|^vendor/"
+    },
+    {
+      "id": "generated-code",
+      "class": "high",
+      "category": "generated",
+      "regex": "(^|/)(generated|__generated__)/|\\.generated\\.|(^|/)openapi/"
+    },
+    {
+      "id": "route-and-di-wiring",
+      "class": "high",
+      "category": "cross-service",
+      "regex": "\\.(controller|routes?|gateway|module)\\.(ts|js|mjs)$"
+    },
+    {
+      "id": "database",
+      "class": "high",
+      "category": "database",
+      "regex": "(^|/)prisma/|\\.sql$"
+    },
+    {
+      "id": "ports-routing-boundaries",
+      "class": "high",
+      "category": "cross-service",
+      "regex": "service-ports|service-route-map|provider\\.ref|(^|/)boundaries/|(^|/)(main|app\\.module)\\.ts$"
+    },
+    {
+      "id": "auth",
+      "class": "high",
+      "category": "authentication-authorization",
+      "regex": "(^|/)(auth|passport|identity|mfa|session|jwt|oidc|passkey|guards?|rbac|authz|entitlements?)(/|\\.)",
+      "flags": "i"
+    },
+    {
+      "id": "payments",
+      "class": "high",
+      "category": "payments",
+      "regex": "(^|/)(pay|payments?|commissions?|billing|ledger|wallet|settlement|refund|payout)(/|\\.)",
+      "flags": "i"
+    },
+    {
+      "id": "clinical",
+      "class": "high",
+      "category": "clinical-data",
+      "regex": "(^|/)(patients?|prescriptions?|erx|encounters?|empi|lab|imaging|radiology|dental|pharmacy|nursing|homecare)(/|\\.)",
+      "flags": "i"
+    },
+    {
+      "id": "local-source",
+      "class": "medium",
+      "category": "local-source",
+      "regex": "^apps/[^/]+/src/.+\\.(ts|tsx|js|mjs)$"
+    },
+    {
+      "id": "api-test-dir-all",
+      "class": "high",
+      "category": "integration-harness",
+      "regex": "^apps/api/test/(?!.*\\.unit\\.(spec|test)\\.[tj]sx?$)"
+    },
+    {
+      "id": "env-and-config-files",
+      "class": "high",
+      "category": "configuration",
+      "regex": "(^|/)\\.env(\\.|$)|\\.env\\.(example|template)$|(^|/)env/|(^|/)config/env/|env\\.template$|\\.env$"
+    },
+    {
+      "id": "build-and-test-config",
+      "class": "high",
+      "category": "configuration",
+      "regex": "(^|/)(jest|tsconfig|prisma)[^/]*\\.(js|cjs|mjs|ts|json)$|(^|/)\\.(gitleaksignore|dockerignore|npmrc|nvmrc)$"
+    },
+    {
+      "id": "vendored-pins",
+      "class": "high",
+      "category": "dependency",
+      "regex": "(^|/)vendor/"
+    },
+    {
+      "id": "ci-template",
+      "class": "high",
+      "category": "infrastructure",
+      "regex": "^ci-template/"
+    },
+    {
+      "id": "gate-allowlists-baselines",
+      "class": "high",
+      "category": "gate",
+      "regex": "(naming|allowlist|baseline|inventory|cloudwatch)[^/]*\\.json$",
+      "flags": "i"
+    },
+    {
+      "id": "oracle-fixtures",
+      "class": "high",
+      "category": "integration-harness",
+      "regex": "^tests/oracle/"
+    },
+    {
+      "id": "ci-or-gate-scripts",
+      "class": "high",
+      "category": "gate",
+      "regex": "(^|/)scripts/.*(two-service|ownership|lint|gen-|naming|validate|migration|gate|bootstrap|platform-src|data-split|boundar|route|inventory|build|setup|seed|secret|module|zone|dependency)",
+      "flags": "i"
+    },
+    {
+      "id": "flag-naming-inventory-tools",
+      "class": "high",
+      "category": "gate",
+      "regex": "^tools/(flag|naming|feature)-inventory/",
+      "flags": "i"
+    },
+    {
+      "id": "scripts-other",
+      "class": "medium",
+      "category": "scripts",
+      "regex": "(^|/)scripts/"
+    },
+    {
+      "id": "tools-other",
+      "class": "medium",
+      "category": "scripts",
+      "regex": "^tools/"
+    },
+    {
+      "id": "e2e-and-browser-config",
+      "class": "medium",
+      "category": "browser-test",
+      "regex": "(^|/)e2e(-web)?/|playwright[^/]*\\.(config\\.)?[cm]?[tj]s$|(^|/)vite[^/]*\\.config\\.[tj]s$"
+    },
+    {
+      "id": "snapshots",
+      "class": "medium",
+      "category": "test-snapshot",
+      "regex": "\\.snap$"
+    },
+    {
+      "id": "editor-and-git-meta",
+      "class": "low",
+      "category": "editor-meta",
+      "regex": "^\\.cursor/|(^|/)\\.gitignore$"
+    },
+    {
+      "id": "mobile-app-source",
+      "class": "medium",
+      "category": "local-source",
+      "regex": "^apps/mobile/"
+    }
+  ],
+  "note": "W34 repo rules (marketplace): default-rules.json plus explicit rules for paths seen in the 23 Dec 2026 replay. Per file the highest class wins, so these rules can only add classes for previously unmatched paths or raise a class; default rules are kept unchanged. Unmatched paths stay unknown."
+}

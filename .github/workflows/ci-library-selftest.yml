@@ -8,7 +8,11 @@ on:
       - ".github/actions/**"
       - ".github/workflows/kiorly-gitleaks.yml"
       - ".github/workflows/ci-library-selftest.yml"
+      - ".github/actions/libs-skew/**"
+      - "_templates/dependabot.yml"
       - "_templates/kiorly-repo-template/**"
+      - "tools/ci-metrics/**"
+      - "tools/fitness/**"
 
 permissions:
   contents: read
@@ -35,6 +39,10 @@ jobs:
           printf 'src/a.ts\n' | grep -Ev '(^|/)[^/]+\.md$|^docs?/|^_docs/' >/dev/null
       - name: changes classifier handles renames and fails safe (AH-V3 #2)
         run: bash .github/actions/changes/test-classify.sh
+      - name: ci-metrics collector unit tests (recorded fixtures, no network)
+        run: node --test tools/ci-metrics/test/*.test.mjs
+      - name: fitness registry valid and its tests pass (AH-E2)
+        run: node tools/fitness/validate.mjs && node --test tools/fitness/validate.test.mjs
       - name: aggregate passes when all needs succeeded
         uses: ./.github/actions/aggregate
         with:
@@ -78,3 +86,8 @@ jobs:
         run: |
           set -euo pipefail
           bash _templates/kiorly-repo-template/bootstrap.sh "$(mktemp -d)/repo" "$GITHUB_SHA"
+      - name: libs-skew report unit tests and dependabot template parses
+        run: |
+          set -euo pipefail
+          node --test .github/actions/libs-skew/test/*.test.mjs
+          python3 -c "import yaml,sys; d=yaml.safe_load(open('_templates/dependabot.yml')); assert d['version']==2 and len(d['updates'])==2"

@@ -1,0 +1,13 @@
+{
+  "name": "kiorly-capacity-harness",
+  "private": true,
+  "type": "module",
+  "description": "Local synthetic capacity harness (AH-F2). Synthetic data only, localhost databases only.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "capacity": "node run-local.mjs"
+  },
+  "dependencies": {
+    "pg": "8.13.1"
+  }
+}

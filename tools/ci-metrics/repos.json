@@ -1,0 +1,18 @@
+{
+  "windowDays": 7,
+  "defaultBranch": "main",
+  "repos": [
+    "mshall/kiorly-clinic",
+    "mshall/kiorly-workspace",
+    "mshall/kiorly-marketplace",
+    "mshall/kiorly-account",
+    "mshall/kiorly-ui-components",
+    "mshall/kiorly-backend-components",
+    "mshall/kiorly-provider-services",
+    "mshall/kiorly-contracts",
+    "mshall/kiorly-pharmacy",
+    "mshall/kiorly-lab",
+    "mshall/kiorly-radiology",
+    "mshall/kiorly-dental"
+  ]
+}

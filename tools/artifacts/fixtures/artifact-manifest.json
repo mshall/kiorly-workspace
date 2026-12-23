@@ -1,0 +1,47 @@
+{
+  "schema": "artifact-manifest/1",
+  "source": {
+    "repo": "kx-synth/kx-synth",
+    "sha": "0123456789abcdef0123456789abcdef01234567",
+    "lockfileHash": "cf2ae3f134d712100f69be5c8daea1509fb96671964250657b487421fe2c0abf",
+    "libsLockHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "build": {
+    "time": "2026-12-23T10:00:00Z",
+    "workflow": {
+      "name": "build-artifacts",
+      "runId": "1234567890",
+      "runAttempt": 1
+    }
+  },
+  "baseImages": [
+    {
+      "reference": "registry.test.invalid/base/node@sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  ],
+  "images": [
+    {
+      "name": "kx-synth-api",
+      "reference": "registry.test.invalid/kx-test/platform@sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "tag": "0123abcd-kx-synth",
+      "platform": "linux/arm64",
+      "sbom": {
+        "reference": "registry.test.invalid/kx-test/platform@sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "digest": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      "provenance": {
+        "reference": "registry.test.invalid/kx-test/platform@sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "digest": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      }
+    }
+  ],
+  "bundles": [
+    {
+      "name": "web",
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "uri": "s3://synthetic.invalid/releases/0123456789ab/web.tar.zst"
+    }
+  ]
+}

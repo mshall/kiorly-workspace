@@ -1,0 +1,9 @@
+{
+  "a": [
+    "AuditLog",
+    "PartnerOrder"
+  ],
+  "b": [
+    "AuditLog"
+  ]
+}
