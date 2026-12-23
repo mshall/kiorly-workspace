@@ -8,6 +8,8 @@ on:
       - ".github/actions/**"
       - ".github/workflows/kiorly-gitleaks.yml"
       - ".github/workflows/ci-library-selftest.yml"
+      - ".github/actions/libs-skew/**"
+      - "_templates/dependabot.yml"
       - "_templates/kiorly-repo-template/**"
       - "tools/fitness/**"
 
@@ -81,3 +83,8 @@ jobs:
         run: |
           set -euo pipefail
           bash _templates/kiorly-repo-template/bootstrap.sh "$(mktemp -d)/repo" "$GITHUB_SHA"
+      - name: libs-skew report unit tests and dependabot template parses
+        run: |
+          set -euo pipefail
+          node --test .github/actions/libs-skew/test/*.test.mjs
+          python3 -c "import yaml,sys; d=yaml.safe_load(open('_templates/dependabot.yml')); assert d['version']==2 and len(d['updates'])==2"

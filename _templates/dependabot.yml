@@ -1,0 +1,33 @@
+# TEMPLATE, not active: Dependabot reads only .github/dependabot.yml in a repository, so this file does nothing here.
+# To adopt in a product repo: copy to .github/dependabot.yml, add one `npm` block per directory that holds a package-lock.json
+# (list them with `git ls-files '*package-lock.json'`), and delete the blocks you do not need.
+# Policy (GitHub Free, zero spend): weekly, small PR limit, minor and patch only, grouped, no auto-merge. Majors are done by hand.
+# Vendored tarballs and libs.lock.json pins are not covered by Dependabot; see .github/workflows/libs-skew-report.yml.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /            # repeat for each lockfile directory, for example /infra or /apps/mobile
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    groups:
+      dev-dependencies:
+        dependency-type: development
+        update-types: [minor, patch]
+      production-dependencies:
+        dependency-type: production
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
