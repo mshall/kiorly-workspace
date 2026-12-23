@@ -3,6 +3,7 @@
 // and of its good fixture (must report 0), so a registry row cannot point at a fixture that does not actually fail the rule.
 import fs from 'node:fs';
 import path from 'node:path';
+import { checkImports, checkOwnerWrites, checkDirection, BUDGET_SECONDS } from './boundary-checks.mjs';
 
 export const MODES = ['shadow', 'enforce'];
 export const REQUIRED = ['id', 'name', 'rule', 'dataSource', 'baseline', 'negativeFixture', 'runner', 'mode', 'owner'];
@@ -68,6 +69,10 @@ export const EVALUATORS = {
     if (!flags.length || !Object.keys(pol).length) return ['default-policy: empty input (fails closed)'];
     return flags.flatMap((f) => (!(f.class in pol) ? [`${f.key}: unknown or missing class`] : f.default !== pol[f.class] ? [`${f.key}: default ${f.default} violates ${f.class} policy ${pol[f.class]}`] : []));
   },
+  // AH-E2 boundary checks (scanners live in boundary-checks.mjs): F-10 cross-repo import / DB name, F-11 owner-only write, F-12 dependency direction.
+  'boundary-imports': (data, params) => checkImports(data, params),
+  'owner-only-write': (data, params) => checkOwnerWrites(data, params),
+  'dependency-direction': (data, params) => checkDirection(data, params),
 };
 
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -98,6 +103,7 @@ export function validateRegistry(registryPath) {
         if (f.mode === 'enforce' && f.baseline.value === null) err(id, 'enforce needs a measured baseline');
       }
     }
+    if (f.budgetSeconds !== undefined && !(typeof f.budgetSeconds === 'number' && f.budgetSeconds > 0 && f.budgetSeconds <= BUDGET_SECONDS)) err(id, `budgetSeconds must be a number in (0, ${BUDGET_SECONDS}]`);
     if (f.runner !== undefined && (!isObj(f.runner) || !f.runner.repo || !f.runner.job)) err(id, 'runner needs repo and job');
     if (typeof f.negativeFixture === 'string' && f.rule && EVALUATORS[f.rule.kind]) {
       const dir = path.resolve(root, f.negativeFixture);
