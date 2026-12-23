@@ -116,6 +116,7 @@ Alert: `KiorlyPayKillSwitchActive` (SEV3, awareness).
 
 ## Metrics feed missing
 Alert: `pay-metrics-feed-missing` (CloudWatch, kx-test; SEV3). Every other payment alarm is blind while this is firing.
+Semantics: the alarm uses the 5-minute Maximum of `kiorly_pay_metrics_scrape_ok`, so it fires only when two consecutive 5-minute windows hold no successful scrape (or no data). A single failed scrape in a window (for example during a platform API restart) does not page; before this change the Minimum statistic did (MEASURED on kx-test, 14 days: 38 isolated zero windows, 3 short alarm episodes).
 1. On the host: `systemctl status kx-pay-metrics.timer` and `journalctl -u kx-pay-metrics -n 20`. The log shows the HTTP status only, never the token.
 2. HTTP 404: the platform has no `PAY_METRICS_TOKEN` (env reference unset, so the route stays closed). HTTP 401: the token in the `platform` secret bag differs from the one the running API loaded; re-render the env and restart the API, or rotate both (rotation runbook).
 3. No status at all: the platform API is down; that is a platform incident first.
