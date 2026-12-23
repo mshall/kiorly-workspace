@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "note": "Replay interpretation of Option E section 1.3: which jobs a SELECTIVE run would skip per class. Job names come from the real check-run names of marketplace and provider-services; regexes are matched against the check-run name. Always-on gates (unit, typecheck, lint, secrets, ci-required, changes, builds) are never listed.",
+  "integrationJobs": "^(two-service|api-integration|integration$|widget-e2e$|deep links)",
+  "skippedByClass": {
+    "no-impact": ["^two-service", "^api-integration", "^integration$", "^widget-e2e$", "Playwright", "^SEO audit"],
+    "low": ["^two-service", "^api-integration", "^integration$", "^widget-e2e$", "Playwright", "^SEO audit"],
+    "medium": ["^two-service"],
+    "high": [],
+    "unknown": []
+  }
+}

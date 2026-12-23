@@ -27,6 +27,8 @@ jobs:
         run: node --test tools/impact/test/*.test.mjs
       - name: import-graph generator tests (aliases, barrels, cycle, dynamic non-literal, type-only)
         run: node --test tools/impact/graph/test/*.test.mjs
+      - name: replay harness tests (stubbed GitHub API, no network)
+        run: node --test tools/impact/replay/test/*.test.mjs
       - name: shadow run on this PR prints JSON and exits 0
         run: |
           set -euo pipefail

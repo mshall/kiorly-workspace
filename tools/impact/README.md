@@ -31,3 +31,9 @@ Zero dependencies, read-only, deterministic (sorted keys, no timestamps or absol
 - `--max-files` exceeded: exit 3, nothing written. The tool is a lexer, not a TypeScript parser: JSX recovery is heuristic and a scan failure becomes `unparseable`, never a guess.
 - Generated code that does not exist yet (for example a Prisma client created by `prisma generate`) shows up as `unresolved-relative`: run the generators before building the graph for a complete result.
 - Known limit: a file with a non-literal dynamic import may import anything; it is flagged, but its unknown targets are not in the graph, so changes to those targets are only caught through the classifier's own path rules.
+
+## Historical replay (`replay/`)
+```
+node tools/impact/replay/bin/impact-replay.mjs [--repos o/a,o/b] [--count 30] [--prs 1,2] [--no-history] [--graph g.json] [--out-json f] [--out-md f]
+```
+Report only, never gates. Needs `gh` auth, no checkout. For each of the last N merged PRs it reads the PR file list (renames expanded to both paths; a truncated or empty list, mode-only or odd status, or any API error is `unknown`, counted as full), classifies with `tools/impact`, then reads the check runs of the PR's final head (and, with history, up to 12 earlier heads) and applies `replay/policy/default-policy.json` (what a selective run would skip per class). **MISSED** = a job the policy would have skipped that failed on the final head (`final`) or on an earlier head of the same PR (`earlier`, a likely real catch needing review); MISSED must be zero. Without `--graph` there is no transitive lift (documented limit). Tests use a stubbed API.
