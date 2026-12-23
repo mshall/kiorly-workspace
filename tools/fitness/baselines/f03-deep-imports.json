@@ -1,10 +1,28 @@
 {
-  "_doc": "F-03 deep-import ratchet baseline. Counts of imports of @kiorly/platform/<subpath> per consumer; may only shrink. Numbers are from the AH-B5 audit (rg over consumer sources at platform 4de0287) and are UNVERIFIED until f03-deep-imports.mjs is run on real checkouts; then replace with --write-baseline output and set verified true.",
+  "_doc": "F-03 deep-import ratchet baseline. Counts of imports of @kiorly/platform/<subpath> per consumer; may only shrink. MEASURED 23 Dec 2026 by tools/fitness/f03-deep-imports.mjs on read-only extracts of marketplace main a0753ac54a4b74337351918528de0e49faed3739 and provider main 8e1aeeb50046f69efbcad3c512870612e738a1b5. AH-B5 reported 1925 and 799 at platform 4de0287 with a different counting method (from-clauses only); the checker also counts import(), require() and bare imports, and the heads moved, so the numbers differ (+43, +9).",
   "package": "@kiorly/platform",
-  "entryPoints": ["core", "pay", "comms", "identity"],
+  "entryPoints": [
+    "core",
+    "pay",
+    "comms",
+    "identity"
+  ],
   "consumers": {
-    "marketplace": { "total": 1925, "distinctSubpaths": null, "label": "CITED AH-B5", "verified": false },
-    "provider": { "total": 799, "distinctSubpaths": null, "label": "CITED AH-B5", "verified": false }
-  },
-  "note": "AH-B5 reports 320 distinct subpaths across both consumers combined, not per consumer, hence null per consumer."
+    "marketplace": {
+      "total": 1968,
+      "distinctSubpaths": 313,
+      "label": "MEASURED",
+      "verified": true,
+      "head": "a0753ac5",
+      "previousAH_B5": 1925
+    },
+    "provider": {
+      "total": 808,
+      "distinctSubpaths": 115,
+      "label": "MEASURED",
+      "verified": true,
+      "head": "8e1aeeb5",
+      "previousAH_B5": 799
+    }
+  }
 }

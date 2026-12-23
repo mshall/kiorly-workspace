@@ -66,10 +66,10 @@ test('bad usage, missing path and unknown consumer exit 2 (never a silent 0 in e
   assert.equal(spawnSync(process.execPath, [CLI, OK, '--consumer', 'zzz', '--baseline', baseline, '--enforce'], { encoding: 'utf8' }).status, 2);
 });
 
-test('committed baseline seeds AH-B5 numbers flagged UNVERIFIED', () => {
+test('committed baseline holds the MEASURED numbers and verified flag', () => {
   const b = JSON.parse(fs.readFileSync(DEFAULT_BASELINE, 'utf8'));
-  assert.equal(b.consumers.marketplace.total, 1925); assert.equal(b.consumers.provider.total, 799);
-  for (const c of Object.values(b.consumers)) assert.equal(c.verified, false);
+  assert.equal(b.consumers.marketplace.total, 1968); assert.equal(b.consumers.provider.total, 808);
+  for (const c of Object.values(b.consumers)) assert.equal(c.verified, true);
 });
 
 test('registry F-03 references the checker and the validator stays green', () => {

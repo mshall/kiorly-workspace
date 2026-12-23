@@ -6,4 +6,4 @@ Each fixture directory holds `bad/case.json` (must make the rule fail) and `good
 Tests: `node --test tools/fitness/`. This validates the registry only; the real checks live in the repos named in `runner`.
 
 ## F-03 checker
-`node tools/fitness/f03-deep-imports.mjs <consumer-checkout> --consumer marketplace|provider [--enforce] [--json]` counts `@kiorly/platform/<subpath>` imports (entry points core, pay, comms, identity excluded), prints total, top 20 subpaths and the delta against `baselines/f03-deep-imports.json` (AH-B5 numbers 1925 and 799, UNVERIFIED until a real run). Shadow exits 0; `--enforce` exits 1 on growth; usage or IO errors exit 2.
+`node tools/fitness/f03-deep-imports.mjs <consumer-checkout> --consumer marketplace|provider [--enforce] [--json]` counts `@kiorly/platform/<subpath>` imports (entry points core, pay, comms, identity excluded), prints total, top 20 subpaths and the delta against `baselines/f03-deep-imports.json` (MEASURED 1968 marketplace and 808 provider on 23 Dec 2026; AH-B5 had 1925 and 799 with a narrower count). Shadow exits 0; `--enforce` exits 1 on growth; usage or IO errors exit 2.

@@ -96,11 +96,11 @@
       ],
       "baseline": {
         "value": {
-          "marketplace": 1925,
-          "provider": 799
+          "marketplace": 1968,
+          "provider": 808
         },
-        "label": "CITED",
-        "unit": "imports; 320 distinct subpaths (AH-B5)"
+        "label": "MEASURED",
+        "unit": "imports at marketplace a0753ac5 and provider 8e1aeeb5 (checker run read-only 23 Dec); AH-B5 counted 1925 and 799 with a narrower method"
       },
       "negativeFixture": "fixtures/F-03",
       "runner": {
