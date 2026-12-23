@@ -9,6 +9,7 @@ on:
       - ".github/workflows/kiorly-gitleaks.yml"
       - ".github/workflows/ci-library-selftest.yml"
       - "_templates/kiorly-repo-template/**"
+      - "tools/ci-metrics/**"
 
 permissions:
   contents: read
@@ -35,6 +36,8 @@ jobs:
           printf 'src/a.ts\n' | grep -Ev '(^|/)[^/]+\.md$|^docs?/|^_docs/' >/dev/null
       - name: changes classifier handles renames and fails safe (AH-V3 #2)
         run: bash .github/actions/changes/test-classify.sh
+      - name: ci-metrics collector unit tests (recorded fixtures, no network)
+        run: node --test tools/ci-metrics/test/*.test.mjs
       - name: aggregate passes when all needs succeeded
         uses: ./.github/actions/aggregate
         with:
