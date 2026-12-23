@@ -135,6 +135,16 @@ describe("compose boot config — post-#465 marketplace service", () => {
     assert.equal(api.SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_SERVE, "true");
   });
 
+  it("DEFECT-26: the provider service runs the provider-owned jobs on TEST (platform-jobs stays marketplace)", () => {
+    const prov = mergedEnv("platform-provider");
+    assert.equal(prov.KIORLY_SERVICE_ROLE, "provider");
+    assert.equal(prov.JOBS_ENABLED, "true");
+    const jobs = mergedEnv("platform-jobs");
+    assert.equal(jobs.KIORLY_SERVICE_ROLE, "marketplace");
+    assert.equal(jobs.JOBS_ENABLED, "true");
+    assert.equal(mergedEnv("platform-api").JOBS_ENABLED, "false");
+  });
+
   it("Caddy @provider_split has no platform-api fallback (it is the marketplace service and has no provider routes)", () => {
     const caddy = read(CADDY);
     const start = caddy.indexOf("handle @provider_split {");

@@ -16,8 +16,12 @@ services:
   postgres: { mem_limit: 640m }
 
   # TEST only: the provider calls the marketplace-owned handles over the signed port (SEPARATION_PORT_*_MARKETPLACE_REMOTE/SERVE); defaults stay false everywhere else.
+  # DEFECT-26 (TEST): the provider-owned scheduled jobs run inside the provider service (same rule as the marketplace: scheduler runs
+  # inside each service via JOBS_ENABLED). Single provider instance on TEST: platform-jobs stays marketplace-only. Before a second
+  # provider instance exists, the provider scheduler needs a leader lock (see _docs/ops/DEFECT_26_PROVIDER_JOBS_2026-12-23.md).
   platform-provider:
     environment:
+      JOBS_ENABLED: "true"
       SEPARATION_PORT_OWNER_READ_MARKETPLACE_REMOTE: "true"
       SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_REMOTE: "true"
       SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_REMOTE: "true"
