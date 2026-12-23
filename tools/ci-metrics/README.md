@@ -64,3 +64,21 @@ Labels: per-run figures are MEASURED over the sampled runs. Totals (`est_*`) are
 
 ### Daily review output (spec, D-E)
 The daily review appends, after the existing sections: (1) the `report.mjs` table; (2) account load line (runner-min/day, average concurrent jobs against the cap of 20); (3) `kind:"concurrency"` row from `--sample-concurrency` with headroom = 20 minus peak running and the count of queued jobs while running = 20; (4) stuck-job list: any job still running longer than 2x the P95 of its workflow, or longer than 60 minutes without a `timeout-minutes` (treat as an incident: cancel after owner check, never cancel a deploy, apply or migration); (5) `audit.mjs` findings that are new since the previous day. Thresholds are in `report.mjs` `THRESHOLDS` and are report-only.
+
+### CI governance sections for the daily review (V47 D-E, report-only)
+```
+node tools/ci-metrics/daily.mjs --snapshot snap.jsonl --live --audit --budgets tools/ci-metrics/ci-budgets.json --out governance.md
+```
+Reuses the collector snapshot; `--live` reads active runs and their jobs, `--audit` reads each repo's workflow files (about 100 GETs). No scheduled workflow is added: the daily review job runs this and appends the output. Nothing cancels or blocks anything.
+
+| # | Section | Rule (thresholds are `T` in `govern.mjs`) |
+|---|---|---|
+| 1 | Account concurrency headroom | WARN at 18 or more running jobs, ALERT at 20 running with any queued; headroom = 20 minus running |
+| 2 | Queue saturation | more than 5 jobs queued longer than 10 minutes = ALERT (any = WARN); oldest wait and repos listed |
+| 3 | Stuck runs | in progress longer than 3x the workflow's P95 (60 min when no baseline); flags workflows with a job lacking `timeout-minutes` |
+| 4 | Timeout coverage | jobs without job-level `timeout-minutes` per workflow; unattended workflows without `concurrency` |
+| 5 | Superseded runs | repo share of cancelled-and-superseded runs over 25% |
+| 6 | Flaky proxy | runs that passed on attempt 2 or later over 0.5% of runs (at least 20 runs); proxy, not a proven flake rate |
+| 7 | Performance regression budgets | PR P50 over `ci-budgets.json` x 1.10 and 1 min, or PR P95 over x 1.25 and 2 min, at least 5 PR runs; budgets are only lowered with a measured improvement |
+| 8 | Repeated failures | 3 or more consecutive failed runs of a workflow on the default branch (`main_fail_streak`) |
+Cancelling a stuck run is a human step (never a deploy, apply or migration).

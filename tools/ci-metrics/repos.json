@@ -13,6 +13,11 @@
     "mshall/kiorly-pharmacy",
     "mshall/kiorly-lab",
     "mshall/kiorly-radiology",
-    "mshall/kiorly-dental"
+    "mshall/kiorly-dental",
+    "mshall/kiorly-migration-hub",
+    "mshall/kiorly-patient-identity",
+    "mshall/kiorly-pay-contract",
+    "mshall/kiorly-health-twin",
+    "mshall/kiorly-business-mobile"
   ]
 }

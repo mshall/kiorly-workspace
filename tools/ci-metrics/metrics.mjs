@@ -91,9 +91,19 @@ export function summarize(runs, jobsByRun = new Map(), { defaultBranch = 'main' 
       superseded_cancel_share: cancelled.length ? Math.round((sup / cancelled.length) * 1000) / 1000 : null,
       split: { pr: segmentStats(seg.pr), main: segmentStats(seg.main), other: segmentStats(seg.other) },
       compute: summarizeCompute(rs, jobsByRun),
+      main_fail_streak: failStreak(seg.main),
     });
   }
   return out.sort((a, b) => b.sample - a.sample);
+}
+
+/** Consecutive failed runs at the head of the list (newest first); cancelled and skipped runs are ignored. */
+export function failStreak(runs) {
+  const done = runs.filter((r) => r.status === 'completed' && (r.conclusion === 'success' || isFail(r.conclusion)))
+    .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+  let n = 0;
+  for (const r of done) { if (isFail(r.conclusion)) n++; else break; }
+  return n;
 }
 
 /** One row per repo for --append: totals across its workflows plus the per-workflow list. */
