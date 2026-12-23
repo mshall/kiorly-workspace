@@ -38,7 +38,5 @@ runs:
         esac
         if [ -z "$base" ] || [ "$base" = 0000000000000000000000000000000000000000 ]; then emit true "no base commit"; exit 0; fi
         git fetch --no-tags --depth=1 origin "$base" >/dev/null 2>&1 || { emit true "base not fetchable"; exit 0; }
-        files="$(git diff --name-only "$base" HEAD 2>/dev/null)" || { emit true "diff failed"; exit 0; }
-        if [ -z "$files" ]; then emit true "empty diff"; exit 0; fi
-        other="$(printf '%s\n' "$files" | grep -Ev "$DOCS_REGEX" || true)"
-        if [ -n "$other" ]; then emit true "$(printf '%s\n' "$other" | wc -l | tr -d ' ') non-doc file(s), e.g. $(printf '%s\n' "$other" | head -1)"; else emit false "$(printf '%s\n' "$files" | wc -l | tr -d ' ') doc-only file(s)"; fi
+        read -r result reason < <(bash "${{ github.action_path }}/classify.sh" "$base" "$DOCS_REGEX"; ) || result=true
+        [ "${result:-true}" = false ] && emit false "$reason" || emit true "${reason:-classify failed}"
