@@ -21,9 +21,9 @@ function sandbox(mutate) {
 }
 const errs = (mutate) => validateRegistry(sandbox(mutate).file);
 
-test('committed registry is valid and holds F-01..F-09', () => {
+test('committed registry is valid and holds F-01..F-12', () => {
   assert.deepEqual(validateRegistry(path.join(here, 'registry.json')), []);
-  assert.deepEqual(real.functions.map((f) => f.id), ['F-01', 'F-02', 'F-03', 'F-04', 'F-05', 'F-06', 'F-07', 'F-08', 'F-09']);
+  assert.deepEqual(real.functions.map((f) => f.id), ['F-01', 'F-02', 'F-03', 'F-04', 'F-05', 'F-06', 'F-07', 'F-08', 'F-09', 'F-10', 'F-11', 'F-12']);
 });
 
 test('every rule kind used has a bad fixture that fails and a good fixture that passes', () => {

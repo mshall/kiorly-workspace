@@ -1,0 +1,6 @@
+{
+  "files": {
+    "src/billing.ts": "import { Order } from '@kiorly/platform/core';\nimport type { T } from '@kiorly/marketplace/types';\nexport const x = 1;\n",
+    "src/db.ts": "const url = process.env.DATABASE_URL;\n"
+  }
+}

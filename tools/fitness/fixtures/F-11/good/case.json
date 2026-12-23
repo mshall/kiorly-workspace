@@ -1,0 +1,19 @@
+{
+  "service": "PROVIDER",
+  "ownership": {
+    "Appointment": "PROVIDER",
+    "Order": "MARKETPLACE",
+    "Kernel": "ALL"
+  },
+  "exceptions": [
+    {
+      "model": "Order",
+      "owner": "provider-team",
+      "reason": "legacy intake",
+      "removal": "after outbox event"
+    }
+  ],
+  "files": {
+    "src/a.ts": "await this.prisma.order.update({ where: { id }, data });\nawait prisma.kernel.upsert({});\nawait prisma.order.findMany({});\n"
+  }
+}
