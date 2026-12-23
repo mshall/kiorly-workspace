@@ -44,3 +44,23 @@ node tools/ci-metrics/budget.mjs <series.jsonl> [--budget tools/ci-metrics/repo-
 ```
 
 Results per repo: `ok`, `over` (with the metric, value and ceiling), `no-data`, `no-budget`. Test: `node --test tools/ci-metrics/test/*.test.mjs`.
+
+## Unified metrics report and workflow audit (V47 / D-E)
+
+```
+# compute consumption, critical path and parallel efficiency need job timings: sample evenly per workflow (15 jobs reads per workflow here)
+node tools/ci-metrics/collect.mjs --days 7 --job-sample spread --job-cap-per-workflow 15 > snap.jsonl
+node tools/ci-metrics/report.mjs snap.jsonl --md report.md --json report.json      # one row per repo
+node tools/ci-metrics/audit.mjs --repo mshall/<name> --repo ...                    # jobs without timeout-minutes, workflows without concurrency
+node tools/ci-metrics/audit.mjs --files <repo>.<workflow>.yml ...                  # same, local files
+```
+
+Each workflow row now also carries `visibility` (`public`/`private`) and a `compute` block (additive; older consumers ignore it):
+`sampled_runs`, `completed_runs`, `sample_share`, `runner_min_per_run` (p50/p95/mean), `billable_min_per_run_mean`, `est_runner_min_total`, `est_billable_min_total`, `critical_job_s_p50`, `critical_share_p50`, `span_s_p50`, `peak_parallel`, `fan_out_p50`, `efficiency_p50`, `label`.
+
+Definitions (all from the jobs API, no logs): runner seconds = sum of started-to-completed of jobs that ran; billable minutes = each job rounded up to a whole minute (minimum 1), relevant to private repos only; span = first job start to last job end; critical job = longest single job; critical share = critical job / span (near 1 means one job is the run); peak parallel = most jobs running at once; fan-out = runner seconds / span; parallel efficiency = runner seconds / (span x peak parallel). The critical path is the longest job, not the `needs` chain (the jobs API has no dependency graph), so it is a lower bound of the true critical path.
+
+Labels: per-run figures are MEASURED over the sampled runs. Totals (`est_*`) are ESTIMATE = sampled mean x completed runs; the label is MEASURED only when `sample_share` is 1. Cost: public repo = 0 billable minutes; private repo = estimated billable minutes scaled to 30 days against the allowance (2,000 on Free, UNVERIFIED for this account).
+
+### Daily review output (spec, D-E)
+The daily review appends, after the existing sections: (1) the `report.mjs` table; (2) account load line (runner-min/day, average concurrent jobs against the cap of 20); (3) `kind:"concurrency"` row from `--sample-concurrency` with headroom = 20 minus peak running and the count of queued jobs while running = 20; (4) stuck-job list: any job still running longer than 2x the P95 of its workflow, or longer than 60 minutes without a `timeout-minutes` (treat as an incident: cancel after owner check, never cancel a deploy, apply or migration); (5) `audit.mjs` findings that are new since the previous day. Thresholds are in `report.mjs` `THRESHOLDS` and are report-only.
