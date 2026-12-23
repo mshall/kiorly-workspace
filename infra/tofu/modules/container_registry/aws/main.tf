@@ -116,9 +116,12 @@ data "aws_iam_policy_document" "ci" {
     }
   }
   statement {
-    sid       = "TriggerDeployDocumentOnly"
-    actions   = ["ssm:SendCommand"]
-    resources = ["arn:aws:ssm:${var.region}:${local.account_id}:document/${var.deploy_document_name}"]
+    sid     = "TriggerDeployDocumentOnly"
+    actions = ["ssm:SendCommand"]
+    resources = [
+      "arn:aws:ssm:${var.region}:${local.account_id}:document/${var.deploy_document_name}",
+      "arn:aws:ssm:${var.region}::document/AWS-RunShellScript", # shared release script disk preflight; mirrors the live policy (founder-applied 22 Dec) so an apply does not revert it
+    ]
   }
   statement {
     sid       = "TriggerOnTaggedHosts"
