@@ -42,7 +42,7 @@ jobs:
       - name: ci-metrics collector unit tests (recorded fixtures, no network)
         run: node --test tools/ci-metrics/test/*.test.mjs
       - name: fitness registry valid and its tests pass (AH-E2)
-        run: node tools/fitness/validate.mjs && node --test tools/fitness/validate.test.mjs
+        run: node tools/fitness/validate.mjs && node --test tools/fitness/validate.test.mjs tools/fitness/f03-deep-imports.test.mjs
       - name: aggregate passes when all needs succeeded
         uses: ./.github/actions/aggregate
         with:

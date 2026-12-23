@@ -79,6 +79,11 @@
       },
       "dataSource": [
         {
+          "repo": "kiorly-workspace",
+          "path": "tools/fitness/f03-deep-imports.mjs (baseline: tools/fitness/baselines/f03-deep-imports.json)",
+          "status": "EXISTS"
+        },
+        {
           "repo": "kiorly-marketplace",
           "path": "import-map.json (W16 section 5 step 1) or git grep",
           "status": "NEW"

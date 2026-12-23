@@ -1,0 +1,10 @@
+{
+  "_doc": "F-03 deep-import ratchet baseline. Counts of imports of @kiorly/platform/<subpath> per consumer; may only shrink. Numbers are from the AH-B5 audit (rg over consumer sources at platform 4de0287) and are UNVERIFIED until f03-deep-imports.mjs is run on real checkouts; then replace with --write-baseline output and set verified true.",
+  "package": "@kiorly/platform",
+  "entryPoints": ["core", "pay", "comms", "identity"],
+  "consumers": {
+    "marketplace": { "total": 1925, "distinctSubpaths": null, "label": "CITED AH-B5", "verified": false },
+    "provider": { "total": 799, "distinctSubpaths": null, "label": "CITED AH-B5", "verified": false }
+  },
+  "note": "AH-B5 reports 320 distinct subpaths across both consumers combined, not per consumer, hence null per consumer."
+}
