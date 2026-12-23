@@ -10,7 +10,9 @@ services:
     # clamav/clamav (alpine) is amd64-only; the TEST host is arm64 (t4g), so use the multi-arch -debian image (same clamdcheck.sh). The arm64 pull failure aborted Deploy kx-test run 51385425037.
     image: clamav/clamav-debian:1.4
     restart: unless-stopped
-    mem_limit: 1024m
+    mem_limit: 1280m # trial: 959 MiB incl. cache at 1024m with freshclamd off; extra headroom
+    # freshclamd off (TEST): its DB self-test (~480 MB) ran next to clamd loading signatures (~800 MB) and the cgroup OOM-killed both (kx-test release 51391274934: clamd unhealthy). Signatures in the clamav-db volume are used as is; refresh by recreating the volume or a one-off freshclam run.
+    environment: { CLAMAV_NO_FRESHCLAMD: "true" }
     volumes: [clamav-db:/var/lib/clamav]
     healthcheck:
       test: ["CMD", "/usr/local/bin/clamdcheck.sh"]
