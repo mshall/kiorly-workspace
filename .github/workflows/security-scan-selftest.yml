@@ -50,4 +50,5 @@ jobs:
           assert m and "continue-on-error: true" in m.group(1), "continue-on-error must sit on gitleaks-next"
           PY
       - name: this repo's own caller uses the reusable workflow
-        run: grep -q 'uses: ./.github/workflows/kiorly-security-scan.yml' .github/workflows/security-scan.yml
+        run: |
+          grep -qF 'uses: ./.github/workflows/kiorly-security-scan.yml' .github/workflows/security-scan.yml
