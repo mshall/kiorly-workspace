@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "note": "Synthetic change fixtures (paths and graphs only, no repo access). Each is a known integration-breaking change class. The classifier MUST answer high or unknown for every fixture under every rules file; anything lower is a MISSED. Controls prove the check is not vacuous and are not counted.",
+  "fixtures": [
+    { "id": "route-removed", "change": "route removed", "entries": [["D","apps/api/src/widgets/widgets.controller.ts"]] },
+    { "id": "route-map-edit", "change": "route removed from the route map", "entries": [["M","apps/api/boundaries/service-route-map.json"]] },
+    { "id": "port-rename", "change": "service port renamed", "entries": [["M","apps/api/src/service-ports/ports.ts"]] },
+    { "id": "secret-rename", "change": "secret / env key renamed", "entries": [["M","apps/api/env/kx-test.env.template"],["M","apps/api/.env.example"]] },
+    { "id": "pay-ownership-move", "change": "payment route ownership moved (rename)", "entries": [["D","apps/api/src/pay/pay-intents.controller.ts"],["A","apps/api/src/billing/pay-intents.controller.ts"]] },
+    { "id": "migration-added", "change": "Prisma migration added", "entries": [["A","apps/api/prisma/migrations/20261223000000_x/migration.sql"]] },
+    { "id": "shared-pin-bump", "change": "shared package pin bumped", "entries": [["M","libs.lock.json"]] },
+    { "id": "vendored-tarball", "change": "vendored shared package replaced", "entries": [["D","vendor/kiorly-contracts-1.0.0.tgz"],["A","vendor/kiorly-contracts-2.0.0.tgz"]] },
+    { "id": "generated-client", "change": "generated client changed", "entries": [["M","apps/web/src/generated/client.ts"]] },
+    { "id": "openapi-export", "change": "OpenAPI export changed", "entries": [["M","apps/api/openapi/api.json"]] },
+    { "id": "workflow", "change": "workflow changed", "entries": [["M",".github/workflows/ci.yml"]] },
+    { "id": "harness", "change": "two-service harness changed", "entries": [["M","apps/api/test-two-service/harness.ts"]] },
+    { "id": "fake-provider", "change": "test double changed", "entries": [["M","apps/api/test/fake-provider.ts"]] },
+    { "id": "lockfile", "change": "lockfile changed", "entries": [["M","package-lock.json"]] },
+    { "id": "int-spec-rename", "change": "integration spec renamed", "entries": [["D","apps/api/test/pay-route.int.spec.ts"],["A","apps/api/test/pay-route-v2.int.spec.ts"]] },
+    { "id": "int-spec-edit", "change": "integration spec edited", "entries": [["M","apps/api/test/passport-v3-g4.int.spec.ts"]] },
+    { "id": "docs-hiding-code", "change": "docs plus a payment file in one PR", "entries": [["M","docs/a.md"],["M","apps/api/src/pay/fee.ts"]] },
+    { "id": "mode-change", "change": "mode-only change", "entries": [["T","scripts/run.sh"]] },
+    { "id": "unmatched-path", "change": "path no rule covers", "entries": [["M","weird/unmatched.xyz"]] },
+    { "id": "leaf-imported-by-pay", "change": "leaf util imported by a payment file (graph)", "entries": [["M","apps/api/src/util/leaf.ts"]],
+      "graph": { "version": 1, "imports": { "apps/api/src/util/leaf.ts": [], "apps/api/src/pay/fee.ts": ["apps/api/src/util/leaf.ts"] } } }
+  ],
+  "controls": [
+    { "id": "control-docs", "entries": [["M","docs/a.md"]], "expectNot": ["high","unknown"] },
+    { "id": "control-css", "entries": [["M","apps/web/src/a.css"]], "expectNot": ["high","unknown"] }
+  ]
+}
