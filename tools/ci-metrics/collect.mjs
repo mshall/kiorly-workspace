@@ -2,8 +2,11 @@
 // Daily CI data collector (AH-V12/V11b). Report-only: always exits 0.
 // Reads workflow runs/jobs metadata from the GitHub API with the default token; nothing is sent anywhere else.
 //   node collect.mjs [--config repos.json] [--days 7] [--repo owner/name]... [--append out.jsonl] [--date YYYY-MM-DD] [--no-jobs] [--max-job-runs 300]
+//        [--series series.jsonl [--no-health]]   counts-only daily row per repo (idempotent; today's line is replaced, earlier lines kept)
+//        [--sample-concurrency --minutes 60 --interval 120 [--series series.jsonl]]   read-only sample of running/queued jobs, prints one summary line
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { sampleActiveJobs, concurrencySummary, mergeFlow, repoHealth, seriesRow, upsertSeries } from './series.mjs';
 import { summarize, dailyRow, appendRow, splitRange, dedupeById } from './metrics.mjs';
 
 const args = process.argv.slice(2);
@@ -41,6 +44,25 @@ async function runsFor(repo, fromMs, toMs, tok, state) {
   return runs;
 }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function sampleConcurrency(repos, date, tok) {
+  const minutes = Number(opt('minutes', 60)), intervalS = Number(opt('interval', 120));
+  const n = Math.max(1, Math.floor((minutes * 60) / intervalS));
+  const samples = [];
+  for (let i = 0; i < n; i++) {
+    if (i) await sleep(intervalS * 1000);
+    samples.push(await sampleActiveJobs((p) => api(p, tok), repos));
+  }
+  const sum = { date, repo: '_all', ...concurrencySummary(samples, { intervalS }), source: 'MEASURED' };
+  console.log(JSON.stringify(sum));
+  const out = opt('series');
+  if (out) {
+    const prev = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : '';
+    fs.writeFileSync(out, upsertSeries(prev, sum, new Date().toISOString().slice(0, 10)).text);
+  }
+}
+
 async function main() {
   const cfg = JSON.parse(fs.readFileSync(opt('config', new URL('./repos.json', import.meta.url)), 'utf8'));
   const repos = multi('repo').length ? multi('repo') : cfg.repos;
@@ -50,6 +72,9 @@ async function main() {
   const fromMs = toMs - days * 86400000;
   const tok = token();
   const out = opt('append');
+  const seriesFile = opt('series');
+  if (args.includes('--sample-concurrency')) { await sampleConcurrency(repos, date, tok); return; }
+  const today = new Date().toISOString().slice(0, 10);
   for (const repo of repos) {
     try {
       if (!tok) throw new Error('no token (set GITHUB_TOKEN)');
@@ -62,8 +87,20 @@ async function main() {
           try { jobsByRun.set(r.id, (await api(`/repos/${repo}/actions/runs/${r.id}/jobs?per_page=100`, tok)).jobs); } catch { /* partial jobs are fine */ }
         }
       }
+      const jobsFlat = [...jobsByRun.values()].flat();
       const wfs = summarize(runs, jobsByRun, { defaultBranch: cfg.defaultBranch ?? 'main' });
       for (const w of wfs) console.log(JSON.stringify({ date, repo, window_days: days, ...w, ...(state.truncated ? { truncated: true } : {}) }));
+      if (seriesFile) {
+        const nowMs = Math.min(Date.now(), toMs);
+        let merge = null, health = null;
+        if (!args.includes('--no-health')) {
+          try { merge = mergeFlow((await api(`/repos/${repo}/pulls?state=all&sort=updated&direction=desc&per_page=100`, tok)), nowMs, days * 86400000); } catch { /* optional */ }
+          try { health = repoHealth(await api(`/repos/${repo}/git/trees/${cfg.defaultBranch ?? 'main'}?recursive=1`, tok)); } catch { /* optional */ }
+        }
+        const row = seriesRow({ repo, date, windowDays: days, snapshotUtc: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), wfs, jobs: jobsFlat, merge, health, limits: state });
+        const prev = fs.existsSync(seriesFile) ? fs.readFileSync(seriesFile, 'utf8') : '';
+        fs.writeFileSync(seriesFile, upsertSeries(prev, row, today).text);
+      }
       if (out) {
         const prev = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : '';
         const { text, added } = appendRow(prev, dailyRow(repo, date, days, wfs));

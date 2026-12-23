@@ -79,6 +79,8 @@ export function summarize(runs, jobsByRun = new Map(), { defaultBranch = 'main' 
       completed: done.length,
       duration_s: durationStats(durs),
       queue_s: { jobs: queue.length, p50: round1(percentile(queue, 50)), p95: round1(percentile(queue, 95)), max: round1(queue.length ? Math.max(...queue) : null) },
+      queue_by_job: queueByJob(jobs),
+      flaky_suspect: rs.filter((r) => (r.run_attempt ?? 1) > 1 && r.conclusion === 'success').length,
       failure: done.filter((r) => isFail(r.conclusion)).length,
       cancelled: cancelled.length,
       skipped: done.filter((r) => r.conclusion === 'skipped').length,
@@ -110,6 +112,27 @@ export function appendRow(existingText, row) {
     try { const o = JSON.parse(l); if (o.date === row.date && o.repo === row.repo) return { text: existingText, added: false }; } catch { /* keep going */ }
   }
   return { text: lines.concat(JSON.stringify(row)).join('\n') + '\n', added: true };
+}
+
+/** Job-level queue (created_at to started_at, seconds) for completed non-skipped jobs of the given jobs array. */
+export function queueStats(jobs) {
+  const q = jobs.filter((j) => j.conclusion && j.conclusion !== 'skipped').map((j) => sec(j.created_at, j.started_at)).filter((d) => d !== null);
+  return { jobs: q.length, p50: round1(percentile(q, 50)), p95: round1(percentile(q, 95)), max: round1(q.length ? Math.max(...q) : null) };
+}
+
+/** Per job name queue, matrix suffix " (n)" folded; top `limit` by p95 then by job count. */
+export function queueByJob(jobs, limit = 15) {
+  const by = new Map();
+  for (const j of jobs) {
+    if (!j.conclusion || j.conclusion === 'skipped') continue;
+    const d = sec(j.created_at, j.started_at);
+    if (d === null) continue;
+    const name = String(j.name ?? 'unknown').replace(/\s*\(\d+\)$/, '');
+    if (!by.has(name)) by.set(name, []);
+    by.get(name).push(d);
+  }
+  return [...by].map(([job, d]) => ({ job, jobs: d.length, p50: round1(percentile(d, 50)), p95: round1(percentile(d, 95)), max: round1(Math.max(...d)) }))
+    .sort((a, b) => b.p95 - a.p95 || b.jobs - a.jobs).slice(0, limit);
 }
 
 /** Midpoint split of [fromMs, toMs]; null when the range is too small (< 1 minute) to split. */
