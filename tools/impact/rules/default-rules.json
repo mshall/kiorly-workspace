@@ -49,7 +49,7 @@
       "id": "unit-or-spec-test",
       "class": "low",
       "category": "test-only",
-      "regex": "\\.(spec|test)\\.(ts|tsx|js|mjs)$"
+      "regex": "^(?!.*\\.int\\.)(?!apps/api/test/(?!.*\\.unit\\.)).*\\.(spec|test)\\.(ts|tsx|js|mjs)$"
     },
     {
       "id": "gate-spec",
