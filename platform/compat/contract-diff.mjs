@@ -1,4 +1,4 @@
-// Breaking-change rules for @kiorex/contracts OpenAPI specs and event schemas (same rules as test/contracts-compat.test.ts, but between any two
+// Breaking-change rules for @kiorly/contracts OpenAPI specs and event schemas (same rules as test/contracts-compat.test.ts, but between any two
 // extracted package roots, so a consumer's pinned tarball can be compared with the current source). Additive changes pass.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -20,6 +20,9 @@ const list = (d, suffix) => (existsSync(d) ? readdirSync(d).filter((f) => f.ends
 /** Breaks that a consumer built against package root `oldRoot` would meet when the server speaks `newRoot`. */
 export function contractBreaks(oldRoot, newRoot) {
   const out = [];
+  // An empty baseline would report "no breaks" for anything, so it is an error, never a pass.
+  if (!list(join(oldRoot, "openapi"), ".json").length || !list(join(oldRoot, "events"), ".schema.json").length) throw new Error(`contract baseline ${oldRoot} has no openapi/*.json or events/*.schema.json: refusing to report "no breaking changes" against nothing`);
+  if (!existsSync(join(newRoot, "openapi")) || !existsSync(join(newRoot, "events"))) throw new Error(`contract target ${newRoot} has no openapi/ or events/ directory`);
   for (const f of list(join(oldRoot, "openapi"), ".json")) {
     const a = json(join(oldRoot, "openapi", f)); const b = json(join(newRoot, "openapi", f));
     if (!b) { out.push(`${f}: spec removed`); continue; }

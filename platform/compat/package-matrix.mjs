@@ -5,19 +5,21 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, normalize, resolve } from "node:path";
+import { findRepo } from "./repo-names.mjs";
 
 const root = resolve(process.argv[2] ?? join(import.meta.dirname, "..", ".."));
 const out = resolve(process.argv[3] ?? "SHARED_PACKAGE_COMPATIBILITY_MATRIX.json");
 const workspace = resolve(import.meta.dirname, "..", "..");
-const CONSUMERS = ["kiorex-platform", "clinics-management", "kiorly-pharmacy", "kiorly-lab", "kiorly-radiology", "kiorly-dental", "kiorly", "kiorex-account"];
-// package name -> the file that states its current version (a sibling repository, or a folder of the workspace)
+// consumer keys (resolved to a checkout directory through repo-names.mjs, canonical name first)
+const CONSUMERS = ["marketplace", "clinic", "pharmacy", "lab", "radiology", "dental", "businessMobile", "account"];
+// package name -> [repo key or null for a folder of the workspace, the file that states its current version]
 const SOURCES = {
-  "@kiorex/contracts": ["kiorex-contracts", "package.json"],
-  "@kiorex/engines": [null, "kiorex-engines/package.json"],
-  "@kiorex/patient-identity": ["kiorex-patient-identity", "package.json"],
-  "@kiorex/erx-core": ["kiorex-erx-core", "package.json"],
-  "@kiorex/pay-contract": ["kiorex-pay-contract", "package.json"],
-  "@kiorly/vertical-framework": ["kiorly-radiology", "packages/vertical-framework/package.json"],
+  "@kiorly/contracts": ["contracts", "package.json"],
+  "@kiorly/engines": [null, "kiorex-engines/package.json"],
+  "@kiorly/patient-identity": ["patientIdentity", "package.json"],
+  "@kiorly/erx-core": ["erxCore", "package.json"],
+  "@kiorly/pay-contract": ["payContract", "package.json"],
+  "@kiorly/vertical-framework": ["radiology", "packages/vertical-framework/package.json"],
   "@kiorly/commerce-kernel": [null, "kiorly-commerce-kernel/package.json"],
   "@kiorly/field-visit": [null, "kiorly-field-visit/package.json"],
 };
@@ -25,16 +27,20 @@ const git = (dir, ...args) => execFileSync("git", ["-C", dir, ...args], { encodi
 const tryGit = (dir, ...args) => { try { return git(dir, ...args); } catch { return ""; } };
 
 const packages = {};
-for (const [name, [repo, file]] of Object.entries(SOURCES)) {
-  const dir = repo ? join(root, repo) : workspace;
+for (const [name, [key, file]] of Object.entries(SOURCES)) {
+  const found = key ? findRepo(root, key) : null;
+  const repo = found?.name ?? null;
+  const dir = key ? (found?.dir ?? join(root, "__missing__")) : workspace;
   const at = existsSync(dir) ? tryGit(dir, "show", `HEAD:${file}`) : "";
-  packages[name] = { sourceRepo: repo ?? "kiorex-workspace", sourceVersion: at ? JSON.parse(at).version : null, sourceSha: at ? git(dir, "rev-parse", "HEAD").trim() : null, consumers: [] };
+  packages[name] = { sourceRepo: repo ?? (key ? `${key} (not checked out)` : "kiorly-workspace"), sourceVersion: at ? JSON.parse(at).version : null, sourceSha: at ? git(dir, "rev-parse", "HEAD").trim() : null, consumers: [] };
 }
 
 const consumers = {};
-for (const repo of CONSUMERS) {
-  const dir = join(root, repo);
-  if (!existsSync(join(dir, ".git"))) { consumers[repo] = { state: "NOT_CHECKED_OUT" }; continue; }
+for (const consumerKey of CONSUMERS) {
+  const found = findRepo(root, consumerKey);
+  const repo = found?.name ?? consumerKey;
+  const dir = found?.dir ?? join(root, consumerKey);
+  if (!found || !existsSync(join(dir, ".git"))) { consumers[repo] = { state: "NOT_CHECKED_OUT" }; continue; }
   const files = git(dir, "ls-files").split("\n");
   consumers[repo] = { state: "READ", sha: git(dir, "rev-parse", "HEAD").trim() };
   const locks = files.filter((f) => f.endsWith("package-lock.json"));
