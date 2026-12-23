@@ -42,7 +42,7 @@ jobs:
           need -- '--audit-level=high' 'npm audit high threshold'
           need 'exit \$status' 'npm audit status is propagated'
           # only the preview job may be non-blocking
-          test "$(grep -c 'continue-on-error' "$f")" = "1" || { echo "::error file=$f::continue-on-error is allowed only on the report-only preview"; exit 1; }
+          test "$(grep -Ec '^[[:space:]]+continue-on-error:' "$f")" = "1" || { echo "::error file=$f::continue-on-error is allowed only on the report-only preview"; exit 1; }
           python3 - <<'PY'
           import re
           t = open(".github/workflows/kiorly-security-scan.yml").read()
