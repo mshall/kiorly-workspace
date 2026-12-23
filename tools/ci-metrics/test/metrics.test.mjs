@@ -36,7 +36,7 @@ test('summarize: counts, durations exclude cancelled, split, retries, queue', ()
   const runs = [
     mk(1, {}),
     mk(2, { updated_at: '2026-12-20T10:20:00Z', conclusion: 'failure' }),
-    mk(3, { conclusion: 'cancelled', updated_at: '2026-12-20T10:01:00Z' }),
+    mk(3, { conclusion: 'cancelled', created_at: '2026-12-20T09:30:00Z', run_started_at: '2026-12-20T09:30:00Z', updated_at: '2026-12-20T09:31:00Z' }),
     mk(4, { created_at: '2026-12-20T11:00:00Z', run_started_at: '2026-12-20T11:00:00Z', updated_at: '2026-12-20T11:30:00Z', event: 'push', head_branch: 'main', run_attempt: 2 }),
     mk(5, { conclusion: 'skipped', created_at: '2026-12-20T09:00:00Z', head_branch: 'z' }),
   ];
