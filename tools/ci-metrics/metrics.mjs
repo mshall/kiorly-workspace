@@ -1,4 +1,5 @@
 // Pure logic: percentiles, segmentation, per-workflow summaries. No network, no I/O.
+import { summarizeCompute } from './compute.mjs';
 
 /** Nearest-rank percentile on an unsorted array; null for empty input. */
 export function percentile(values, p) {
@@ -89,6 +90,7 @@ export function summarize(runs, jobsByRun = new Map(), { defaultBranch = 'main' 
       superseded_cancel: sup,
       superseded_cancel_share: cancelled.length ? Math.round((sup / cancelled.length) * 1000) / 1000 : null,
       split: { pr: segmentStats(seg.pr), main: segmentStats(seg.main), other: segmentStats(seg.other) },
+      compute: summarizeCompute(rs, jobsByRun),
     });
   }
   return out.sort((a, b) => b.sample - a.sample);

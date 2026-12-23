@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Daily CI data collector (AH-V12/V11b). Report-only: always exits 0.
 // Reads workflow runs/jobs metadata from the GitHub API with the default token; nothing is sent anywhere else.
-//   node collect.mjs [--config repos.json] [--days 7] [--repo owner/name]... [--append out.jsonl] [--date YYYY-MM-DD] [--no-jobs] [--max-job-runs 300]
+//   node collect.mjs [--config repos.json] [--days 7] [--repo owner/name]... [--append out.jsonl] [--date YYYY-MM-DD] [--no-jobs] [--max-job-runs 300] [--job-sample newest|spread [--job-cap-per-workflow 25]]
 //        [--series series.jsonl [--no-health]]   counts-only daily row per repo (idempotent; today's line is replaced, earlier lines kept)
 //        [--sample-concurrency --minutes 60 --interval 120 [--series series.jsonl]]   read-only sample of running/queued jobs, prints one summary line
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { sampleActiveJobs, concurrencySummary, mergeFlow, repoHealth, seriesRow, upsertSeries } from './series.mjs';
+import { spreadSample } from './compute.mjs';
 import { summarize, dailyRow, appendRow, splitRange, dedupeById } from './metrics.mjs';
 
 const args = process.argv.slice(2);
@@ -83,13 +84,25 @@ async function main() {
       const jobsByRun = new Map();
       if (!args.includes('--no-jobs')) {
         const cap = Number(opt('max-job-runs', 300));
-        for (const r of runs.filter((x) => x.status === 'completed').slice(0, cap)) {
+        const doneRuns = runs.filter((x) => x.status === 'completed');
+        // --job-sample spread: evenly spaced over the window (better for totals); default stays newest-first (queue series method)
+        let pick = doneRuns.slice(0, cap);
+        if (opt('job-sample', 'newest') === 'spread') {
+          // per workflow, evenly spaced over the window, so each workflow total is not biased to its newest runs
+          const per = Number(opt('job-cap-per-workflow', 25));
+          const byWf = new Map();
+          for (const r of doneRuns) { const k = r.workflow_id ?? r.name; (byWf.get(k) ?? byWf.set(k, []).get(k)).push(r); }
+          pick = [...byWf.values()].flatMap((rs) => spreadSample(rs, per));
+        }
+        for (const r of pick) {
           try { jobsByRun.set(r.id, (await api(`/repos/${repo}/actions/runs/${r.id}/jobs?per_page=100`, tok)).jobs); } catch { /* partial jobs are fine */ }
         }
       }
       const jobsFlat = [...jobsByRun.values()].flat();
       const wfs = summarize(runs, jobsByRun, { defaultBranch: cfg.defaultBranch ?? 'main' });
-      for (const w of wfs) console.log(JSON.stringify({ date, repo, window_days: days, ...w, ...(state.truncated ? { truncated: true } : {}) }));
+      let visibility = 'unknown';
+      try { visibility = (await api(`/repos/${repo}`, tok)).private ? 'private' : 'public'; } catch { /* keep unknown */ }
+      for (const w of wfs) console.log(JSON.stringify({ date, repo, visibility, window_days: days, ...w, ...(state.truncated ? { truncated: true } : {}) }));
       if (seriesFile) {
         const nowMs = Math.min(Date.now(), toMs);
         let merge = null, health = null;
