@@ -1,7 +1,8 @@
 name: Public sites uptime
 # Off until the production host exists: set the repository variable PUBLIC_SITES_LIVE to "true" after the DNS records are in place.
+# Hourly (was every 15 min) while PUBLIC_SITES_LIVE is unset; restore the 15-minute cadence when the sites go live.
 on:
-  schedule: [{ cron: '*/15 * * * *' }]
+  schedule: [{ cron: '7 * * * *' }]
   workflow_dispatch:
 permissions:
   contents: read
