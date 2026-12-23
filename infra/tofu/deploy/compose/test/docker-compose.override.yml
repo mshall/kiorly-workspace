@@ -7,7 +7,8 @@ services:
   # ONE dedicated clamd for TEST. Fail-closed behaviour is unchanged: while clamd is down or loading, DAM scans fail closed.
   # Limit: measured peak 795 MB RSS while loading signatures (23 Dec kernel log) + headroom for a signature reload => 1024m. Not published on the host.
   clamd:
-    image: clamav/clamav:1.4
+    # clamav/clamav (alpine) is amd64-only; the TEST host is arm64 (t4g), so use the multi-arch -debian image (same clamdcheck.sh). The arm64 pull failure aborted Deploy kx-test run 51385425037.
+    image: clamav/clamav-debian:1.4
     restart: unless-stopped
     mem_limit: 1024m
     volumes: [clamav-db:/var/lib/clamav]
