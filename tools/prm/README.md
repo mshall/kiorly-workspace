@@ -9,4 +9,4 @@ npm test --prefix tools/prm        # or: node --test tools/prm/test/*.test.mjs
 ```
 Checks: manifest rules (id prefix, flags default off, db/route/port/comms/auth shape, referenced files exist, no secret-shaped values, naming gate, status gating of consumers), registry-wide uniqueness, and the additive-only gate (PR diff may only ADD files under `registry/products/<one new id>/`).
 Not included yet: generator determinism, compose/caddy/tofu dry runs, KVF conformance suite (they need the generators and the framework package, migrations M1 to M3).
-Fixtures: `fixtures/registry/products/kx-synth` is a disposable synthetic product, no real product, no real data.
+Fixtures: `fixtures/registry/products/kiorly-synth` is a disposable synthetic product, no real product, no real data.
