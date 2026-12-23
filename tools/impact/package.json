@@ -1,0 +1,9 @@
+{
+  "name": "@kiorly/impact-classifier",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shadow-mode change impact classifier (Decision 12 Phase B). Prints JSON, never gates.",
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "engines": { "node": ">=20" }
+}
