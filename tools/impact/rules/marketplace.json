@@ -95,6 +95,12 @@
       "regex": "(^|/)(generated|__generated__)/|\\.generated\\.|(^|/)openapi/"
     },
     {
+      "id": "route-and-di-wiring",
+      "class": "high",
+      "category": "cross-service",
+      "regex": "\\.(controller|routes?|gateway|module)\\.(ts|js|mjs)$"
+    },
+    {
       "id": "database",
       "class": "high",
       "category": "database",
