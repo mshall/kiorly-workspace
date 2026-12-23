@@ -1,0 +1,24 @@
+# Kiorly workspace gitleaks config. Extends the default rules; nothing is disabled.
+# Scanner pin is 8.21.2 (CI library), so this uses the legacy [allowlist] table (see the guard in kiorly-security-scan.yml).
+# Every entry below is a PROVEN synthetic value (e2e local stack, scanner self-test fixtures, a flag key, a doc inventory).
+# Evidence is in the private triage note. Do NOT add an entry without proving the value is not a real credential.
+title = "kiorly-workspace"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "proven synthetic values; each regex matches one exact value, anchored"
+regexes = [
+  '''^xp_rm_attest_secret_0123456789ab$''',                          # e2e local stack, ALLOW_INSECURE_DEFAULT_SECRETS=true
+  '''^eHBfcm1fc2VjcmV0c19rZXlfMzJfYnl0ZXNfbG9uZyE=$''',             # base64 of a plain-text placeholder, e2e local stack
+  '''^0123456789abcdef0123456789abcdef01$''',                        # sequential digits, e2e local stack
+  '''^abcd1234efgh$''',                                              # privacy-scan demo page, deliberate fake leak
+  '''^AKIAABCDEFGHIJKLMNOP$''',                                      # privacy-scan self-test, fake key pattern
+  '''^eyJhbGciOiJIUzI1NiJ9\.eyJzdWIiOiIxMjM0NTY3ODkwIn0\.[A-Za-z0-9_-]{1,12}$''', # privacy-scan self-test, the public sample token
+  '''^clinic\.ops_depth_v4$''',                                      # a feature flag key, not a secret
+]
+# One documentation inventory of legacy names (names and hit counts only).
+paths = [
+  '''^_docs/depth-master/E_LEGACY_NAME_INVENTORY\.json$''',
+]
