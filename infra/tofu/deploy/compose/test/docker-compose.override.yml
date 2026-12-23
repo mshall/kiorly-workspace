@@ -1,8 +1,8 @@
 # kx-test: 4 GB host, everything on one box. Tight limits keep the five Node processes and PostgreSQL inside memory.
 services:
-  platform-api: { mem_limit: 640m, environment: { LOG_LEVEL: debug } }
+  platform-api: { mem_limit: 640m, environment: { LOG_LEVEL: debug, SEPARATION_PORT_OWNER_READ_MARKETPLACE_SERVE: "true", SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_SERVE: "true", SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_SERVE: "true" } }
   platform-jobs: { mem_limit: 512m }
-  # provider-only split (Caddyfile @provider_split): TEST only; set off (or remove) to roll back. Falls back to platform-api when platform-provider is down.
+  # provider-only split (Caddyfile @provider_split): TEST only; set off (or remove) to roll back. No fallback to platform-api: after #465 it is the marketplace service and has no provider routes.
   caddy: { environment: { KX_PROVIDER_SPLIT: "on" } }
   passport: { mem_limit: 384m }
   pharmacy-api: { mem_limit: 384m }
@@ -16,14 +16,9 @@ services:
   postgres: { mem_limit: 640m }
 
   # TEST only: the provider calls the marketplace-owned handles over the signed port (SEPARATION_PORT_*_MARKETPLACE_REMOTE/SERVE); defaults stay false everywhere else.
-  platform-marketplace:
-    environment:
-      SEPARATION_PORT_OWNER_READ_MARKETPLACE_SERVE: "true"
-      SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_SERVE: "true"
-      SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_SERVE: "true"
   platform-provider:
     environment:
       SEPARATION_PORT_OWNER_READ_MARKETPLACE_REMOTE: "true"
       SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_REMOTE: "true"
       SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_REMOTE: "true"
-      SEPARATION_PEER_MARKETPLACE_URL: "http://platform-marketplace:4010"
+      SEPARATION_PEER_MARKETPLACE_URL: "http://platform-api:4000"

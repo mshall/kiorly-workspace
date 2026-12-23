@@ -43,7 +43,8 @@
 
 	# Provider-only split (TEST): provider-owned API paths go to the independent provider service (platform-provider:4020), everything else stays on the monolith.
 	# OFF unless KX_PROVIDER_SPLIT=on on the caddy container (compose test override), so pilot and prod never route here. Rollback: set KX_PROVIDER_SPLIT=off (or remove
-	# this block) and recreate caddy. If platform-provider is down or absent the request falls back to platform-api (lb_policy first, 2s try window).
+	# this block) and recreate caddy. No fallback to platform-api: after #465 it is the marketplace service only and has no provider routes, so a provider outage answers 502.
+	# Rollback of the split is KX_PROVIDER_SPLIT=off (the flag/block stay); that only restores routing to the marketplace, not the removed provider zone.
 	# The path list is copied from kiorly-marketplace infra/kx-test-services/Caddyfile.services.snippet (generated; paths owned by both zones are NOT split).
 	@provider_split {
 		expression `"{$KX_PROVIDER_SPLIT:off}" == "on"`
@@ -52,14 +53,14 @@
 	}
 	handle @provider_split {
 		@viewer header_regexp viewer X-Forwarded-For (?:^|[,\s])([0-9A-Fa-f.:]+)\s*$
-		reverse_proxy @viewer platform-provider:4020 platform-api:4000 {
+		reverse_proxy @viewer platform-provider:4020 {
 			lb_policy first
 			lb_try_duration 2s
 			fail_duration 10s
 			header_up X-Forwarded-For {re.viewer.1}
 			header_up X-Forwarded-Proto https
 		}
-		reverse_proxy platform-provider:4020 platform-api:4000 {
+		reverse_proxy platform-provider:4020 {
 			lb_policy first
 			lb_try_duration 2s
 			fail_duration 10s

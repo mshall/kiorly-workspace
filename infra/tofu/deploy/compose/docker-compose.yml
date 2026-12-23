@@ -46,7 +46,7 @@ services:
     image: ${KX_REGISTRY}/platform:${PLATFORM_TAG}
     restart: unless-stopped
     env_file: [/opt/kx/env/platform.env]
-    environment: { NODE_ENV: production, PORT: "4000", JOBS_ENABLED: "false", PRISMA_MIGRATE_ON_BOOT: "true", TRUSTED_PROXY_HOPS: "1" } # 1 = Caddy, which hands over the CDN-validated viewer address (Caddyfile)
+    environment: { NODE_ENV: production, PORT: "4000", KIORLY_SERVICE_ROLE: marketplace, JOBS_ENABLED: "false", PRISMA_MIGRATE_ON_BOOT: "true", TRUSTED_PROXY_HOPS: "1", SEPARATION_PEER_PROVIDER_URL: "http://platform-provider:4020", SEPARATION_PEER_SHARED_URL: "http://platform-provider:4020", SEPARATION_PORT_CALLER: marketplace, SEPARATION_PORT_OWNER_READ_MARKETPLACE_SERVE: "${SEPARATION_PORT_OWNER_READ_MARKETPLACE_SERVE:-false}", SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_SERVE: "${SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_SERVE:-false}", SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_SERVE: "${SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_SERVE:-false}" } # 1 = Caddy, which hands over the CDN-validated viewer address (Caddyfile)
     volumes: ["/srv/kx/vault:/data/vault"] # local file vault (STORAGE_MODE=local); the volume is the encrypted data disk
     depends_on:
       postgres: { condition: service_healthy, required: false }
@@ -68,7 +68,7 @@ services:
     container_name: kx-${KX_ENV}-platform-jobs
     restart: unless-stopped
     env_file: [/opt/kx/env/platform.env]
-    environment: { NODE_ENV: production, PORT: "4001", JOBS_ENABLED: "true", PRISMA_MIGRATE_ON_BOOT: "false" }
+    environment: { NODE_ENV: production, PORT: "4001", KIORLY_SERVICE_ROLE: marketplace, JOBS_ENABLED: "true", PRISMA_MIGRATE_ON_BOOT: "false", SEPARATION_PEER_PROVIDER_URL: "http://platform-provider:4020", SEPARATION_PEER_SHARED_URL: "http://platform-provider:4020", SEPARATION_PORT_CALLER: marketplace }
     volumes: ["/srv/kx/vault:/data/vault"]
     deploy: { replicas: 1 }
     depends_on:
@@ -76,34 +76,12 @@ services:
     mem_limit: 640m
     logging: *logging
 
-  # Separated services (marketplace-platform service separation, stage 4; TEST first). Same code and database as platform-api, one image layer per role
-  # (apps/api/Dockerfile.service in kiorly-marketplace). Profile "services": runs only when the release carries BOTH tags (kx-deploy.sh). They never migrate
-  # (platform-api does) and never run jobs (platform-jobs stays the only scheduler). No Caddy route points here until the founder flips routing
-  # (kiorly-marketplace infra/kx-test-services/Caddyfile.services.snippet); they are reachable on the compose network only.
-  platform-marketplace:
-    profiles: [services]
-    image: ${KX_REGISTRY}/platform:${PLATFORM_MARKETPLACE_TAG:-unset}
-    restart: unless-stopped
-    env_file: [/opt/kx/env/platform.env]
-    environment: { NODE_ENV: production, PORT: "4010", KIORLY_SERVICE_ROLE: marketplace, JOBS_ENABLED: "false", PRISMA_MIGRATE_ON_BOOT: "false", TRUSTED_PROXY_HOPS: "1", SEPARATION_PEER_PROVIDER_URL: "http://platform-provider:4020", SEPARATION_PEER_SHARED_URL: "http://platform-provider:4020", SEPARATION_PORT_CALLER: marketplace, SEPARATION_PORT_PROVIDER_DIRECTORY_REMOTE: "${SEPARATION_PORT_PROVIDER_DIRECTORY_REMOTE:-false}", SEPARATION_PORT_PROVIDER_DIRECTORY_SERVE: "false", SEPARATION_PORT_OWNER_READ_MARKETPLACE_SERVE: "${SEPARATION_PORT_OWNER_READ_MARKETPLACE_SERVE:-false}", SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_SERVE: "${SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_SERVE:-false}", SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_SERVE: "${SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_SERVE:-false}" }
-    volumes: ["/srv/kx/vault:/data/vault"]
-    depends_on:
-      platform-api: { condition: service_healthy }
-    healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4010/api/v1/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
-      interval: 30s
-      timeout: 5s
-      start_period: 90s
-      retries: 3
-    mem_limit: 384m
-    logging: *logging
-
   platform-provider:
     profiles: [services]
     image: ${KX_REGISTRY}/platform:${PLATFORM_PROVIDER_TAG:-unset}
     restart: unless-stopped
     env_file: [/opt/kx/env/platform.env]
-    environment: { NODE_ENV: production, PORT: "4020", KIORLY_SERVICE_ROLE: provider, JOBS_ENABLED: "false", PRISMA_MIGRATE_ON_BOOT: "false", TRUSTED_PROXY_HOPS: "1", SEPARATION_PORT_CALLER: provider, SEPARATION_PORT_PROVIDER_DIRECTORY_SERVE: "${SEPARATION_PORT_PROVIDER_DIRECTORY_SERVE:-false}", SEPARATION_PORT_BOOKING_SERVE: "${SEPARATION_PORT_BOOKING_SERVE:-false}", SEPARATION_PORT_SERVICE_HANDLE_PROVIDER_SERVE: "${SEPARATION_PORT_SERVICE_HANDLE_PROVIDER_SERVE:-true}", SEPARATION_PORT_OWNER_READ_MARKETPLACE_REMOTE: "${SEPARATION_PORT_OWNER_READ_MARKETPLACE_REMOTE:-false}", SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_REMOTE: "${SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_REMOTE:-false}", SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_REMOTE: "${SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_REMOTE:-false}", SEPARATION_PEER_MARKETPLACE_URL: "http://platform-marketplace:4010" }
+    environment: { NODE_ENV: production, PORT: "4020", KIORLY_SERVICE_ROLE: provider, JOBS_ENABLED: "false", PRISMA_MIGRATE_ON_BOOT: "false", TRUSTED_PROXY_HOPS: "1", SEPARATION_PORT_CALLER: provider, SEPARATION_PORT_PROVIDER_DIRECTORY_SERVE: "${SEPARATION_PORT_PROVIDER_DIRECTORY_SERVE:-false}", SEPARATION_PORT_BOOKING_SERVE: "${SEPARATION_PORT_BOOKING_SERVE:-false}", SEPARATION_PORT_SERVICE_HANDLE_PROVIDER_SERVE: "${SEPARATION_PORT_SERVICE_HANDLE_PROVIDER_SERVE:-true}", SEPARATION_PORT_OWNER_READ_MARKETPLACE_REMOTE: "${SEPARATION_PORT_OWNER_READ_MARKETPLACE_REMOTE:-false}", SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_REMOTE: "${SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_REMOTE:-false}", SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_REMOTE: "${SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_REMOTE:-false}", SEPARATION_PEER_MARKETPLACE_URL: "http://platform-api:4000" }
     volumes: ["/srv/kx/vault:/data/vault"]
     depends_on:
       platform-api: { condition: service_healthy }
