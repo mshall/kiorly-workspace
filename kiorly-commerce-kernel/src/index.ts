@@ -3,10 +3,11 @@
 export * from "./money.ts";
 export * from "./plans.ts";
 export * from "./price-book.ts";
+export * from "./price-schedule.ts";
 export * from "./policy.ts";
 export * from "./billing.ts";
 export * from "./store.ts";
 export * from "./lifecycle.ts";
 export * from "./ledger.ts";
 export * from "./business-balance.ts";
-export const COMMERCE_KERNEL_VERSION = "0.1.4";
+export const COMMERCE_KERNEL_VERSION = "0.1.5";

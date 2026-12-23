@@ -19,7 +19,7 @@ export function resolvePrice(lists: readonly PriceList[], entries: readonly Pric
   return null;
 }
 export class PriceBookError extends Error {
-  readonly code: "PRICE_NOT_AFTER_LATEST" | "PRICE_CURRENCY_MISMATCH" | "PRICE_NEGATIVE";
+  readonly code: "PRICE_NOT_AFTER_LATEST" | "PRICE_CURRENCY_MISMATCH" | "PRICE_NEGATIVE" | "PRICE_VALID_FROM_REQUIRED" | "PRICE_RANGE_INVALID" | "PRICE_OVERLAP" | "PRICE_AMBIGUOUS";
   readonly details: Record<string, unknown>;
   constructor(code: PriceBookError["code"], message: string, details: Record<string, unknown> = {}) { super(message); this.name = "PriceBookError"; this.code = code; this.details = details; }
 }

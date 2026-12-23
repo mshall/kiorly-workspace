@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.5 (23 Dec 2026)
+
+Additive (ADR-212 rule 1, D-G, PR 2). `price-book.ts` behaviour is unchanged; `PriceBookError` gains the codes PRICE_VALID_FROM_REQUIRED, PRICE_RANGE_INVALID, PRICE_OVERLAP, PRICE_AMBIGUOUS.
+
+- New `price-schedule.ts`: `ScopedPlanPrice` (tenant, cohort, timezone, supersedesId), `schedulePlanPrice` (mandatory validFrom, optional validTo, scheduled future versions, no overlap, replay-safe, one currency per segment, never silently closes a later row), `resolveScopedPrice` (deterministic, most specific scope wins, null when none, PRICE_AMBIGUOUS on corrupt data), `validatePriceSchedule` (health check of stored rows), `startOfLocalDay` (date-only boundary in the market's IANA zone, DST-safe), `rangesOverlap`, `segmentKey`.
+- Products still enforce the invariant in their own database (per-segment advisory lock + exclusion constraint on the range); this module is the rule logic only.
+
 ## 0.1.4 (16 Dec 2026)
 
 - `businessBalanceAffordability` / `BusinessBalanceLot` (V8 P03/P09 seed): pure server-side affordability and shortfall from eligible Business Balance lots. Enforces one currency, seller legal entity, country, product and expiry scope; reservations are earmarks (own counted once, other-purpose holds excluded); discloses minimum top-up, fee, net credit and excess. Fixtures only; no provider, ledger writer or UI yet.
