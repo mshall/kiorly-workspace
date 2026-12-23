@@ -1,0 +1,9 @@
+# AGENTS.md rule text: mandatory CI baseline (founder directive 24 Dec 2026)
+
+Paste into the Clinic `AGENTS.md` (after "CI speed rule") and into the workspace `AGENTS.md` / handoff:
+
+### Mandatory CI baseline (founder directive, 24 Dec 2026; binding for every agent, LLM, existing repo and every NEW repo)
+- Every Kiorly repository inherits the approved CI/CD baseline from its first commit: public repo (GitHub Free strategy), affected-only checks and path filtering, no redundant runs, same-PR-only cancellation of superseded runs, dependency and build caching, parallel jobs and test shards where a run exceeds the threshold, reusable workflows pinned by SHA or `vN` tag, grouped Dependabot, secret scanning on every PR plus a weekly full-history scan, dependency review, naming and architectural boundary checks, no duplicated implementations, a `ci-required` aggregate, job timeouts, least-privilege tokens, independent build/deploy/rollback, no unnecessary cross-repository triggers, and NO reduction of any required quality or security gate.
+- The checklist is `ci-template/BASELINE.md` in `mshall/kiorly-workspace` (ids CB-01..CB-23, machine-checked by `tools/ci-baseline/check.mjs`, fitness row F-13). New repositories follow `_templates/NEW_REPO_CHECKLIST.md`; an agent never creates a GitHub repository without the founder's OK.
+- Compliance is claimed only with the actual workflow files AND a successful CI run on the head that carries them (link it). Unevidenced rows are `UNVERIFIED`. Exemptions only in `.kiorly-ci-baseline.json` with owner, coordinator or founder approval, reason and an expiry within 90 days; never for secret scanning, `ci-required`, gate reduction or main-green.
+- Reuse the library (`.github/actions`, `kiorly-gitleaks.yml`, `kiorly-security-scan.yml`, `_templates/kiorly-repo-template`); do not write a parallel implementation. Fleet drift is reported in Clinic `_docs/ci-speed/CI_BASELINE_DRIFT_REPORT_*.md`.

@@ -4,7 +4,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { checkImports, checkOwnerWrites, checkDirection, BUDGET_SECONDS } from './boundary-checks.mjs';
+import { evaluateCase } from '../ci-baseline/check.mjs';
 
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 export const MODES = ['shadow', 'enforce'];
 export const REQUIRED = ['id', 'name', 'rule', 'dataSource', 'baseline', 'negativeFixture', 'runner', 'mode', 'owner'];
 
@@ -73,6 +75,8 @@ export const EVALUATORS = {
   'boundary-imports': (data, params) => checkImports(data, params),
   'owner-only-write': (data, params) => checkOwnerWrites(data, params),
   'dependency-direction': (data, params) => checkDirection(data, params),
+  // AH-V14 mandatory CI baseline (tools/ci-baseline): F-13 evaluates a repo checkout (case.dir or the bootstrap template) against CB-01..CB-20.
+  'ci-baseline': (data) => evaluateCase(data, ROOT),
 };
 
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));

@@ -453,6 +453,42 @@
       "budgetSeconds": 60,
       "mode": "shadow",
       "owner": "unassigned (propose at enforce time)"
+    },
+    {
+      "id": "F-13",
+      "name": "Mandatory CI baseline drift",
+      "rule": {
+        "kind": "ci-baseline",
+        "text": "Every Kiorly repository passes CB-01..CB-20 of ci-template/BASELINE.md (grouped Dependabot, path filtering, same-PR cancel, caching, pinned reusable workflows, secret scanning, ci-required aggregate, timeouts, no gate reduction, no cross-repo triggers, independent deploy/rollback); run-evidence rules CB-21..CB-23 come from the fleet audit. Empty or unreadable input fails closed."
+      },
+      "dataSource": [
+        {
+          "repo": "kiorly-workspace",
+          "path": "tools/ci-baseline/check.mjs + requirements.mjs + evidence.mjs + audit.mjs",
+          "status": "NEW"
+        },
+        {
+          "repo": "kiorly-workspace",
+          "path": "_templates/kiorly-repo-template (the compliant reference)",
+          "status": "EXTEND"
+        },
+        {
+          "repo": "kiorly-workspace",
+          "path": ".github/actions/ci-baseline",
+          "status": "NEW"
+        }
+      ],
+      "baseline": {
+        "value": null,
+        "reason": "fleet drift measured in Clinic _docs/ci-speed/CI_BASELINE_DRIFT_REPORT_2026-12-24.md (MEASURED from workflow files, UNVERIFIED for run evidence where noted); per-repo enforce follows each repo reaching zero FAIL"
+      },
+      "negativeFixture": "fixtures/F-13",
+      "runner": {
+        "repo": "every Kiorly repo (template job guards)",
+        "job": "guards (uses .github/actions/ci-baseline)"
+      },
+      "mode": "shadow",
+      "owner": "unassigned (propose at enforce time)"
     }
   ]
 }
