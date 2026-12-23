@@ -14,7 +14,7 @@ regexes = [
   '''^eHBfcm1fc2VjcmV0c19rZXlfMzJfYnl0ZXNfbG9uZyE=$''',             # base64 of a plain-text placeholder, e2e local stack
   '''^0123456789abcdef0123456789abcdef01$''',                        # sequential digits, e2e local stack
   '''^abcd1234efgh$''',                                              # privacy-scan demo page, deliberate fake leak
-  '''^AKIAABCDEFGHIJKLMNOP$''',                                      # privacy-scan self-test, fake key pattern
+  '''^AKIAABCDEFGHIJKLMN[O]P$''',                                    # privacy-scan self-test, fake key pattern (one char in a class so semgrep does not read this regex as a key)
   '''^eyJhbGciOiJIUzI1NiJ9\.eyJzdWIiOiIxMjM0NTY3ODkwIn0\.[A-Za-z0-9_-]{1,12}$''', # privacy-scan self-test, the public sample token
   '''^clinic\.ops_depth_v4$''',                                      # a feature flag key, not a secret
 ]
