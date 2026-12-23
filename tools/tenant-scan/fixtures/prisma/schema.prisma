@@ -1,0 +1,16 @@
+model Booking {
+  id             String @id
+  organizationId String @map("organization_id")
+  status         String
+  @@map("bookings")
+}
+model Visit {
+  id        String @id
+  tenantId  String
+  bookingId String
+  @@map("visits")
+}
+model Country {
+  id   String @id
+  name String
+}
