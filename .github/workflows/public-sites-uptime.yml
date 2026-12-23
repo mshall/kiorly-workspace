@@ -5,10 +5,14 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: public-sites-uptime
+  cancel-in-progress: false   # a running probe finishes; the next tick waits instead of stacking
 jobs:
   check:
     if: vars.PUBLIC_SITES_LIVE == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 10   # a hung probe must not hold one of the 20 account job slots (a tick every 15 min)
     steps:
       - uses: actions/checkout@v7
       - run: bash infra/tofu/envs/public-sites/monitor.sh
