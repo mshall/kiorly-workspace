@@ -135,6 +135,11 @@ variable "github_repos" {
   default     = []
   description = "owner/name of the product repos allowed to deploy this environment through GitHub OIDC (AWS)."
 }
+variable "extra_oidc_subjects" {
+  type        = list(string)
+  default     = []
+  description = "Additional OIDC subject patterns (full token sub values) allowed to assume the CI role, appended after the per-repo environment subjects. Mirrors grants already live (e.g. a repo that deploys from ref main)."
+}
 variable "create_github_oidc_provider" {
   type    = bool
   default = false
