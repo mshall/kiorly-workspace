@@ -67,6 +67,17 @@ jobs:
           docs-only: "true"
       - name: both rejections really failed
         run: test "${{ steps.rej1.outcome }}" = failure && test "${{ steps.rej2.outcome }}" = failure
+      - name: every composite action manifest parses (a manifest GitHub cannot load breaks every caller pinned to that SHA)
+        run: |
+          python3 - <<'PY'
+          import glob, yaml
+          files = sorted(glob.glob(".github/actions/*/action.yml"))
+          assert files, "no action manifests found"
+          for f in files:
+              d = yaml.safe_load(open(f))
+              assert isinstance(d, dict) and "runs" in d, f
+          print(f"{len(files)} manifests parse")
+          PY
       - name: naming gate passes on the workspace library paths only (script self-check)
         run: |
           set -euo pipefail
