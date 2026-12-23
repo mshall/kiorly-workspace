@@ -93,6 +93,13 @@ test('positive edge cases: private by decision, shard threshold, tag release, se
   assert.equal(st(run(null, { evidence: { prMedianWallMin: 10.5 }, budgetMin: 10 }), 'CB-22').status, 'PASS'); // within 10% / +1 min
 });
 
+test('in-repo equivalents: inline gitleaks job passes CB-08 but is a CB-13 duplicate; in-repo naming job passes CB-11', () => {
+  const r = run((f) => ci(f, (t) => t.replace(/ {2}gitleaks:\n {4}uses: .*\n/, '  secrets:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - run: curl -sSL https://example.invalid/gitleaks.tgz | tar xz\n').replace('test, guards, gitleaks,', 'test, guards, secrets,')
+    .replace('      - uses: mshall/kiorly-workspace/.github/actions/naming-gate@' + SHA + '\n', '      - run: npm run naming:check\n')));
+  assert.equal(st(r, 'CB-08').status, 'PASS'); assert.equal(st(r, 'CB-13').status, 'FAIL'); assert.equal(st(r, 'CB-11').status, 'PASS');
+  assert.match(st(r, 'CB-11').detail, /in-repo naming/);
+});
+
 test('duplicate-SHA evidence fails CB-17 even when triggers are filtered', () => {
   assert.equal(st(run(null, { evidence: { duplicateShaRate: 0.2 } }), 'CB-17').status, 'FAIL');
 });

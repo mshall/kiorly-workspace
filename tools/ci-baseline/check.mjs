@@ -165,7 +165,7 @@ export function checkRepo({ files, tree = [], repo = '(repo)', visibility = 'PUB
   }
   // CB-08
   if (!out['CB-08']) {
-    const scan = wfs.filter((w) => w.isCI || w.trig('push')).some((w) => /kiorly-gitleaks\.yml@|gitleaks\/gitleaks-action|\.\/\.github\/workflows\/kiorly-gitleaks\.yml/.test(w.raw));
+    const scan = wfs.filter((w) => w.isCI || w.trig('push')).some((w) => /gitleaks/i.test(w.raw) && !(w.trig('schedule') && !w.isCI && !w.trig('push'))); // library workflow or an in-repo job (the latter also fails CB-13)
     const cfg = '.gitleaks.toml' in files || tree.includes('.gitleaks.toml');
     out['CB-08'] = scan && cfg ? res('PASS', 'gitleaks on PR + .gitleaks.toml') : res('FAIL', `${scan ? '' : 'no gitleaks job in a PR workflow; '}${cfg ? '' : 'no .gitleaks.toml'}`.trim());
   }
@@ -181,9 +181,10 @@ export function checkRepo({ files, tree = [], repo = '(repo)', visibility = 'PUB
   }
   // CB-11
   if (!out['CB-11']) {
-    const g = /actions\/naming-gate/.test(ciText) || /\.\/\.github\/actions\/naming-gate/.test(ciText);
+    const lib = /actions\/naming-gate/.test(ciText) || /\.\/\.github\/actions\/naming-gate/.test(ciText);
+    const own = ci.some((w) => Object.keys(w.jobs).some((k) => /naming/i.test(k)) || /naming[-_ ]?(gate|check|guard)|check-naming|npm run [\w:-]*naming/i.test(w.raw)); // in-repo equivalent
     const c = '.kiorly-naming-ceiling.json' in files || tree.includes('.kiorly-naming-ceiling.json');
-    out['CB-11'] = g && c ? res('PASS', 'naming-gate + ceiling file') : res('FAIL', `${g ? '' : 'no naming-gate in PR CI; '}${c ? '' : 'no .kiorly-naming-ceiling.json'}`.trim());
+    out['CB-11'] = lib && c ? res('PASS', 'naming-gate + ceiling file') : own && !lib ? res('PASS', 'in-repo naming check (move to the library naming-gate when touched)') : res('FAIL', `${lib ? '' : 'no naming-gate or naming check in PR CI; '}${c ? '' : 'no .kiorly-naming-ceiling.json'}`.trim());
   }
   // CB-12
   if (!out['CB-12']) {
