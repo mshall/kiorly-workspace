@@ -1,0 +1,26 @@
+# Self-test for the PRM v1 checker (tools/prm). Runs only when it changes. Standard runner, no secrets, no network.
+name: prm-selftest
+
+on:
+  pull_request:
+    paths:
+      - "tools/prm/**"
+      - ".github/workflows/prm-selftest.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prm-selftest-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: unit tests (manifest rules, uniqueness, additive-only gate, negative fixtures)
+        run: node --test tools/prm/test/*.test.mjs
+      - name: synthetic kx-synth fixture validates
+        run: node tools/prm/bin/prm-validate.mjs --registry tools/prm/fixtures/registry
