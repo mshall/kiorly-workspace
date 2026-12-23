@@ -63,7 +63,7 @@ data "aws_iam_policy_document" "ci_assume" {
     condition {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = [for r in var.github_repos : "repo:${r}:environment:${var.env}"] # only jobs bound to the GitHub Environment of this env (reviewers gate pilot and prod)
+      values   = concat([for r in var.github_repos : "repo:${r}:environment:${var.env}"], var.extra_oidc_subjects) # only jobs bound to the GitHub Environment of this env (reviewers gate pilot and prod)
     }
   }
 }
