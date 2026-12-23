@@ -1,0 +1,313 @@
+{
+  "_doc": "Fitness-function registry (AH-E2). Schema and rule kinds: README.md. Validate: node tools/fitness/validate.mjs. Baselines carry an evidence label or null plus reason. Mode shadow never fails CI; enforce only with a measured baseline.",
+  "functions": [
+    {
+      "id": "F-01",
+      "name": "Unauthorized circular dependency count",
+      "rule": {
+        "kind": "no-cycle",
+        "text": "Module or package graph has no cycle outside the committed baseline; baseline only shrinks."
+      },
+      "dataSource": [
+        {
+          "repo": "kiorly-backend-components",
+          "path": "tools/ (Tarjan script, W16 section 4.2)",
+          "status": "NEW"
+        },
+        {
+          "repo": "kiorly-marketplace",
+          "path": "apps/api/scripts/lint-boundaries.mjs",
+          "status": "EXISTS"
+        }
+      ],
+      "baseline": {
+        "value": 21,
+        "label": "CITED",
+        "unit": "modules in the @kiorly/platform runtime cycle (AH-B5); marketplace boundary baseline is empty (CODE-READ)"
+      },
+      "negativeFixture": "fixtures/F-01",
+      "runner": {
+        "repo": "kiorly-backend-components",
+        "job": "package-guards"
+      },
+      "mode": "shadow",
+      "owner": "unassigned (propose at enforce time)"
+    },
+    {
+      "id": "F-02",
+      "name": "Cross-service DB access",
+      "rule": {
+        "kind": "set-equal",
+        "text": "Foreign-owned model writes found in code equal the declared exceptions in DATA_OWNERSHIP.json (no undeclared write, no stale row)."
+      },
+      "dataSource": [
+        {
+          "repo": "kiorly-provider-services",
+          "path": "scripts/data-ownership-check.mjs",
+          "status": "EXISTS"
+        },
+        {
+          "repo": "kiorly-provider-services",
+          "path": "docs/DATA_OWNERSHIP.json",
+          "status": "EXISTS"
+        },
+        {
+          "repo": "kiorly-marketplace",
+          "path": "apps/api/boundaries/data-split-access.json",
+          "status": "EXTEND"
+        }
+      ],
+      "baseline": {
+        "value": 4,
+        "label": "CODE-READ",
+        "unit": "declared foreign-write exceptions (provider)"
+      },
+      "negativeFixture": "fixtures/F-02",
+      "runner": {
+        "repo": "kiorly-provider-services",
+        "job": "lint"
+      },
+      "mode": "enforce",
+      "owner": "unassigned (propose at enforce time)"
+    },
+    {
+      "id": "F-03",
+      "name": "Deep-import ratchet",
+      "rule": {
+        "kind": "ratchet-max",
+        "text": "Count of non-public @kiorly/platform deep imports per consumer may not exceed the committed baseline."
+      },
+      "dataSource": [
+        {
+          "repo": "kiorly-marketplace",
+          "path": "import-map.json (W16 section 5 step 1) or git grep",
+          "status": "NEW"
+        },
+        {
+          "repo": "kiorly-provider-services",
+          "path": "import-map.json or git grep",
+          "status": "NEW"
+        }
+      ],
+      "baseline": {
+        "value": {
+          "marketplace": 1925,
+          "provider": 799
+        },
+        "label": "CITED",
+        "unit": "imports; 320 distinct subpaths (AH-B5)"
+      },
+      "negativeFixture": "fixtures/F-03",
+      "runner": {
+        "repo": "kiorly-marketplace",
+        "job": "lint"
+      },
+      "mode": "shadow",
+      "owner": "unassigned (propose at enforce time)"
+    },
+    {
+      "id": "F-04",
+      "name": "Shared-package size budget",
+      "rule": {
+        "kind": "size-growth",
+        "text": "Packed tarball growth over the recorded budget may not exceed 10 percent.",
+        "params": {
+          "maxGrowthPct": 10
+        }
+      },
+      "dataSource": [
+        {
+          "repo": "kiorly-backend-components",
+          "path": "tools/boot-proof.mjs + size-budget.json (W16 section 6)",
+          "status": "EXTEND"
+        }
+      ],
+      "baseline": {
+        "value": null,
+        "reason": "total tarball size not measured; only dist/test-kit 88 KB is known (AH-B5)"
+      },
+      "negativeFixture": "fixtures/F-04",
+      "runner": {
+        "repo": "kiorly-backend-components",
+        "job": "pack-and-boot-proof"
+      },
+      "mode": "shadow",
+      "owner": "unassigned (propose at enforce time)"
+    },
+    {
+      "id": "F-05",
+      "name": "Synchronized-release detector",
+      "rule": {
+        "kind": "allowed-values",
+        "text": "Every consumer pins a shared artifact version inside the declared compatible range."
+      },
+      "dataSource": [
+        {
+          "repo": "kiorly-backend-components",
+          "path": "consumers.json + tools/consumer-guard.mjs",
+          "status": "EXISTS"
+        },
+        {
+          "repo": "kiorly-workspace",
+          "path": "tools/fitness (pin-skew reader)",
+          "status": "NEW"
+        }
+      ],
+      "baseline": {
+        "value": null,
+        "reason": "forced-bump count not derivable: no release tags exist (AH-D2); three pin outliers known"
+      },
+      "negativeFixture": "fixtures/F-05",
+      "runner": {
+        "repo": "kiorly-workspace",
+        "job": "daily review (scheduled)"
+      },
+      "mode": "shadow",
+      "owner": "unassigned (propose at enforce time)"
+    },
+    {
+      "id": "F-06",
+      "name": "Route ownership equality",
+      "rule": {
+        "kind": "set-equal",
+        "text": "Routes in the generated service route map equal the owning service OpenAPI route set."
+      },
+      "dataSource": [
+        {
+          "repo": "kiorly-marketplace",
+          "path": "apps/api/boundaries/service-route-map.json",
+          "status": "EXISTS"
+        },
+        {
+          "repo": "kiorly-provider-services",
+          "path": "openapi/kiorly-provider.v1.openapi.json",
+          "status": "EXISTS"
+        }
+      ],
+      "baseline": {
+        "value": 1923,
+        "label": "CODE-READ",
+        "unit": "routes in the map (1128 marketplace, 795 shared, 0 provider, 80 provider rules); re-measure at shadow start"
+      },
+      "negativeFixture": "fixtures/F-06",
+      "runner": {
+        "repo": "kiorly-marketplace",
+        "job": "unit (W27 test)"
+      },
+      "mode": "shadow",
+      "owner": "unassigned (propose at enforce time)"
+    },
+    {
+      "id": "F-07",
+      "name": "Flag-class default policy",
+      "rule": {
+        "kind": "default-policy",
+        "text": "Each flag default equals the policy for its class; unknown class fails.",
+        "params": {
+          "policy": {
+            "product": true,
+            "security": false,
+            "readiness": false,
+            "launch-locked": false
+          }
+        }
+      },
+      "dataSource": [
+        {
+          "repo": "kiorly-marketplace",
+          "path": "tools/flag-inventory/generate.mjs",
+          "status": "EXISTS"
+        },
+        {
+          "repo": "kiorly-workspace",
+          "path": "scripts/flags/inventory.mjs",
+          "status": "EXISTS"
+        }
+      ],
+      "baseline": {
+        "value": null,
+        "reason": "inventory generator needs Node 22.18 and was not run; baseline produced at shadow start"
+      },
+      "negativeFixture": "fixtures/F-07",
+      "runner": {
+        "repo": "kiorly-marketplace",
+        "job": "lint (flag-inventory step)"
+      },
+      "mode": "shadow",
+      "owner": "unassigned (propose at enforce time)"
+    },
+    {
+      "id": "F-08",
+      "name": "No-old-brand names",
+      "rule": {
+        "kind": "forbidden-pattern",
+        "text": "No tracked path or content contains the retired brand word (any case, escaped forms).",
+        "params": {
+          "pattern": "kiore(x|\\\\u0078|\\\\x78)"
+        }
+      },
+      "dataSource": [
+        {
+          "repo": "kiorly-provider-services",
+          "path": "scripts/tree-gate.mjs",
+          "status": "EXISTS"
+        },
+        {
+          "repo": "kiorly-backend-components",
+          "path": "tools/tree-gate.mjs",
+          "status": "EXISTS"
+        },
+        {
+          "repo": "kiorly-marketplace",
+          "path": "scripts/naming-gate.mjs",
+          "status": "EXISTS"
+        }
+      ],
+      "baseline": {
+        "value": 0,
+        "label": "CODE-READ",
+        "unit": "occurrences in provider and backend-components (zero exceptions by rule); marketplace still has an allowlist"
+      },
+      "negativeFixture": "fixtures/F-08",
+      "runner": {
+        "repo": "kiorly-provider-services",
+        "job": "lint"
+      },
+      "mode": "enforce",
+      "owner": "unassigned (propose at enforce time)"
+    },
+    {
+      "id": "F-09",
+      "name": "Tenant and region claim presence",
+      "rule": {
+        "kind": "required-field",
+        "text": "Every signed port envelope declares tenantId and region claims.",
+        "params": {
+          "fields": [
+            "tenantId",
+            "region"
+          ]
+        }
+      },
+      "dataSource": [
+        {
+          "repo": "kiorly-backend-components",
+          "path": "signed port client/server modules (scan, after W15)",
+          "status": "NEW"
+        }
+      ],
+      "baseline": {
+        "value": 0,
+        "label": "CITED",
+        "unit": "percent of ports carrying tenant/region claims (AH-C6: none)"
+      },
+      "negativeFixture": "fixtures/F-09",
+      "runner": {
+        "repo": "kiorly-backend-components",
+        "job": "unit"
+      },
+      "mode": "shadow",
+      "owner": "unassigned (propose at enforce time)"
+    }
+  ]
+}
