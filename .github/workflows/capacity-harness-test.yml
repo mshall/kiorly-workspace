@@ -5,9 +5,6 @@ on:
   push:
     branches: [main]
     paths: ['tools/capacity/**', '.github/workflows/capacity-harness-test.yml']
-concurrency:
-  group: capacity-harness-test-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 concurrency:
