@@ -1,0 +1,14 @@
+{
+  "flags": [
+    {
+      "key": "x.on",
+      "class": "product",
+      "default": true
+    },
+    {
+      "key": "sec.mfa",
+      "class": "security",
+      "default": false
+    }
+  ]
+}

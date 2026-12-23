@@ -1,0 +1,54 @@
+# Self-test for the reusable security scan (kiorly-security-scan.yml). Runs only when it changes.
+# Static, no network, no secrets: asserts the reusable workflow is still callable and that every blocking gate is intact,
+# so a refactor cannot silently weaken the scan in the repos that call it (AH-V11a).
+name: security-scan-selftest
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/kiorly-security-scan.yml"
+      - ".github/workflows/security-scan-selftest.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-scan-selftest-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: reusable scan keeps its trigger, jobs and blocking gates
+        run: |
+          set -euo pipefail
+          f=.github/workflows/kiorly-security-scan.yml
+          need() { grep -Eq -- "$1" "$f" || { echo "::error file=$f::missing gate: $2"; exit 1; }; }
+          need '^  workflow_call:' 'workflow_call trigger'
+          need '^  gitleaks:' 'gitleaks job'
+          need '^  semgrep:' 'semgrep job'
+          need '^  npm-audit:' 'npm-audit job'
+          need '^  gitleaks-next:' 'report-only gitleaks preview job'
+          need 'fetch-depth: 0' 'full-history gitleaks checkout'
+          need 'gitleaks:v8\.21\.2' 'pinned blocking gitleaks'
+          need -- '--exit-code 1' 'gitleaks fails on findings'
+          need -- '--redact' 'gitleaks redaction'
+          need -- '--error --sarif' 'semgrep fails on findings'
+          need -- '--audit-level=high' 'npm audit high threshold'
+          need 'exit \$status' 'npm audit status is propagated'
+          # only the preview job may be non-blocking
+          test "$(grep -Ec '^[[:space:]]+continue-on-error:' "$f")" = "1" || { echo "::error file=$f::continue-on-error is allowed only on the report-only preview"; exit 1; }
+          python3 - <<'PY'
+          import re
+          t = open(".github/workflows/kiorly-security-scan.yml").read()
+          m = re.search(r"  gitleaks-next:\n(.*?)\n  semgrep:", t, re.S)
+          assert m and "continue-on-error: true" in m.group(1), "continue-on-error must sit on gitleaks-next"
+          PY
+      - name: this repo's own caller uses the reusable workflow
+        run: |
+          grep -qF 'uses: ./.github/workflows/kiorly-security-scan.yml' .github/workflows/security-scan.yml

@@ -1,0 +1,9 @@
+{
+  "a": [
+    "POST /pay/intents",
+    "GET /me"
+  ],
+  "b": [
+    "GET /me"
+  ]
+}
