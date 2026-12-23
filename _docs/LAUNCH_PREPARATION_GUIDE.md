@@ -372,7 +372,7 @@ Older documents (as-built records, repository `NEEDS_HUMAN.md`, test pages, KX v
 
 ## 12. Security (added 24 Nov 2026 after the internal penetration test)
 
-Source: `security/PENTEST_2026-11_REPORT.md` (findings, fixes, residual risk, honest gaps). Owner letters as above (F founder, C counsel, A AWS/org admin, D dev team, V vendor). Everything here is operator action or a human decision; the code fixes are already in.
+Source: `security/PENTEST_2026-11_REPORT.md (internal, not in repo)` (findings, fixes, residual risk, honest gaps). Owner letters as above (F founder, C counsel, A AWS/org admin, D dev team, V vendor). Everything here is operator action or a human decision; the code fixes are already in.
 
 | # | Item | Owner | Notes |
 |---|---|---|---|

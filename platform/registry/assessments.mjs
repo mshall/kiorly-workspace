@@ -85,7 +85,7 @@ export const A = {
   88: ["PA", "PC", "apps/api/src/channel-config/", null, "enterprise sign-on and residency options not qualified"],
   89: ["PA", "P", "apps/api/src/growth/integrations/", "apps/api/test/growth-integrations.int.spec.ts", null],
   90: ["PA", "L", "apps/api/src/modules/analyzers/device-registry.service.ts", "apps/api/test/gateway-hardening.e2e.test.ts", "laboratory devices only"],
-  91: ["PA", "PCW", "platform/qualification/security/", "e2e/test/30-security.e2e.ts", "see SECURITY_QUALIFICATION_REPORT.md: areas not run"],
+  91: ["PA", "PCW", "platform/qualification/security/", "e2e/test/30-security.e2e.ts", "see internal security qualification report (private evidence PE-03, not in repo): areas not run"],
   92: ["PA", "W", "platform/qualification/clinical-hazards.v1.json", null, "hazard register not clinically signed"],
   93: ["PA", "P", "apps/api/src/ai-gateway/", null, "budget behaviour under load not tested"],
   94: ["IU", "PCYLRD", "outbox and idempotency in each product", "apps/api/src/messaging/kx05-outbox.integration.test.ts", null],

@@ -13,8 +13,8 @@
   (`main`, 17 Dec 2026 snapshot). Other sibling checkout folders were **not** opened.
 - Documents inspected (non-exhaustive): `_docs/v6-acceptance/BE06_TEST_PILOT_ISOLATION_REVIEW_2026-12-16.md`,
   `_docs/v6-acceptance/E_DRIVER_READINESS_2026-12-16.md`, `_docs/v6-acceptance/CLOSURE_REGISTER_V6.md`,
-  `_docs/security/PENTEST_2026-11_REPORT.md`, `_docs/security/OLD_DEMO_TOTP_SECRETS.md`,
-  `_docs/final-closure-2026-12-09/SECURITY_QUALIFICATION_REPORT.md`, `_docs/v5-closure/OPS_EVIDENCE.md`,
+  `_docs/security/PENTEST_2026-11_REPORT.md (internal, not in repo)`, `_docs/security/OLD_DEMO_TOTP_SECRETS.md (internal, not in repo)`,
+  `_docs/final-closure-2026-12-09/SECURITY_QUALIFICATION_REPORT.md (internal, not in repo)`, `_docs/v5-closure/OPS_EVIDENCE.md`,
   `_docs/enterprise-product-completion/27_BACKUP_AND_RESTORE_REPORT.md`,
   `_docs/payments/PAY_DR_DRILL_2026-12-04.md`, `_docs/phase0/GATE_F_KXTEST_EVIDENCE.md`,
   `_docs/depth-master/E_INTEGRITY_AND_RELIABILITY.md`, `_docs/depth-master/decisions/D-super-admin-separation.md`,
@@ -128,7 +128,7 @@ the product owner adjudicate KX-PT-L6. Owners: security/privacy lead + product o
 - Open: KX-PT-L6 role matrix not adjudicated; unscoped `super_admin` until the D-super-admin target
   is approved and built; KX-PT-L4 credentials in tenant SQL export; `TRUSTED_PROXY_HOPS=2`
   operator action (PENTEST §5.1); WAF rules are intent only; independent qualification
-  `_docs/final-closure-2026-12-09/SECURITY_QUALIFICATION_REPORT.md` records D-QUAL-02 High
+  `_docs/final-closure-2026-12-09/SECURITY_QUALIFICATION_REPORT.md (internal, not in repo)` records D-QUAL-02 High
   (platform boots in production with published default partner webhook/client secrets —
   reproduced; deployed env values UNVERIFIED), D-QUAL-03/04/05 low open, and "Not yet done:
   tenant, branch, object and function authorisation; session, MFA/step-up; ... audit integrity".
@@ -246,7 +246,7 @@ the product owner adjudicate KX-PT-L6. Owners: security/privacy lead + product o
   `infra` KMS exists only for database encryption. Retention of public keys 10 years per floor.
 - Secrets: by reference only (`/{product}/{env}/{purpose}`), Secrets Manager; pentest found no cloud
   key; expired local-issuer JWTs in `platform/ops/results/api-load-*.json` (D-QUAL-04 low);
-  `_docs/security/OLD_DEMO_TOTP_SECRETS.md` records the 27 Nov 2026 old demo TOTP secrets incident
+  `_docs/security/OLD_DEMO_TOTP_SECRETS.md (internal, not in repo)` records the 27 Nov 2026 old demo TOTP secrets incident
   (removed from trees; history of workspace/account/platform rewritten with founder approval; not
   valid on kx-test).
 - Missing / unverified: no customer-managed CMK or documented rotation for Clinic RDS/S3/field
@@ -385,7 +385,7 @@ the product owner adjudicate KX-PT-L6. Owners: security/privacy lead + product o
   - `_docs/depth-master/E_INTEGRITY_AND_RELIABILITY.md` §4 — short integrity incident procedures
     (restore from backup into a new DB, compare row counts/hashes, second-person sign-off; legacy
     name incident; owner roles); "Recovery objectives: not yet approved".
-- Real incident record: `_docs/security/OLD_DEMO_TOTP_SECRETS.md` (27 Nov 2026 old demo TOTP
+- Real incident record: `_docs/security/OLD_DEMO_TOTP_SECRETS.md (internal, not in repo)` (27 Nov 2026 old demo TOTP
   secrets; removed from trees, repos' histories rewritten with founder approval, not valid on
   kx-test, mirror backups kept). This is remediation evidence, not a tabletop/drill.
 - Missing: no incident tabletop/drill recorded anywhere (`PAY_PCI_READINESS.md:70` lists one
@@ -576,9 +576,9 @@ are from the vocabulary; "n/a (standing)" marks prohibitions that are continuous
 ## 8. Evidence index (paths cited)
 
 Workspace (this worktree):
-- `_docs/security/PENTEST_2026-11_REPORT.md` (24 Nov 2026 internal white-box; findings table; §5 operator actions; §7 honest gaps; §8 addendum)
-- `_docs/final-closure-2026-12-09/SECURITY_QUALIFICATION_REPORT.md` (9 Dec scans; D-QUAL-02 open; not-yet-done list)
-- `_docs/security/OLD_DEMO_TOTP_SECRETS.md` (27 Nov incident remediation)
+- `_docs/security/PENTEST_2026-11_REPORT.md (internal, not in repo)` (24 Nov 2026 internal white-box; findings table; §5 operator actions; §7 honest gaps; §8 addendum)
+- `_docs/final-closure-2026-12-09/SECURITY_QUALIFICATION_REPORT.md (internal, not in repo)` (9 Dec scans; D-QUAL-02 open; not-yet-done list)
+- `_docs/security/OLD_DEMO_TOTP_SECRETS.md (internal, not in repo)` (27 Nov incident remediation)
 - `_docs/v6-acceptance/CLOSURE_REGISTER_V6.md` (S10:170; E13:192; E14:193; X04:203; X08:207; T10:443)
 - `_docs/v6-acceptance/BE06_TEST_PILOT_ISOLATION_REVIEW_2026-12-16.md` (no isolated TEST Clinic; kx-test holds real org)
 - `_docs/v6-acceptance/E_DRIVER_READINESS_2026-12-16.md` (hosted harness limits; 24-authorization-isolation API-level; no hosted revocation driver)

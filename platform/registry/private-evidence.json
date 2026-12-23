@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "note": "Internal documents moved out of the repository. Content is held privately; only id, former path and sha256 are recorded here.",
+  "entries": [
+    {
+      "id": "PE-01",
+      "path": "_docs/control-center/R10_FINDINGS_REGISTER_2026-12-15.md",
+      "location": "private-findings",
+      "sha256": "9935ae416b16bca8f4048cd54ddc340061ff377360b9b57ea44622c497d519e3"
+    },
+    {
+      "id": "PE-02",
+      "path": "_docs/control-center/R11_FINDINGS_REGISTER_2026-12-15.md",
+      "location": "private-findings",
+      "sha256": "4f9a6294e79421d140d524b44444602a1ca61e2ed3f2b538880e5aafcffb71da"
+    },
+    {
+      "id": "PE-03",
+      "path": "_docs/final-closure-2026-12-09/SECURITY_QUALIFICATION_REPORT.md",
+      "location": "private-findings",
+      "sha256": "ba4a43204712334388bbe8c7f3b42df3daca946db776225bae290f26d07b6d92"
+    },
+    {
+      "id": "PE-04",
+      "path": "_docs/payments/PAY_SCAN_FINDINGS_2026-12-05.md",
+      "location": "private-findings",
+      "sha256": "9a09c95e022815b9dcae672cd1dcaec9fa0116d1c8bac81a3da809bee2991dce"
+    },
+    {
+      "id": "PE-05",
+      "path": "_docs/security/OLD_DEMO_TOTP_SECRETS.md",
+      "location": "private-findings",
+      "sha256": "6ccab5a98f8c21388622835470a19bf912db7cfd5df2992a7f0a21181b5dc5c3"
+    },
+    {
+      "id": "PE-06",
+      "path": "_docs/security/PENTEST_2026-11_REPORT.md",
+      "location": "private-findings",
+      "sha256": "160855578de493ad988ad350db66f7173c7c7ec150cb0feedf42720e0d776ce4"
+    },
+    {
+      "id": "PE-07",
+      "path": "_docs/surgical-care-2026-12-08/SURGICAL_SECURITY_AND_PRIVACY_REPORT.md",
+      "location": "private-findings",
+      "sha256": "571f33e47862d875fd33cc30e1e5d8bf1000d18007193b7b926df12f8ad89afe"
+    },
+    {
+      "id": "PE-08",
+      "path": "_docs/v51/AUTOMATION_SECURITY_AND_PRIVACY_RESULTS.json",
+      "location": "private-findings",
+      "sha256": "69fdb6201fce7c13595e8316bc437f2f2606de29a5f7a606ac638a48b8a4355f"
+    },
+    {
+      "id": "PE-09",
+      "path": "_docs/v51/AUTOMATION_TEMPLATE_SECURITY_REPORT.md",
+      "location": "private-findings",
+      "sha256": "70aa5f6fbc74d985fd4c60b28a451f22a484465fbe30afc9f16944a83a8bad57"
+    },
+    {
+      "id": "PE-10",
+      "path": "_docs/v51/MULTI_AGENT_SECURITY_EVALUATION.json",
+      "location": "private-findings",
+      "sha256": "0cc16ad7875a4192d559eda49bf22fa7f886b58263da0785d0b56f188f3b80e2"
+    }
+  ]
+}
