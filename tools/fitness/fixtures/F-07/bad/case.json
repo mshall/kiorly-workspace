@@ -1,0 +1,14 @@
+{
+  "flags": [
+    {
+      "key": "x.on",
+      "class": "product",
+      "default": false
+    },
+    {
+      "key": "y",
+      "class": "mystery",
+      "default": true
+    }
+  ]
+}

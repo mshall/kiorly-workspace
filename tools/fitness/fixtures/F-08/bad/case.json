@@ -1,0 +1,5 @@
+{
+  "files": {
+    "src/a.ts": "const n = \"kior\u0065x\";"
+  }
+}

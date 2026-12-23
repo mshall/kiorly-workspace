@@ -1,0 +1,8 @@
+{
+  "items": [
+    {
+      "id": "booking.statusByReference",
+      "tenantId": "t"
+    }
+  ]
+}
