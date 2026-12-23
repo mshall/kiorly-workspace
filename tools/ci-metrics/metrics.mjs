@@ -111,3 +111,16 @@ export function appendRow(existingText, row) {
   }
   return { text: lines.concat(JSON.stringify(row)).join('\n') + '\n', added: true };
 }
+
+/** Midpoint split of [fromMs, toMs]; null when the range is too small (< 1 minute) to split. */
+export function splitRange(fromMs, toMs) {
+  if (toMs - fromMs < 60000) return null;
+  const mid = Math.floor((fromMs + toMs) / 2);
+  return [[fromMs, mid], [mid + 1, toMs]];
+}
+
+/** Dedupe runs by id (range slices overlap by design at boundaries). */
+export function dedupeById(runs) {
+  const seen = new Set();
+  return runs.filter((r) => (seen.has(r.id) ? false : seen.add(r.id)));
+}

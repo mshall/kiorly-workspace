@@ -4,7 +4,7 @@
 //   node collect.mjs [--config repos.json] [--days 7] [--repo owner/name]... [--append out.jsonl] [--date YYYY-MM-DD] [--no-jobs] [--max-job-runs 300]
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { summarize, dailyRow, appendRow } from './metrics.mjs';
+import { summarize, dailyRow, appendRow, splitRange, dedupeById } from './metrics.mjs';
 
 const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : d; };
@@ -23,12 +23,20 @@ async function api(path, tok) {
   return res.json();
 }
 
-async function runsFor(repo, sinceIso, tok) {
-  const runs = [];
-  for (let page = 1; page <= 30; page++) {
-    const d = await api(`/repos/${repo}/actions/runs?created=%3E%3D${sinceIso}&per_page=100&page=${page}`, tok);
-    runs.push(...d.workflow_runs);
-    if (d.workflow_runs.length < 100) break;
+// GitHub caps one filtered listing at 1000 runs (newest first), so a busy repo would silently lose its
+// oldest runs. When total_count > 1000 the time range is split in halves until every slice fits.
+async function runsFor(repo, fromMs, toMs, tok, state) {
+  const iso = (ms) => new Date(ms).toISOString().replace(/\.\d+Z$/, 'Z');
+  const q = `created=${encodeURIComponent(`${iso(fromMs)}..${iso(toMs)}`)}`;
+  const first = await api(`/repos/${repo}/actions/runs?${q}&per_page=100&page=1`, tok);
+  if (first.total_count > 1000) {
+    const halves = splitRange(fromMs, toMs);
+    if (halves) return [...(await runsFor(repo, ...halves[0], tok, state)), ...(await runsFor(repo, ...halves[1], tok, state))];
+    state.truncated = true;
+  }
+  const runs = [...first.workflow_runs];
+  for (let page = 2; page <= 10 && runs.length < first.total_count; page++) {
+    runs.push(...(await api(`/repos/${repo}/actions/runs?${q}&per_page=100&page=${page}`, tok)).workflow_runs);
   }
   return runs;
 }
@@ -38,13 +46,15 @@ async function main() {
   const repos = multi('repo').length ? multi('repo') : cfg.repos;
   const days = Number(opt('days', cfg.windowDays ?? 7));
   const date = opt('date', new Date().toISOString().slice(0, 10));
-  const since = new Date(Date.parse(`${date}T23:59:59Z`) - days * 86400000).toISOString().slice(0, 10);
+  const toMs = Date.parse(`${date}T23:59:59Z`);
+  const fromMs = toMs - days * 86400000;
   const tok = token();
   const out = opt('append');
   for (const repo of repos) {
     try {
       if (!tok) throw new Error('no token (set GITHUB_TOKEN)');
-      const runs = await runsFor(repo, since, tok);
+      const state = { truncated: false };
+      const runs = dedupeById(await runsFor(repo, fromMs, toMs, tok, state));
       const jobsByRun = new Map();
       if (!args.includes('--no-jobs')) {
         const cap = Number(opt('max-job-runs', 300));
@@ -53,7 +63,7 @@ async function main() {
         }
       }
       const wfs = summarize(runs, jobsByRun, { defaultBranch: cfg.defaultBranch ?? 'main' });
-      for (const w of wfs) console.log(JSON.stringify({ date, repo, window_days: days, ...w }));
+      for (const w of wfs) console.log(JSON.stringify({ date, repo, window_days: days, ...w, ...(state.truncated ? { truncated: true } : {}) }));
       if (out) {
         const prev = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : '';
         const { text, added } = appendRow(prev, dailyRow(repo, date, days, wfs));
