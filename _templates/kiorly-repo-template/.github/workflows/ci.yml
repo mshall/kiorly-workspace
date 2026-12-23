@@ -1,5 +1,6 @@
-# Standard Kiorly CI (fast pipeline). Check names: `changes`, `test`, `ci-required` (the aggregate; it is the required check, same name as every other Kiorly repo; scripts/branch-protection/apply.sh defaults to it).
-# KIORLY_CI_SHA is replaced by bootstrap.sh with a pinned commit of mshall/kiorly-workspace.
+# Standard Kiorly CI (fast pipeline), mandatory baseline CB-01..CB-23 (ci-template/BASELINE.md in mshall/kiorly-workspace).
+# Check names: `changes`, `test`, `ci-required` (the aggregate; it is the required check, same name as every other Kiorly repo).
+# KIORLY_CI_SHA is replaced by bootstrap.sh with a pinned commit of mshall/kiorly-workspace. Move the pin with one PR that changes every occurrence.
 name: ci
 
 on:
@@ -10,7 +11,7 @@ on:
 permissions:
   contents: read
 
-# Superseded PR runs are cancelled. In-flight main runs are never cancelled (deploys can hang off them).
+# Superseded PR runs are cancelled (same PR only). In-flight main runs are never cancelled (deploys can hang off them).
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -23,10 +24,11 @@ jobs:
       code: ${{ steps.c.outputs.code }}
     steps:
       - uses: actions/checkout@v7
-        with: { fetch-depth: 1 }
+        with: { fetch-depth: 1, persist-credentials: false }
       - id: c
         uses: mshall/kiorly-workspace/.github/actions/changes@KIORLY_CI_SHA
 
+  # Cheap checks first, one cached setup, build once. When this job passes about 8 minutes, split it (matrix shards or separate jobs) before adding more.
   test:
     needs: changes
     if: needs.changes.outputs.code == 'true'
@@ -34,6 +36,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: mshall/kiorly-workspace/.github/actions/naming-gate@KIORLY_CI_SHA
+      - uses: mshall/kiorly-workspace/.github/actions/flags-default-enabled@KIORLY_CI_SHA
       - uses: mshall/kiorly-workspace/.github/actions/setup-node-cached@KIORLY_CI_SHA
         with:
           node-version-file: .nvmrc
@@ -41,16 +46,45 @@ jobs:
       - run: npm run typecheck --if-present
       - run: npm test --if-present
       - run: npm run build --if-present
-      - uses: mshall/kiorly-workspace/.github/actions/naming-gate@KIORLY_CI_SHA
-      - uses: mshall/kiorly-workspace/.github/actions/flags-default-enabled@KIORLY_CI_SHA
+
+  # No-copies ratchet (caps in .dup-watch.baseline.json) and the CI baseline itself: a repo cannot drift from the baseline unnoticed.
+  guards:
+    needs: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: mshall/kiorly-workspace/.github/actions/dup-watch@KIORLY_CI_SHA
+        with:
+          name: ${{ github.event.repository.name }}
+      - uses: mshall/kiorly-workspace/.github/actions/ci-baseline@KIORLY_CI_SHA
+        with:
+          mode: enforce
 
   gitleaks:
     uses: mshall/kiorly-workspace/.github/workflows/kiorly-gitleaks.yml@KIORLY_CI_SHA
 
+  # Pull requests only (it compares base and head). On push the job still succeeds: every step is conditional.
+  dependency-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - if: github.event_name == 'pull_request'
+        uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@v5
+        with:
+          fail-on-severity: high
+
   # Always runs; this is the required check. Passes when everything passed, or when the change was docs-only.
   ci-required:
     if: always()
-    needs: [changes, test, gitleaks]
+    needs: [changes, test, guards, gitleaks, dependency-review]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

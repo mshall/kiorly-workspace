@@ -1,0 +1,15 @@
+# Weekly full-history security scan (gitleaks full history, semgrep OSS, npm audit high/critical) from the shared Kiorly library (CB-09).
+# The schedule stays in the caller; the scan itself is the library workflow. KIORLY_CI_SHA is replaced by bootstrap.sh.
+name: security-scan
+
+on:
+  schedule:
+    - cron: '23 3 * * 1'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    uses: mshall/kiorly-workspace/.github/workflows/kiorly-security-scan.yml@KIORLY_CI_SHA
