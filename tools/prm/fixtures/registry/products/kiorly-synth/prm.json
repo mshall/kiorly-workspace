@@ -1,0 +1,94 @@
+{
+  "schema": "prm/1",
+  "id": "kiorly-synth",
+  "owner": "platform-architecture",
+  "status": "SCAFFOLD",
+  "contracts": {
+    "flags": [
+      {
+        "key": "synth.enabled",
+        "category": "product",
+        "labels": {
+          "ar": "منتج تجريبي",
+          "en": "Synthetic demo",
+          "fr": "Démo synthétique",
+          "es": "Demo sintética"
+        },
+        "class": "Module",
+        "defaultEnabled": true
+      }
+    ],
+    "events": [
+      "events/kiorly-synth-ping.schema.json"
+    ]
+  },
+  "comms": {
+    "productKey": "kiorly-synth",
+    "templates": [
+      "templates/welcome.json"
+    ]
+  },
+  "auth": {
+    "audience": "kiorly-synth",
+    "claims": [
+      "orgId"
+    ]
+  },
+  "deploy": {
+    "serviceId": "kiorly.synth",
+    "images": [
+      {
+        "name": "kiorly-synth-api",
+        "repo": "kiorly-synth"
+      }
+    ],
+    "port": 4999,
+    "healthPath": "/health",
+    "route": {
+      "host": "synth.test.invalid",
+      "header": "X-Kx-Service"
+    },
+    "db": {
+      "name": "synth",
+      "appRole": "synth_app"
+    },
+    "memLimit": "256m",
+    "profiles": [
+      "test"
+    ],
+    "rollback": {
+      "previousTagsFrom": "release.env"
+    }
+  },
+  "consumers": {},
+  "launch": {
+    "gates": [
+      {
+        "id": "kiorly-synth-smoke",
+        "owner": "platform-architecture"
+      }
+    ]
+  },
+  "observability": {
+    "alerts": "ops/alerts.yml",
+    "slos": "ops/slos.yml"
+  },
+  "i18n": {
+    "bundles": []
+  },
+  "brand": {
+    "assets": []
+  },
+  "regions": [
+    {
+      "country": "EG",
+      "plans": [
+        {
+          "id": "kiorly-synth-test",
+          "price": 0,
+          "currency": "EGP"
+        }
+      ]
+    }
+  ]
+}

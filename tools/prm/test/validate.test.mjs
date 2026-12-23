@@ -14,28 +14,35 @@ const clone = () => structuredClone(loadRegistry(FIX)[0].prm);
 const files = () => loadRegistry(FIX)[0].files;
 const rules = (errs) => errs.map((e) => e.rule);
 
-test("synthetic kx-synth fixture passes", () => {
+test("synthetic kiorly-synth fixture passes", () => {
   const reg = loadRegistry(FIX);
   assert.equal(reg.length, 1);
   assert.deepEqual(validateRegistry(reg), []);
 });
 
 const mutations = {
-  "flag without id prefix": [(m) => { m.contracts.flags[0].key = "other.enabled"; }, "prefix"],
-  "flag default on": [(m) => { m.contracts.flags[0].default = true; }, "flag-default"],
+  "flag without slug prefix": [(m) => { m.contracts.flags[0].key = "other.enabled"; }, "prefix"],
+  "legacy flag key `default` is rejected": [(m) => { m.contracts.flags[0].default = true; }, "flag-default"],
+  "flag defaultEnabled missing": [(m) => { delete m.contracts.flags[0].defaultEnabled; }, "flag-default"],
+  "flag class missing": [(m) => { delete m.contracts.flags[0].class; }, "flag-class"],
+  "non-exempt flag defaults OFF": [(m) => { m.contracts.flags[0].defaultEnabled = false; }, "flag-default-off"],
+  "launchLocked OFF flag without a gate": [(m) => { Object.assign(m.contracts.flags[0], { defaultEnabled: false, launchLocked: true }); }, "flag-default-off"],
+  "flag key with hyphen (contracts charset)": [(m) => { m.contracts.flags[0].key = "synth.bad-key"; }, "flag-key"],
+  "id not kiorly-<slug>": [(m) => { m.id = "kx-synth"; }, "id"],
+  "app role not <abbr>_app": [(m) => { m.deploy.db.appRole = "synth"; }, "db"],
   "missing label language": [(m) => { delete m.contracts.flags[0].labels.fr; }, "labels"],
   "bad schema version": [(m) => { m.schema = "prm/2"; }, "schema"],
   "bad id": [(m) => { m.id = "Synth"; }, "id"],
   "db name mismatch": [(m) => { m.deploy.db.name = "other"; }, "db"],
-  "serviceId mismatch": [(m) => { m.deploy.serviceId = "kx.other"; }, "serviceId"],
+  "serviceId mismatch": [(m) => { m.deploy.serviceId = "kiorly.other"; }, "serviceId"],
   "port out of range": [(m) => { m.deploy.port = 80; }, "port"],
-  "event outside events/": [(m) => { m.contracts.events = ["x/kx-synth-ping.schema.json"]; }, "event-path"],
-  "event file missing": [(m) => { m.contracts.events = ["events/kx-synth-gone.schema.json"]; }, "file-missing"],
+  "event outside events/": [(m) => { m.contracts.events = ["x/kiorly-synth-ping.schema.json"]; }, "event-path"],
+  "event file missing": [(m) => { m.contracts.events = ["events/kiorly-synth-gone.schema.json"]; }, "file-missing"],
   "comms key without prefix": [(m) => { m.comms.productKey = "synth"; }, "prefix"],
   "secret-named key with literal": [(m) => { m.auth.clientSecret = "hunter2hunter2"; }, "secret"],
   "secret-shaped value": [(m) => { m.owner = "AKIAABCDEFGHIJKLMNOP"; }, "secret"],
   "retired brand word": [(m) => { m.owner = ["kio", "rex"].join("") + "-team"; }, "naming"],
-  "consumers on SCAFFOLD": [(m) => { m.consumers = { clinic: { entitlement: "kx-synth.access" } }; }, "status-gating"],
+  "consumers on SCAFFOLD": [(m) => { m.consumers = { clinic: { entitlement: "kiorly-synth.access" } }; }, "status-gating"],
 };
 for (const [name, [mut, rule]] of Object.entries(mutations)) {
   test(`negative: ${name} fails with rule ${rule}`, () => {
@@ -44,18 +51,26 @@ for (const [name, [mut, rule]] of Object.entries(mutations)) {
   });
 }
 
+test("exempt OFF flags are accepted: Safety class, and launchLocked with a gate", () => {
+  const m = clone();
+  Object.assign(m.contracts.flags[0], { defaultEnabled: false, class: "Safety" });
+  assert.deepEqual(validateManifest(m, files()), []);
+  Object.assign(m.contracts.flags[0], { defaultEnabled: false, class: "Launch-locked", launchLocked: true, gate: "founder MFA gate" });
+  assert.deepEqual(validateManifest(m, files()), []);
+});
+
 test("secret refs and consumers at BETA are accepted", () => {
-  const m = clone(); m.status = "BETA"; m.auth.clientSecret = "ref:secrets/kx-synth/client"; m.consumers = { clinic: { entitlement: "kx-synth.access" } };
+  const m = clone(); m.status = "BETA"; m.auth.clientSecret = "ref:secrets/kiorly-synth/client"; m.consumers = { clinic: { entitlement: "kiorly-synth.access" } };
   assert.deepEqual(validateManifest(m, files()), []);
 });
 
 function twoProducts(mutate) {
   const a = loadRegistry(FIX)[0];
-  const b = { ...a, id: "kx-other", prm: structuredClone(a.prm) };
-  b.prm.id = "kx-other"; b.prm.contracts.flags[0].key = "kx-other.enabled";
-  b.prm.contracts.events = ["events/kx-other-ping.schema.json"]; b.files = new Set([...a.files, "events/kx-other-ping.schema.json"]);
-  b.prm.comms.productKey = "kx-other"; b.prm.auth.audience = "kx-other";
-  b.prm.deploy.serviceId = "kx.other"; b.prm.deploy.db = { name: "kx_other", appRole: "kx_other_app" };
+  const b = { ...a, id: "kiorly-other", prm: structuredClone(a.prm) };
+  b.prm.id = "kiorly-other"; b.prm.contracts.flags[0].key = "other.enabled";
+  b.prm.contracts.events = ["events/kiorly-other-ping.schema.json"]; b.files = new Set([...a.files, "events/kiorly-other-ping.schema.json"]);
+  b.prm.comms.productKey = "kiorly-other"; b.prm.auth.audience = "kiorly-other";
+  b.prm.deploy.serviceId = "kiorly.other"; b.prm.deploy.db = { name: "other", appRole: "other_app" };
   b.prm.deploy.route.host = "other.test.invalid"; b.prm.deploy.port = 4998;
   mutate?.(b.prm);
   return [a, b];
@@ -64,11 +79,11 @@ test("two distinct products pass uniqueness", () => assert.deepEqual(validateReg
 for (const [name, mut] of Object.entries({
   port: (m) => { m.deploy.port = 4999; },
   "route.host": (m) => { m.deploy.route.host = "synth.test.invalid"; },
-  audience: (m) => { m.auth.audience = "kx-synth"; },
+  audience: (m) => { m.auth.audience = "kiorly-synth"; },
 })) {
   test(`negative: duplicate ${name} is rejected`, () => {
     const errs = validateRegistry(twoProducts(mut));
-    assert.ok(errs.some((e) => e.rule === "unique" && e.product === "kx-other"), JSON.stringify(errs));
+    assert.ok(errs.some((e) => e.rule === "unique" && e.product === "kiorly-other"), JSON.stringify(errs));
   });
 }
 test("folder name must equal manifest id", () => {
@@ -80,12 +95,12 @@ test("missing prm.json and invalid JSON are load errors", () => {
 });
 
 test("additive-only: new product folder passes", () => {
-  assert.deepEqual(checkAdditiveOnly(["A\tregistry/products/kx-synth/prm.json", "A\tregistry/products/kx-synth/events/e.json"]), []);
+  assert.deepEqual(checkAdditiveOnly(["A\tregistry/products/kiorly-synth/prm.json", "A\tregistry/products/kiorly-synth/events/e.json"]), []);
 });
 for (const [name, lines] of Object.entries({
   "modified existing file": ["M\tregistry/products/kx-clinic/prm.json"],
   "deleted file": ["D\tregistry/products/kx-clinic/prm.json"],
-  "added outside registry": ["A\tregistry/products/kx-synth/prm.json", "A\tapps/api/app.module.ts"],
+  "added outside registry": ["A\tregistry/products/kiorly-synth/prm.json", "A\tapps/api/app.module.ts"],
   "two new products": ["A\tregistry/products/kx-a/prm.json", "A\tregistry/products/kx-b/prm.json"],
   "file at products root": ["A\tregistry/products/README.md"],
   "rename (shown as delete plus add)": ["D\tregistry/products/kx-a/prm.json", "A\tregistry/products/kx-b/prm.json"],
@@ -98,10 +113,10 @@ test("CLI: fixture passes, exit 0; additive violation exits 1", () => {
   assert.equal(ok.status, 0, ok.stderr);
   const d = mkdtempSync(join(tmpdir(), "prm-"));
   try {
-    const f = join(d, "ns.txt"); writeFileSync(f, "M\tregistry/products/kx-synth/prm.json\n");
+    const f = join(d, "ns.txt"); writeFileSync(f, "M\tregistry/products/kiorly-synth/prm.json\n");
     const bad = spawnSync("node", [BIN, "--registry", FIX, "--changed", f], { encoding: "utf8" });
     assert.equal(bad.status, 1); assert.match(bad.stderr, /additive-only/);
-    writeFileSync(f, "A\tregistry/products/kx-synth/prm.json\n");
+    writeFileSync(f, "A\tregistry/products/kiorly-synth/prm.json\n");
     assert.equal(spawnSync("node", [BIN, "--registry", FIX, "--changed", f], { encoding: "utf8" }).status, 0);
   } finally { rmSync(d, { recursive: true, force: true }); }
 });

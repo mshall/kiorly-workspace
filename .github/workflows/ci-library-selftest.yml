@@ -82,6 +82,8 @@ jobs:
           echo '{"flags":[{"key":"a.b","product":"p","defaultEnabled":false,"class":"Module"}]}' > "$d/bad.json"
           CATALOGUE="$d/ok.json" EXEMPT_CLASSES=Security node .github/actions/flags-default-enabled/check.mjs
           if CATALOGUE="$d/bad.json" EXEMPT_CLASSES=Security node .github/actions/flags-default-enabled/check.mjs; then echo "should have failed"; exit 1; fi
+          echo '{"flags":[{"key":"a.b","product":"p","default":false,"class":"Module"}]}' > "$d/bad-default.json"
+          if CATALOGUE="$d/bad-default.json" EXEMPT_CLASSES=Security node .github/actions/flags-default-enabled/check.mjs; then echo "default:false must fail"; exit 1; fi
       - name: template pins resolve (bootstrap.sh dry run into a temp dir)
         run: |
           set -euo pipefail
