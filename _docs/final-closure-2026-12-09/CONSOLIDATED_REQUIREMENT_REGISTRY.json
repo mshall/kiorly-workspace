@@ -2538,7 +2538,7 @@
    "runtimeEvidence": null,
    "featureFlag": null,
    "externalDependency": null,
-   "residualRisk": "see SECURITY_QUALIFICATION_REPORT.md: areas not run",
+   "residualRisk": "see internal security qualification report (private evidence PE-03, not in repo): areas not run",
    "releaseDecision": null
   },
   {

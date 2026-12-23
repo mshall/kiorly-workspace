@@ -42,3 +42,7 @@ platform/ops/results/trivy-fs*.json
 /kiorex-v2-ext-pharmacy/
 /kiorex-v2-ext-platform/
 /kiorly-lab-wt2/
+
+# internal v51 security evidence is kept privately, not in the repo (see platform/registry/private-evidence.json)
+_docs/v51/AUTOMATION_SECURITY_AND_PRIVACY_RESULTS.json
+_docs/v51/MULTI_AGENT_SECURITY_EVALUATION.json

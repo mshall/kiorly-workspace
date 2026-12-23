@@ -1,6 +1,6 @@
 # Security, compliance and regulatory matrix
 
-*Handbook 05 of 12. Status as of 1 Dec 2026. Engineering view only: **nothing here is a statement of legal compliance.** Deep documents: `../phase0/REGULATORY_READINESS_MATRIX.md`, `../security/PENTEST_2026-11_REPORT.md`, `../security/PHASE34_PERFORMANCE.md`, `../rev23/KX-10_Platform_DevOps_Security.md`, `../rev23/KX-15_Risk_Compliance_Framework.md`.*
+*Handbook 05 of 12. Status as of 1 Dec 2026. Engineering view only: **nothing here is a statement of legal compliance.** Deep documents: `../phase0/REGULATORY_READINESS_MATRIX.md`, `../security/PENTEST_2026-11_REPORT.md (internal, not in repo)`, `../security/PHASE34_PERFORMANCE.md`, `../rev23/KX-10_Platform_DevOps_Security.md`, `../rev23/KX-15_Risk_Compliance_Framework.md`.*
 
 ## Technical controls
 
@@ -14,7 +14,7 @@
 | MFA policy: optional by default; proposed by one ops admin, approved by another; TOTP or user-verifying passkey per role, type or organisation | BUILT; the Passport MFA switch is founder-only |
 | Provider real-mode gate: second approver, fail closed | BUILT |
 | No tax-authority integration; guard tests | VERIFIED-TECH |
-| Secrets by reference only; none in git, docs or chat | Rule; a published-demo-TOTP incident (27 Nov) was cleaned and history rewritten, see `../security/OLD_DEMO_TOTP_SECRETS.md` |
+| Secrets by reference only; none in git, docs or chat | Rule; a published-demo-TOTP incident (27 Nov) was cleaned and history rewritten, see `../security/OLD_DEMO_TOTP_SECRETS.md (internal, not in repo)` |
 | Internal white-box penetration test (24 Nov 2026) | Findings fixed with regression tests; **an external pentest is still required before launch** |
 
 ## Gate G in one picture
