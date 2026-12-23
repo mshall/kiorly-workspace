@@ -32,8 +32,8 @@ for p in radiology dental; do
   case " $KX_PRODUCTS " in *" $p "*) in_products=1;; *) in_products=0;; esac
   [ -n "$tag" ] && [ "$in_products" = 1 ] && profiles="${profiles:+$profiles,}$p"
 done
-# Separated marketplace / provider services (TEST, service-separation stage 4): profile `services` only when the release carries BOTH image tags. The monolith platform-api stays.
-grep -q '^PLATFORM_MARKETPLACE_TAG=.' release.env && grep -q '^PLATFORM_PROVIDER_TAG=.' release.env && profiles="${profiles:+$profiles,}services"
+# Post-#465: platform-api IS the marketplace service (KIORLY_SERVICE_ROLE=marketplace); profile `services` only adds the independent provider service when the release carries its image tag.
+grep -q '^PLATFORM_PROVIDER_TAG=.' release.env && profiles="${profiles:+$profiles,}services"
 export COMPOSE_PROFILES="$profiles"
 docker compose --env-file release.env pull
 if [ "$KX_DB_MODE" = "host" ]; then
