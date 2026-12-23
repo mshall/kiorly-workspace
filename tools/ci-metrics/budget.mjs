@@ -32,8 +32,8 @@ export function checkBudgets(latest, budgets) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const args = process.argv.slice(2);
-  const file = args.find((a) => !a.startsWith('--') && a !== args[args.indexOf('--budget') + 1]);
   const bi = args.indexOf('--budget');
+  const file = args.find((a, i) => !a.startsWith('--') && !(bi >= 0 && i === bi + 1));
   const budgetFile = bi >= 0 ? args[bi + 1] : new URL('./repo-budget.json', import.meta.url).pathname;
   if (!file) { console.error('usage: budget.mjs <series.jsonl> [--budget repo-budget.json] [--strict]'); process.exit(2); }
   const results = checkBudgets(latestHealth(fs.readFileSync(file, 'utf8').split('\n')), JSON.parse(fs.readFileSync(budgetFile, 'utf8')).budgets);
