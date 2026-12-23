@@ -1,0 +1,7 @@
+{"truncated":false,"tree":[
+ {"path":"docs","type":"tree"},
+ {"path":"assets/hero.PNG","type":"blob","size":3000000},
+ {"path":"vendor/lib.tgz","type":"blob","size":1048576},
+ {"path":"src/a.ts","type":"blob","size":1200},
+ {"path":"README","type":"blob","size":300}
+]}
