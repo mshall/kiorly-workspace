@@ -18,7 +18,7 @@ regexes = [
   '''^eyJhbGciOiJIUzI1NiJ9\.eyJzdWIiOiIxMjM0NTY3ODkwIn0\.[A-Za-z0-9_-]{1,12}$''', # privacy-scan self-test, the public sample token
   '''^clinic\.ops_depth_v4$''',                                      # a feature flag key, not a secret
 ]
-# One documentation inventory of legacy names (names and hit counts only).
+# One documentation inventory of legacy names. This exempts the WHOLE file, so it must stay names and hit counts only: never put a value, key or token in it.
 paths = [
   '''^_docs/depth-master/E_LEGACY_NAME_INVENTORY\.json$''',
 ]
