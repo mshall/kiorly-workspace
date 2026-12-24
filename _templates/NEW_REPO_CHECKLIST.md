@@ -1,6 +1,6 @@
 # New Kiorly repository checklist (mandatory, founder directive 24 Dec 2026)
 
-Every new Kiorly repository starts from the standard template and passes the CI baseline (`ci-template/BASELINE.md`, rows CB-01..CB-23) before its first feature PR. Nothing here costs money: GitHub Free, public repository, standard runners, no organisation, no paid features.
+Every new Kiorly repository starts from the standard template and passes the CI baseline (`ci-template/BASELINE.md`, rows CB-01..CB-24) before its first feature PR. Nothing here costs money: GitHub Free, public repository, standard runners, no organisation, no paid features.
 
 ## 0. Approval (agents never skip this)
 - [ ] The founder approved creating the repository (and its visibility). Agents do not create GitHub repositories on their own. Private only for a reason recorded in `PRIVATE_BY_DECISION` (`tools/ci-baseline/requirements.mjs`, founder PR).
@@ -17,6 +17,7 @@ B. **GitHub template repository (needs one founder OK, still free).** The founde
 - [ ] `.github/dependabot.yml` grouped (actions, npm per lockfile directory, docker when a Dockerfile exists).
 - [ ] `.nvmrc`, `package-lock.json`, npm scripts `lint`, `typecheck`, `test`, `build` (the CI steps use `--if-present`, so add the scripts that exist).
 - [ ] Library pins are a 40-character SHA of `mshall/kiorly-workspace` (or a `vN` tag once cut), never `@main`.
+- [ ] `AGENTS.md` carries the GAOP reference line (CB-24): "Global Agent Operating Policy v1.0 ... `_docs/governance/GLOBAL_AGENT_OPERATING_POLICY.md` in `mshall/kiorly-clinic`" (the template AGENTS.md has it; link by version, never copy the policy).
 - [ ] `.kiorly-ci-baseline.json` lists `requiredJobs`; exemptions only with owner, approver, reason and expiry (never CB-08, CB-14, CB-20, CB-21).
 - [ ] Boundary check chosen: library `dup-watch` (default) plus the fitness boundary checks that apply (F-10, F-12 for provider code) or an in-repo gate.
 - [ ] Deploy (if any) lives in its own workflow, needs no other repository, and has a rollback input (`ref`, `sha`, `version` or `build_id`) or a rollback job. Tag-pinned library releases roll back by re-pinning.

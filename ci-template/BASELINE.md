@@ -37,6 +37,7 @@ Founder directive, 24 Dec 2026: every Kiorly repository, and every newly created
 | CB-21 | Evidence: main is green | Of the last 10 completed main runs of the primary workflow, the newest is success and at least 8 are success. | n/a | `gh run list -b main` (evidence.mjs summary) | NOT exemptible |
 | CB-22 | Evidence: wall time within budget | Primary PR median wall time <= budget x 1.10 (budget from tools/ci-metrics/ci-budgets.json, default 20 min). | n/a | evidence.mjs prMedianWallMin vs budget | reason + owner + expiry + improvement plan |
 | CB-23 | Evidence: superseded runs actually cancelled | No more than 10% of sampled PR runs of the primary workflow ran to completion while a newer run of the same branch existed. | n/a | evidence.mjs overlapNotCancelledRate | reason + owner + expiry |
+| CB-24 | AGENTS.md references GAOP v1.0 | The repo `AGENTS.md` contains one line that names the canonical file `GLOBAL_AGENT_OPERATING_POLICY.md` and its version (`v1.0` or `version 1.0`). Local file check only: no cross-repo checkout, no job, no policy service. A repo without `AGENTS.md` fails. | one `AGENTS.md` line has `GLOBAL_AGENT_OPERATING_POLICY.md` and `v1.0`/`version 1.0` | n/a (policy section 7; coverage table in the drift report) | reason + owner + expiry |
 
 ## Exemptions
 

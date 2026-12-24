@@ -92,6 +92,10 @@ export function checkRepo({ files, tree = [], repo = '(repo)', visibility = 'PUB
   // CB-01
   out['CB-01'] = visibility === 'PUBLIC' ? res('PASS', 'public') : PRIVATE_BY_DECISION[repo] ? res('N-A', PRIVATE_BY_DECISION[repo]) : res('FAIL', `visibility ${visibility} and not in PRIVATE_BY_DECISION`);
 
+  // CB-24: GAOP reference line in AGENTS.md (local grep only)
+  { const a = files['AGENTS.md'];
+    const line = a?.split('\n').find((l) => /GLOBAL_AGENT_OPERATING_POLICY\.md/.test(l)); // one line naming the canonical file and its version
+    out['CB-24'] = a === undefined ? res('FAIL', 'no AGENTS.md') : line && /(version |v)1\.0\b/i.test(line) ? res('PASS', 'AGENTS.md references GAOP v1.0') : res('FAIL', 'AGENTS.md lacks a line naming GLOBAL_AGENT_OPERATING_POLICY.md with version 1.0'); }
   if (wfs.length === 0) { // no workflows at all: every YAML-derived rule fails closed
     for (const r of REQUIREMENTS) if (!out[r.id] && !/^CB-2[123]$/.test(r.id)) out[r.id] = res('FAIL', 'no .github/workflows in the repository');
   }
@@ -308,7 +312,7 @@ export function collect(dir) {
   if (fs.existsSync(wd)) for (const f of fs.readdirSync(wd)) if (/\.ya?ml$/.test(f)) rd(`.github/workflows/${f}`);
   const ad = path.join(dir, '.github/actions');
   if (fs.existsSync(ad)) for (const d of fs.readdirSync(ad)) for (const n of ['action.yml', 'action.yaml']) rd(`.github/actions/${d}/${n}`);
-  for (const p of ['.github/dependabot.yml', '.github/dependabot.yaml', '.gitleaks.toml', '.kiorly-naming-ceiling.json', '.dup-watch.baseline.json', '.kiorly-ci-baseline.json', 'package.json']) rd(p);
+  for (const p of ['.github/dependabot.yml', '.github/dependabot.yaml', '.gitleaks.toml', '.kiorly-naming-ceiling.json', '.dup-watch.baseline.json', '.kiorly-ci-baseline.json', 'package.json', 'AGENTS.md', 'CLAUDE.md']) rd(p);
   if (!tree.length) tree = Object.keys(files);
   return { files, tree };
 }

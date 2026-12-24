@@ -22,6 +22,7 @@ const baseFiles = () => ({
   '.gitleaks.toml': 'x', '.kiorly-naming-ceiling.json': '{"ceiling":0}', '.dup-watch.baseline.json': '{}',
   '.kiorly-ci-baseline.json': read(path.join(tpl, '.kiorly-ci-baseline.json')),
   'package.json': '{"scripts":{"test":"x"}}',
+  'AGENTS.md': read(path.join(tpl, 'AGENTS.md')),
 });
 const run = (mutate, extra = {}) => { const files = baseFiles(); mutate?.(files); return checkRepo({ files, tree: Object.keys(files), repo: 'kiorly-demo', now: NOW, ...extra }); };
 const st = (r, id) => r.results.find((x) => x.id === id);
@@ -73,6 +74,7 @@ const NEG = {
   'CB-20a': [(f) => ci(f, (t) => t.replace('  test:\n', '  test:\n    continue-on-error: true\n'))],
   'CB-20b': [(f) => ci(f, (t) => t.replace('npm test --if-present', 'npm test || true'))],
   'CB-20c': [(f) => { f['.kiorly-ci-baseline.json'] = JSON.stringify({ requiredJobs: ['ci-required', 'secret-scan'], exemptions: [] }); }],
+  'CB-24': [(f) => { f['AGENTS.md'] = '# Agents\nno policy line here\n'; }],
   'CB-21': [() => {}, { evidence: { main: { completed: 10, success: 6, latestConclusion: 'success' } } }],
   'CB-22': [() => {}, { evidence: { prMedianWallMin: 30 }, budgetMin: 10 }],
   'CB-23': [() => {}, { evidence: { overlapNotCancelledRate: 0.4, pr: { n: 10 } } }],
@@ -98,6 +100,14 @@ test('in-repo equivalents: inline gitleaks job passes CB-08 but is a CB-13 dupli
     .replace('      - uses: mshall/kiorly-workspace/.github/actions/naming-gate@' + SHA + '\n', '      - run: npm run naming:check\n')));
   assert.equal(st(r, 'CB-08').status, 'PASS'); assert.equal(st(r, 'CB-13').status, 'FAIL'); assert.equal(st(r, 'CB-11').status, 'PASS');
   assert.match(st(r, 'CB-11').detail, /in-repo naming/);
+});
+
+test('CB-24: missing AGENTS.md fails; wrong version fails; template line passes', () => {
+  assert.equal(st(run((f) => { delete f['AGENTS.md']; }), 'CB-24').status, 'FAIL');
+  assert.equal(st(run((f) => { f['AGENTS.md'] = 'GAOP v0.9 GLOBAL_AGENT_OPERATING_POLICY.md'; }), 'CB-24').status, 'FAIL');
+  assert.equal(st(run(), 'CB-24').status, 'PASS');
+  assert.equal(st(run((f) => { f['AGENTS.md'] = '- Policy: `_docs/governance/GLOBAL_AGENT_OPERATING_POLICY.md` (version 1.0). Read it.'; }), 'CB-24').status, 'PASS');
+  assert.equal(st(run((f) => { f['AGENTS.md'] = 'GAOP v1.0\nsee GLOBAL_AGENT_OPERATING_POLICY.md'; }), 'CB-24').status, 'FAIL'); // version and file on different lines
 });
 
 test('duplicate-SHA evidence fails CB-17 even when triggers are filtered', () => {
