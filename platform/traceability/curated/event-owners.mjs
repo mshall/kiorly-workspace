@@ -48,6 +48,7 @@ export const EVENT_OWNERS = {
   E42: ["AssistantBudgetBreakerTripped", "GrowthRecommendationProposed", "GrowthRecommendationDecided"],
   E45: ["IntegrationRunFailed"],
   E47: ["ImagingStudyReceived"],
+  E49: ["analytics.event.recorded.v1"], // contracts 2.3.0 (analytics.event.v1, provider handle-reads wave 3): the Marketplace owns the analytics event rows; the Provider emits this event instead of writing the table
   // 1.26.0 (G-P1-03): Radiology and Dental domain events added to E12, E13, E15, E16, E17, E18, E19, E21, E22, E29, E31 and E47 above (mapping to verify, like the rest).
 };
 
