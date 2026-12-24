@@ -83,8 +83,11 @@ services:
     env_file: [/opt/kx/env/platform.env]
     environment: { NODE_ENV: production, PORT: "4020", KIORLY_SERVICE_ROLE: provider, JOBS_ENABLED: "false", PRISMA_MIGRATE_ON_BOOT: "false", TRUSTED_PROXY_HOPS: "1", SEPARATION_PORT_CALLER: provider, SEPARATION_PORT_PROVIDER_DIRECTORY_SERVE: "${SEPARATION_PORT_PROVIDER_DIRECTORY_SERVE:-false}", SEPARATION_PORT_BOOKING_SERVE: "${SEPARATION_PORT_BOOKING_SERVE:-false}", SEPARATION_PORT_SERVICE_HANDLE_PROVIDER_SERVE: "${SEPARATION_PORT_SERVICE_HANDLE_PROVIDER_SERVE:-true}", SEPARATION_PORT_OWNER_READ_MARKETPLACE_REMOTE: "${SEPARATION_PORT_OWNER_READ_MARKETPLACE_REMOTE:-false}", SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_REMOTE: "${SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_REMOTE:-false}", SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_REMOTE: "${SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_REMOTE:-false}", SEPARATION_PEER_MARKETPLACE_URL: "http://platform-api:4000" }
     volumes: ["/srv/kx/vault:/data/vault"]
-    depends_on:
-      platform-api: { condition: service_healthy }
+    # B7 (W189): no depends_on on platform-api, so the Provider can be released, restarted or rolled back alone (release/rollback matrix cases B, D, F, H) and
+    # still starts when the Marketplace is down. The ordering gate is replaced by readiness inside the Provider: /health/ready (healthcheck below) reads only this
+    # service's own database and flag definitions and never contacts the Marketplace, so the container reports unhealthy and is polled every 30 s until its own
+    # dependencies are there; a Marketplace call made before the peer exists is a typed degraded answer (503 MARKETPLACE_HANDLE_UNAVAILABLE), never a crash.
+    # The healthcheck itself is unchanged. platform-jobs keeps its gate (it is a Marketplace process).
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4020/api/v1/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 30s
