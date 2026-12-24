@@ -1,0 +1,215 @@
+# Kiorly CI library: make a container image available locally without depending on one registry's pull limits.
+# Order: Actions cache (keyed by pinned digest, else by a weekly bucket) -> mirror chain with retries and backoff.
+# Optionally starts the image as a background service (replacement for a `services:` block, which cannot use a cache).
+# Standard runners only (zero spend), no secrets, no setting changes. Fails closed: if every source fails, the step fails.
+# Version: v1 (additive; inputs and outputs below are the contract, extend with new optional inputs only).
+name: Kiorly docker-image-cache
+description: Pull a container image through cache + mirror fallback with backoff, optionally start it and wait until healthy
+
+inputs:
+  image:
+    description: "Image reference as written in the repo, e.g. postgres:16-alpine (docker-hub official images get the library/ prefix automatically)"
+    required: true
+  digest:
+    description: "Optional pinned digest (sha256:...). When set the cache key is the digest and every pull is content-verified by it"
+    required: false
+    default: ""
+  mirrors:
+    description: "Space separated registry prefixes tried in order. A prefix is the part before the repository path, e.g. mirror.gcr.io, public.ecr.aws/docker, docker.io"
+    required: false
+    default: "mirror.gcr.io public.ecr.aws/docker docker.io"
+  attempts-per-mirror:
+    description: Pull attempts per mirror (waits 5 s then 15 s between attempts, with jitter)
+    required: false
+    default: "2"
+  cache:
+    description: Use the GitHub Actions cache for the image tarball ("true" or "false")
+    required: false
+    default: "true"
+  cache-salt:
+    description: Extra text in the cache key (selftests use the run id to force a miss)
+    required: false
+    default: ""
+  save-cache:
+    description: Save the tarball on a cache miss. Set "false" in jobs that must not write caches
+    required: false
+    default: "true"
+  refresh:
+    description: 'Exact-key restore only (no older-bucket fallback), so a miss pulls a fresh image and saves it. Use in the scheduled warm-up job on the default branch'
+    required: false
+    default: "false"
+  run:
+    description: Also start the image as a detached container named `name` and wait until healthy ("true" or "false")
+    required: false
+    default: "false"
+  name:
+    description: Container name (run=true)
+    required: false
+    default: "ci-service"
+  ports:
+    description: "Space separated host:container port mappings (run=true), e.g. 5432:5432"
+    required: false
+    default: ""
+  env:
+    description: "Multi-line KEY=VALUE environment for the container (run=true). Test values only"
+    required: false
+    default: ""
+  command:
+    description: "Extra arguments after the image name (run=true), e.g. -c max_connections=200"
+    required: false
+    default: ""
+  health-cmd:
+    description: "Command run INSIDE the container until it exits 0 (run=true), e.g. pg_isready -U cms -d cms"
+    required: false
+    default: ""
+  wait-seconds:
+    description: How long to wait for health-cmd (run=true)
+    required: false
+    default: "60"
+
+outputs:
+  cache-hit:
+    description: '"true" when the image came from the Actions cache'
+    value: ${{ steps.load.outputs.cache-hit }}
+  source:
+    description: 'Where the image came from: "cache" or the mirror prefix that served it'
+    value: ${{ steps.load.outputs.source }}
+  cache-key:
+    description: Primary cache key used
+    value: ${{ steps.key.outputs.key }}
+
+runs:
+  using: composite
+  steps:
+    - name: Resolve cache key
+      id: key
+      shell: bash
+      env:
+        IMAGE: ${{ inputs.image }}
+        DIGEST: ${{ inputs.digest }}
+        SALT: ${{ inputs.cache-salt }}
+        REFRESH: ${{ inputs.refresh }}
+      run: |
+        set -euo pipefail
+        slug="$(printf '%s' "$IMAGE" | tr -c 'A-Za-z0-9._-' '_')"
+        base="docker-image-v1-${RUNNER_OS}-${RUNNER_ARCH}-${slug}${SALT:+-$SALT}"
+        if [ -n "$DIGEST" ]; then
+          echo "key=${base}__${DIGEST//:/_}" >> "$GITHUB_OUTPUT"
+          echo "restore=" >> "$GITHUB_OUTPUT"
+        else
+          # Unpinned tag: refresh weekly; an older bucket is still better than a failed pull (restore-keys).
+          echo "key=${base}__$(date -u +%G-W%V)" >> "$GITHUB_OUTPUT"
+          if [ "$REFRESH" = "true" ]; then echo "restore=" >> "$GITHUB_OUTPUT"; else echo "restore=${base}__" >> "$GITHUB_OUTPUT"; fi
+        fi
+        echo "file=${RUNNER_TEMP}/docker-image-cache/${slug}.tar" >> "$GITHUB_OUTPUT"
+        mkdir -p "${RUNNER_TEMP}/docker-image-cache"
+
+    - name: Restore image tarball from the Actions cache
+      id: restore
+      if: ${{ inputs.cache == 'true' }}
+      uses: actions/cache/restore@v6
+      with:
+        path: ${{ steps.key.outputs.file }}
+        key: ${{ steps.key.outputs.key }}
+        restore-keys: ${{ steps.key.outputs.restore }}
+
+    - name: Load from cache or pull with mirror fallback and backoff
+      id: load
+      shell: bash
+      env:
+        IMAGE: ${{ inputs.image }}
+        DIGEST: ${{ inputs.digest }}
+        MIRRORS: ${{ inputs.mirrors }}
+        ATTEMPTS: ${{ inputs.attempts-per-mirror }}
+        FILE: ${{ steps.key.outputs.file }}
+        CACHE_MATCHED: ${{ steps.restore.outputs.cache-matched-key }}
+        CACHE_HIT: ${{ steps.restore.outputs.cache-hit }}
+      run: |
+        set -uo pipefail
+        out() { echo "$1=$2" >> "$GITHUB_OUTPUT"; }
+
+        # 1. cache
+        if [ -n "${CACHE_MATCHED:-}" ] && [ -s "$FILE" ]; then
+          if docker load -i "$FILE" >/dev/null 2>&1 && docker image inspect "$IMAGE" >/dev/null 2>&1; then
+            echo "::notice title=docker-image-cache::$IMAGE loaded from the Actions cache (${CACHE_MATCHED})"
+            out cache-hit true; out source cache
+            exit 0
+          fi
+          echo "::warning title=docker-image-cache::cached tarball for $IMAGE could not be loaded; falling back to a registry pull"
+          rm -f "$FILE"
+        fi
+        out cache-hit false
+
+        # 2. registries, in order, each with retries and backoff
+        name="${IMAGE%%:*}"; tag="${IMAGE#*:}"
+        [ "$tag" = "$IMAGE" ] && tag=latest
+        case "$name" in */*) repo="$name" ;; *) repo="library/$name" ;; esac
+        if [ -n "$DIGEST" ]; then ref_suffix="@$DIGEST"; else ref_suffix=":$tag"; fi
+
+        for prefix in $MIRRORS; do
+          ref="${prefix}/${repo}${ref_suffix}"
+          n=1; delay=5
+          while [ "$n" -le "$ATTEMPTS" ]; do
+            echo "::group::pull $ref (attempt $n/$ATTEMPTS)"
+            if err="$(timeout 240 docker pull -q "$ref" 2>&1)"; then
+              echo "::endgroup::"
+              docker tag "$ref" "$IMAGE"
+              echo "::notice title=docker-image-cache::$IMAGE pulled from $prefix after $n attempt(s)"
+              out source "$prefix"
+              exit 0
+            fi
+            echo "$err" | tail -n 3
+            echo "::endgroup::"
+            echo "::warning title=docker-image-cache::pull from $prefix failed (attempt $n/$ATTEMPTS): $(echo "$err" | tail -n 1 | cut -c1-160)"
+            [ "$n" -lt "$ATTEMPTS" ] && sleep $((delay + RANDOM % 4))
+            n=$((n + 1)); delay=$((delay * 3))
+          done
+        done
+        echo "::error title=docker-image-cache::could not obtain $IMAGE from the cache or any of: $MIRRORS"
+        exit 1
+
+    - name: Save image tarball to the Actions cache
+      if: ${{ inputs.cache == 'true' && inputs.save-cache == 'true' && steps.load.outputs.cache-hit != 'true' && steps.load.outcome == 'success' && steps.restore.outputs.cache-hit != 'true' }}
+      shell: bash
+      env:
+        IMAGE: ${{ inputs.image }}
+        FILE: ${{ steps.key.outputs.file }}
+      run: docker save "$IMAGE" -o "$FILE"
+    - name: Upload cache entry
+      if: ${{ inputs.cache == 'true' && inputs.save-cache == 'true' && steps.load.outputs.cache-hit != 'true' && steps.load.outcome == 'success' && steps.restore.outputs.cache-hit != 'true' }}
+      uses: actions/cache/save@v6
+      with:
+        path: ${{ steps.key.outputs.file }}
+        key: ${{ steps.key.outputs.key }}
+
+    - name: Start container and wait until healthy
+      if: ${{ inputs.run == 'true' }}
+      shell: bash
+      env:
+        IMAGE: ${{ inputs.image }}
+        NAME: ${{ inputs.name }}
+        PORTS: ${{ inputs.ports }}
+        ENVS: ${{ inputs.env }}
+        CMD: ${{ inputs.command }}
+        HEALTH: ${{ inputs.health-cmd }}
+        WAIT: ${{ inputs.wait-seconds }}
+      run: |
+        set -euo pipefail
+        args=(-d --name "$NAME")
+        for p in $PORTS; do args+=(-p "$p"); done
+        envfile="$(mktemp)"; printf '%s\n' "$ENVS" | sed '/^[[:space:]]*$/d' > "$envfile"
+        args+=(--env-file "$envfile")
+        docker rm -f "$NAME" >/dev/null 2>&1 || true
+        # shellcheck disable=SC2086
+        docker run "${args[@]}" "$IMAGE" $CMD >/dev/null
+        rm -f "$envfile"
+        if [ -n "$HEALTH" ]; then
+          deadline=$((SECONDS + WAIT))
+          until docker exec "$NAME" sh -c "$HEALTH" >/dev/null 2>&1; do
+            if [ "$SECONDS" -ge "$deadline" ]; then
+              echo "::error title=docker-image-cache::$NAME not healthy after ${WAIT}s"; docker logs "$NAME" 2>&1 | tail -n 40; exit 1
+            fi
+            sleep 1
+          done
+          echo "::notice title=docker-image-cache::$NAME healthy after $((SECONDS)) s of step time"
+        fi
