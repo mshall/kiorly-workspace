@@ -1,16 +1,23 @@
 #!/usr/bin/env bash
 # Build a release bundle and hand it to the host. Works from a laptop (read-only review first: --dry-run) and from CI.
 #
-#   deploy.sh <test|pilot|prod> [--tag product=<image tag>]... [--rollback] [--dry-run]     (KX_OFFLINE=1: never contact the cloud)
+#   deploy.sh <test|pilot|prod> [--tag product=<image tag>]... [--hold marketplace | --unhold marketplace] [--rollback] [--dry-run]     (KX_OFFLINE=1: never contact the cloud)
+#
+# S0 hold (W189, TEST only): `--hold marketplace` writes KX_MARKETPLACE_SCALE=0 to release.env; the compose file then runs zero Marketplace containers (platform-api, platform-jobs)
+# and every later release keeps that state, because a release starts from the running release.env. `--unhold marketplace` removes the key (Marketplace starts again at its pinned tag).
+# While held, a release that changes the Marketplace tag (--tag platform=) is refused unless it also carries --unhold. Default (no flag, no key) behaviour is unchanged.
 #
 # Needs: DEPLOY_BUCKET (and for AWS push mode SSM_DOCUMENT, AWS_REGION) in the environment, or `tofu` able to read the env's outputs.
 # KX_PROVIDER=aws (default) uses S3 + SSM Run Command; KX_PROVIDER=huawei uses OBS (obsutil) and the host polls every 60 s.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"; root="$(cd "$here/.." && pwd)"; tofu_root="$(cd "$root/.." && pwd)"; ws="$(cd "$tofu_root/../.." && pwd)"
 env_id="${1:?usage: deploy.sh <test|pilot|prod> [--tag product=tag]... [--rollback] [--dry-run]}"; shift
-provider="${KX_PROVIDER:-aws}"; dry=0; rollback=0; declare -a tags=()
-while [ $# -gt 0 ]; do case "$1" in --tag) tags+=("$2"); shift 2;; --dry-run) dry=1; shift;; --rollback) rollback=1; shift;; *) echo "unknown arg $1" >&2; exit 64;; esac; done
+provider="${KX_PROVIDER:-aws}"; dry=0; rollback=0; hold=""; declare -a tags=()
+while [ $# -gt 0 ]; do case "$1" in --tag) tags+=("$2"); shift 2;; --dry-run) dry=1; shift;; --rollback) rollback=1; shift;; --hold|--unhold) [ -z "$hold" ] || { echo "--hold and --unhold cannot be combined" >&2; exit 64; }; [ "${2:-}" = marketplace ] || { echo "$1 takes the value marketplace (the only holdable product)" >&2; exit 64; }; hold="${1#--}"; shift 2;; *) echo "unknown arg $1" >&2; exit 64;; esac; done
 case "$env_id" in test|pilot|prod) ;; *) echo "env must be test, pilot or prod" >&2; exit 64;; esac
+# the hold is a TEST-window tool (release/rollback matrix, Business-only drill): never pilot or prod
+[ -z "$hold" ] || [ "$env_id" = test ] || { echo "--$hold marketplace is allowed on test only (got $env_id)" >&2; exit 64; }
+[ -z "$hold" ] || [ "$rollback" = 0 ] || { echo "--$hold cannot be combined with --rollback (a rollback restores the previous release.env, including its hold state)" >&2; exit 64; }
 
 if [ -z "${DEPLOY_BUCKET:-}" ] && command -v tofu >/dev/null; then
   out="$(tofu -chdir="$tofu_root/envs/$env_id" output -json deploy 2>/dev/null || true)"
@@ -72,6 +79,15 @@ for t in ${tags[@]+"${tags[@]}"}; do
   p="${t%%=*}"; v="${t#*=}"
   case "$p" in platform) upsert PLATFORM_TAG "$v";; platform-marketplace) upsert PLATFORM_MARKETPLACE_TAG "$v";; platform-provider) upsert PLATFORM_PROVIDER_TAG "$v";; passport) upsert PASSPORT_TAG "$v";; pharmacy-api) upsert PHARMACY_API_TAG "$v";; lab-api) upsert LAB_API_TAG "$v";; radiology-api) upsert RADIOLOGY_API_TAG "$v";; radiology-web) upsert RADIOLOGY_WEB_TAG "$v";; dental-api) upsert DENTAL_API_TAG "$v";; dental-web) upsert DENTAL_WEB_TAG "$v";; orthanc) upsert ORTHANC_TAG "$v";; *) echo "unknown product $p" >&2; exit 64;; esac
 done
+# S0 hold: explicit flag only; the key persists through the release.env carry-over above. deploy.sh only ever writes 0.
+unkey() { grep -v "^$1=" "$rel/release.env" > "$rel/.t" || true; mv "$rel/.t" "$rel/release.env"; }
+if [ "$hold" = hold ]; then upsert KX_MARKETPLACE_SCALE 0; elif [ "$hold" = unhold ]; then unkey KX_MARKETPLACE_SCALE; fi
+if grep -q '^KX_MARKETPLACE_SCALE=' "$rel/release.env"; then
+  [ "$(sed -n 's/^KX_MARKETPLACE_SCALE=//p' "$rel/release.env")" = 0 ] || { echo "release.env KX_MARKETPLACE_SCALE must be 0 (hold) or absent" >&2; exit 65; }
+  [ "$env_id" = test ] || { echo "release.env carries the Marketplace hold but env is $env_id: refusing" >&2; exit 65; }
+  for t in ${tags[@]+"${tags[@]}"}; do case "${t%%=*}" in platform|platform-marketplace) [ "$hold" = hold ] && continue; echo "the Marketplace is held (S0): a --tag ${t%%=*}= release would not start it. Pass --unhold marketplace with it, or release the other product only" >&2; exit 65;; esac; done
+  echo "MARKETPLACE HELD (S0): platform-api and platform-jobs run zero containers in this release; --unhold marketplace starts them"
+fi
 reg="${KX_REGISTRY:-}"
 # the host pulls from this value: a display name such as "kx-test" makes `docker compose pull` fail on the host, so refuse it here
 if [ -n "$reg" ]; then case "$reg" in *.*|*/*) ;; *) echo "KX_REGISTRY must be a full registry URL (for example <account>.dkr.ecr.<region>.amazonaws.com/kx-<env>), got '$reg'" >&2; exit 65;; esac; upsert KX_REGISTRY "$reg"; fi

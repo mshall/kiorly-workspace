@@ -1,0 +1,72 @@
+# S0 Marketplace hold on kx-test (W189; release/rollback matrix case F and check H-x1; Business-only drill precondition).
+# MANUAL ONLY (workflow_dispatch). `hold` makes the next release of the TEST host run zero Marketplace containers (platform-api, platform-jobs) and every later release of any other
+# product keeps it that way; `unhold` starts the Marketplace again at its pinned tag. It goes through the same S3 deploy lock, SSM release and host script as every kx-test release,
+# behind the same launch guard (target kx-test:release-host). TEST only: deploy.sh refuses a hold on pilot or prod. Design and use: infra/tofu/docs/MARKETPLACE_HOLD_S0.md
+name: kx-test marketplace hold
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "hold = stop the Marketplace and keep it stopped across releases; unhold = start it again"
+        required: true
+        type: choice
+        options: [hold, unhold]
+      marketplace_ready_url:
+        description: "Marketplace readiness URL used to verify the state (hold: must stop answering 200; unhold: must answer 200)"
+        required: false
+        type: string
+        default: "https://api.test.kiorly.com/api/v1/health/ready"
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: kx-test-release
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: eu-central-1
+  DEPLOY_BUCKET: kx-test-deploy-990597228737
+  SSM_DOCUMENT: kx-test-deploy
+  KX_REGISTRY: 990597228737.dkr.ecr.eu-central-1.amazonaws.com/kx-test
+
+jobs:
+  hold:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Launch block (fail closed, V20 G19/G20)
+        run: node scripts/launch-block/launch-guard.mjs --target kx-test:release-host --repo kiorly-workspace --sha "$(git rev-parse HEAD 2>/dev/null || echo unknown)" --resources "$DEPLOY_BUCKET $SSM_DOCUMENT $KX_REGISTRY"
+
+      - name: Configure AWS (OIDC)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Apply the ${{ inputs.action }} release to the kx-test host
+        env:
+          ACTION: ${{ inputs.action }}
+        run: |
+          set -euo pipefail
+          case "$ACTION" in hold|unhold) ;; *) echo "bad action" >&2; exit 64;; esac
+          bash infra/tofu/deploy/scripts/gha-kx-test-release.sh "--$ACTION" marketplace
+
+      - name: "Verify the state on the edge (hold = not 200, unhold = 200)"
+        env:
+          ACTION: ${{ inputs.action }}
+          URL: ${{ inputs.marketplace_ready_url }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 36); do
+            code="$(curl -sS -o /dev/null -w '%{http_code}' -m 20 "$URL" || echo 000)"
+            if [ "$ACTION" = hold ] && [ "$code" != 200 ]; then echo "S0 in effect: $URL answers $code"; exit 0; fi
+            if [ "$ACTION" = unhold ] && [ "$code" = 200 ]; then echo "Marketplace back: $URL answers 200"; exit 0; fi
+            echo "waiting ($i/36): $URL -> $code"; sleep 10
+          done
+          echo "::error::state not reached after the $ACTION release" >&2; exit 1

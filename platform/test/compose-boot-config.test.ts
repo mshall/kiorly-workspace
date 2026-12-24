@@ -9,6 +9,7 @@
  * service; no platform-marketplace service; no provider-path fallback to platform-api in Caddy).
  */
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -185,5 +186,32 @@ describe("compose boot config — post-#465 marketplace service", () => {
     assert.match(serviceBlock("platform-jobs"), /platform-api: \{ condition: service_healthy \}/);
     assert.match(serviceBlock("platform-api"), /health\/live/);
     assert.match(serviceBlock("caddy"), /platform-api: \{ condition: service_started, required: false \}/);
+  });
+});
+
+// S0 hold (W189): the Marketplace can be held stopped across releases, and the default stays one container each.
+describe("compose — S0 Marketplace hold (KX_MARKETPLACE_SCALE)", () => {
+  const block = (name: string) => {
+    const lines = read(COMPOSE).split("\n");
+    const start = lines.findIndex((l) => new RegExp(`^  ${name}:\\s*$`).test(l));
+    assert.ok(start >= 0, `${name} not found`);
+    let end = lines.length;
+    for (let i = start + 1; i < lines.length; i++) if (/^  \S/.test(lines[i]) || /^\S/.test(lines[i])) { end = i; break; }
+    return lines.slice(start, end).filter((l) => !/^\s*#/.test(l)).join("\n");
+  };
+
+  it("platform-api scale and platform-jobs replicas come from KX_MARKETPLACE_SCALE and default to 1", () => {
+    assert.match(block("platform-api"), /^\s+scale: \$\{KX_MARKETPLACE_SCALE:-1\}$/m);
+    assert.match(block("platform-jobs"), /deploy: \{ replicas: "\$\{KX_MARKETPLACE_SCALE:-1\}" \}/);
+  });
+
+  it("nothing else is held by it (the Provider, Passport, products and caddy never read the key)", () => {
+    for (const name of ["platform-provider", "passport", "caddy"]) assert.equal(block(name).includes("KX_MARKETPLACE_SCALE"), false, name);
+  });
+
+  it("the deploy script test (real deploy.sh, fake object store) passes: hold persists across releases, unhold restores, pilot/prod refused", () => {
+    const r = spawnSync("bash", [path.join(ROOT, "infra/tofu/deploy/scripts/test-marketplace-hold.sh")], { encoding: "utf8" });
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    assert.match(r.stdout, /hold survives the next release/);
   });
 });

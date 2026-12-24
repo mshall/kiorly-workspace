@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # GitHub Actions helper: serialize kx-test releases across product repos, then hand off to deploy.sh.
 #
-#   gha-kx-test-release.sh --tag product=tag [--tag product=tag ...] [--smoke-url URL]...
+#   gha-kx-test-release.sh --tag product=tag [--tag product=tag ...] [--hold marketplace | --unhold marketplace] [--smoke-url URL]...
+#   (--hold / --unhold: S0 Marketplace hold, see deploy.sh and infra/tofu/docs/MARKETPLACE_HOLD_S0.md; a hold or unhold alone needs no --tag)
 #
 # Requires (env): DEPLOY_BUCKET, SSM_DOCUMENT, AWS_REGION, KX_REGISTRY
 # Optional: LOCK_WAIT_MINUTES (default 30), LOCK_STALE_MINUTES (default 40)
@@ -13,10 +14,12 @@ here="$(cd "$(dirname "$0")" && pwd)"
 
 declare -a tags=()
 declare -a smoke_urls=()
+hold=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --tag) tags+=("$2"); shift 2 ;;
     --smoke-url) smoke_urls+=("$2"); shift 2 ;;
+    --hold|--unhold) [ -z "$hold" ] || { echo "--hold and --unhold cannot be combined" >&2; exit 64; }; [ "${2:-}" = marketplace ] || { echo "$1 takes the value marketplace" >&2; exit 64; }; hold="${1#--}"; shift 2 ;;
     -h|--help)
       sed -n '2,12p' "$0"
       exit 0
@@ -24,7 +27,7 @@ while [ $# -gt 0 ]; do
     *) echo "unknown arg: $1" >&2; exit 64 ;;
   esac
 done
-[ "${#tags[@]}" -gt 0 ] || { echo "pass at least one --tag product=tag" >&2; exit 64; }
+[ "${#tags[@]}" -gt 0 ] || [ -n "$hold" ] || { echo "pass at least one --tag product=tag (or --hold/--unhold marketplace)" >&2; exit 64; }
 
 : "${DEPLOY_BUCKET:?set DEPLOY_BUCKET}"
 : "${SSM_DOCUMENT:?set SSM_DOCUMENT}"
@@ -157,11 +160,12 @@ EOF
 preflight_host_disk
 
 tag_args=()
-for t in "${tags[@]}"; do
+for t in ${tags[@]+"${tags[@]}"}; do
   tag_args+=(--tag "$t")
 done
+[ -z "$hold" ] || tag_args+=("--$hold" marketplace)
 
-echo "releasing to kx-test: ${tags[*]}"
+echo "releasing to kx-test: ${tags[*]-} ${hold:+(--$hold marketplace)}"
 DEPLOY_BUCKET="$DEPLOY_BUCKET" SSM_DOCUMENT="$SSM_DOCUMENT" AWS_REGION="$AWS_REGION" \
   KX_REGISTRY="$KX_REGISTRY" \
   bash "$here/deploy.sh" test "${tag_args[@]}"
@@ -205,4 +209,11 @@ clamd_smoke() {
   printf 'clamd smoke: %s\n' "$out"
   if [ "$status" != "Success" ]; then echo "::error::kx-test clamd smoke failed (status=$status)" >&2; return 1; fi
 }
-clamd_smoke
+# S0: while the Marketplace is held there is no platform-jobs container to run the scan from (by design, not a failure): the release the host just applied records the hold in
+# release.env. The skip is explicit, printed, and only when that recorded state says held; a normal release still runs the full clamd smoke (fail closed).
+applied_env="$(aws s3 cp "s3://${DEPLOY_BUCKET}/releases/current/release.env" - 2>/dev/null || true)"
+if printf '%s\n' "$applied_env" | grep -qx 'KX_MARKETPLACE_SCALE=0'; then
+  echo "clamd smoke: SKIPPED (UNVERIFIED): Marketplace is held (S0), platform-jobs does not run. Run it after --unhold."
+else
+  clamd_smoke
+fi
