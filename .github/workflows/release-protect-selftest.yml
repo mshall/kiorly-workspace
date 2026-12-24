@@ -1,0 +1,42 @@
+# Image protection and rollback safety selftest (W277): policy simulation, manifest checks and the local-registry end to end. No cloud, no secret, synthetic images.
+name: release-protect-selftest
+
+on:
+  pull_request:
+    paths:
+      - "infra/tofu/deploy/scripts/release-*.mjs"
+      - "infra/tofu/deploy/scripts/ecr-*"
+      - "infra/tofu/deploy/scripts/test-ecr-protect.sh"
+      - "infra/tofu/deploy/scripts/kx-release-protect.sh"
+      - "infra/tofu/deploy/scripts/gha-kx-test-release.sh"
+      - "infra/tofu/deploy/compose/docker-compose.yml"
+      - "infra/tofu/modules/container_registry/aws/**"
+      - ".github/workflows/release-protect-selftest.yml"
+  push:
+    branches: [main]
+    paths:
+      - "infra/tofu/deploy/scripts/release-*.mjs"
+      - "infra/tofu/deploy/scripts/ecr-*"
+      - "infra/tofu/modules/container_registry/aws/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-protect-selftest-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 26 }
+      - name: policy simulation, manifest, rotation (offline)
+        run: node --test infra/tofu/deploy/scripts/release-protect.test.mjs
+      - name: shell syntax
+        run: for f in ecr-protect.sh kx-release-protect.sh ecr-policy-preview.sh gha-kx-test-release.sh test-ecr-protect.sh; do bash -n "infra/tofu/deploy/scripts/$f"; done
+      - name: protect, delete the build copies, restore the previous digest (private registry container)
+        run: bash infra/tofu/deploy/scripts/test-ecr-protect.sh

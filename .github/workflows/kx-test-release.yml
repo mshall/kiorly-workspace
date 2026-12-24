@@ -24,6 +24,16 @@ on:
         required: false
         type: string
         default: ""
+      protect:
+        description: "Copy the running and the released images into the protected release repository and write the release manifest (W277). Needs the release repository (tofu apply by the founder); default off."
+        required: false
+        type: boolean
+        default: false
+      compat_json:
+        description: 'Compatibility metadata per service for the release manifest, e.g. {"platform-sites":{"appVersion":"...","dbSchema":"none","apiContract":"v1","rendererVersion":"1.4.0","snapshotSchemaMax":2}} (only used when protect is true)'
+        required: false
+        type: string
+        default: ""
       workspace_ref:
         description: "kiorly-workspace ref to run deploy scripts from"
         required: false
@@ -71,8 +81,12 @@ jobs:
 
       - name: Release to kx-test host
         working-directory: workspace
+        env:
+          KX_RELEASE_PROTECT: ${{ inputs.protect && 'on' || 'off' }}
+          KX_COMPAT_JSON: ${{ inputs.compat_json }}
         run: |
           set -euo pipefail
+          if [ -n "$KX_COMPAT_JSON" ]; then printf '%s' "$KX_COMPAT_JSON" > "$RUNNER_TEMP/compat.json"; export KX_COMPAT_FILE="$RUNNER_TEMP/compat.json"; fi
           args=()
           for t in ${{ inputs.tags }}; do
             args+=(--tag "$t")

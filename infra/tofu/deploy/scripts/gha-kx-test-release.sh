@@ -159,6 +159,13 @@ EOF
 }
 preflight_host_disk
 
+# Image protection (W277, opt-in: KX_RELEASE_PROTECT=on, default off). Before the deploy the running release is copied into the protected release repository, so the
+# image a rollback needs can no longer be expired by the build-repository lifecycle rule; after the smoke the manifest is written and the deployed-/rollback- tags move.
+# Needs the release repository (tofu: container_registry protected.tf) and ecr:* on it for this role; see docs/IMAGE_RETENTION_ROLLBACK.md. Fails closed when enabled.
+if [ "${KX_RELEASE_PROTECT:-off}" = on ] && [ "${#tags[@]}" -gt 0 ]; then
+  echo "protecting the running release images"; bash "$here/kx-release-protect.sh" pre
+fi
+
 tag_args=()
 for t in ${tags[@]+"${tags[@]}"}; do
   tag_args+=(--tag "$t")
@@ -216,4 +223,8 @@ if printf '%s\n' "$applied_env" | grep -qx 'KX_MARKETPLACE_SCALE=0'; then
   echo "clamd smoke: SKIPPED (UNVERIFIED): Marketplace is held (S0), platform-jobs does not run. Run it after --unhold."
 else
   clamd_smoke
+fi
+
+if [ "${KX_RELEASE_PROTECT:-off}" = on ] && [ "${#tags[@]}" -gt 0 ]; then
+  echo "protecting the released images and writing the release manifest"; bash "$here/kx-release-protect.sh" post
 fi
