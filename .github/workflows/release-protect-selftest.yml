@@ -36,6 +36,8 @@ jobs:
         with: { node-version: 26 }
       - name: policy simulation, manifest, rotation (offline)
         run: node --test infra/tofu/deploy/scripts/release-protect.test.mjs
+      - name: compat descriptor checks, upgrade and rollback refusals (offline, W307)
+        run: node --test infra/tofu/deploy/scripts/release-compat.test.mjs
       - name: shell syntax
         run: for f in ecr-protect.sh kx-release-protect.sh ecr-policy-preview.sh gha-kx-test-release.sh test-ecr-protect.sh; do bash -n "infra/tofu/deploy/scripts/$f"; done
       - name: protect, delete the build copies, restore the previous digest (private registry container)
