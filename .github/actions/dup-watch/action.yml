@@ -26,6 +26,11 @@ inputs:
     required: false
     default: ""
 
+  exclude-type-only:
+    description: "Set to true to leave type aliases and interfaces out of the near-duplicate-function metric (default false, unchanged behaviour)"
+    required: false
+    default: "false"
+
 runs:
   using: composite
   steps:
@@ -36,10 +41,12 @@ runs:
         COUNT_THRESHOLD: ${{ inputs.count-threshold }}
         REPO_NAME: ${{ inputs.name }}
         REFERENCE: ${{ inputs.reference }}
+        EXCLUDE_TYPE_ONLY: ${{ inputs.exclude-type-only }}
       run: |
         set -euo pipefail
         args=(check --baseline "$BASELINE" --threshold "$THRESHOLD" --count-threshold "$COUNT_THRESHOLD" --out "$RUNNER_TEMP/dup-watch")
         if [ -n "$REPO_NAME" ]; then args+=(--name "$REPO_NAME"); fi
+        if [ "$EXCLUDE_TYPE_ONLY" = "true" ]; then args+=(--exclude-type-only); fi
         while IFS= read -r line; do
           if [ -n "$line" ]; then args+=(--reference "$line"); fi
         done <<< "$REFERENCE"

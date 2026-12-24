@@ -6,6 +6,7 @@ on:
   pull_request:
     paths:
       - "scripts/dup-watch.mjs"
+      - "scripts/dup-watch.test.mjs"
       - ".github/actions/dup-watch/**"
       - ".github/workflows/dup-watch-selftest.yml"
       - ".dup-watch.baseline.json"
@@ -23,6 +24,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+      - name: unit tests (pair exemptions, --exclude-type-only, default behaviour)
+        run: node --test scripts/dup-watch.test.mjs
       - name: dogfood, gate on this repo (must pass)
         uses: ./.github/actions/dup-watch
         with:
