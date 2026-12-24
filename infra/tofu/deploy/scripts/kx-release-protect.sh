@@ -4,6 +4,7 @@
 #   kx-release-protect.sh pre     before the deploy: protect what is running now (it becomes the rollback target the moment the new release applies)
 #   kx-release-protect.sh post    after the release applied and the smoke passed: write the manifest, move deployed-/rollback- tags, verify, store the manifest
 # Env: DEPLOY_BUCKET, AWS_REGION, KX_REGISTRY (<registry>/kx-<env>), KX_ENV (default test), KX_COMPAT_FILE (JSON {service: {appVersion, dbSchema, apiContract, ...}}),
+#      KX_COMPAT_DESCRIPTOR_FILE (provider-sites compat.json of the release SHA; D-T gate, default unset = no change), KX_DEPLOY_SERVICES (comma list of the --tag products),
 #      KX_PROTECT_BOOTSTRAP=1 (first adoption: images that already expired are listed, not fatal), KX_ROLLBACK_DEPTH.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"; compose="$here/../compose/docker-compose.yml"
@@ -11,6 +12,15 @@ phase="${1:?usage: kx-release-protect.sh pre|post}"
 : "${DEPLOY_BUCKET:?}" "${AWS_REGION:?}" "${KX_REGISTRY:?}"
 env_id="${KX_ENV:-test}"; reg="${KX_REGISTRY%/}"; rel="$reg/release"; work="$(mktemp -d)"; trap 'rm -rf "$work"' EXIT
 registry_host="${reg%%/*}"
+
+# D-T compatibility gate (W311). Runs FIRST in the pre phase, before any registry login, copy or deploy step: an unsafe upgrade or rollback is refused here. Off unless a descriptor is
+# supplied. The running manifest is the one stored by the last post phase; no manifest or one without the snapshot keys fails closed (KX_PROTECT_BOOTSTRAP=1 adopts the first release).
+if [ "$phase" = pre ] && [ -n "${KX_COMPAT_DESCRIPTOR_FILE:-}" ]; then
+  gate_args=(gate --descriptor "$KX_COMPAT_DESCRIPTOR_FILE" --deploy "${KX_DEPLOY_SERVICES:-}")
+  if aws s3 cp "s3://$DEPLOY_BUCKET/releases/manifests/$env_id/latest.json" "$work/current-manifest.json" --only-show-errors 2>/dev/null; then gate_args+=(--current "$work/current-manifest.json"); fi
+  [ "${KX_PROTECT_BOOTSTRAP:-0}" != 1 ] || gate_args+=(--bootstrap)
+  node "$here/release-compat.mjs" "${gate_args[@]}" || { echo "::error::compatibility gate refused this release before any deploy step (see FAIL lines above)" >&2; exit 1; }
+fi
 aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "$registry_host" >/dev/null
 export KX_REGISTRY_BASIC="AWS:$(aws ecr get-login-password --region "$AWS_REGION")"
 aws s3 cp "s3://$DEPLOY_BUCKET/releases/current/release.env" "$work/release.env" --only-show-errors
@@ -35,6 +45,7 @@ if [ "$missing" -gt 0 ] && [ "${KX_PROTECT_BOOTSTRAP:-0}" != 1 ]; then echo "::e
 
 compat_args=(); [ -z "${KX_COMPAT_FILE:-}" ] || compat_args=(--compat "$KX_COMPAT_FILE")
 node "$here/release-manifest.mjs" build --env "$env_id" --release-id "$rid" --registry "$reg" --release-env "$work/release.env" --compose "$compose" --digests "$work/digests.json" "${compat_args[@]}" --out "$work/manifest.json"
+if [ -n "${KX_COMPAT_DESCRIPTOR_FILE:-}" ]; then node "$here/release-compat.mjs" validate --descriptor "$KX_COMPAT_DESCRIPTOR_FILE" "$work/manifest.json" || { echo "::error::the release manifest disagrees with the compat descriptor; not stored" >&2; exit 1; }; fi
 bash "$here/ecr-protect.sh" ensure --current --manifest "$work/manifest.json"
 aws s3 cp "$work/manifest.json" "s3://$DEPLOY_BUCKET/releases/manifests/$env_id/$rid.json" --only-show-errors --sse AES256
 aws s3 cp "$work/manifest.json" "s3://$DEPLOY_BUCKET/releases/manifests/$env_id/latest.json" --only-show-errors --sse AES256

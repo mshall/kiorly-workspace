@@ -26,8 +26,9 @@ const DIGEST = /^sha256:[0-9a-f]{64}$/;
 const BASE_COMPAT = ['appVersion', 'dbSchema', 'apiContract'];
 // extra required keys per service id (the snapshot schema is closed: a renderer that does not know a newer snapshot refuses it, so the pair must be checkable)
 export const REQUIRED_COMPAT = {
-  'platform-sites': ['rendererVersion', 'snapshotSchemaMax'],
-  'platform-provider': ['snapshotSchemaEmits'],
+  // snapshotFeatures / snapshotFeaturesEmits (W307/W311, D-T): the optional snapshot features the renderer reads and the publisher emits ([] when none); the release-compat gate compares them
+  'platform-sites': ['rendererVersion', 'snapshotSchemaMax', 'snapshotFeatures'],
+  'platform-provider': ['snapshotSchemaEmits', 'snapshotFeaturesEmits'],
 };
 
 export const protectedTags = (service, depth = DEFAULT_DEPTH) => [`candidate-${service}`, `deployed-${service}`, ...Array.from({ length: depth }, (_, i) => `rollback-${service}-${i + 1}`)];

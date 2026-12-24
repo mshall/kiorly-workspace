@@ -163,7 +163,9 @@ preflight_host_disk
 # image a rollback needs can no longer be expired by the build-repository lifecycle rule; after the smoke the manifest is written and the deployed-/rollback- tags move.
 # Needs the release repository (tofu: container_registry protected.tf) and ecr:* on it for this role; see docs/IMAGE_RETENTION_ROLLBACK.md. Fails closed when enabled.
 if [ "${KX_RELEASE_PROTECT:-off}" = on ] && [ "${#tags[@]}" -gt 0 ]; then
-  echo "protecting the running release images"; bash "$here/kx-release-protect.sh" pre
+  echo "protecting the running release images"
+  # D-T gate (W311): the products of this release, so the compatibility gate knows which snapshot service changes; unset descriptor = gate off
+  KX_DEPLOY_SERVICES="$(for t in "${tags[@]}"; do printf '%s\n' "${t%%=*}"; done | paste -sd, -)" bash "$here/kx-release-protect.sh" pre
 fi
 
 tag_args=()
@@ -226,5 +228,5 @@ else
 fi
 
 if [ "${KX_RELEASE_PROTECT:-off}" = on ] && [ "${#tags[@]}" -gt 0 ]; then
-  echo "protecting the released images and writing the release manifest"; bash "$here/kx-release-protect.sh" post
+  echo "protecting the released images and writing the release manifest"; KX_DEPLOY_SERVICES="$(for t in "${tags[@]}"; do printf '%s\n' "${t%%=*}"; done | paste -sd, -)" bash "$here/kx-release-protect.sh" post
 fi

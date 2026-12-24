@@ -83,7 +83,7 @@ test('planRotation is idempotent for the same digest and never reorders ahead of
 const releaseEnv = 'KX_REGISTRY=' + reg + '\nPLATFORM_TAG=aaaa1111\nPLATFORM_SITES_TAG=bbbb2222-sites\nPLATFORM_PROVIDER_TAG=cccc3333-provider-svc\nPASSPORT_TAG=dddd4444\nPHARMACY_API_TAG=eeee5555\nLAB_API_TAG=ffff6666\n';
 const digests = { [`${reg}/platform:aaaa1111`]: d(1), [`${reg}/platform:bbbb2222-sites`]: d(2), [`${reg}/platform:cccc3333-provider-svc`]: d(3), [`${reg}/passport:dddd4444`]: d(4), [`${reg}/pharmacy-api:eeee5555`]: d(5), [`${reg}/lab-api:ffff6666`]: d(6) };
 const base = { appVersion: 'abc', dbSchema: 'none', apiContract: 'v1' };
-const compat = { platform: base, 'platform-sites': { ...base, rendererVersion: '1.4.0', snapshotSchemaMax: 2 }, 'platform-provider': { ...base, snapshotSchemaEmits: 2 }, passport: base, 'pharmacy-api': base, 'lab-api': base };
+const compat = { platform: base, 'platform-sites': { ...base, rendererVersion: '1.4.0', snapshotSchemaMax: 2, snapshotFeatures: [] }, 'platform-provider': { ...base, snapshotSchemaEmits: 2, snapshotFeaturesEmits: [] }, passport: base, 'pharmacy-api': base, 'lab-api': base };
 const mk = (over = {}) => buildManifest({ env: 'test', releaseId: '20261226T000000Z-abcd1234', registry: reg, releaseEnvText: releaseEnv, composeText: compose, digests, compat, now: '2026-12-26T00:00:00Z', ...over });
 
 test('compose image lines map tag variables to repositories and service ids', () => {
@@ -112,7 +112,7 @@ test('verify: an older manifest only needs any protected tag; strictTags demands
   assert.deepEqual(verifyProtected(m, moved), []); assert.ok(verifyProtected(m, moved, { strictTags: true }).length > 0);
 });
 test('rollback-check: the closed snapshot schema blocks rolling the renderer behind the running publisher', () => {
-  const cur = mk(); const old = mk({ releaseId: 'old', compat: { ...compat, 'platform-sites': { ...base, rendererVersion: '1.3.0', snapshotSchemaMax: 1 } } });
+  const cur = mk(); const old = mk({ releaseId: 'old', compat: { ...compat, 'platform-sites': { ...base, rendererVersion: '1.3.0', snapshotSchemaMax: 1, snapshotFeatures: [] } } });
   assert.ok(rollbackCheck(old, cur).some((e) => /accepts snapshot schema <= 1 but the running publisher emits 2/.test(e)));
   assert.deepEqual(rollbackCheck(cur, cur), []);
   const unsafe = mk({ compat: { ...compat, passport: { ...base, rollbackSafe: false } } }); assert.ok(rollbackCheck(unsafe, cur).some((e) => /rollbackSafe=false/.test(e)));

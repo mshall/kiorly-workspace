@@ -34,6 +34,11 @@ on:
         required: false
         type: string
         default: ""
+      compat_descriptor:
+        description: 'D-T compatibility gate (W311): the provider-sites packages/compat/compat.json of the release SHA, as a JSON string. With protect true the release is REFUSED before any deploy step when it would upgrade or roll the snapshot renderer/publisher unsafely, and the manifest compat values for platform-sites and platform-provider are taken from it (a disagreeing compat_json value is refused). Empty (default) = no gate, nothing changes.'
+        required: false
+        type: string
+        default: ""
       workspace_ref:
         description: "kiorly-workspace ref to run deploy scripts from"
         required: false
@@ -84,9 +89,21 @@ jobs:
         env:
           KX_RELEASE_PROTECT: ${{ inputs.protect && 'on' || 'off' }}
           KX_COMPAT_JSON: ${{ inputs.compat_json }}
+          KX_COMPAT_DESCRIPTOR: ${{ inputs.compat_descriptor }}
         run: |
           set -euo pipefail
           if [ -n "$KX_COMPAT_JSON" ]; then printf '%s' "$KX_COMPAT_JSON" > "$RUNNER_TEMP/compat.json"; export KX_COMPAT_FILE="$RUNNER_TEMP/compat.json"; fi
+          if [ -n "$KX_COMPAT_DESCRIPTOR" ]; then
+            if [ "$KX_RELEASE_PROTECT" = on ]; then
+              printf '%s' "$KX_COMPAT_DESCRIPTOR" > "$RUNNER_TEMP/compat-descriptor.json"; export KX_COMPAT_DESCRIPTOR_FILE="$RUNNER_TEMP/compat-descriptor.json"
+              [ -f "$RUNNER_TEMP/compat.json" ] || echo '{}' > "$RUNNER_TEMP/compat.json"
+              # manifest values come from the descriptor; a compat_json value that disagrees refuses the release here, before the deploy
+              node infra/tofu/deploy/scripts/release-compat.mjs derive --descriptor "$KX_COMPAT_DESCRIPTOR_FILE" --base "$RUNNER_TEMP/compat.json" --out "$RUNNER_TEMP/compat.derived.json"
+              mv "$RUNNER_TEMP/compat.derived.json" "$RUNNER_TEMP/compat.json"; export KX_COMPAT_FILE="$RUNNER_TEMP/compat.json"
+            else
+              echo "::notice::compat_descriptor ignored: protect is false (the D-T gate runs only with protect true)"
+            fi
+          fi
           args=()
           for t in ${{ inputs.tags }}; do
             args+=(--tag "$t")
