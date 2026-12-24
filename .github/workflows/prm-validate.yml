@@ -37,5 +37,11 @@ jobs:
           if grep -E '[[:space:]]registry/products/' "$RUNNER_TEMP/changes.txt" | grep -qv '/\.gitkeep$'; then
             node tools/prm/bin/prm-validate.mjs --registry registry --changed "$RUNNER_TEMP/changes.txt"
           else
-            node tools/prm/bin/prm-validate.mjs --registry registry
+            # An EMPTY registry is only accepted while bootstrapping: the base branch has no product folder yet.
+            # Once any product exists on the base, an empty or missing registry is a failure (exit 2), never --allow-empty.
+            if git ls-tree --name-only "origin/${GITHUB_BASE_REF}" registry/products/ | grep -qv '/\.gitkeep$'; then
+              node tools/prm/bin/prm-validate.mjs --registry registry
+            else
+              node tools/prm/bin/prm-validate.mjs --registry registry --allow-empty
+            fi
           fi
