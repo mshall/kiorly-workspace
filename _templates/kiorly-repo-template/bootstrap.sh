@@ -29,4 +29,5 @@ else
 fi
 # Self-check against the mandatory baseline (ci-template/BASELINE.md). Run-evidence rules are UNVERIFIED until the first CI runs.
 if [ -f "$here/../../tools/ci-baseline/check.mjs" ]; then node "$here/../../tools/ci-baseline/check.mjs" "$target" --repo "$(basename "$target")" || true; fi
-echo "Pinned CI library to ${sha}. Add .nvmrc, package-lock.json and npm scripts, then open a PR."
+if [ -n "$id" ]; then echo "Pinned CI library to ${sha}. Skeleton for ${id} copied (.nvmrc, package.json, lockfile, scripts included): open a PR."
+else echo "Pinned CI library to ${sha}. Add .nvmrc, package-lock.json and npm scripts, then open a PR."; fi
