@@ -1,0 +1,162 @@
+#!/usr/bin/env node
+// Release manifest + protected-image checks (W277, D-AG image retention and rollback safety). Pure logic with a thin CLI; no cloud SDK.
+//
+// WHY: the shared build repositories expire images by count (`keep the newest 15`, see infra/tofu/docs/IMAGE_RETENTION_ROLLBACK.md). An image that is deployed, or that a
+// rollback needs, can therefore vanish (kx-test release failed once on an expired Provider image). ECR lifecycle rules have no "keep" action and cannot exclude a tag,
+// so protection is structural: every deployed and rollback image is also stored in a RELEASE repository whose lifecycle policy has no tag-based expiry, under the tags
+//   deployed-<service>            the digest running now
+//   rollback-<service>-<n>        the n-th previous digest (n = 1..depth)
+//   candidate-<service>           the digest being released (kept until the next release replaces it)
+// A manifest (kiorly.release-manifest/1) records, per service, the source reference, the digest, the protected reference and compatibility metadata.
+//
+// Commands (all offline unless an inventory source is given; no command mutates a registry):
+//   build        --env test --release-id ID --registry R --release-env release.env --compose docker-compose.yml --digests digests.json [--compat compat.json] [--previous ID] [--out f]
+//   validate     <manifest.json>...                           schema and required compatibility keys
+//   verify       --inventory inventory.json [--strict-tags] <manifest.json>... every referenced digest is in the release repository AND carries a protected tag (fails otherwise)
+//   rollback-check --target target.json --current current.json compatibility of rolling back from current to target
+//   plan-rotation --inventory inventory.json --service S --digest D [--depth N]   prints the ordered tag operations ("tag <tag> <digest>") that keep every old digest protected
+//   inventory-oci --repo <registry-host/repository>            prints {repository, images:[{digest,tags}]} through the OCI distribution API (token in KX_REGISTRY_BASIC=user:password)
+// Exit codes: 0 ok, 1 findings, 64 usage.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+
+export const SCHEMA = 'kiorly.release-manifest/1';
+export const DEFAULT_DEPTH = 3;
+const DIGEST = /^sha256:[0-9a-f]{64}$/;
+const BASE_COMPAT = ['appVersion', 'dbSchema', 'apiContract'];
+// extra required keys per service id (the snapshot schema is closed: a renderer that does not know a newer snapshot refuses it, so the pair must be checkable)
+export const REQUIRED_COMPAT = {
+  // snapshotFeatures / snapshotFeaturesEmits (W307/W311, D-T): the optional snapshot features the renderer reads and the publisher emits ([] when none); the release-compat gate compares them
+  'platform-sites': ['rendererVersion', 'snapshotSchemaMax', 'snapshotFeatures'],
+  'platform-provider': ['snapshotSchemaEmits', 'snapshotFeaturesEmits'],
+};
+
+export const protectedTags = (service, depth = DEFAULT_DEPTH) => [`candidate-${service}`, `deployed-${service}`, ...Array.from({ length: depth }, (_, i) => `rollback-${service}-${i + 1}`)];
+export const isProtectedTag = (t) => /^(deployed|candidate)-[a-z0-9][a-z0-9-]*$/.test(t) || /^rollback-[a-z0-9][a-z0-9-]*-\d+$/.test(t);
+
+export function parseEnv(text) {
+  const out = {};
+  for (const line of text.split('\n')) { const m = /^([A-Z0-9_]+)=(.*)$/.exec(line.trim()); if (m) out[m[1]] = m[2]; }
+  return out;
+}
+// `image: ${KX_REGISTRY}/<repository>:${<NAME>_TAG...}` lines of the compose file are the single source of which tag variable belongs to which repository
+export function parseComposeImages(text) {
+  const out = [];
+  for (const m of text.matchAll(/image:\s*\$\{KX_REGISTRY\}\/([a-z0-9-]+):\$\{([A-Z0-9_]+_TAG)(?::-[^}]*)?\}/g)) if (!out.some((o) => o.envVar === m[2])) out.push({ repository: m[1], envVar: m[2] });
+  return out;
+}
+export const serviceId = (envVar) => envVar.replace(/_TAG$/, '').toLowerCase().replace(/_/g, '-');
+
+export function buildManifest({ env, releaseId, previousReleaseId = null, registry, releaseRepository = 'release', releaseEnvText, composeText, digests, compat = {}, ci = {}, now = new Date().toISOString() }) {
+  const rel = parseEnv(releaseEnvText);
+  const base = registry.replace(/\/$/, '');
+  const services = {};
+  for (const { repository, envVar } of parseComposeImages(composeText)) {
+    const tag = rel[envVar];
+    if (!tag || tag === 'unset') continue;
+    const id = serviceId(envVar);
+    const sourceRef = `${base}/${repository}:${tag}`;
+    const digest = digests[sourceRef];
+    if (!digest) throw new Error(`no digest for ${sourceRef}`);
+    services[id] = { sourceRef, digest, protectedRef: `${base}/${releaseRepository}@${digest}`, protectedTags: [`deployed-${id}`], compat: compat[id] ?? {} };
+  }
+  return { schema: SCHEMA, env, releaseId, previousReleaseId, createdAt: now, ci, releaseRepository: `${base}/${releaseRepository}`, services };
+}
+
+export function validateManifest(m) {
+  const errors = [];
+  const e = (s) => errors.push(s);
+  if (!m || m.schema !== SCHEMA) e(`schema must be ${SCHEMA}`);
+  for (const k of ['env', 'releaseId', 'releaseRepository']) if (!m?.[k] || typeof m[k] !== 'string') e(`${k} is required`);
+  const svcs = Object.entries(m?.services ?? {});
+  if (!svcs.length) e('services must not be empty');
+  for (const [id, s] of svcs) {
+    if (!DIGEST.test(s?.digest ?? '')) e(`${id}: digest must be sha256:<64 hex>`);
+    if (!/^[^\s@]+:[^\s@:/]+$/.test(s?.sourceRef ?? '')) e(`${id}: sourceRef must be <repository>:<tag>`);
+    if (s?.protectedRef !== `${m.releaseRepository}@${s?.digest}`) e(`${id}: protectedRef must be <releaseRepository>@<digest>`);
+    if (!Array.isArray(s?.protectedTags) || !s.protectedTags.length || !s.protectedTags.every(isProtectedTag)) e(`${id}: protectedTags must be non-empty protected tags`);
+    for (const k of [...BASE_COMPAT, ...(REQUIRED_COMPAT[id] ?? [])]) if (s?.compat?.[k] === undefined || s.compat[k] === '') e(`${id}: compat.${k} is required`);
+  }
+  return errors;
+}
+
+// inventory: { repository, images: [{ digest, tags: [] }] } for the RELEASE repository
+// strictTags: the manifest is the CURRENT release, so the tag it recorded (deployed-<service>) must still be on the digest. An older manifest only needs ANY protected tag
+// (its digest has legitimately moved to rollback-<service>-n).
+export function verifyProtected(m, inventory, { strictTags = false } = {}) {
+  const errors = [];
+  const byDigest = new Map((inventory?.images ?? []).map((i) => [i.digest, i.tags ?? []]));
+  for (const [id, s] of Object.entries(m.services ?? {})) {
+    if (!byDigest.has(s.digest)) { errors.push(`${id}: ${s.digest} is MISSING from the release repository`); continue; }
+    const tags = byDigest.get(s.digest);
+    if (!tags.some(isProtectedTag)) errors.push(`${id}: ${s.digest} is UNPROTECTED (tags: ${tags.join(',') || 'none'}); a lifecycle run may remove it`);
+    if (strictTags) for (const t of s.protectedTags ?? []) if (!tags.includes(t)) errors.push(`${id}: the manifest says ${t} but the tag is not on ${s.digest}`);
+  }
+  return errors;
+}
+
+export function rollbackCheck(target, current) {
+  const errors = [];
+  for (const [id, s] of Object.entries(target.services ?? {})) if (s.compat?.rollbackSafe === false) errors.push(`${id}: the target release is marked rollbackSafe=false (a non-additive change shipped after it)`);
+  // the closed snapshot schema: a renderer that does not know the schema the running publisher emits refuses every new snapshot
+  const sitesMax = target.services?.['platform-sites']?.compat?.snapshotSchemaMax ?? current.services?.['platform-sites']?.compat?.snapshotSchemaMax;
+  const emits = current.services?.['platform-provider']?.compat?.snapshotSchemaEmits;
+  if (sitesMax !== undefined && emits !== undefined && Number(sitesMax) < Number(emits)) errors.push(`platform-sites: the target renderer accepts snapshot schema <= ${sitesMax} but the running publisher emits ${emits}`);
+  if (target.env !== current.env) errors.push(`environment differs (${target.env} vs ${current.env})`);
+  return errors;
+}
+
+// Ordered tag operations that never leave an old digest without a protected tag:
+//   candidate := new, then shift rollback-n := rollback-(n-1) from the oldest, rollback-1 := deployed, deployed := new.
+export function planRotation(inventory, service, newDigest, depth = DEFAULT_DEPTH) {
+  const tagDigest = new Map();
+  for (const i of inventory?.images ?? []) for (const t of i.tags ?? []) tagDigest.set(t, i.digest);
+  const ops = [];
+  const dep = tagDigest.get(`deployed-${service}`);
+  if (dep === newDigest) return { ops: [], note: 'already deployed' };
+  ops.push(['copy-candidate', `candidate-${service}`, newDigest]);
+  for (let n = depth; n >= 2; n--) { const prev = tagDigest.get(`rollback-${service}-${n - 1}`); if (prev) ops.push(['tag', `rollback-${service}-${n}`, prev]); }
+  if (dep) ops.push(['tag', `rollback-${service}-1`, dep]);
+  ops.push(['tag', `deployed-${service}`, newDigest]);
+  return { ops };
+}
+
+export async function inventoryOci(repo, { fetchImpl = fetch, basic = process.env.KX_REGISTRY_BASIC, scheme = process.env.KX_REGISTRY_SCHEME || 'https' } = {}) {
+  const i = repo.indexOf('/');
+  const host = repo.slice(0, i), name = repo.slice(i + 1);
+  const headers = basic ? { authorization: `Basic ${Buffer.from(basic).toString('base64')}` } : {};
+  const accept = 'application/vnd.oci.image.index.v1+json, application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json, application/vnd.docker.distribution.manifest.list.v2+json';
+  const tl = await fetchImpl(`${scheme}://${host}/v2/${name}/tags/list`, { headers });
+  if (!tl.ok) throw new Error(`tags/list ${tl.status}`);
+  const tags = (await tl.json()).tags ?? [];
+  const byDigest = new Map();
+  for (const t of tags) {
+    const r = await fetchImpl(`${scheme}://${host}/v2/${name}/manifests/${t}`, { method: 'HEAD', headers: { ...headers, accept } });
+    if (!r.ok) throw new Error(`manifest ${t} ${r.status}`);
+    const d = r.headers.get('docker-content-digest');
+    byDigest.set(d, [...(byDigest.get(d) ?? []), t]);
+  }
+  return { repository: repo, images: [...byDigest].map(([digest, t]) => ({ digest, tags: t })) };
+}
+
+const arg = (a, k) => { const i = a.indexOf(k); return i < 0 ? undefined : a[i + 1]; };
+const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
+const files = (a) => a.filter((x, i) => !x.startsWith('--') && !(i > 0 && a[i - 1].startsWith('--')));
+async function main(argv) {
+  const [cmd, ...a] = argv;
+  const fail = (errs) => { for (const x of errs) console.error(`FAIL ${x}`); return 1; };
+  if (cmd === 'build') {
+    const m = buildManifest({ env: arg(a, '--env'), releaseId: arg(a, '--release-id'), previousReleaseId: arg(a, '--previous') ?? null, registry: arg(a, '--registry'), releaseRepository: arg(a, '--release-repo') ?? 'release',
+      releaseEnvText: readFileSync(arg(a, '--release-env'), 'utf8'), composeText: readFileSync(arg(a, '--compose'), 'utf8'), digests: read(arg(a, '--digests')), compat: arg(a, '--compat') ? read(arg(a, '--compat')) : {},
+      ci: { repository: process.env.GITHUB_REPOSITORY, runId: process.env.GITHUB_RUN_ID, sha: process.env.GITHUB_SHA } });
+    const errs = validateManifest(m); if (errs.length) return fail(errs);
+    const out = JSON.stringify(m, null, 2) + '\n'; if (arg(a, '--out')) writeFileSync(arg(a, '--out'), out); else process.stdout.write(out); return 0;
+  }
+  if (cmd === 'validate') { let rc = 0; for (const f of files(a)) { const errs = validateManifest(read(f)); if (errs.length) { rc = fail(errs.map((x) => `${f}: ${x}`)); } else console.log(`ok ${f}`); } return rc; }
+  if (cmd === 'verify') { const inv = read(arg(a, '--inventory')); let rc = 0; for (const f of files(a.filter((x) => x !== '--inventory' && x !== arg(a, '--inventory') && x !== '--strict-tags'))) { const errs = [...validateManifest(read(f)), ...verifyProtected(read(f), inv, { strictTags: a.includes('--strict-tags') })]; if (errs.length) rc = fail(errs.map((x) => `${f}: ${x}`)); else console.log(`ok ${f}`); } return rc; }
+  if (cmd === 'rollback-check') { const errs = rollbackCheck(read(arg(a, '--target')), read(arg(a, '--current'))); if (errs.length) return fail(errs); console.log('ok rollback is compatible'); return 0; }
+  if (cmd === 'plan-rotation') { const { ops } = planRotation(read(arg(a, '--inventory')), arg(a, '--service'), arg(a, '--digest'), Number(arg(a, '--depth') ?? DEFAULT_DEPTH)); for (const o of ops) console.log(o.join(' ')); return 0; }
+  if (cmd === 'inventory-oci') { process.stdout.write(JSON.stringify(await inventoryOci(arg(a, '--repo'))) + '\n'); return 0; }
+  console.error('usage: release-manifest.mjs build|validate|verify|rollback-check|plan-rotation|inventory-oci ...'); return 64;
+}
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main(process.argv.slice(2)).then((rc) => process.exit(rc), (e) => { console.error(`FAIL ${e.message}`); process.exit(1); });

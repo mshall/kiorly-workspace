@@ -39,7 +39,7 @@ export const EVENT_OWNERS = {
   E34: ["InsuranceClaimStateChanged"],
   E35: ["COMMISSION_CHARGE_CREATED", "COMMISSION_CHARGE_REVERSED", "COMMISSION_CHARGE_STATUS_CHANGED", "CommissionAdjusted"],
   E36: ["PrescriptionPharmacyChosen"],
-  E37: ["SeoQualityGateFailed", "SeoVitalBudgetBreached"],
+  E37: ["SeoQualityGateFailed", "SeoVitalBudgetBreached", "growth.slug.upserted.v1", "growth.slug.removed.v1"],
   // ADR-101 single communication layer (contracts 1.28.0): the Kiorex MessagingHub is the only sender; Delivered/Failed realise the master prompt E38 candidates NotificationDelivered/NotificationFailed.
   E38: ["CommunicationRequested", "CommunicationDelivered", "CommunicationRead", "CommunicationFailed", "MedicationReminderScheduled"],
   E39: ["telehealth.session.created", "telehealth.session.started", "telehealth.session.ended", "telehealth.session.missed", "AssistantConversationEscalated"],
@@ -48,6 +48,7 @@ export const EVENT_OWNERS = {
   E42: ["AssistantBudgetBreakerTripped", "GrowthRecommendationProposed", "GrowthRecommendationDecided"],
   E45: ["IntegrationRunFailed"],
   E47: ["ImagingStudyReceived"],
+  E49: ["analytics.event.recorded.v1"], // contracts 2.3.0 (analytics.event.v1, provider handle-reads wave 3): the Marketplace owns the analytics event rows; the Provider emits this event instead of writing the table
   // 1.26.0 (G-P1-03): Radiology and Dental domain events added to E12, E13, E15, E16, E17, E18, E19, E21, E22, E29, E31 and E47 above (mapping to verify, like the rest).
 };
 

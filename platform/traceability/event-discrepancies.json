@@ -59,14 +59,14 @@
     "localHead": "4e35fae7"
    },
    "kiorex-contracts": {
-    "sha": "23d9d5dd",
+    "sha": "b33ab097",
     "ref": "HEAD",
-    "localHead": "23d9d5dd"
+    "localHead": "b33ab097"
    },
    "workspace-root": {
     "sha": "8026a8eb",
-    "ref": "origin/main",
-    "localHead": "7fb185a5"
+    "ref": "HEAD",
+    "localHead": "8026a8eb"
    }
   },
   "labels": [
@@ -85,30 +85,31 @@
   "note": "Static analysis of source at the listed commits. No test, deployment or runtime was exercised by this audit unless a field says so; every unlisted claim is UNVERIFIED."
  },
  "contracts": {
-  "version": "1.89.1",
-  "count": 224,
+  "version": "2.3.0",
+  "count": 227,
   "byStatus": {
    "emitted": 19,
    "kiorly-extra": 4,
-   "v2-draft": 201
+   "v2-draft": 204
   },
   "byProducer": {
    "kiorly-clinic": 91,
    "kiorly-pharmacy": 19,
-   "kiorex": 59,
+   "kiorly": 61,
    "kiorly-lab": 9,
-   "kiorex-account": 5,
-   "kiorex-control-plane": 1,
+   "kiorly-account": 5,
+   "kiorly-control-plane": 1,
    "kiorly-radiology": 15,
    "kiorly-dental": 16,
    "kiorly-products": 1,
-   "kiorly-platform": 8
+   "kiorly-platform": 8,
+   "kiorly-provider": 1
   }
  },
  "counts": {
+  "registered-without-emission-site": 107,
   "producer-metadata-incomplete": 6,
-  "registered-without-emission-site": 41,
-  "registered-without-consumer": 135,
+  "registered-without-consumer": 138,
   "case-insensitive-name-collision": 5,
   "alias-in-use": 1,
   "emitted-but-unregistered": 34,
@@ -116,6 +117,16 @@
   "observed-edge-not-in-reference-design": 3
  },
  "discrepancies": [
+  {
+   "kind": "registered-without-emission-site",
+   "event": "PrescriptionPharmacyChosen",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
+   "disposition": null
+  },
   {
    "kind": "producer-metadata-incomplete",
    "event": "LabResultReleased",
@@ -181,11 +192,31 @@
    "note": "another Kiorly product has an emit site for this registered name (verify the producer list in the contracts index)"
   },
   {
+   "kind": "registered-without-emission-site",
+   "event": "LabResultDeliveryHeld",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "LabResultDeliveryResolved",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
+   "disposition": null
+  },
+  {
    "kind": "registered-without-consumer",
    "event": "LabResultDeliveryResolved",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
    "disposition": null
   },
@@ -217,11 +248,28 @@
    "disposition": null
   },
   {
+   "kind": "registered-without-emission-site",
+   "event": "subject.deleted",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-account",
+   "otherRepos": [
+    "kiorex-account",
+    "kiorex-platform",
+    "kiorly-clinic",
+    "kiorly-dental",
+    "kiorly-lab",
+    "kiorly-pharmacy",
+    "kiorly-radiology",
+    "workspace-engines"
+   ],
+   "disposition": null
+  },
+  {
    "kind": "registered-without-consumer",
    "event": "subject.deleted",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex-account",
-   "emission": "EMITTED_VIA_CONSTANT_OR_MAPPER",
+   "registryProducer": "kiorly-account",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
    "disposition": null
   },
@@ -229,7 +277,7 @@
    "kind": "registered-without-emission-site",
    "event": "session.revoked",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex-account",
+   "registryProducer": "kiorly-account",
    "otherRepos": [],
    "disposition": {
     "class": "CONTRACT_WITHOUT_EMISSION",
@@ -240,7 +288,7 @@
    "kind": "registered-without-consumer",
    "event": "session.revoked",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex-account",
+   "registryProducer": "kiorly-account",
    "emission": "NO_EMISSION_SITE_FOUND",
    "wireLive": false,
    "disposition": {
@@ -249,30 +297,75 @@
    }
   },
   {
+   "kind": "registered-without-emission-site",
+   "event": "guardian.link.changed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-account",
+   "otherRepos": [
+    "kiorex-account"
+   ],
+   "disposition": null
+  },
+  {
    "kind": "registered-without-consumer",
    "event": "guardian.link.changed",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex-account",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly-account",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "membership.changed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-account",
+   "otherRepos": [
+    "kiorex-account"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "membership.changed",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex-account",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly-account",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "account.merged",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-account",
+   "otherRepos": [
+    "kiorex-account"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "account.merged",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex-account",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly-account",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "flag.changed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-control-plane",
+   "otherRepos": [
+    "kiorex-platform",
+    "kiorly-clinic",
+    "kiorly-lab",
+    "kiorly-pharmacy",
+    "kiorly-radiology",
+    "workspace-engines"
+   ],
    "disposition": null
   },
   {
@@ -296,177 +389,361 @@
    "disposition": null
   },
   {
+   "kind": "registered-without-emission-site",
+   "event": "PatientConsentUpdated",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
+   "disposition": null
+  },
+  {
    "kind": "registered-without-consumer",
    "event": "PatientConsentUpdated",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "AttributionAssigned",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "AttributionAssigned",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "PatientAcquisitionRecorded",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "PatientAcquisitionRecorded",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "CampaignCreated",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "CampaignCreated",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "CampaignStatusChanged",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "CampaignStatusChanged",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "CampaignBudgetThresholdReached",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "CampaignBudgetThresholdReached",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "CampaignApprovalDecided",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "CampaignApprovalDecided",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "ReferralCodeIssued",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "ReferralCodeIssued",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "ReferralRelationshipCreated",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "ReferralRelationshipCreated",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "ReferralQualified",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "ReferralQualified",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "ReferralRejected",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "ReferralRejected",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "RewardIssued",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "RewardIssued",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "RewardRedeemed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "RewardRedeemed",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "RewardReversed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "RewardReversed",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "RewardExpired",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "RewardExpired",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "RewardHeld",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "RewardHeld",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
    "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "AssistantConversationEscalated",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
   },
   {
    "kind": "registered-without-consumer",
    "event": "AssistantConversationEscalated",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
    "disposition": {
     "class": "CONTRACT_ONLY",
     "rationale": "v2-draft; no mention in any scanned source."
    }
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "AssistantBudgetBreakerTripped",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
+   "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "AssistantBudgetBreakerTripped",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
    "disposition": null
   },
   {
-   "kind": "registered-without-consumer",
+   "kind": "registered-without-emission-site",
    "event": "LifecycleDecisionRecorded",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
-   "wireLive": false,
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": {
     "class": "CONTRACT_ONLY",
     "rationale": "v2-draft; no mention in any scanned source."
@@ -474,19 +751,54 @@
   },
   {
    "kind": "registered-without-consumer",
+   "event": "LifecycleDecisionRecorded",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
+   "wireLive": false,
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-emission-site",
    "event": "IntegrationRunFailed",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "IntegrationRunFailed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
    "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "ProductAcquisitionFact",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
   },
   {
    "kind": "registered-without-consumer",
    "event": "ProductAcquisitionFact",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
    "disposition": {
     "class": "CONTRACT_ONLY",
@@ -497,7 +809,7 @@
    "kind": "registered-without-emission-site",
    "event": "ProviderVerificationDecided",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
+   "registryProducer": "kiorly",
    "otherRepos": [],
    "disposition": {
     "class": "REST_BODY_NOT_EVENT",
@@ -508,7 +820,7 @@
    "kind": "registered-without-consumer",
    "event": "ProviderVerificationDecided",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
+   "registryProducer": "kiorly",
    "emission": "NO_EMISSION_SITE_FOUND",
    "wireLive": false,
    "disposition": {
@@ -517,29 +829,59 @@
    }
   },
   {
+   "kind": "registered-without-emission-site",
+   "event": "RefundDestinationChosen",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
+   "disposition": null
+  },
+  {
    "kind": "registered-without-consumer",
    "event": "RefundDestinationChosen",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "RewardRestored",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "RewardRestored",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "GoodwillGranted",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "GoodwillGranted",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
    "disposition": null
   },
@@ -571,12 +913,13 @@
    "disposition": null
   },
   {
-   "kind": "registered-without-consumer",
+   "kind": "registered-without-emission-site",
    "event": "PromotionReviewDecided",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
-   "wireLive": false,
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": {
     "class": "CONTRACT_WITHOUT_EMISSION",
     "rationale": "Single mention in kiorex-platform promotion-review.service.ts; no outbox emission found."
@@ -584,74 +927,182 @@
   },
   {
    "kind": "registered-without-consumer",
+   "event": "PromotionReviewDecided",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
+   "wireLive": false,
+   "disposition": {
+    "class": "CONTRACT_WITHOUT_EMISSION",
+    "rationale": "Single mention in kiorex-platform promotion-review.service.ts; no outbox emission found."
+   }
+  },
+  {
+   "kind": "registered-without-emission-site",
    "event": "CorporateAccountCreated",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "CorporateAccountCreated",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "CorporateCodeRedeemed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "CorporateCodeRedeemed",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "ExperimentStarted",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "ExperimentStarted",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "ExperimentStopped",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "ExperimentStopped",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "ExperimentConcluded",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "ExperimentConcluded",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "ExperimentSrmDetected",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "ExperimentSrmDetected",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "ExperimentShipRequested",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "ExperimentShipRequested",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
    "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "FraudCaseOpened",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
   },
   {
    "kind": "registered-without-consumer",
    "event": "FraudCaseOpened",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "FraudCaseResolved",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": {
     "class": "CONTRACT_ONLY",
     "rationale": "v2-draft; no mention in any scanned source."
@@ -661,9 +1112,22 @@
    "kind": "registered-without-consumer",
    "event": "FraudCaseResolved",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "GrowthRecommendationProposed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": {
     "class": "CONTRACT_ONLY",
     "rationale": "v2-draft; no mention in any scanned source."
@@ -673,9 +1137,22 @@
    "kind": "registered-without-consumer",
    "event": "GrowthRecommendationProposed",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "GrowthRecommendationDecided",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": {
     "class": "CONTRACT_ONLY",
     "rationale": "v2-draft; no mention in any scanned source."
@@ -685,9 +1162,22 @@
    "kind": "registered-without-consumer",
    "event": "GrowthRecommendationDecided",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "GrowthJourneyPublished",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": {
     "class": "CONTRACT_ONLY",
     "rationale": "v2-draft; no mention in any scanned source."
@@ -697,9 +1187,22 @@
    "kind": "registered-without-consumer",
    "event": "GrowthJourneyPublished",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "GrowthJourneyKilled",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": {
     "class": "CONTRACT_ONLY",
     "rationale": "v2-draft; no mention in any scanned source."
@@ -709,9 +1212,22 @@
    "kind": "registered-without-consumer",
    "event": "GrowthJourneyKilled",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "v2-draft; no mention in any scanned source."
+   }
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "MarketOnboardingStateChanged",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": {
     "class": "CONTRACT_ONLY",
     "rationale": "v2-draft; no mention in any scanned source."
@@ -721,8 +1237,8 @@
    "kind": "registered-without-consumer",
    "event": "MarketOnboardingStateChanged",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
    "disposition": {
     "class": "CONTRACT_ONLY",
@@ -730,47 +1246,97 @@
    }
   },
   {
+   "kind": "registered-without-emission-site",
+   "event": "SeoQualityGateFailed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
+   "disposition": null
+  },
+  {
    "kind": "registered-without-consumer",
    "event": "SeoQualityGateFailed",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "SeoVitalBudgetBreached",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "SeoVitalBudgetBreached",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "LoyaltyPointsAccrued",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "LoyaltyPointsAccrued",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "LoyaltyPointsConverted",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "LoyaltyPointsConverted",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "PartnershipCodeRedeemed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "PartnershipCodeRedeemed",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
    "disposition": null
   },
@@ -1089,11 +1655,21 @@
    "disposition": null
   },
   {
+   "kind": "registered-without-emission-site",
+   "event": "HealthPassportRedeemed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
+   "disposition": null
+  },
+  {
    "kind": "registered-without-consumer",
    "event": "HealthPassportRedeemed",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
    "disposition": null
   },
@@ -1103,6 +1679,46 @@
    "registryStatus": "v2-draft",
    "registryProducer": "kiorly-products",
    "otherRepos": [],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "CommunicationDelivered",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "CommunicationRead",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "CommunicationFailed",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "CommunicationOptOutRecorded",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
@@ -1143,6 +1759,36 @@
   },
   {
    "kind": "registered-without-emission-site",
+   "event": "PaymentIntentStatusChanged",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform",
+    "kiorly-clinic",
+    "kiorly-lab",
+    "kiorly-pharmacy",
+    "kiorly-radiology",
+    "workspace-engines"
+   ],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "PaymentRefundStatusChanged",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform",
+    "kiorly-clinic",
+    "kiorly-lab",
+    "kiorly-pharmacy",
+    "kiorly-radiology",
+    "workspace-engines"
+   ],
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
    "event": "VerticalVisitOutcome",
    "registryStatus": "v2-draft",
    "registryProducer": "kiorly-dental",
@@ -1150,38 +1796,83 @@
    "disposition": null
   },
   {
+   "kind": "registered-without-emission-site",
+   "event": "ProviderRatingUpdated",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
+   "disposition": null
+  },
+  {
    "kind": "registered-without-consumer",
    "event": "ProviderRatingUpdated",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "ProviderApplicationStatusChanged",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "ProviderApplicationStatusChanged",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "ProviderCredentialStatusChanged",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform",
+    "kiorly-clinic",
+    "kiorly-dental",
+    "kiorly-lab",
+    "kiorly-pharmacy",
+    "kiorly-radiology"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "ProviderCredentialStatusChanged",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
+   "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "ProviderActivationChanged",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [
+    "kiorex-platform"
+   ],
    "disposition": null
   },
   {
    "kind": "registered-without-consumer",
    "event": "ProviderActivationChanged",
    "registryStatus": "v2-draft",
-   "registryProducer": "kiorex",
-   "emission": "EMITTED_DIRECT_SITE",
+   "registryProducer": "kiorly",
+   "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE",
    "wireLive": false,
    "disposition": null
   },
@@ -1762,6 +2453,75 @@
    "emission": "NO_EMISSION_SITE_FOUND",
    "wireLive": false,
    "disposition": null
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "growth.slug.upserted.v1",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [],
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.1.0 (growth.slug-projection.v1, V21 P2 wave 1): defined and validated; the marketplace does not emit it yet, the provider projection is fed by the slugSnapshot read until a delivery route exists."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "growth.slug.upserted.v1",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.1.0 (growth.slug-projection.v1, V21 P2 wave 1): defined and validated; the marketplace does not emit it yet, the provider projection is fed by the slugSnapshot read until a delivery route exists."
+   }
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "growth.slug.removed.v1",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "otherRepos": [],
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.1.0 (growth.slug-projection.v1): defined and validated; never emitted (the owner does not delete slugs while the entity exists)."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "growth.slug.removed.v1",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.1.0 (growth.slug-projection.v1): defined and validated; never emitted (the owner does not delete slugs while the entity exists)."
+   }
+  },
+  {
+   "kind": "registered-without-emission-site",
+   "event": "analytics.event.recorded.v1",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-provider",
+   "otherRepos": [],
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.3.0 (analytics.event.v1, provider handle-reads wave 3): defined and validated; the Provider does not emit it yet (catalog.service still writes the Marketplace table through the owned-access handle) and the Marketplace does not consume it yet. Remove the R5 baseline entry when emission merges."
+   }
+  },
+  {
+   "kind": "registered-without-consumer",
+   "event": "analytics.event.recorded.v1",
+   "registryStatus": "v2-draft",
+   "registryProducer": "kiorly-provider",
+   "emission": "NO_EMISSION_SITE_FOUND",
+   "wireLive": false,
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.3.0 (analytics.event.v1, provider handle-reads wave 3): defined and validated; the Provider does not emit it yet (catalog.service still writes the Marketplace table through the owned-access handle) and the Marketplace does not consume it yet. Remove the R5 baseline entry when emission merges."
+   }
   },
   {
    "kind": "case-insensitive-name-collision",

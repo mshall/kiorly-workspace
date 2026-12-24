@@ -112,6 +112,24 @@ services:
     mem_limit: 384m
     logging: *logging
 
+  platform-sites:
+    # Provider-site snapshot data plane (kiorly-provider-sites apps/snapshot-server). Profile `sites`: runs only when the release carries PLATFORM_SITES_TAG (host/kx-deploy.sh).
+    # No database, no Marketplace or Provider call at request time; it only reads published snapshots. The snapshot store and revocation adapters are not built yet, so a
+    # release today starts, passes /healthz and refuses every site request. Routing is OFF (Caddyfile @sites, KX_SITES_ROUTE) and PROVIDER_SITES_ENABLED stays off.
+    # sites.env is OPTIONAL: it holds PROVIDER_SITE_INGRESS_SECRETS once the founder creates the `sites` secret (host/kx-render-env.sh); without it the service refuses every request (fail closed).
+    profiles: [sites]
+    image: ${KX_REGISTRY}/platform:${PLATFORM_SITES_TAG:-unset}
+    restart: unless-stopped
+    env_file:
+      - path: /opt/kx/env/sites.env
+        required: false
+    environment: { NODE_ENV: production, PORT: "4320", KX_ENV: "${KX_ENV}" }
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    logging: *logging
+
   otp-guard:
     # One-shot deploy guard (kx-guard-otp.sh): refuses a pilot or prod release whose Passport would run in mock messaging mode, where every one-time code is written to
     # the container log. On "test" it only prints a notice (the live e2e suite reads codes from that log on purpose). Runs inside the already-present caddy image; reads the

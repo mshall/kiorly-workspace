@@ -24,6 +24,7 @@ module "stack" {
   tags                        = var.tags
   services                    = var.services
   images                      = var.images
+  retention_count_by_image    = var.retention_count_by_image
   databases                   = var.databases
   enable_custom_domains       = var.enable_custom_domains
   create_dns_zones            = var.create_dns_zones

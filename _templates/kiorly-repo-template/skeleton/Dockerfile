@@ -1,5 +1,5 @@
 # Skeleton image. Pin the base by digest in the product repo once the product has real dependencies.
-FROM node:22-alpine
+FROM node:26-alpine
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev

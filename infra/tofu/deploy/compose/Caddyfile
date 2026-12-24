@@ -134,6 +134,25 @@
 		import upstream dental-web:8080
 	}
 
+	# Provider sites (snapshot data plane). The service id is the origin host of the provider-site edge (registry kiorly.sites). OFF unless KX_SITES_ROUTE=on on the caddy
+	# container, so nothing is routed until the founder gate; while off the request falls through to the final 404. Two CDNs are in front (provider edge, then this host's
+	# API edge), so the visitor is the entry BEFORE the last X-Forwarded-For entry. The snapshot server verifies the signed edge host itself and refuses everything else.
+	# Rollback: KX_SITES_ROUTE=off (or remove this block) and recreate caddy.
+	@sites {
+		expression `"{$KX_SITES_ROUTE:off}" == "on"`
+		header X-Kx-Service kiorly.sites
+	}
+	handle @sites {
+		@sviewer header_regexp sviewer X-Forwarded-For (?:^|[,\s])([0-9A-Fa-f.:]+)\s*,\s*[0-9A-Fa-f.:]+\s*$
+		reverse_proxy @sviewer platform-sites:4320 {
+			header_up X-Forwarded-For {re.sviewer.1}
+			header_up X-Forwarded-Proto https
+		}
+		reverse_proxy platform-sites:4320 {
+			header_up X-Forwarded-Proto https
+		}
+	}
+
 	handle {
 		respond "not found" 404
 	}

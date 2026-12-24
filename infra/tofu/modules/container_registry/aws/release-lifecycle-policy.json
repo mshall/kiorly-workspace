@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "rulePriority": 1,
+      "description": "W277: the ONLY expiry in the release repository is an image that lost every protected tag (deployed-*, rollback-*-N, candidate-*) for 14 days. There is deliberately no tag-based or count-based rule: a protected image is never expired.",
+      "selection": { "tagStatus": "untagged", "countType": "sinceImagePushed", "countUnit": "days", "countNumber": 14 },
+      "action": { "type": "expire" }
+    }
+  ]
+}
