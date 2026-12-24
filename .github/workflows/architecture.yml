@@ -50,6 +50,8 @@ jobs:
           if [ -s ../missing-repos.txt ]; then echo "Missing: $(paste -sd' ' ../missing-repos.txt)"; fi
       - uses: actions/setup-node@v7
         with: { node-version: 26 }
+      - name: TypeScript 6 compiler API (dev-only tools/ts-api; TypeScript 7 has no JS API, rule D1 needs it)
+        run: cd kiorly-workspace/tools/ts-api && npm ci --ignore-scripts --no-audit --no-fund
       - name: link the Radiology and Dental workspace packages (no install scripts)
         run: |
           for d in kiorly-radiology kiorly-dental; do
