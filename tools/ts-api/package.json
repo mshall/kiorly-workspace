@@ -1,0 +1,9 @@
+{
+  "name": "kiorly-workspace-ts-api",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Dev-only home of the TypeScript 6 JavaScript compiler API. TypeScript 7 ships only the native tsc and no JS API (ts.ScriptTarget, createSourceFile, transpileModule, createScanner are gone). The workspace fitness rule D1 (platform/testkit/arch-fitness.ts) and platform/traceability/scan-inbound.mjs load the API from here. Not a dependency of anything shipped; type-checking and builds keep using TypeScript 7.",
+  "devDependencies": {
+    "typescript": "npm:typescript@~6.0.3"
+  }
+}

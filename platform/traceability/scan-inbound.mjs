@@ -3,7 +3,7 @@
 // part of the cross-product surface (curated/inbound-manifest.mjs), and whether a signature (HMAC or JWS/JWT) is verified on its call path.
 // Proof is a CALL CHAIN from the route to a crypto-level verification (VERIFY_RE), through guards (canActivate), the handler body and the
 // services or functions it calls (resolved through constructor parameter types first, then unique names), up to depth 5.
-// Output: evidence/inbound-routes.json. Needs the `typescript` package (TS_MODULE env, or e2e/ or kiorex-platform/node_modules); the
+// Output: evidence/inbound-routes.json. Needs the TypeScript 6 JS compiler API (TS_MODULE env, or tools/ts-api after `npm ci` there; TypeScript 7 has none; or e2e/ or kiorex-platform/node_modules); the
 // governance check itself (check.mjs) stays dependency-free and reads the committed registry.
 import { readFileSync, readdirSync, statSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -12,7 +12,7 @@ import { REPOS, WORKSPACE, CONTRACTS_DIR, skipDir, isTestFile } from "./lib/repo
 import { INBOUND, VERIFY_RE, SIG_HEADER_RE } from "./curated/inbound-manifest.mjs";
 
 const require = createRequire(import.meta.url);
-const tsPath = [process.env.TS_MODULE, join(WORKSPACE, "e2e/node_modules/typescript"), join(WORKSPACE, "kiorex-platform/node_modules/typescript")].find((p) => p && existsSync(join(p, "package.json")));
+const tsPath = [process.env.TS_MODULE, join(WORKSPACE, "tools/ts-api/node_modules/typescript"), join(WORKSPACE, "e2e/node_modules/typescript"), join(WORKSPACE, "kiorex-platform/node_modules/typescript")].find((p) => p && existsSync(join(p, "package.json")));
 if (!tsPath) { console.error("typescript not found: set TS_MODULE"); process.exit(2); }
 const ts = require(tsPath);
 
