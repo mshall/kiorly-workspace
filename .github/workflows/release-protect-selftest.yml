@@ -9,6 +9,7 @@ on:
       - "infra/tofu/deploy/scripts/test-ecr-protect.sh"
       - "infra/tofu/deploy/scripts/kx-release-protect.sh"
       - "infra/tofu/deploy/scripts/gha-kx-test-release.sh"
+      - ".github/workflows/kx-test-release.yml"
       - "infra/tofu/deploy/compose/docker-compose.yml"
       - "infra/tofu/modules/container_registry/aws/**"
       - ".github/workflows/release-protect-selftest.yml"

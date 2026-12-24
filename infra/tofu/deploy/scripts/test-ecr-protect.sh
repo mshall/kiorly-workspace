@@ -18,7 +18,7 @@ dig() { docker buildx imagetools inspect "$1" --format '{{.Manifest.Digest}}' 2>
 mkimg() { # tag payload : build a one-layer image from scratch (no base pull) and push it to the build repository
   mkdir -p "$work/ctx$2"; echo "release payload $2" >"$work/ctx$2/f"; printf 'FROM scratch\nCOPY f /f\n' >"$work/ctx$2/Dockerfile"
   docker build -q --provenance=false -t "$reg/platform:$1" "$work/ctx$2" >/dev/null && docker push -q "$reg/platform:$1" >/dev/null; }
-compat='{"platform-sites":{"appVersion":"a","dbSchema":"none","apiContract":"v1","rendererVersion":"1","snapshotSchemaMax":2},"platform-provider":{"appVersion":"a","dbSchema":"none","apiContract":"v1","snapshotSchemaEmits":2},"platform":{"appVersion":"a","dbSchema":"none","apiContract":"v1"},"passport":{"appVersion":"a","dbSchema":"none","apiContract":"v1"},"pharmacy-api":{"appVersion":"a","dbSchema":"none","apiContract":"v1"},"lab-api":{"appVersion":"a","dbSchema":"none","apiContract":"v1"}}'
+compat='{"platform-sites":{"appVersion":"a","dbSchema":"none","apiContract":"v1","rendererVersion":"1","snapshotSchemaMax":2,"snapshotFeatures":[]},"platform-provider":{"appVersion":"a","dbSchema":"none","apiContract":"v1","snapshotSchemaEmits":2,"snapshotFeaturesEmits":[]},"platform":{"appVersion":"a","dbSchema":"none","apiContract":"v1"},"passport":{"appVersion":"a","dbSchema":"none","apiContract":"v1"},"pharmacy-api":{"appVersion":"a","dbSchema":"none","apiContract":"v1"},"lab-api":{"appVersion":"a","dbSchema":"none","apiContract":"v1"}}'
 echo "$compat" >"$work/compat.json"
 declare -a D=()
 for n in 1 2 3 4; do

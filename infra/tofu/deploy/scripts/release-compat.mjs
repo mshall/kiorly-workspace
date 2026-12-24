@@ -6,8 +6,10 @@
 //   validate       --descriptor d.json <manifest.json>...        the manifest of THIS release carries exactly the descriptor values (fails closed when a key is missing)
 //   upgrade-check  --descriptor d.json --current m.json --candidate m.json    renderer first: the candidate publisher may not outrun the DEPLOYED renderer
 //   rollback-check --descriptor d.json --target m.json --current m.json       existing rollback-check plus feature and schema rules (stored snapshots stay readable)
+//   derive         --descriptor d.json [--base compat.json] [--out f]   the manifest compat values for the two services, from the descriptor (a disagreeing --base value is refused)
+//   gate           --descriptor d.json [--current latest.json] --deploy a,b [--bootstrap]    BEFORE the deploy: refuse an unsafe upgrade or rollback of the services in --deploy
 // Exit codes: 0 ok, 1 findings, 64 usage (a missing --descriptor is a usage error: the check is never silently skipped).
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { rollbackCheck as baseRollbackCheck, validateManifest } from './release-manifest.mjs';
 
@@ -96,6 +98,56 @@ export function rollbackCheckWithDescriptor(target, current, d) {
   return [...new Set(e)];
 }
 
+const norm = (v) => JSON.stringify(Array.isArray(v) ? [...v].sort() : v);
+
+/** The compat values the release manifest must carry for the two services, taken from the descriptor (the caller's compat_json adds appVersion, dbSchema and so on). */
+export function deriveCompat(d, base = {}) {
+  const errors = [...descriptorErrors(d)];
+  if (errors.length) return { errors, compat: base };
+  const out = structuredClone(base);
+  const set = (svc, k, v) => {
+    out[svc] ??= {};
+    if (out[svc][k] !== undefined && norm(out[svc][k]) !== norm(v)) errors.push(`${svc}.${k} is ${JSON.stringify(out[svc][k])} in compat_json but the descriptor says ${JSON.stringify(v)}`);
+    else out[svc][k] = v;
+  };
+  set(SITES, 'snapshotSchemaMax', d.renderer.snapshotSchemaMax); set(SITES, 'snapshotFeatures', d.renderer.snapshotFeatures);
+  set(PROVIDER, 'snapshotSchemaEmits', d.publisher.snapshotSchemaEmits); set(PROVIDER, 'snapshotFeaturesEmits', d.publisher.snapshotFeaturesEmits);
+  return { errors, compat: out };
+}
+
+/** The state after the release: the deployed service(s) take the descriptor values, a service that is not in this release keeps what the running manifest recorded. */
+export function candidateOf(current, d, deploy) {
+  const c = sides(current);
+  const s = deploy.has(SITES) ? { snapshotSchemaMax: d.renderer.snapshotSchemaMax, snapshotFeatures: d.renderer.snapshotFeatures } : { snapshotSchemaMax: c.max, snapshotFeatures: c.features };
+  const p = deploy.has(PROVIDER) ? { snapshotSchemaEmits: d.publisher.snapshotSchemaEmits, snapshotFeaturesEmits: d.publisher.snapshotFeaturesEmits } : { snapshotSchemaEmits: c.emits, snapshotFeaturesEmits: c.emitted };
+  return { env: current?.env, services: { [SITES]: { compat: s }, [PROVIDER]: { compat: p } } };
+}
+
+/**
+ * The pre-deploy gate. `deploy` is the set of service ids this release changes (the --tag products). A release that touches neither snapshot service has nothing to check.
+ * Fails closed when the running manifest does not record the snapshot keys; `bootstrap` (first adoption) turns that one finding into an UNVERIFIED warning and checks the candidate alone.
+ */
+export function gateErrors(current, d, deploy, { bootstrap = false } = {}) {
+  const errors = [...descriptorErrors(d)], warnings = [];
+  if (errors.length) return { errors, warnings };
+  const dep = new Set(deploy);
+  if (!dep.has(SITES) && !dep.has(PROVIDER)) return { errors, warnings };
+  const c = sides(current);
+  const recorded = c.max !== undefined && Array.isArray(c.features) && c.emits !== undefined && Array.isArray(c.emitted);
+  const cand = candidateOf(current, d, dep), n = sides(cand);
+  errors.push(...knownNames('candidate renderer', n.features, d), ...knownNames('candidate publisher', n.emitted, d));
+  if (!recorded) {
+    const msg = 'the running release manifest does not record the snapshot compatibility keys (snapshotSchemaMax, snapshotFeatures, snapshotSchemaEmits, snapshotFeaturesEmits), so the upgrade or rollback cannot be proven safe';
+    if (bootstrap) warnings.push(`UNVERIFIED: ${msg}; only the candidate is checked (bootstrap)`); else errors.push(`${msg} (fail closed; first adoption needs KX_PROTECT_BOOTSTRAP=1)`);
+    errors.push(...pair('candidate release', n.max, n.features, n.emits, n.emitted));
+    return { errors: [...new Set(errors)], warnings };
+  }
+  errors.push(...upgradeCheck(current, cand, d).filter((x) => !errors.includes(x)));
+  // the rollback direction: a release that moves the renderer BEHIND what the running publisher already emitted leaves stored snapshots unreadable
+  errors.push(...pair('this release would put the renderer behind what the running publisher already emitted (stored snapshots would be unreadable)', n.max, n.features, c.emits, c.emitted));
+  return { errors: [...new Set(errors)], warnings };
+}
+
 const arg = (a, k) => { const i = a.indexOf(k); return i < 0 ? undefined : a[i + 1]; };
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const files = (a) => a.filter((x, i) => !x.startsWith('--') && !(i > 0 && a[i - 1].startsWith('--')));
@@ -103,8 +155,16 @@ function main(argv) {
   const [cmd, ...a] = argv;
   const fail = (errs) => { for (const x of errs) console.error(`FAIL ${x}`); return 1; };
   const dp = arg(a, '--descriptor');
-  if (!['validate', 'upgrade-check', 'rollback-check'].includes(cmd) || !dp) { console.error('usage: release-compat.mjs validate|upgrade-check|rollback-check --descriptor compat.json ...'); return 64; }
+  if (!['validate', 'upgrade-check', 'rollback-check', 'derive', 'gate'].includes(cmd) || !dp) { console.error('usage: release-compat.mjs validate|upgrade-check|rollback-check|derive|gate --descriptor compat.json ...'); return 64; }
   const d = read(dp);
+  if (cmd === 'derive') { const r = deriveCompat(d, arg(a, '--base') ? read(arg(a, '--base')) : {}); if (r.errors.length) return fail(r.errors); const o = JSON.stringify(r.compat); if (arg(a, '--out')) writeFileSync(arg(a, '--out'), o); else console.log(o); return 0; }
+  if (cmd === 'gate') {
+    const cp = arg(a, '--current'), boot = a.includes('--bootstrap');
+    if (!cp && !boot) return fail(['no running release manifest to compare with (fail closed; first adoption needs KX_PROTECT_BOOTSTRAP=1)']);
+    const r = gateErrors(cp ? read(cp) : undefined, d, new Set((arg(a, '--deploy') ?? '').split(',').filter(Boolean)), { bootstrap: boot });
+    for (const x of r.warnings) console.error(`WARN ${x}`);
+    if (r.errors.length) return fail(r.errors); console.log('ok the release is compatible with what is running'); return 0;
+  }
   if (cmd === 'validate') {
     let rc = 0;
     for (const f of files(a.filter((x) => x !== dp && x !== '--descriptor'))) { const m = read(f); const errs = [...validateManifest(m), ...manifestVsDescriptor(m, d)]; if (errs.length) rc = fail(errs.map((x) => `${f}: ${x}`)); else console.log(`ok ${f}`); }
