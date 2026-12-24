@@ -11,8 +11,8 @@
       "dataSource": [
         {
           "repo": "kiorly-backend-components",
-          "path": "tools/ (Tarjan script, W16 section 4.2)",
-          "status": "NEW"
+          "path": "tools/cycle-gate.mjs + tools/cycle-baseline.json (backend-components #78, 23 Dec)",
+          "status": "EXISTS"
         },
         {
           "repo": "kiorly-marketplace",
@@ -23,7 +23,7 @@
       "baseline": {
         "value": 21,
         "label": "CITED",
-        "unit": "modules in the @kiorly/platform runtime cycle (AH-B5); marketplace boundary baseline is empty (CODE-READ)"
+        "unit": "modules in the baselined @kiorly/platform runtime cycle; the baseline can only shrink (coordinator update 23 Dec 1030Z); marketplace boundary baseline is empty (CODE-READ)"
       },
       "negativeFixture": "fixtures/F-01",
       "runner": {
@@ -60,7 +60,7 @@
       "baseline": {
         "value": 4,
         "label": "CODE-READ",
-        "unit": "declared foreign-write exceptions (provider)"
+        "unit": "declared foreign-write exceptions (provider). Static check only: code is separated but the TEST database is one physical DB (AH-C2 is the programme), so no runtime isolation is assumed"
       },
       "negativeFixture": "fixtures/F-02",
       "runner": {
@@ -79,6 +79,11 @@
       },
       "dataSource": [
         {
+          "repo": "kiorly-workspace",
+          "path": "tools/fitness/f03-deep-imports.mjs (baseline: tools/fitness/baselines/f03-deep-imports.json)",
+          "status": "EXISTS"
+        },
+        {
           "repo": "kiorly-marketplace",
           "path": "import-map.json (W16 section 5 step 1) or git grep",
           "status": "NEW"
@@ -91,11 +96,11 @@
       ],
       "baseline": {
         "value": {
-          "marketplace": 1925,
-          "provider": 799
+          "marketplace": 1968,
+          "provider": 808
         },
-        "label": "CITED",
-        "unit": "imports; 320 distinct subpaths (AH-B5)"
+        "label": "MEASURED",
+        "unit": "imports at marketplace a0753ac5 and provider 8e1aeeb5 (checker run read-only 23 Dec); AH-B5 counted 1925 and 799 with a narrower method"
       },
       "negativeFixture": "fixtures/F-03",
       "runner": {
@@ -151,6 +156,11 @@
           "repo": "kiorly-workspace",
           "path": "tools/fitness (pin-skew reader)",
           "status": "NEW"
+        },
+        {
+          "repo": "kiorly-workspace",
+          "path": "pinned-contracts compat gate (PR #494, open)",
+          "status": "EXTEND"
         }
       ],
       "baseline": {
@@ -305,6 +315,177 @@
       "runner": {
         "repo": "kiorly-backend-components",
         "job": "unit"
+      },
+      "mode": "shadow",
+      "owner": "unassigned (propose at enforce time)"
+    },
+    {
+      "id": "F-10",
+      "name": "Cross-repo import and direct DB access",
+      "rule": {
+        "kind": "boundary-imports",
+        "text": "Business-side and provider code has no import specifier resolving to marketplace code and no occurrence of the marketplace database name (connection string or env value). Empty scan fails closed.",
+        "params": {
+          "forbiddenSpecifiers": [
+            "^@kiorly/marketplace(/|$)",
+            "(^|/)kiorly-marketplace(/|$)",
+            "^(\\.\\./)+marketplace/"
+          ],
+          "forbiddenDbNames": [
+            "kiorly_marketplace"
+          ]
+        }
+      },
+      "dataSource": [
+        {
+          "repo": "kiorly-workspace",
+          "path": "tools/fitness/boundary-checks.mjs",
+          "status": "NEW"
+        }
+      ],
+      "baseline": {
+        "value": null,
+        "reason": "not measured yet: run boundary-checks.mjs in shadow against each consumer checkout (7 day shadow, then replay of the last 30 merged PRs) before enforce"
+      },
+      "negativeFixture": "fixtures/F-10",
+      "runner": {
+        "repo": "kiorly-business-mobile and kiorly-provider-services",
+        "job": "lint (node tools/fitness/boundary-checks.mjs F-10 <checkout>)"
+      },
+      "budgetSeconds": 60,
+      "mode": "shadow",
+      "owner": "unassigned (propose at enforce time)"
+    },
+    {
+      "id": "F-11",
+      "name": "Owner-only write",
+      "rule": {
+        "kind": "owner-only-write",
+        "text": "A service writes only models it owns (or replicated ALL) per the model ownership map; any other write needs a declared exception with owner, reason and removal, and a declared exception with no matching write is stale and fails.",
+        "params": {
+          "replicatedOwners": [
+            "ALL"
+          ]
+        }
+      },
+      "dataSource": [
+        {
+          "repo": "kiorly-provider-services",
+          "path": "scripts/data-ownership-check.mjs",
+          "status": "EXTEND"
+        },
+        {
+          "repo": "kiorly-provider-services",
+          "path": "docs/DATA_OWNERSHIP.json",
+          "status": "EXISTS"
+        },
+        {
+          "repo": "kiorly-marketplace",
+          "path": "apps/api/boundaries/data-split-access.json",
+          "status": "EXTEND"
+        },
+        {
+          "repo": "kiorly-workspace",
+          "path": "tools/fitness/boundary-checks.mjs",
+          "status": "NEW"
+        }
+      ],
+      "baseline": {
+        "value": null,
+        "reason": "not measured yet: run boundary-checks.mjs in shadow against each consumer checkout (7 day shadow, then replay of the last 30 merged PRs) before enforce"
+      },
+      "negativeFixture": "fixtures/F-11",
+      "runner": {
+        "repo": "kiorly-provider-services and kiorly-marketplace",
+        "job": "lint (node tools/fitness/boundary-checks.mjs F-11 <checkout> --service NAME --ownership model-databases.json --exceptions DATA_OWNERSHIP.json)"
+      },
+      "budgetSeconds": 60,
+      "mode": "shadow",
+      "owner": "unassigned (propose at enforce time)"
+    },
+    {
+      "id": "F-12",
+      "name": "Dependency direction provider-sites vs marketplace",
+      "rule": {
+        "kind": "dependency-direction",
+        "text": "Neither side has a runtime import or a runtime package dependency on the other (type-only imports are erased and allowed; devDependencies are not scanned). Empty scan or unknown side fails closed.",
+        "params": {
+          "sides": {
+            "provider-sites": {
+              "forbiddenSpecifiers": [
+                "^@kiorly/marketplace(/|$)",
+                "(^|/)kiorly-marketplace(/|$)"
+              ],
+              "forbiddenPackages": [
+                "^@kiorly/marketplace(-|/|$)",
+                "kiorly-marketplace"
+              ]
+            },
+            "marketplace": {
+              "forbiddenSpecifiers": [
+                "^@kiorly/provider-sites(/|$)",
+                "(^|/)kiorly-provider-sites(/|$)"
+              ],
+              "forbiddenPackages": [
+                "^@kiorly/provider-sites(-|/|$)",
+                "kiorly-provider-sites"
+              ]
+            }
+          }
+        }
+      },
+      "dataSource": [
+        {
+          "repo": "kiorly-workspace",
+          "path": "tools/fitness/boundary-checks.mjs",
+          "status": "NEW"
+        }
+      ],
+      "baseline": {
+        "value": null,
+        "reason": "not measured yet: run boundary-checks.mjs in shadow against each consumer checkout (7 day shadow, then replay of the last 30 merged PRs) before enforce"
+      },
+      "negativeFixture": "fixtures/F-12",
+      "runner": {
+        "repo": "kiorly-marketplace and the provider-sites repo",
+        "job": "lint (node tools/fitness/boundary-checks.mjs F-12 <checkout> --side NAME)"
+      },
+      "budgetSeconds": 60,
+      "mode": "shadow",
+      "owner": "unassigned (propose at enforce time)"
+    },
+    {
+      "id": "F-13",
+      "name": "Mandatory CI baseline drift",
+      "rule": {
+        "kind": "ci-baseline",
+        "text": "Every Kiorly repository passes CB-01..CB-20 of ci-template/BASELINE.md (grouped Dependabot, path filtering, same-PR cancel, caching, pinned reusable workflows, secret scanning, ci-required aggregate, timeouts, no gate reduction, no cross-repo triggers, independent deploy/rollback); run-evidence rules CB-21..CB-23 come from the fleet audit. Empty or unreadable input fails closed."
+      },
+      "dataSource": [
+        {
+          "repo": "kiorly-workspace",
+          "path": "tools/ci-baseline/check.mjs + requirements.mjs + evidence.mjs + audit.mjs",
+          "status": "NEW"
+        },
+        {
+          "repo": "kiorly-workspace",
+          "path": "_templates/kiorly-repo-template (the compliant reference)",
+          "status": "EXTEND"
+        },
+        {
+          "repo": "kiorly-workspace",
+          "path": ".github/actions/ci-baseline",
+          "status": "NEW"
+        }
+      ],
+      "baseline": {
+        "value": null,
+        "reason": "fleet drift measured in Clinic _docs/ci-speed/CI_BASELINE_DRIFT_REPORT_2026-12-24.md (MEASURED from workflow files, UNVERIFIED for run evidence where noted); per-repo enforce follows each repo reaching zero FAIL"
+      },
+      "negativeFixture": "fixtures/F-13",
+      "runner": {
+        "repo": "every Kiorly repo (template job guards)",
+        "job": "guards (uses .github/actions/ci-baseline)"
       },
       "mode": "shadow",
       "owner": "unassigned (propose at enforce time)"

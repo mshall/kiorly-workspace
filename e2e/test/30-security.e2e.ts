@@ -7,7 +7,7 @@ import { decodeJwt } from '../src/passport.js';
 import { growthRoutes } from '../src/growth-p3.js';
 
 /**
- * PENTEST 2026-11 security regression suite (_docs/security/PENTEST_2026-11_REPORT.md).
+ * PENTEST 2026-11 security regression suite (_docs/security/PENTEST_2026-11_REPORT.md (internal, not in repo)).
  *
  * Runs ONLY against the throw-away stack from `scripts/sec-stack.sh up --prod` (production-mode boot of every API on sec_* database clones, ports
  * 4300-4303). Destructive on purpose (races, restore abuse, throttles); never run it against the shared dev stack:

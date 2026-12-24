@@ -1,5 +1,5 @@
 // Release manifest and consumer compatibility matrix. Reads the git-tracked files of sibling checkouts (via package-matrix.mjs), adds tarball
-// provenance, contract breaks of every pinned @kiorex/contracts version against the current source, and the supported-window verdict.
+// provenance, contract breaks of every pinned @kiorly/contracts version against the current source, and the supported-window verdict.
 // Usage: node platform/compat/release-manifest.mjs <dir with the product checkouts> <out.json>
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -8,6 +8,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { contractBreaks } from "./contract-diff.mjs";
 import { extract, provenance } from "./vendor-provenance.mjs";
+import { findRepo } from "./repo-names.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 /** Semantic change policy, machine-readable. Window = how far a consumer may lag the source before the gate asks for an upgrade proposal. */
@@ -16,7 +17,7 @@ export const POLICY = {
   breaking: "major. Removed or renamed export, path, event, enum value, changed type or meaning, narrower accepted input, property newly required.",
   additive: "minor. New optional field, new path or event, new flag default OFF.",
   fix: "patch. No surface change.",
-  window: { "@kiorex/contracts": { majorMustMatch: true, maxMinorsBehind: 6 }, "@kiorex/engines": { majorMustMatch: true, maxMinorsBehind: 4 }, "@kiorex/pay-contract": { majorMustMatch: true, maxMinorsBehind: 2 }, "@kiorex/erx-core": { majorMustMatch: true, maxMinorsBehind: 2 }, "@kiorex/patient-identity": { majorMustMatch: true, maxMinorsBehind: 2 } },
+  window: { "@kiorly/contracts": { majorMustMatch: true, maxMinorsBehind: 6 }, "@kiorly/engines": { majorMustMatch: true, maxMinorsBehind: 4 }, "@kiorly/pay-contract": { majorMustMatch: true, maxMinorsBehind: 2 }, "@kiorly/erx-core": { majorMustMatch: true, maxMinorsBehind: 2 }, "@kiorly/patient-identity": { majorMustMatch: true, maxMinorsBehind: 2 } },
   breakingRule: "A breaking diff between any pinned version still deployed and the version a server speaks needs a major bump, a dual-support period (contracts CHANGELOG: 90 days) and a recorded decision. It is never allow-listed.",
 };
 const parts = (v) => v.split(".").map(Number);
@@ -25,15 +26,15 @@ export function buildManifest(root) {
   const tmp = join(mkdtempSync(join(tmpdir(), "kx-pm-")), "matrix.json");
   execFileSync("node", [join(HERE, "package-matrix.mjs"), root, tmp], { stdio: "ignore", maxBuffer: 1 << 28 });
   const m = JSON.parse(readFileSync(tmp, "utf8"));
-  const contractsSource = join(root, "kiorex-contracts");
-  const cur = existsSync(join(contractsSource, "package.json")) ? { root: contractsSource, cleanup() {} } : null;
+  const contractsSource = findRepo(root, "contracts");
+  const cur = contractsSource ? { root: contractsSource.dir, cleanup() {} } : null;
   const byVersion = {}; const rows = [];
   for (const [name, p] of Object.entries(m.packages)) for (const c of p.consumers) {
     const prov = c.tarball ? provenance(join(root, c.repo, c.tarball)) : null;
     const win = POLICY.window[name]; let window = "n/a (no window defined)";
     if (win && p.sourceVersion && c.pinned) { const a = parts(c.pinned), b = parts(p.sourceVersion); window = a[0] !== b[0] && win.majorMustMatch ? "OUT_MAJOR" : (b[1] - a[1] > win.maxMinorsBehind ? "OUT_BEHIND" : "IN_WINDOW"); }
     let breaks = null;
-    if (name === "@kiorex/contracts" && c.tarball && cur) {
+    if (name === "@kiorly/contracts" && c.tarball && cur) {
       const key = c.pinned; if (!(key in byVersion)) { const x = extract(join(root, c.repo, c.tarball)); try { byVersion[key] = contractBreaks(x.root, cur.root); } finally { x.cleanup(); } }
       breaks = byVersion[key];
     }

@@ -1,0 +1,46 @@
+{
+  "schema": "kiorly-ci-capacity-profiles/1",
+  "source": "tools/ci-metrics snapshot 2026-12-23T1420Z (evidence jsonl in Clinic _docs/ci-speed) + MARKETPLACE_CI_PLAN.md (W68). Runner-minute totals and critical jobs are MEASURED (sampled, see sample_share); the split of a run into jobs is an ESTIMATE constrained to those totals.",
+  "cap": 20,
+  "weightNote": "weight = completed primary-workflow runs in the 7 day window (MEASURED, gh run list). It is the share of agent pushes that hit the repo.",
+  "repos": {
+    "marketplace": {
+      "weight": 666, "failRate": 0.27, "mainRunProb": 1.0,
+      "pr": [[{"n":1,"mean":0.7,"imb":1}],[{"n":20,"mean":5.8,"imb":1.45},{"n":1,"mean":22,"imb":1},{"n":3,"mean":3,"imb":1.3}],[{"n":1,"mean":0.3,"imb":1}]],
+      "main": [[{"n":1,"mean":0.7,"imb":1}],[{"n":20,"mean":5.8,"imb":1.45},{"n":1,"mean":22,"imb":1},{"n":3,"mean":3,"imb":1.3},{"n":1,"mean":10,"imb":1.2}],[{"n":1,"mean":0.3,"imb":1}]],
+      "opt": {
+        "note": "shard rebalance (max/mean 1.45 to 1.10), artifact reuse and node_modules cache (about 1.15 min per shard), long job uses prebuilt artifact (-2 min), impact classifier skips heavy suites for 35% of PRs",
+        "pr": [[{"n":1,"mean":0.7,"imb":1}],[{"n":20,"mean":4.65,"imb":1.1},{"n":1,"mean":20,"imb":1},{"n":3,"mean":2.5,"imb":1.2}],[{"n":1,"mean":0.3,"imb":1}]],
+        "main": [[{"n":1,"mean":0.7,"imb":1}],[{"n":20,"mean":4.65,"imb":1.1},{"n":1,"mean":20,"imb":1},{"n":3,"mean":2.5,"imb":1.2},{"n":1,"mean":10,"imb":1.2}],[{"n":1,"mean":0.3,"imb":1}]],
+        "impactSkipShare": 0.35,
+        "light": [[{"n":1,"mean":0.7,"imb":1}],[{"n":3,"mean":2,"imb":1.2}],[{"n":1,"mean":0.3,"imb":1}]]
+      }
+    },
+    "clinic": {
+      "weight": 146, "failRate": 0.14, "mainRunProb": 0.2, "docsOnlyShare": 0.15,
+      "pr": [[{"n":1,"mean":0.3,"imb":1}],[{"n":1,"mean":20.3,"imb":1},{"n":1,"mean":12.6,"imb":1}],[{"n":1,"mean":0.5,"imb":1}]],
+      "main": [[{"n":1,"mean":0.3,"imb":1}],[{"n":1,"mean":20.3,"imb":1},{"n":1,"mean":22,"imb":1}],[{"n":1,"mean":0.5,"imb":1}]],
+      "opt": {"note": "build once and reuse the artifact for synth and e2e (about -3 min on the 12.6 min job); no other change", "pr": [[{"n":1,"mean":0.3,"imb":1}],[{"n":1,"mean":20.3,"imb":1},{"n":1,"mean":9.6,"imb":1}],[{"n":1,"mean":0.5,"imb":1}]]}
+    },
+    "provider-services": {
+      "weight": 163, "failRate": 0.3, "failNote": "measured 98% over the window is distorted by the stall; 0.30 used", "mainRunProb": 0.8,
+      "pr": [[{"n":1,"mean":12.2,"imb":1},{"n":6,"mean":2.1,"imb":1.3}]],
+      "main": [[{"n":1,"mean":12.2,"imb":1},{"n":6,"mean":2.1,"imb":1.3}],[{"n":1,"mean":4.8,"imb":1}]],
+      "opt": {"note": "change detection skips heavy suites for 25% of PRs; no other change", "impactSkipShare": 0.25, "light": [[{"n":3,"mean":1.5,"imb":1.2}]]}
+    },
+    "account":   {"weight": 56,  "failRate": 0.22, "mainRunProb": 0.8, "pr": [[{"n":1,"mean":0.3,"imb":1}],[{"n":1,"mean":8.4,"imb":1},{"n":3,"mean":1.4,"imb":1.2}]], "main": [[{"n":1,"mean":0.3,"imb":1}],[{"n":1,"mean":8.4,"imb":1},{"n":3,"mean":1.4,"imb":1.2}],[{"n":1,"mean":3,"imb":1}]]},
+    "pharmacy":  {"weight": 47,  "failRate": 0.22, "mainRunProb": 0.8, "pr": [[{"n":1,"mean":0.3,"imb":1}],[{"n":1,"mean":8.3,"imb":1},{"n":2,"mean":1.45,"imb":1.2}]], "main": [[{"n":1,"mean":0.3,"imb":1}],[{"n":1,"mean":8.3,"imb":1},{"n":2,"mean":1.45,"imb":1.2}],[{"n":1,"mean":4.3,"imb":1}]]},
+    "lab":       {"weight": 45,  "failRate": 0.24, "mainRunProb": 0.8, "pr": [[{"n":1,"mean":0.3,"imb":1}],[{"n":1,"mean":7.6,"imb":1},{"n":3,"mean":1.4,"imb":1.2}]], "main": [[{"n":1,"mean":0.3,"imb":1}],[{"n":1,"mean":7.6,"imb":1},{"n":3,"mean":1.4,"imb":1.2}],[{"n":1,"mean":3.8,"imb":1}]]},
+    "radiology": {"weight": 48,  "failRate": 0.04, "mainRunProb": 0.8, "pr": [[{"n":1,"mean":7.1,"imb":1},{"n":1,"mean":0.3,"imb":1},{"n":1,"mean":0.9,"imb":1}]], "main": [[{"n":1,"mean":7.1,"imb":1},{"n":1,"mean":0.3,"imb":1},{"n":1,"mean":0.9,"imb":1}],[{"n":1,"mean":3,"imb":1}]]},
+    "dental":    {"weight": 40,  "failRate": 0.06, "mainRunProb": 0.8, "pr": [[{"n":1,"mean":4.6,"imb":1},{"n":1,"mean":0.3,"imb":1},{"n":1,"mean":1.0,"imb":1}]], "main": [[{"n":1,"mean":4.6,"imb":1},{"n":1,"mean":0.3,"imb":1},{"n":1,"mean":1.0,"imb":1}],[{"n":1,"mean":2.4,"imb":1}]]},
+    "backend-components": {"weight": 215, "failRate": 0.07, "mainRunProb": 0.5, "pr": [[{"n":6,"mean":1.25,"imb":1.5}]], "main": [[{"n":6,"mean":1.25,"imb":1.5}]]},
+    "ui-components": {"weight": 45, "failRate": 0.18, "mainRunProb": 0.5, "pr": [[{"n":1,"mean":3.9,"imb":1}]], "main": [[{"n":1,"mean":3.9,"imb":1}]]},
+    "workspace": {"weight": 610, "failRate": 0.15, "mainRunProb": 0.8, "pr": [[{"n":1,"mean":1.1,"imb":1},{"n":1,"mean":0.9,"imb":1}]], "main": [[{"n":1,"mean":1.1,"imb":1},{"n":1,"mean":0.9,"imb":1}]]},
+    "control-center": {"weight": 262, "failRate": 0.30, "failNote": "measured 66% to 89%; 0.30 assumes the W46 fixes", "mainRunProb": 0.8, "pr": [[{"n":1,"mean":7.5,"imb":1},{"n":1,"mean":0.3,"imb":1}]], "main": [[{"n":1,"mean":7.5,"imb":1},{"n":1,"mean":0.3,"imb":1}]]},
+    "business-mobile": {"weight": 18, "failRate": 0.11, "mainRunProb": 0.5, "pr": [[{"n":1,"mean":1.8,"imb":1},{"n":1,"mean":1.5,"imb":1}]], "main": [[{"n":1,"mean":1.8,"imb":1},{"n":1,"mean":1.5,"imb":1}]]},
+    "small-libs": {"weight": 64, "failRate": 0.12, "mainRunProb": 0.5, "note": "contracts, migration-hub, patient-identity, pay-contract, health-twin pooled", "pr": [[{"n":1,"mean":0.8,"imb":1.5}]], "main": [[{"n":1,"mean":0.8,"imb":1.5}]]}
+  },
+  "light": [[{"n":1,"mean":0.4,"imb":1}],[{"n":1,"mean":1.5,"imb":1.2}]],
+  "background": {"jobsPerHour": 20, "meanMin": 1.0, "note": "scheduled uptime, mailbox events, dependabot, security scans (ESTIMATE)"},
+  "burstScans": {"jobs": 8, "meanMin": 4, "note": "8 weekly security scans at 03:23 UTC (R6)"}
+}

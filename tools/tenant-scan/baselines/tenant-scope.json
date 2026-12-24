@@ -1,0 +1,291 @@
+{
+  "_doc": "Shrink-only baseline for tools/tenant-scan (N06 / AH-C6 F4). Measured 23 Dec 2026 from the sourceRef commits. Lower a number only by fixing queries, then regenerate with --write-baseline; never raise one.",
+  "schema": 1,
+  "consumers": {
+    "marketplace": {
+      "total": 350,
+      "unscoped": 286,
+      "indirect": 60,
+      "raw": 4,
+      "tenantKeyedModels": 119,
+      "sourceRef": "78722fd887a4e6698f380a538f3a720ae5e47b97",
+      "byModule": {
+        "(root)": {
+          "unscoped": 1,
+          "indirect": 0,
+          "raw": 0
+        },
+        "care-hub": {
+          "unscoped": 4,
+          "indirect": 6,
+          "raw": 0
+        },
+        "continuity": {
+          "unscoped": 9,
+          "indirect": 1,
+          "raw": 0
+        },
+        "diagnostics": {
+          "unscoped": 13,
+          "indirect": 6,
+          "raw": 0
+        },
+        "feedback": {
+          "unscoped": 21,
+          "indirect": 5,
+          "raw": 0
+        },
+        "growth": {
+          "unscoped": 14,
+          "indirect": 3,
+          "raw": 0
+        },
+        "medical-travel": {
+          "unscoped": 19,
+          "indirect": 10,
+          "raw": 0
+        },
+        "partner-leads": {
+          "unscoped": 5,
+          "indirect": 5,
+          "raw": 0
+        },
+        "passport-care": {
+          "unscoped": 65,
+          "indirect": 1,
+          "raw": 2
+        },
+        "passport-finance": {
+          "unscoped": 3,
+          "indirect": 0,
+          "raw": 0
+        },
+        "passport-v2-g4": {
+          "unscoped": 25,
+          "indirect": 1,
+          "raw": 0
+        },
+        "passport-v2-g5": {
+          "unscoped": 16,
+          "indirect": 1,
+          "raw": 0
+        },
+        "passport-v2-g7": {
+          "unscoped": 7,
+          "indirect": 1,
+          "raw": 0
+        },
+        "passport-v3-g4": {
+          "unscoped": 1,
+          "indirect": 0,
+          "raw": 0
+        },
+        "patient-acquisition": {
+          "unscoped": 4,
+          "indirect": 0,
+          "raw": 0
+        },
+        "public-site": {
+          "unscoped": 1,
+          "indirect": 1,
+          "raw": 0
+        },
+        "records": {
+          "unscoped": 15,
+          "indirect": 5,
+          "raw": 0
+        },
+        "revenue-assurance": {
+          "unscoped": 9,
+          "indirect": 1,
+          "raw": 0
+        },
+        "rx-relay": {
+          "unscoped": 19,
+          "indirect": 4,
+          "raw": 0
+        },
+        "rx-verify": {
+          "unscoped": 1,
+          "indirect": 0,
+          "raw": 0
+        },
+        "surgical-care": {
+          "unscoped": 17,
+          "indirect": 4,
+          "raw": 2
+        },
+        "trust": {
+          "unscoped": 12,
+          "indirect": 3,
+          "raw": 0
+        },
+        "workflow-automation": {
+          "unscoped": 5,
+          "indirect": 2,
+          "raw": 0
+        }
+      }
+    },
+    "provider": {
+      "total": 500,
+      "unscoped": 414,
+      "indirect": 86,
+      "raw": 0,
+      "tenantKeyedModels": 86,
+      "sourceRef": "6b85178e710e5b404ad53ea23f7f46b8516f9d73",
+      "byModule": {
+        "(root)": {
+          "unscoped": 2,
+          "indirect": 0,
+          "raw": 0
+        },
+        "applicant-portal": {
+          "unscoped": 12,
+          "indirect": 0,
+          "raw": 0
+        },
+        "booking": {
+          "unscoped": 63,
+          "indirect": 15,
+          "raw": 0
+        },
+        "catalog": {
+          "unscoped": 10,
+          "indirect": 5,
+          "raw": 0
+        },
+        "dental-care": {
+          "unscoped": 4,
+          "indirect": 0,
+          "raw": 0
+        },
+        "homecare": {
+          "unscoped": 20,
+          "indirect": 4,
+          "raw": 0
+        },
+        "imaging": {
+          "unscoped": 6,
+          "indirect": 2,
+          "raw": 0
+        },
+        "lab": {
+          "unscoped": 17,
+          "indirect": 3,
+          "raw": 0
+        },
+        "onboarding-import": {
+          "unscoped": 14,
+          "indirect": 0,
+          "raw": 0
+        },
+        "onboarding-kpis": {
+          "unscoped": 2,
+          "indirect": 0,
+          "raw": 0
+        },
+        "partner-onboarding": {
+          "unscoped": 27,
+          "indirect": 3,
+          "raw": 0
+        },
+        "professional": {
+          "unscoped": 34,
+          "indirect": 20,
+          "raw": 0
+        },
+        "provider-applications": {
+          "unscoped": 9,
+          "indirect": 0,
+          "raw": 0
+        },
+        "provider-domains": {
+          "unscoped": 16,
+          "indirect": 3,
+          "raw": 0
+        },
+        "provider-ops": {
+          "unscoped": 24,
+          "indirect": 2,
+          "raw": 0
+        },
+        "provider-ports": {
+          "unscoped": 0,
+          "indirect": 1,
+          "raw": 0
+        },
+        "provider-provisioning": {
+          "unscoped": 20,
+          "indirect": 2,
+          "raw": 0
+        },
+        "provider-registry": {
+          "unscoped": 6,
+          "indirect": 1,
+          "raw": 0
+        },
+        "provider-site-clinic": {
+          "unscoped": 14,
+          "indirect": 4,
+          "raw": 0
+        },
+        "provider-site-dental": {
+          "unscoped": 10,
+          "indirect": 3,
+          "raw": 0
+        },
+        "provider-site-lab": {
+          "unscoped": 21,
+          "indirect": 3,
+          "raw": 0
+        },
+        "provider-site-nursing": {
+          "unscoped": 18,
+          "indirect": 7,
+          "raw": 0
+        },
+        "provider-site-pharmacy": {
+          "unscoped": 8,
+          "indirect": 2,
+          "raw": 0
+        },
+        "provider-site-radiology": {
+          "unscoped": 2,
+          "indirect": 0,
+          "raw": 0
+        },
+        "provider-sites": {
+          "unscoped": 4,
+          "indirect": 0,
+          "raw": 0
+        },
+        "provider-success": {
+          "unscoped": 10,
+          "indirect": 2,
+          "raw": 0
+        },
+        "telemedicine": {
+          "unscoped": 11,
+          "indirect": 0,
+          "raw": 0
+        },
+        "verticals": {
+          "unscoped": 6,
+          "indirect": 0,
+          "raw": 0
+        },
+        "waitlist": {
+          "unscoped": 22,
+          "indirect": 3,
+          "raw": 0
+        },
+        "widget": {
+          "unscoped": 2,
+          "indirect": 1,
+          "raw": 0
+        }
+      }
+    }
+  }
+}

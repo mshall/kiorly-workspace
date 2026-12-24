@@ -5,7 +5,12 @@ import { join } from "node:path";
 export const STATUSES = ["SCAFFOLD", "BUILD", "BETA", "GA"];
 export const LANGS = ["ar", "en", "fr", "es"];
 const OLD_BRAND = ["kio", "rex"].join(""); // naming gate, built so this file does not contain the retired word
-const ID_RE = /^kx-[a-z][a-z0-9-]{1,30}$/;
+// Id convention = what existing CI enforces: product keys are "kiorly-<slug>" (kiorly-contracts scripts/comms-defs.mjs:16 COMMS_PRODUCTS, flag catalogue `product`);
+// flag keys use the slug in snake_case as prefix and only [a-z0-9_.<>] (kiorly-contracts test/flags-catalogue.test.ts:25); service ids are "kiorly.<slug>" (compose and Caddyfile, e.g. kiorly.dental).
+const ID_RE = /^kiorly-[a-z][a-z0-9-]{1,30}$/;
+const APP_ROLE_RE = /^[a-z][a-z0-9_]{1,30}_app$/;
+// Exempt flag classes: same list as the CI action .github/actions/flags-default-enabled (security and readiness controls may default off).
+export const EXEMPT_FLAG_CLASSES = ["Security", "Readiness", "CircuitBreaker", "KillSwitch", "Safety"];
 const SECRET_KEY_RE = /(secret|password|passwd|token|api[-_]?key|private[-_]?key)/i;
 const SECRET_VALUE_RE = /(AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*KEY|eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{10,}|^[A-Za-z0-9+/]{40,}={0,2}$)/;
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
@@ -23,8 +28,9 @@ export function validateManifest(prm, files = new Set()) {
   if (!isObj(prm)) return [{ rule: "shape", path: "$", message: "manifest must be an object" }];
   if (prm.schema !== "prm/1") err("schema", "schema", 'must be "prm/1"');
   const id = prm.id;
-  if (typeof id !== "string" || !ID_RE.test(id)) { err("id", "id", "must match /^kx-[a-z][a-z0-9-]{1,30}$/"); return errs; }
-  const idSnake = id.replace(/-/g, "_");
+  if (typeof id !== "string" || !ID_RE.test(id)) { err("id", "id", "must match /^kiorly-[a-z][a-z0-9-]{1,30}$/"); return errs; }
+  const slug = id.slice("kiorly-".length);
+  const idSnake = slug.replace(/-/g, "_");
   if (!STATUSES.includes(prm.status)) err("status", "status", `must be one of ${STATUSES.join(", ")}`);
   if (typeof prm.owner !== "string" || !prm.owner) err("owner", "owner", "required");
 
@@ -32,9 +38,16 @@ export function validateManifest(prm, files = new Set()) {
   if (!Array.isArray(flags) || flags.length === 0) err("flags", "contracts.flags", "at least one flag required");
   else flags.forEach((f, i) => {
     const p = `contracts.flags[${i}]`;
-    if (typeof f?.key !== "string" || !f.key.startsWith(`${id}.`)) err("prefix", `${p}.key`, `must start with "${id}."`);
-    if (f?.default !== false) err("flag-default", `${p}.default`, "must be false (flags default off)");
+    if (typeof f?.key !== "string" || !f.key.startsWith(`${idSnake}.`)) err("prefix", `${p}.key`, `must start with "${idSnake}."`);
+    else if (!/^[a-z0-9_.]+$/.test(f.key)) err("flag-key", `${p}.key`, "only [a-z0-9_.] allowed (contracts flag catalogue rule)");
     for (const l of LANGS) if (typeof f?.labels?.[l] !== "string" || !f.labels[l]) err("labels", `${p}.labels.${l}`, "label required in ar, en, fr, es");
+    if ("default" in (f ?? {})) err("flag-default", `${p}.default`, 'renamed: use "defaultEnabled" (founder policy: flags are enabled by default)');
+    if (typeof f?.class !== "string" || !f.class) err("flag-class", `${p}.class`, "class required (Module, Commercial, Integration, AI, Launch-locked or an exempt class)");
+    if (typeof f?.defaultEnabled !== "boolean") err("flag-default", `${p}.defaultEnabled`, "boolean required (true unless exempt)");
+    else if (f.defaultEnabled === false) {
+      const exempt = EXEMPT_FLAG_CLASSES.includes(f.class) || (f.launchLocked === true && typeof f.gate === "string" && f.gate.length > 0);
+      if (!exempt) err("flag-default-off", `${p}.defaultEnabled`, `non-exempt flag defaults OFF; set true, or use class in [${EXEMPT_FLAG_CLASSES.join(", ")}], or launchLocked:true with a non-empty "gate"`);
+    }
   });
   for (const [i, e] of (prm.contracts?.events ?? []).entries()) {
     const p = `contracts.events[${i}]`;
@@ -55,14 +68,22 @@ export function validateManifest(prm, files = new Set()) {
   const d = prm.deploy;
   if (!isObj(d)) err("deploy", "deploy", "required");
   else {
-    if (typeof d.serviceId !== "string" || !/^kx\.[a-z][a-z0-9-]*$/.test(d.serviceId) || d.serviceId.slice(3) !== id.slice(3)) err("serviceId", "deploy.serviceId", `must be "kx.${id.slice(3)}"`);
+    if (d.serviceId !== `kiorly.${slug}`) err("serviceId", "deploy.serviceId", `must be "kiorly.${slug}"`);
     if (!Number.isInteger(d.port) || d.port < 1024 || d.port > 65535) err("port", "deploy.port", "integer 1024..65535");
     if (typeof d.healthPath !== "string" || !d.healthPath.startsWith("/")) err("health", "deploy.healthPath", 'must start with "/"');
     if (!isObj(d.route) || typeof d.route.host !== "string" || !d.route.host) err("route", "deploy.route.host", "required");
-    if (!isObj(d.db) || d.db.name !== idSnake || typeof d.db.appRole !== "string" || !d.db.appRole.startsWith(idSnake)) err("db", "deploy.db", `name must be "${idSnake}" and appRole start with it`);
+    if (!isObj(d.db) || d.db.name !== idSnake || typeof d.db.appRole !== "string" || !APP_ROLE_RE.test(d.db.appRole)) err("db", "deploy.db", `name must be "${idSnake}" and appRole like "<abbr>_app"`);
     if (typeof d.memLimit !== "string" || !/^\d+[mg]$/.test(d.memLimit)) err("memLimit", "deploy.memLimit", 'like "256m"');
     if (!Array.isArray(d.images) || d.images.length === 0) err("images", "deploy.images", "at least one image");
     if (!isObj(d.rollback) || !d.rollback.previousTagsFrom) err("rollback", "deploy.rollback.previousTagsFrom", "required");
+  }
+  const obs = prm.observability;
+  if (obs !== undefined) {
+    if (!isObj(obs)) err("observability", "observability", "must be an object");
+    else for (const k of ["alerts", "slos"]) {
+      if (obs[k] === undefined) continue;
+      if (typeof obs[k] !== "string" || !/^ops\/[\w.-]+\.ya?ml$/.test(obs[k]) || !files.has(obs[k])) err("file-missing", `observability.${k}`, `${obs[k]} missing or not an ops/*.yml file in the product folder`);
+    }
   }
   const gates = prm.launch?.gates;
   if (!Array.isArray(gates) || gates.length === 0) err("launch", "launch.gates", "at least one gate required");
@@ -110,7 +131,7 @@ export function validateRegistry(products) {
   const claim = (kind, value, id) => {
     if (value === undefined || value === null) return;
     const k = `${kind}:${value}`;
-    if (seen.has(k) && seen.get(k) !== id) errs.push({ product: id, rule: "unique", path: kind, message: `"${value}" already used by ${seen.get(k)}` });
+    if (seen.has(k) && seen.get(k) !== id) errs.push({ product: id, rule: "unique", path: kind, message: `"${value}" is claimed by both ${seen.get(k)} and ${id}; the product added in this change must pick another value` });
     else seen.set(k, id);
   };
   for (const p of products) {
@@ -119,7 +140,7 @@ export function validateRegistry(products) {
     for (const e of validateManifest(p.prm, p.files)) errs.push({ product: p.id, ...e });
     const m = p.prm;
     claim("id", m.id, p.id); claim("serviceId", m.deploy?.serviceId, p.id); claim("port", m.deploy?.port, p.id);
-    claim("db.name", m.deploy?.db?.name, p.id); claim("route.host", m.deploy?.route?.host, p.id);
+    claim("db.name", m.deploy?.db?.name, p.id); claim("db.appRole", m.deploy?.db?.appRole, p.id); claim("route.host", m.deploy?.route?.host, p.id);
     claim("comms.productKey", m.comms?.productKey, p.id); claim("auth.audience", m.auth?.audience, p.id);
     for (const f of m.contracts?.flags ?? []) claim("flag", f.key, p.id);
     for (const e of m.contracts?.events ?? []) claim("event", e, p.id);
@@ -145,4 +166,19 @@ export function checkAdditiveOnly(lines, prefix = "registry/products/") {
   }
   if (ids.size > 1) errs.push({ rule: "additive-only", path: [...ids].join(","), message: "one new product per PR" });
   return errs;
+}
+
+/** Ids of products that have at least one added file in the diff lines (same parsing as checkAdditiveOnly). */
+export function addedProductIds(lines, prefix = "registry/products/") {
+  const ids = new Set();
+  for (const raw of lines.map((l) => l.trim()).filter(Boolean)) {
+    const [status, path] = raw.split(/\s+/);
+    if (status === "A" && path?.startsWith(prefix) && path.slice(prefix.length).includes("/")) ids.add(path.slice(prefix.length).split("/")[0]);
+  }
+  return [...ids];
+}
+
+/** A PR may only create a product folder that does not exist at the base. `existsAtBase(id)` is injected (git in the CLI). */
+export function checkNewProducts(ids, existsAtBase) {
+  return ids.filter((id) => existsAtBase(id)).map((id) => ({ rule: "additive-only", product: id, path: id, message: "product folder already exists at the base; adding a file to an existing product is not additive (open a new product or change it through its owner)" }));
 }

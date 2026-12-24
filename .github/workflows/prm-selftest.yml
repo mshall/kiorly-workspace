@@ -22,5 +22,5 @@ jobs:
       - uses: actions/checkout@v7
       - name: unit tests (manifest rules, uniqueness, additive-only gate, negative fixtures)
         run: node --test tools/prm/test/*.test.mjs
-      - name: synthetic kx-synth fixture validates
+      - name: synthetic kiorly-synth fixture validates
         run: node tools/prm/bin/prm-validate.mjs --registry tools/prm/fixtures/registry

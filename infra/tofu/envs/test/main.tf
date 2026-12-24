@@ -36,6 +36,7 @@ module "stack" {
   monthly_budget_usd          = var.monthly_budget_usd
   budget_scope                = var.budget_scope
   github_repos                = var.github_repos
+  extra_oidc_subjects         = var.extra_oidc_subjects
   create_github_oidc_provider = var.create_github_oidc_provider
   clinic_distribution_id      = local.on_aws ? var.clinic_distribution_id : ""
   admin_alias_redirect        = var.admin_alias_redirect

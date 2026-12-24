@@ -1,4 +1,5 @@
 // Pure logic: percentiles, segmentation, per-workflow summaries. No network, no I/O.
+import { summarizeCompute } from './compute.mjs';
 
 /** Nearest-rank percentile on an unsorted array; null for empty input. */
 export function percentile(values, p) {
@@ -79,6 +80,8 @@ export function summarize(runs, jobsByRun = new Map(), { defaultBranch = 'main' 
       completed: done.length,
       duration_s: durationStats(durs),
       queue_s: { jobs: queue.length, p50: round1(percentile(queue, 50)), p95: round1(percentile(queue, 95)), max: round1(queue.length ? Math.max(...queue) : null) },
+      queue_by_job: queueByJob(jobs),
+      flaky_suspect: rs.filter((r) => (r.run_attempt ?? 1) > 1 && r.conclusion === 'success').length,
       failure: done.filter((r) => isFail(r.conclusion)).length,
       cancelled: cancelled.length,
       skipped: done.filter((r) => r.conclusion === 'skipped').length,
@@ -87,9 +90,20 @@ export function summarize(runs, jobsByRun = new Map(), { defaultBranch = 'main' 
       superseded_cancel: sup,
       superseded_cancel_share: cancelled.length ? Math.round((sup / cancelled.length) * 1000) / 1000 : null,
       split: { pr: segmentStats(seg.pr), main: segmentStats(seg.main), other: segmentStats(seg.other) },
+      compute: summarizeCompute(rs, jobsByRun),
+      main_fail_streak: failStreak(seg.main),
     });
   }
   return out.sort((a, b) => b.sample - a.sample);
+}
+
+/** Consecutive failed runs at the head of the list (newest first); cancelled and skipped runs are ignored. */
+export function failStreak(runs) {
+  const done = runs.filter((r) => r.status === 'completed' && (r.conclusion === 'success' || isFail(r.conclusion)))
+    .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+  let n = 0;
+  for (const r of done) { if (isFail(r.conclusion)) n++; else break; }
+  return n;
 }
 
 /** One row per repo for --append: totals across its workflows plus the per-workflow list. */
@@ -110,4 +124,38 @@ export function appendRow(existingText, row) {
     try { const o = JSON.parse(l); if (o.date === row.date && o.repo === row.repo) return { text: existingText, added: false }; } catch { /* keep going */ }
   }
   return { text: lines.concat(JSON.stringify(row)).join('\n') + '\n', added: true };
+}
+
+/** Job-level queue (created_at to started_at, seconds) for completed non-skipped jobs of the given jobs array. */
+export function queueStats(jobs) {
+  const q = jobs.filter((j) => j.conclusion && j.conclusion !== 'skipped').map((j) => sec(j.created_at, j.started_at)).filter((d) => d !== null);
+  return { jobs: q.length, p50: round1(percentile(q, 50)), p95: round1(percentile(q, 95)), max: round1(q.length ? Math.max(...q) : null) };
+}
+
+/** Per job name queue, matrix suffix " (n)" folded; top `limit` by p95 then by job count. */
+export function queueByJob(jobs, limit = 15) {
+  const by = new Map();
+  for (const j of jobs) {
+    if (!j.conclusion || j.conclusion === 'skipped') continue;
+    const d = sec(j.created_at, j.started_at);
+    if (d === null) continue;
+    const name = String(j.name ?? 'unknown').replace(/\s*\(\d+\)$/, '');
+    if (!by.has(name)) by.set(name, []);
+    by.get(name).push(d);
+  }
+  return [...by].map(([job, d]) => ({ job, jobs: d.length, p50: round1(percentile(d, 50)), p95: round1(percentile(d, 95)), max: round1(Math.max(...d)) }))
+    .sort((a, b) => b.p95 - a.p95 || b.jobs - a.jobs).slice(0, limit);
+}
+
+/** Midpoint split of [fromMs, toMs]; null when the range is too small (< 1 minute) to split. */
+export function splitRange(fromMs, toMs) {
+  if (toMs - fromMs < 60000) return null;
+  const mid = Math.floor((fromMs + toMs) / 2);
+  return [[fromMs, mid], [mid + 1, toMs]];
+}
+
+/** Dedupe runs by id (range slices overlap by design at boundaries). */
+export function dedupeById(runs) {
+  const seen = new Set();
+  return runs.filter((r) => (seen.has(r.id) ? false : seen.add(r.id)));
 }

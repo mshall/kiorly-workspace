@@ -86,3 +86,13 @@ test('appendRow is idempotent per (date, repo)', () => {
   assert.equal(c.text.trim().split('\n').length, 2);
   assert.equal(appendRow(a.text, { ...row, repo: 'o/other' }).added, true);
 });
+
+import { splitRange, dedupeById } from '../metrics.mjs';
+test('splitRange halves a range, refuses tiny ranges; dedupeById keeps first', () => {
+  const [a, b] = splitRange(0, 1000000);
+  assert.equal(a[0], 0);
+  assert.equal(b[1], 1000000);
+  assert.equal(b[0], a[1] + 1);
+  assert.equal(splitRange(0, 59999), null);
+  assert.deepEqual(dedupeById([{ id: 1 }, { id: 2 }, { id: 1, x: 1 }]), [{ id: 1 }, { id: 2 }]);
+});

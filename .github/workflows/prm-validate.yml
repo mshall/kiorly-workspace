@@ -1,0 +1,47 @@
+# Validates registry/products/** on PRs that touch the registry (AH-G1 G-03). Standard runner, no secrets, no network.
+# Additive-only gate: a PR that registers a product may only ADD files under one new registry/products/<id>/.
+# Not yet part of a required aggregate: this repo has no ci-required job; when it gets one, add this job to its needs.
+name: prm-validate
+
+on:
+  pull_request:
+    paths:
+      - "registry/**"
+      - "tools/prm/**"
+      - ".github/workflows/prm-validate.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prm-validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prm-validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: validator unit tests
+        run: node --test tools/prm/test/*.test.mjs
+      - name: registry validates; a PR that registers a product may only add one new product folder
+        run: |
+          set -euo pipefail
+          git diff --name-status --no-renames "origin/${GITHUB_BASE_REF}...HEAD" > "$RUNNER_TEMP/changes.txt"
+          # Tooling or docs PRs (no product file) run the plain registry checks. Any PR that touches a product file
+          # (other than the .gitkeep placeholder) must pass the additive-only gate on its WHOLE diff, so it cannot be mixed with other edits.
+          if grep -E '[[:space:]]registry/products/' "$RUNNER_TEMP/changes.txt" | grep -qv '/\.gitkeep$'; then
+            node tools/prm/bin/prm-validate.mjs --registry registry --changed "$RUNNER_TEMP/changes.txt"
+          else
+            # An EMPTY registry is only accepted while bootstrapping: the base branch has no product folder yet.
+            # Once any product exists on the base, an empty or missing registry is a failure (exit 2), never --allow-empty.
+            if git ls-tree --name-only "origin/${GITHUB_BASE_REF}" registry/products/ | grep -qv '/\.gitkeep$'; then
+              node tools/prm/bin/prm-validate.mjs --registry registry
+            else
+              node tools/prm/bin/prm-validate.mjs --registry registry --allow-empty
+            fi
+          fi

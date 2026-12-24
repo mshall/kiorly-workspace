@@ -104,7 +104,7 @@ two governance tests skipped by design (evidence writer, `PG_TEST_URL` real-Post
 | Clinical hazard register | Draft, 38 hazards, not clinically signed, controls unverified | CLINICAL_SAFETY_HAZARD_REGISTER.md |
 | Synthetic businesses and identities, scorer | Built, reproducible | `platform/qualification/sim/` |
 | Product detectors scored (precision/recall) | NOT RUN | waits for product sessions |
-| Secrets, dependency, supply chain | Run; test files not triaged | SECURITY_QUALIFICATION_REPORT.md |
+| Secrets, dependency, supply chain | Run; test files not triaged | SECURITY_QUALIFICATION_REPORT.md (internal, not in repo) |
 | Authorisation, session, MFA, files, webhooks, replay, rate limits | NOT RUN | |
 | Restore, PITR, outbox/inbox, audit tamper | Run on laptop | DISASTER_RECOVERY_RESULTS.json, CONCURRENCY_TEST_RESULTS.json |
 | Deployed rollback and RTO/RPO | NOT VERIFIED | |
@@ -113,7 +113,7 @@ two governance tests skipped by design (evidence writer, `PG_TEST_URL` real-Post
 | Competitive matrix | Public sources, partial | COMPETITIVE_BENCHMARK_MATRIX.md |
 | Maturity scores | NOT SCORED | |
 
-Defects reported: D-QUAL-01 (identity matcher 0.2.3: a one-letter given-name typo returns NO_MATCH, score 0.59, even with birth date, sex and mobile agreeing; repro `cd platform/qualification/sim && EXPLAIN=1 node empi.mjs 10000 5200`) and D-QUAL-02 to 05 (SECURITY_QUALIFICATION_REPORT.md).
+Defects reported: D-QUAL-01 (identity matcher 0.2.3: a one-letter given-name typo returns NO_MATCH, score 0.59, even with birth date, sex and mobile agreeing; repro `cd platform/qualification/sim && EXPLAIN=1 node empi.mjs 10000 5200`) and D-QUAL-02 to 05 (SECURITY_QUALIFICATION_REPORT.md (internal, not in repo)).
 
 ## Onboarding, acquisition, migration, pricing (9 Dec)
 Qualification: `PROVIDER_ONBOARDING_QUALIFICATION.md`, `PATIENT_ACQUISITION_QUALIFICATION.md`, `MIGRATION_QUALIFICATION.md`. All three are NO-GO / PARTIAL; flags OFF; no commercial terms changed. Open founder action: approve merging Clinic branch `v42/acquisition-binding` into `main` and `kiorex` (it deploys the live pilot and adds a PlanPrice immutability trigger).

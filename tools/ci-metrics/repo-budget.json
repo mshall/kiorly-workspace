@@ -1,0 +1,9 @@
+{
+  "_doc": "Growth ceilings per repo, compared with the `health` block of the counts-only series (collect.mjs --series). Ceilings are the MEASURED 23 Dec 2026 value (git tree of main) plus about 10 percent; lower them when files are removed, raise them only with a stated reason in the PR. Repos not listed are reported as 'no budget'.",
+  "measured": "2026-12-23",
+  "budgets": {
+    "kiorly-workspace": { "files": 3900, "bytes_total": 251658240, "blobs_over_1mb": 18 },
+    "kiorly-clinic": { "files": 6900, "bytes_total": 110100480, "blobs_over_1mb": 16 },
+    "kiorly-marketplace": { "files": 4700, "bytes_total": 65011712, "blobs_over_1mb": 10 }
+  }
+}

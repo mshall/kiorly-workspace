@@ -22,6 +22,11 @@ variable "github_repos" {
   default     = []
   description = "GitHub repositories (owner/name) whose workflow may assume the CI role through OIDC (GitHub Environment named after env)."
 }
+variable "extra_oidc_subjects" {
+  type        = list(string)
+  default     = []
+  description = "Additional OIDC subject patterns (full token sub values) allowed to assume the CI role, appended after the per-repo environment subjects. Mirrors grants already live (e.g. a repo that deploys from ref main)."
+}
 variable "create_github_oidc_provider" {
   type        = bool
   default     = false

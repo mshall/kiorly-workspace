@@ -19,7 +19,7 @@ Record the answer here and in the handoff. Never promote data without that answe
 
 | # | Item | Owner | Notes |
 |---|---|---|---|
-| 1.1 | **Decide the production AWS account.** Recommended: a separate production account under an AWS Organization that the existing account belongs to. Then replace `REPLACE_WITH_PROD_ACCOUNT_ID` (12-digit account id, not a secret) in the prod `terraform.tfvars` of every stack. | F, A | The staging account is `599243104052` (profile `aws-kiorex-profile`, eu-central-1). Find an id with `aws sts get-caller-identity --profile <profile>`. |
+| 1.1 | **Decide the production AWS account.** Recommended: a separate production account under an AWS Organization that the existing account belongs to. Then replace `REPLACE_WITH_PROD_ACCOUNT_ID` (12-digit account id, not a secret) in the prod `terraform.tfvars` of every stack. | F, A | The staging account is the TEST account `990597228737` (default profile, eu-central-1). Find an id with `aws sts get-caller-identity --profile <profile>`. |
 | 1.2 | Loosen the organization service-control policies that block planning (CloudFormation, App Runner, RDS and S3 reads) for the new account. | A | Needed before `tofu plan` can read the account. |
 | 1.3 | Create the OpenTofu state backend in each account (the KMS alias `alias/kiorex-tofu-state` did not exist in staging, so `tofu plan` failed). | A, D | Per `infra/tofu` bootstrap docs. |
 | 1.4 | `tofu apply` per stack, staging first, then production. Review the plan summary each time. | F | Never applied by an agent. Production is applied through the CI pipeline. |
@@ -372,7 +372,7 @@ Older documents (as-built records, repository `NEEDS_HUMAN.md`, test pages, KX v
 
 ## 12. Security (added 24 Nov 2026 after the internal penetration test)
 
-Source: `security/PENTEST_2026-11_REPORT.md` (findings, fixes, residual risk, honest gaps). Owner letters as above (F founder, C counsel, A AWS/org admin, D dev team, V vendor). Everything here is operator action or a human decision; the code fixes are already in.
+Source: `security/PENTEST_2026-11_REPORT.md (internal, not in repo)` (findings, fixes, residual risk, honest gaps). Owner letters as above (F founder, C counsel, A AWS/org admin, D dev team, V vendor). Everything here is operator action or a human decision; the code fixes are already in.
 
 | # | Item | Owner | Notes |
 |---|---|---|---|

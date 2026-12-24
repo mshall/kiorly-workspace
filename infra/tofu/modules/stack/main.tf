@@ -140,6 +140,7 @@ module "container_registry_aws" {
   region                       = var.region
   images                       = var.images
   github_repos                 = var.github_repos
+  extra_oidc_subjects          = var.extra_oidc_subjects
   create_github_oidc_provider  = var.create_github_oidc_provider
   deploy_bucket_name           = local.deploy_bucket
   deploy_document_name         = "${local.prefix}-deploy"

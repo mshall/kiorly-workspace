@@ -1,5 +1,5 @@
 // Consumer compatibility gate (Depth Master section 13, T14). Builds the release manifest from the product checkouts next to the workspace and
-// fails on: a tarball that does not match its lockfile or its filename, a pinned @kiorex/contracts version with a breaking diff against the current
+// fails on: a tarball that does not match its lockfile or its filename, a pinned @kiorly/contracts version with a breaking diff against the current
 // source, a major-version split, or two tarballs of one version that differ in more than bundler chunk names. Lag inside the supported window is
 // reported, not failed. Skips when the product checkouts are absent.
 import test from "node:test";
@@ -8,6 +8,8 @@ import { existsSync, mkdtempSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { WORKSPACE } from "../registry/facts.ts";
+// @ts-expect-error plain ESM script
+import { findRepo } from "../compat/repo-names.mjs";
 // @ts-expect-error plain ESM scripts
 import { contractBreaks } from "../compat/contract-diff.mjs";
 // @ts-expect-error plain ESM scripts
@@ -29,21 +31,26 @@ test("contract diff: removed path, removed event, newly required property and en
   write(a, "openapi/x.json", { paths: { "/a": { get: { operationId: "getA" } }, "/b": { post: { operationId: "postB" } } }, components: { schemas: { S: { type: "object", required: ["id"], properties: { id: { type: "string" }, k: { enum: ["X", "Y"] } } } } } });
   write(b, "openapi/x.json", { paths: { "/a": { get: { operationId: "getA" } }, "/c": { get: {} } }, components: { schemas: { S: { type: "object", required: ["id", "n"], properties: { id: { type: "string" }, k: { enum: ["X"] }, n: { type: "string" } } } } } });
   write(a, "events/E.schema.json", { type: "object" });
+  write(b, "events/Other.schema.json", { type: "object" });
   const out = contractBreaks(a, b) as string[];
   for (const want of ["/b: path removed", "S: property n newly required", "enum value \"Y\" removed", "E.schema.json: event removed"]) assert.ok(out.some((o) => o.includes(want)), `${want} in ${out.join(" | ")}`);
   assert.ok(!out.some((o) => o.includes("/c")), "an added path is not a break");
 });
 
 test("the policy names a window for every package that has consumers", () => {
-  for (const p of ["@kiorex/contracts", "@kiorex/engines", "@kiorex/pay-contract", "@kiorex/erx-core", "@kiorex/patient-identity"]) assert.ok(POLICY.window[p], p);
+  for (const p of ["@kiorly/contracts", "@kiorly/engines", "@kiorly/pay-contract", "@kiorly/erx-core", "@kiorly/patient-identity"]) assert.ok(POLICY.window[p], p);
 });
 
-const present = existsSync(join(ROOT, "kiorex-contracts", "package.json")) && existsSync(join(ROOT, "clinics-management", ".git"));
-test("release manifest of the checked-out consumers", { skip: !present && "product checkouts are not present" }, () => {
+// AH-D2: no skip. Missing checkouts, or a manifest that found no consumer of @kiorly/contracts (the symptom of a rename the gate did not follow), fail.
+test("release manifest of the checked-out consumers", () => {
+  assert.ok(findRepo(ROOT, "contracts"), "kiorly-contracts is not checked out: the consumer compatibility gate has nothing to compare against");
   const m = buildManifest(ROOT);
+  assert.ok(m.summary.consumersChecked.length > 0, "no consumer repository is checked out");
+  assert.ok(m.rows.some((r: any) => r.package === "@kiorly/contracts"), "no consumer pinning @kiorly/contracts was found: the gate would pass without checking anything");
+  assert.ok(m.rows.some((r: any) => r.package === "@kiorly/contracts" && r.contractBreaksVsSource !== null), "pinned @kiorly/contracts tarballs were not diffed against the current source");
   assert.deepEqual(m.summary.lockfileProblems, [], "tarball does not match its lockfile integrity");
   assert.deepEqual(m.summary.packedIdentityMismatch, [], "tarball name or version differs from what the manifest pins");
-  assert.deepEqual(m.summary.contractBreaks, {}, "a pinned @kiorex/contracts version has breaking changes against the current source");
+  assert.deepEqual(m.summary.contractBreaks, {}, "a pinned @kiorly/contracts version has breaking changes against the current source");
   assert.deepEqual(m.summary.sameVersionNotSemanticallyEquivalent, [], "one version, two different contents");
   assert.ok(!m.summary.outsideWindow.some((x: string) => /OUT_MAJOR/.test(x)), `major split: ${m.summary.outsideWindow.join("; ")}`);
 });

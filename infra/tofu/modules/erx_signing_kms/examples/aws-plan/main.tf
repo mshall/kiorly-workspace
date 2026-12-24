@@ -5,10 +5,15 @@ terraform {
     aws = { source = "hashicorp/aws", version = "~> 5.80" }
   }
 }
+# Not a credential: a fixed dummy so the provider initialises offline; every credential and account check below is skipped.
+variable "plan_only_placeholder" {
+  type    = string
+  default = "plan-only"
+}
 provider "aws" {
   region                      = "eu-west-1"
-  access_key                  = "plan-only"
-  secret_key                  = "plan-only"
+  access_key                  = var.plan_only_placeholder
+  secret_key                  = var.plan_only_placeholder
   skip_credentials_validation = true
   skip_requesting_account_id  = true
   skip_metadata_api_check     = true

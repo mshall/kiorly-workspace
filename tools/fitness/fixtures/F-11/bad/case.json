@@ -1,0 +1,20 @@
+{
+  "service": "PROVIDER",
+  "ownership": {
+    "Appointment": "PROVIDER",
+    "Order": "MARKETPLACE",
+    "Kernel": "ALL"
+  },
+  "exceptions": [
+    {
+      "model": "Invoice",
+      "owner": "a",
+      "reason": "b",
+      "removal": "c"
+    }
+  ],
+  "files": {
+    "src/a.ts": "await this.prisma.order.update({ where: { id }, data });\nawait prisma.appointment.create({ data });\n",
+    "src/a.spec.ts": "await prisma.order.deleteMany({});\n"
+  }
+}

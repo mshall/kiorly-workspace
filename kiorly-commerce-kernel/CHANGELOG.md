@@ -1,6 +1,15 @@
 # Changelog
 
+## 0.1.5 (23 Dec 2026)
+
+Additive (ADR-212 rule 1, D-G, PR 2). `price-book.ts` behaviour is unchanged; `PriceBookError` gains the codes PRICE_VALID_FROM_REQUIRED, PRICE_RANGE_INVALID, PRICE_OVERLAP, PRICE_AMBIGUOUS.
+
+- New `price-schedule.ts`: `ScopedPlanPrice` (tenant, cohort, timezone, supersedesId), `schedulePlanPrice` (mandatory validFrom, optional validTo, scheduled future versions, no overlap, replay-safe, one currency per segment, never silently closes a later row), `resolveScopedPrice` (deterministic, most specific scope wins, null when none, PRICE_AMBIGUOUS on corrupt data), `validatePriceSchedule` (health check of stored rows), `startOfLocalDay` (date-only boundary in the market's IANA zone, DST-safe), `rangesOverlap`, `segmentKey`.
+- Products still enforce the invariant in their own database (per-segment advisory lock + exclusion constraint on the range); this module is the rule logic only.
+
 ## 0.1.4 (16 Dec 2026)
+
+- Build tooling (D-F, 23 Dec 2026): `build.mjs` pins `typescript@5.9.3` exactly (was the floating `typescript@5`), `scripts/repro-check.mjs` builds and packs twice and fails unless both tarballs are byte-identical (`--expect <sha256>` also proves a published tarball is rebuildable), and `test/build-pin.test.ts` guards the pin. The compiled output is unchanged: rebuilding 0.1.3 from commit `b96dd0f0` with the pinned compiler gives the committed 0.1.3 tarball byte for byte (sha256 `14bebbe878e97583f2a15ac0c4df9522466825330bad68c3685db8d6e1b6a029`), so 0.1.3 needs no corrected version and stays as published.
 
 - `businessBalanceAffordability` / `BusinessBalanceLot` (V8 P03/P09 seed): pure server-side affordability and shortfall from eligible Business Balance lots. Enforces one currency, seller legal entity, country, product and expiry scope; reservations are earmarks (own counted once, other-purpose holds excluded); discloses minimum top-up, fee, net credit and excess. Fixtures only; no provider, ledger writer or UI yet.
 

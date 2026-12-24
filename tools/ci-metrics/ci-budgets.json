@@ -1,0 +1,23 @@
+{
+  "_doc": "PR duration budgets (minutes) = the D-E pre-optimisation baseline of 23 Dec 2026 (Clinic _docs/ci-speed/D-E_BASELINE_PRE_W46_2026-12-23.md, 7 day window to 13:29Z), primary workflow per repo. govern.mjs alerts when PR P50 is over baseline x 1.10 and 1 min, or PR P95 over baseline x 1.25 and 2 min, with at least 5 PR runs. Report-only. Budgets are only ever lowered with a measured improvement; never loosened automatically.",
+  "measured": "2026-12-23",
+  "budgets": {
+    "kiorly-marketplace": { "workflow": "ci", "pr_p50_min": 35.0, "pr_p95_min": 143.6 },
+    "kiorly-provider-services": { "workflow": "ci", "pr_p50_min": 16.0, "pr_p95_min": 31.5 },
+    "kiorly-clinic": { "workflow": "CI test", "pr_p50_min": 21.7, "pr_p95_min": 31.4 },
+    "kiorly-account": { "workflow": "ci", "pr_p50_min": 9.7, "pr_p95_min": 17.4 },
+    "kiorly-pharmacy": { "workflow": "CI", "pr_p50_min": 10.1, "pr_p95_min": 18.8 },
+    "kiorly-lab": { "workflow": "CI", "pr_p50_min": 10.2, "pr_p95_min": 18.8 },
+    "kiorly-radiology": { "workflow": "ci", "pr_p50_min": 7.9, "pr_p95_min": 14.5 },
+    "kiorly-dental": { "workflow": "ci", "pr_p50_min": 5.4, "pr_p95_min": 11.9 },
+    "kiorly-ui-components": { "workflow": "ci", "pr_p50_min": 5.3, "pr_p95_min": 12.9 },
+    "kiorly-backend-components": { "workflow": "ci", "pr_p50_min": 2.8, "pr_p95_min": 17.6 },
+    "kiorly-contracts": { "workflow": "ci", "pr_p50_min": 1.5, "pr_p95_min": 10.1 },
+    "kiorly-workspace": { "workflow": "architecture", "pr_p50_min": 1.4, "pr_p95_min": 8.4 },
+    "kiorly-migration-hub": { "workflow": "CI", "pr_p50_min": 1.5, "pr_p95_min": 8.8 },
+    "kiorly-patient-identity": { "workflow": "ci", "pr_p50_min": 1.6, "pr_p95_min": 7.8 },
+    "kiorly-business-mobile": { "workflow": "CI", "pr_p50_min": 3.9, "pr_p95_min": 13.2 },
+    "kiorly-pay-contract": { "workflow": "ci", "pr_p50_min": 0.9, "pr_p95_min": 9.4 },
+    "kiorly-health-twin": { "workflow": "ci", "pr_p50_min": 5.0, "pr_p95_min": 8.2 }
+  }
+}
