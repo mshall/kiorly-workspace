@@ -55,6 +55,7 @@ Before custom domains use `tofu output default_urls`. For an API: `curl -s -o /d
 
 - Daily at 01:30 UTC `kx-backup.service` dumps every database to `s3://<backup bucket>/dumps/<env>/<db>/<date>.sql.gz`; the `BackupOk` metric feeds an alarm that fires if a day is missed. Dumps expire after `backup_retention_days`.
 - Daily at 02:15 UTC the snapshot policy snapshots the data volume (7 days test, 14 pilot).
+- Read access to dumps: the host role is write-only on the backup bucket by design (a `GetObject` from the host answers 403, that is expected). Restore from a laptop or scratch machine through the optional read-only role `<prefix>-backup-restore-read` (module `database/aws`, variable `restore_reader_principal_arns`, empty = not created, MFA required, 1 h sessions, `dumps/<env>/*` only): assume it, then either download the dump locally or mint a presigned URL for the host (see `platform/ops/kxtest-restore-drill.sh`). Creating the role is a privileged IAM change: plan reviewed, apply by the founder.
 - Drill (quarterly, and once before real use): `deploy/host/kx-restore-drill.md`. A backup that was never restored is not a backup.
 - Whole-volume restore from a snapshot: create a volume from the snapshot in the same AZ, stop the stack (`docker compose down`), detach the old volume, attach the new one at `/dev/sdf` (remember the old volume's `prevent_destroy` in OpenTofu: import the replacement or edit the state deliberately), start the stack.
 

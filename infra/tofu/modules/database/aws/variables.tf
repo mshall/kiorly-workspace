@@ -67,3 +67,13 @@ variable "engine_version" {
   type    = string
   default = "16"
 }
+variable "restore_reader_principal_arns" {
+  type        = list(string)
+  default     = []
+  description = "IAM principals (users or roles, full ARNs) allowed to assume the read-only backup restore role. Empty = the role is not created. The host role never gets read access to the dumps."
+}
+variable "restore_reader_require_mfa" {
+  type        = bool
+  default     = true
+  description = "Require aws:MultiFactorAuthPresent on the restore role session. Set false only for a principal that cannot carry MFA (for example a CI OIDC role) and say why in the PR."
+}

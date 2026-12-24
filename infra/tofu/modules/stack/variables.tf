@@ -217,3 +217,14 @@ variable "extra_ci_site_buckets" {
   default     = []
   description = "Site buckets outside this stack that the CI role may still sync to (for example the retired site buckets until the deploy workflow stops using them, and the Kiorly marketplace bucket)."
 }
+
+variable "restore_reader_principal_arns" {
+  type        = list(string)
+  default     = []
+  description = "IAM principals allowed to assume the read-only backup restore role (empty = not created). Pass at plan or apply time (-var or an uncommitted tfvars); principal ARNs are not committed."
+}
+variable "restore_reader_require_mfa" {
+  type        = bool
+  default     = true
+  description = "Require MFA on the restore role session."
+}

@@ -263,6 +263,9 @@ module "database_aws" {
   managed_multi_az        = var.database.managed_multi_az
   managed_backup_days     = var.database.managed_backup_days
   engine_version          = var.database.engine_version
+
+  restore_reader_principal_arns = var.restore_reader_principal_arns
+  restore_reader_require_mfa    = var.restore_reader_require_mfa
 }
 module "database_huawei" {
   count                        = local.is_hw ? 1 : 0
