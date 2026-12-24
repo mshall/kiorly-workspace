@@ -77,6 +77,14 @@ export function validateManifest(prm, files = new Set()) {
     if (!Array.isArray(d.images) || d.images.length === 0) err("images", "deploy.images", "at least one image");
     if (!isObj(d.rollback) || !d.rollback.previousTagsFrom) err("rollback", "deploy.rollback.previousTagsFrom", "required");
   }
+  const obs = prm.observability;
+  if (obs !== undefined) {
+    if (!isObj(obs)) err("observability", "observability", "must be an object");
+    else for (const k of ["alerts", "slos"]) {
+      if (obs[k] === undefined) continue;
+      if (typeof obs[k] !== "string" || !/^ops\/[\w.-]+\.ya?ml$/.test(obs[k]) || !files.has(obs[k])) err("file-missing", `observability.${k}`, `${obs[k]} missing or not an ops/*.yml file in the product folder`);
+    }
+  }
   const gates = prm.launch?.gates;
   if (!Array.isArray(gates) || gates.length === 0) err("launch", "launch.gates", "at least one gate required");
   const consumers = prm.consumers ?? {};
@@ -123,7 +131,7 @@ export function validateRegistry(products) {
   const claim = (kind, value, id) => {
     if (value === undefined || value === null) return;
     const k = `${kind}:${value}`;
-    if (seen.has(k) && seen.get(k) !== id) errs.push({ product: id, rule: "unique", path: kind, message: `"${value}" already used by ${seen.get(k)}` });
+    if (seen.has(k) && seen.get(k) !== id) errs.push({ product: id, rule: "unique", path: kind, message: `"${value}" is claimed by both ${seen.get(k)} and ${id}; the product added in this change must pick another value` });
     else seen.set(k, id);
   };
   for (const p of products) {
@@ -158,4 +166,19 @@ export function checkAdditiveOnly(lines, prefix = "registry/products/") {
   }
   if (ids.size > 1) errs.push({ rule: "additive-only", path: [...ids].join(","), message: "one new product per PR" });
   return errs;
+}
+
+/** Ids of products that have at least one added file in the diff lines (same parsing as checkAdditiveOnly). */
+export function addedProductIds(lines, prefix = "registry/products/") {
+  const ids = new Set();
+  for (const raw of lines.map((l) => l.trim()).filter(Boolean)) {
+    const [status, path] = raw.split(/\s+/);
+    if (status === "A" && path?.startsWith(prefix) && path.slice(prefix.length).includes("/")) ids.add(path.slice(prefix.length).split("/")[0]);
+  }
+  return [...ids];
+}
+
+/** A PR may only create a product folder that does not exist at the base. `existsAtBase(id)` is injected (git in the CLI). */
+export function checkNewProducts(ids, existsAtBase) {
+  return ids.filter((id) => existsAtBase(id)).map((id) => ({ rule: "additive-only", product: id, path: id, message: "product folder already exists at the base; adding a file to an existing product is not additive (open a new product or change it through its owner)" }));
 }
