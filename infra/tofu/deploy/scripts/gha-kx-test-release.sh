@@ -227,6 +227,29 @@ else
   clamd_smoke
 fi
 
+# Provider Applicant Portal scanner smoke (W367): when this release carries the Provider (platform-provider=<tag>), run the real applicant scanner inside the Provider container against
+# the shared clamd (clean synthetic buffer must scan clean, EICAR must be rejected). No auth, nothing stored. Independent of the S0 Marketplace hold (the Provider runs during a hold).
+# An image without the applicant scanner (a rollback to an older tag) prints SKIPPED (UNVERIFIED) and passes; any other result fails the release step (fail closed).
+provider_scan_smoke() {
+  local instance_id cid status out b64 host_cmd
+  instance_id="$(aws ec2 describe-instances --region "$AWS_REGION" \
+    --filters "Name=tag:KxEnv,Values=test" "Name=instance-state-name,Values=running" \
+    --query 'Reservations[0].Instances[0].InstanceId' --output text 2>/dev/null || true)"
+  if [ -z "$instance_id" ] || [ "$instance_id" = "None" ]; then echo "::error::provider scan smoke: kx-test instance not found" >&2; return 1; fi
+  b64="$(base64 < "$here/kx-provider-scan-smoke.mjs" | tr -d '\n')"
+  host_cmd="c=\$(docker ps -q --filter label=com.docker.compose.project=kx --filter label=com.docker.compose.service=platform-provider | head -n1); [ -n \"\$c\" ] || { echo 'no running platform-provider container'; exit 1; }; echo ${b64} | base64 -d | docker exec -i -e KX_PROVIDER_SCAN_SMOKE=1 \"\$c\" node --input-type=module - 180"
+  cid="$(aws ssm send-command --region "$AWS_REGION" --instance-ids "$instance_id" --document-name AWS-RunShellScript \
+    --comment "kx-test provider scanner smoke" --parameters "$(jq -n --arg c "$host_cmd" '{commands:[$c]}')" --query Command.CommandId --output text)"
+  aws ssm wait command-executed --region "$AWS_REGION" --command-id "$cid" --instance-id "$instance_id" || true
+  status="$(aws ssm get-command-invocation --region "$AWS_REGION" --command-id "$cid" --instance-id "$instance_id" --query Status --output text)"
+  out="$(aws ssm get-command-invocation --region "$AWS_REGION" --command-id "$cid" --instance-id "$instance_id" --query StandardOutputContent --output text)"
+  printf 'provider scanner smoke: %s\n' "$out"
+  if [ "$status" != "Success" ]; then echo "::error::kx-test provider scanner smoke failed (status=$status)" >&2; return 1; fi
+}
+provider_in_release=0
+for t in ${tags[@]+"${tags[@]}"}; do case "${t%%=*}" in platform-provider) provider_in_release=1 ;; esac; done
+if [ "$provider_in_release" = 1 ]; then provider_scan_smoke; fi
+
 if [ "${KX_RELEASE_PROTECT:-off}" = on ] && [ "${#tags[@]}" -gt 0 ]; then
   echo "protecting the released images and writing the release manifest"; KX_DEPLOY_SERVICES="$(for t in "${tags[@]}"; do printf '%s\n' "${t%%=*}"; done | paste -sd, -)" bash "$here/kx-release-protect.sh" post
 fi

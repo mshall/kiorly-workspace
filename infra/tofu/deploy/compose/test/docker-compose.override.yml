@@ -4,15 +4,28 @@ services:
   # ClamAV runs in its own service (below): the entrypoint skips the in-container clamd when CMS_DAM_CLAMD_HOST is not loopback (apps/api/docker-clamd.mjs).
   # Before: clamd (420-795 MB RSS) lived inside api and jobs and was OOM-killed in both. jobs back to 640m without clamd (steady 251 MiB).
   platform-jobs: { mem_limit: 640m, environment: { CMS_DAM_CLAMD_HOST: clamd, CMS_DAM_CLAMD_PORT: "3310" } }
-  # ONE dedicated clamd for TEST. Fail-closed behaviour is unchanged: while clamd is down or loading, DAM scans fail closed.
-  # Limit: measured peak 795 MB RSS while loading signatures (23 Dec kernel log) + headroom for a signature reload => 1024m. Not published on the host.
+  # ONE dedicated clamd for TEST, shared by the DAM scans (platform-api, platform-jobs) and the Provider Applicant Portal upload scan (platform-provider, W367).
+  # Fail-closed behaviour is unchanged: while clamd is down or loading, every scan fails closed (DAM refuses, the portal answers 503 SCAN_UNAVAILABLE and stores nothing).
+  # No second scanner container: a second clamd would add ~0.9 GiB resident for nothing. Budget and measurements: infra/tofu/docs/PROVIDER_APPLICANT_SCANNER_TEST.md. Not published on the host.
   clamd:
     # clamav/clamav (alpine) is amd64-only; the TEST host is arm64 (t4g), so use the multi-arch -debian image (same clamdcheck.sh). The arm64 pull failure aborted Deploy kx-test run 51385425037.
-    image: clamav/clamav-debian:1.4
+    # Pinned by digest (multi-arch index of tag 1.4, built 21 Dec 2026; arm64 image 178.5 MiB compressed, 526 MiB on disk, MEASURED from the registry and `docker image inspect`). The tag is kept for readability only.
+    image: clamav/clamav-debian:1.4@sha256:81a6fd83eccc2ef9b6363a5c078f201694b8795c91b28bc1c1be7679e17c3b97
     restart: unless-stopped
-    mem_limit: 1280m # trial: 959 MiB incl. cache at 1024m with freshclamd off; extra headroom
-    # freshclamd off (TEST): its DB self-test (~480 MB) ran next to clamd loading signatures (~800 MB) and the cgroup OOM-killed both (kx-test release 51391274934: clamd unhealthy). Signatures in the clamav-db volume are used as is; refresh by recreating the volume or a one-off freshclam run.
-    environment: { CLAMAV_NO_FRESHCLAMD: "true" }
+    mem_limit: 1280m
+    # Signatures are in the clamav-db named volume and are refreshed by freshclam (daemon, FRESHCLAM_CHECKS default 1 = one check a day). Two settings make that fit 1280m (MEASURED, 24 Dec 2026, arm64, same limit):
+    #  - CLAMD_CONF_ConcurrentDatabaseReload=no: with the default (yes) clamd holds the old and the new signature set at once; a freshclam update then OOM-killed the container at the 1280m limit.
+    #    With "no" a reload peaked at 1.09 GiB incl. page cache and did not OOM. The price: scans fail closed for the ~30 s a reload takes (after at most one update a day).
+    #  - FRESHCLAM_CONF_TestDatabases=no: skips freshclam's own load test of the new database (~0.5 GiB on top of clamd; the cause of release 51391274934). The databases are signed (cvd) and clamd verifies them on load.
+    # MaxThreads 4 and MaxQueue 50 bound parallel scans on a small host (one applicant upload or one DAM scan is one thread); the log is capped at 5 MB inside the container (LogRotate no: logging stops at the cap, docker logs are rotated below).
+    # The image entrypoint applies CLAMD_CONF_<Key>/FRESHCLAM_CONF_<Key> to /etc/clamav/*.conf on every start (no file to mount, nothing to ship in the release bundle). Rollback: CLAMAV_NO_FRESHCLAMD: "true" restores the previous behaviour (signatures frozen at the volume's first image).
+    environment:
+      CLAMD_CONF_MaxThreads: "4"
+      CLAMD_CONF_MaxQueue: "50"
+      CLAMD_CONF_ConcurrentDatabaseReload: "no"
+      CLAMD_CONF_LogFileMaxSize: "5M"
+      CLAMD_CONF_LogRotate: "no"
+      FRESHCLAM_CONF_TestDatabases: "no"
     volumes: [clamav-db:/var/lib/clamav]
     healthcheck:
       test: ["CMD", "/usr/local/bin/clamdcheck.sh"]
@@ -47,6 +60,13 @@ services:
       SEPARATION_PEER_MARKETPLACE_URL: "http://platform-api:4000"
       CMS_DAM_CLAMD_HOST: clamd
       CMS_DAM_CLAMD_PORT: "3310"
+      # Applicant Portal upload scan (OB-14, W345/W367): the real scanner against the shared clamd service, TEST only (LIVE and the other environments are untouched).
+      # No depends_on on clamd on purpose: /health/ready never waits for the scanner, so a clamd that is still loading signatures (up to ~4 min) cannot hold the Provider release.
+      # While clamd is loading or down, uploads fail closed (503 SCAN_UNAVAILABLE, nothing stored). The 20 s timeout covers a 5 MB upload on a loaded host (default 10 s).
+      APPLICANT_MALWARE_SCANNER: clamd
+      APPLICANT_CLAMD_HOST: clamd
+      APPLICANT_CLAMD_PORT: "3310"
+      APPLICANT_CLAMD_TIMEOUT_MS: "20000"
 
 volumes:
   clamav-db: {}
