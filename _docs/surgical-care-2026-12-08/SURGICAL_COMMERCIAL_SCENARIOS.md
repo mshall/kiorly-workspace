@@ -1,5 +1,5 @@
-# Surgical commercial scenarios
+# Moved to access-controlled documentation
 
-Illustrative planner in `surgical-finance.planCommercialScenario` (FIXTURE_TESTED). Figures from the master prompt (USD 3,000 GMV / USD 250 fee / USD 100 variable) are **planning assumptions only** — not investor forecast inputs.
+This document is no longer kept in the public tree (founder decision D-V, 25 Dec 2026). Authorised agents find it at the same relative path under `workspace-snapshot/` in the private repository `mshall/kiorly-workspace-private` (same GitHub login as the other private Kiorly repositories).
 
-Scenario A (30 cases/mo) illustrative operating result negative; B/C positive under assumptions. Validate in approved pilots only.
+The public git history is unchanged and is preserved as evidence. Do not copy the content back into a public repository.
