@@ -24,7 +24,7 @@ resource "aws_ecr_lifecycle_policy" "this" {
   policy = jsonencode({
     rules = [
       { rulePriority = 1, description = "expire untagged after 7 days", selection = { tagStatus = "untagged", countType = "sinceImagePushed", countUnit = "days", countNumber = 7 }, action = { type = "expire" } },
-      { rulePriority = 2, description = "keep the newest ${var.retention_count}", selection = { tagStatus = "any", countType = "imageCountMoreThan", countNumber = var.retention_count }, action = { type = "expire" } }
+      { rulePriority = 2, description = "keep the newest ${lookup(var.retention_count_by_image, each.key, var.retention_count)}", selection = { tagStatus = "any", countType = "imageCountMoreThan", countNumber = lookup(var.retention_count_by_image, each.key, var.retention_count) }, action = { type = "expire" } }
     ]
   })
 }

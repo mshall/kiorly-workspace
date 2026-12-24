@@ -41,8 +41,13 @@ admin_alias_redirect = {
   aliases = { marketplace = "/marketplace", business = "/business" }
 }
 
-images    = ["platform", "passport", "pharmacy-api", "lab-api", "radiology-api", "radiology-web", "dental-api", "dental-web"]
-databases = ["platform", "passport", "pharmacy", "lab", "radiology", "dental"]
+# W210 (24 Dec 2026): "provider" is a repository of its own for the independent Provider service image (tags <sha>-provider-svc, <sha>-provider-migrate). Until now it shared
+# "platform", whose "keep the newest 15" rule expired the pinned Provider tag one day after the release (kx-test deploy run 51566733893). ECR cannot protect a sparse
+# release tag inside a busy repository (tag pattern lists are ANDed, there is no negation, and a count rule counts images kept by an earlier rule again; MEASURED with
+# start-lifecycle-policy-preview), so the release images get their own repository and their own, longer retention. The images, workflows and compose file move in follow-up PRs.
+images                   = ["platform", "passport", "pharmacy-api", "lab-api", "radiology-api", "radiology-web", "dental-api", "dental-web", "provider"]
+retention_count_by_image = { provider = 30 }
+databases                = ["platform", "passport", "pharmacy", "lab", "radiology", "dental"]
 
 compute = {
   instance_type  = "t4g.medium" # 2 vCPU / 4 GB Graviton. t4g.small (2 GB) works only with swap; see README sizing.

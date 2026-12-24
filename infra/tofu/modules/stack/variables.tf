@@ -49,6 +49,11 @@ variable "images" {
   type        = list(string)
   description = "Container image names to create repositories for (built from each product repo's Dockerfile)."
 }
+variable "retention_count_by_image" {
+  type        = map(number)
+  default     = {}
+  description = "Per-repository override of the registry retention count (AWS only), see modules/container_registry/aws. Default {} = unchanged."
+}
 variable "databases" {
   type        = list(string)
   description = "One database (and one secret bag) per product: platform, passport, pharmacy, lab."
