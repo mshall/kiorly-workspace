@@ -4,7 +4,7 @@ Checklist: `ci-template/BASELINE.md` (generated from `requirements.mjs`; a test 
 
 | File | Purpose |
 |---|---|
-| `requirements.mjs` | CB-01..CB-23: requirement, YAML verification, run-evidence verification, exemption rule; `PRIVATE_BY_DECISION`, non-exemptible ids |
+| `requirements.mjs` | CB-01..CB-24: requirement, YAML verification, run-evidence verification, exemption rule; `PRIVATE_BY_DECISION`, non-exemptible ids |
 | `check.mjs` | `node tools/ci-baseline/check.mjs <checkout> --repo NAME [--visibility PUBLIC] [--evidence F] [--budget-file tools/ci-metrics/ci-budgets.json] [--json] [--enforce]`; `--print-checklist` |
 | `evidence.mjs` | `gh run list` JSON (main + pull_request) to the evidence summary (last-10 conclusions, median wall, queue, cancelled rate, overlap-not-cancelled, duplicate SHA) |
 | `audit.mjs` | requirement x repo matrix over a directory of (sparse) checkouts plus evidence summaries |
