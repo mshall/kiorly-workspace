@@ -1,0 +1,29 @@
+# Offline selftest of the kx-test host status (W306): no cloud, no secret.
+name: kx-test-host-status-selftest
+
+on:
+  pull_request:
+    paths:
+      - "infra/tofu/deploy/scripts/kx-test-host-status*"
+      - "infra/tofu/deploy/compose/docker-compose.yml"
+      - ".github/workflows/kx-test-host-status*.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kx-test-host-status-selftest-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 26 }
+      - name: parser, masking, read-only allowlist, report (offline)
+        run: node --test infra/tofu/deploy/scripts/kx-test-host-status.test.mjs
+      - name: shell syntax
+        run: bash -n infra/tofu/deploy/scripts/kx-test-host-status.sh && bash -n infra/tofu/deploy/scripts/kx-test-host-status.host.sh
