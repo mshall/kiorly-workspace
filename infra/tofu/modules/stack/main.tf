@@ -139,6 +139,7 @@ module "container_registry_aws" {
   env                          = var.env_id
   region                       = var.region
   images                       = var.images
+  retention_count_by_image     = var.retention_count_by_image
   github_repos                 = var.github_repos
   extra_oidc_subjects          = var.extra_oidc_subjects
   create_github_oidc_provider  = var.create_github_oidc_provider
