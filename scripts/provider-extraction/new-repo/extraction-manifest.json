@@ -212,6 +212,7 @@
     "ProviderBookingAttribution",
     "ProviderDomainAudit",
     "ProviderDomainBinding",
+    "ProviderIntakeNonce",
     "ProviderOpsAgent",
     "ProviderOpsCase",
     "ProviderOpsCaseEvent",
