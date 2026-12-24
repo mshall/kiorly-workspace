@@ -11,6 +11,9 @@ const ID_RE = /^kiorly-[a-z][a-z0-9-]{1,30}$/;
 const APP_ROLE_RE = /^[a-z][a-z0-9_]{1,30}_app$/;
 // Exempt flag classes: same list as the CI action .github/actions/flags-default-enabled (security and readiness controls may default off).
 export const EXEMPT_FLAG_CLASSES = ["Security", "Readiness", "CircuitBreaker", "KillSwitch", "Safety"];
+// Optional `ports` (PRM v1.1, additive minor): which Pay handles the product's caller may use. Names must exist in the backend-components owner-port catalogue
+// (SERVICE_HANDLE_EXPOSURE keys); the generator test there re-checks this list against the real catalogue so it cannot drift silently.
+export const PAY_PORTS = ["payOrder", "payReads"];
 const SECRET_KEY_RE = /(secret|password|passwd|token|api[-_]?key|private[-_]?key)/i;
 const SECRET_VALUE_RE = /(AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*KEY|eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{10,}|^[A-Za-z0-9+/]{40,}={0,2}$)/;
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
@@ -64,6 +67,30 @@ export function validateManifest(prm, files = new Set()) {
     for (const [i, t] of (comms.templates ?? []).entries()) if (!/^templates\/[\w.-]+\.json$/.test(t) || !files.has(t)) err("file-missing", `comms.templates[${i}]`, `${t} missing or not under templates/`);
   }
   if (prm.auth && (typeof prm.auth.audience !== "string" || !prm.auth.audience.startsWith(id))) err("prefix", "auth.audience", `must start with "${id}"`);
+
+  const ports = prm.ports;
+  if (ports !== undefined) {
+    if (!isObj(ports)) err("ports", "ports", "must be an object");
+    else {
+      for (const k of Object.keys(ports)) if (!["pay", "messaging"].includes(k)) err("ports", `ports.${k}`, "unknown key (allowed: pay, messaging)");
+      if (ports.pay !== undefined) {
+        if (!Array.isArray(ports.pay) || ports.pay.length === 0) err("ports", "ports.pay", "must be a non-empty array of pay handle names");
+        else {
+          if (new Set(ports.pay).size !== ports.pay.length) err("ports", "ports.pay", "duplicate handle name");
+          ports.pay.forEach((n, i) => { if (!PAY_PORTS.includes(n)) err("ports-pay", `ports.pay[${i}]`, `unknown pay handle "${n}" (allowed: ${PAY_PORTS.join(", ")})`); });
+        }
+      }
+      if (ports.messaging !== undefined) {
+        const declared = new Set(comms?.templates ?? []);
+        if (!comms) err("ports-messaging", "ports.messaging", "requires a comms block");
+        if (!Array.isArray(ports.messaging) || ports.messaging.length === 0) err("ports", "ports.messaging", "must be a non-empty array of comms template paths");
+        else {
+          if (new Set(ports.messaging).size !== ports.messaging.length) err("ports", "ports.messaging", "duplicate template");
+          ports.messaging.forEach((t, i) => { if (comms && !declared.has(t)) err("ports-messaging", `ports.messaging[${i}]`, `${t} must also be listed in comms.templates`); });
+        }
+      }
+    }
+  }
 
   const d = prm.deploy;
   if (!isObj(d)) err("deploy", "deploy", "required");
