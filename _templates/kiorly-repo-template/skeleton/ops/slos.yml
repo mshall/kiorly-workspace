@@ -1,0 +1,6 @@
+# Service level objectives for __ID__ (starting points; confirm with the product owner before launch).
+slos:
+  - name: availability
+    objective: 99.5
+    window: 30d
+    sli: "share of GET /health probes answered 200"

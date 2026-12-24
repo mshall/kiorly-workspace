@@ -1,0 +1,28 @@
+# Bootstraps the repo template into a temp dir and proves the skeleton runs (npm ci, lint, typecheck, test, build, flag check) (AH-G1 G-07).
+# Runs only when the template or the checks it uses change. Standard runner, no secrets.
+name: template-selftest
+
+on:
+  pull_request:
+    paths:
+      - "_templates/**"
+      - ".github/actions/flags-default-enabled/**"
+      - ".github/workflows/template-selftest.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: template-selftest-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: bash _templates/kiorly-repo-template/selftest.sh
