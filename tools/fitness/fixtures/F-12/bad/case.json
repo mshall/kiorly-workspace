@@ -1,0 +1,7 @@
+{
+  "side": "provider-sites",
+  "files": {
+    "src/page.ts": "import { Cart } from '@kiorly/marketplace/cart';\n",
+    "package.json": "{\"name\":\"sites\",\"dependencies\":{\"@kiorly/marketplace-sdk\":\"1.0.0\"}}"
+  }
+}

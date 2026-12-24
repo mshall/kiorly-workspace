@@ -582,11 +582,11 @@ export function evaluateCheckout({ dir, announcedSha = null, role, gitImpl = def
 }
 
 /** In-process cross-repo X1/X2/X3/X4/X5 check. Throws only on unexpected scanner errors. */
-export function evaluateCrossRepo({ marketplaceDir, providerDir, manifest, config }) {
+export function evaluateCrossRepo({ marketplaceDir, providerDir, platformDir = null, manifest, config }) {
   const expected = config.expected.crossRepo;
   let raw;
   try {
-    raw = crossRepoCheck({ marketplace: path.resolve(marketplaceDir), provider: path.resolve(providerDir), manifest });
+    raw = crossRepoCheck({ marketplace: path.resolve(marketplaceDir), provider: path.resolve(providerDir), manifest, platform: platformDir ? path.resolve(platformDir) : undefined });
   } catch (e) {
     return { status: 'BLOCKED', failures: [`cross-repo check could not run: ${e.message}`], observed: null };
   }
@@ -621,6 +621,7 @@ export function evaluateCrossRepo({ marketplaceDir, providerDir, manifest, confi
         bridgeDirs: (manifest.bridgeDirs ?? []).length,
         bridgeTables: (manifest.bridgeTables ?? []).length,
         floor: manifest.floor ?? null,
+        packageOwnedModules: (manifest.packageOwnedModules ?? []).length,
         includesKiorlyInProviderModules: Array.isArray(manifest.providerModules) && manifest.providerModules.includes('kiorly'),
       },
     },
@@ -849,6 +850,7 @@ export function runVerify({
   outArg = null,
   marketplace = null,
   provider = null,
+  platform = null,
   manifestPath = null,
   observations = null,
   expect = null,
@@ -910,6 +912,7 @@ export function runVerify({
     // checkouts
     const mktDir = marketplace ? path.resolve(cwd, marketplace) : null;
     const provDir = provider ? path.resolve(cwd, provider) : null;
+    const platDir = platform ? path.resolve(cwd, platform) : null; // package checkout: needed for package-owned modules (X1 fails closed without it)
     results['marketplace-checkout'] = evaluateCheckout({ dir: mktDir, announcedSha: trigger.marketplaceSha, role: 'marketplace', gitImpl });
     results['provider-checkout'] = evaluateCheckout({ dir: provDir, announcedSha: trigger.providerSha || null, role: 'provider', gitImpl });
 
@@ -926,7 +929,7 @@ export function runVerify({
     } else if (manifestFailure) {
       results['cross-repo-scan'] = { status: 'BLOCKED', failures: [manifestFailure], observed: null };
     } else {
-      crossRepo = evaluateCrossRepo({ marketplaceDir: mktDir, providerDir: provDir, manifest, config });
+      crossRepo = evaluateCrossRepo({ marketplaceDir: mktDir, providerDir: provDir, platformDir: platDir, manifest, config });
       results['cross-repo-scan'] = crossRepo;
     }
 
@@ -1062,6 +1065,7 @@ export const USAGE = [
   '  --out <path>             dry-run: inside repo and basename must contain "dryrun"; record: default _docs/separation-drills/evidence/postmerge-<utc>.json',
   '  --marketplace <dir>      record only: marketplace checkout at the announced merged sha',
   '  --provider <dir>         record only: provider checkout (main under test)',
+  '  --platform <dir>         record only: @kiorly/platform checkout (kiorly-backend-components) that owns the registered package-owned modules; without it X1 fails closed',
   '  --manifest <path>        record only: extraction manifest (default scripts/provider-extraction/new-repo/extraction-manifest.json)',
   '  --observations <path>    record only: operator-collected REAL_TEST observations (build-id, health, smoke, eth0 routing bursts)',
   '  --expect <sha-prefix>    record only: expected TEST build prefix (default: config expectedPrefix or trigger.marketplaceSha)',
@@ -1078,7 +1082,7 @@ export const USAGE = [
 export function usage() { return USAGE; }
 
 export function parseArgs(argv, { cwd = process.cwd(), defaultConfigPath = DEFAULT_CONFIG_PATH } = {}) {
-  const args = { mode: null, configPath: null, out: null, json: false, help: false, marketplace: null, provider: null, manifest: null, observations: null, expect: null, triggerRef: null, marketplaceSha: null, providerSha: null };
+  const args = { mode: null, configPath: null, out: null, json: false, help: false, marketplace: null, provider: null, platform: null, manifest: null, observations: null, expect: null, triggerRef: null, marketplaceSha: null, providerSha: null };
   const modes = [];
   for (let i = 0; i < argv.length; i++) {
     let flag = argv[i];
@@ -1104,6 +1108,7 @@ export function parseArgs(argv, { cwd = process.cwd(), defaultConfigPath = DEFAU
       case '-h': args.help = true; break;
       case '--marketplace': args.marketplace = take(); break;
       case '--provider': args.provider = take(); break;
+      case '--platform': args.platform = take(); break;
       case '--manifest': args.manifest = take(); break;
       case '--observations': args.observations = take(); break;
       case '--expect': args.expect = take(); break;
@@ -1196,6 +1201,7 @@ export function runCli(argv, { cwd = process.cwd(), repoRoot = REPO_ROOT } = {})
       outArg: args.out,
       marketplace: args.marketplace,
       provider: args.provider,
+      platform: args.platform,
       manifestPath: args.manifest,
       observations,
       expect: args.expect,

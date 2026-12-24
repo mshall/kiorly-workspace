@@ -11,6 +11,7 @@ Reusable pieces so every Kiorly repo has the same fast, compliant pipeline in a 
 | flags-default-enabled | `.github/actions/flags-default-enabled` | Founder flag policy fitness check (new product flags enabled by default, owner, unique key) |
 | naming-gate | `.github/actions/naming-gate` | Retired brand word cannot rise above the repo ceiling (default 0) |
 | kiorly-gitleaks | `.github/workflows/kiorly-gitleaks.yml` | Reusable gitleaks job (PR range or full history), pinned image, redacted |
+| ci-baseline | `.github/actions/ci-baseline` | Mandatory baseline checker CB-01..CB-20 (`ci-template/BASELINE.md`), enforce for new repos, shadow while an existing repo is drifting |
 | repo template | `_templates/kiorly-repo-template` | Standard `ci.yml`, gitleaks config, PR template, AGENTS pointer, naming ceiling, `bootstrap.sh` |
 
 ## Using it
@@ -24,7 +25,7 @@ Retrofitting an existing repo (check names must not change):
 3. For docs-only skipping add a `changes` job and, if the repo has a required check name, keep it on an always-running aggregate job (`if: always()`), never behind a skipped job. Do not use workflow-level `paths-ignore` for workflows that provide a required check: a skipped workflow reports nothing.
 4. Pass a `docs-regex` that excludes any path your tests or generators read (for example generated guidance, OpenAPI exports, doc-hub checks).
 
-New repo: `bash _templates/kiorly-repo-template/bootstrap.sh <cloned-empty-repo-dir>` (does not create a GitHub repository; creating repositories needs the founder).
+New repo (mandatory baseline, `_templates/NEW_REPO_CHECKLIST.md`): `bash _templates/kiorly-repo-template/bootstrap.sh <cloned-empty-repo-dir>` (does not create a GitHub repository; creating repositories needs the founder).
 
 ## Notes
 

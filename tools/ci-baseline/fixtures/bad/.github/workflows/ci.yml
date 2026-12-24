@@ -1,0 +1,17 @@
+# Negative fixture: every classic drift at once. check.mjs must fail this repo (see test/check.test.mjs).
+name: ci
+on: [push, pull_request]
+concurrency:
+  group: ci
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: mshall/kiorly-workspace/.github/actions/changes@main
+      - run: npm test || true
+        continue-on-error: true
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run build.yml -R mshall/other-repo

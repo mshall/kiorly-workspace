@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "note": "CI baseline settings (ci-template/BASELINE.md). requiredJobs: job ids that must keep existing (CB-20). exemptions: id, reason (20+ chars), owner, approvedBy (coordinator|founder), expires (ISO date, max 90 days ahead); never for CB-01, CB-08, CB-14, CB-20, CB-21.",
+  "requiredJobs": ["changes", "test", "guards", "gitleaks", "dependency-review", "ci-required"],
+  "exemptions": []
+}

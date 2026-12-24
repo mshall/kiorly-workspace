@@ -1,6 +1,6 @@
 # GRW-P3-H evidence: Phase 3 and 4 end to end, performance and security regression (wave 9 lane A2, 25 Nov 2026; final close-out lane appended the same day)
 
-Everything here ran locally on a private stack; nothing was pushed or deployed. Authoritative companion files: `_docs/security/PHASE34_PERFORMANCE.md` (numbers), `_docs/security/PENTEST_2026-11_REPORT.md` section 8 (KX-PT-16 onwards), `e2e/README.md` (how to run).
+Everything here ran locally on a private stack; nothing was pushed or deployed. Authoritative companion files: `_docs/security/PHASE34_PERFORMANCE.md` (numbers), `_docs/security/PENTEST_2026-11_REPORT.md (internal, not in repo)` section 8 (KX-PT-16 onwards), `e2e/README.md` (how to run).
 
 ## 1. The private stack
 

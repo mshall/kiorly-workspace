@@ -1,0 +1,7 @@
+{
+  "files": {
+    "src/billing.ts": "import { Order } from '@kiorly/marketplace/orders';\nexport const x = 1;\n",
+    "src/db.ts": "const url = 'postgresql://svc@db/kiorly_marketplace';\n",
+    "src/rel.ts": "const m = require('../../marketplace/apps/api/src/a');\n"
+  }
+}

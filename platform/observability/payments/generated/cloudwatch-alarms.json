@@ -61,7 +61,7 @@
       "name": "pay-metrics-feed-missing",
       "alert": "KiorlyPayMetricsFeedMissing",
       "metric": "kiorly_pay_metrics_scrape_ok",
-      "statistic": "Minimum",
+      "statistic": "Maximum",
       "period": 300,
       "evaluationPeriods": 2,
       "threshold": 1,

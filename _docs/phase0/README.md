@@ -12,7 +12,7 @@ Status: **wave 0 (discovery and baseline) done; waves 1 to 8 not started.** No e
 | Vertical registry, four-mode conformance, fitness functions R1..R14, import-cycle ratchet, contract compat gate | `platform/` (`npm test`, `node kpi/baseline.ts`) |
 | Event catalogue, flags catalogue, OpenAPI | `kiorex-contracts` (events/index.json, flags/catalogue.json) |
 | Operating modes (standalone, marketplace, department, multi-branch, group, hybrid) | KVF `operating-mode.ts` + registry tests |
-| Security reports | `_docs/security/PENTEST_2026-11_REPORT.md`, `PHASE34_PERFORMANCE.md` |
+| Security reports | `_docs/security/PENTEST_2026-11_REPORT.md (internal, not in repo)`, `PHASE34_PERFORMANCE.md` |
 | Lab, eRx, Radiology, Dental, Identity programmes | `_docs/lab`, `_docs/erx`, `_docs/radiology`, `_docs/dental`, `_docs/identity` |
 | E2E | `e2e/test` (40+ real-stack specs), `_docs/E2E_FULL_PASS_2026-11-28.md` |
 | Launch | `_docs/LAUNCH_PREPARATION_GUIDE.md` |

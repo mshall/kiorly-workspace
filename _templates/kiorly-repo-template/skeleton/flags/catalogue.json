@@ -1,0 +1,12 @@
+{
+  "defaultState": "ON",
+  "flags": [
+    {
+      "key": "__SNAKE__.enabled",
+      "product": "__ID__",
+      "owner": "platform-architecture",
+      "class": "Module",
+      "defaultEnabled": true
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Review ownership for the product registry and its validator (AH-G1 G-03). Add owners per folder as teams form.
+/registry/    @mshall
+/tools/prm/   @mshall

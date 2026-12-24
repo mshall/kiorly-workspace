@@ -68,6 +68,29 @@
 		}
 	}
 
+	# paths owned by both zones (route map `unresolved`): the generated snippet sends them to the provider (W105 check 4)
+	@provider_split_unresolved {
+		expression `"{$KX_PROVIDER_SPLIT:off}" == "on"`
+		header_regexp X-Kx-Service ^(kiorex\.api|kiorex\.marketplace|kiorex\.admin)$
+		path /api/v1/bookings /api/v1/bookings/* /api/v1/providers/*
+	}
+	handle @provider_split_unresolved {
+		@viewer header_regexp viewer X-Forwarded-For (?:^|[,\s])([0-9A-Fa-f.:]+)\s*$
+		reverse_proxy @viewer platform-provider:4020 {
+			lb_policy first
+			lb_try_duration 2s
+			fail_duration 10s
+			header_up X-Forwarded-For {re.viewer.1}
+			header_up X-Forwarded-Proto https
+		}
+		reverse_proxy platform-provider:4020 {
+			lb_policy first
+			lb_try_duration 2s
+			fail_duration 10s
+			header_up X-Forwarded-Proto https
+		}
+	}
+
 	# the patient web and the ops console call /api/* on their own CDN host, so those two CDN hosts also reach the platform API
 	@platform header_regexp X-Kx-Service ^(kiorex\.api|kiorex\.marketplace|kiorex\.admin)$
 	handle @platform {

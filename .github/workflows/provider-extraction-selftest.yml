@@ -1,0 +1,34 @@
+# Self-test for the cross-repo extraction checker (scripts/provider-extraction, rules X1-X5, package-owned modules) and the post-merge
+# verification kit that embeds it. Runs only when those paths change. Standard runner, no secrets, no network.
+name: provider-extraction-selftest
+
+on:
+  pull_request:
+    paths:
+      - "scripts/provider-extraction/**"
+      - "platform/test/separation-drills/**"
+      - "_docs/separation-drills/**"
+      - ".github/workflows/provider-extraction-selftest.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: provider-extraction-selftest-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: X1-X5 rule fixtures must fail as designed
+        run: node scripts/provider-extraction/cross-repo-check.mjs --self-test
+      - name: package-owned module regression tests (missing module, approved package, unregistered relocation, deleted export, wrong owner, incompatible consumer)
+        run: node --test scripts/provider-extraction/cross-repo-check.test.mjs
+      - name: post-merge verification kit tests
+        run: node --test platform/test/separation-drills/postmerge-verify.test.mjs

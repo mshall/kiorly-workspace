@@ -76,6 +76,10 @@ github_repos = [
   "mshall/kiorly-pharmacy",
   "mshall/kiorly-lab",
 ]
+extra_oidc_subjects = [
+  "repo:mshall/kiorly-provider-services:ref:refs/heads/main",
+  "repo:mshall@2468189/kiorly-provider-services@1503511827:ref:refs/heads/main",
+]
 create_github_oidc_provider = false # the account already has token.actions.githubusercontent.com (used by the Clinic); it is only referenced
 
 # READ-ONLY reference to the live Clinic. Never managed, imported or modified here; the Clinic has its own CDK stack.

@@ -186,3 +186,23 @@ if [ "${#smoke_urls[@]}" -gt 0 ]; then
     smoke "$u"
   done
 fi
+
+# ClamAV smoke (dedicated clamd service): on the host, from inside the jobs container over the compose network, a clean buffer must scan OK
+# and the EICAR test string must be rejected. Fail-closed: any other result fails the release step.
+clamd_smoke() {
+  local instance_id cid status out b64 host_cmd
+  instance_id="$(aws ec2 describe-instances --region "$AWS_REGION" \
+    --filters "Name=tag:KxEnv,Values=test" "Name=instance-state-name,Values=running" \
+    --query 'Reservations[0].Instances[0].InstanceId' --output text 2>/dev/null || true)"
+  if [ -z "$instance_id" ] || [ "$instance_id" = "None" ]; then echo "::error::clamd smoke: kx-test instance not found" >&2; return 1; fi
+  b64="$(base64 < "$here/kx-clamd-smoke.mjs" | tr -d '\n')"
+  host_cmd="echo ${b64} | base64 -d | docker exec -i kx-test-platform-jobs node --input-type=module - clamd 3310 180"
+  cid="$(aws ssm send-command --region "$AWS_REGION" --instance-ids "$instance_id" --document-name AWS-RunShellScript \
+    --comment "kx-test clamd smoke" --parameters "$(jq -n --arg c "$host_cmd" '{commands:[$c]}')" --query Command.CommandId --output text)"
+  aws ssm wait command-executed --region "$AWS_REGION" --command-id "$cid" --instance-id "$instance_id" || true
+  status="$(aws ssm get-command-invocation --region "$AWS_REGION" --command-id "$cid" --instance-id "$instance_id" --query Status --output text)"
+  out="$(aws ssm get-command-invocation --region "$AWS_REGION" --command-id "$cid" --instance-id "$instance_id" --query StandardOutputContent --output text)"
+  printf 'clamd smoke: %s\n' "$out"
+  if [ "$status" != "Success" ]; then echo "::error::kx-test clamd smoke failed (status=$status)" >&2; return 1; fi
+}
+clamd_smoke

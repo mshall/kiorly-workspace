@@ -1,5 +1,5 @@
 // Flag default-enabled fitness check. Reads CATALOGUE (JSON). Accepted shapes: {"defaultState":"ON","flags":[...]} or [...].
-// A flag is OFF-by-default when defaultEnabled === false, enabled === false or defaultState is "OFF"/false.
+// A flag is OFF-by-default when defaultEnabled === false, default === false (PRM legacy key), enabled === false or defaultState is "OFF"/false.
 // Allowed OFF only when launchLocked === true or its class is in EXEMPT_CLASSES (security / readiness controls).
 // Every flag needs a unique key and an owner (owner, product or team).
 import { existsSync, readFileSync } from "node:fs";
@@ -26,7 +26,7 @@ for (const f of flags) {
   if (seen.has(key)) problems.push(`${key}: duplicate key`);
   seen.add(key);
   if (!(f.owner || f.product || f.team)) problems.push(`${key}: no owner (owner, product or team)`);
-  const off = f.defaultEnabled === false || f.enabled === false || /^(off|false)$/i.test(String(f.defaultState ?? ""));
+  const off = f.defaultEnabled === false || f.default === false || f.enabled === false || /^(off|false)$/i.test(String(f.defaultState ?? ""));
   const isExempt = f.launchLocked === true || exempt.has(String(f.class ?? "").toLowerCase());
   if (off && !isExempt) problems.push(`${key}: disabled by default but not launchLocked and class "${f.class ?? ""}" is not a security/readiness class`);
 }

@@ -1,7 +1,26 @@
 # kx-test: 4 GB host, everything on one box. Tight limits keep the five Node processes and PostgreSQL inside memory.
 services:
-  platform-api: { mem_limit: 640m, environment: { LOG_LEVEL: debug, SEPARATION_PORT_OWNER_READ_MARKETPLACE_SERVE: "true", SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_SERVE: "true", SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_SERVE: "true" } }
-  platform-jobs: { mem_limit: 1024m } # clamd (~530 MB RSS at boot) + node (~300 MB) were OOM-killed at 512m; prod already uses 1024m
+  platform-api: { mem_limit: 640m, environment: { CMS_DAM_CLAMD_HOST: clamd, CMS_DAM_CLAMD_PORT: "3310", LOG_LEVEL: debug, SEPARATION_PORT_OWNER_READ_MARKETPLACE_SERVE: "true", SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_SERVE: "true", SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_SERVE: "true" } }
+  # ClamAV runs in its own service (below): the entrypoint skips the in-container clamd when CMS_DAM_CLAMD_HOST is not loopback (apps/api/docker-clamd.mjs).
+  # Before: clamd (420-795 MB RSS) lived inside api and jobs and was OOM-killed in both. jobs back to 640m without clamd (steady 251 MiB).
+  platform-jobs: { mem_limit: 640m, environment: { CMS_DAM_CLAMD_HOST: clamd, CMS_DAM_CLAMD_PORT: "3310" } }
+  # ONE dedicated clamd for TEST. Fail-closed behaviour is unchanged: while clamd is down or loading, DAM scans fail closed.
+  # Limit: measured peak 795 MB RSS while loading signatures (23 Dec kernel log) + headroom for a signature reload => 1024m. Not published on the host.
+  clamd:
+    # clamav/clamav (alpine) is amd64-only; the TEST host is arm64 (t4g), so use the multi-arch -debian image (same clamdcheck.sh). The arm64 pull failure aborted Deploy kx-test run 51385425037.
+    image: clamav/clamav-debian:1.4
+    restart: unless-stopped
+    mem_limit: 1280m # trial: 959 MiB incl. cache at 1024m with freshclamd off; extra headroom
+    # freshclamd off (TEST): its DB self-test (~480 MB) ran next to clamd loading signatures (~800 MB) and the cgroup OOM-killed both (kx-test release 51391274934: clamd unhealthy). Signatures in the clamav-db volume are used as is; refresh by recreating the volume or a one-off freshclam run.
+    environment: { CLAMAV_NO_FRESHCLAMD: "true" }
+    volumes: [clamav-db:/var/lib/clamav]
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/clamdcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      start_period: 240s
+      retries: 3
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
   # provider-only split (Caddyfile @provider_split): TEST only; set off (or remove) to roll back. No fallback to platform-api: after #465 it is the marketplace service and has no provider routes.
   caddy: { environment: { KX_PROVIDER_SPLIT: "on" } }
   passport: { mem_limit: 384m }
@@ -26,3 +45,8 @@ services:
       SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_REMOTE: "true"
       SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_REMOTE: "true"
       SEPARATION_PEER_MARKETPLACE_URL: "http://platform-api:4000"
+      CMS_DAM_CLAMD_HOST: clamd
+      CMS_DAM_CLAMD_PORT: "3310"
+
+volumes:
+  clamav-db: {}

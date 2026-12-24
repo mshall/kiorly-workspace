@@ -32,7 +32,7 @@ jobs:
     name: e2e 01..49, nurse, security, real-Passport widget
     if: github.event_name != 'workflow_dispatch' || inputs.only == 'all' || inputs.only == 'main'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 60   # observed max 33 min (last 15 runs); was 90
     env:
       PGPASSWORD: postgres
       CI: "true"

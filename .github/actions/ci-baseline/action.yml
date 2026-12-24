@@ -1,0 +1,29 @@
+# Kiorly CI library: ci-baseline. Runs the mandatory CI baseline checker (tools/ci-baseline/check.mjs, AH-V14) against the calling repo's checkout.
+# Offline and deterministic: reads .github/workflows, dependabot, config files and the git tree; no network, no secrets, no dependencies (Node on the runner).
+# Run-evidence rules (CB-21..CB-23) need the GitHub API and are reported UNVERIFIED here; the fleet audit fills them in.
+name: Kiorly ci-baseline
+description: Fail when the repository drifts from the mandatory Kiorly CI baseline (ci-template/BASELINE.md)
+
+inputs:
+  mode:
+    description: "enforce (exit 1 on any FAIL) or shadow (report only). New repos use enforce; existing repos start in shadow until compliant."
+    required: false
+    default: enforce
+  repo-name:
+    description: Repository name (default is the GitHub repository name)
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        MODE: ${{ inputs.mode }}
+        REPO_NAME: ${{ inputs.repo-name || github.event.repository.name }}
+        PRIVATE: ${{ github.event.repository.private }}
+      run: |
+        set -euo pipefail
+        flag=""; [ "$MODE" = "enforce" ] && flag="--enforce"
+        vis=PUBLIC; [ "$PRIVATE" = "true" ] && vis=PRIVATE
+        node "$GITHUB_ACTION_PATH/../../../tools/ci-baseline/check.mjs" . --repo "$REPO_NAME" --visibility "$vis" $flag

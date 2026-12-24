@@ -5,7 +5,7 @@ description: Fail when the retired brand word appears in tracked files above the
 
 inputs:
   ceiling-file:
-    description: JSON file {"ceiling": N}. Missing file = ceiling 0.
+    description: "JSON file with a ceiling key, for example {\"ceiling\": 0}. Missing file = ceiling 0."
     required: false
     default: ".kiorly-naming-ceiling.json"
   exclude-regex:
