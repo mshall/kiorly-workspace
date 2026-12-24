@@ -6,7 +6,7 @@ on:
     paths:
       - "infra/tofu/deploy/scripts/kx-test-host-status*"
       - "infra/tofu/deploy/compose/docker-compose.yml"
-      - ".github/workflows/kx-test-host-status*.yml"
+      - ".github/workflows/kx-test-host-status-selftest.yml"
 
 permissions:
   contents: read
