@@ -94,7 +94,8 @@ export function checkRepo({ files, tree = [], repo = '(repo)', visibility = 'PUB
 
   // CB-24: GAOP reference line in AGENTS.md (local grep only)
   { const a = files['AGENTS.md'];
-    out['CB-24'] = a === undefined ? res('FAIL', 'no AGENTS.md') : /GAOP[^\n]{0,60}v?1\.0|v?1\.0[^\n]{0,60}GAOP/.test(a) && /GLOBAL_AGENT_OPERATING_POLICY\.md/.test(a) ? res('PASS', 'AGENTS.md references GAOP v1.0') : res('FAIL', 'AGENTS.md lacks the GAOP v1.0 reference line (GLOBAL_AGENT_OPERATING_POLICY.md)'); }
+    const line = a?.split('\n').find((l) => /GLOBAL_AGENT_OPERATING_POLICY\.md/.test(l)); // one line naming the canonical file and its version
+    out['CB-24'] = a === undefined ? res('FAIL', 'no AGENTS.md') : line && /(version |v)1\.0\b/i.test(line) ? res('PASS', 'AGENTS.md references GAOP v1.0') : res('FAIL', 'AGENTS.md lacks a line naming GLOBAL_AGENT_OPERATING_POLICY.md with version 1.0'); }
   if (wfs.length === 0) { // no workflows at all: every YAML-derived rule fails closed
     for (const r of REQUIREMENTS) if (!out[r.id] && !/^CB-2[123]$/.test(r.id)) out[r.id] = res('FAIL', 'no .github/workflows in the repository');
   }

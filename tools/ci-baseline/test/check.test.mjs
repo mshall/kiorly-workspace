@@ -106,6 +106,8 @@ test('CB-24: missing AGENTS.md fails; wrong version fails; template line passes'
   assert.equal(st(run((f) => { delete f['AGENTS.md']; }), 'CB-24').status, 'FAIL');
   assert.equal(st(run((f) => { f['AGENTS.md'] = 'GAOP v0.9 GLOBAL_AGENT_OPERATING_POLICY.md'; }), 'CB-24').status, 'FAIL');
   assert.equal(st(run(), 'CB-24').status, 'PASS');
+  assert.equal(st(run((f) => { f['AGENTS.md'] = '- Policy: `_docs/governance/GLOBAL_AGENT_OPERATING_POLICY.md` (version 1.0). Read it.'; }), 'CB-24').status, 'PASS');
+  assert.equal(st(run((f) => { f['AGENTS.md'] = 'GAOP v1.0\nsee GLOBAL_AGENT_OPERATING_POLICY.md'; }), 'CB-24').status, 'FAIL'); // version and file on different lines
 });
 
 test('duplicate-SHA evidence fails CB-17 even when triggers are filtered', () => {

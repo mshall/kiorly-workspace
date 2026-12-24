@@ -61,7 +61,7 @@ export const REQUIREMENTS = [
     yaml: 'n/a', evidence: 'evidence.mjs prMedianWallMin vs budget', exemption: 'reason + owner + expiry + improvement plan' },
   { id: 'CB-23', title: 'Evidence: superseded runs actually cancelled', requirement: 'No more than 10% of sampled PR runs of the primary workflow ran to completion while a newer run of the same branch existed.',
     yaml: 'n/a', evidence: 'evidence.mjs overlapNotCancelledRate', exemption: 'reason + owner + expiry' },
-  { id: 'CB-24', title: 'AGENTS.md references GAOP v1.0', requirement: 'The repo `AGENTS.md` contains one reference line to the Global Agent Operating Policy with its version (`GAOP v1.0`) and the canonical file name `GLOBAL_AGENT_OPERATING_POLICY.md`. Local file check only: no cross-repo checkout, no job, no policy service. A repo without `AGENTS.md` fails.',
-    yaml: '`AGENTS.md` matches `GAOP` + `v1.0` and `GLOBAL_AGENT_OPERATING_POLICY.md`', evidence: 'n/a (policy section 7; coverage table in the drift report)', exemption: 'reason + owner + expiry' },
+  { id: 'CB-24', title: 'AGENTS.md references GAOP v1.0', requirement: 'The repo `AGENTS.md` contains one line that names the canonical file `GLOBAL_AGENT_OPERATING_POLICY.md` and its version (`v1.0` or `version 1.0`). Local file check only: no cross-repo checkout, no job, no policy service. A repo without `AGENTS.md` fails.',
+    yaml: 'one `AGENTS.md` line has `GLOBAL_AGENT_OPERATING_POLICY.md` and `v1.0`/`version 1.0`', evidence: 'n/a (policy section 7; coverage table in the drift report)', exemption: 'reason + owner + expiry' },
 ];
 export const IDS = REQUIREMENTS.map((r) => r.id);
