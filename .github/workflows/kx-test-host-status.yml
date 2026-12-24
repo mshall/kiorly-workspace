@@ -1,0 +1,64 @@
+# kx-test host status (W306). MANUAL ONLY, READ-ONLY. Prints, through the same OIDC deploy role and the same SSM path the release uses: the image tags the containers are RUNNING
+# (not release.env), free disk, the rollback pins per service and whether those images still exist in ECR, the last attempted release.env, and the health endpoints.
+# It writes nothing: no S3 put, no deploy lock, no ECR tag, no flag, no seed; the only SSM command is the fixed probe infra/tofu/deploy/scripts/kx-test-host-status.host.sh
+# (an allowlist check refuses any command that is not a read). Account ids, instance ids and IPs are masked. Fails closed: any section it cannot read fails the job.
+# Why it exists: the Business-without-Marketplace TEST window preflight needs these facts and no agent holds AWS or host access (W305, W306).
+name: kx-test host status
+
+on:
+  workflow_dispatch:
+    inputs:
+      min_free_gib:
+        description: "Free disk headroom to report against (GiB)"
+        required: false
+        type: string
+        default: "8"
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: kx-test-host-status
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: eu-central-1
+  DEPLOY_BUCKET: kx-test-deploy-990597228737
+  SSM_DOCUMENT: kx-test-deploy
+  KX_REGISTRY: 990597228737.dkr.ecr.eu-central-1.amazonaws.com/kx-test
+
+jobs:
+  status:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with: { node-version: 26 }
+
+      - name: Launch block (fail closed, V20 G19/G20)
+        run: node scripts/launch-block/launch-guard.mjs --target kx-test:release-host --repo kiorly-workspace --sha "$(git rev-parse HEAD 2>/dev/null || echo unknown)" --resources "$DEPLOY_BUCKET $SSM_DOCUMENT $KX_REGISTRY"
+
+      - name: Validate the input
+        env:
+          MIN: ${{ inputs.min_free_gib }}
+        run: |
+          set -euo pipefail
+          case "$MIN" in ''|*[!0-9]*) echo "min_free_gib must be a whole number" >&2; exit 64;; esac
+
+      - name: Mask the account id in every log line
+        run: echo "::add-mask::${KX_REGISTRY%%.*}"
+
+      - name: Configure AWS (OIDC)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Read the host status (read only)
+        env:
+          MIN_FREE_GIB: ${{ inputs.min_free_gib }}
+        run: bash infra/tofu/deploy/scripts/kx-test-host-status.sh
