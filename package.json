@@ -3,7 +3,9 @@
   "private": true,
   "description": "Workspace-level tooling only (the product repos are separate). Today: the kx-test end-to-end suite against the deployed hosts, see e2e/kx-test/README.md",
   "scripts": {
-    "e2e:kx-test": "playwright test -c e2e/kx-test"
+    "e2e:kx-test": "playwright test -c e2e/kx-test",
+    "prm:validate": "node tools/prm/bin/prm-validate.mjs --registry registry",
+    "prm:test": "node --test tools/prm/test/*.test.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
