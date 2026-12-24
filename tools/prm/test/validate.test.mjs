@@ -66,6 +66,33 @@ test("secret refs and consumers at BETA are accepted", () => {
   assert.deepEqual(validateManifest(m, files()), []);
 });
 
+// PRM v1.1 optional `ports` (AH-G1 G-11): additive, absent manifests stay valid.
+test("ports absent stays valid (backward compatible) and a valid ports block passes", () => {
+  const m = clone();
+  assert.equal(m.ports, undefined);
+  assert.deepEqual(validateManifest(m, files()), []);
+  m.ports = { pay: ["payOrder", "payReads"], messaging: ["templates/welcome.json"] };
+  assert.deepEqual(validateManifest(m, files()), []);
+  m.ports = { pay: ["payReads"] };
+  assert.deepEqual(validateManifest(m, files()), []);
+});
+const portMutations = {
+  "ports not an object": [(m) => { m.ports = ["payOrder"]; }, "ports"],
+  "ports unknown key": [(m) => { m.ports = { sms: ["x"] }; }, "ports"],
+  "ports.pay empty": [(m) => { m.ports = { pay: [] }; }, "ports"],
+  "ports.pay unknown handle": [(m) => { m.ports = { pay: ["payRefundCredit"] }; }, "ports-pay"],
+  "ports.pay duplicate": [(m) => { m.ports = { pay: ["payOrder", "payOrder"] }; }, "ports"],
+  "ports.messaging template not in comms.templates": [(m) => { m.ports = { messaging: ["templates/other.json"] }; }, "ports-messaging"],
+  "ports.messaging without comms block": [(m) => { delete m.comms; m.ports = { messaging: ["templates/welcome.json"] }; }, "ports-messaging"],
+  "ports.messaging duplicate": [(m) => { m.ports = { messaging: ["templates/welcome.json", "templates/welcome.json"] }; }, "ports"],
+};
+for (const [name, [mut, rule]] of Object.entries(portMutations)) {
+  test(`negative: ${name} fails with rule ${rule}`, () => {
+    const m = clone(); mut(m);
+    assert.ok(rules(validateManifest(m, files())).includes(rule), `expected ${rule}, got ${JSON.stringify(validateManifest(m, files()))}`);
+  });
+}
+
 function twoProducts(mutate) {
   const a = loadRegistry(FIX)[0];
   const b = { ...a, id: "kiorly-other", prm: structuredClone(a.prm) };
