@@ -1,0 +1,162 @@
+# Self-test for the docker-image-cache composite action (W150). Proves, on a real runner:
+#   1 miss path      cold cache -> pulled from a mirror -> tarball saved
+#   2 cache hit path same key in a later job -> loaded from the Actions cache, no registry contact
+#   3 fallback path  first mirror unreachable -> retries with backoff -> second mirror serves the image
+#   4 fail closed    every source unreachable -> the step FAILS (never a silent skip)
+#   5 pinned digest  digest pin -> pull by digest, key by digest
+#   6 service        run=true starts postgres and waits until healthy (replacement for a `services:` block)
+# Standard runners, public images only, no secrets. Runs only when the action or this file changes.
+name: docker-image-cache-selftest
+
+on:
+  pull_request:
+    paths:
+      - ".github/actions/docker-image-cache/**"
+      - ".github/workflows/docker-image-cache-selftest.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-image-cache-selftest-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMG: busybox:1.36
+
+jobs:
+  miss:
+    name: 1 miss path
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - id: dic
+        uses: ./.github/actions/docker-image-cache
+        with:
+          image: ${{ env.IMG }}
+          cache-salt: st${{ github.run_id }}
+      - name: expect a miss served by a mirror
+        run: |
+          set -euo pipefail
+          echo "hit=${{ steps.dic.outputs.cache-hit }} source=${{ steps.dic.outputs.source }} key=${{ steps.dic.outputs.cache-key }}"
+          test "${{ steps.dic.outputs.cache-hit }}" = false
+          test "${{ steps.dic.outputs.source }}" != cache
+          docker run --rm "$IMG" echo image-usable
+
+  hit:
+    name: 2 cache hit path
+    needs: miss
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - id: dic
+        uses: ./.github/actions/docker-image-cache
+        with:
+          image: ${{ env.IMG }}
+          cache-salt: st${{ github.run_id }}
+          # an unreachable mirror list proves the registry is not contacted on a hit
+          mirrors: unreachable.invalid
+      - name: expect a cache hit
+        run: |
+          set -euo pipefail
+          echo "hit=${{ steps.dic.outputs.cache-hit }} source=${{ steps.dic.outputs.source }}"
+          test "${{ steps.dic.outputs.cache-hit }}" = true
+          test "${{ steps.dic.outputs.source }}" = cache
+          docker run --rm "$IMG" echo image-usable-from-cache
+
+  fallback:
+    name: 3 fallback path
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - id: dic
+        uses: ./.github/actions/docker-image-cache
+        with:
+          image: ${{ env.IMG }}
+          cache-salt: fb${{ github.run_id }}
+          save-cache: "false"
+          mirrors: "unreachable.invalid mirror.gcr.io"
+          attempts-per-mirror: "2"
+      - name: expect the second mirror to have served it
+        run: |
+          set -euo pipefail
+          echo "hit=${{ steps.dic.outputs.cache-hit }} source=${{ steps.dic.outputs.source }}"
+          test "${{ steps.dic.outputs.source }}" = mirror.gcr.io
+
+  fail-closed:
+    name: 4 fail closed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - id: dic
+        continue-on-error: true
+        uses: ./.github/actions/docker-image-cache
+        with:
+          image: ${{ env.IMG }}
+          cache-salt: fc${{ github.run_id }}
+          save-cache: "false"
+          mirrors: "unreachable.invalid"
+          attempts-per-mirror: "1"
+      - name: expect the action to have failed
+        run: |
+          echo "outcome=${{ steps.dic.outcome }}"
+          test "${{ steps.dic.outcome }}" = failure
+
+  pinned:
+    name: 5 pinned digest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: resolve a digest to pin (test setup only)
+        id: d
+        run: |
+          set -euo pipefail
+          docker pull -q mirror.gcr.io/library/busybox:1.36 >/dev/null
+          dg="$(docker image inspect mirror.gcr.io/library/busybox:1.36 --format '{{index .RepoDigests 0}}')"
+          echo "digest=${dg#*@}" >> "$GITHUB_OUTPUT"
+          docker rmi mirror.gcr.io/library/busybox:1.36 >/dev/null
+      - id: dic
+        uses: ./.github/actions/docker-image-cache
+        with:
+          image: ${{ env.IMG }}
+          digest: ${{ steps.d.outputs.digest }}
+          cache-salt: pn${{ github.run_id }}
+          save-cache: "false"
+      - name: expect a digest-keyed pull
+        run: |
+          set -euo pipefail
+          echo "key=${{ steps.dic.outputs.cache-key }}"
+          case "${{ steps.dic.outputs.cache-key }}" in *sha256_*) ;; *) exit 1 ;; esac
+          docker run --rm "$IMG" true
+
+  service:
+    name: 6 service container
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - id: dic
+        uses: ./.github/actions/docker-image-cache
+        with:
+          image: postgres:16-alpine
+          cache-salt: sv${{ github.run_id }}
+          save-cache: "false"
+          run: "true"
+          name: pg
+          ports: "5432:5432"
+          env: |
+            POSTGRES_USER=cms
+            POSTGRES_PASSWORD=cms
+            POSTGRES_DB=cms
+          health-cmd: pg_isready -h 127.0.0.1 -U cms -d cms
+      - name: database answers on the published port
+        run: |
+          set -euo pipefail
+          docker exec pg psql -h 127.0.0.1 -U cms -d cms -c 'select 1' | grep -q '1 row'
+          timeout 5 bash -c '</dev/tcp/127.0.0.1/5432'

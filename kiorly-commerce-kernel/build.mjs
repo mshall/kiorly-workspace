@@ -5,7 +5,10 @@ import { readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 rmSync("dist", { recursive: true, force: true });
 const files = readdirSync("src").filter((f) => f.endsWith(".ts")).map((f) => `src/${f}`);
-const r = spawnSync("npx", ["--yes", "-p", "typescript@5", "tsc", ...files, "--outDir", "dist", "--rootDir", "src", "--module", "commonjs", "--target", "ES2022", "--declaration", "--strict", "--esModuleInterop", "--skipLibCheck", "--rewriteRelativeImportExtensions", "--lib", "ES2022,DOM"], { stdio: "inherit" });
+// The compiler is pinned to an exact version (D-F, W48): a floating "typescript@5" made the tarball depend on the day it was built. Change TSC_VERSION only
+// together with a new package version and a CHANGELOG line; scripts/repro-check.mjs fails when two builds of the same source differ.
+const TSC_VERSION = "5.9.3";
+const r = spawnSync("npx", ["--yes", "-p", `typescript@${TSC_VERSION}`, "tsc", ...files, "--outDir", "dist", "--rootDir", "src", "--module", "commonjs", "--target", "ES2022", "--declaration", "--strict", "--esModuleInterop", "--skipLibCheck", "--rewriteRelativeImportExtensions", "--lib", "ES2022,DOM"], { stdio: "inherit" });
 if (r.status !== 0) process.exit(r.status ?? 1);
 // declarations keep the ".ts" specifiers the sources use; consumers without allowImportingTsExtensions need them extensionless
 for (const f of readdirSync("dist").filter((x) => x.endsWith(".d.ts"))) { const p = join("dist", f); writeFileSync(p, readFileSync(p, "utf8").replace(/(from\s+"\.\/[^"]+)\.ts"/g, '$1"')); }

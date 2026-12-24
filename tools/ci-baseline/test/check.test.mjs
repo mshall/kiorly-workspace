@@ -110,6 +110,17 @@ test('CB-24: missing AGENTS.md fails; wrong version fails; template line passes'
   assert.equal(st(run((f) => { f['AGENTS.md'] = 'GAOP v1.0\nsee GLOBAL_AGENT_OPERATING_POLICY.md'; }), 'CB-24').status, 'FAIL'); // version and file on different lines
 });
 
+test('precision: script text, summary writer and input-default timeout are not false FAILs; real ones still fail', () => {
+  const add = (job) => (f) => ci(f, (t) => t.replace('  test:\n', job + '  test:\n'));
+  const j = (body) => `  x:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n${body}`;
+  assert.equal(st(run(add(j("      - run: echo 'continue-on-error: true is only documented here'\n"))), 'CB-20').status, 'PASS');
+  assert.equal(st(run(add(j("      - name: Write the table to the job summary\n        continue-on-error: true\n        run: node report.mjs | tee -a \"$GITHUB_STEP_SUMMARY\"\n"))), 'CB-20').status, 'PASS');
+  assert.equal(st(run(add(j("      - name: tests\n        continue-on-error: true\n        run: npm test | tee -a \"$GITHUB_STEP_SUMMARY\"\n"))), 'CB-20').status, 'FAIL');
+  const lib = 'name: lib\non:\n  workflow_call:\n    inputs:\n      timeout-minutes:\n        type: number\n        default: %D%\npermissions:\n  contents: read\njobs:\n  g:\n    runs-on: ubuntu-latest\n    timeout-minutes: ${{ inputs.timeout-minutes }}\n    steps:\n      - run: echo\n';
+  assert.equal(st(run((f) => { f['.github/workflows/lib.yml'] = lib.replace('%D%', '15'); }), 'CB-15').status, 'PASS');
+  assert.equal(st(run((f) => { f['.github/workflows/lib.yml'] = lib.replace('%D%', '90'); }), 'CB-15').status, 'FAIL');
+});
+
 test('duplicate-SHA evidence fails CB-17 even when triggers are filtered', () => {
   assert.equal(st(run(null, { evidence: { duplicateShaRate: 0.2 } }), 'CB-17').status, 'FAIL');
 });

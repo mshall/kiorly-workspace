@@ -1,0 +1,39 @@
+# kiorly-commerce-kernel: unit tests, strict build and the reproducibility check (D-F, W48). Runs only when the kernel changes (path filter); standard runner, no secrets, no network beyond the npm registry for the pinned compiler.
+name: commerce-kernel
+
+on:
+  pull_request:
+    paths:
+      - "kiorly-commerce-kernel/**"
+      - ".github/workflows/commerce-kernel.yml"
+  push:
+    branches: [main]
+    paths:
+      - "kiorly-commerce-kernel/**"
+      - ".github/workflows/commerce-kernel.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: commerce-kernel-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: kiorly-commerce-kernel
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: unit tests (kernel and compiler-pin guard)
+        run: npm test
+      - name: strict build
+        run: npm run build
+      - name: reproducible tarball (two clean builds, byte-identical)
+        run: node scripts/repro-check.mjs

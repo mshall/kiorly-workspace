@@ -37,7 +37,7 @@
           "X5 apps/api/src/partner-onboarding/partner-onboarding.service.ts touches marketplace-owned table partnerIntakeNonce"
         ],
         "pathToZero": [
-          "Drop `kiorly` from scripts/provider-extraction/new-repo/extraction-manifest.json providerModules (module was renamed kiorly-link and moved to @kiorly/platform in kiorly-backend-components 2bf7432; the workspace manifest at cac2fa45 still lists 36 providerModules including kiorly -> X1 would persist).",
+          "DONE (V20.2 Finding A, PR on mshall/kiorly-workspace): drop `kiorly` from scripts/provider-extraction/new-repo/extraction-manifest.json providerModules and register it under packageOwnedModules/approvedPackages; X1 now verifies it against the @kiorly/platform checkout. Original step: drop `kiorly` from scripts/provider-extraction/new-repo/extraction-manifest.json providerModules (module was renamed kiorly-link and moved to @kiorly/platform in kiorly-backend-components 2bf7432; the workspace manifest at cac2fa45 still lists 36 providerModules including kiorly -> X1 would persist).",
           "Provider lane (ab6e41e2): switch the 3 partnerIntakeNonce accesses in apps/api/src/partner-onboarding/partner-onboarding.service.ts (provider e7d9bfb lines 98, 204, 205) to the marketplace-owned port/API."
         ]
       }

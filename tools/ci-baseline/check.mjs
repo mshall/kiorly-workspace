@@ -221,7 +221,9 @@ export function checkRepo({ files, tree = [], repo = '(repo)', visibility = 'PUB
     const bad = [];
     for (const w of wfs) for (const j of Object.values(w.jobs)) {
       if (j.uses) continue;
-      const t = Number(j.timeout);
+      let t = Number(j.timeout);
+      const ex = /^\$\{\{\s*inputs\.([\w-]+)\s*\}\}$/.exec(j.timeout ?? ''); // reusable workflow: timeout from a declared numeric input default
+      if (ex) { const m = new RegExp(`(^|\\n)\\s+${ex[1]}:\\s*\\n(?:\\s+[\\w-]+:[^\\n]*\\n)*?\\s+default:\\s*(\\d+)`).exec(w.sec('on')); t = m ? Number(m[2]) : NaN; }
       if (!j.timeout || !(t >= 1 && t <= 60)) bad.push(`${path.basename(w.file)}:${j.id}`);
     }
     out['CB-15'] = !wfs.length ? res('FAIL', 'no workflows') : bad.length ? res('FAIL', `no valid timeout-minutes: ${bad.slice(0, 6).join(', ')}${bad.length > 6 ? ` (+${bad.length - 6})` : ''}`) : res('PASS', 'every job has timeout-minutes <= 60');
@@ -266,11 +268,16 @@ export function checkRepo({ files, tree = [], repo = '(repo)', visibility = 'PUB
   if (!out['CB-20']) {
     const bad = [];
     for (const w of ci) {
-      for (const chunk of w.raw.split(/\n(?=\s*- (?:name|uses|id|run|if|env|with):)/)) {
-        if (!/continue-on-error:\s*true/.test(chunk)) continue;
+      if (/^ {4}continue-on-error:\s*true\b/m.test(w.raw)) bad.push(`${path.basename(w.file)}: job-level continue-on-error`); // a job that may fail silently is a reduced gate
+      for (const rawChunk of w.raw.split(/\n(?=\s*- (?:name|uses|id|run|if|env|with):)/)) {
+        const cl = rawChunk.split('\n'); const ind = /^ */.exec(cl[0])[0].length;
+        const cut = cl.findIndex((l, i) => i > 0 && l.trim() && /^ */.exec(l)[0].length < ind); // the step ends where indentation drops (next job or section)
+        const chunk = (cut < 0 ? cl : cl.slice(0, cut)).join('\n');
+        if (!/^\s*(?:- )?continue-on-error:\s*true\b/m.test(chunk)) continue; // a YAML key, not text inside a script
         const id = /(^|\n)\s*(?:- )?id:\s*([\w-]+)/.exec(chunk)?.[2];
         const selftest = id && new RegExp(`steps\.${id}\.(outcome|conclusion)`).test(w.raw); // negative-path self-test: outcome is asserted
-        const optional = /uses:\s*actions\/(download-artifact|cache(\/restore)?)@/.test(chunk); // a cache or artifact miss is not a gate
+        const summaryOnly = /tee -a\s+"?\$GITHUB_STEP_SUMMARY/.test(chunk) && !/\b(test|lint|typecheck|audit|gitleaks|semgrep|vitest|jest|tsc)\b/i.test(chunk.replace(/^\s*- name:.*$/m, '')); // a job-summary writer is not a gate
+        const optional = /uses:\s*actions\/(download-artifact|cache(\/restore)?)@/.test(chunk) || summaryOnly; // a cache or artifact miss is not a gate
         if (!selftest && !optional) { bad.push(`${path.basename(w.file)}: continue-on-error`); break; }
       }
       if (/(npm (run )?(test|lint|typecheck|audit)|gitleaks|semgrep|vitest|jest|tsc)[^\n]*\|\|\s*(true|:)\s*$/m.test(w.raw)) bad.push(`${path.basename(w.file)}: || true after a gate command`);
