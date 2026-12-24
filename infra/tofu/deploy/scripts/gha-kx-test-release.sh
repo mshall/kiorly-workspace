@@ -237,7 +237,7 @@ provider_scan_smoke() {
     --query 'Reservations[0].Instances[0].InstanceId' --output text 2>/dev/null || true)"
   if [ -z "$instance_id" ] || [ "$instance_id" = "None" ]; then echo "::error::provider scan smoke: kx-test instance not found" >&2; return 1; fi
   b64="$(base64 < "$here/kx-provider-scan-smoke.mjs" | tr -d '\n')"
-  host_cmd="c=\$(docker ps -q --filter label=com.docker.compose.project=kx --filter label=com.docker.compose.service=platform-provider | head -n1); [ -n \"\$c\" ] || { echo 'no running platform-provider container'; exit 1; }; echo ${b64} | base64 -d | docker exec -i -e KX_PROVIDER_SCAN_SMOKE=1 \"\$c\" node --input-type=module - 180"
+  host_cmd="c=\$(docker ps -q --filter label=com.docker.compose.service=platform-provider --filter status=running | head -n1); [ -n \"\$c\" ] || { echo 'no running platform-provider container'; exit 1; }; echo ${b64} | base64 -d | docker exec -i -e KX_PROVIDER_SCAN_SMOKE=1 \"\$c\" node --input-type=module - 180"
   cid="$(aws ssm send-command --region "$AWS_REGION" --instance-ids "$instance_id" --document-name AWS-RunShellScript \
     --comment "kx-test provider scanner smoke" --parameters "$(jq -n --arg c "$host_cmd" '{commands:[$c]}')" --query Command.CommandId --output text)"
   aws ssm wait command-executed --region "$AWS_REGION" --command-id "$cid" --instance-id "$instance_id" || true
