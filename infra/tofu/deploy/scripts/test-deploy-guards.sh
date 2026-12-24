@@ -11,8 +11,14 @@ t() { # name expected_exit registry [env] [extra --tag args...]
 t "display name without dot or slash is refused" 65 "kx-test"
 t "full registry URL passes" 0 "123456789012.dkr.ecr.eu-central-1.amazonaws.com/kx-test"
 t "local registry with slash passes" 0 "registry.local/kx"
-t "radiology tags without a registry service are refused (no URL file)" 65 "registry.local/kx" test --tag radiology-api=t --tag radiology-web=t
+# Radiology and Dental are in the URL registry for test now (the registry emits kiorly.radiology / kiorly.dental), so their tag pairs are accepted there. The refusal "no URL file for a service the
+# registry does not list" is still the guard and is proven where the registry has no such service: pilot and prod.
+t "radiology tag pair is accepted on test (the registry lists kiorly.radiology)" 0 "registry.local/kx" test --tag radiology-api=t --tag radiology-web=t
+t "dental tag pair is accepted on test (the registry lists kiorly.dental)" 0 "registry.local/kx" test --tag dental-api=t --tag dental-web=t
+t "radiology on pilot is still refused (the registry has no radiology service there: no URL file)" 65 "registry.local/kx" pilot --tag radiology-api=t --tag radiology-web=t
+t "radiology on prod is still refused" 65 "registry.local/kx" prod --tag radiology-api=t --tag radiology-web=t
+t "dental on prod is still refused" 65 "registry.local/kx" prod --tag dental-api=t --tag dental-web=t
 t "radiology api tag without its web tag is refused" 65 "registry.local/kx" test --tag radiology-api=t
-t "dental tags without a registry service are refused (no URL file)" 65 "registry.local/kx" test --tag dental-api=t --tag dental-web=t
+t "dental api tag without its web tag is refused" 65 "registry.local/kx" test --tag dental-api=t
 t "dental outside test is allowed now (production mode) but still needs its registry service" 65 "registry.local/kx" pilot --tag dental-api=t --tag dental-web=t
 exit $fails
