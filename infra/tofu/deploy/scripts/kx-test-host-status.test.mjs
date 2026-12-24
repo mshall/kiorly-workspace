@@ -61,12 +61,9 @@ test('ecr queries cover running, applied, attempted and rollback tags', () => {
   const q = ecrQueries({ hostCurrent: { PLATFORM_TAG: 'a' }, hostLast: { PLATFORM_TAG: 'b' }, s3Current: { PASSPORT_TAG: 'c' }, s3Previous: { PASSPORT_TAG: 'unset' }, containers: [{ svc: 'passport', tag: 'd' }] });
   assert.deepEqual(q, ['passport\tc', 'passport\td', 'platform\ta', 'platform\tb']);
 });
-test('the workflow is manual, main only, read-only permissions and never calls a mutating command', () => {
-  const wf = readFileSync(new URL('../../../../.github/workflows/kx-test-host-status.yml', here), 'utf8');
-  assert.match(wf, /on:\n  workflow_dispatch:/); assert.ok(!/\n  (push|pull_request|schedule|workflow_run):/.test(wf));
-  assert.match(wf, /github\.ref == 'refs\/heads\/main'/); assert.match(wf, /id-token: write\n  contents: read/);
+test('the script never calls a mutating command; the caller workflow lives in the product repo that holds the deploy role secret', () => {
   const sh = readFileSync(new URL('kx-test-host-status.sh', here), 'utf8');
   const code = sh.replace(/^#.*$/gm, '');
   for (const bad of ['aws s3 rm', 'aws s3 sync', 'aws s3 mv', 's3api put', 'put-object', 'put-image', 'batch-delete', 'docker pull', 'prune', 'ssm put-', 'iam ']) assert.ok(!code.includes(bad), bad);
-  assert.ok(!/aws s3 (rm|sync|mv)|put-object|batch-delete|put-image|create-|delete-|update-/.test(sh.replace(/^#.*$/gm, '')));
+  assert.ok(!/aws s3 (rm|sync|mv)|put-object|batch-delete|put-image|create-|delete-|update-/.test(code));
 });

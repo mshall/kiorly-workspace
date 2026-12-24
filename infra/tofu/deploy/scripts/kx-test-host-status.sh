@@ -2,6 +2,7 @@
 # kx-test host status (W306). READ-ONLY: reads the running containers, free disk, the release records in S3, image existence in ECR and public health URLs; writes NOTHING
 # (no S3 put, no lock, no ECR tag, no SSM command other than the fixed read-only probe kx-test-host-status.host.sh, no docker prune/pull). Called by the workflow
 # `kx-test-host-status` (OIDC deploy role); the report goes to stdout and $GITHUB_STEP_SUMMARY after masking (account ids, instance ids, IPs).
+# Caller: kiorly-marketplace `.github/workflows/kx-test-host-status.yml` (the OIDC deploy role secret lives in the product repos, not here).
 # Env: DEPLOY_BUCKET, AWS_REGION, KX_REGISTRY (<registry>/kx-test), MIN_FREE_GIB (default 8). Exit 1 when any section could not be read (fail closed); findings do not fail the job.
 set -uo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"; root="$(cd "$here/../../../.." && pwd)"
