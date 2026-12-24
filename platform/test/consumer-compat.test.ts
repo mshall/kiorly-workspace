@@ -4,7 +4,8 @@
 // reported, not failed. Skips when the product checkouts are absent.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, mkdtempSync, writeFileSync, mkdirSync, readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { WORKSPACE } from "../registry/facts.ts";
@@ -53,4 +54,17 @@ test("release manifest of the checked-out consumers", () => {
   assert.deepEqual(m.summary.contractBreaks, {}, "a pinned @kiorly/contracts version has breaking changes against the current source");
   assert.deepEqual(m.summary.sameVersionNotSemanticallyEquivalent, [], "one version, two different contents");
   assert.ok(!m.summary.outsideWindow.some((x: string) => /OUT_MAJOR/.test(x)), `major split: ${m.summary.outsideWindow.join("; ")}`);
+});
+
+// A package.json under a fixtures directory is test data, not a consumer: it must not appear in the package matrix (W186; a Clinic negative guard fixture pinned a tarball that is never shipped).
+test("the package matrix ignores package.json files under fixtures directories", () => {
+  const root = mkdtempSync(join(tmpdir(), "pm-fx-")); const repo = join(root, "kiorly-clinic");
+  const pin = (name: string) => ({ name, dependencies: { "@kiorly/contracts": "file:../../vendor/kiorly-contracts-9.9.9.tgz" } });
+  write(repo, "apps/api/package.json", pin("real")); write(repo, "scripts/x/fixtures/negative/apps/api/package.json", pin("fixture"));
+  const g = (...a: string[]) => execFileSync("git", ["-C", repo, ...a], { stdio: "ignore" });
+  g("init", "-q"); g("add", "."); g("-c", "user.name=t", "-c", "user.email=t@example.test", "commit", "-q", "-m", "x");
+  const out = join(root, "m.json");
+  execFileSync("node", [join(WORKSPACE, "platform/compat/package-matrix.mjs"), root, out], { stdio: "ignore" });
+  const manifests = JSON.parse(readFileSync(out, "utf8")).packages["@kiorly/contracts"].consumers.map((c: any) => c.manifest);
+  assert.deepEqual(manifests, ["apps/api/package.json"]);
 });
