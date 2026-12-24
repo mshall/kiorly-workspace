@@ -23,6 +23,7 @@ services = {
   # goes to the origin. Covered by the existing *.test.kiorly.com certificate; no S3 site bucket. The Orthanc image archive stays off.
   "kiorly.radiology" = { type = "api" }
   "kiorly.dental"    = { type = "api" }
+  "kiorly.sites"     = { type = "api" } # 25 Dec 2026 (W268, prepared, NOT applied): origin host of the provider-site edge (sites-origin.test.kiorly.com); covered by the existing *.test.kiorly.com certificate; no S3 bucket; the Caddy route stays off
 }
 
 # R1 (Control Center recovery): api.test.kiorly.com is the canonical API host; same backend as kiorex.api (X-Kx-Service stays kiorex.api).

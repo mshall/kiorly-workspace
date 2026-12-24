@@ -73,6 +73,9 @@ const ALLOWED_CROSS_PACKAGES = [
   /^@kiorex\/erx-core(\/|$)/, /^@kiorly\/erx-core(\/|$)/,
   /^@kiorex\/engines$/, /^@kiorly\/engines$/,
   /^@kiorly\/vertical-framework$/, /^@kior(ex|ly)\/health-twin(\/|$)/, /^@kiorly\/mobile-foundation$/,
+  // @kiorly/flag-snapshot: slim pack of the shared signed flag snapshot consumer, built from kiorly-backend-components src/flag-snapshot/** (same source files as
+  // @kiorly/platform/flag-snapshot), consumed as a pinned vendored tarball. Runtime imports: node:* and the @kiorly/contracts peer only; no product code. Exact name plus /testkit.
+  /^@kiorly\/flag-snapshot(\/testkit)?$/,
   // shared backend platform package (kiorly-backend-components, 20 Dec 2026 founder rule): consumed by pinned version, subpaths /core /pay /comms /identity /test-kit
   /^@kiorly\/platform(\/|$)/, /^@kiorex\/platform(\/|$)/,
   // generated shared Prisma client package (split-database data access used by the shared backend package)
@@ -109,6 +112,20 @@ test("R2 rule itself: ui-components only in a web app, product-to-product import
   assert.equal(isAllowedCrossImport("@kiorly/lab-shared", "kiorly-pharmacy/apps/web/src/x.ts"), false);
   assert.equal(isAllowedCrossImport("@kiorly/pharmacy-core", "kiorly-lab/apps/api/src/x.ts"), false);
   assert.equal(isAllowedCrossImport("@kiorly/contracts", "kiorly-lab/apps/api/src/x.ts"), true);
+});
+
+test("R2 rule itself: @kiorly/flag-snapshot is allowed for any product, look-alikes and product cores are not", () => {
+  for (const repo of ["kiorly-radiology", "kiorly-dental", "kiorly-lab", "kiorly-pharmacy", "kiorly-clinic"]) {
+    assert.equal(isAllowedCrossImport("@kiorly/flag-snapshot", `${repo}/apps/api/src/flag-snapshot-cache.ts`), true);
+    assert.equal(isAllowedCrossImport("@kiorly/flag-snapshot/testkit", `${repo}/apps/api/src/x.spec.ts`), true);
+  }
+  assert.equal(isAllowedCrossImport("@kiorly/flag-snapshot-evil", "kiorly-lab/apps/api/src/x.ts"), false);
+  assert.equal(isAllowedCrossImport("@kiorly/flag-snapshotx", "kiorly-lab/apps/api/src/x.ts"), false);
+  assert.equal(isAllowedCrossImport("@kiorly/flag-snapshot/internal/store", "kiorly-lab/apps/api/src/x.ts"), false);
+  assert.equal(isAllowedCrossImport("@kiorly/flag-snapshot/../pharmacy-core", "kiorly-lab/apps/api/src/x.ts"), false);
+  assert.equal(isAllowedCrossImport("@evil/flag-snapshot", "kiorly-lab/apps/api/src/x.ts"), false);
+  assert.equal(isAllowedCrossImport("@kiorly/pharmacy-core", "kiorly-lab/apps/api/src/x.ts"), false);
+  assert.equal(isAllowedCrossImport("@kiorly/lab-shared", "kiorly-pharmacy/apps/api/src/x.ts"), false);
 });
 
 test("R2: no product's runtime code names another product's database", { skip }, () => {
