@@ -1,0 +1,10 @@
+# Prometheus alert rules for __ID__. Starting points only: tune against real traffic. Not deployed anywhere by this repository.
+# Policy: one topic per product and environment, no sensitive data in alert text (Clinic _docs/ops/ALERT_POLICY.md).
+groups:
+  - name: __ID__
+    rules:
+      - alert: ApiDown
+        expr: up{job="__ID__"} == 0
+        for: 2m
+        labels: { severity: page }
+        annotations: { summary: "__ID__ is not answering /health", runbook: "_docs/RUNBOOK.md#api-down" }
