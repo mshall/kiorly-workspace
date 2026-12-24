@@ -28,3 +28,13 @@ jobs:
           node tools/artifacts/bin/artifact-manifest.mjs generate tools/artifacts/fixtures/build-output.json --out "$RUNNER_TEMP/m.json"
           diff "$RUNNER_TEMP/m.json" tools/artifacts/fixtures/artifact-manifest.json
           node tools/artifacts/bin/artifact-manifest.mjs verify "$RUNNER_TEMP/m.json"
+      - name: release-asset publish dry-run on a synthetic tarball (no release, no network)
+        run: |
+          set -euo pipefail
+          T=tools/artifacts/bin/artifact-publish.mjs
+          mkdir -p "$RUNNER_TEMP/pkg" && echo synthetic > "$RUNNER_TEMP/pkg/f.txt"
+          tar -czf "$RUNNER_TEMP/example-lib-1.0.0.tgz" -C "$RUNNER_TEMP/pkg" .
+          node $T plan --tarball "$RUNNER_TEMP/example-lib-1.0.0.tgz" --repo example-owner/example-lib --name example-lib --version 1.0.0 --sha "$GITHUB_SHA" --out "$RUNNER_TEMP/rel"
+          node $T verify-assets "$RUNNER_TEMP/rel"
+          node -e 'const p=require(process.argv[1]);console.log(JSON.stringify({artifacts:p.pin}))' "$RUNNER_TEMP/rel/release-plan.json" > "$RUNNER_TEMP/pins.json"
+          node $T verify-pins "$RUNNER_TEMP/pins.json" --dir "$RUNNER_TEMP/rel"

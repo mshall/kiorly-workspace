@@ -1,0 +1,89 @@
+# TEMPLATE (not a workflow here): copy to <library repo>/.github/workflows/release.yml. AH-D3 / ADR-214 option (b).
+# Public libraries only (P3). Never use for erx-core (private, P1). Zero spend: GitHub Free, public repo, no registry.
+# Default is DRY-RUN: workflow_dispatch input dry_run=true builds, packs, plans and verifies, creates NO release.
+# To adopt: replace the three <...> placeholders, pin WORKSPACE_SHA to a reviewed commit of mshall/kiorly-workspace.
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true = plan and verify only, no release is created"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+env:
+  PACKAGE_NAME: "<package-id>"        # e.g. ui-components (tag becomes v<version> or <package-id>-v<version>)
+  WORKSPACE_SHA: "<40-char commit of mshall/kiorly-workspace containing tools/artifacts/bin/artifact-publish.mjs>"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      tag: ${{ steps.plan.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - uses: actions/checkout@v7
+        with: { repository: mshall/kiorly-workspace, ref: "${{ env.WORKSPACE_SHA }}", path: .kiorly-workspace, persist-credentials: false }
+      - uses: actions/setup-node@v6
+        with: { node-version: 24 }
+      - name: build and pack (npm ci only, the lockfile decides)
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run build --if-present
+          mkdir -p "$RUNNER_TEMP/pack"
+          npm pack --pack-destination "$RUNNER_TEMP/pack" --silent
+      - name: plan (dry-run unless the execute job below runs)
+        id: plan
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('./package.json').version")
+          TARBALL=$(ls "$RUNNER_TEMP"/pack/*.tgz)
+          git ls-remote --tags origin | sed 's#.*refs/tags/##; s#\^{}##' | sort -u > "$RUNNER_TEMP/tags.txt"
+          node .kiorly-workspace/tools/artifacts/bin/artifact-publish.mjs plan \
+            --tarball "$TARBALL" --repo "$GITHUB_REPOSITORY" --name "$PACKAGE_NAME" --version "$VERSION" \
+            --sha "$GITHUB_SHA" --existing-tags "$RUNNER_TEMP/tags.txt" --out "$RUNNER_TEMP/release"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+      - name: verify the planned assets and the consumer pin
+        run: |
+          set -euo pipefail
+          T=.kiorly-workspace/tools/artifacts/bin/artifact-publish.mjs
+          node "$T" verify-assets "$RUNNER_TEMP/release"
+          node -e 'const p=require(process.argv[1]);require("fs").writeFileSync(process.argv[2],JSON.stringify({artifacts:p.pin},null,2))' "$RUNNER_TEMP/release/release-plan.json" "$RUNNER_TEMP/pin.json"
+          node "$T" verify-pins "$RUNNER_TEMP/pin.json" --dir "$RUNNER_TEMP/release"
+      - uses: actions/upload-artifact@v4
+        with: { name: release-plan, path: "${{ runner.temp }}/release" , if-no-files-found: error }
+
+  # Runs only for a real release: not dry-run, and only from main. Same-repo, reviewer-gated environment recommended.
+  publish:
+    needs: plan
+    if: ${{ inputs.dry_run == false && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: write        # create the release
+      id-token: write        # build provenance (free on public repos)
+      attestations: write
+    steps:
+      - uses: actions/checkout@v7
+        with: { repository: mshall/kiorly-workspace, ref: "${{ env.WORKSPACE_SHA }}", path: .kiorly-workspace, persist-credentials: false }
+      - uses: actions/download-artifact@v4
+        with: { name: release-plan, path: release }
+      - uses: actions/attest-build-provenance@v3
+        with: { subject-path: "release/*.tgz" }
+      - name: create the release (refuses an existing tag, no retry)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          set -euo pipefail
+          TARBALL=$(ls release/*.tgz); VERSION=$(node -p "require('./release/release-plan.json').pin['$PACKAGE_NAME'].version")
+          node .kiorly-workspace/tools/artifacts/bin/artifact-publish.mjs plan \
+            --tarball "$TARBALL" --repo "$GITHUB_REPOSITORY" --name "$PACKAGE_NAME" --version "$VERSION" \
+            --sha "$GITHUB_SHA" --out release-final --execute \
+            --expect "$(sha256sum "$TARBALL" | cut -d' ' -f1)"

@@ -17,3 +17,6 @@ node --test tools/artifacts/test/*.test.mjs
 2. Release job: download the manifest for the sha, run `verify` (fail closed), then pass `images[].reference` to the release script instead of `<sha8>` tags. This needs an additive `digests` input in `kx-test-release.yml` (owned elsewhere, see AH-V4 action 4); `tags` keeps working during migration.
 3. Promotion to another environment reuses the same manifest and digest; retagging is metadata only, no rebuild.
 4. Rollback = deploy the previous manifest's references.
+
+## Release-asset publish and verify (AH-D3)
+See `PUBLISH.md`: `bin/artifact-publish.mjs` (dry-run by default) and `templates/library-release.yml`.
