@@ -85,7 +85,7 @@ jobs:
         run: |
           cd kiorly-workspace/kiorex-platform && npx playwright install --with-deps chromium
           cd .. && e2e/scripts/widget-real.sh --reporter=list
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: e2e-logs
@@ -170,7 +170,7 @@ jobs:
               WT="$(cd ../kiorex-platform && pwd)" scripts/pay-stack.sh up
               E2E_KIOREX_URL=http://localhost:4398 E2E_DB_MAP="kiorex_platform=pay_kiorex_platform" npx vitest run test/39b-corporate-pay.e2e.ts ;;
           esac
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: e2e-logs-${{ matrix.suite }}
@@ -227,7 +227,7 @@ jobs:
           scripts/seed-all.sh > seed.log 2>&1 || { tail -n 80 seed.log; exit 1; }
       - name: read-only load, 1 then 10 then 25 concurrent
         run: cd kiorly-workspace/e2e && npx tsx perf/read-load.ts 60 1,10,25
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: perf-read-load
