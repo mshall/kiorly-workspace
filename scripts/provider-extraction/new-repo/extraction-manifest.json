@@ -8,7 +8,6 @@
     "dental-care",
     "homecare",
     "imaging",
-    "kiorly",
     "lab",
     "onboarding-import",
     "onboarding-kpis",
@@ -124,6 +123,35 @@
     "service-profile",
     "status",
     "webhooks"
+  ],
+  "approvedPackages": {
+    "@kiorly/platform": {
+      "repo": "mshall/kiorly-backend-components",
+      "versionRange": ">=0.1.0 <1.0.0"
+    }
+  },
+  "packageOwnedModules": [
+    {
+      "module": "kiorly",
+      "package": "@kiorly/platform",
+      "packageDir": "src/kiorly-link",
+      "entry": "src/kiorly-link/kiorly-public.ts",
+      "importSpecifier": "@kiorly/platform/kiorly-link/kiorly-public",
+      "exports": [
+        "KiorlyClient",
+        "KiorlyHttpError",
+        "KiorlyTransientError",
+        "KiorlyModule",
+        "VisitAddressPayload"
+      ],
+      "versionRange": ">=0.1.0 <1.0.0",
+      "consumers": [
+        "marketplace",
+        "provider"
+      ],
+      "registeredZone": "SHARED",
+      "movedFrom": "provider (apps/api/src/kiorly, renamed kiorly-link; kiorly-backend-components 2bf7432, marketplace stage 4 ae689c65)"
+    }
   ],
   "providerTables": [
     "BookingEvent",
