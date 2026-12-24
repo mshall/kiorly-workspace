@@ -109,7 +109,7 @@ Audited commits (remote tips, read with `git archive`, working trees untouched):
 | kiorex-pay-contract | `050dca2c` | `050dca2c` |
 | kiorly-staff-app | `4e35fae7` | `4e35fae7` |
 | kiorex-contracts | `23d9d5dd` | `23d9d5dd` |
-| workspace-root | `8026a8eb` | `7fb185a5` |
+| workspace-root | `8026a8eb` | `8026a8eb` |
 
 ### What is in the registries
 
@@ -185,7 +185,7 @@ Status labels used everywhere: PLANNED, BUILT, FIXTURE_TESTED, SIMULATED, LOCAL_
 | E49 | Reporting and Analytics | B | B | B | B | B | B | B | - | none |
 | E50 | Observability | B | B | B | B | B | B | B | B | slo, request-stats |
 
-Pinned shared packages (`@kiorex/engines` source is 0.25.0): . Contracts pins:  (index on disk is 1.89.1). 339 of 400 engine-product cells are BUILT.
+Pinned shared packages (`@kiorex/engines` source is 1.0.0): . Contracts pins:  (index on disk is 2.1.0). 339 of 400 engine-product cells are BUILT.
 
 ### Dependencies and cycles
 
@@ -193,15 +193,15 @@ Reference design: 219 declared engine edges; observed from shared-module imports
 
 ### Events: registered vs real
 
-Contracts `1.89.1` index on disk: **224 events** (19 emitted, 4 kiorly-extra, 201 v2-draft); producers by registry metadata: kiorly-clinic 91, kiorly-pharmacy 19, kiorex 59, kiorly-lab 9, kiorex-account 5, kiorex-control-plane 1, kiorly-radiology 15, kiorly-dental 16, kiorly-products 1, kiorly-platform 8. Still 138, not a different number. Alias in use: `APPOINTMENT_RESCHEDULED` for `RESCHEDULED` (Kiorex accepts both). No duplicate names, no case-insensitive collisions, no orphan or missing schema files, every event has an example.
+Contracts `2.1.0` index on disk: **226 events** (19 emitted, 4 kiorly-extra, 203 v2-draft); producers by registry metadata: kiorly-clinic 91, kiorly-pharmacy 19, kiorly 61, kiorly-lab 9, kiorly-account 5, kiorly-control-plane 1, kiorly-radiology 15, kiorly-dental 16, kiorly-products 1, kiorly-platform 8. Still 138, not a different number. Alias in use: `APPOINTMENT_RESCHEDULED` for `RESCHEDULED` (Kiorex accepts both). No duplicate names, no case-insensitive collisions, no orphan or missing schema files, every event has an example.
 
-Emission evidence in source: 15 EMITTED_VIA_CONSTANT_OR_MAPPER, 168 EMITTED_DIRECT_SITE, 1 OTHER_REPO_ONLY_UNVERIFIED_ROLE, 40 NO_EMISSION_SITE_FOUND. Consumers: the Kiorex route handles 57 case groups and acknowledges 3 without behaviour (default for anything else is IGNORED).
+Emission evidence in source: 14 EMITTED_VIA_CONSTANT_OR_MAPPER, 106 EMITTED_DIRECT_SITE, 64 OTHER_REPO_ONLY_UNVERIFIED_ROLE, 42 NO_EMISSION_SITE_FOUND. Consumers: the Kiorex route handles 57 case groups and acknowledges 3 without behaviour (default for anything else is IGNORED).
 
 | Discrepancy | Count | Examples and meaning |
 |---|---|---|
-| Registered, no emission site found | 41 | `LabStructuredResultsShared`, `session.revoked`, `MedicationOrderShared`, `ProviderVerificationDecided`, `PatientMigrationCompleted`, `CommunicationRequested`, and 35 more. Includes `PatientConsentRevoked` (consent revocation is not published, G-P0-02). |
+| Registered, no emission site found | 106 | `PrescriptionPharmacyChosen`, `LabStructuredResultsShared`, `LabResultDeliveryHeld`, `LabResultDeliveryResolved`, `subject.deleted`, `session.revoked`, and 100 more. Includes `PatientConsentRevoked` (consent revocation is not published, G-P0-02). |
 | Required consumer without handler | 0 | : Clinic-originated waitlist offers fall to the default IGNORED (G-P0-03). |
-| Registered, no consumer at all | 135 | 59 are v2-draft (no consumer required yet); includes `LabReportCorrected`, which the Clinic handler does not switch on (G-P0-01). |
+| Registered, no consumer at all | 137 | 59 are v2-draft (no consumer required yet); includes `LabReportCorrected`, which the Clinic handler does not switch on (G-P0-01). |
 | Emitted but unregistered | 34 | Clinic internal notification topics (9), Kiorex outbox jobs that are signed REST commands (`kiorly.*`, `nurse_lab.*`) or internal (`pay.*`), and `LabFacilityRecordUpdated` (signed REST, not an event). All classified. |
 | Domain events local only, unregistered | 0 | Radiology 13 and Dental 11 domain events live in the product outbox by design (no Kiorex consumer). |
 | Producer metadata incomplete | 6 | `LabResultReleased`, `LabReportRevoked`, `LabStructuredResultsShared`, `LabOrderStatusChanged`: another Kiorly product emits it and the index `producers` list does not name it. |

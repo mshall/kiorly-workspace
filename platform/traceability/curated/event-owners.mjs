@@ -39,7 +39,7 @@ export const EVENT_OWNERS = {
   E34: ["InsuranceClaimStateChanged"],
   E35: ["COMMISSION_CHARGE_CREATED", "COMMISSION_CHARGE_REVERSED", "COMMISSION_CHARGE_STATUS_CHANGED", "CommissionAdjusted"],
   E36: ["PrescriptionPharmacyChosen"],
-  E37: ["SeoQualityGateFailed", "SeoVitalBudgetBreached"],
+  E37: ["SeoQualityGateFailed", "SeoVitalBudgetBreached", "growth.slug.upserted.v1", "growth.slug.removed.v1"],
   // ADR-101 single communication layer (contracts 1.28.0): the Kiorex MessagingHub is the only sender; Delivered/Failed realise the master prompt E38 candidates NotificationDelivered/NotificationFailed.
   E38: ["CommunicationRequested", "CommunicationDelivered", "CommunicationRead", "CommunicationFailed", "MedicationReminderScheduled"],
   E39: ["telehealth.session.created", "telehealth.session.started", "telehealth.session.ended", "telehealth.session.missed", "AssistantConversationEscalated"],

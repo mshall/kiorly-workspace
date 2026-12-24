@@ -65,8 +65,8 @@
    },
    "workspace-root": {
     "sha": "8026a8eb",
-    "ref": "origin/main",
-    "localHead": "7fb185a5"
+    "ref": "HEAD",
+    "localHead": "8026a8eb"
    }
   },
   "labels": [
@@ -726,7 +726,7 @@
   },
   "workspace-engines": {}
  },
- "enginesPackageSource": "0.27.0",
+ "enginesPackageSource": "1.0.0",
  "rows": [
   {
    "engineId": "E01",
