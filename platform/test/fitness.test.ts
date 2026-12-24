@@ -235,7 +235,7 @@ test("R2 rule itself: published vendored KUXF packages need an exact entry, an e
   assert.equal(isPublishedVendoredImport("@kiorly/deep-links/presets", ok), true);
   assert.equal(isPublishedVendoredImport("@kiorly/deep-links", { dep: `file:../../vendor/kiorly-deep-links-${DL.version}.tgz`, sha256: DL.sha256 }), true);
   // unpinned or loosely pinned version
-  for (const dep of [undefined, "^0.1.0", "0.1.0", "latest", "*", "file:vendor/kiorly-deep-links-0.1.1.tgz", `file:vendor/kiorly-deep-links-${DL.version}.tar`, `file:vendor/other-deep-links-${DL.version}.tgz`, `file:vendor/kiorly-deep-links-${DL.version}.tgz/../x.tgz`, `github:mshall/kiorly-business-mobile#main`]) {
+  for (const dep of [undefined, "^0.1.0", "0.1.0", "latest", "*", "file:vendor/kiorly-deep-links-9.9.9.tgz", `file:vendor/kiorly-deep-links-${DL.version}.tar`, `file:vendor/other-deep-links-${DL.version}.tgz`, `file:vendor/kiorly-deep-links-${DL.version}.tgz/../x.tgz`, `github:mshall/kiorly-business-mobile#main`]) {
     assert.equal(isPublishedVendoredImport("@kiorly/deep-links", { dep, sha256: DL.sha256 }), false, String(dep));
   }
   // a tarball whose hash differs, or that cannot be read
