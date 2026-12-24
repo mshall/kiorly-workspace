@@ -91,4 +91,6 @@ jobs:
         working-directory: workspace
         run: |
           set -euo pipefail
-          node scripts/kx-test-smoke.mjs --out kx-test-smoke.json
+          # S0: the applied release.env records a Marketplace hold (deploy.sh --hold marketplace); the smoke then expects the Marketplace rows to be down. No key = unchanged.
+          aws s3 cp "s3://${DEPLOY_BUCKET}/releases/current/release.env" "$RUNNER_TEMP/release.env.applied" --only-show-errors
+          node scripts/kx-test-smoke.mjs --release-env "$RUNNER_TEMP/release.env.applied" --out kx-test-smoke.json
