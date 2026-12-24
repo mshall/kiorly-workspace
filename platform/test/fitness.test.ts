@@ -111,7 +111,8 @@ export const PUBLISHED_VENDORED_PACKAGES: Readonly<Record<string, { readonly ver
   // 0.2.1 (W394) fixes the native Node ESM entries; 0.2.0 stays listed in `alsoPinned` only while consumers have not bumped yet (remove it after the last bump).
   "@kiorly/barcode": { version: "0.2.1", sha256: "bb814638d8ec4c21f67948b1549d37dc72894c419ad4b8a5205ea39f1bf22ed6", alsoPinned: [{ version: "0.2.0", sha256: "2c3f4a1291d7d99117e8bcd8e57cdc6886271c3ffc3a11959a3bf05248e1d6c2" }], entries: ["", "/gs1", "/classify", "/router", "/scan", "/qr", "/i18n", "/flag", "/package.json"] },
   "@kiorly/biometrics": { version: "0.1.0", sha256: "aee6ad0b714d1aef143f0a5e62d6e6c3c9c123ea55d4fee03aef0bf8bfebef5f", entries: ["", "/lock", "/step-up", "/expo", "/strings", "/testing", "/package.json"] },
-  "@kiorly/document-capture": { version: "0.2.0", sha256: "c3281abcb6563dec9641147bc3e4511e78fc912827831cf3251e340a3d2543a6", entries: ["", "/runtime", "/session", "/upload", "/web", "/react", "/package.json"] },
+  // 0.3.0 (W409) adds the web live camera, the error strings and the ocr-handoff entry; 0.2.0 stays listed in `alsoPinned` until every consumer has bumped (none pins it today).
+  "@kiorly/document-capture": { version: "0.3.0", sha256: "4f5016e9ef292c4c802d752cd25f4b02cecaf85ec399011b0aa0c3b8d2ef001c", alsoPinned: [{ version: "0.2.0", sha256: "c3281abcb6563dec9641147bc3e4511e78fc912827831cf3251e340a3d2543a6" }], entries: ["", "/runtime", "/session", "/upload", "/web", "/react", "/ocr-handoff", "/package.json"] },
   "@kiorly/network-adaptation": { version: "0.1.0", sha256: "5a56f5c4df1893af912fa373ee004df25631c924098142fe9167f871a56e9f6f", entries: ["", "/classify", "/backoff", "/budgets", "/ports", "/controller", "/strings", "/flag", "/package.json"] },
   "@kiorly/offline": { version: "0.1.0", sha256: "10b724fb730bfd73bc7614835921e90bff18229a275f81e16d1d463be67b7e98", entries: ["", "/testing", "/package.json"] },
   "@kiorly/printing": { version: "0.1.0", sha256: "e0cfddb7146aeece1f31d29ffc8bdc32018580985056a6359cdda463de4fcfe1", entries: ["", "/testing", "/web", "/node", "/package.json"] },
@@ -258,6 +259,14 @@ test("R2 rule itself: published vendored KUXF packages need an exact entry, an e
   assert.equal(isPublishedVendoredImport("@kiorly/barcode/qr", { dep: "file:vendor/kiorly-barcode-0.2.0.tgz", sha256: BC.alsoPinned[0]!.sha256 }), true);
   assert.equal(isPublishedVendoredImport("@kiorly/barcode/qr", { dep: "file:vendor/kiorly-barcode-0.2.1.tgz", sha256: BC.alsoPinned[0]!.sha256 }), false);
   assert.equal(isPublishedVendoredImport("@kiorly/barcode/qr", { dep: "file:vendor/kiorly-barcode-0.2.0.tgz", sha256: BC.sha256 }), false);
+  // document-capture (W409): 0.3.0 current, 0.2.0 transition; each passes only with its own exact hash, the new ocr-handoff entry is declared, /src is not
+  const DC = PUBLISHED_VENDORED_PACKAGES["@kiorly/document-capture"] as { version: string; sha256: string; alsoPinned: readonly { version: string; sha256: string }[] };
+  assert.equal(DC.version, "0.3.0");
+  assert.equal(isPublishedVendoredImport("@kiorly/document-capture/web", { dep: "file:../../vendor/kiorly-document-capture-0.3.0.tgz", sha256: DC.sha256 }), true);
+  assert.equal(isPublishedVendoredImport("@kiorly/document-capture/ocr-handoff", { dep: "file:vendor/kiorly-document-capture-0.3.0.tgz", sha256: DC.sha256 }), true);
+  assert.equal(isPublishedVendoredImport("@kiorly/document-capture/web", { dep: "file:vendor/kiorly-document-capture-0.2.0.tgz", sha256: DC.alsoPinned[0]!.sha256 }), true);
+  assert.equal(isPublishedVendoredImport("@kiorly/document-capture/web", { dep: "file:vendor/kiorly-document-capture-0.3.0.tgz", sha256: DC.alsoPinned[0]!.sha256 }), false);
+  assert.equal(isPublishedVendoredImport("@kiorly/document-capture/src/web/live-camera", { dep: "file:vendor/kiorly-document-capture-0.3.0.tgz", sha256: DC.sha256 }), false);
   // a relative path into another product's source is still caught by the relative-import rule above
   assert.equal(isPublishedVendoredImport("../../kiorly-business-mobile/packages/deep-links/src/index.ts", ok), false);
 });
