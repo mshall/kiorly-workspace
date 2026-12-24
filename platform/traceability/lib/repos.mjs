@@ -1,6 +1,6 @@
 // Repo roots for the traceability audit. Paths are relative to the workspace (kiorex-v2) except CLINIC_MAIN,
 // which is the live Clinic checkout (branch main) that sits next to the workspace; resolved via env or the sibling dir.
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -32,4 +32,15 @@ export const REPOS = REPOS_RAW.map((r) => ({ ...r, path: r.id === "workspace-eng
 export const SKIP_DIRS = new Set(["node_modules", "dist", "dist-reg", "dist-pack", "generated", "vendor", ".git", ".next", "build", "coverage", "_legacy", "migrations", "playwright-report", ".turbo", "ios", "android", "test-results", "dist-types"]);
 export const skipDir = (name) => SKIP_DIRS.has(name) || name.startsWith("dist") || name === ".claude" || name === "_wt";
 export const SRC_EXT = /\.(ts|tsx|mjs|cjs|js)$/;
+
+/** Source files under dir (skipDir folders, SRC_EXT, no .d.ts, smaller than maxBytes). Shared by the scan-* scripts. */
+export function* walkSource(dir, maxBytes) {
+  for (const name of readdirSync(dir)) {
+    if (skipDir(name)) continue;
+    const p = join(dir, name);
+    let st; try { st = statSync(p); } catch { continue; }
+    if (st.isDirectory()) yield* walkSource(p, maxBytes);
+    else if (SRC_EXT.test(name) && !name.endsWith(".d.ts") && st.size < maxBytes) yield p;
+  }
+}
 export const isTestFile = (rel) => /(^|\/)(test|tests|__tests__|e2e|testkit|fixtures)\//.test(rel) || /\.(test|spec|node\.test|unit\.spec|e2e-spec)\.(ts|tsx|mjs|cjs|js)$/.test(rel) || /(^|\/)(th-test-kit|test-kit|helpers)\.ts$/.test(rel);

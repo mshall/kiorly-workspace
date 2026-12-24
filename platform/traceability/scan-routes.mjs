@@ -3,17 +3,9 @@
 // radiology/dental `add("METHOD", "/path", ...)` router). Output: evidence/routes.json
 import { readFileSync, readdirSync, statSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, relative } from "node:path";
-import { REPOS, WORKSPACE, skipDir, SRC_EXT, isTestFile } from "./lib/repos.mjs";
+import { REPOS, WORKSPACE, skipDir, SRC_EXT, isTestFile, walkSource } from "./lib/repos.mjs";
 
-function* walk(dir) {
-  for (const name of readdirSync(dir)) {
-    if (skipDir(name)) continue;
-    const p = join(dir, name);
-    let st; try { st = statSync(p); } catch { continue; }
-    if (st.isDirectory()) yield* walk(p);
-    else if (SRC_EXT.test(name) && !name.endsWith(".d.ts") && st.size < 600_000) yield p;
-  }
-}
+const walk = (dir) => walkSource(dir, 600_000);
 const lineOf = (t, i) => { let n = 1; for (let k = 0; k < i; k++) if (t.charCodeAt(k) === 10) n++; return n; };
 const routes = [];
 for (const r of REPOS) {

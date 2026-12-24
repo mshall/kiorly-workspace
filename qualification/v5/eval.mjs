@@ -6,16 +6,8 @@
 // of every labelled set; metrics report counts, not just ratios, and say when a ratio is undefined.
 
 /** Deterministic PRNG (mulberry32) so a manifest seed always yields the same dataset. */
-export function rng(seed) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+import { mulberry32 as rng } from "../../tools/lib/prng.mjs";
+export { rng };
 
 /**
  * Confusion counts for a detector over labelled cases.
