@@ -45,6 +45,10 @@ services:
   platform-api:
     image: ${KX_REGISTRY}/platform:${PLATFORM_TAG}
     restart: unless-stopped
+    # S0 hold (W189, release/rollback matrix case F and H-x1): `deploy.sh test --hold marketplace` writes KX_MARKETPLACE_SCALE=0 to release.env, which then travels with
+    # every later release (the next release starts from the running release.env), so the Marketplace (this service and platform-jobs) stays STOPPED across releases of
+    # other products until `--unhold marketplace`. A plain `docker stop` does not survive a release: `up -d` restarts it. Absent key = 1 = unchanged behaviour. deploy.sh only ever writes 0.
+    scale: ${KX_MARKETPLACE_SCALE:-1}
     env_file: [/opt/kx/env/platform.env]
     environment: { NODE_ENV: production, PORT: "4000", KIORLY_SERVICE_ROLE: marketplace, JOBS_ENABLED: "false", PRISMA_MIGRATE_ON_BOOT: "true", TRUSTED_PROXY_HOPS: "1", SEPARATION_PEER_PROVIDER_URL: "http://platform-provider:4020", SEPARATION_PEER_SHARED_URL: "http://platform-provider:4020", SEPARATION_PORT_CALLER: marketplace, SEPARATION_PORT_OWNER_READ_MARKETPLACE_SERVE: "${SEPARATION_PORT_OWNER_READ_MARKETPLACE_SERVE:-false}", SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_SERVE: "${SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_SERVE:-false}", SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_SERVE: "${SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_SERVE:-false}" } # 1 = Caddy, which hands over the CDN-validated viewer address (Caddyfile)
     volumes: ["/srv/kx/vault:/data/vault"] # local file vault (STORAGE_MODE=local); the volume is the encrypted data disk
@@ -70,7 +74,7 @@ services:
     env_file: [/opt/kx/env/platform.env]
     environment: { NODE_ENV: production, PORT: "4001", KIORLY_SERVICE_ROLE: marketplace, JOBS_ENABLED: "true", PRISMA_MIGRATE_ON_BOOT: "false", SEPARATION_PEER_PROVIDER_URL: "http://platform-provider:4020", SEPARATION_PEER_SHARED_URL: "http://platform-provider:4020", SEPARATION_PORT_CALLER: marketplace }
     volumes: ["/srv/kx/vault:/data/vault"]
-    deploy: { replicas: 1 }
+    deploy: { replicas: "${KX_MARKETPLACE_SCALE:-1}" } # 1, or 0 while the Marketplace is held (see platform-api); never more than one
     depends_on:
       platform-api: { condition: service_healthy }
     healthcheck:

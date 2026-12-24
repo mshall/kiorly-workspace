@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Local stand-in for the AWS CLI for test-marketplace-hold.sh ONLY: maps s3://<bucket>/<key> to $HOLD_FAKE_S3/<key>, answers the few subcommands deploy.sh uses and "applies" a
+# release by recording its RELEASE_ID. Never contacts a network, never reads credentials; refuses to run outside the test.
+set -euo pipefail
+: "${HOLD_FAKE_S3:?HOLD_FAKE_S3 is required (this shim refuses to run outside test-marketplace-hold.sh)}"
+loc() { case "$1" in s3://*) local r="${1#s3://}"; echo "$HOLD_FAKE_S3/${r#*/}";; *) echo "$1";; esac; }
+mirror() { local src dst; src="$(loc "$1")"; dst="$(loc "$2")"; rm -rf "$dst"; mkdir -p "$dst"; if [ -d "$src" ]; then cp -R "$src/." "$dst/"; else return 1; fi; }
+case "${1:-} ${2:-}" in
+  "s3 sync") mirror "$3" "$4" ;;
+  "s3 cp")
+    if [ "$4" = "-" ]; then f="$(loc "$3")"; [ -f "$f" ] && cat "$f" || exit 1
+    elif [ "${5:-}" = "--recursive" ]; then mirror "$3" "$4"
+    else mkdir -p "$(dirname "$(loc "$4")")"; cp "$(loc "$3")" "$(loc "$4")"; fi ;;
+  "ssm send-command") mkdir -p "$HOLD_FAKE_S3/state/test"; cp "$HOLD_FAKE_S3/releases/current/RELEASE_ID" "$HOLD_FAKE_S3/state/test/applied"; echo fake-command-id ;;
+  "ssm list-command-invocations") echo Success ;;
+  *) echo "hold shim: unsupported aws call: $*" >&2; exit 90 ;;
+esac
