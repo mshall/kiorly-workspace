@@ -106,6 +106,7 @@ export function isPublishedUiComponentsEntry(spec: string): boolean {
  *  A different version or hash needs a new reviewed entry here: it never passes silently. Copied source, relative paths into another product and
  *  unpinned or tampered tarballs keep failing. */
 export const PUBLISHED_VENDORED_PACKAGES: Readonly<Record<string, { readonly version: string; readonly sha256: string; readonly entries: readonly string[]; readonly alsoPinned?: readonly { readonly version: string; readonly sha256: string }[] }>> = {
+  "@kiorly/accessibility": { version: "0.1.0", sha256: "93b6b97be0f3593b2b85a346c831e7820e02c1f2d9be3031d157a32ed1d06dbb", entries: ["", "/contrast", "/target", "/text-scale", "/announce", "/focus", "/prefs", "/images", "/i18n", "/flag", "/package.json"] },
   "@kiorly/deep-links": { version: "0.1.0", sha256: "590a527889b1b97a455effc8676a5c342b77d6cd05235af2a0e5548f9de31094", entries: ["", "/presets", "/package.json"] },
   // 0.2.1 (W394) fixes the native Node ESM entries; 0.2.0 stays listed in `alsoPinned` only while consumers have not bumped yet (remove it after the last bump).
   "@kiorly/barcode": { version: "0.2.1", sha256: "bb814638d8ec4c21f67948b1549d37dc72894c419ad4b8a5205ea39f1bf22ed6", alsoPinned: [{ version: "0.2.0", sha256: "2c3f4a1291d7d99117e8bcd8e57cdc6886271c3ffc3a11959a3bf05248e1d6c2" }], entries: ["", "/gs1", "/classify", "/router", "/scan", "/qr", "/i18n", "/flag", "/package.json"] },
