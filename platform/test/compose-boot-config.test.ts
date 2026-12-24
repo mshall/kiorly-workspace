@@ -155,4 +155,35 @@ describe("compose boot config — post-#465 marketplace service", () => {
     assert.ok(block.includes("platform-provider:4020"));
     assert.ok(caddy.includes("KX_PROVIDER_SPLIT"));
   });
+
+  // B7 (W189): release/rollback matrix cases B, D, F, H release the Provider alone, also with the Marketplace down.
+  const serviceBlock = (name: string) => {
+    const lines = read(COMPOSE).split("\n");
+    const start = lines.findIndex((l) => new RegExp(`^  ${name}:\\s*$`).test(l));
+    assert.ok(start >= 0, `${name} not found`);
+    let end = lines.length;
+    for (let i = start + 1; i < lines.length; i++) if (/^  \S/.test(lines[i]) || /^\S/.test(lines[i])) { end = i; break; }
+    return lines.slice(start, end).filter((l) => !/^\s*#/.test(l)).join("\n");
+  };
+
+  it("B7: the Provider has no hard start or health dependency on platform-api (it can be released alone)", () => {
+    const prov = serviceBlock("platform-provider");
+    assert.equal(/depends_on:/.test(prov), false, "platform-provider must not declare depends_on");
+    assert.equal(/platform-api\s*:\s*\{[^}]*service_healthy/.test(prov), false);
+    assert.equal(/service_healthy/.test(prov), false);
+  });
+
+  it("B7: the Provider's own readiness check is intact (same endpoint and timings, nothing weakened)", () => {
+    const prov = serviceBlock("platform-provider");
+    assert.match(prov, /http:\/\/127\.0\.0\.1:4020\/api\/v1\/health\/ready/);
+    for (const [k, v] of [["interval", "30s"], ["timeout", "5s"], ["start_period", "90s"], ["retries", "3"]] as const) {
+      assert.match(prov, new RegExp(`^\\s+${k}: ${v}$`, "m"), `${k} must stay ${v}`);
+    }
+  });
+
+  it("B7: nothing else loses its gate (platform-jobs still waits for platform-api health; platform-api still has its live check)", () => {
+    assert.match(serviceBlock("platform-jobs"), /platform-api: \{ condition: service_healthy \}/);
+    assert.match(serviceBlock("platform-api"), /health\/live/);
+    assert.match(serviceBlock("caddy"), /platform-api: \{ condition: service_started, required: false \}/);
+  });
 });
