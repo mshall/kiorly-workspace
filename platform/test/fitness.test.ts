@@ -83,12 +83,22 @@ const ALLOWED_CROSS_PACKAGES = [
 ];
 
 /** @kiorly/ui-components is the shared UI library (founder shared-components rule, 20 Dec 2026): UI is written once there and consumed by pinned version.
- *  It is a library, not another product's source, so R2 allows it, but only inside a web app (apps/web/...). Everywhere else, and for every
- *  product-to-product import, the ban stays. */
-export const UI_COMPONENTS = /^@kiorly\/ui-components(\/|$)/;
+ *  It is a library, not another product's source, so R2 allows it, but only (a) inside a web app and (b) through an entry its package.json `exports`
+ *  publishes (exact list below, no wildcard). Everywhere else, for unpublished subpaths such as `/internal`, and for every product-to-product import, the ban stays. */
+export const UI_COMPONENTS_ENTRIES: readonly string[] = [
+  "", "/core", "/i18n", "/headless", "/react", "/patterns", "/cards", "/shell", "/dashboard", "/charts", "/brand", "/brand/preact", "/guides", "/deploy",
+  "/strings", "/extensions", "/tokens", "/tokens.css", "/styles.css", "/tailwind-preset", "/shadcn-bridge.css", "/cards.css", "/paper.css", "/shell.css",
+  "/review-status.json", "/package.json",
+];
+/** Web apps (browser UI): apps/web, apps/dental-web and the Passport web app apps/passport-ui. Mobile (Expo) and API apps are not web apps. */
+const WEB_APP_SOURCE = /^[^/]+\/apps\/(web|dental-web|passport-ui)\/src\//;
+export function isPublishedUiComponentsEntry(spec: string): boolean {
+  const m = /^@kiorly\/ui-components(\/[^?#]*)?(?:[?#].*)?$/.exec(spec);
+  return m !== null && UI_COMPONENTS_ENTRIES.includes(m[1] ?? "");
+}
 export function isAllowedCrossImport(spec: string, fileRelToWorkspace: string): boolean {
   if (ALLOWED_CROSS_PACKAGES.some((r) => r.test(spec))) return true;
-  return UI_COMPONENTS.test(spec) && /^[^/]+\/apps\/web\/src\//.test(fileRelToWorkspace.split(sep).join("/"));
+  return isPublishedUiComponentsEntry(spec) && WEB_APP_SOURCE.test(fileRelToWorkspace.split(sep).join("/"));
 }
 test("R2: cross-product package imports are limited to published contract and kernel packages", { skip }, () => {
   const own: Record<string, RegExp> = { "kiorly-radiology": /^@kiorly\/(radiology|vertical-framework|edge-gateway|interop-fhir)/, "kiorly-dental": /^@kiorly\/(dental|vertical-framework)/ };
@@ -112,6 +122,37 @@ test("R2 rule itself: ui-components only in a web app, product-to-product import
   assert.equal(isAllowedCrossImport("@kiorly/lab-shared", "kiorly-pharmacy/apps/web/src/x.ts"), false);
   assert.equal(isAllowedCrossImport("@kiorly/pharmacy-core", "kiorly-lab/apps/api/src/x.ts"), false);
   assert.equal(isAllowedCrossImport("@kiorly/contracts", "kiorly-lab/apps/api/src/x.ts"), true);
+});
+
+test("R2 rule itself: ui-components published entries (for example /guides) in a web app only; unpublished subpaths, mobile and API apps stay banned", () => {
+  const web = "kiorex-account/apps/passport-ui/src/pages/Help.tsx";
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/guides", web), true);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/guides", "kiorly-lab/apps/web/src/features/help/kfb-guides.ts"), true);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/guides", "kiorly-dental/apps/dental-web/src/x.tsx"), true);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/guides", "kiorex-platform/apps/web/src/x.tsx"), true);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components", web), true);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/styles.css?inline", web), true);
+  // not a web app: same ban as every other ui-components entry (the Expo apps use their own pure model, not this package)
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/guides", "kiorly-business-mobile/apps/mobile/src/help/model.ts"), false);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/guides", "kiorly/apps/mobile/src/x.ts"), false);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/guides", "kiorly-lab/apps/api/src/x.ts"), false);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/guides", "kiorly-account/packages/locale/src/x.ts"), false);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/guides", "kiorly-account/apps/kiorly-site/src/x.ts"), false);
+  // undeclared subpaths and look-alikes
+  for (const bad of ["@kiorly/ui-components/internal", "@kiorly/ui-components/src/guides", "@kiorly/ui-components/dist/guides.js", "@kiorly/ui-components/guides/internal",
+    "@kiorly/ui-components/guides/../internal", "@kiorly/ui-components/static/x.svg", "@kiorly/ui-components-evil/guides", "@kiorly/ui-components/"]) {
+    assert.equal(isAllowedCrossImport(bad, web), false, bad);
+  }
+  // product-to-product imports still fail, from a web app too
+  assert.equal(isAllowedCrossImport("@kiorly/lab-shared", web), false);
+  assert.equal(isAllowedCrossImport("@kiorly/pharmacy-core/guides", "kiorly-lab/apps/web/src/x.ts"), false);
+});
+
+test("R2 rule itself: the published-entry list only names entries the sibling ui-components package.json exports (stale-entry guard, skipped when it is not checked out)", () => {
+  const pj = join(WORKSPACE, "kiorly-ui-components", "package.json");
+  if (!existsSync(pj)) return;
+  const exportsMap = Object.keys((JSON.parse(readFileSync(pj, "utf8")) as { exports: Record<string, unknown> }).exports).map((k) => (k === "." ? "" : k.slice(1)));
+  assert.deepEqual(UI_COMPONENTS_ENTRIES.filter((e) => !exportsMap.includes(e)), []);
 });
 
 test("R2 rule itself: @kiorly/flag-snapshot is allowed for any product, look-alikes and product cores are not", () => {
