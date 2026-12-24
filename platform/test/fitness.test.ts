@@ -112,7 +112,8 @@ export const PUBLISHED_VENDORED_PACKAGES: Readonly<Record<string, { readonly ver
   // 0.2.1 (W394) fixes the native Node ESM entries; 0.2.0 stays listed in `alsoPinned` only while consumers have not bumped yet (remove it after the last bump).
   "@kiorly/barcode": { version: "0.2.1", sha256: "bb814638d8ec4c21f67948b1549d37dc72894c419ad4b8a5205ea39f1bf22ed6", alsoPinned: [{ version: "0.2.0", sha256: "2c3f4a1291d7d99117e8bcd8e57cdc6886271c3ffc3a11959a3bf05248e1d6c2" }], entries: ["", "/gs1", "/classify", "/router", "/scan", "/qr", "/i18n", "/flag", "/package.json"] },
   "@kiorly/biometrics": { version: "0.1.1", sha256: "b20553c48904139ec8fce281f4f71a57ed50675be116bbb89990d0027ea336ed", entries: ["", "/lock", "/step-up", "/expo", "/strings", "/testing", "/package.json"] },
-  "@kiorly/document-capture": { version: "0.2.1", sha256: "4703d0d8802ea87ba136822f9b7bad69a91dd1573d1f3f0cb955f51234b4550e", entries: ["", "/runtime", "/session", "/upload", "/web", "/react", "/package.json"] },
+  // 0.3.1 (W410) fixes the native Node ESM entries of 0.3.0 (W409: web live camera, error strings, ocr-handoff entry); no consumer pins an older version today (checked the vendor trees on main).
+  "@kiorly/document-capture": { version: "0.3.1", sha256: "5bd035c13e67fbe990614e3fd41db8ecb0bc0288dc7e0b45548f31caf78d787c", entries: ["", "/runtime", "/session", "/upload", "/web", "/react", "/ocr-handoff", "/package.json"] },
   "@kiorly/network-adaptation": { version: "0.1.1", sha256: "18a46603e6b97ea8e69ac544662276bbf605526fc06f40e796e739e8c1899cc8", entries: ["", "/classify", "/backoff", "/budgets", "/ports", "/controller", "/strings", "/flag", "/package.json"] },
   "@kiorly/offline": { version: "0.1.1", sha256: "04be569ca4666646856b0c823a4053b8661732ebb85f3d117b822c8cab724b98", alsoPinned: [{ version: "0.1.0", sha256: "10b724fb730bfd73bc7614835921e90bff18229a275f81e16d1d463be67b7e98" }], entries: ["", "/testing", "/package.json"] },
   "@kiorly/printing": { version: "0.1.1", sha256: "25a79c151575b969b7a454975ecacb8e6a636974ad3d34961a0ca355f017add0", entries: ["", "/testing", "/web", "/node", "/package.json"] },
@@ -250,6 +251,13 @@ test("R2 rule itself: published vendored KUXF packages need an exact entry, an e
   for (const bad of ["@kiorly/lab-shared", "@kiorly/pharmacy-core", "@kiorly/unlisted", "@kiorly/constructor", "@kiorly/__proto__", "@kiorly/toString"]) {
     assert.equal(isPublishedVendoredImport(bad, { dep: "file:vendor/kiorly-x-1.0.0.tgz", sha256: DL.sha256 }), false, bad);
   }
+  // document-capture (W410): 0.3.1 current with the ocr-handoff entry declared; /src and the replaced 0.3.0 pin fail
+  const DC = PUBLISHED_VENDORED_PACKAGES["@kiorly/document-capture"] as { version: string; sha256: string };
+  assert.equal(DC.version, "0.3.1");
+  assert.equal(isPublishedVendoredImport("@kiorly/document-capture/web", { dep: "file:../../vendor/kiorly-document-capture-0.3.1.tgz", sha256: DC.sha256 }), true);
+  assert.equal(isPublishedVendoredImport("@kiorly/document-capture/ocr-handoff", { dep: "file:vendor/kiorly-document-capture-0.3.1.tgz", sha256: DC.sha256 }), true);
+  assert.equal(isPublishedVendoredImport("@kiorly/document-capture/web", { dep: "file:vendor/kiorly-document-capture-0.3.0.tgz", sha256: DC.sha256 }), false);
+  assert.equal(isPublishedVendoredImport("@kiorly/document-capture/src/web/live-camera", { dep: "file:vendor/kiorly-document-capture-0.3.1.tgz", sha256: DC.sha256 }), false);
   // one package's hash never vouches for another
   assert.equal(isPublishedVendoredImport("@kiorly/barcode", { dep: "file:vendor/kiorly-barcode-0.2.0.tgz", sha256: DL.sha256 }), false);
   // barcode: the current 0.2.1 and the transition 0.2.0 pass only with their own exact tarball hash; a mixed pair or another hash fails
