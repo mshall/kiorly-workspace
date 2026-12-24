@@ -1,0 +1,26 @@
+# Kiorly CI library: prisma-pin fitness check (W223). Fails when a tracked file runs the Prisma CLI through a package runner (npx, bunx, pnpm dlx, yarn dlx, npm exec)
+# without an explicit version of the repo pinned major (the npm latest tag is Prisma 8). Offline, deterministic, no dependencies (Node on the runner),
+# no baseline and no allow-list: the repo is clean or the check fails. Runs tools/fitness/prisma-pin.mjs from this repo.
+name: Kiorly prisma-pin
+description: Fail on unpinned Prisma CLI runner calls (no explicit pinned major) in tracked files
+
+inputs:
+  major:
+    description: The Prisma major the repo is pinned to
+    required: false
+    default: "7"
+  path:
+    description: Checkout folder to scan
+    required: false
+    default: "."
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        MAJOR: ${{ inputs.major }}
+        SCAN_PATH: ${{ inputs.path }}
+      run: |
+        set -euo pipefail
+        node "$GITHUB_ACTION_PATH/../../../tools/fitness/prisma-pin.mjs" "$SCAN_PATH" --major "$MAJOR"
