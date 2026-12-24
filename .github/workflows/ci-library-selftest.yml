@@ -45,7 +45,7 @@ jobs:
       - name: ci-metrics collector unit tests (recorded fixtures, no network)
         run: node --test tools/ci-metrics/test/*.test.mjs
       - name: fitness registry valid and its tests pass (AH-E2)
-        run: node tools/fitness/validate.mjs && node --test tools/fitness/validate.test.mjs tools/fitness/f03-deep-imports.test.mjs tools/fitness/boundary-checks.test.mjs
+        run: node tools/fitness/validate.mjs && node --test tools/fitness/validate.test.mjs tools/fitness/f03-deep-imports.test.mjs tools/fitness/boundary-checks.test.mjs tools/fitness/boundary-r1-r6.test.mjs
       - name: ci-baseline checker unit tests, checklist in sync, template passes its own baseline (AH-V14)
         run: |
           set -euo pipefail
