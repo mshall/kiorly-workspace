@@ -9,6 +9,6 @@
   "launcher": "node kiorly-brand/scripts/launcher-treatments.cjs"
  },
  "devDependencies": {
-  "sharp": "^0.35.6"
+  "sharp": "^0.33.0"
  }
 }
