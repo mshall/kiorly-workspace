@@ -1,18 +1,43 @@
 {
-  "gate": "G06", "level": "business",
+  "gate": "G06",
+  "level": "business",
   "gateTitle": "Marketplace down while Provider Services keep operating",
   "environment": "AWS TEST",
   "buildId": "a30f23a8d61059141cbda70f208d09711c1ce8db",
   "buildAt": "2026-12-24T10:41:23.127Z",
   "providerSvcSha": "7525668",
   "finishedAt": "2026-12-24T10:51:01Z",
-  "result": "PARTIAL", "evidenceLabel": "REAL_TEST",
+  "result": "PARTIAL",
+  "evidenceLabel": "REAL_TEST",
   "checks": [
-    {"check": "marketplace api health while stopped", "observed": "502", "expected": "non-200 (marketplace down)"},
-    {"check": "provider specialties (routed via api.test) while marketplace down", "observed": "200", "expected": "200"},
-    {"check": "provider care-types (routed via api.test) while marketplace down", "observed": "200", "expected": "200"},
-    {"check": "restored", "observed": "api health 200", "expected": "200"}
+    {
+      "check": "marketplace api health while stopped",
+      "observed": "502",
+      "expected": "non-200 (marketplace down)"
+    },
+    {
+      "check": "provider specialties (routed via api.test) while marketplace down",
+      "observed": "200",
+      "expected": "200"
+    },
+    {
+      "check": "provider care-types (routed via api.test) while marketplace down",
+      "observed": "200",
+      "expected": "200"
+    },
+    {
+      "check": "restored",
+      "observed": "api health 200",
+      "expected": "200"
+    }
   ],
-  "notExercised": ["provider sites (robots 403 FEATURE_DISABLED, flag off)", "CLINIC_LINK booking", "widget", "onboarding flow", "provider log 0 requests to marketplace", "attribution outbox queueing"],
-  "notes": "G06 business-level re-run after TEST build a30f23a8 (builtAt 10:41:23Z). Preflight READY. kx-test-platform-api-1 stopped via SSM; api.test specialties+care-types 200; admin.test health/ready 502; started; health 200."
+  "notExercised": [
+    "provider sites (robots 403 FEATURE_DISABLED, flag off)",
+    "CLINIC_LINK booking",
+    "widget",
+    "onboarding flow",
+    "provider log 0 requests to marketplace",
+    "attribution outbox queueing"
+  ],
+  "notes": "G06 business-level re-run after TEST build a30f23a8 (builtAt 10:41:23Z). Preflight READY. kx-test-platform-api-1 stopped via SSM; api.test specialties+care-types 200; admin.test health/ready 502; started; health 200. CAVEAT (queue-runner BLOCKER FYI 20261224T1050Z): the marketplace deploy of a30f23a8 failed at Release to kx-test host because pinned provider image 9e5c3739-provider-svc no longer exists in ECR; build-id shows a30f23a8, api health 200 but the API release is NOT applied (UNVERIFIED which platform version runs) - this drill was taken in that state."
 }
