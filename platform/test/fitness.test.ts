@@ -118,6 +118,7 @@ export const PUBLISHED_VENDORED_PACKAGES: Readonly<Record<string, { readonly ver
   "@kiorly/secure-sharing": { version: "0.1.0", sha256: "d8c9952e15e492865c99157872c7c0eabb8993a863f2d3f222018d9c9dc436ee", entries: ["", "/package.json"] },
   "@kiorly/signature": { version: "0.1.0", sha256: "0e873b6d7f846d0a1498d17a60359d07a2b61d114bd7894c452381c5accdf6a3", entries: ["", "/testing", "/package.json"] },
   "@kiorly/sync": { version: "0.1.0", sha256: "8af5ac0bfeca24e30d2ed9a0295916b70c0a3c93b2a99bb641cb3246336697ec", entries: ["", "/testing", "/package.json"] },
+  "@kiorly/adaptive-layout": { version: "0.1.0", sha256: "831fb242a7b8a7329c341131dd7d11d2997c2e35fe72c95d8dbaa3a71b9c52b7", entries: ["", "/breakpoints", "/window", "/grid", "/rtl", "/fold", "/layout", "/i18n", "/flag", "/package.json"] },
 };
 /** What the importing package.json pins and what the tarball at that path hashes to (undefined = not declared or not readable). */
 export interface ConsumerPin { readonly dep: string | undefined; readonly sha256: string | undefined }
