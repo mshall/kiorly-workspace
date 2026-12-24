@@ -65,8 +65,8 @@
    },
    "workspace-root": {
     "sha": "8026a8eb",
-    "ref": "origin/main",
-    "localHead": "7fb185a5"
+    "ref": "HEAD",
+    "localHead": "8026a8eb"
    }
   },
   "labels": [
