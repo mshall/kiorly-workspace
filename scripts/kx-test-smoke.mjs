@@ -2,7 +2,9 @@
 // Post-cutover kx-test smoke suite (workspace CLI, read-only: no writes, no flags changed, synthetic/public endpoints only).
 // Checks: build ids of every host that publishes one, health/ready, flags effective has no legacy keys, public site routes,
 // provider onboarding read over the public API, and a simulated payment intent on the mock PSP (UNVERIFIED until a synthetic flow exists).
-// Usage: node scripts/kx-test-smoke.mjs [--json] [--out smoke.json]
+// Usage: node scripts/kx-test-smoke.mjs [--json] [--out smoke.json] [--release-env <applied release.env>]
+// S0 (W189): with --release-env pointing at the APPLIED release.env, a recorded Marketplace hold (KX_MARKETPLACE_SCALE=0) turns the Marketplace-served rows into EXPECTED_DOWN
+// (they must NOT answer 200: a 200 is a FAIL, the hold is not in effect). Without the flag or without the key nothing is remapped and every failure stays a FAIL.
 // Exit 1 on any FAIL. UNVERIFIED / SKIP are reported with the missing prerequisite and do not fail.
 import { writeFileSync } from 'node:fs';
 
@@ -37,6 +39,31 @@ export function summarize(rows) {
   const s = { PASS: 0, FAIL: 0, UNVERIFIED: 0, SKIP: 0 };
   for (const r of rows) s[r.status] = (s[r.status] ?? 0) + 1;
   return s;
+}
+
+/** Hosts served by the Marketplace service (platform-api): the ones that must be down while the S0 hold is recorded. */
+export const MARKETPLACE_HOSTS = ['admin', 'app', 'api', 'book'];
+
+/** True only when the applied release.env records the hold (a line exactly KX_MARKETPLACE_SCALE=0). */
+export function holdRecorded(releaseEnvText) { return /^KX_MARKETPLACE_SCALE=0\s*$/m.test(String(releaseEnvText ?? '')); }
+
+/**
+ * S0 remap (pure). Only Marketplace-served rows change: FAIL -> EXPECTED_DOWN (the hold works), PASS -> FAIL (the Marketplace answers while held).
+ * 'flags effective' is Marketplace control plane: FAIL -> EXPECTED_DOWN, PASS -> UNVERIFIED (answered by something else or the hold is not in effect). All other rows are untouched.
+ */
+export function applyMarketplaceHold(rows) {
+  const mp = (r) => (r.check === 'health/ready' || r.check === 'build-id') && MARKETPLACE_HOSTS.includes(r.target);
+  return rows.map((r) => {
+    if (mp(r)) {
+      if (r.status === 'FAIL') return { ...r, status: 'EXPECTED_DOWN', detail: `${r.detail}; Marketplace held (S0), expected not to answer` };
+      if (r.status === 'PASS') return { ...r, status: 'FAIL', detail: `${r.detail}; answers while the Marketplace is held (S0): the hold is not in effect or this host is not Marketplace-served` };
+    }
+    if (r.check === 'flags effective') {
+      if (r.status === 'FAIL') return { ...r, status: 'EXPECTED_DOWN', detail: `${r.detail}; Marketplace held (S0)` };
+      if (r.status === 'PASS') return { ...r, status: 'UNVERIFIED', detail: `${r.detail}; answered while the Marketplace is held (S0): confirm which service serves it` };
+    }
+    return r;
+  });
 }
 
 export function hasFailures(rows) { return rows.some((r) => r.status === 'FAIL'); }
@@ -126,10 +153,17 @@ export function printTable(rows) {
 
 const isMain = process.argv[1] && import.meta.url === `file://${process.argv[1]}`;
 if (isMain) {
-  const rows = await run();
+  let rows = await run();
+  const re = process.argv.indexOf('--release-env');
+  if (re > 0) {
+    const { readFileSync } = await import('node:fs');
+    const file = process.argv[re + 1];
+    if (!file) { console.error('--release-env needs a file'); process.exit(2); }
+    if (holdRecorded(readFileSync(file, 'utf8'))) { rows = applyMarketplaceHold(rows); console.log('S0: the applied release.env records the Marketplace hold; Marketplace-served rows are checked as EXPECTED_DOWN'); }
+  }
   const summary = summarize(rows);
   if (process.argv.includes('--json')) console.log(JSON.stringify({ at: new Date().toISOString(), summary, rows }, null, 2));
-  else { printTable(rows); console.log(`\n${summary.PASS} pass, ${summary.FAIL} fail, ${summary.UNVERIFIED} unverified, ${summary.SKIP} skip`); }
+  else { printTable(rows); console.log(`\n${summary.PASS} pass, ${summary.FAIL} fail, ${summary.UNVERIFIED} unverified, ${summary.SKIP} skip, ${summary.EXPECTED_DOWN ?? 0} expected down`); }
   const out = process.argv.indexOf('--out');
   if (out > 0 && process.argv[out + 1]) writeFileSync(process.argv[out + 1], JSON.stringify({ at: new Date().toISOString(), summary, rows }, null, 2) + '\n');
   process.exitCode = hasFailures(rows) ? 1 : 0;
