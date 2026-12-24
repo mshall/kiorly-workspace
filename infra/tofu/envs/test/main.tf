@@ -42,4 +42,7 @@ module "stack" {
   clinic_distribution_id      = local.on_aws ? var.clinic_distribution_id : ""
   admin_alias_redirect        = var.admin_alias_redirect
   api_host_aliases            = var.api_host_aliases
+
+  restore_reader_enabled        = var.restore_reader_enabled
+  restore_reader_principal_arns = var.restore_reader_principal_arns
 }

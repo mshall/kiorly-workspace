@@ -7,3 +7,7 @@ output "data_volume_id" { value = var.mode == "host" ? aws_ebs_volume.data[0].id
 output "master_secret_arn" {
   value = var.mode == "managed" ? aws_db_instance.this[0].master_user_secret[0].secret_arn : null
 }
+output "restore_reader_role_arn" {
+  value       = local.restore_reader_enabled ? aws_iam_role.restore_reader[0].arn : null
+  description = "Read-only backup restore role (null unless restore_reader_enabled)."
+}
