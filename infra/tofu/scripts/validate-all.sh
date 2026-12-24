@@ -12,5 +12,6 @@ for d in $dirs; do
   out=$( (cd "$d" && tofu init -backend=false -input=false >/dev/null 2>&1 && tofu validate -no-color 2>&1) ) && echo "ok    $d" || { echo "FAIL  $d"; echo "$out" | sed 's/^/      /'; fail=1; }
 done
 (cd envs/prod-huawei-split && tofu init -backend=false -input=false >/dev/null 2>&1 && tofu test -no-color >/dev/null 2>&1) && echo "ok    envs/prod-huawei-split (mock-provider plan test)" || { echo "FAIL  envs/prod-huawei-split tofu test"; fail=1; }
+(cd modules/database/aws && tofu init -backend=false -input=false >/dev/null 2>&1 && tofu test -no-color >/dev/null 2>&1) && echo "ok    modules/database/aws (restore role policy tests, mock provider)" || { echo "FAIL  modules/database/aws tofu test"; fail=1; }
 bash deploy/scripts/test-otp-guard.sh >/dev/null && echo "ok    deploy/compose/kx-guard-otp.sh" || { echo "FAIL  deploy/compose/kx-guard-otp.sh (run deploy/scripts/test-otp-guard.sh)"; fail=1; }
 exit $fail

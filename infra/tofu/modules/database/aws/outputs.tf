@@ -9,5 +9,5 @@ output "master_secret_arn" {
 }
 output "restore_reader_role_arn" {
   value       = local.restore_reader_enabled ? aws_iam_role.restore_reader[0].arn : null
-  description = "Read-only backup restore role (null when restore_reader_principal_arns is empty)."
+  description = "Read-only backup restore role (null unless restore_reader_enabled)."
 }

@@ -67,13 +67,17 @@ variable "engine_version" {
   type    = string
   default = "16"
 }
+variable "restore_reader_enabled" {
+  type        = bool
+  default     = false
+  description = "Create the optional read-only backup restore role (D-AF design, TEST only). Default false: nothing is created. Needs exactly one principal in restore_reader_principal_arns."
+}
 variable "restore_reader_principal_arns" {
   type        = list(string)
   default     = []
-  description = "IAM principals (users or roles, full ARNs) allowed to assume the read-only backup restore role. Empty = the role is not created. The host role never gets read access to the dumps."
-}
-variable "restore_reader_require_mfa" {
-  type        = bool
-  default     = true
-  description = "Require aws:MultiFactorAuthPresent on the restore role session. Set false only for a principal that cannot carry MFA (for example a CI OIDC role) and say why in the PR."
+  description = "The ONE IAM principal (full ARN) allowed to assume the restore role, with fresh MFA. Empty by default and never committed: pass at plan time (-var) or leave it empty when the founder creates the role by CLI."
+  validation {
+    condition     = length(var.restore_reader_principal_arns) <= 1 && alltrue([for a in var.restore_reader_principal_arns : can(regex("^arn:aws:iam::[0-9]{12}:(user|role)/.+$", a))])
+    error_message = "At most one principal, as a full IAM user or role ARN."
+  }
 }
