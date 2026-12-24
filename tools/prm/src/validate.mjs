@@ -99,7 +99,11 @@ export function validateManifest(prm, files = new Set()) {
     if (!Number.isInteger(d.port) || d.port < 1024 || d.port > 65535) err("port", "deploy.port", "integer 1024..65535");
     if (typeof d.healthPath !== "string" || !d.healthPath.startsWith("/")) err("health", "deploy.healthPath", 'must start with "/"');
     if (!isObj(d.route) || typeof d.route.host !== "string" || !d.route.host) err("route", "deploy.route.host", "required");
-    if (!isObj(d.db) || d.db.name !== idSnake || typeof d.db.appRole !== "string" || !APP_ROLE_RE.test(d.db.appRole)) err("db", "deploy.db", `name must be "${idSnake}" and appRole like "<abbr>_app"`);
+    // Optional `deploy.stateless` (PRM v1.2, additive minor): a product that keeps no database of its own sets `stateless: true`, and `deploy.db` becomes optional
+    // (still fully checked when present). Absent or false = unchanged: `deploy.db` is required.
+    if (d.stateless !== undefined && typeof d.stateless !== "boolean") err("stateless", "deploy.stateless", "must be a boolean");
+    const stateless = d.stateless === true;
+    if (!(stateless && d.db === undefined) && (!isObj(d.db) || d.db.name !== idSnake || typeof d.db.appRole !== "string" || !APP_ROLE_RE.test(d.db.appRole))) err("db", "deploy.db", `name must be "${idSnake}" and appRole like "<abbr>_app"${stateless ? "" : '; required unless deploy.stateless is true'}`);
     if (typeof d.memLimit !== "string" || !/^\d+[mg]$/.test(d.memLimit)) err("memLimit", "deploy.memLimit", 'like "256m"');
     if (!Array.isArray(d.images) || d.images.length === 0) err("images", "deploy.images", "at least one image");
     if (!isObj(d.rollback) || !d.rollback.previousTagsFrom) err("rollback", "deploy.rollback.previousTagsFrom", "required");

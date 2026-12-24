@@ -1,6 +1,6 @@
 {
   "name": "@kiorly/prm-validate",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Product Registration Manifest (PRM v1) validator",
