@@ -54,7 +54,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Checkout workspace deploy scripts
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: mshall/kiorly-workspace
           ref: ${{ inputs.workspace_ref }}
