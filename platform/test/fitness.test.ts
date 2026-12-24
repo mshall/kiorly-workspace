@@ -105,9 +105,10 @@ export function isPublishedUiComponentsEntry(spec: string): boolean {
  *  here, which is the package's own `vendor/*.tgz.sha256` in mshall/kiorly-business-mobile (source `packages/<name>`, built by its `pack:vendor`).
  *  A different version or hash needs a new reviewed entry here: it never passes silently. Copied source, relative paths into another product and
  *  unpinned or tampered tarballs keep failing. */
-export const PUBLISHED_VENDORED_PACKAGES: Readonly<Record<string, { readonly version: string; readonly sha256: string; readonly entries: readonly string[] }>> = {
+export const PUBLISHED_VENDORED_PACKAGES: Readonly<Record<string, { readonly version: string; readonly sha256: string; readonly entries: readonly string[]; readonly alsoPinned?: readonly { readonly version: string; readonly sha256: string }[] }>> = {
   "@kiorly/deep-links": { version: "0.1.0", sha256: "590a527889b1b97a455effc8676a5c342b77d6cd05235af2a0e5548f9de31094", entries: ["", "/presets", "/package.json"] },
-  "@kiorly/barcode": { version: "0.2.0", sha256: "2c3f4a1291d7d99117e8bcd8e57cdc6886271c3ffc3a11959a3bf05248e1d6c2", entries: ["", "/gs1", "/classify", "/router", "/scan", "/qr", "/i18n", "/flag", "/package.json"] },
+  // 0.2.1 (W394) fixes the native Node ESM entries; 0.2.0 stays listed in `alsoPinned` only while consumers have not bumped yet (remove it after the last bump).
+  "@kiorly/barcode": { version: "0.2.1", sha256: "bb814638d8ec4c21f67948b1549d37dc72894c419ad4b8a5205ea39f1bf22ed6", alsoPinned: [{ version: "0.2.0", sha256: "2c3f4a1291d7d99117e8bcd8e57cdc6886271c3ffc3a11959a3bf05248e1d6c2" }], entries: ["", "/gs1", "/classify", "/router", "/scan", "/qr", "/i18n", "/flag", "/package.json"] },
   "@kiorly/biometrics": { version: "0.1.0", sha256: "aee6ad0b714d1aef143f0a5e62d6e6c3c9c123ea55d4fee03aef0bf8bfebef5f", entries: ["", "/lock", "/step-up", "/expo", "/strings", "/testing", "/package.json"] },
   "@kiorly/document-capture": { version: "0.2.0", sha256: "c3281abcb6563dec9641147bc3e4511e78fc912827831cf3251e340a3d2543a6", entries: ["", "/runtime", "/session", "/upload", "/web", "/react", "/package.json"] },
   "@kiorly/network-adaptation": { version: "0.1.0", sha256: "5a56f5c4df1893af912fa373ee004df25631c924098142fe9167f871a56e9f6f", entries: ["", "/classify", "/backoff", "/budgets", "/ports", "/controller", "/strings", "/flag", "/package.json"] },
@@ -123,11 +124,13 @@ export interface ConsumerPin { readonly dep: string | undefined; readonly sha256
 export function isPublishedVendoredImport(spec: string, pin: ConsumerPin): boolean {
   const m = /^(@kiorly\/[a-z][a-z0-9-]*)(\/[^?#]*)?$/.exec(spec);
   if (!m || !Object.hasOwn(PUBLISHED_VENDORED_PACKAGES, m[1] as string)) return false;
-  const p = PUBLISHED_VENDORED_PACKAGES[m[1] as string] as { version: string; sha256: string; entries: readonly string[] };
+  const p = PUBLISHED_VENDORED_PACKAGES[m[1] as string] as { version: string; sha256: string; entries: readonly string[]; alsoPinned?: readonly { version: string; sha256: string }[] };
   if (!p.entries.includes(m[2] ?? "")) return false;
   const slug = (m[1] as string).split("/")[1] as string;
-  const dep = `kiorly-${slug}-${p.version}.tgz`;
-  return typeof pin.dep === "string" && pin.dep.replace(/^file:(?:\.\.\/)*vendor\//, "") === dep && pin.dep.startsWith("file:") && pin.sha256 === p.sha256;
+  return [{ version: p.version, sha256: p.sha256 }, ...(p.alsoPinned ?? [])].some((v) => {
+    const dep = `kiorly-${slug}-${v.version}.tgz`;
+    return typeof pin.dep === "string" && pin.dep.replace(/^file:(?:\.\.\/)*vendor\//, "") === dep && pin.dep.startsWith("file:") && pin.sha256 === v.sha256;
+  });
 }
 /** Reads the pin from the nearest package.json above `file` (inside `repoRoot`) that declares `name`, and hashes the tarball it points to (never outside the repository). */
 export function consumerPin(name: string, file: string, repoRoot: string): ConsumerPin {
@@ -246,6 +249,13 @@ test("R2 rule itself: published vendored KUXF packages need an exact entry, an e
   }
   // one package's hash never vouches for another
   assert.equal(isPublishedVendoredImport("@kiorly/barcode", { dep: "file:vendor/kiorly-barcode-0.2.0.tgz", sha256: DL.sha256 }), false);
+  // barcode: the current 0.2.1 and the transition 0.2.0 pass only with their own exact tarball hash; a mixed pair or another hash fails
+  const BC = PUBLISHED_VENDORED_PACKAGES["@kiorly/barcode"] as { version: string; sha256: string; alsoPinned: readonly { version: string; sha256: string }[] };
+  assert.equal(BC.version, "0.2.1");
+  assert.equal(isPublishedVendoredImport("@kiorly/barcode/qr", { dep: "file:../../vendor/kiorly-barcode-0.2.1.tgz", sha256: BC.sha256 }), true);
+  assert.equal(isPublishedVendoredImport("@kiorly/barcode/qr", { dep: "file:vendor/kiorly-barcode-0.2.0.tgz", sha256: BC.alsoPinned[0]!.sha256 }), true);
+  assert.equal(isPublishedVendoredImport("@kiorly/barcode/qr", { dep: "file:vendor/kiorly-barcode-0.2.1.tgz", sha256: BC.alsoPinned[0]!.sha256 }), false);
+  assert.equal(isPublishedVendoredImport("@kiorly/barcode/qr", { dep: "file:vendor/kiorly-barcode-0.2.0.tgz", sha256: BC.sha256 }), false);
   // a relative path into another product's source is still caught by the relative-import rule above
   assert.equal(isPublishedVendoredImport("../../kiorly-business-mobile/packages/deep-links/src/index.ts", ok), false);
 });
