@@ -59,9 +59,9 @@
     "localHead": "4e35fae7"
    },
    "kiorex-contracts": {
-    "sha": "23d9d5dd",
+    "sha": "b33ab097",
     "ref": "HEAD",
-    "localHead": "23d9d5dd"
+    "localHead": "b33ab097"
    },
    "workspace-root": {
     "sha": "8026a8eb",
@@ -86,19 +86,19 @@
  },
  "contracts": {
   "path": "kiorex-contracts",
-  "version": "2.1.0",
+  "version": "2.3.0",
   "git": {
-   "head": "23d9d5dd6dfd35356d942bdc4086f64e82f4812f",
-   "short": "23d9d5dd",
+   "head": "b33ab097f4d69c99b039680403d7b91234733402",
+   "short": "b33ab097",
    "branch": "HEAD",
-   "localHead": "23d9d5dd",
+   "localHead": "b33ab097",
    "source": "remote-tip snapshot (git archive)"
   },
-  "indexCount": 226,
+  "indexCount": 227,
   "byStatus": {
    "emitted": 19,
    "kiorly-extra": 4,
-   "v2-draft": 203
+   "v2-draft": 204
   },
   "byProducer": {
    "kiorly-clinic": 91,
@@ -110,7 +110,8 @@
    "kiorly-radiology": 15,
    "kiorly-dental": 16,
    "kiorly-products": 1,
-   "kiorly-platform": 8
+   "kiorly-platform": 8,
+   "kiorly-provider": 1
   },
   "aliases": {
    "APPOINTMENT_RESCHEDULED": "RESCHEDULED",
@@ -8245,6 +8246,34 @@
     "E49",
     "E50"
    ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "analytics.event.recorded.v1",
+   "aliases": [],
+   "ownerEngine": "E49",
+   "registryProducer": "kiorly-provider",
+   "contractStatus": "v2-draft",
+   "aggregateType": "AnalyticsEvent",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorly.com/events/analytics.event.recorded.v1.schema.json",
+    "title": "analytics.event.recorded.v1",
+    "propertyCount": 12,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
    "compatibility": "additive-only policy (contracts CHANGELOG)",
    "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
    "wireLive": false,

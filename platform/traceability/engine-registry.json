@@ -59,9 +59,9 @@
     "localHead": "4e35fae7"
    },
    "kiorex-contracts": {
-    "sha": "23d9d5dd",
+    "sha": "b33ab097",
     "ref": "HEAD",
-    "localHead": "23d9d5dd"
+    "localHead": "b33ab097"
    },
    "workspace-root": {
     "sha": "8026a8eb",
@@ -5715,9 +5715,16 @@
     "package": "@kiorex/engines",
     "sourceVersion": "1.0.0"
    },
-   "eventsOwned": [],
-   "eventsEmitsEvidence": [],
-   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "eventsOwned": [
+    "analytics.event.recorded.v1"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "analytics.event.recorded.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    }
+   ],
+   "eventNote": null,
    "intendedFlows": [],
    "evidence": {
     "inventoryNote": "Per-product.",

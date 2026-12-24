@@ -4,6 +4,7 @@
   "registeredWithoutEmissionSite": [
     "growth.slug.upserted.v1",
     "growth.slug.removed.v1",
+    "analytics.event.recorded.v1",
     "CommunicationRequested",
     "DigitalCertificateExpiring",
     "DigitalCertificateRevoked",

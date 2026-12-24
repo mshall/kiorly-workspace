@@ -59,9 +59,9 @@
     "localHead": "4e35fae7"
    },
    "kiorex-contracts": {
-    "sha": "23d9d5dd",
+    "sha": "b33ab097",
     "ref": "HEAD",
-    "localHead": "23d9d5dd"
+    "localHead": "b33ab097"
    },
    "workspace-root": {
     "sha": "8026a8eb",
@@ -84,7 +84,7 @@
   ],
   "note": "Static analysis of source at the listed commits. No test, deployment or runtime was exercised by this audit unless a field says so; every unlisted claim is UNVERIFIED."
  },
- "count": 226,
+ "count": 227,
  "route": {
   "source": "kiorex-platform apps/api/src/webhooks/webhooks.service.ts route()",
   "handledCases": 57,
@@ -6434,6 +6434,24 @@
    "disposition": {
     "class": "CONTRACT_ONLY",
     "rationale": "contracts 2.1.0 (growth.slug-projection.v1): defined and validated; never emitted (the owner does not delete slugs while the entity exists)."
+   }
+  },
+  {
+   "eventType": "analytics.event.recorded.v1",
+   "aliases": [],
+   "ownerEngine": "E49",
+   "registryProducer": "kiorly-provider",
+   "contractStatus": "v2-draft",
+   "aggregateType": "AnalyticsEvent",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.3.0 (analytics.event.v1, provider handle-reads wave 3): defined and validated; the Provider does not emit it yet (catalog.service still writes the Marketplace table through the owned-access handle) and the Marketplace does not consume it yet. Remove the R5 baseline entry when emission merges."
    }
   }
  ]
