@@ -47,7 +47,8 @@ for (const consumerKey of CONSUMERS) {
   const lockEntries = locks.flatMap((f) => Object.entries(JSON.parse(readFileSync(join(dir, f), "utf8")).packages ?? {}).map(([k, v]) => ({ k, v })));
   const source = files.filter((f) => /\.(ts|tsx|mts|js|mjs|jsx)$/.test(f) && !/(^|\/)(test|tests|__tests__|e2e|dist|vendor|node_modules)\/|\.(test|spec|e2e)\./.test(f));
   const text = source.map((f) => [f, existsSync(join(dir, f)) ? readFileSync(join(dir, f), "utf8") : ""]);
-  for (const manifest of files.filter((f) => /(^|\/)package\.json$/.test(f) && !f.includes("node_modules"))) {
+  for (const manifest of files.filter((f) => /(^|\/)package\.json$/.test(f) && !f.includes("node_modules") && !/(^|\/)(fixtures?|__fixtures__)\//.test(f))) {
+    // A package.json under a fixtures directory is test data (for example a negative guard fixture), not a consumer manifest: its tarball is never shipped.
     const pkg = JSON.parse(readFileSync(join(dir, manifest), "utf8"));
     for (const [kind, deps] of [["dependency", pkg.dependencies], ["devDependency", pkg.devDependencies]]) {
       for (const [name, spec] of Object.entries(deps ?? {})) {
