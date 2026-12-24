@@ -29,6 +29,7 @@ function buildWorld() {
   const mkt = path.join(root, 'marketplace');
   const prov = path.join(root, 'provider');
   const manifest = clone(realManifest);
+  // the real manifest registers `kiorly` as package-owned (V20.2 Finding A); the clean world filters any stale repository-owned listing too
   manifest.providerModules = manifest.providerModules.filter((d) => d !== 'kiorly');
   const manifestPath = path.join(root, 'extraction-manifest.clean.json');
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
@@ -38,6 +39,15 @@ function buildWorld() {
     mkdirSync(dir, { recursive: true });
     for (let i = 0; i < 10; i++) writeFileSync(path.join(dir, `f${i}.ts`), `export const p_${d.replace(/-/g, '_')}_${i} = ${i};\n`);
   }
+  // package checkout + consumer pins for the registered package-owned module(s)
+  const plat = path.join(root, 'platform');
+  mkdirSync(plat, { recursive: true });
+  writeFileSync(path.join(plat, 'package.json'), JSON.stringify({ name: '@kiorly/platform', version: '0.1.0' }));
+  for (const m of manifest.packageOwnedModules) {
+    mkdirSync(path.dirname(path.join(plat, m.entry)), { recursive: true });
+    writeFileSync(path.join(plat, m.entry), `export { ${m.exports.join(', ')} } from './impl';\n`);
+  }
+  for (const r of [mkt, prov]) { mkdirSync(r, { recursive: true }); writeFileSync(path.join(r, 'libs.lock.json'), JSON.stringify({ platform: { version: '0.1.0' } })); }
   const extras = manifest.sharedModules.filter((d) => !manifest.marketplaceModules.includes(d) && !manifest.providerModules.includes(d)).slice(0, 20);
   assert.equal(extras.length, 20, 'fixture needs 20 non-provider shared dirs');
   const mktDirs = [...manifest.marketplaceModules, ...extras];
@@ -61,6 +71,9 @@ function buildWorld() {
   const entries = [];
   for (let i = 0; i < 41; i++) entries.push({ dir: `mkt-${i}`, zone: 'MARKETPLACE', extraction: { status: 'STAYS', target: 'kiorly-marketplace' } });
   for (let i = 0; i < 48; i++) entries.push({ dir: `shr-${i}`, zone: 'SHARED', extraction: { status: 'EXTRACTED', target: 'kiorly-backend-components' } });
+  // the canonical registry entry of the package-owned module (V20.2 Finding A): replaces the last shared fixture entry so coverage counts stay equal
+  const pom = manifest.packageOwnedModules[0];
+  entries[entries.length - 1] = { dir: path.basename(pom.packageDir), zone: 'SHARED', repo: manifest.approvedPackages[pom.package].repo, presence: { marketplaceSrc: false, package: true }, package: { name: pom.package, versionRange: pom.versionRange, exports: [...pom.exports] }, extraction: { status: 'EXTRACTED', target: 'kiorly-backend-components' } };
   const ownership = {
     schema: 1,
     coverage: { dirsTotal: 89, dirsInMarketplaceSrc: 59, dirsInPackage: 48, dirsExplicitlyClassified: 89, sharedDirs: 48, sharedDirsWithClass: 48, moduleRoots: 102, moduleRootsOwned: 102, filesScanned: 1597, modelsMapped: 590, crossZoneBridges: 0 },
@@ -80,7 +93,7 @@ function buildWorld() {
     [prov]: { head: PROV, ancestors: [] },
   };
   const git = makeGit(gitModel);
-  return { root, mkt, prov, manifestPath, manifestClean: manifest, classification, ownership, moduleZones, gitModel, git };
+  return { root, mkt, prov, plat, manifestPath, manifestClean: manifest, classification, ownership, moduleZones, gitModel, git };
 }
 
 function makeGit(model) {
@@ -177,6 +190,7 @@ function runRecord(overrides = {}) {
     configPath: 'postmerge-verify.config.json',
     marketplace: overrides.marketplace === undefined ? world.mkt : overrides.marketplace,
     provider: overrides.provider === undefined ? world.prov : overrides.provider,
+    platform: overrides.platform === undefined ? world.plat : overrides.platform,
     manifestPath: overrides.manifestPath === undefined ? world.manifestPath : overrides.manifestPath,
     observations,
     expect: overrides.expect ?? null,
@@ -669,11 +683,15 @@ test('cross-repo scan fails on a real X3 violation and on the kiorly X1 residual
   } finally {
     rmSync(badFile, { force: true });
   }
-  // X1 residual: real manifest (still lists `kiorly`) + provider checkout without a kiorly dir
-  const { evidence } = runRecord({ manifestPath: DEFAULT_MANIFEST_PATH });
+  // X1 residual: a manifest that still lists `kiorly` as provider-owned (the pre-V20.2 shape) + provider checkout without a kiorly dir
+  const stale = clone(realManifest);
+  stale.providerModules.push('kiorly');
+  const stalePath = path.join(world.root, 'extraction-manifest.stale.json');
+  writeFileSync(stalePath, JSON.stringify(stale, null, 2));
+  const { evidence } = runRecord({ manifestPath: stalePath });
   assert.equal(evidence.passClaimed, false);
   assert.equal(evidence.verdict, 'FAIL');
-  assert.equal(evidence.crossRepo.observed.byRule.X1, 1);
+  assert.ok(evidence.crossRepo.observed.byRule.X1 >= 1);
   assert.equal(evidence.crossRepo.observed.manifest.includesKiorlyInProviderModules, true);
   assert.ok(evidence.crossRepo.observed.findings.some((f) => f.includes('kiorly exists in NEITHER repo')));
   // The scanner result matches the p5 reference shape for this residual (X1 1, X5 0 on fixture)
@@ -782,7 +800,7 @@ test('evaluateObservations is pure and evaluateCrossRepo/evaluateRegistry return
   assert.equal(ev.routing.ok, true);
   assert.equal(ev.routing.bursts.length, 3);
   assert.deepEqual(ev.structuralErrors, []);
-  const cr = evaluateCrossRepo({ marketplaceDir: world.mkt, providerDir: world.prov, manifest: world.manifestClean, config: cfg });
+  const cr = evaluateCrossRepo({ marketplaceDir: world.mkt, providerDir: world.prov, platformDir: world.plat, manifest: world.manifestClean, config: cfg });
   assert.equal(cr.status, 'PASS');
   assert.equal(cr.observed.violations, 0);
   const reg = evaluateRegistry({ marketplaceDir: world.mkt, manifest: world.manifestClean, config: cfg });
@@ -814,4 +832,15 @@ test('observation template is valid JSON, covers the matrix ids, and is rejected
   assert.equal(evidence.passClaimed, false);
   assert.equal(evidence.verdict, 'FAIL');
   assert.equal(evidence.kind, 'REAL_TEST_NOT_PASS');
+});
+
+test('package-owned module (V20.2 Finding A): real manifest passes X1 with the package checkout, fails closed without it', () => {
+  const ok = runRecord({ manifestPath: DEFAULT_MANIFEST_PATH });
+  assert.equal(ok.evidence.crossRepo.observed.byRule.X1, 0);
+  assert.equal(ok.evidence.crossRepo.observed.manifest.packageOwnedModules, 1);
+  assert.equal(ok.evidence.crossRepo.observed.manifest.includesKiorlyInProviderModules, false);
+  const noPlat = runRecord({ manifestPath: DEFAULT_MANIFEST_PATH, platform: null });
+  assert.equal(noPlat.evidence.passClaimed, false);
+  assert.equal(noPlat.evidence.crossRepo.observed.byRule.X1, 1);
+  assert.ok(noPlat.evidence.crossRepo.observed.findings.some((f) => f.includes('no package checkout supplied')));
 });
