@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync, spawnSync } from "node:child_process";
-import { loadRegistry, validateRegistry, validateManifest, checkAdditiveOnly } from "../src/validate.mjs";
+import { loadRegistry, validateRegistry, validateManifest, checkAdditiveOnly, addedProductIds, checkNewProducts } from "../src/validate.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const FIX = join(here, "..", "fixtures", "registry");
@@ -42,6 +42,8 @@ const mutations = {
   "secret-named key with literal": [(m) => { m.auth.clientSecret = "hunter2hunter2"; }, "secret"],
   "secret-shaped value": [(m) => { m.owner = "AKIAABCDEFGHIJKLMNOP"; }, "secret"],
   "retired brand word": [(m) => { m.owner = ["kio", "rex"].join("") + "-team"; }, "naming"],
+  "observability alerts file absent": [(m) => { m.observability.alerts = "ops/gone.yml"; }, "file-missing"],
+  "observability slos outside ops/": [(m) => { m.observability.slos = "events/kiorly-synth-ping.schema.json"; }, "file-missing"],
   "consumers on SCAFFOLD": [(m) => { m.consumers = { clinic: { entitlement: "kiorly-synth.access" } }; }, "status-gating"],
 };
 for (const [name, [mut, rule]] of Object.entries(mutations)) {
@@ -132,5 +134,48 @@ test("CLI --base reads a real git diff (add passes, modify fails)", () => {
     assert.equal(run().status, 0, run().stderr);
     writeFileSync(join(d, "README.md"), "changed"); git("commit", "-qam", "edit existing");
     const bad = run(); assert.equal(bad.status, 1); assert.match(bad.stderr, /outside registry|only added|additive-only/);
+  } finally { rmSync(d, { recursive: true, force: true }); }
+});
+
+test("G-10: duplicate message names both products and who must change", () => {
+  const e = validateRegistry(twoProducts((m) => { m.deploy.port = 4999; })).find((x) => x.rule === "unique");
+  assert.match(e.message, /claimed by both kiorly-other and kiorly-synth|claimed by both kiorly-synth and kiorly-other/);
+  assert.match(e.message, /added in this change/);
+});
+
+test("G-09: files added into an existing product folder fail the new-product gate", () => {
+  const lines = ["A\tregistry/products/kiorly-synth/extra.json"];
+  assert.deepEqual(addedProductIds(lines), ["kiorly-synth"]);
+  assert.equal(checkNewProducts(addedProductIds(lines), () => true).length, 1);
+  assert.deepEqual(checkNewProducts(addedProductIds(lines), () => false), []);
+});
+
+test("G-09 CLI: empty or missing registry exits 2 unless --allow-empty", () => {
+  const d = mkdtempSync(join(tmpdir(), "prm-empty-"));
+  try {
+    const miss = spawnSync("node", [BIN, "--registry", join(d, "nope")], { encoding: "utf8" });
+    assert.equal(miss.status, 2); assert.match(miss.stderr, /no products found/);
+    assert.equal(spawnSync("node", [BIN, "--registry", join(d, "nope"), "--allow-empty"], { encoding: "utf8" }).status, 0);
+  } finally { rmSync(d, { recursive: true, force: true }); }
+});
+
+test("G-09 CLI: --base outside git or with an unknown ref gives a clean message, exit 2", () => {
+  const d = mkdtempSync(join(tmpdir(), "prm-nogit-"));
+  try {
+    const r = spawnSync("node", [BIN, "--registry", FIX, "--base", "origin/main"], { encoding: "utf8", cwd: d, env: { ...process.env, GIT_CEILING_DIRECTORIES: d } });
+    assert.equal(r.status, 2); assert.match(r.stderr, /cannot read the git diff/); assert.doesNotMatch(r.stderr, /at .*node:internal/);
+  } finally { rmSync(d, { recursive: true, force: true }); }
+});
+
+test("G-09 CLI --base: adding a file into an existing product folder fails", () => {
+  const d = mkdtempSync(join(tmpdir(), "prm-git2-"));
+  const git = (...a) => execFileSync("git", ["-C", d, "-c", "user.email=t@t.invalid", "-c", "user.name=t", ...a], { encoding: "utf8" });
+  try {
+    git("init", "-q", "-b", "main"); mkdirSync(join(d, "registry"), { recursive: true });
+    cpSync(FIX, join(d, "registry"), { recursive: true }); git("add", "."); git("commit", "-qm", "base with product");
+    git("checkout", "-qb", "feat"); mkdirSync(join(d, "registry/products/kiorly-synth/templates"), { recursive: true });
+    writeFileSync(join(d, "registry/products/kiorly-synth/templates/extra.json"), "{}"); git("add", "."); git("commit", "-qm", "extra");
+    const r = spawnSync("node", [BIN, "--registry", join(d, "registry"), "--base", "main"], { encoding: "utf8", cwd: d });
+    assert.equal(r.status, 1); assert.match(r.stderr, /already exists at the base/);
   } finally { rmSync(d, { recursive: true, force: true }); }
 });

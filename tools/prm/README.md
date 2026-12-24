@@ -7,6 +7,9 @@ Zero dependencies (Node 20+). The rules are hand-coded in `src/validate.mjs`; th
 node tools/prm/bin/prm-validate.mjs --registry registry [--changed name-status.txt | --base origin/main]
 npm test --prefix tools/prm        # or: node --test tools/prm/test/*.test.mjs
 ```
-Checks: manifest rules (id prefix, flags default off, db/route/port/comms/auth shape, referenced files exist, no secret-shaped values, naming gate, status gating of consumers), registry-wide uniqueness, and the additive-only gate (PR diff may only ADD files under `registry/products/<one new id>/`).
+From the workspace root: `npm run prm:validate` (registry in `registry/`; add `-- --base origin/main` for the PR diff gate) and `npm run prm:test`. No `npm install` is needed for these scripts.
+Exit codes: 0 OK, 1 rule failures, 2 usage or environment problem (no products found unless `--allow-empty`, git diff unreadable).
+Where things live: validator `tools/prm/src/validate.mjs`, CLI `tools/prm/bin/prm-validate.mjs`, disposable fixture `tools/prm/fixtures/`, per-product manifests `registry/products/<id>/prm.json` (the folder is created by the registry-home PR, AH-G1 G-03), repo skeleton `_templates/kiorly-repo-template/`. Use `git -C <checkout> fetch origin` and a worktree under `_worktrees/kiorly-workspace/<agent>-<task>` instead of the main checkout.
+Checks: manifest rules (id prefix, flags default off, db/route/port/comms/auth shape, referenced files (events, templates, `ops/*.yml`) exist, no secret-shaped values, naming gate, status gating of consumers), registry-wide uniqueness, and the additive-only gate (PR diff may only ADD files under `registry/products/<one new id>/`, and that folder must not exist at the base).
 Not included yet: generator determinism, compose/caddy/tofu dry runs, KVF conformance suite (they need the generators and the framework package, migrations M1 to M3).
 Fixtures: `fixtures/registry/products/kiorly-synth` is a disposable synthetic product, no real product, no real data.
