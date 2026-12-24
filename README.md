@@ -327,6 +327,17 @@ Nothing is deployed; each repo carries `infra/tofu/` for staging and prod. See K
 
 Reading order for a build agent: KX-22, KX-01, KX-08, KX-09, KX-21, KX-10, the product PRD (KX-03 Kiorly, KX-04 Account, KX-05 Clinic, KX-06 Pharmacy, KX-07 Lab, KX-23 Nurse), KX-16, KX-17/18.
 
+## Where things live for a new product (AH-G1)
+
+| What | Where |
+|---|---|
+| Product manifests (data only) | `registry/products/<id>/prm.json`, see `registry/README.md` |
+| Manifest validator | `tools/prm`; run `npm run prm:validate` and `npm run prm:test` from this root |
+| New repo template and bootstrap | `_templates/kiorly-repo-template/` and `_templates/NEW_REPO_CHECKLIST.md` |
+| Fast CI library and mandatory baseline | `.github/actions/**`, `ci-template/BASELINE.md` |
+| Step-by-step guide and ranked gaps | Clinic `_docs/architecture-hardening/AH-G1_NEW_PRODUCT_ONBOARDING_GUIDE_2026-12-24.md` |
+| Worktrees (never inside a repo) | `_worktrees/<repo>/<agent>-<task>`, branch `<agent>/<task>` |
+
 ## Contributing
 
 Work in the repo that owns the change; keep contracts first (change `kiorex-contracts` before producers and consumers, bump the version, then re-pin). Use branches and Conventional Commits with requirement IDs. Do not push `clinics-management` `kiorex` without founder approval, do not deploy, and do not add tax-authority integrations. Update `_docs/FOUNDER_DECISIONS.md` and the repo's `NEEDS_HUMAN` file instead of inventing prices, legal text or gate evidence.
