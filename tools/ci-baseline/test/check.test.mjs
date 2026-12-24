@@ -122,6 +122,12 @@ test('exemptions: valid one turns FAIL into EXEMPT; invalid ones are errors and 
   assert.match(st(stale, 'CB-06').detail, /stale exemption/);
 });
 
+test('trailing comments on timeout-minutes and if are not part of the value (false FAIL fixed)', () => {
+  const r = run((f) => ci(f, (t) => t.replace('timeout-minutes: 20', 'timeout-minutes: 20   # P95 about 7 min')));
+  assert.equal(st(r, 'CB-15').status, 'PASS');
+  assert.equal(st(run((f) => ci(f, (t) => t.replace('timeout-minutes: 20', 'timeout-minutes: 90   # too long'))), 'CB-15').status, 'FAIL');
+});
+
 test('parser: block needs, flow needs, inline concurrency, flow-style on', () => {
   const w = parseWorkflow('a.yml', 'name: x\non: [push, pull_request]\nconcurrency: ci-${{ github.ref }}\njobs:\n  a:\n    runs-on: u\n    needs:\n      - b\n      - c\n  b:\n    needs: [c]\n    uses: o/r/.github/workflows/w.yml@v1\n');
   assert.deepEqual(w.jobs.a.needs, ['b', 'c']); assert.deepEqual(w.jobs.b.needs, ['c']); assert.ok(w.trig('push') && w.trig('pull_request') && w.isCI);

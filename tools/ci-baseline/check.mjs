@@ -31,7 +31,7 @@ export function parseWorkflow(file, raw) {
   const jobInfo = {};
   for (const [id, ls] of Object.entries(jobs)) {
     const body = ls.join('\n');
-    const prop = (k) => new RegExp(`^ {4}${k}:[ \\t]*(.*)$`, 'm').exec(body)?.[1]?.trim();
+    const prop = (k) => new RegExp(`^ {4}${k}:[ \\t]*(.*)$`, 'm').exec(body)?.[1]?.replace(/\s+#.*$/, '').trim(); // trailing YAML comment is not part of the value
     let needs = [];
     const nv = prop('needs');
     if (nv !== undefined) {
