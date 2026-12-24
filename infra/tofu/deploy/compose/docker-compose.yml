@@ -73,6 +73,17 @@ services:
     deploy: { replicas: 1 }
     depends_on:
       platform-api: { condition: service_healthy }
+    healthcheck:
+      # Same check as the image HEALTHCHECK, but with a much longer start period: the jobs container runs the boot-time ClamAV
+      # (freshclam) update before Nest starts listening. Measured 23 Dec 09:51:57Z: start_period 60s expired while freshclam was
+      # still running -> 3 failed checks -> unhealthy -> `docker compose up --wait` (kx-deploy.sh) exited 1 -> release step red
+      # (run 51300112915) although the container restarted and became healthy at 09:52:07. start_period 300s lets the first boot
+      # finish without the host turning a healthy release red.
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:'+(process.env.PORT||4000)+'/api/v1/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 300s
+      retries: 3
     mem_limit: 640m
     logging: *logging
 
