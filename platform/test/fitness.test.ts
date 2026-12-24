@@ -3,7 +3,9 @@
 // NEW violation fails while the existing ones stay visible until fixed.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { WORKSPACE } from "../registry/facts.ts";
 import { PHASE0_MANIFESTS } from "../registry/index.ts";
@@ -96,6 +98,55 @@ export function isPublishedUiComponentsEntry(spec: string): boolean {
   const m = /^@kiorly\/ui-components(\/[^?#]*)?(?:[?#].*)?$/.exec(spec);
   return m !== null && UI_COMPONENTS_ENTRIES.includes(m[1] ?? "");
 }
+/** Published shared capabilities consumed as pinned vendored tarballs (founder shared-components rule, 20 Dec 2026; KUXF packages, W390).
+ *  A package is "published" here only when ALL of these hold: (1) its exact name is listed below (no scope wildcard), (2) the import names one of its
+ *  declared `exports` entries (exact list, no wildcard, so /src, /dist and look-alikes fail), (3) the importing package.json pins it to the exact tarball
+ *  `file:<relative>/vendor/kiorly-<name>-<version>.tgz` (no range, tag or git ref), and (4) the SHA-256 of the tarball bytes at that path equals the value recorded
+ *  here, which is the package's own `vendor/*.tgz.sha256` in mshall/kiorly-business-mobile (source `packages/<name>`, built by its `pack:vendor`).
+ *  A different version or hash needs a new reviewed entry here: it never passes silently. Copied source, relative paths into another product and
+ *  unpinned or tampered tarballs keep failing. */
+export const PUBLISHED_VENDORED_PACKAGES: Readonly<Record<string, { readonly version: string; readonly sha256: string; readonly entries: readonly string[] }>> = {
+  "@kiorly/deep-links": { version: "0.1.0", sha256: "590a527889b1b97a455effc8676a5c342b77d6cd05235af2a0e5548f9de31094", entries: ["", "/presets", "/package.json"] },
+  "@kiorly/barcode": { version: "0.2.0", sha256: "2c3f4a1291d7d99117e8bcd8e57cdc6886271c3ffc3a11959a3bf05248e1d6c2", entries: ["", "/gs1", "/classify", "/router", "/scan", "/qr", "/i18n", "/flag", "/package.json"] },
+  "@kiorly/biometrics": { version: "0.1.0", sha256: "aee6ad0b714d1aef143f0a5e62d6e6c3c9c123ea55d4fee03aef0bf8bfebef5f", entries: ["", "/lock", "/step-up", "/expo", "/strings", "/testing", "/package.json"] },
+  "@kiorly/document-capture": { version: "0.2.0", sha256: "c3281abcb6563dec9641147bc3e4511e78fc912827831cf3251e340a3d2543a6", entries: ["", "/runtime", "/session", "/upload", "/web", "/react", "/package.json"] },
+  "@kiorly/network-adaptation": { version: "0.1.0", sha256: "5a56f5c4df1893af912fa373ee004df25631c924098142fe9167f871a56e9f6f", entries: ["", "/classify", "/backoff", "/budgets", "/ports", "/controller", "/strings", "/flag", "/package.json"] },
+  "@kiorly/offline": { version: "0.1.0", sha256: "10b724fb730bfd73bc7614835921e90bff18229a275f81e16d1d463be67b7e98", entries: ["", "/testing", "/package.json"] },
+  "@kiorly/printing": { version: "0.1.0", sha256: "e0cfddb7146aeece1f31d29ffc8bdc32018580985056a6359cdda463de4fcfe1", entries: ["", "/testing", "/web", "/node", "/package.json"] },
+  "@kiorly/search": { version: "0.1.0", sha256: "4e7aa6fccdc959500d6e2b3fb67b7b19ff91d386b92fe4ffbab43c9881f2f37d", entries: ["", "/normalize", "/rank", "/federation", "/package.json"] },
+  "@kiorly/secure-sharing": { version: "0.1.0", sha256: "d8c9952e15e492865c99157872c7c0eabb8993a863f2d3f222018d9c9dc436ee", entries: ["", "/package.json"] },
+  "@kiorly/signature": { version: "0.1.0", sha256: "0e873b6d7f846d0a1498d17a60359d07a2b61d114bd7894c452381c5accdf6a3", entries: ["", "/testing", "/package.json"] },
+  "@kiorly/sync": { version: "0.1.0", sha256: "8af5ac0bfeca24e30d2ed9a0295916b70c0a3c93b2a99bb641cb3246336697ec", entries: ["", "/testing", "/package.json"] },
+};
+/** What the importing package.json pins and what the tarball at that path hashes to (undefined = not declared or not readable). */
+export interface ConsumerPin { readonly dep: string | undefined; readonly sha256: string | undefined }
+export function isPublishedVendoredImport(spec: string, pin: ConsumerPin): boolean {
+  const m = /^(@kiorly\/[a-z][a-z0-9-]*)(\/[^?#]*)?$/.exec(spec);
+  if (!m || !Object.hasOwn(PUBLISHED_VENDORED_PACKAGES, m[1] as string)) return false;
+  const p = PUBLISHED_VENDORED_PACKAGES[m[1] as string] as { version: string; sha256: string; entries: readonly string[] };
+  if (!p.entries.includes(m[2] ?? "")) return false;
+  const slug = (m[1] as string).split("/")[1] as string;
+  const dep = `kiorly-${slug}-${p.version}.tgz`;
+  return typeof pin.dep === "string" && pin.dep.replace(/^file:(?:\.\.\/)*vendor\//, "") === dep && pin.dep.startsWith("file:") && pin.sha256 === p.sha256;
+}
+/** Reads the pin from the nearest package.json above `file` (inside `repoRoot`) that declares `name`, and hashes the tarball it points to (never outside the repository). */
+export function consumerPin(name: string, file: string, repoRoot: string): ConsumerPin {
+  for (let d = dirname(file); d.startsWith(repoRoot) && d.length >= repoRoot.length; d = dirname(d)) {
+    const pj = join(d, "package.json");
+    if (existsSync(pj)) {
+      let j: { dependencies?: Record<string, string>; devDependencies?: Record<string, string> } = {};
+      try { j = JSON.parse(readFileSync(pj, "utf8")); } catch { /* unreadable package.json: no pin */ }
+      const dep = j.dependencies?.[name] ?? j.devDependencies?.[name];
+      if (dep !== undefined) {
+        const target = dep.startsWith("file:") ? resolve(d, dep.slice(5)) : undefined;
+        const inside = target !== undefined && target.startsWith(repoRoot + sep) && existsSync(target) && statSync(target).isFile();
+        return { dep, sha256: inside ? createHash("sha256").update(readFileSync(target)).digest("hex") : undefined };
+      }
+    }
+    if (d === repoRoot) break;
+  }
+  return { dep: undefined, sha256: undefined };
+}
 export function isAllowedCrossImport(spec: string, fileRelToWorkspace: string): boolean {
   if (ALLOWED_CROSS_PACKAGES.some((r) => r.test(spec))) return true;
   return isPublishedUiComponentsEntry(spec) && WEB_APP_SOURCE.test(fileRelToWorkspace.split(sep).join("/"));
@@ -106,6 +157,7 @@ test("R2: cross-product package imports are limited to published contract and ke
   for (const repo of present) for (const f of sourcesOf(repo)) for (const i of importsOf(readFileSync(f, "utf8"))) {
     if (!/^@(kiorex|kiorly)\//.test(i)) continue;
     if (isAllowedCrossImport(i, relative(WORKSPACE, f)) || own[repo]?.test(i)) continue;
+    if (isPublishedVendoredImport(i, consumerPin(i.split("/").slice(0, 2).join("/"), f, join(WORKSPACE, repo)))) continue;
     // a product's own workspace packages (for example @kiorly/lab-shared inside kiorly-lab) are fine
     const pkgName = i.split("/").slice(0, 2).join("/");
     const ownPkgs = ["apps", "packages"].flatMap((g) => { const d = join(WORKSPACE, repo, g); return existsSync(d) ? readdirSync(d).map((a) => { try { return JSON.parse(readFileSync(join(d, a, "package.json"), "utf8")).name as string; } catch { return ""; } }) : []; });
@@ -167,6 +219,75 @@ test("R2 rule itself: @kiorly/flag-snapshot is allowed for any product, look-ali
   assert.equal(isAllowedCrossImport("@evil/flag-snapshot", "kiorly-lab/apps/api/src/x.ts"), false);
   assert.equal(isAllowedCrossImport("@kiorly/pharmacy-core", "kiorly-lab/apps/api/src/x.ts"), false);
   assert.equal(isAllowedCrossImport("@kiorly/lab-shared", "kiorly-pharmacy/apps/api/src/x.ts"), false);
+});
+
+test("R2 rule itself: published vendored KUXF packages need an exact entry, an exact tarball pin and the recorded sha256", () => {
+  const DL = PUBLISHED_VENDORED_PACKAGES["@kiorly/deep-links"] as { version: string; sha256: string };
+  const ok = { dep: `file:vendor/kiorly-deep-links-${DL.version}.tgz`, sha256: DL.sha256 };
+  // accepted: published entries, pinned to the exact vendored tarball with the recorded hash
+  assert.equal(isPublishedVendoredImport("@kiorly/deep-links", ok), true);
+  assert.equal(isPublishedVendoredImport("@kiorly/deep-links/presets", ok), true);
+  assert.equal(isPublishedVendoredImport("@kiorly/deep-links", { dep: `file:../../vendor/kiorly-deep-links-${DL.version}.tgz`, sha256: DL.sha256 }), true);
+  // unpinned or loosely pinned version
+  for (const dep of [undefined, "^0.1.0", "0.1.0", "latest", "*", "file:vendor/kiorly-deep-links-0.1.1.tgz", `file:vendor/kiorly-deep-links-${DL.version}.tar`, `file:vendor/other-deep-links-${DL.version}.tgz`, `file:vendor/kiorly-deep-links-${DL.version}.tgz/../x.tgz`, `github:mshall/kiorly-business-mobile#main`]) {
+    assert.equal(isPublishedVendoredImport("@kiorly/deep-links", { dep, sha256: DL.sha256 }), false, String(dep));
+  }
+  // a tarball whose hash differs, or that cannot be read
+  assert.equal(isPublishedVendoredImport("@kiorly/deep-links", { dep: ok.dep, sha256: "0".repeat(64) }), false);
+  assert.equal(isPublishedVendoredImport("@kiorly/deep-links", { dep: ok.dep, sha256: undefined }), false);
+  assert.equal(isPublishedVendoredImport("@kiorly/deep-links", { dep: ok.dep, sha256: DL.sha256.toUpperCase() }), false);
+  // copied or cross-product source paths and unpublished subpaths
+  for (const bad of ["@kiorly/deep-links/src/presets", "@kiorly/deep-links/dist/esm/index.js", "@kiorly/deep-links/presets/internal", "@kiorly/deep-links/", "@kiorly/deep-links/../lab-shared", "@kiorly/deep-links-evil", "@kiorly/deep-linksx/presets", "@evil/deep-links"]) {
+    assert.equal(isPublishedVendoredImport(bad, ok), false, bad);
+  }
+  // no wildcard on the scope: product cores and unlisted packages are never published, even with a matching-looking pin
+  for (const bad of ["@kiorly/lab-shared", "@kiorly/pharmacy-core", "@kiorly/unlisted", "@kiorly/constructor", "@kiorly/__proto__", "@kiorly/toString"]) {
+    assert.equal(isPublishedVendoredImport(bad, { dep: "file:vendor/kiorly-x-1.0.0.tgz", sha256: DL.sha256 }), false, bad);
+  }
+  // one package's hash never vouches for another
+  assert.equal(isPublishedVendoredImport("@kiorly/barcode", { dep: "file:vendor/kiorly-barcode-0.2.0.tgz", sha256: DL.sha256 }), false);
+  // a relative path into another product's source is still caught by the relative-import rule above
+  assert.equal(isPublishedVendoredImport("../../kiorly-business-mobile/packages/deep-links/src/index.ts", ok), false);
+});
+
+test("R2 rule itself: the consumer pin is read from the importing package.json and the tarball bytes (fixture repo)", () => {
+  const dir = mkdtempSync(join(tmpdir(), "r2-pin-"));
+  try {
+    const DL = PUBLISHED_VENDORED_PACKAGES["@kiorly/deep-links"] as { version: string; sha256: string };
+    const app = join(dir, "apps", "mobile"); mkdirSync(join(app, "vendor"), { recursive: true }); mkdirSync(join(app, "src", "lib"), { recursive: true });
+    const file = join(app, "src", "lib", "x.ts");
+    writeFileSync(join(app, "package.json"), JSON.stringify({ name: "@kiorly/mobile", dependencies: { "@kiorly/deep-links": `file:vendor/kiorly-deep-links-${DL.version}.tgz` } }));
+    // tarball bytes that do not hash to the recorded value: rejected even though the name and version look right
+    writeFileSync(join(app, "vendor", `kiorly-deep-links-${DL.version}.tgz`), "tampered");
+    const pin = consumerPin("@kiorly/deep-links", file, dir);
+    assert.equal(pin.dep, `file:vendor/kiorly-deep-links-${DL.version}.tgz`);
+    assert.equal(pin.sha256, createHash("sha256").update("tampered").digest("hex"));
+    assert.equal(isPublishedVendoredImport("@kiorly/deep-links", pin), false);
+    // missing tarball: not verifiable, rejected
+    rmSync(join(app, "vendor", `kiorly-deep-links-${DL.version}.tgz`));
+    assert.equal(isPublishedVendoredImport("@kiorly/deep-links", consumerPin("@kiorly/deep-links", file, dir)), false);
+    // unpinned dependency range: rejected
+    writeFileSync(join(app, "package.json"), JSON.stringify({ name: "@kiorly/mobile", dependencies: { "@kiorly/deep-links": "^0.1.0" } }));
+    assert.equal(isPublishedVendoredImport("@kiorly/deep-links", consumerPin("@kiorly/deep-links", file, dir)), false);
+    // not declared at all (for example a copied source folder): rejected
+    writeFileSync(join(app, "package.json"), JSON.stringify({ name: "@kiorly/mobile", dependencies: {} }));
+    assert.equal(isPublishedVendoredImport("@kiorly/deep-links", consumerPin("@kiorly/deep-links", file, dir)), false);
+    // a dependency path that escapes the repository is never hashed
+    writeFileSync(join(app, "package.json"), JSON.stringify({ name: "@kiorly/mobile", dependencies: { "@kiorly/deep-links": `file:../../../../vendor/kiorly-deep-links-${DL.version}.tgz` } }));
+    assert.equal(consumerPin("@kiorly/deep-links", file, dir).sha256, undefined);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("R2 rule itself: every published vendored entry matches the package's own .sha256 and exports (stale-entry guard, skipped when business-mobile is not checked out)", () => {
+  const root = join(WORKSPACE, "kiorly-business-mobile");
+  if (!existsSync(join(root, "vendor"))) return;
+  for (const [name, p] of Object.entries(PUBLISHED_VENDORED_PACKAGES)) {
+    const slug = name.split("/")[1] as string;
+    const recorded = readFileSync(join(root, "vendor", `kiorly-${slug}-${p.version}.tgz.sha256`), "utf8").trim().split(/\s+/)[0];
+    assert.equal(p.sha256, recorded, `${name} sha256`);
+    const exp = Object.keys((JSON.parse(readFileSync(join(root, "packages", slug, "package.json"), "utf8")) as { exports: Record<string, unknown> }).exports).map((k) => (k === "." ? "" : k.slice(1)));
+    assert.deepEqual(p.entries.filter((e) => !exp.includes(e)), [], `${name} entries`);
+  }
 });
 
 test("R2: no product's runtime code names another product's database", { skip }, () => {
