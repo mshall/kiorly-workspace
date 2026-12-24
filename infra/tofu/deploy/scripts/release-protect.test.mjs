@@ -35,7 +35,7 @@ test('release policy file: no rule may select tagged or any images, and every ru
 });
 test('NEGATIVE CONTROL (the incident): the build-repository rule `keep the newest 15` expires a deployed image once 15 newer ones exist, tag or not', () => {
   const tf = readFileSync(join(moduleDir, 'main.tf'), 'utf8');
-  assert.match(tf, /keep the newest \$\{var\.retention_count\}[\s\S]{0,200}tagStatus = "any"/, 'the build policy changed: update this control');
+  assert.match(tf, /keep the newest \$\{(?:var\.retention_count|lookup\(var\.retention_count_by_image, each\.key, var\.retention_count\))\}[\s\S]{0,200}tagStatus = "any"/, 'the build policy changed: update this control'); // wording after the per-image override (W210 #566)
   const build = { rules: [{ rulePriority: 1, selection: { tagStatus: 'untagged', countType: 'sinceImagePushed', countUnit: 'days', countNumber: 7 }, action: { type: 'expire' } },
     { rulePriority: 2, selection: { tagStatus: 'any', countType: 'imageCountMoreThan', countNumber: 15 }, action: { type: 'expire' } }] };
   const imgs = [{ digest: d(0), tags: ['9e5c3739-provider-svc', 'deployed-provider'], pushedAt: NOW - 30 * DAY }];
