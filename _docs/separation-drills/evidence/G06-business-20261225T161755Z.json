@@ -1,0 +1,16 @@
+{
+  "gate": "G06", "level": "business",
+  "gateTitle": "Marketplace down while Provider Services keep operating",
+  "environment": "AWS TEST",
+  "buildId": "4d1f38c94cbae0b28ca028653566c739c7a8f1d3",
+  "buildAt": "2026-12-25T16:14:52.814Z",
+  "finishedAt": "2026-12-25T16:17:55Z",
+  "result": "PARTIAL", "evidenceLabel": "REAL_TEST",
+  "checks": [
+    {"check": "marketplace api health while stopped", "observed": "502", "expected": "non-200 (marketplace down)"},
+    {"check": "provider specialties while marketplace down", "observed": "200", "expected": "200"},
+    {"check": "provider care-types while marketplace down", "observed": "200", "expected": "200"},
+    {"check": "restored", "observed": "health 502 then 200", "expected": "200"}
+  ],
+  "notes": "G06 business-level re-run after TEST build 4d1f38c9 (builtAt 16:14:52Z). Preflight READY. kx-test-platform-api-1 stopped via SSM; api.test specialties+care-types 200; admin health/ready 502; started; health 502 then 200."
+}
