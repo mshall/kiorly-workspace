@@ -33,6 +33,20 @@ node platform/traceability/check.mjs                              # fitness chec
 cd platform && npm test                                           # includes test/traceability.test.ts
 ```
 
+### After a kiorly-contracts release (R7 drift): one command
+
+Workspace CI reads the **live** kiorly-contracts main index, the registries are pinned snapshots, so every contracts release that adds events turns `fitness` (R2/R5/R7) red until the registries are regenerated. Do it in the same window as the release:
+
+```bash
+(cd tools/ts-api && npm ci --ignore-scripts)                 # once per fresh worktree
+TRACE_REPOS_ROOT=<dir with the nested product checkouts> npm run regen:traceability   # fails with the new events listed (R2 owner, R5 baseline)
+# add each new event to curated/event-owners.mjs (owner engine), curated/readiness.mjs EVENT_DISPOSITIONS and, while nothing emits it, fitness-baseline.json
+TRACE_REPOS_ROOT=<same> npm run regen:traceability           # now ends with "traceability fitness: OK"
+cd platform && node --test test/traceability.test.ts
+```
+
+`regen.mjs` keeps every product repo at the commit already recorded in `_audit.commits` and the audit date pinned, and moves only kiorex-contracts to origin/main (`--contracts <ref>`, `--bump id=ref` for anything else), so no unrelated product drift enters the ratchets. Refreshing the other repos to current tips is a separate task for a ratchet owner.
+
 `_audit.auditDate` defaults to the UTC build date; set `TRACE_AUDIT_DATE=YYYY-MM-DD` to pin it for a reproducible regeneration.
 Without `TRACE_SNAPSHOT` the scanners read the working checkouts (which may lag their remotes). Raw scan output goes to the git-ignored `evidence/`.
 Curated judgement lives in `curated/` (engine definitions, event owner map, flows, readiness, dispositions, gaps); the build fails if a flow anchor
