@@ -85,6 +85,9 @@ github_repos = [
 extra_oidc_subjects = [
   "repo:mshall/kiorly-provider-services:ref:refs/heads/main",
   "repo:mshall@2468189/kiorly-provider-services@1503511827:ref:refs/heads/main",
+  # kiorly-provider-sites deploys the snapshot server image to TEST from main only (W496; same pattern as the provider repo)
+  "repo:mshall/kiorly-provider-sites:ref:refs/heads/main",
+  "repo:mshall@2468189/kiorly-provider-sites@1509242042:ref:refs/heads/main",
 ]
 create_github_oidc_provider = false # the account already has token.actions.githubusercontent.com (used by the Clinic); it is only referenced
 

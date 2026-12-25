@@ -35,7 +35,7 @@ export const EVENT_OWNERS = {
   E28: ["OrderOutForDelivery", "HOME_VISIT_ASSIGNED", "HOME_VISIT_EN_ROUTE", "HOME_VISIT_ABORTED_UNSAFE"],
   E29: ["LabInvoiceIssued", "RadiologyChargeCaptured", "DentalInvoiceIssued"],
   E30: ["RefundDestinationChosen", "PaymentIntentStatusChanged", "PaymentRefundStatusChanged"], // Kiorly Pay product callbacks (contracts 1.46+, WS1/WS2)
-  E31: ["LabPaymentRecorded", "ProviderCreditGranted", "ProviderCreditConsumed", "ProviderCreditExpired", "DentalPaymentRecorded"],
+  E31: ["LabPaymentRecorded", "ProviderCreditGranted", "ProviderCreditConsumed", "ProviderCreditExpired", "DentalPaymentRecorded", "accounting.period.state_changed.v1", "accounting.period.close_requested.v1", "accounting.period.close_approved.v1", "accounting.period.reopen_requested.v1", "accounting.period.reopen_approved.v1", "accounting.adjustment.posted.v1", "accounting.period.readiness_evaluated.v1", "accounting.guard.decision_audited.v1"],  // contracts 2.24.0 (accounting period engine, D-FIN-PERIOD-CLOSE-1, W504 regeneration): period lifecycle, dated adjustments and guard audit belong to the Financial Ledger
   E34: ["InsuranceClaimStateChanged"],
   E35: ["COMMISSION_CHARGE_CREATED", "COMMISSION_CHARGE_REVERSED", "COMMISSION_CHARGE_STATUS_CHANGED", "CommissionAdjusted"],
   E36: ["PrescriptionPharmacyChosen"],
@@ -47,7 +47,7 @@ export const EVENT_OWNERS = {
   E41: ["ProviderRatingUpdated", "REVIEW_INVITATION_ELIGIBLE", "REVIEW_REPLY_POSTED"],
   E42: ["AssistantBudgetBreakerTripped", "GrowthRecommendationProposed", "GrowthRecommendationDecided"],
   E45: ["IntegrationRunFailed"],
-  E47: ["ImagingStudyReceived"],
+  E47: ["ImagingStudyReceived", "WalletPassStateChanged", "WalletPassRevoked"], // contracts 2.23.0 (KUXF-WALLET-SIGN-1, W504 regeneration): wallet pass lifecycle is an issued-document lifecycle; no dedicated wallet engine exists in E01..E50, owner to confirm (mapping to verify)
   E49: ["analytics.event.recorded.v1"], // contracts 2.3.0 (analytics.event.v1, provider handle-reads wave 3): the Marketplace owns the analytics event rows; the Provider emits this event instead of writing the table
   // 1.26.0 (G-P1-03): Radiology and Dental domain events added to E12, E13, E15, E16, E17, E18, E19, E21, E22, E29, E31 and E47 above (mapping to verify, like the rest).
 };
