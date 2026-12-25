@@ -16,6 +16,7 @@ Everything below is a procedure to be executed by the founder or an agent the fo
 - Always `tofu plan` and read it. A plan that wants to replace or destroy `aws_instance`, `aws_ebs_volume`, `aws_db_instance`, a state or backup bucket is a stop sign.
 - One person applies at a time (lock file). Never run apply from CI for pilot or prod; plan only.
 - The Clinic is never in this state. If a plan ever mentions `E1DE0H2K3M17YL` as anything other than a data source, stop.
+- Full plans work again (W555, 26 Dec 2026): the host cloud-config is rendered with plain bootstrap files and gzipped once into `user_data_base64` (about 8.8 KB of the 16384 byte EC2 limit; it was over the limit as `user_data` and failed every untargeted plan of `envs/test`). `ignore_changes` covers `user_data_base64` too, so a running host stays a no-op. `tofu test` in `modules/compute_host/aws` (run by `scripts/validate-all.sh`) fails when the gzipped size passes 90% of the limit; if it trips, move the large file to the deploy bundle (S3 fetch with a pinned hash) instead of raising the threshold. Targeted plans are no longer needed to work around the size error.
 
 ## 3. Access
 
