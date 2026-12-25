@@ -95,6 +95,29 @@ test('build produces a valid manifest with compatibility metadata for exactly th
   assert.deepEqual(Object.keys(m.services).sort(), ['lab-api', 'passport', 'pharmacy-api', 'platform', 'platform-provider', 'platform-sites']);
   assert.equal(m.services['platform-sites'].protectedRef, `${reg}/release@${d(2)}`);
 });
+// W415 (D-T): the first real protected release carried only the provider's own compat values and the manifest build failed for every other service.
+test('W415 carry-forward: an unchanged service keeps the compat values of the previous manifest; a changed one does not inherit them', () => {
+  const prev = mk();
+  const own = { 'platform-provider': { ...base, appVersion: 'new', snapshotSchemaEmits: 2, snapshotFeaturesEmits: [] } };
+  const changedDigests = { ...digests, [`${reg}/platform:cccc3333-provider-svc`]: d(33) };
+  const m = buildManifest({ env: 'test', releaseId: 'r2', registry: reg, releaseEnvText: releaseEnv, composeText: compose, digests: changedDigests, compat: own, previous: prev, now: '2026-12-26T00:00:00Z' });
+  assert.deepEqual(validateManifest(m), []);
+  assert.equal(m.services.passport.compat.appVersion, 'abc'); assert.equal(m.services.passport.compat.provenance, 'carried-forward');
+  assert.equal(m.services['platform-provider'].compat.appVersion, 'new'); assert.equal(m.services['platform-provider'].compat.provenance, undefined);
+  // the changed digest must not silently inherit: without own values it stays invalid
+  const m2 = buildManifest({ env: 'test', releaseId: 'r2', registry: reg, releaseEnvText: releaseEnv, composeText: compose, digests: changedDigests, compat: {}, previous: prev, now: '2026-12-26T00:00:00Z' });
+  assert.ok(validateManifest(m2).some((e) => /platform-provider: compat\.snapshotSchemaEmits is required/.test(e)));
+  assert.ok(!validateManifest(m2).some((e) => /passport/.test(e)), 'the unchanged services were carried forward');
+});
+test('W415 bootstrap: first adoption fills only appVersion, dbSchema and apiContract as unasserted; snapshot keys are never invented; without bootstrap it stays strict', () => {
+  const strict = buildManifest({ env: 'test', releaseId: 'r1', registry: reg, releaseEnvText: releaseEnv, composeText: compose, digests, compat: {}, now: '2026-12-26T00:00:00Z' });
+  assert.ok(validateManifest(strict).some((e) => /passport: compat\.appVersion is required/.test(e)));
+  const m = buildManifest({ env: 'test', releaseId: 'r1', registry: reg, releaseEnvText: releaseEnv, composeText: compose, digests, compat: {}, bootstrap: true, now: '2026-12-26T00:00:00Z' });
+  assert.deepEqual(m.services.passport.compat, { appVersion: 'dddd4444', dbSchema: 'unasserted', apiContract: 'unasserted', provenance: 'bootstrap-unasserted' });
+  const errs = validateManifest(m);
+  assert.ok(errs.every((e) => /snapshot|renderer/i.test(e)), 'only the product-owned snapshot keys remain: ' + errs.join(' | '));
+  assert.ok(errs.some((e) => /platform-sites: compat\.rendererVersion/.test(e)) && errs.some((e) => /platform-provider: compat\.snapshotSchemaEmits/.test(e)));
+});
 test('validate refuses a missing compatibility key, a bad digest and a foreign protected ref', () => {
   const m = mk(); delete m.services['platform-sites'].compat.snapshotSchemaMax; m.services.passport.digest = 'sha256:short'; m.services['lab-api'].protectedRef = 'x';
   const errs = validateManifest(m); assert.ok(errs.some((e) => /snapshotSchemaMax/.test(e))); assert.ok(errs.some((e) => /passport: digest/.test(e))); assert.ok(errs.some((e) => /lab-api: protectedRef/.test(e)));

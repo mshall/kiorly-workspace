@@ -10,7 +10,7 @@
 // A manifest (kiorly.release-manifest/1) records, per service, the source reference, the digest, the protected reference and compatibility metadata.
 //
 // Commands (all offline unless an inventory source is given; no command mutates a registry):
-//   build        --env test --release-id ID --registry R --release-env release.env --compose docker-compose.yml --digests digests.json [--compat compat.json] [--previous ID] [--out f]
+//   build        --env test --release-id ID --registry R --release-env release.env --compose docker-compose.yml --digests digests.json [--compat compat.json] [--previous ID] [--previous-manifest m.json] [--bootstrap] [--out f]
 //   validate     <manifest.json>...                           schema and required compatibility keys
 //   verify       --inventory inventory.json [--strict-tags] <manifest.json>... every referenced digest is in the release repository AND carries a protected tag (fails otherwise)
 //   rollback-check --target target.json --current current.json compatibility of rolling back from current to target
@@ -47,7 +47,30 @@ export function parseComposeImages(text) {
 }
 export const serviceId = (envVar) => envVar.replace(/_TAG$/, '').toLowerCase().replace(/_/g, '-');
 
-export function buildManifest({ env, releaseId, previousReleaseId = null, registry, releaseRepository = 'release', releaseEnvText, composeText, digests, compat = {}, ci = {}, now = new Date().toISOString() }) {
+// W415 (D-T): the first real protected release showed that every service in release.env needs compat values, so a release that carries only its own product's values failed after the deploy.
+// A service whose image digest is UNCHANGED since the previous manifest keeps the values recorded there (provenance 'carried-forward'); with `bootstrap` (first adoption only), the
+// remaining BASE keys are filled honestly: appVersion = the image tag, dbSchema and apiContract = 'unasserted' (provenance 'bootstrap-unasserted'). Keys that only the owning product can
+// state (REQUIRED_COMPAT: snapshot schema and features) are never invented: they must come from the caller or the compat descriptor.
+export const UNASSERTED = 'unasserted';
+function fillCompat(id, tag, digest, given, previous, bootstrap) {
+  const out = { ...given };
+  const need = () => [...BASE_COMPAT, ...(REQUIRED_COMPAT[id] ?? [])].filter((k) => out[k] === undefined || out[k] === '');
+  const prev = previous?.services?.[id];
+  if (need().length && prev && prev.digest === digest) {
+    for (const k of need()) if (prev.compat?.[k] !== undefined && prev.compat[k] !== '') out[k] = prev.compat[k];
+    if (out.provenance === undefined && Object.keys(out).length > Object.keys(given).length) out.provenance = 'carried-forward';
+  }
+  if (bootstrap && need().length) {
+    let filled = false;
+    for (const k of need()) {
+      if (k === 'appVersion') { out[k] = tag; filled = true; } else if (k === 'dbSchema' || k === 'apiContract') { out[k] = UNASSERTED; filled = true; }
+    }
+    if (filled && out.provenance === undefined) out.provenance = 'bootstrap-unasserted';
+  }
+  return out;
+}
+
+export function buildManifest({ env, releaseId, previousReleaseId = null, registry, releaseRepository = 'release', releaseEnvText, composeText, digests, compat = {}, ci = {}, previous = null, bootstrap = false, now = new Date().toISOString() }) {
   const rel = parseEnv(releaseEnvText);
   const base = registry.replace(/\/$/, '');
   const services = {};
@@ -58,7 +81,7 @@ export function buildManifest({ env, releaseId, previousReleaseId = null, regist
     const sourceRef = `${base}/${repository}:${tag}`;
     const digest = digests[sourceRef];
     if (!digest) throw new Error(`no digest for ${sourceRef}`);
-    services[id] = { sourceRef, digest, protectedRef: `${base}/${releaseRepository}@${digest}`, protectedTags: [`deployed-${id}`], compat: compat[id] ?? {} };
+    services[id] = { sourceRef, digest, protectedRef: `${base}/${releaseRepository}@${digest}`, protectedTags: [`deployed-${id}`], compat: fillCompat(id, tag, digest, compat[id] ?? {}, previous, bootstrap) };
   }
   return { schema: SCHEMA, env, releaseId, previousReleaseId, createdAt: now, ci, releaseRepository: `${base}/${releaseRepository}`, services };
 }
@@ -148,7 +171,8 @@ async function main(argv) {
   if (cmd === 'build') {
     const m = buildManifest({ env: arg(a, '--env'), releaseId: arg(a, '--release-id'), previousReleaseId: arg(a, '--previous') ?? null, registry: arg(a, '--registry'), releaseRepository: arg(a, '--release-repo') ?? 'release',
       releaseEnvText: readFileSync(arg(a, '--release-env'), 'utf8'), composeText: readFileSync(arg(a, '--compose'), 'utf8'), digests: read(arg(a, '--digests')), compat: arg(a, '--compat') ? read(arg(a, '--compat')) : {},
-      ci: { repository: process.env.GITHUB_REPOSITORY, runId: process.env.GITHUB_RUN_ID, sha: process.env.GITHUB_SHA } });
+      ci: { repository: process.env.GITHUB_REPOSITORY, runId: process.env.GITHUB_RUN_ID, sha: process.env.GITHUB_SHA },
+      previous: arg(a, '--previous-manifest') ? read(arg(a, '--previous-manifest')) : null, bootstrap: a.includes('--bootstrap') });
     const errs = validateManifest(m); if (errs.length) return fail(errs);
     const out = JSON.stringify(m, null, 2) + '\n'; if (arg(a, '--out')) writeFileSync(arg(a, '--out'), out); else process.stdout.write(out); return 0;
   }
