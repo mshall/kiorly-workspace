@@ -96,7 +96,13 @@ services:
     # W445: the Provider image is pulled from its own repository kx-test/provider (same digest as kx-test/platform:<tag>, provider-services pushes both). Rollback: set this line back to /platform and release.
     image: ${KX_REGISTRY}/provider:${PLATFORM_PROVIDER_TAG:-unset}
     restart: unless-stopped
-    env_file: [/opt/kx/env/platform.env]
+    # AH-C2 Phase A (W536, DORMANT): an optional second env file; the later file wins, so a file that holds `DATABASE_URL=...` moves the Provider to its own database. NOTHING renders
+    # /opt/kx/env/provider-database.env (it is not a <product>.env, kx-render-env.sh never writes it): it exists only when the cutover step creates it by hand from the
+    # kiorly_provider product env, and removing it plus a release is the rollback. Absent file = byte-for-byte today's behaviour (shared database). Never required.
+    env_file:
+      - /opt/kx/env/platform.env
+      - path: /opt/kx/env/provider-database.env
+        required: false
     environment: { NODE_ENV: production, PORT: "4020", KIORLY_SERVICE_ROLE: provider, JOBS_ENABLED: "false", PRISMA_MIGRATE_ON_BOOT: "false", TRUSTED_PROXY_HOPS: "1", SEPARATION_PORT_CALLER: provider, SEPARATION_PORT_PROVIDER_DIRECTORY_SERVE: "${SEPARATION_PORT_PROVIDER_DIRECTORY_SERVE:-false}", SEPARATION_PORT_BOOKING_SERVE: "${SEPARATION_PORT_BOOKING_SERVE:-false}", SEPARATION_PORT_SERVICE_HANDLE_PROVIDER_SERVE: "${SEPARATION_PORT_SERVICE_HANDLE_PROVIDER_SERVE:-true}", SEPARATION_PORT_OWNER_READ_MARKETPLACE_REMOTE: "${SEPARATION_PORT_OWNER_READ_MARKETPLACE_REMOTE:-false}", SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_REMOTE: "${SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_REMOTE:-false}", SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_REMOTE: "${SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_REMOTE:-false}", SEPARATION_PEER_MARKETPLACE_URL: "http://platform-api:4000" }
     volumes: ["/srv/kx/vault:/data/vault"]
     # B7 (W189): no depends_on on platform-api, so the Provider can be released, restarted or rolled back alone (release/rollback matrix cases B, D, F, H) and
