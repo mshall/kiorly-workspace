@@ -81,14 +81,14 @@ test('planRotation is idempotent for the same digest and never reorders ahead of
 
 // ---- manifest
 const releaseEnv = 'KX_REGISTRY=' + reg + '\nPLATFORM_TAG=aaaa1111\nPLATFORM_SITES_TAG=bbbb2222-sites\nPLATFORM_PROVIDER_TAG=cccc3333-provider-svc\nPASSPORT_TAG=dddd4444\nPHARMACY_API_TAG=eeee5555\nLAB_API_TAG=ffff6666\n';
-const digests = { [`${reg}/platform:aaaa1111`]: d(1), [`${reg}/platform:bbbb2222-sites`]: d(2), [`${reg}/platform:cccc3333-provider-svc`]: d(3), [`${reg}/passport:dddd4444`]: d(4), [`${reg}/pharmacy-api:eeee5555`]: d(5), [`${reg}/lab-api:ffff6666`]: d(6) };
+const digests = { [`${reg}/platform:aaaa1111`]: d(1), [`${reg}/platform:bbbb2222-sites`]: d(2), [`${reg}/provider:cccc3333-provider-svc`]: d(3), [`${reg}/passport:dddd4444`]: d(4), [`${reg}/pharmacy-api:eeee5555`]: d(5), [`${reg}/lab-api:ffff6666`]: d(6) };
 const base = { appVersion: 'abc', dbSchema: 'none', apiContract: 'v1' };
 const compat = { platform: base, 'platform-sites': { ...base, rendererVersion: '1.4.0', snapshotSchemaMax: 2, snapshotFeatures: [] }, 'platform-provider': { ...base, snapshotSchemaEmits: 2, snapshotFeaturesEmits: [] }, passport: base, 'pharmacy-api': base, 'lab-api': base };
 const mk = (over = {}) => buildManifest({ env: 'test', releaseId: '20261226T000000Z-abcd1234', registry: reg, releaseEnvText: releaseEnv, composeText: compose, digests, compat, now: '2026-12-26T00:00:00Z', ...over });
 
 test('compose image lines map tag variables to repositories and service ids', () => {
   const m = Object.fromEntries(parseComposeImages(compose).map((x) => [x.envVar, x.repository]));
-  assert.equal(m.PLATFORM_SITES_TAG, 'platform'); assert.equal(m.PHARMACY_API_TAG, 'pharmacy-api'); assert.equal(serviceId('PLATFORM_PROVIDER_TAG'), 'platform-provider');
+  assert.equal(m.PLATFORM_SITES_TAG, 'platform'); assert.equal(m.PLATFORM_PROVIDER_TAG, 'provider'); assert.equal(m.PHARMACY_API_TAG, 'pharmacy-api'); assert.equal(serviceId('PLATFORM_PROVIDER_TAG'), 'platform-provider');
 });
 test('build produces a valid manifest with compatibility metadata for exactly the released services', () => {
   const m = mk(); assert.deepEqual(validateManifest(m), []);
@@ -99,7 +99,7 @@ test('build produces a valid manifest with compatibility metadata for exactly th
 test('W415 carry-forward: an unchanged service keeps the compat values of the previous manifest; a changed one does not inherit them', () => {
   const prev = mk();
   const own = { 'platform-provider': { ...base, appVersion: 'new', snapshotSchemaEmits: 2, snapshotFeaturesEmits: [] } };
-  const changedDigests = { ...digests, [`${reg}/platform:cccc3333-provider-svc`]: d(33) };
+  const changedDigests = { ...digests, [`${reg}/provider:cccc3333-provider-svc`]: d(33) };
   const m = buildManifest({ env: 'test', releaseId: 'r2', registry: reg, releaseEnvText: releaseEnv, composeText: compose, digests: changedDigests, compat: own, previous: prev, now: '2026-12-26T00:00:00Z' });
   assert.deepEqual(validateManifest(m), []);
   assert.equal(m.services.passport.compat.appVersion, 'abc'); assert.equal(m.services.passport.compat.provenance, 'carried-forward');
@@ -120,7 +120,7 @@ test('W415 bootstrap: first adoption fills only appVersion, dbSchema and apiCont
 });
 test('W415 other products: a service this release does not ship, deployed by another product since the previous manifest, is recorded unasserted without bootstrap; a shipped service stays strict', () => {
   const prev = mk();
-  const moved = { ...digests, [`${reg}/passport:dddd4444`]: d(44), [`${reg}/platform:cccc3333-provider-svc`]: d(33) };
+  const moved = { ...digests, [`${reg}/passport:dddd4444`]: d(44), [`${reg}/provider:cccc3333-provider-svc`]: d(33) };
   const m = buildManifest({ env: 'test', releaseId: 'r3', registry: reg, releaseEnvText: releaseEnv, composeText: compose, digests: moved, compat: {}, previous: prev, releaseServices: ['platform-provider'], now: '2026-12-26T00:00:00Z' });
   assert.deepEqual(m.services.passport.compat, { appVersion: 'dddd4444', dbSchema: 'unasserted', apiContract: 'unasserted', provenance: 'other-release-unasserted' });
   assert.ok(validateManifest(m).some((e) => /platform-provider: compat\.appVersion is required/.test(e)), 'the shipped service is never filled');

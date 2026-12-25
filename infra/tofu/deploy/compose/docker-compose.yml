@@ -93,7 +93,8 @@ services:
 
   platform-provider:
     profiles: [services]
-    image: ${KX_REGISTRY}/platform:${PLATFORM_PROVIDER_TAG:-unset}
+    # W445: the Provider image is pulled from its own repository kx-test/provider (same digest as kx-test/platform:<tag>, provider-services pushes both). Rollback: set this line back to /platform and release.
+    image: ${KX_REGISTRY}/provider:${PLATFORM_PROVIDER_TAG:-unset}
     restart: unless-stopped
     env_file: [/opt/kx/env/platform.env]
     environment: { NODE_ENV: production, PORT: "4020", KIORLY_SERVICE_ROLE: provider, JOBS_ENABLED: "false", PRISMA_MIGRATE_ON_BOOT: "false", TRUSTED_PROXY_HOPS: "1", SEPARATION_PORT_CALLER: provider, SEPARATION_PORT_PROVIDER_DIRECTORY_SERVE: "${SEPARATION_PORT_PROVIDER_DIRECTORY_SERVE:-false}", SEPARATION_PORT_BOOKING_SERVE: "${SEPARATION_PORT_BOOKING_SERVE:-false}", SEPARATION_PORT_SERVICE_HANDLE_PROVIDER_SERVE: "${SEPARATION_PORT_SERVICE_HANDLE_PROVIDER_SERVE:-true}", SEPARATION_PORT_OWNER_READ_MARKETPLACE_REMOTE: "${SEPARATION_PORT_OWNER_READ_MARKETPLACE_REMOTE:-false}", SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_REMOTE: "${SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_REMOTE:-false}", SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_REMOTE: "${SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_REMOTE:-false}", SEPARATION_PEER_MARKETPLACE_URL: "http://platform-api:4000" }
