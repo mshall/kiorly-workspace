@@ -24,7 +24,7 @@ const D = {
   upgradePath: { rule: 'renderer first, publisher second' }, rollbackPath: { rule: 'never roll the renderer behind the running publisher' },
 };
 const releaseEnv = `KX_REGISTRY=${reg}\nPLATFORM_TAG=aaaa1111\nPLATFORM_SITES_TAG=bbbb2222-sites\nPLATFORM_PROVIDER_TAG=cccc3333-provider-svc\nPASSPORT_TAG=dddd4444\nPHARMACY_API_TAG=eeee5555\nLAB_API_TAG=ffff6666\n`;
-const digests = { [`${reg}/platform:aaaa1111`]: d(1), [`${reg}/platform:bbbb2222-sites`]: d(2), [`${reg}/platform:cccc3333-provider-svc`]: d(3), [`${reg}/passport:dddd4444`]: d(4), [`${reg}/pharmacy-api:eeee5555`]: d(5), [`${reg}/lab-api:ffff6666`]: d(6) };
+const digests = { [`${reg}/platform:aaaa1111`]: d(1), [`${reg}/platform:bbbb2222-sites`]: d(2), [`${reg}/provider:cccc3333-provider-svc`]: d(3), [`${reg}/passport:dddd4444`]: d(4), [`${reg}/pharmacy-api:eeee5555`]: d(5), [`${reg}/lab-api:ffff6666`]: d(6) };
 const base = { appVersion: 'abc', dbSchema: 'none', apiContract: 'v1' };
 const compat = (max, features, emits, emitted) => ({ platform: base, passport: base, 'pharmacy-api': base, 'lab-api': base,
   'platform-sites': { ...base, rendererVersion: '1.0.0', snapshotSchemaMax: max, ...(features ? { snapshotFeatures: features } : {}) },
