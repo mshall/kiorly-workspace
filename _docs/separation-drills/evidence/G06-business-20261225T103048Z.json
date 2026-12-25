@@ -1,0 +1,16 @@
+{
+  "gate": "G06", "level": "business",
+  "gateTitle": "Marketplace down while Provider Services keep operating",
+  "environment": "AWS TEST",
+  "buildId": "386199e26a03cea347f722ee05148c6f8dbb1a29",
+  "buildAt": "2026-12-25T10:25:24.287Z",
+  "finishedAt": "2026-12-25T10:30:48Z",
+  "result": "PARTIAL", "evidenceLabel": "REAL_TEST",
+  "checks": [
+    {"check": "marketplace api health while stopped", "observed": "502", "expected": "non-200 (marketplace down)"},
+    {"check": "provider specialties while marketplace down", "observed": "200", "expected": "200"},
+    {"check": "provider care-types while marketplace down", "observed": "200", "expected": "200"},
+    {"check": "restored", "observed": "health 200", "expected": "200"}
+  ],
+  "notes": "G06 business re-run on TEST build 386199e2 (builtAt 10:25:24Z). First attempt saw pre-health 502 (redeploy in progress) -> discarded; started api, health 200, then redid cleanly: pre-health 200, stop -> 502, specialties/care-types 200, start -> health 200."
+}
