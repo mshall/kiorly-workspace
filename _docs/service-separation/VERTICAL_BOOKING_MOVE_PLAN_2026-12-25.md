@@ -4,7 +4,7 @@ Author W471 (Claude), 25 Dec 2026. Status: PLAN plus one guard slice. Nothing de
 
 Labels: **MEASURED** (command run by W471 on the stated head), **CODE-READ** (read, not executed), **UNVERIFIED** (not observed). Heads: marketplace `3fad58d5` (platform pin 0.14.1), provider-services `3a3bff2` (platform 0.16.0), backend-components `2f28e24` (0.16.1), workspace `3cc9b718`.
 
-Related, not touched here: W451 (marketplace `Docs/DATA_SEPARATION_PLAN.md`, cross-access removals), W433 (Growth ops move, address port), W456 (contracts waves 1 to 5), the F-01 precedent (`PartnerRegistration`, Clinic `AH-C2_PARTNER_REGISTRY_OWNERSHIP_F01_2026-12-25.md`, W158 and W260).
+Slice PR: marketplace PR 564 (step P0 register). Related, not touched here: W451 (marketplace `Docs/DATA_SEPARATION_PLAN.md`, cross-access removals), W433 (Growth ops move, address port), W456 (contracts waves 1 to 5), the F-01 precedent (`PartnerRegistration`, Clinic `AH-C2_PARTNER_REGISTRY_OWNERSHIP_F01_2026-12-25.md`, W158 and W260).
 
 ## 1. What "vertical booking" is
 
