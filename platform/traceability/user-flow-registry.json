@@ -5,67 +5,67 @@
   "commits": {
    "kiorly-clinic": {
     "sha": "99b52e85",
-    "ref": "HEAD",
+    "ref": "origin/main",
     "localHead": "99b52e85"
    },
    "kiorex-platform": {
     "sha": "ce00d363",
-    "ref": "HEAD",
+    "ref": "origin/main",
     "localHead": "ce00d363"
    },
    "kiorly-pharmacy": {
     "sha": "74c0b4b6",
-    "ref": "HEAD",
+    "ref": "origin/main",
     "localHead": "74c0b4b6"
    },
    "kiorly-lab": {
     "sha": "7fc8e368",
-    "ref": "HEAD",
+    "ref": "origin/main",
     "localHead": "7fc8e368"
    },
    "kiorly-radiology": {
     "sha": "36657981",
-    "ref": "HEAD",
+    "ref": "origin/main",
     "localHead": "36657981"
    },
    "kiorly-dental": {
     "sha": "339f3f27",
-    "ref": "HEAD",
+    "ref": "origin/main",
     "localHead": "339f3f27"
    },
    "kiorex-account": {
     "sha": "f61a1db8",
-    "ref": "HEAD",
+    "ref": "origin/main",
     "localHead": "f61a1db8"
    },
    "kiorex-erx-core": {
     "sha": "ec914967",
-    "ref": "HEAD",
+    "ref": "origin/main",
     "localHead": "ec914967"
    },
    "kiorex-patient-identity": {
     "sha": "58615f27",
-    "ref": "HEAD",
+    "ref": "origin/main",
     "localHead": "58615f27"
    },
    "kiorex-pay-contract": {
     "sha": "050dca2c",
-    "ref": "HEAD",
+    "ref": "origin/main",
     "localHead": "050dca2c"
    },
    "kiorly-staff-app": {
     "sha": "4e35fae7",
-    "ref": "HEAD",
+    "ref": "origin/main",
     "localHead": "4e35fae7"
    },
    "kiorex-contracts": {
-    "sha": "b33ab097",
-    "ref": "HEAD",
-    "localHead": "b33ab097"
+    "sha": "0a8cbf4d",
+    "ref": "origin/main",
+    "localHead": "0a8cbf4d"
    },
    "workspace-root": {
     "sha": "8026a8eb",
-    "ref": "HEAD",
+    "ref": "origin/main",
     "localHead": "8026a8eb"
    }
   },
@@ -3969,7 +3969,7 @@
   "separation": "Clinical machines never read payment status to change a clinical result. The deposit path reads the appointment status (deposit-settlement.service) to decide settlement; the reverse direction (payment failure changing a clinical state) was not found. Unsafe home-visit abort moves the booking to CANCELLED and the deposit to HOLD_FOR_REVIEW, not to NO_SHOW (booking-state.ts)."
  },
  "flagCatalogue": {
-  "count": 293,
+  "count": 332,
   "defaultState": "ON"
  }
 }
