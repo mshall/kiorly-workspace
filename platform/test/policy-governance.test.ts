@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  TRANSITIONS, POLICY_STATES, effectiveStateAt, evaluate, eventHash, stateAt, transition, verifyEventChain, contentHash, recordValidAt,
+  windowEnd, TRANSITIONS, POLICY_STATES, effectiveStateAt, evaluate, eventHash, stateAt, transition, verifyEventChain, contentHash, recordValidAt,
   type ActivationWindow, type EventName, type PolicyEvent, type PolicySet, type PolicyState, type PolicyVersion, type Registry, type Role, type ValidationRecord, type VersionBundle,
 } from "../engines/policy-governance.ts";
 import { GENESIS } from "../engines/audit-chain.ts";
@@ -518,4 +518,177 @@ test("scope: a parameter held only by a general set is not used when the operati
   const regS: Registry = { ...reg, operations: { OS: { id: "OS", class: "GATED", keys: ["struct.s"], minScope: "LEGAL_ENTITY" }, OL: { id: "OL", class: "GATED", keys: ["legal.a"], minScope: "LEGAL_ENTITY" } } };
   const run = (op: string) => evaluate(regS, [sGeneral], [], { operation: op, country: "EG", legalEntityId: "A", asOf: T3 });
   assert.equal(run("OS").decision, "ALLOWED"); assert.equal(run("OL").decision, "BLOCKED");
+});
+
+// ---------- W513: window close (retire) and entity-shadow semantics in the core ----------
+const closeReq = (now: string, closesAt: string | undefined, over: Partial<Parameters<typeof transition>[2]> = {}): Parameters<typeof transition>[2] =>
+  ({ event: "CLOSE_WINDOW", actorId: "approver", role: "APPROVER", now, mfaFresh: true, ticketNo: "CLS-1", reasonCode: "ROLLBACK", ...(closesAt !== undefined ? { closesAt } : {}), ...over });
+const open = (id: string, over: Partial<PolicyVersion> = {}): VersionBundle => activeBundle(id, { effectiveTo: undefined, ...over });
+const sched = (id: string, over: Partial<PolicyVersion> = {}): VersionBundle => {
+  let b = bundle(ver(id, over), bothRecords(id));
+  b = act(b, { event: "SUBMIT", actorId: "maker", role: "AUTHOR", now: T0 });
+  b = act(b, { event: "RECORD_VALIDATED", actorId: "recorder", role: "RECORDER", now: T1 });
+  b = act(b, { event: "APPROVE", actorId: "approver", role: "APPROVER", now: T1, mfaFresh: true, ticketNo: "APR-2" });
+  return act(b, { event: "SCHEDULE", actorId: "approver", role: "APPROVER", now: T1, mfaFresh: true });
+};
+
+test("W513 gap 1: an open-ended ACTIVE version is ended by CLOSE_WINDOW, so a successor can activate and supersede it", () => {
+  const v1 = open("v1"), v2 = sched("v2", { versionNo: 2, effectiveFrom: T3, effectiveTo: T4, params: [{ key: "legal.a", value: 9 }] });
+  assert.deepEqual(transition(reg, v2, { event: "ACTIVATE", actorId: "c", role: "SYSTEM", now: T3, others: [v1] }), { ok: false, code: "VERSION_CONFLICT" }, "control: without a close the old version blocks the successor");
+  const closed = act(v1, closeReq(day(50), T3));
+  assert.equal(stateAt(closed.events, day(50)), "ACTIVE", "closing a window is not a state change");
+  assert.equal(verifyEventChain(closed.events), null);
+  assert.equal(closed.events[closed.events.length - 1]!.closesAt, T3);
+  const v2a = act(v2, { event: "ACTIVATE", actorId: "c", role: "SYSTEM", now: T3, others: [closed] });
+  const sets = [set([closed, v2a])];
+  assert.equal(ev(sets, "GATED_LEGAL", day(100)).values["legal.a"]!.value, 7, "before the end the old value");
+  assert.equal(ev(sets, "GATED_LEGAL", T3).values["legal.a"]!.value, 9, "no gap and no overlap at the handover");
+  assert.equal(effectiveStateAt(reg, closed, T3), "EXPIRED");
+  const sup = transition(reg, closed, { event: "SUPERSEDE", actorId: "c", role: "SYSTEM", now: T3, successor: v2a });
+  assert.ok(sup.ok, "predecessor end (from the close) equals successor start");
+  assert.equal(ev([set([open("v1"), v2a])], "GATED_LEGAL", T3).activation, "INACTIVE_CONFLICT", "control: the same data without the close conflicts");
+});
+
+test("W513 CLOSE_WINDOW guards: role, MFA, ticket, reason, state, and a date that is not before now or does not shorten the window", () => {
+  const a = open("v1"), now = day(50);
+  assert.deepEqual(transition(reg, a, closeReq(now, T3, { role: "SUSPENDER" })), { ok: false, code: "ROLE_NOT_ALLOWED" });
+  assert.deepEqual(transition(reg, a, closeReq(now, T3, { role: "SYSTEM" })), { ok: false, code: "ROLE_NOT_ALLOWED" });
+  assert.deepEqual(transition(reg, a, closeReq(now, T3, { mfaFresh: false })), { ok: false, code: "MFA_REQUIRED" });
+  assert.deepEqual(transition(reg, a, closeReq(now, T3, { ticketNo: " " })), { ok: false, code: "TICKET_REQUIRED" });
+  assert.deepEqual(transition(reg, a, closeReq(now, T3, { reasonCode: "" })), { ok: false, code: "REASON_REQUIRED" });
+  assert.deepEqual(transition(reg, a, closeReq(now, undefined)), { ok: false, code: "DATES_REQUIRED" });
+  assert.deepEqual(transition(reg, a, closeReq(now, "not-a-date")), { ok: false, code: "WINDOW_INVALID" });
+  assert.deepEqual(transition(reg, a, closeReq(now, day(49))), { ok: false, code: "WINDOW_INVALID" }, "history is never rewritten: not before now");
+  assert.equal(transition(reg, a, closeReq(now, now)).ok, true, "closing exactly now is allowed");
+  const bounded = activeBundle("b1", { effectiveTo: T3 });
+  assert.deepEqual(transition(reg, bounded, closeReq(now, T3)), { ok: false, code: "WINDOW_INVALID" }, "equal to the existing end does not shorten");
+  assert.deepEqual(transition(reg, bounded, closeReq(now, T4)), { ok: false, code: "WINDOW_INVALID" }, "cannot extend");
+  assert.equal(transition(reg, bounded, closeReq(now, day(60))).ok, true, "can shorten");
+  const once = act(a, closeReq(now, T3));
+  assert.deepEqual(transition(reg, once, closeReq(day(51), T3)), { ok: false, code: "WINDOW_INVALID" }, "a second close must shorten again");
+  assert.deepEqual(transition(reg, once, closeReq(day(51), T4)), { ok: false, code: "WINDOW_INVALID" }, "a close can never be undone by a later one");
+  assert.equal(transition(reg, once, closeReq(day(51), day(60))).ok, true);
+  for (const st of ["DRAFT", "PENDING_VALIDATION", "VALIDATED", "APPROVED", "SCHEDULED", "EXPIRED", "SUPERSEDED"] as PolicyState[])
+    assert.deepEqual(transition(reg, raw(bundle(ver("x", { effectiveTo: undefined }), bothRecords("x")), "SUBMIT", st, T0), closeReq(T1, T3)), { ok: false, code: "TRANSITION_NOT_ALLOWED" }, st);
+  assert.deepEqual(transition(reg, activeBundle("lazy", { effectiveTo: day(60) }), closeReq(day(70), day(80))), { ok: false, code: "TRANSITION_NOT_ALLOWED" }, "already past its end (lazy expiry)");
+  assert.deepEqual(transition(reg, a, closeReq("2026-01-01T00:00:00Z", T3)), { ok: false, code: "CLOCK_BACKWARDS" });
+});
+
+test("W513 CLOSE_WINDOW works on a SUSPENDED version and the hash chain covers closesAt", () => {
+  let a = open("v1"); a = act(a, { event: "SUSPEND", actorId: "s", role: "SUSPENDER", now: day(20), reasonCode: "P" });
+  const c = act(a, closeReq(day(50), T3));
+  assert.equal(stateAt(c.events, day(60)), "SUSPENDED"); assert.equal(ev([set([c])], "GATED_LEGAL", T3).activation, "INACTIVE_EXPIRED");
+  const tampered = c.events.map((e, i) => (i === c.events.length - 1 ? { ...e, closesAt: T4 } : e));
+  assert.equal(verifyEventChain(tampered), c.events.length, "changing closesAt breaks the chain");
+});
+
+test("W513 property: a close never extends the window, the answer flips exactly at the end, and an earlier asOf is unchanged (seeded)", () => {
+  let seed = 12345; const rnd = (n: number): number => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed % n; };
+  for (let i = 0; i < 60; i++) {
+    const original = rnd(2) === 0 ? undefined : day(120 + rnd(200));
+    let b = original ? activeBundle("p", { effectiveTo: original }) : open("p");
+    let end = original ? Date.parse(original) : Infinity, now = 20 + rnd(30);
+    for (let k = 0; k < 3; k++) {
+      const closesDay = now + rnd(100), r = transition(reg, b, closeReq(day(now), day(closesDay)));
+      const shortens = Date.parse(day(closesDay)) < end;
+      assert.equal(r.ok, shortens, `case ${i}.${k}`);
+      if (r.ok) { b = { ...b, events: [...b.events, ...r.events] }; end = Date.parse(day(closesDay)); }
+      now += 1;
+    }
+    for (const d of [30, 60, 100, 150, 250]) {
+      const t = day(d), want = Date.parse(t) < end ? "ALLOWED" : "BLOCKED";
+      assert.equal(ev([set([b])], "GATED_LEGAL", t).decision, want, `case ${i} day ${d}`);
+    }
+  }
+});
+
+const shadowFixture = (suspend: "none" | "SUSPEND" | "lapse" = "SUSPEND", over: Partial<PolicyVersion> = {}) => {
+  const country = set([activeBundle("c", { params: [{ key: "legal.a", value: 1 }, { key: "acct.b", value: "C" }] })], { setId: "country" });
+  let ent = activeBundle("ea", { params: [{ key: "legal.a", value: 2 }], ...over });
+  if (suspend === "SUSPEND") ent = act(ent, { event: "SUSPEND", actorId: "s", role: "SUSPENDER", now: T3, reasonCode: "P" });
+  if (suspend === "lapse") ent = { ...ent, records: ent.records.map((r) => ({ ...r, revokedAt: T3 })) };
+  return { country, entSet: (b: VersionBundle, o: Partial<PolicySet> = {}) => set([b], { setId: "ea", legalEntityId: "A", ...o }), ent };
+};
+
+test("W513 gap 2: a SUSPENDED entity value shadows the country-wide value (fail closed for that entity only, never a fallback)", () => {
+  const { country, entSet, ent } = shadowFixture();
+  const sets = [country, entSet(ent)];
+  const r = ev(sets, "GATED_LEGAL", T3, { legalEntityId: "A" });
+  assert.equal(r.decision, "BLOCKED"); assert.equal(r.activation, "INACTIVE_SUSPENDED"); assert.equal(r.failClosedReason, "VERSION_SUSPENDED");
+  assert.deepEqual(r.values, {}, "the country-wide value is never applied to the entity"); assert.deepEqual(r.missing, ["legal.a"]);
+  assert.equal(ev(sets, "GATED_LEGAL", T3, { legalEntityId: "B" }).values["legal.a"]!.value, 1, "another entity still gets the country-wide value");
+  assert.equal(ev(sets, "GATED_LEGAL", T3).values["legal.a"]!.value, 1, "no entity in the context: country-wide");
+  assert.equal(ev(sets, "GATED_LEGAL", T2, { legalEntityId: "A" }).values["legal.a"]!.value, 2, "history: before the suspension the entity value counted");
+  assert.equal(ev(sets, "AVAIL", T3, { legalEntityId: "A" }).decision, "ALWAYS_AVAILABLE");
+  assert.equal(ev(sets, "AVAIL", T3, { legalEntityId: "A" }).activation, "INACTIVE_SUSPENDED");
+  const resumed = act(ent, { event: "RESUME", actorId: "a1", role: "APPROVER", now: T3, reasonCode: "OK", mfaFresh: true, secondMfaFresh: true, secondApproverId: "a2" });
+  assert.equal(ev([country, entSet(resumed)], "GATED_LEGAL", T3, { legalEntityId: "A" }).values["legal.a"]!.value, 2, "resume restores the entity value");
+});
+
+test("W513 gap 2: shadowing is per key (a suspended entity version only shadows keys it holds), lapse is reported as unvalidated, and a lapsed record shadows too", () => {
+  const { country, entSet, ent } = shadowFixture();
+  const sets = [country, entSet(ent)];
+  const m = evaluate({ ...reg, operations: { ...reg.operations, BOTH: { id: "BOTH", class: "GATED", keys: ["legal.a", "acct.b"] } } }, sets, [], { operation: "BOTH", country: "EG", legalEntityId: "A", asOf: T3 });
+  assert.equal(m.decision, "BLOCKED"); assert.deepEqual(m.missing, ["legal.a"]); assert.equal(m.values["acct.b"]!.value, "C", "a key the suspended version does not hold still comes from the country-wide set");
+  const lapse = shadowFixture("lapse");
+  const r = ev([lapse.country, lapse.entSet(lapse.ent)], "GATED_LEGAL", T3, { legalEntityId: "A" });
+  assert.equal(r.decision, "BLOCKED"); assert.equal(r.activation, "INACTIVE_UNVALIDATED"); assert.equal(r.failClosedReason, "VALIDATION_RECORD_MISSING"); assert.deepEqual(r.values, {});
+  assert.equal(ev([lapse.country, lapse.entSet(lapse.ent)], "GATED_LEGAL", T2, { legalEntityId: "A" }).values["legal.a"]!.value, 2);
+});
+
+test("W513 gap 2: product and class sets shadow too; equal specificity from another dimension also fails closed; a general or the same set never shadows", () => {
+  const country = set([activeBundle("c", { params: [{ key: "legal.a", value: 1 }] })], { setId: "country" });
+  const susp = (id: string) => act(activeBundle(id, { params: [{ key: "legal.a", value: 2 }] }), { event: "SUSPEND", actorId: "s", role: "SUSPENDER", now: T3, reasonCode: "P" });
+  const prod = set([susp("p")], { setId: "p", productCode: "PAY" }), cls = set([susp("k")], { setId: "k", providerClass: "CLINIC" });
+  assert.equal(ev([country, prod], "GATED_LEGAL", T3, { productCode: "PAY" }).decision, "BLOCKED");
+  assert.equal(ev([country, prod], "GATED_LEGAL", T3, { productCode: "OTHER" }).decision, "ALLOWED");
+  assert.equal(ev([country, cls], "GATED_LEGAL", T3, { providerClass: "CLINIC" }).decision, "BLOCKED");
+  const entActive = set([activeBundle("e", { params: [{ key: "legal.a", value: 3 }] })], { setId: "e", legalEntityId: "A" });
+  assert.equal(ev([country, entActive, prod], "GATED_LEGAL", T3, { legalEntityId: "A", productCode: "PAY" }).decision, "BLOCKED", "equal specificity: the suspended one is not outranked");
+  const entOnlyActive = set([activeBundle("e2", { params: [{ key: "legal.a", value: 3 }] })], { setId: "e2", legalEntityId: "A" }), prodMore = set([susp("pm")], { setId: "pm", productCode: "PAY" });
+  assert.equal(ev([entOnlyActive, prodMore], "GATED_LEGAL", T3, { legalEntityId: "A", productCode: "PAY" }).decision, "BLOCKED");
+  const generalSuspended = set([susp("g")], { setId: "country" }), entA = set([activeBundle("ea", { params: [{ key: "legal.a", value: 2 }] })], { setId: "ea", legalEntityId: "A" });
+  assert.equal(ev([generalSuspended, entA], "GATED_LEGAL", T3, { legalEntityId: "A" }).values["legal.a"]!.value, 2, "a suspended general version never shadows a more specific active one");
+  const mixed = set([susp("old"), activeBundle("new", { versionNo: 2, effectiveFrom: T3, params: [{ key: "legal.a", value: 8 }] })], { setId: "country2" });
+  assert.equal(ev([mixed], "GATED_LEGAL", T3).values["legal.a"]?.value, 8, "within one set an active version is not shadowed by its own suspended predecessor");
+});
+
+test("W513 property: when an entity version is suspended the entity never receives a value from a broader set; other entities are unchanged (seeded)", () => {
+  let seed = 777; const rnd = (n: number): number => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed % n; };
+  for (let i = 0; i < 60; i++) {
+    const country = set([activeBundle("c", { params: [{ key: "legal.a", value: 1 }] })], { setId: "country" });
+    const entities = ["A", "B", "C"], suspendedFor = entities.filter(() => rnd(2) === 0), sets = [country];
+    for (const e of entities) {
+      if (rnd(3) === 0) continue; // this entity has no override
+      let b = activeBundle(`e${e}${i}`, { params: [{ key: "legal.a", value: 10 + entities.indexOf(e) }] });
+      if (suspendedFor.includes(e)) b = act(b, { event: "SUSPEND", actorId: "s", role: "SUSPENDER", now: T3, reasonCode: "P" });
+      sets.push(set([b], { setId: `s${e}`, legalEntityId: e }));
+    }
+    for (const e of entities) {
+      const has = sets.some((s) => s.legalEntityId === e), r = ev(sets, "GATED_LEGAL", T3, { legalEntityId: e });
+      if (has && suspendedFor.includes(e)) { assert.equal(r.decision, "BLOCKED", `${i}${e}`); assert.deepEqual(r.values, {}); }
+      else if (has) assert.equal(r.values["legal.a"]!.value, 10 + entities.indexOf(e), `${i}${e}`);
+      else assert.equal(r.values["legal.a"]!.value, 1, `${i}${e}`);
+    }
+  }
+});
+
+test("W513 windowEnd takes the earliest end of the log, EXPIRE and RESUME honour a close, and a held-but-empty key is reported as suspended", () => {
+  const base = open("v1");
+  const late = raw(raw(base, "CLOSE_WINDOW", "ACTIVE", day(40), { closesAt: T4 }), "CLOSE_WINDOW", "ACTIVE", day(41), { closesAt: T3 }), early = raw(raw(base, "CLOSE_WINDOW", "ACTIVE", day(40), { closesAt: T3 }), "CLOSE_WINDOW", "ACTIVE", day(41), { closesAt: T4 });
+  assert.equal(windowEnd(late), T3); assert.equal(windowEnd(early), T3, "order of events does not matter: the earliest end holds");
+  assert.equal(windowEnd(base), undefined); assert.equal(windowEnd(activeBundle("b", { effectiveTo: T3 })), T3);
+  const closed = act(base, closeReq(day(50), T3));
+  assert.deepEqual(transition(reg, closed, { event: "EXPIRE", actorId: "c", role: "SYSTEM", now: day(100) }), { ok: false, code: "NOT_EXPIRED" });
+  assert.equal(transition(reg, closed, { event: "EXPIRE", actorId: "c", role: "SYSTEM", now: T3 }).ok, true, "the close makes the open-ended version expirable at its end");
+  const sus = act(closed, { event: "SUSPEND", actorId: "s", role: "SUSPENDER", now: day(60), reasonCode: "P" });
+  const res = { event: "RESUME" as const, actorId: "a1", role: "APPROVER" as const, reasonCode: "OK", mfaFresh: true, secondMfaFresh: true, secondApproverId: "a2" };
+  assert.equal(transition(reg, sus, { ...res, now: day(100) }).ok, true, "resume inside the closed window");
+  assert.deepEqual(transition(reg, sus, { ...res, now: T3 }), { ok: false, code: "WINDOW_INVALID" }, "resume at or after the close is refused");
+  // a suspended entity version that holds the key shadows even when the only live set does not hold it (reason is the suspension, not an empty parameter)
+  const country = set([activeBundle("c", { params: [{ key: "acct.b", value: "C" }, { key: "legal.a", value: null }] })], { setId: "country" });
+  const ent = act(activeBundle("ea", { params: [{ key: "legal.a", value: 2 }] }), { event: "SUSPEND", actorId: "s", role: "SUSPENDER", now: T3, reasonCode: "P" });
+  const r = ev([country, set([ent], { setId: "ea", legalEntityId: "A" })], "GATED_LEGAL", T3, { legalEntityId: "A" });
+  assert.equal(r.failClosedReason, "VERSION_SUSPENDED"); assert.equal(r.activation, "INACTIVE_SUSPENDED");
+  const lapse = shadowFixture("lapse"); assert.equal(ev([lapse.country, lapse.entSet(lapse.ent)], "GATED_LEGAL", T3, { legalEntityId: "A" }).readiness.professionallyValidated, "NO");
 });

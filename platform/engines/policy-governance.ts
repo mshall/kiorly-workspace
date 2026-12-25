@@ -17,6 +17,8 @@ export const REQUIRED_VALIDATOR: Readonly<Record<ParameterKind, ValidatorKind | 
 export type Role = "AUTHOR" | "RECORDER" | "APPROVER" | "SUSPENDER" | "SYSTEM";
 export type EventName = "SUBMIT" | "RECORD_VALIDATED" | "RETURN" | "APPROVE" | "SCHEDULE" | "ACTIVATE" | "VALIDATION_LAPSED" | "SUSPEND" | "RESUME" | "SUPERSEDE" | "EXPIRE" | "WITHDRAW";
 export type ParamEventName = "SUSPEND_PARAMETER" | "RESUME_PARAMETER";
+/** W513: ends the window of an ACTIVE or SUSPENDED version at `closesAt` without changing its state (version content is immutable, so the early end lives in the log). */
+export type WindowEventName = "CLOSE_WINDOW";
 
 export interface TransitionRow { id: string; from: readonly PolicyState[]; event: EventName; to: PolicyState; roles: readonly Role[] }
 /** The only legal state changes. Every other (state, event) pair is refused with TRANSITION_NOT_ALLOWED. */
@@ -42,7 +44,7 @@ export interface Registry { countries: readonly string[]; parameters: Readonly<R
 
 export interface ParameterEntry { key: string; value: unknown | null }
 export interface PolicyVersion { id: string; setId: string; versionNo: number; country: string; effectiveFrom: string; effectiveTo?: string; reviewDueAt?: string; params: readonly ParameterEntry[]; makerId: string }
-export interface PolicyEvent { seq: number; event: EventName | ParamEventName; from: PolicyState; to: PolicyState; at: string; actorId: string; role: Role; reasonCode?: string; parameterKey?: string; prevHash: string; hash: string }
+export interface PolicyEvent { seq: number; event: EventName | ParamEventName | WindowEventName; from: PolicyState; to: PolicyState; at: string; actorId: string; role: Role; reasonCode?: string; parameterKey?: string; closesAt?: string; prevHash: string; hash: string }
 export interface ValidationRecord { id: string; versionId: string; validatorKind: ValidatorKind; validatorRef: string; country: string; keys: readonly string[]; outcome: "VALIDATED" | "REJECTED"; validFrom: string; validUntil?: string; documentRefs: readonly string[]; recordedBy: string; recordedAt: string; revokedAt?: string; revokedBy?: string }
 export interface Approval { versionId: string; approverId: string; mfaFresh: boolean; ticketNo: string; at: string }
 export interface VersionBundle { version: PolicyVersion; events: readonly PolicyEvent[]; records: readonly ValidationRecord[]; approvals?: readonly Approval[] }
@@ -70,6 +72,12 @@ export function suspendedParametersAt(events: readonly PolicyEvent[], t: string)
   }
   return out;
 }
+/** The end of the version's window: its own `effectiveTo`, shortened by every CLOSE_WINDOW in the log (each one can only shorten, so the earliest wins). Infinity-like `undefined` means open-ended. */
+export function windowEnd(b: VersionBundle): string | undefined {
+  let end = b.version.effectiveTo;
+  for (const e of b.events) if (e.event === "CLOSE_WINDOW" && e.closesAt !== undefined && (end === undefined || ms(e.closesAt) < ms(end))) end = e.closesAt;
+  return end;
+}
 /** A validation record counts at `t` only if it validated, had been recorded, its window covers t, and it was not revoked at or before t. */
 export function recordValidAt(r: ValidationRecord, t: string): boolean {
   if (r.outcome !== "VALIDATED" || ms(r.recordedAt) > ms(t) || ms(r.validFrom) > ms(t)) return false;
@@ -89,7 +97,7 @@ const allValuedValidatedAt = (reg: Registry, b: VersionBundle, t: string): boole
 /** The state that counts at `t`: the logged state plus the lazy rules, so a late scheduler can never extend, delay or hide a policy. */
 export function effectiveStateAt(reg: Registry, b: VersionBundle, t: string): PolicyState {
   const base = stateAt(b.events, t), v = b.version;
-  const past = v.effectiveTo !== undefined && ms(t) >= ms(v.effectiveTo);
+  const end = windowEnd(b), past = end !== undefined && ms(t) >= ms(end);
   if (base === "SCHEDULED") {
     if (past) return "EXPIRED";
     if (ms(t) < ms(v.effectiveFrom)) return "SCHEDULED";
@@ -120,8 +128,8 @@ export const contentHash = (v: PolicyVersion): string => createHash("sha256").up
 export type TransitionCode = "TRANSITION_NOT_ALLOWED" | "ROLE_NOT_ALLOWED" | "SAME_PERSON" | "MFA_REQUIRED" | "TICKET_REQUIRED" | "REASON_REQUIRED" | "NOT_YET_EFFECTIVE" | "WINDOW_INVALID" | "VALUE_INVALID" | "NOTHING_TO_SUBMIT" | "DATES_REQUIRED"
   | "VALIDATION_MISSING" | "SECOND_APPROVER_REQUIRED" | "VERSION_CONFLICT" | "NOT_EXPIRED" | "CLOCK_BACKWARDS" | "UNKNOWN_COUNTRY" | "STILL_VALIDATED" | "PARAMETER_UNKNOWN" | "SUCCESSOR_REQUIRED";
 export interface TransitionRequest {
-  event: EventName | ParamEventName; actorId: string; role: Role; now: string; reasonCode?: string;
-  mfaFresh?: boolean; ticketNo?: string; secondApproverId?: string; secondMfaFresh?: boolean; parameterKey?: string;
+  event: EventName | ParamEventName | WindowEventName; actorId: string; role: Role; now: string; reasonCode?: string;
+  mfaFresh?: boolean; ticketNo?: string; secondApproverId?: string; secondMfaFresh?: boolean; parameterKey?: string; closesAt?: string;
   /** Other versions of the same set (for overlap and predecessor checks on ACTIVATE) and, for SUPERSEDE, the successor that became ACTIVE. */
   others?: readonly VersionBundle[]; successor?: VersionBundle;
 }
@@ -130,7 +138,7 @@ const refuse = (code: TransitionCode): TransitionResult => ({ ok: false, code })
 
 function draftEvent(b: VersionBundle, req: TransitionRequest, to: PolicyState, from: PolicyState): PolicyEvent {
   const prev = b.events.length ? b.events[b.events.length - 1]!.hash : GENESIS;
-  const base: Omit<PolicyEvent, "hash"> = { seq: b.events.length + 1, event: req.event, from, to, at: req.now, actorId: req.actorId, role: req.role, prevHash: prev, ...(req.reasonCode ? { reasonCode: req.reasonCode } : {}), ...(req.parameterKey ? { parameterKey: req.parameterKey } : {}) };
+  const base: Omit<PolicyEvent, "hash"> = { seq: b.events.length + 1, event: req.event, from, to, at: req.now, actorId: req.actorId, role: req.role, prevHash: prev, ...(req.reasonCode ? { reasonCode: req.reasonCode } : {}), ...(req.parameterKey ? { parameterKey: req.parameterKey } : {}), ...(req.event === "CLOSE_WINDOW" && req.closesAt ? { closesAt: req.closesAt } : {}) };
   return { ...base, hash: eventHash(prev, base) };
 }
 
@@ -152,6 +160,19 @@ export function transition(reg: Registry, b: VersionBundle, req: TransitionReque
       if (!nonEmpty(req.secondApproverId) || req.secondApproverId === req.actorId) return refuse("SECOND_APPROVER_REQUIRED");
       if (!nonEmpty(req.reasonCode)) return refuse("REASON_REQUIRED");
     }
+    return { ok: true, events: [draftEvent(b, req, from, from)] };
+  }
+  // window close (retire): an ACTIVE or SUSPENDED version ends early so that a successor or a rollback clone can take over. No state change; one approver with fresh MFA and a ticket (design T5, T15).
+  if (req.event === "CLOSE_WINDOW") {
+    const st = effectiveStateAt(reg, b, req.now);
+    if (st !== "ACTIVE" && st !== "SUSPENDED") return refuse("TRANSITION_NOT_ALLOWED");
+    if (req.role !== "APPROVER") return refuse("ROLE_NOT_ALLOWED");
+    if (!req.mfaFresh) return refuse("MFA_REQUIRED");
+    if (!nonEmpty(req.ticketNo)) return refuse("TICKET_REQUIRED");
+    if (!nonEmpty(req.reasonCode)) return refuse("REASON_REQUIRED");
+    if (req.closesAt === undefined) return refuse("DATES_REQUIRED");
+    const end = windowEnd(b);
+    if (!validIso(req.closesAt) || ms(req.closesAt) < ms(req.now) || (end !== undefined && ms(req.closesAt) >= ms(end))) return refuse("WINDOW_INVALID");
     return { ok: true, events: [draftEvent(b, req, from, from)] };
   }
   const row = TRANSITIONS.find((t) => t.event === req.event && t.from.includes(from));
@@ -200,8 +221,8 @@ export function transition(reg: Registry, b: VersionBundle, req: TransitionReque
       for (const o of req.others ?? []) {
         if (o.version.id === v.id) continue;
         const st = effectiveStateAt(reg, o, req.now);
-        // an ACTIVE or SUSPENDED version always has `now` inside its own window, and so do we: so it overlaps unless it ends exactly where we start (our predecessor)
-        if ((st === "ACTIVE" || st === "SUSPENDED") && o.version.effectiveTo !== v.effectiveFrom) return refuse("VERSION_CONFLICT");
+        // an ACTIVE or SUSPENDED version has `now` inside its own window, and so do we: it overlaps. A predecessor must have ended (its own end or a CLOSE_WINDOW) at or before our start.
+        if (st === "ACTIVE" || st === "SUSPENDED") return refuse("VERSION_CONFLICT");
       }
       break;
     }
@@ -210,16 +231,17 @@ export function transition(reg: Registry, b: VersionBundle, req: TransitionReque
       if (!req.mfaFresh || !req.secondMfaFresh) return refuse("MFA_REQUIRED");
       if (!nonEmpty(req.secondApproverId) || req.secondApproverId === req.actorId) return refuse("SECOND_APPROVER_REQUIRED");
       if (!allValuedValidatedAt(reg, b, req.now)) return refuse("VALIDATION_MISSING");
-      if (ms(req.now) < ms(v.effectiveFrom) || (v.effectiveTo !== undefined && ms(req.now) >= ms(v.effectiveTo))) return refuse("WINDOW_INVALID");
+      const end = windowEnd(b);
+      if (ms(req.now) < ms(v.effectiveFrom) || (end !== undefined && ms(req.now) >= ms(end))) return refuse("WINDOW_INVALID");
       break;
     }
     case "SUPERSEDE": {
       const s = req.successor;
       if (!s || s.version.id === v.id || s.version.setId !== v.setId) return refuse("SUCCESSOR_REQUIRED");
-      if (effectiveStateAt(reg, s, req.now) !== "ACTIVE" || v.effectiveTo !== s.version.effectiveFrom) return refuse("SUCCESSOR_REQUIRED");
+      if (effectiveStateAt(reg, s, req.now) !== "ACTIVE" || windowEnd(b) !== s.version.effectiveFrom) return refuse("SUCCESSOR_REQUIRED");
       break;
     }
-    case "EXPIRE": if (v.effectiveTo === undefined || ms(req.now) < ms(v.effectiveTo)) return refuse("NOT_EXPIRED"); break;
+    case "EXPIRE": { const end = windowEnd(b); if (end === undefined || ms(req.now) < ms(end)) return refuse("NOT_EXPIRED"); break; }
     default: break;
   }
   return { ok: true, events: [draftEvent(b, req, row.to, from)], transition: row.id };
@@ -271,7 +293,9 @@ export function evaluate(reg: Registry, sets: readonly PolicySet[], activations:
   if (gated && c.snapshot === "STALE_EXPIRED") return out("INACTIVE_STALE_SNAPSHOT", ["SNAPSHOT_STALE"]);
   const candidates = sets.filter((s) => scopeMatches(s, c));
   const live: { s: PolicySet; b: VersionBundle }[] = [], seen: { s: PolicySet; b: VersionBundle; st: PolicyState }[] = [];
+  const suspended: { s: PolicySet; b: VersionBundle; lapsed: boolean }[] = []; // in force but not operational: they SHADOW broader sets for the keys they hold
   for (const s of candidates) {
+    for (const b of s.versions) if (effectiveStateAt(reg, b, c.asOf) === "SUSPENDED") suspended.push({ s, b, lapsed: stateAt(b.events, c.asOf) === "ACTIVE" });
     const operational = s.versions.filter((b) => effectiveStateAt(reg, b, c.asOf) === "ACTIVE");
     if (operational.length > 1) return out("INACTIVE_CONFLICT", ["VERSION_CONFLICT"]);
     if (operational[0]) live.push({ s, b: operational[0] });
@@ -290,6 +314,9 @@ export function evaluate(reg: Registry, sets: readonly PolicySet[], activations:
   for (const key of op.keys) {
     const def = reg.parameters[key];
     const holders = order.filter((h) => h.b.version.params.some((p) => p.key === key && p.value !== null && p.value !== undefined));
+    // a suspended (or validation-lapsed) version of another set that is at least as specific as the best live holder and holds this key shadows every broader value: fail closed, never fall back
+    const shadow = def && suspended.find((x) => x.s.setId !== holders[0]?.s.setId && (holders.length === 0 || spec(x.s) >= spec(holders[0]!.s)) && x.b.version.params.some((p) => p.key === key && p.value !== null && p.value !== undefined));
+    if (shadow) { missing.push(key); reasons.push(shadow.lapsed ? "VALIDATION_RECORD_MISSING" : "VERSION_SUSPENDED"); if (shadow.lapsed) professional = "NO"; continue; }
     if (!def || holders.length === 0) { missing.push(key); reasons.push("PARAMETER_EMPTY"); professional = "NO"; continue; }
     const top = spec(holders[0]!.s), tied = holders.filter((h) => spec(h.s) === top);
     if (tied.length > 1) return out("INACTIVE_CONFLICT", ["VERSION_CONFLICT"]);
@@ -305,7 +332,7 @@ export function evaluate(reg: Registry, sets: readonly PolicySet[], activations:
   const onlyBase = op.keys.every((k) => reg.parameters[k] !== undefined && REQUIRED_VALIDATOR[reg.parameters[k]!.kind] === null);
   const readinessBase = { professionallyValidated: onlyBase ? ("NOT_REQUIRED" as Tri) : professional };
   if (missing.length) {
-    const act: Activation = reasons.includes("PARAMETER_SUSPENDED") ? "INACTIVE_PARAMETER_SUSPENDED" : "INACTIVE_UNVALIDATED";
+    const act: Activation = reasons.includes("PARAMETER_SUSPENDED") ? "INACTIVE_PARAMETER_SUSPENDED" : reasons.includes("VERSION_SUSPENDED") ? "INACTIVE_SUSPENDED" : "INACTIVE_UNVALIDATED";
     const r = finish(c, op, { decision: gated ? "BLOCKED" : "ALWAYS_AVAILABLE", activation: act, reasonCodes: reasons, missing, values, policyVersions: versions, ...(gated ? { failClosedReason: reasons[0] } : {}) });
     r.readiness.professionallyValidated = readinessBase.professionallyValidated; return r;
   }
