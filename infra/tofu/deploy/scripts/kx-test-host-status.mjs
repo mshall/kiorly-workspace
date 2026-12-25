@@ -14,7 +14,7 @@ import { pathToFileURL } from 'node:url';
 export const SERVICES = {
   'platform-api': { env: 'PLATFORM_TAG', repo: 'platform' },
   'platform-jobs': { env: 'PLATFORM_TAG', repo: 'platform' },
-  'platform-provider': { env: 'PLATFORM_PROVIDER_TAG', repo: 'platform' },
+  'platform-provider': { env: 'PLATFORM_PROVIDER_TAG', repo: 'provider' },
   'platform-sites': { env: 'PLATFORM_SITES_TAG', repo: 'platform' },
   passport: { env: 'PASSPORT_TAG', repo: 'passport' },
   'pharmacy-api': { env: 'PHARMACY_API_TAG', repo: 'pharmacy-api' },
