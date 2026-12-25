@@ -118,17 +118,11 @@ export const PUBLISHED_VENDORED_PACKAGES: Readonly<Record<string, { readonly ver
   "@kiorly/offline": { version: "0.1.1", sha256: "04be569ca4666646856b0c823a4053b8661732ebb85f3d117b822c8cab724b98", alsoPinned: [{ version: "0.1.0", sha256: "10b724fb730bfd73bc7614835921e90bff18229a275f81e16d1d463be67b7e98" }], entries: ["", "/testing", "/package.json"] },
   "@kiorly/printing": { version: "0.1.1", sha256: "25a79c151575b969b7a454975ecacb8e6a636974ad3d34961a0ca355f017add0", entries: ["", "/testing", "/web", "/node", "/package.json"] },
   "@kiorly/search": { version: "0.1.0", sha256: "4e7aa6fccdc959500d6e2b3fb67b7b19ff91d386b92fe4ffbab43c9881f2f37d", entries: ["", "/normalize", "/rank", "/federation", "/package.json"] },
-<<<<<<< HEAD
-  "@kiorly/secure-sharing": { version: "0.1.0", sha256: "d8c9952e15e492865c99157872c7c0eabb8993a863f2d3f222018d9c9dc436ee", entries: ["", "/package.json"] },
-  "@kiorly/signature": { version: "0.1.0", sha256: "0e873b6d7f846d0a1498d17a60359d07a2b61d114bd7894c452381c5accdf6a3", entries: ["", "/testing", "/package.json"] },
-  "@kiorly/sync": { version: "0.1.0", sha256: "8af5ac0bfeca24e30d2ed9a0295916b70c0a3c93b2a99bb641cb3246336697ec", entries: ["", "/testing", "/package.json"] },
-  "@kiorly/wallet": { version: "0.1.0", sha256: "269f972b1e57bf254a2d325520c45772dd6cb0b8b09b95ac746ce277f0f6111d", entries: ["", "/package.json"] },
-  "@kiorly/nfc": { version: "0.1.0", sha256: "cea68242a289343c318cf71c0f47acd467179d870e53faa888ab72668d40af92", entries: ["", "/package.json"] },
-=======
   "@kiorly/secure-sharing": { version: "0.1.1", sha256: "d2010d3ee1d1e9959fe2bb30831faedcc7a3066f024d9f7fc87d90355cf50e02", entries: ["", "/package.json"] },
   "@kiorly/signature": { version: "0.1.1", sha256: "74d15a68b90f3cdb5bde762e3a165025aef19894f9d209107da4f1cea3876cde", entries: ["", "/testing", "/package.json"] },
   "@kiorly/sync": { version: "0.1.1", sha256: "9f72681bfcc579d4661a7da7875821aa59e472dc8ae04a99e935d6261e950511", entries: ["", "/testing", "/package.json"] },
->>>>>>> origin/main
+  "@kiorly/wallet": { version: "0.1.0", sha256: "269f972b1e57bf254a2d325520c45772dd6cb0b8b09b95ac746ce277f0f6111d", entries: ["", "/package.json"] },
+  "@kiorly/nfc": { version: "0.1.0", sha256: "cea68242a289343c318cf71c0f47acd467179d870e53faa888ab72668d40af92", entries: ["", "/package.json"] },
   "@kiorly/adaptive-layout": { version: "0.1.0", sha256: "831fb242a7b8a7329c341131dd7d11d2997c2e35fe72c95d8dbaa3a71b9c52b7", entries: ["", "/breakpoints", "/window", "/grid", "/rtl", "/fold", "/layout", "/i18n", "/flag", "/package.json"] },
 };
 /** What the importing package.json pins and what the tarball at that path hashes to (undefined = not declared or not readable). */
