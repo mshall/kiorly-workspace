@@ -59,9 +59,9 @@
     "localHead": "4e35fae7"
    },
    "kiorex-contracts": {
-    "sha": "0a8cbf4d",
+    "sha": "65a8d1e0",
     "ref": "origin/main",
-    "localHead": "0a8cbf4d"
+    "localHead": "65a8d1e0"
    },
    "workspace-root": {
     "sha": "8026a8eb",
@@ -84,7 +84,7 @@
   ],
   "note": "Static analysis of source at the listed commits. No test, deployment or runtime was exercised by this audit unless a field says so; every unlisted claim is UNVERIFIED."
  },
- "count": 237,
+ "count": 261,
  "route": {
   "source": "kiorex-platform apps/api/src/webhooks/webhooks.service.ts route()",
   "handledCases": 57,
@@ -6608,6 +6608,530 @@
    "disposition": {
     "class": "CONTRACT_ONLY",
     "rationale": "contracts 2.24.0 (accounting period engine, D-FIN-PERIOD-CLOSE-1): defined and validated; the engine rules module is not wired to an emitting service yet (flag-gated, shadow first). Remove the R5 baseline entry when emission merges."
+   }
+  },
+  {
+   "eventType": "pay.recovery.refund_after_payout_requested.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayRecoveryClaim",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.27.0 (Kiorly Pay refund recovery and payout holds, unit U10 contract stubs): defined and validated; no scanned product source emits it yet (flag-gated, the legal parameter gate keeps every money operation INACTIVE until validated). Remove the R5 baseline entry when emission merges."
+   }
+  },
+  {
+   "eventType": "pay.recovery.refund_after_payout_approved.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayRecoveryClaim",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.27.0 (Kiorly Pay refund recovery and payout holds, unit U10 contract stubs): defined and validated; no scanned product source emits it yet (flag-gated, the legal parameter gate keeps every money operation INACTIVE until validated). Remove the R5 baseline entry when emission merges."
+   }
+  },
+  {
+   "eventType": "pay.recovery.refund_after_payout_executed.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayRecoveryClaim",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.27.0 (Kiorly Pay refund recovery and payout holds, unit U10 contract stubs): defined and validated; no scanned product source emits it yet (flag-gated, the legal parameter gate keeps every money operation INACTIVE until validated). Remove the R5 baseline entry when emission merges."
+   }
+  },
+  {
+   "eventType": "pay.recovery.planned.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayRecoveryClaim",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.27.0 (Kiorly Pay refund recovery and payout holds, unit U10 contract stubs): defined and validated; no scanned product source emits it yet (flag-gated, the legal parameter gate keeps every money operation INACTIVE until validated). Remove the R5 baseline entry when emission merges."
+   }
+  },
+  {
+   "eventType": "pay.recovery.executed.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayRecoveryClaim",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.27.0 (Kiorly Pay refund recovery and payout holds, unit U10 contract stubs): defined and validated; no scanned product source emits it yet (flag-gated, the legal parameter gate keeps every money operation INACTIVE until validated). Remove the R5 baseline entry when emission merges."
+   }
+  },
+  {
+   "eventType": "pay.recovery.failed.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayRecoveryClaim",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.27.0 (Kiorly Pay refund recovery and payout holds, unit U10 contract stubs): defined and validated; no scanned product source emits it yet (flag-gated, the legal parameter gate keeps every money operation INACTIVE until validated). Remove the R5 baseline entry when emission merges."
+   }
+  },
+  {
+   "eventType": "pay.recovery.closed.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayRecoveryClaim",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.27.0 (Kiorly Pay refund recovery and payout holds, unit U10 contract stubs): defined and validated; no scanned product source emits it yet (flag-gated, the legal parameter gate keeps every money operation INACTIVE until validated). Remove the R5 baseline entry when emission merges."
+   }
+  },
+  {
+   "eventType": "pay.balance.negative_opened.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayProviderBalance",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.27.0 (Kiorly Pay refund recovery and payout holds, unit U10 contract stubs): defined and validated; no scanned product source emits it yet (flag-gated, the legal parameter gate keeps every money operation INACTIVE until validated). Remove the R5 baseline entry when emission merges."
+   }
+  },
+  {
+   "eventType": "pay.balance.negative_closed.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayProviderBalance",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.27.0 (Kiorly Pay refund recovery and payout holds, unit U10 contract stubs): defined and validated; no scanned product source emits it yet (flag-gated, the legal parameter gate keeps every money operation INACTIVE until validated). Remove the R5 baseline entry when emission merges."
+   }
+  },
+  {
+   "eventType": "pay.reserve.created.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayReserve",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.27.0 (Kiorly Pay refund recovery and payout holds, unit U10 contract stubs): defined and validated; no scanned product source emits it yet (flag-gated, the legal parameter gate keeps every money operation INACTIVE until validated). Remove the R5 baseline entry when emission merges."
+   }
+  },
+  {
+   "eventType": "pay.reserve.released.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayReserve",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.27.0 (Kiorly Pay refund recovery and payout holds, unit U10 contract stubs): defined and validated; no scanned product source emits it yet (flag-gated, the legal parameter gate keeps every money operation INACTIVE until validated). Remove the R5 baseline entry when emission merges."
+   }
+  },
+  {
+   "eventType": "pay.hold.requested.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayHold",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.27.0 (Kiorly Pay refund recovery and payout holds, unit U10 contract stubs): defined and validated; no scanned product source emits it yet (flag-gated, the legal parameter gate keeps every money operation INACTIVE until validated). Remove the R5 baseline entry when emission merges."
+   }
+  },
+  {
+   "eventType": "pay.hold.activated.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayHold",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.27.0 (Kiorly Pay refund recovery and payout holds, unit U10 contract stubs): defined and validated; no scanned product source emits it yet (flag-gated, the legal parameter gate keeps every money operation INACTIVE until validated). Remove the R5 baseline entry when emission merges."
+   }
+  },
+  {
+   "eventType": "pay.hold.review_due.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayHold",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.27.0 (Kiorly Pay refund recovery and payout holds, unit U10 contract stubs): defined and validated; no scanned product source emits it yet (flag-gated, the legal parameter gate keeps every money operation INACTIVE until validated). Remove the R5 baseline entry when emission merges."
+   }
+  },
+  {
+   "eventType": "pay.hold.extended.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayHold",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.27.0 (Kiorly Pay refund recovery and payout holds, unit U10 contract stubs): defined and validated; no scanned product source emits it yet (flag-gated, the legal parameter gate keeps every money operation INACTIVE until validated). Remove the R5 baseline entry when emission merges."
+   }
+  },
+  {
+   "eventType": "pay.hold.partially_released.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayHold",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.27.0 (Kiorly Pay refund recovery and payout holds, unit U10 contract stubs): defined and validated; no scanned product source emits it yet (flag-gated, the legal parameter gate keeps every money operation INACTIVE until validated). Remove the R5 baseline entry when emission merges."
+   }
+  },
+  {
+   "eventType": "pay.hold.released.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayHold",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.27.0 (Kiorly Pay refund recovery and payout holds, unit U10 contract stubs): defined and validated; no scanned product source emits it yet (flag-gated, the legal parameter gate keeps every money operation INACTIVE until validated). Remove the R5 baseline entry when emission merges."
+   }
+  },
+  {
+   "eventType": "pay.hold.legally_restricted.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayHold",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.27.0 (Kiorly Pay refund recovery and payout holds, unit U10 contract stubs): defined and validated; no scanned product source emits it yet (flag-gated, the legal parameter gate keeps every money operation INACTIVE until validated). Remove the R5 baseline entry when emission merges."
+   }
+  },
+  {
+   "eventType": "pay.hold.resolved.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayHold",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.27.0 (Kiorly Pay refund recovery and payout holds, unit U10 contract stubs): defined and validated; no scanned product source emits it yet (flag-gated, the legal parameter gate keeps every money operation INACTIVE until validated). Remove the R5 baseline entry when emission merges."
+   }
+  },
+  {
+   "eventType": "pay.appeal.submitted.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayAppeal",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.27.0 (Kiorly Pay refund recovery and payout holds, unit U10 contract stubs): defined and validated; no scanned product source emits it yet (flag-gated, the legal parameter gate keeps every money operation INACTIVE until validated). Remove the R5 baseline entry when emission merges."
+   }
+  },
+  {
+   "eventType": "pay.appeal.decided.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayAppeal",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.27.0 (Kiorly Pay refund recovery and payout holds, unit U10 contract stubs): defined and validated; no scanned product source emits it yet (flag-gated, the legal parameter gate keeps every money operation INACTIVE until validated). Remove the R5 baseline entry when emission merges."
+   }
+  },
+  {
+   "eventType": "pay.policy.version_state_changed.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayPolicyVersion",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.27.0 (Kiorly Pay refund recovery and payout holds, unit U10 contract stubs): defined and validated; no scanned product source emits it yet (flag-gated, the legal parameter gate keeps every money operation INACTIVE until validated). Remove the R5 baseline entry when emission merges."
+   }
+  },
+  {
+   "eventType": "pay.reconciliation.exception_raised.v1",
+   "aliases": [],
+   "ownerEngine": "E32",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayReconciliation",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.27.0 (Kiorly Pay refund recovery and payout holds, unit U10 contract stubs): defined and validated; no scanned product source emits it yet (flag-gated, the legal parameter gate keeps every money operation INACTIVE until validated). Remove the R5 baseline entry when emission merges."
+   }
+  },
+  {
+   "eventType": "pay.gate.inactive_blocked.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayGate",
+   "requiredConsumers": [],
+   "consumers": [],
+   "requiredConsumerMissing": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "inboxDedupe": "UNVERIFIED",
+   "failureHandling": "UNVERIFIED",
+   "disposition": {
+    "class": "CONTRACT_ONLY",
+    "rationale": "contracts 2.27.0 (Kiorly Pay refund recovery and payout holds, unit U10 contract stubs): defined and validated; no scanned product source emits it yet (flag-gated, the legal parameter gate keeps every money operation INACTIVE until validated). Remove the R5 baseline entry when emission merges."
    }
   },
   {
