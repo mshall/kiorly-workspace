@@ -121,6 +121,8 @@ export const PUBLISHED_VENDORED_PACKAGES: Readonly<Record<string, { readonly ver
   "@kiorly/secure-sharing": { version: "0.1.1", sha256: "d2010d3ee1d1e9959fe2bb30831faedcc7a3066f024d9f7fc87d90355cf50e02", entries: ["", "/package.json"] },
   "@kiorly/signature": { version: "0.1.1", sha256: "74d15a68b90f3cdb5bde762e3a165025aef19894f9d209107da4f1cea3876cde", entries: ["", "/testing", "/package.json"] },
   "@kiorly/sync": { version: "0.1.1", sha256: "9f72681bfcc579d4661a7da7875821aa59e472dc8ae04a99e935d6261e950511", entries: ["", "/testing", "/package.json"] },
+  "@kiorly/wallet": { version: "0.1.0", sha256: "269f972b1e57bf254a2d325520c45772dd6cb0b8b09b95ac746ce277f0f6111d", entries: ["", "/package.json"] },
+  "@kiorly/nfc": { version: "0.1.0", sha256: "cea68242a289343c318cf71c0f47acd467179d870e53faa888ab72668d40af92", entries: ["", "/package.json"] },
   "@kiorly/adaptive-layout": { version: "0.1.0", sha256: "831fb242a7b8a7329c341131dd7d11d2997c2e35fe72c95d8dbaa3a71b9c52b7", entries: ["", "/breakpoints", "/window", "/grid", "/rtl", "/fold", "/layout", "/i18n", "/flag", "/package.json"] },
 };
 /** What the importing package.json pins and what the tarball at that path hashes to (undefined = not declared or not readable). */
