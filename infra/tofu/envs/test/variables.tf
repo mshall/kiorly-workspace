@@ -70,6 +70,11 @@ variable "databases" {
   type        = list(string)
   description = "One database (and one secret bag) per product: platform, passport, pharmacy, lab."
 }
+variable "adopted_secret_names" {
+  type        = list(string)
+  default     = []
+  description = "Secret bags that already exist (created outside OpenTofu) and are adopted by import.tf. See modules/secrets/aws."
+}
 
 variable "enable_custom_domains" {
   type        = bool

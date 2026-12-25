@@ -47,7 +47,10 @@ admin_alias_redirect = {
 # start-lifecycle-policy-preview), so the release images get their own repository and their own, longer retention. The images, workflows and compose file move in follow-up PRs.
 images                   = ["platform", "passport", "pharmacy-api", "lab-api", "radiology-api", "radiology-web", "dental-api", "dental-web", "provider"]
 retention_count_by_image = { provider = 30 }
-databases                = ["platform", "passport", "pharmacy", "lab", "radiology", "dental"]
+databases                = ["platform", "passport", "pharmacy", "lab", "radiology", "dental", "kiorly_provider"]
+# AH-C2 N2 (W553): the Provider's own database. Its secret bag /kx/test/kiorly_provider was created before OpenTofu knew it (W545, flag-snapshot credentials; the database password
+# key lives in the postgres bag, W536); import.tf adopts it. The running host does not change (user_data is in ignore_changes).
+adopted_secret_names = ["kiorly_provider"]
 
 compute = {
   instance_type  = "t4g.medium" # 2 vCPU / 4 GB Graviton. t4g.small (2 GB) works only with swap; see README sizing.

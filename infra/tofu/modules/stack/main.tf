@@ -167,6 +167,7 @@ module "secrets_aws" {
   tags              = local.all_tags
   secrets_prefix    = local.sec_pfx
   names             = local.secret_names
+  adopted_names     = var.adopted_secret_names
   edge_secret_value = random_password.origin.result
   set_edge_secret   = true
 }

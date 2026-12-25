@@ -58,6 +58,11 @@ variable "databases" {
   type        = list(string)
   description = "One database (and one secret bag) per product: platform, passport, pharmacy, lab."
 }
+variable "adopted_secret_names" {
+  type        = list(string)
+  default     = []
+  description = "Subset of databases whose secret bag already exists (created outside OpenTofu) and is adopted by an import block, AWS only. Default [] = unchanged."
+}
 
 # ---- custom domains -----------------------------------------------------------------------------------------------------------------
 variable "enable_custom_domains" {
