@@ -1,6 +1,7 @@
 # kx-test: 4 GB host, everything on one box. Tight limits keep the five Node processes and PostgreSQL inside memory.
 services:
-  platform-api: { mem_limit: 640m, environment: { CMS_DAM_CLAMD_HOST: clamd, CMS_DAM_CLAMD_PORT: "3310", LOG_LEVEL: debug, SEPARATION_PORT_OWNER_READ_MARKETPLACE_SERVE: "true", SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_SERVE: "true", SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_SERVE: "true" } }
+  # W550 (TEST only): the Marketplace serves the `pay-owner` port (PayOwnerPortModule LOCAL, marketplace PR 577) to the Provider ONLY. The pair secret is the existing SEPARATION_PORT_SECRET of platform.env; the allow-list applies to every port this process serves, and the Provider (caller name `provider`) is the only caller. The Provider's PAY_OWNER_PORT_REMOTE stays OFF until the AH-C2 switch.
+  platform-api: { mem_limit: 640m, environment: { CMS_DAM_CLAMD_HOST: clamd, CMS_DAM_CLAMD_PORT: "3310", LOG_LEVEL: debug, SEPARATION_PORT_OWNER_READ_MARKETPLACE_SERVE: "true", SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_SERVE: "true", SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_SERVE: "true", SEPARATION_PORT_PAY_OWNER_SERVE: "true", SEPARATION_PORT_ALLOWED_CALLERS: provider } }
   # ClamAV runs in its own service (below): the entrypoint skips the in-container clamd when CMS_DAM_CLAMD_HOST is not loopback (apps/api/docker-clamd.mjs).
   # Before: clamd (420-795 MB RSS) lived inside api and jobs and was OOM-killed in both. jobs back to 640m without clamd (steady 251 MiB).
   platform-jobs: { mem_limit: 640m, environment: { CMS_DAM_CLAMD_HOST: clamd, CMS_DAM_CLAMD_PORT: "3310" } }
