@@ -59,9 +59,9 @@
     "localHead": "4e35fae7"
    },
    "kiorex-contracts": {
-    "sha": "0a8cbf4d",
+    "sha": "65a8d1e0",
     "ref": "origin/main",
-    "localHead": "0a8cbf4d"
+    "localHead": "65a8d1e0"
    },
    "workspace-root": {
     "sha": "8026a8eb",
@@ -86,19 +86,19 @@
  },
  "contracts": {
   "path": "kiorex-contracts",
-  "version": "2.26.0",
+  "version": "2.27.0",
   "git": {
-   "head": "0a8cbf4dd8bbf24d5003ddca35475693f624968a",
-   "short": "0a8cbf4d",
+   "head": "65a8d1e0f12d2f890ed61f023c3d30421fb706d2",
+   "short": "65a8d1e0",
    "branch": "origin/main",
-   "localHead": "0a8cbf4d",
+   "localHead": "65a8d1e0",
    "source": "remote-tip snapshot (git archive)"
   },
-  "indexCount": 237,
+  "indexCount": 261,
   "byStatus": {
    "emitted": 19,
    "kiorly-extra": 4,
-   "v2-draft": 214
+   "v2-draft": 238
   },
   "byProducer": {
    "kiorly-clinic": 91,
@@ -110,7 +110,7 @@
    "kiorly-radiology": 15,
    "kiorly-dental": 16,
    "kiorly-products": 1,
-   "kiorly-platform": 18,
+   "kiorly-platform": 42,
    "kiorly-provider": 1
   },
   "aliases": {
@@ -8501,6 +8501,770 @@
     "E32",
     "E35",
     "E49"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "pay.recovery.refund_after_payout_requested.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayRecoveryClaim",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorly.com/events/pay.recovery.refund_after_payout_requested.v1.schema.json",
+    "title": "pay.recovery.refund_after_payout_requested.v1",
+    "propertyCount": 19,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "pay.recovery.refund_after_payout_approved.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayRecoveryClaim",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorly.com/events/pay.recovery.refund_after_payout_approved.v1.schema.json",
+    "title": "pay.recovery.refund_after_payout_approved.v1",
+    "propertyCount": 22,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "pay.recovery.refund_after_payout_executed.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayRecoveryClaim",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorly.com/events/pay.recovery.refund_after_payout_executed.v1.schema.json",
+    "title": "pay.recovery.refund_after_payout_executed.v1",
+    "propertyCount": 21,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "pay.recovery.planned.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayRecoveryClaim",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorly.com/events/pay.recovery.planned.v1.schema.json",
+    "title": "pay.recovery.planned.v1",
+    "propertyCount": 20,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "pay.recovery.executed.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayRecoveryClaim",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorly.com/events/pay.recovery.executed.v1.schema.json",
+    "title": "pay.recovery.executed.v1",
+    "propertyCount": 22,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "pay.recovery.failed.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayRecoveryClaim",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorly.com/events/pay.recovery.failed.v1.schema.json",
+    "title": "pay.recovery.failed.v1",
+    "propertyCount": 20,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "pay.recovery.closed.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayRecoveryClaim",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorly.com/events/pay.recovery.closed.v1.schema.json",
+    "title": "pay.recovery.closed.v1",
+    "propertyCount": 20,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "pay.balance.negative_opened.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayProviderBalance",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorly.com/events/pay.balance.negative_opened.v1.schema.json",
+    "title": "pay.balance.negative_opened.v1",
+    "propertyCount": 15,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "pay.balance.negative_closed.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayProviderBalance",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorly.com/events/pay.balance.negative_closed.v1.schema.json",
+    "title": "pay.balance.negative_closed.v1",
+    "propertyCount": 15,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "pay.reserve.created.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayReserve",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorly.com/events/pay.reserve.created.v1.schema.json",
+    "title": "pay.reserve.created.v1",
+    "propertyCount": 17,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "pay.reserve.released.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayReserve",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorly.com/events/pay.reserve.released.v1.schema.json",
+    "title": "pay.reserve.released.v1",
+    "propertyCount": 16,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "pay.hold.requested.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayHold",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorly.com/events/pay.hold.requested.v1.schema.json",
+    "title": "pay.hold.requested.v1",
+    "propertyCount": 20,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "pay.hold.activated.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayHold",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorly.com/events/pay.hold.activated.v1.schema.json",
+    "title": "pay.hold.activated.v1",
+    "propertyCount": 19,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "pay.hold.review_due.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayHold",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorly.com/events/pay.hold.review_due.v1.schema.json",
+    "title": "pay.hold.review_due.v1",
+    "propertyCount": 17,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "pay.hold.extended.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayHold",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorly.com/events/pay.hold.extended.v1.schema.json",
+    "title": "pay.hold.extended.v1",
+    "propertyCount": 16,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "pay.hold.partially_released.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayHold",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorly.com/events/pay.hold.partially_released.v1.schema.json",
+    "title": "pay.hold.partially_released.v1",
+    "propertyCount": 19,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "pay.hold.released.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayHold",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorly.com/events/pay.hold.released.v1.schema.json",
+    "title": "pay.hold.released.v1",
+    "propertyCount": 17,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "pay.hold.legally_restricted.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayHold",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorly.com/events/pay.hold.legally_restricted.v1.schema.json",
+    "title": "pay.hold.legally_restricted.v1",
+    "propertyCount": 17,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "pay.hold.resolved.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayHold",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorly.com/events/pay.hold.resolved.v1.schema.json",
+    "title": "pay.hold.resolved.v1",
+    "propertyCount": 18,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "pay.appeal.submitted.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayAppeal",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorly.com/events/pay.appeal.submitted.v1.schema.json",
+    "title": "pay.appeal.submitted.v1",
+    "propertyCount": 14,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "pay.appeal.decided.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayAppeal",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorly.com/events/pay.appeal.decided.v1.schema.json",
+    "title": "pay.appeal.decided.v1",
+    "propertyCount": 17,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "pay.policy.version_state_changed.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayPolicyVersion",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorly.com/events/pay.policy.version_state_changed.v1.schema.json",
+    "title": "pay.policy.version_state_changed.v1",
+    "propertyCount": 16,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
+   ],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "pay.reconciliation.exception_raised.v1",
+   "aliases": [],
+   "ownerEngine": "E32",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayReconciliation",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorly.com/events/pay.reconciliation.exception_raised.v1.schema.json",
+    "title": "pay.reconciliation.exception_raised.v1",
+    "propertyCount": 18,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [],
+   "compatibility": "additive-only policy (contracts CHANGELOG)",
+   "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",
+   "wireLive": false,
+   "restrictedBy": [
+    "consent",
+    "scope",
+    "tenant routing"
+   ]
+  },
+  {
+   "eventType": "pay.gate.inactive_blocked.v1",
+   "aliases": [],
+   "ownerEngine": "E30",
+   "registryProducer": "kiorly-platform",
+   "contractStatus": "v2-draft",
+   "aggregateType": "PayGate",
+   "schema": {
+    "exists": true,
+    "id": "https://contracts.kiorly.com/events/pay.gate.inactive_blocked.v1.schema.json",
+    "title": "pay.gate.inactive_blocked.v1",
+    "propertyCount": 16,
+    "fieldsFlaggedForPrivacyReview": [],
+    "strictness": "closed (additionalProperties:false somewhere)",
+    "hasExample": true
+   },
+   "actualProducerStatus": "NO_EMISSION_SITE_FOUND",
+   "actualConsumers": [],
+   "expectedConsumerEngines": [
+    "E25",
+    "E31",
+    "E32"
    ],
    "compatibility": "additive-only policy (contracts CHANGELOG)",
    "piiClassification": "NO_RISKY_FIELD_NAMES_DETECTED (name heuristic only)",

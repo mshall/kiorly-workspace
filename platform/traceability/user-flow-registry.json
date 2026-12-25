@@ -59,9 +59,9 @@
     "localHead": "4e35fae7"
    },
    "kiorex-contracts": {
-    "sha": "0a8cbf4d",
+    "sha": "65a8d1e0",
     "ref": "origin/main",
-    "localHead": "0a8cbf4d"
+    "localHead": "65a8d1e0"
    },
    "workspace-root": {
     "sha": "8026a8eb",
@@ -3969,7 +3969,7 @@
   "separation": "Clinical machines never read payment status to change a clinical result. The deposit path reads the appointment status (deposit-settlement.service) to decide settlement; the reverse direction (payment failure changing a clinical state) was not found. Unsafe home-visit abort moves the booking to CANCELLED and the deposit to HOLD_FOR_REVIEW, not to NO_SHOW (booking-state.ts)."
  },
  "flagCatalogue": {
-  "count": 332,
+  "count": 339,
   "defaultState": "ON"
  }
 }
