@@ -31,6 +31,29 @@ Founder rule: Kiorly names only, nothing old accepted, no alias window. Producer
 
 The source directory is still named `kiorex-engines/` (a path, not a package or wire name; a directory move would collide with other open work and is left to the repo owner). The fitness kit accepts both directory spellings for the relative-import rule.
 
+## 1.1.0 (additive): Accounting Period Engine rules, `accountingPeriod` (D-FIN-PERIOD-CLOSE-1, unit U1)
+
+Pure rules for accounting periods, shared by every product that keeps provider accounting records (Clinic, Pharmacy, Laboratory, Radiology, Dental, Nursing, Physiotherapy, Pay statement periods). No I/O, no clock (callers pass instants), money is integer minor units, output is deterministic. Adapters (U2, U7, U8, U9) own storage, locks and the facts the rules need. Design: Clinic `_docs/architecture-hardening/ACCOUNTING_PERIOD_ENGINE_DESIGN.md` (sections 3 to 8, 12, 14). Backward compatible: new modules only, no existing export changed.
+
+| Module (namespace on the package index) | Purpose | Main exports |
+|---|---|---|
+| `accountingPeriodTypes` | vocabulary | `PERIOD_KINDS` (DAILY_OPERATIONAL, MONTH, QUARTER, FISCAL_YEAR, CUSTOM), `PERIOD_STATES` (seven), `PERIOD_ROLES`, `hasCapability`, `isMinor` |
+| `accountingPeriodCalendar` | kinds, tenant fiscal calendars, IANA zone math | `FiscalCalendar`, `validateFiscalCalendar`, `generateFiscalYear`, `selectCalendar`, `validateCalendarChange`, `dailyPeriodOf`, `startOfLocalDayMs`, `makeCustomPeriod`, `findPeriodForInstant` |
+| `accountingPeriodState` | transition table with guards and reason codes | `TRANSITIONS`, `authoriseTransition`, `checkIdempotency`, `requestFingerprint`, `eventsFrom` |
+| `accountingPeriodGuard` | closed-period posting decision, adjustment planner | `decidePost`, `planAdjustment`, `defaultAdjustmentPolicy` |
+| `accountingPeriodReadiness` | readiness catalogue and evaluators (compose `financialClose.prepareClose` per currency) | `READINESS_CATALOGUE`, `evaluateReadiness`, `acceptException`, `readinessFingerprint` |
+| `accountingPeriodReopen` | reopen request model, maker-checker (`makerChecker.decideMakerChecker`), time box | `decideReopenRequest`, `decideReopenApproval`, `reopenWindowState`, `isInScope`, `emptyReopenPolicy` |
+| `accountingPeriodPolicy` | tenant policy defaults, country policy registry | `emptyAccountingPolicy`, `emptyCountryPolicy`, `validateCountryEntry`, `isCountryRuleActive`, `reportLabel` |
+| `accountingPeriod` | barrel over all of the above (one import for adapters) | everything above, `ACCOUNTING_PERIOD_ENGINE_API` |
+
+Rules worth knowing before you adopt it:
+- No default fiscal calendar exists. Without one only DAILY_OPERATIONAL periods can be generated; month, quarter and year close are inactive. Fiscal year start day is 1 to 28 so no month ever clamps. Week patterns (4-4-5) need explicit anchored year starts; the last period of a year absorbs a 53rd week and a year with no next start fails closed.
+- A period stores local dates and the resolved UTC instants as a half-open interval. Resolve entries against the stored instants (`findPeriodForInstant`), never against a recomputed rule. A local day is 23, 24 or 25 hours across daylight-saving changes; a day whose midnight does not exist starts at the transition.
+- A refusal is a returned value with a reason code (never a throw) so the adapter can write it to the audit trail. Every missing fact counts as not satisfied (fail closed). An empty materiality means every discrepancy is material.
+- Every country parameter is empty and UNVALIDATED. The engine never invents a legal value, never labels a report statutory, and keeps a rule inactive until a value, a validator and an evidence reference exist (A-17).
+- `SOLO_ATTESTED` (a single operator holding every role) is a documented OPEN ITEM and is NOT implemented: a reopen request is never approved by its requester, whatever the policy says.
+- Tests: `platform/test/accounting-period-*.test.ts` (79 tests, mapped to design acceptance A-1 to A-4, A-6, A-7, A-9, A-12, A-13, A-15, A-17, A-18, A-21 for the pure parts). Adapter-level acceptance (database, concurrency under a real lock, triggers, tenant filters, screens) stays with U2 and the later units.
+
 ## Rule: engines are shared, never copied (ADR-100)
 
 Before writing reusable runtime code in a product, look here. If it is missing, add it to `../platform/engines` as pure logic plus a small port (storage, clock), test it in `../platform/test`, bump the version, and adopt it; the product supplies only an adapter (about 30 lines). A copy fails the architecture fitness test (rule D1).
