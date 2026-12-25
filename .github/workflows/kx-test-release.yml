@@ -29,6 +29,11 @@ on:
         required: false
         type: boolean
         default: false
+      protect_bootstrap:
+        description: "First adoption of protect (W415, D-T): sets KX_PROTECT_BOOTSTRAP=1 so images already expired from the build repository are listed instead of fatal and a running manifest without the snapshot compat keys is adopted (the candidate is still checked). Only used when protect is true; use once, then leave off."
+        required: false
+        type: boolean
+        default: false
       compat_json:
         description: 'Compatibility metadata per service for the release manifest, e.g. {"platform-sites":{"appVersion":"...","dbSchema":"none","apiContract":"v1","rendererVersion":"1.4.0","snapshotSchemaMax":2}} (only used when protect is true)'
         required: false
@@ -88,6 +93,7 @@ jobs:
         working-directory: workspace
         env:
           KX_RELEASE_PROTECT: ${{ inputs.protect && 'on' || 'off' }}
+          KX_PROTECT_BOOTSTRAP: ${{ inputs.protect && inputs.protect_bootstrap && '1' || '0' }}
           KX_COMPAT_JSON: ${{ inputs.compat_json }}
           KX_COMPAT_DESCRIPTOR: ${{ inputs.compat_descriptor }}
         run: |
