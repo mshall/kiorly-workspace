@@ -107,15 +107,15 @@ export function isPublishedUiComponentsEntry(spec: string): boolean {
  *  unpinned or tampered tarballs keep failing. */
 export const PUBLISHED_VENDORED_PACKAGES: Readonly<Record<string, { readonly version: string; readonly sha256: string; readonly entries: readonly string[]; readonly alsoPinned?: readonly { readonly version: string; readonly sha256: string }[] }>> = {
   "@kiorly/accessibility": { version: "0.1.0", sha256: "93b6b97be0f3593b2b85a346c831e7820e02c1f2d9be3031d157a32ed1d06dbb", entries: ["", "/contrast", "/target", "/text-scale", "/announce", "/focus", "/prefs", "/images", "/i18n", "/flag", "/package.json"] },
-  "@kiorly/deep-links": { version: "0.1.1", sha256: "702358f586da25f96bac2eb9efbe31a9bc22f6a222ca1c6ce8ae0a5ab35071ac", alsoPinned: [{ version: "0.1.0", sha256: "590a527889b1b97a455effc8676a5c342b77d6cd05235af2a0e5548f9de31094" }], entries: ["", "/presets", "/package.json"] },
-  // W410: the nine other KUXF packages got the same native Node ESM fix as barcode 0.2.1 (patch bumps); deep-links and offline keep the previous version in `alsoPinned` while a consumer pins it (marketplace mobile: deep-links 0.1.0; business-mobile app: deep-links and offline 0.1.0). Remove after the last bump.
+  "@kiorly/deep-links": { version: "0.1.1", sha256: "702358f586da25f96bac2eb9efbe31a9bc22f6a222ca1c6ce8ae0a5ab35071ac", entries: ["", "/presets", "/package.json"] },
+  // W410: the nine other KUXF packages got the same native Node ESM fix as barcode 0.2.1 (patch bumps). W429: marketplace mobile, the business-mobile app and pharmacy bumped, so the 0.1.0 pins of deep-links and offline were removed from `alsoPinned`.
   // 0.2.1 (W394) fixes the native Node ESM entries; 0.2.0 was removed from `alsoPinned` (W410) after clinic, pharmacy, lab and marketplace mobile bumped.
   "@kiorly/barcode": { version: "0.2.1", sha256: "bb814638d8ec4c21f67948b1549d37dc72894c419ad4b8a5205ea39f1bf22ed6", entries: ["", "/gs1", "/classify", "/router", "/scan", "/qr", "/i18n", "/flag", "/package.json"] },
   "@kiorly/biometrics": { version: "0.1.1", sha256: "b20553c48904139ec8fce281f4f71a57ed50675be116bbb89990d0027ea336ed", entries: ["", "/lock", "/step-up", "/expo", "/strings", "/testing", "/package.json"] },
-  // 0.3.1 (W410) fixes the native Node ESM entries of 0.3.0 (W409: web live camera, error strings, ocr-handoff entry); Clinic apps/web pins 0.3.0 (W409, PR 625): kept in `alsoPinned` until Clinic bumps to 0.3.1.
-  "@kiorly/document-capture": { version: "0.3.1", sha256: "5bd035c13e67fbe990614e3fd41db8ecb0bc0288dc7e0b45548f31caf78d787c", alsoPinned: [{ version: "0.3.0", sha256: "4f5016e9ef292c4c802d752cd25f4b02cecaf85ec399011b0aa0c3b8d2ef001c" }], entries: ["", "/runtime", "/session", "/upload", "/web", "/react", "/ocr-handoff", "/package.json"] },
+  // 0.3.1 (W410) fixes the native Node ESM entries of 0.3.0 (W409: web live camera, error strings, ocr-handoff entry); Clinic bumped to 0.3.1 (PR 632), so 0.3.0 was removed from `alsoPinned` (W429).
+  "@kiorly/document-capture": { version: "0.3.1", sha256: "5bd035c13e67fbe990614e3fd41db8ecb0bc0288dc7e0b45548f31caf78d787c", entries: ["", "/runtime", "/session", "/upload", "/web", "/react", "/ocr-handoff", "/package.json"] },
   "@kiorly/network-adaptation": { version: "0.1.1", sha256: "18a46603e6b97ea8e69ac544662276bbf605526fc06f40e796e739e8c1899cc8", entries: ["", "/classify", "/backoff", "/budgets", "/ports", "/controller", "/strings", "/flag", "/package.json"] },
-  "@kiorly/offline": { version: "0.1.1", sha256: "04be569ca4666646856b0c823a4053b8661732ebb85f3d117b822c8cab724b98", alsoPinned: [{ version: "0.1.0", sha256: "10b724fb730bfd73bc7614835921e90bff18229a275f81e16d1d463be67b7e98" }], entries: ["", "/testing", "/package.json"] },
+  "@kiorly/offline": { version: "0.1.1", sha256: "04be569ca4666646856b0c823a4053b8661732ebb85f3d117b822c8cab724b98", entries: ["", "/testing", "/package.json"] },
   "@kiorly/printing": { version: "0.1.1", sha256: "25a79c151575b969b7a454975ecacb8e6a636974ad3d34961a0ca355f017add0", entries: ["", "/testing", "/web", "/node", "/package.json"] },
   "@kiorly/search": { version: "0.1.0", sha256: "4e7aa6fccdc959500d6e2b3fb67b7b19ff91d386b92fe4ffbab43c9881f2f37d", entries: ["", "/normalize", "/rank", "/federation", "/package.json"] },
   "@kiorly/secure-sharing": { version: "0.1.1", sha256: "d2010d3ee1d1e9959fe2bb30831faedcc7a3066f024d9f7fc87d90355cf50e02", entries: ["", "/package.json"] },
@@ -259,10 +259,18 @@ test("R2 rule itself: published vendored KUXF packages need an exact entry, an e
   assert.equal(DC.version, "0.3.1");
   assert.equal(isPublishedVendoredImport("@kiorly/document-capture/web", { dep: "file:../../vendor/kiorly-document-capture-0.3.1.tgz", sha256: DC.sha256 }), true);
   assert.equal(isPublishedVendoredImport("@kiorly/document-capture/ocr-handoff", { dep: "file:vendor/kiorly-document-capture-0.3.1.tgz", sha256: DC.sha256 }), true);
-  const DCO = DC as unknown as { alsoPinned: readonly { version: string; sha256: string }[] };
-  assert.equal(isPublishedVendoredImport("@kiorly/document-capture/web", { dep: "file:../../vendor/kiorly-document-capture-0.3.0.tgz", sha256: DCO.alsoPinned[0]!.sha256 }), true);
+  // the replaced 0.3.0 pin fails, with the new hash and with its old hash (W429)
+  assert.equal(isPublishedVendoredImport("@kiorly/document-capture/web", { dep: "file:../../vendor/kiorly-document-capture-0.3.0.tgz", sha256: "4f5016e9ef292c4c802d752cd25f4b02cecaf85ec399011b0aa0c3b8d2ef001c" }), false);
   assert.equal(isPublishedVendoredImport("@kiorly/document-capture/web", { dep: "file:vendor/kiorly-document-capture-0.3.0.tgz", sha256: DC.sha256 }), false);
   assert.equal(isPublishedVendoredImport("@kiorly/document-capture/src/web/live-camera", { dep: "file:vendor/kiorly-document-capture-0.3.1.tgz", sha256: DC.sha256 }), false);
+  // deep-links and offline (W429): only 0.1.1 passes; the replaced 0.1.0 pins fail even with their old hashes
+  const OF = PUBLISHED_VENDORED_PACKAGES["@kiorly/offline"] as { version: string; sha256: string };
+  assert.equal(DL.version, "0.1.1");
+  assert.equal(OF.version, "0.1.1");
+  assert.equal(isPublishedVendoredImport("@kiorly/offline", { dep: "file:../../vendor/kiorly-offline-0.1.1.tgz", sha256: OF.sha256 }), true);
+  assert.equal(isPublishedVendoredImport("@kiorly/deep-links/presets", { dep: "file:vendor/kiorly-deep-links-0.1.0.tgz", sha256: "590a527889b1b97a455effc8676a5c342b77d6cd05235af2a0e5548f9de31094" }), false);
+  assert.equal(isPublishedVendoredImport("@kiorly/offline", { dep: "file:vendor/kiorly-offline-0.1.0.tgz", sha256: "10b724fb730bfd73bc7614835921e90bff18229a275f81e16d1d463be67b7e98" }), false);
+  assert.equal(isPublishedVendoredImport("@kiorly/offline", { dep: "file:vendor/kiorly-offline-0.1.0.tgz", sha256: OF.sha256 }), false);
   // one package's hash never vouches for another
   assert.equal(isPublishedVendoredImport("@kiorly/barcode", { dep: "file:vendor/kiorly-barcode-0.2.0.tgz", sha256: DL.sha256 }), false);
   // barcode: only 0.2.1 passes now; the retired 0.2.0 tarball fails even with its old hash
