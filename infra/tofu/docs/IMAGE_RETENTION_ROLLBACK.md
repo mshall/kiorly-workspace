@@ -25,7 +25,7 @@ Everything registry-facing uses only the OCI distribution API (`docker buildx im
 ## Opt-in and activation order (default off)
 1. Founder applies the tofu change (plan below); optionally together with PR 566.
 2. `ecr-policy-preview.sh kx-test/release` (read only).
-3. First TEST window: `protect: true` input of `kx-test-release.yml` with `KX_PROTECT_BOOTSTRAP=1` once (adopts surviving images, lists expired ones), then `protect: true` always for TEST, then the same for LIVE through the governed workflow.
+3. First TEST window: `protect: true` input of `kx-test-release.yml` with `protect_bootstrap: true` (sets `KX_PROTECT_BOOTSTRAP=1`; W415) once (adopts surviving images, lists expired ones), then `protect: true` always for TEST, then the same for LIVE through the governed workflow.
 4. TEST rollback drill (below).
 
 ## Evidence
