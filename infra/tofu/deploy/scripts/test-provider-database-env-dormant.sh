@@ -11,6 +11,7 @@ first="$(echo "$block" | awk '/env_file:/{f=1;next} f&&/^      - /{print;exit}')
 echo "$first" | grep -q '/opt/kx/env/platform.env' && ok "platform.env is listed first (today's database stays the default)" || bad "platform.env must be first"
 echo "$block" | awk '/path: \/opt\/kx\/env\/provider-database.env/{f=1;next} f{print;exit}' | grep -q 'required: false' && ok "override env file is optional (required: false)" || bad "override env file must be required: false"
 [ "$(grep -c 'provider-database.env' "$compose" | tr -d ' ')" -ge 1 ] || bad "override file is referenced"
-if grep -rn 'provider-database' "$host" "$here/deploy.sh" "$here/gha-kx-test-release.sh" 2>/dev/null | grep -v '^\s*#' | grep -q .; then bad "a deploy or host script mentions the override file (it must be created only by the explicit cutover step)"; else ok "no host script or deploy script writes the override file"; fi
+# W543: the ONLY host file allowed to name the override is the explicit cutover helper kx-provider-split-env.sh (nothing calls it; test-provider-split-env.sh proves that).
+if grep -rn 'provider-database' "$host" "$here/deploy.sh" "$here/gha-kx-test-release.sh" 2>/dev/null | grep -v 'kx-provider-split-env.sh:' | grep -v '^\s*#' | grep -q .; then bad "a deploy or host script mentions the override file (it must be created only by the explicit cutover step)"; else ok "no host script or deploy script writes the override file"; fi
 grep -q 'for product in \$KX_PRODUCTS' "$host/kx-render-env.sh" && ok "kx-render-env.sh renders only <product>.env names (override name is not one)" || bad "kx-render-env.sh shape changed: re-check"
 [ "$fails" = 0 ] && echo "PASS dormant" || echo "FAIL dormant ($fails)"; exit "$fails"
