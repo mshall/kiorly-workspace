@@ -47,6 +47,7 @@ compat_args=(); [ -z "${KX_COMPAT_FILE:-}" ] || compat_args=(--compat "$KX_COMPA
 # W415: unchanged services keep the compat values of the running manifest (same digest); KX_PROTECT_BOOTSTRAP=1 fills what is still missing as `unasserted` (never the snapshot keys)
 if aws s3 cp "s3://$DEPLOY_BUCKET/releases/manifests/$env_id/latest.json" "$work/previous-manifest.json" --only-show-errors 2>/dev/null; then compat_args+=(--previous-manifest "$work/previous-manifest.json"); fi
 [ "${KX_PROTECT_BOOTSTRAP:-0}" != 1 ] || compat_args+=(--bootstrap)
+[ -z "${KX_DEPLOY_SERVICES:-}" ] || compat_args+=(--release-services "$KX_DEPLOY_SERVICES")
 node "$here/release-manifest.mjs" build --env "$env_id" --release-id "$rid" --registry "$reg" --release-env "$work/release.env" --compose "$compose" --digests "$work/digests.json" "${compat_args[@]}" --out "$work/manifest.json"
 if [ -n "${KX_COMPAT_DESCRIPTOR_FILE:-}" ]; then node "$here/release-compat.mjs" validate --descriptor "$KX_COMPAT_DESCRIPTOR_FILE" "$work/manifest.json" || { echo "::error::the release manifest disagrees with the compat descriptor; not stored" >&2; exit 1; }; fi
 bash "$here/ecr-protect.sh" ensure --current --manifest "$work/manifest.json"

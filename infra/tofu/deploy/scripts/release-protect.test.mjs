@@ -118,6 +118,13 @@ test('W415 bootstrap: first adoption fills only appVersion, dbSchema and apiCont
   assert.ok(errs.every((e) => /snapshot|renderer/i.test(e)), 'only the product-owned snapshot keys remain: ' + errs.join(' | '));
   assert.ok(errs.some((e) => /platform-sites: compat\.rendererVersion/.test(e)) && errs.some((e) => /platform-provider: compat\.snapshotSchemaEmits/.test(e)));
 });
+test('W415 other products: a service this release does not ship, deployed by another product since the previous manifest, is recorded unasserted without bootstrap; a shipped service stays strict', () => {
+  const prev = mk();
+  const moved = { ...digests, [`${reg}/passport:dddd4444`]: d(44), [`${reg}/platform:cccc3333-provider-svc`]: d(33) };
+  const m = buildManifest({ env: 'test', releaseId: 'r3', registry: reg, releaseEnvText: releaseEnv, composeText: compose, digests: moved, compat: {}, previous: prev, releaseServices: ['platform-provider'], now: '2026-12-26T00:00:00Z' });
+  assert.deepEqual(m.services.passport.compat, { appVersion: 'dddd4444', dbSchema: 'unasserted', apiContract: 'unasserted', provenance: 'other-release-unasserted' });
+  assert.ok(validateManifest(m).some((e) => /platform-provider: compat\.appVersion is required/.test(e)), 'the shipped service is never filled');
+});
 test('validate refuses a missing compatibility key, a bad digest and a foreign protected ref', () => {
   const m = mk(); delete m.services['platform-sites'].compat.snapshotSchemaMax; m.services.passport.digest = 'sha256:short'; m.services['lab-api'].protectedRef = 'x';
   const errs = validateManifest(m); assert.ok(errs.some((e) => /snapshotSchemaMax/.test(e))); assert.ok(errs.some((e) => /passport: digest/.test(e))); assert.ok(errs.some((e) => /lab-api: protectedRef/.test(e)));
