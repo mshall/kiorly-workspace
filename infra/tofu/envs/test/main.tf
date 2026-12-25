@@ -26,6 +26,7 @@ module "stack" {
   images                      = var.images
   retention_count_by_image    = var.retention_count_by_image
   databases                   = var.databases
+  adopted_secret_names        = var.adopted_secret_names
   enable_custom_domains       = var.enable_custom_domains
   create_dns_zones            = var.create_dns_zones
   compute                     = var.compute
