@@ -92,8 +92,10 @@ export const UI_COMPONENTS_ENTRIES: readonly string[] = [
   "/strings", "/extensions", "/tokens", "/tokens.css", "/styles.css", "/tailwind-preset", "/shadcn-bridge.css", "/cards.css", "/paper.css", "/shell.css",
   "/review-status.json", "/package.json",
 ];
-/** Web apps (browser UI): apps/web, apps/dental-web and the Passport web app apps/passport-ui. Mobile (Expo) and API apps are not web apps. */
-const WEB_APP_SOURCE = /^[^/]+\/apps\/(web|dental-web|passport-ui)\/src\//;
+/** Web apps (browser UI): apps/web, apps/dental-web, the Passport web app apps/passport-ui and the admin web app apps/ops (Vite, W581). Mobile (Expo) and API apps are not web apps.
+ *  apps/ops entry (reviewed, W581): it declares the package itself in its package.json, `file:../../vendor/kiorly-ui-components-0.11.0.tgz` (marketplace PR 588), the same
+ *  vendored tarball as the repository root, sha256 cbf8237911c02f1068d34cb6a3ba89a892533992056e42edd69372e017b58b37 (recorded in that repository's libs.lock.json). Only `src/` counts: ops e2e and config files stay outside the rule. */
+const WEB_APP_SOURCE = /^[^/]+\/apps\/(web|dental-web|passport-ui|ops)\/src\//;
 export function isPublishedUiComponentsEntry(spec: string): boolean {
   const m = /^@kiorly\/ui-components(\/[^?#]*)?(?:[?#].*)?$/.exec(spec);
   return m !== null && UI_COMPONENTS_ENTRIES.includes(m[1] ?? "");
@@ -115,7 +117,8 @@ export const PUBLISHED_VENDORED_PACKAGES: Readonly<Record<string, { readonly ver
   // 0.3.1 (W410) fixes the native Node ESM entries of 0.3.0 (W409: web live camera, error strings, ocr-handoff entry); Clinic bumped to 0.3.1 (PR 632), so 0.3.0 was removed from `alsoPinned` (W429).
   "@kiorly/document-capture": { version: "0.3.1", sha256: "5bd035c13e67fbe990614e3fd41db8ecb0bc0288dc7e0b45548f31caf78d787c", entries: ["", "/runtime", "/session", "/upload", "/web", "/react", "/ocr-handoff", "/package.json"] },
   "@kiorly/network-adaptation": { version: "0.1.1", sha256: "18a46603e6b97ea8e69ac544662276bbf605526fc06f40e796e739e8c1899cc8", entries: ["", "/classify", "/backoff", "/budgets", "/ports", "/controller", "/strings", "/flag", "/package.json"] },
-  "@kiorly/offline": { version: "0.1.1", sha256: "04be569ca4666646856b0c823a4053b8661732ebb85f3d117b822c8cab724b98", entries: ["", "/testing", "/package.json"] },
+  // 0.2.0 (KUXF-OFFLINE-CASH-1, W580) adds the `/cash` entry (physical cash receipt capability); pharmacy pins it. Source of the hash: `vendor/kiorly-offline-0.2.0.tgz.sha256` in mshall/kiorly-business-mobile, equal to the bytes of the tarball pharmacy vendors. 0.1.1 stays pinned by the products that have not bumped yet.
+  "@kiorly/offline": { version: "0.2.0", sha256: "c7b53b92cf7955dc66d0fe3c593028433d094fbb11008dc42260b2bebf73cd28", entries: ["", "/testing", "/cash", "/package.json"], alsoPinned: [{ version: "0.1.1", sha256: "04be569ca4666646856b0c823a4053b8661732ebb85f3d117b822c8cab724b98" }] },
   "@kiorly/printing": { version: "0.1.1", sha256: "25a79c151575b969b7a454975ecacb8e6a636974ad3d34961a0ca355f017add0", entries: ["", "/testing", "/web", "/node", "/package.json"] },
   "@kiorly/search": { version: "0.1.0", sha256: "4e7aa6fccdc959500d6e2b3fb67b7b19ff91d386b92fe4ffbab43c9881f2f37d", entries: ["", "/normalize", "/rank", "/federation", "/package.json"] },
   "@kiorly/secure-sharing": { version: "0.1.1", sha256: "d2010d3ee1d1e9959fe2bb30831faedcc7a3066f024d9f7fc87d90355cf50e02", entries: ["", "/package.json"] },
@@ -184,6 +187,21 @@ test("R2 rule itself: ui-components only in a web app, product-to-product import
   assert.equal(isAllowedCrossImport("@kiorly/lab-shared", "kiorly-pharmacy/apps/web/src/x.ts"), false);
   assert.equal(isAllowedCrossImport("@kiorly/pharmacy-core", "kiorly-lab/apps/api/src/x.ts"), false);
   assert.equal(isAllowedCrossImport("@kiorly/contracts", "kiorly-lab/apps/api/src/x.ts"), true);
+});
+
+test("R2 rule itself: apps/ops (admin web app, W581) may use published ui-components entries in src/ only; look-alike apps, its e2e, unpublished subpaths and the API still fail", () => {
+  const ops = "kiorex-platform/apps/ops/src/pages/pay-recovery/PayRecoveryAdminPage.tsx";
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/react", ops), true);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/tokens.css", ops), true);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/styles.css", ops), true);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/internal", ops), false);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/src/react", ops), false);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/react", "kiorex-platform/apps/ops/e2e/x.spec.ts"), false);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/react", "kiorex-platform/apps/ops-api/src/x.ts"), false);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/react", "kiorex-platform/apps/opsx/src/x.ts"), false);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/react", "kiorex-platform/apps/api/src/ops/x.ts"), false);
+  assert.equal(isAllowedCrossImport("@kiorly/lab-shared", ops), false);
+  assert.equal(isAllowedCrossImport("@kiorly/pharmacy-core", ops), false);
 });
 
 test("R2 rule itself: ui-components published entries (for example /guides) in a web app only; unpublished subpaths, mobile and API apps stay banned", () => {
@@ -266,8 +284,11 @@ test("R2 rule itself: published vendored KUXF packages need an exact entry, an e
   // deep-links and offline (W429): only 0.1.1 passes; the replaced 0.1.0 pins fail even with their old hashes
   const OF = PUBLISHED_VENDORED_PACKAGES["@kiorly/offline"] as { version: string; sha256: string };
   assert.equal(DL.version, "0.1.1");
-  assert.equal(OF.version, "0.1.1");
-  assert.equal(isPublishedVendoredImport("@kiorly/offline", { dep: "file:../../vendor/kiorly-offline-0.1.1.tgz", sha256: OF.sha256 }), true);
+  assert.equal(OF.version, "0.2.0");
+  assert.equal(isPublishedVendoredImport("@kiorly/offline/cash", { dep: "file:../../vendor/kiorly-offline-0.2.0.tgz", sha256: OF.sha256 }), true);
+  assert.equal(isPublishedVendoredImport("@kiorly/offline", { dep: "file:../../vendor/kiorly-offline-0.1.1.tgz", sha256: "04be569ca4666646856b0c823a4053b8661732ebb85f3d117b822c8cab724b98" }), true);
+  assert.equal(isPublishedVendoredImport("@kiorly/offline/cash", { dep: "file:../../vendor/kiorly-offline-0.2.0.tgz", sha256: "04be569ca4666646856b0c823a4053b8661732ebb85f3d117b822c8cab724b98" }), false);
+  assert.equal(isPublishedVendoredImport("@kiorly/offline/src/cash", { dep: "file:../../vendor/kiorly-offline-0.2.0.tgz", sha256: OF.sha256 }), false);
   assert.equal(isPublishedVendoredImport("@kiorly/deep-links/presets", { dep: "file:vendor/kiorly-deep-links-0.1.0.tgz", sha256: "590a527889b1b97a455effc8676a5c342b77d6cd05235af2a0e5548f9de31094" }), false);
   assert.equal(isPublishedVendoredImport("@kiorly/offline", { dep: "file:vendor/kiorly-offline-0.1.0.tgz", sha256: "10b724fb730bfd73bc7614835921e90bff18229a275f81e16d1d463be67b7e98" }), false);
   assert.equal(isPublishedVendoredImport("@kiorly/offline", { dep: "file:vendor/kiorly-offline-0.1.0.tgz", sha256: OF.sha256 }), false);

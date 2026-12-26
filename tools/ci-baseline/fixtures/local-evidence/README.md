@@ -1,0 +1,1 @@
+Synthetic phase-1 local evidence record (all steps PASS, no checker step, placeholder commit `LOCAL_CI_SHA`, placeholder digest) for `test/local-evidence.test.mjs`; the tests substitute the commit, recompute the digest and mutate copies. `step-names.json` lists generic step names with their slugs for the drift test. Not real evidence.

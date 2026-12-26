@@ -1,0 +1,61 @@
+{
+  "note": "generic preflight step names and the checkId slug the preflight derives from them; the drift test recomputes each slug",
+  "steps": [
+    {
+      "name": "file list (git)",
+      "checkId": "file-list"
+    },
+    {
+      "name": "file-size caps",
+      "checkId": "file-size-caps"
+    },
+    {
+      "name": "forbidden words",
+      "checkId": "forbidden-words"
+    },
+    {
+      "name": "secret patterns",
+      "checkId": "secret-patterns"
+    },
+    {
+      "name": "dependency licenses (zero runtime deps, pinned dev tooling)",
+      "checkId": "dependency-licenses"
+    },
+    {
+      "name": "no package imports under src/",
+      "checkId": "no-package-imports-under-src"
+    },
+    {
+      "name": "unit tests (node --test)",
+      "checkId": "unit-tests"
+    },
+    {
+      "name": "git hooks installed",
+      "checkId": "git-hooks-installed"
+    },
+    {
+      "name": "public-safety scan",
+      "checkId": "public-safety-scan"
+    },
+    {
+      "name": "gitleaks tree",
+      "checkId": "gitleaks-tree"
+    },
+    {
+      "name": "gitleaks history with baseline",
+      "checkId": "gitleaks-history-with-baseline"
+    },
+    {
+      "name": "dup-watch (no-copies ratchet)",
+      "checkId": "dup-watch"
+    },
+    {
+      "name": "dependency audit (zero runtime deps, lockfile)",
+      "checkId": "dependency-audit"
+    },
+    {
+      "name": "CI baseline checker",
+      "checkId": "ci-baseline-checker"
+    }
+  ]
+}
