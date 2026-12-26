@@ -9,9 +9,9 @@
 # The legacy ids are NOT written in this file (the naming gate counts every legacy token in tracked code); the caller passes them:
 #   OLD_API=<id> OLD_MARKETPLACE=<id> OLD_ADMIN=<id> OLD_WEBHOOKS=<id> OLD_PASSPORT=<id> bash infra/tofu/deploy/scripts/test-service-id-dual-accept.sh
 # New ids default to the decided values (D1, D2); override with NEW_API, NEW_MARKETPLACE, NEW_ADMIN, NEW_WEBHOOKS, NEW_PASSPORT.
-# MUTATION=M3|M5|M7|M8|M9|M10|M11 applies one deliberate defect to the dual synthetic file AND to a copy of the real file; the run must then FAIL (proof the
+# MUTATION=M3|M5|M7|M8|M9|M10|M11|M12|M14|M15 applies one deliberate defect to the dual synthetic file AND to a copy of the real file; the run must then FAIL (proof the
 # probes can fail). M3 webhooks accepts a whitespace tail, M5 platform accepts a whitespace tail, M7 webhooks without `$`, M8 webhooks without `^`,
-# M9 passport without `^`, M10 passport without `$`, M11 provider-split matchers without `$`.
+# M9 passport without `^`, M10 passport without `$`, M11 provider-split matchers without `$`, M12 passport also takes the five downstream ids, M14 platform also takes them, M15 platform takes any kiorly.<word>.
 # Exit code = number of failed assertions (2 = Docker unavailable, UNVERIFIED; 64 = bad input).
 set -uo pipefail
 : "${OLD_API:?set OLD_API}" "${OLD_MARKETPLACE:?set OLD_MARKETPLACE}" "${OLD_ADMIN:?set OLD_ADMIN}" "${OLD_WEBHOOKS:?set OLD_WEBHOOKS}" "${OLD_PASSPORT:?set OLD_PASSPORT}"
@@ -72,6 +72,9 @@ mutate() { # file
     M9)  perl -pi -e 's/X-Kx-Service \^\(/X-Kx-Service (/ if /^\s*\@passport /' "$f" ;;
     M10) perl -pi -e 's/\)\$\s*$/)\n/ if /^\s*\@passport /' "$f" ;;
     M11) perl -pi -e 's/\)\$\s*$/)\n/ if /^\s*header_regexp X-Kx-Service /' "$f" ;;
+    M12) perl -pi -e 's/\)\$\s*$/|kiorly\\.sites|kiorly\\.pharmacies|kiorly\\.labs|kiorly\\.radiology|kiorly\\.dental)\$\n/ if /^\s*\@passport /' "$f" ;;
+    M14) perl -pi -e 's/\)\$\s*$/|kiorly\\.sites|kiorly\\.pharmacies|kiorly\\.labs|kiorly\\.radiology|kiorly\\.dental)\$\n/ if /^\s*\@platform /' "$f" ;;
+    M15) perl -pi -e 's/\)\$\s*$/|kiorly\\.[a-z]+)\$\n/ if /^\s*\@platform /' "$f" ;;
     *) echo "unknown MUTATION $MUTATION"; exit 64 ;;
   esac
 }
@@ -101,12 +104,26 @@ cat > "$work/Caddyfile.stub" <<'CADDY'
 :4020 {
 	respond "provider"
 }
+:3100 {
+	respond "pharmacy"
+}
+:3200 {
+	respond "lab"
+}
+:4320 {
+	respond "sites"
+}
 CADDY
+for pair in radiology-web:radiology dental-web:dental; do
+  printf '{\n\tauto_https off\n\tadmin off\n}\n:8080 {\n\trespond "%s"\n}\n' "${pair##*:}" > "$work/Caddyfile.${pair##*:}"
+  docker run -d --name "$id-stub-${pair##*:}" --network "$id-net" --network-alias "${pair%%:*}" -v "$work/Caddyfile.${pair##*:}:/etc/caddy/Caddyfile:ro" $IMG >/dev/null
+done
 docker run -d --name "$id-stub" --network "$id-net" --network-alias platform-api --network-alias passport --network-alias platform-provider \
+  --network-alias pharmacy-api --network-alias lab-api --network-alias platform-sites \
   -v "$work/Caddyfile.stub:/etc/caddy/Caddyfile:ro" $IMG >/dev/null
 for v in dual oldonly newonly; do docker run -d --name "$id-$v" -p 127.0.0.1::80 -v "$work/Caddyfile.$v:/etc/caddy/Caddyfile:ro" $IMG >/dev/null; done
 for s in off on; do
-  docker run -d --name "$id-real$s" --network "$id-net" -p 127.0.0.1::80 -e KX_ORIGIN_SECRET=$SECRET -e KX_PROVIDER_SPLIT=$s -e KX_ENV=test \
+  docker run -d --name "$id-real$s" --network "$id-net" -p 127.0.0.1::80 -e KX_ORIGIN_SECRET=$SECRET -e KX_PROVIDER_SPLIT=$s -e KX_SITES_ROUTE=$s -e KX_ENV=test \
     -v "$work/Caddyfile.real:/etc/caddy/Caddyfile:ro" $IMG >/dev/null
 done
 sleep 4
@@ -179,9 +196,28 @@ suite_dual() { # synthetic dual or real: both id sets accepted, every id rejecte
 }
 
 echo "== synthetic dual (step 1 state)"; suite_dual dual
-echo "== real Caddyfile, KX_PROVIDER_SPLIT=off"; suite_dual realoff
+# the five downstream ids (F1): each must reach its own upstream in the real file and never be swallowed by the platform / webhooks / passport matchers
+downstream() { # target ; sites route is on only where KX_SITES_ROUTE=on (the "on" container)
+  local t="$1" want_sites="not found" p
+  [ "$t" = realon ] && want_sites=sites
+  ok "$t: kiorly.pharmacies reaches the pharmacy upstream" "$(probe $t kiorly.pharmacies /api/v1/other)" pharmacy
+  ok "$t: kiorly.labs reaches the lab upstream" "$(probe $t kiorly.labs /api/v1/other)" lab
+  ok "$t: kiorly.radiology reaches the radiology upstream" "$(probe $t kiorly.radiology /api/v1/other)" radiology
+  ok "$t: kiorly.dental reaches the dental upstream" "$(probe $t kiorly.dental /api/v1/other)" dental
+  ok "$t: kiorly.sites ($want_sites by the sites route flag)" "$(probe $t kiorly.sites /api/v1/other)" "$want_sites"
+  for p in /api/v1/other /api/v1/webhooks/x /api/v1/search /api/v1/bookings /; do
+    ok "$t: kiorly.pharmacies never takes the platform/provider path $p" "$(probe $t kiorly.pharmacies $p)" pharmacy
+    ok "$t: kiorly.sites never reaches platform, passport or provider on $p" "$(probe $t kiorly.sites $p)" "$want_sites"
+  done
+  for d in kiorly.pharmacies kiorly.labs kiorly.radiology kiorly.dental kiorly.sites; do
+    ok "$t: $d suffix rejected" "$(probe $t "${d}x" /api/v1/other)" "not found"
+    ok "$t: $d next to an API id rejected" "$(probe $t "$d $NEW_API" /api/v1/other)" "not found"
+    ok "$t: $d next to the passport id rejected" "$(probe $t "$NEW_PASSPORT $d" /)" "not found"
+  done
+}
+echo "== real Caddyfile, KX_PROVIDER_SPLIT=off"; suite_dual realoff; downstream realoff
 ok "realoff: missing origin secret is forbidden" "$(curl -s --max-time 5 -H "X-Kx-Service: $NEW_API" "http://127.0.0.1:$(port realoff)/api/v1/other")" forbidden
-echo "== real Caddyfile, KX_PROVIDER_SPLIT=on"; suite_dual realon
+echo "== real Caddyfile, KX_PROVIDER_SPLIT=on"; suite_dual realon; downstream realon
 # provider-split matchers (L51/L74 in the shipped file): provider-owned paths go to the provider for every API-class id, old and new; nothing else does
 setup realon
 for i in "$OLD_API" "$NEW_API" "$OLD_MARKETPLACE" "$NEW_MARKETPLACE" "$OLD_ADMIN" "$NEW_ADMIN"; do
