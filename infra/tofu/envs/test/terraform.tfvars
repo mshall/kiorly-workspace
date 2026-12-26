@@ -57,7 +57,7 @@ compute = {
   vcpus          = 2
   memory_gb      = 4
   arch           = "arm64"
-  root_volume_gb = 30
+  root_volume_gb = 50
   host_count     = 1
   deploy_mode    = "ssm"
 }
