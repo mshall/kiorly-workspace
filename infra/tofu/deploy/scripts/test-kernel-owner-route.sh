@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# Local contract test for the kernel-owner route (P12-08; needs Docker + the caddy:2-alpine image; no cloud, no secret, synthetic data).
+# The REAL Caddyfile is run in front of stub upstreams on a private network (platform-api:4000, platform-provider:4020; each stub answers its own name).
+# Proves, for KX_PROVIDER_SPLIT off/on x KX_KERNEL_OWNER_ROUTE off/on:
+#   - `caddy validate` accepts the file;
+#   - the 9 kernel-owner prefixes reach platform-api, never the provider, whatever the flags (so the flag changes no destination today);
+#   - provider paths reach the provider only when the split is on; both-zone paths follow the provider split;
+#   - a probe copy of the file (kernel block pointed at a separate stub) proves the block is gated by the flag, matches exactly the 9 prefixes
+#     (and their sub-paths), only for the three API service ids, and sits before @platform and after @provider_split_unresolved.
+#   bash infra/tofu/deploy/scripts/test-kernel-owner-route.sh [path-to-Caddyfile.services.snippet]
+# With a snippet path (kiorly-marketplace infra/kx-test-services/Caddyfile.services.snippet) the 9 prefixes are also compared with the generated list.
+set -uo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"; caddyfile="$here/../compose/Caddyfile"; snippet="${1:-}"
+id="kxko$$"; net="$id-net"; work="$(mktemp -d)"; fails=0; IMG=caddy:2-alpine
+ORIGIN=synthetic-origin-secret
+PREFIXES="admin/internal/help|admin/policy|admin/reference-catalogues|admin/status|admin/support|reference/v1|status|support/guest-tickets|support/policy"
+cleanup() { docker rm -f $(docker ps -aq --filter "name=^$id-") >/dev/null 2>&1; docker network rm "$net" >/dev/null 2>&1; rm -rf "$work"; }
+trap cleanup EXIT
+ok() { if [ "$2" = "$3" ]; then echo "ok   $1"; else echo "FAIL $1 (got $2, wanted $3)"; fails=$((fails+1)); fi; }
+command -v docker >/dev/null && docker info >/dev/null 2>&1 || { echo "UNVERIFIED: docker is not available"; exit 2; }
+
+# static checks (no Docker needed for these, but cheap)
+ok "flag defaults to off in the Caddyfile" "$(grep -c 'KX_KERNEL_OWNER_ROUTE:off' "$caddyfile")" 1
+ln_unres=$(grep -n '@provider_split_unresolved {' "$caddyfile" | head -1 | cut -d: -f1); ln_k=$(grep -n '@kernel_owner_route {' "$caddyfile" | head -1 | cut -d: -f1); ln_p=$(grep -n '^	@platform header_regexp' "$caddyfile" | head -1 | cut -d: -f1)
+ok "order: @provider_split_unresolved < @kernel_owner_route < @platform" "$([ "$ln_unres" -lt "$ln_k" ] && [ "$ln_k" -lt "$ln_p" ] && echo yes || echo no)" yes
+ok "the block lists exactly the 9 prefixes" "$(grep -c "path_regexp kernel_owner ^/api/v1/($PREFIXES)(/.\*)?\\$" "$caddyfile")" 1
+if [ -n "$snippet" ]; then
+  ok "the 9 prefixes equal the generated snippet's @kernel_owner_paths" "$(grep -c "path_regexp kernel_owner ^/api/v1/($PREFIXES)(/.\*)?\\$" "$snippet")" 1
+fi
+
+# probe copy: the kernel block's upstream is replaced by a distinct stub so the block's own matching is observable
+awk '/@kernel_owner_route \{/{k=1} k&&/import upstream platform-api:4000/{sub(/platform-api:4000/,"kernel-probe:4001");k=0} {print}' "$caddyfile" > "$work/Caddyfile.probe"
+ok "probe copy differs from the real file in exactly one line" "$(diff "$caddyfile" "$work/Caddyfile.probe" | grep -c '^>')" 1
+
+val() { docker run --rm -v "$1:/etc/caddy/Caddyfile:ro" -e KX_ORIGIN_SECRET="$ORIGIN" -e KX_PROVIDER_SPLIT="$2" -e KX_KERNEL_OWNER_ROUTE="$3" $IMG caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null 2>&1 && echo valid || echo invalid; }
+for s in off on; do for k in off on; do ok "caddy validate: split=$s kernel=$k" "$(val "$caddyfile" $s $k)" valid; done; done
+
+docker network create "$net" >/dev/null
+stub() { docker run -d --name "$id-$1" --network "$net" --network-alias "$1" $IMG caddy respond --listen ":$2" --body "$1" >/dev/null; }
+stub platform-api 4000; stub platform-provider 4020; stub kernel-probe 4001
+port=44100
+for s in off on; do for k in off on; do
+  port=$((port+1)); n="$id-c-$s-$k"
+  docker run -d --name "$n" --network "$net" -p "127.0.0.1:$port:80" -v "$caddyfile:/etc/caddy/Caddyfile:ro" -e KX_ORIGIN_SECRET="$ORIGIN" -e KX_ENV=test -e KX_PROVIDER_SPLIT=$s -e KX_KERNEL_OWNER_ROUTE=$k $IMG >/dev/null
+  echo "$s $k $port" >> "$work/real.ports"
+  p2=$((port+100)); docker run -d --name "$n-probe" --network "$net" -p "127.0.0.1:$p2:80" -v "$work/Caddyfile.probe:/etc/caddy/Caddyfile:ro" -e KX_ORIGIN_SECRET="$ORIGIN" -e KX_ENV=test -e KX_PROVIDER_SPLIT=$s -e KX_KERNEL_OWNER_ROUTE=$k $IMG >/dev/null
+  echo "$s $k $p2" >> "$work/probe.ports"
+done; done
+sleep 4
+body() { curl -s --max-time 5 "$@"; }
+H=(-H "X-Origin-Secret: $ORIGIN" -H "X-Kx-Service: kiorex.api")
+IFS='|' read -ra P <<< "$PREFIXES"
+while read -r s k port; do
+  for p in "${P[@]}"; do ok "real split=$s kernel=$k: /api/v1/$p -> platform-api" "$(body "http://127.0.0.1:$port/api/v1/$p" "${H[@]}")" platform-api; done
+  ok "real split=$s kernel=$k: kernel sub-path -> platform-api" "$(body "http://127.0.0.1:$port/api/v1/admin/policy/x/y" "${H[@]}")" platform-api
+  want=platform-api; [ "$s" = on ] && want=platform-provider
+  ok "real split=$s kernel=$k: provider path /api/v1/search -> $want" "$(body "http://127.0.0.1:$port/api/v1/search" "${H[@]}")" "$want"
+  ok "real split=$s kernel=$k: both-zone path /api/v1/bookings -> $want" "$(body "http://127.0.0.1:$port/api/v1/bookings" "${H[@]}")" "$want"
+done < "$work/real.ports"
+while read -r s k port; do
+  for p in "${P[@]}"; do
+    want=platform-api; [ "$k" = on ] && want=kernel-probe
+    ok "probe split=$s kernel=$k: /api/v1/$p -> $want" "$(body "http://127.0.0.1:$port/api/v1/$p" "${H[@]}")" "$want"
+  done
+  want=platform-api; [ "$k" = on ] && want=kernel-probe
+  ok "probe split=$s kernel=$k: sub-path /api/v1/status/x -> $want" "$(body "http://127.0.0.1:$port/api/v1/status/x" "${H[@]}")" "$want"
+  ok "probe split=$s kernel=$k: near-miss /api/v1/statusx is not a kernel path" "$(body "http://127.0.0.1:$port/api/v1/statusx" "${H[@]}")" platform-api
+  ok "probe split=$s kernel=$k: /api/v1/admin/policyx is not a kernel path" "$(body "http://127.0.0.1:$port/api/v1/admin/policyx" "${H[@]}")" platform-api
+  ok "probe split=$s kernel=$k: a prefix not at the start is not a kernel path" "$(body "http://127.0.0.1:$port/x/api/v1/status" "${H[@]}")" platform-api
+  ok "probe split=$s kernel=$k: unknown service id never reaches the kernel stub" "$(body "http://127.0.0.1:$port/api/v1/status" -H "X-Origin-Secret: $ORIGIN" -H "X-Kx-Service: kiorly.nothing")" "not found"
+  ok "probe split=$s kernel=$k: no origin secret is refused" "$(body "http://127.0.0.1:$port/api/v1/status" -H "X-Kx-Service: kiorex.api")" forbidden
+  want=platform-api; [ "$s" = on ] && want=platform-provider
+  ok "probe split=$s kernel=$k: provider path is never taken by the kernel block" "$(body "http://127.0.0.1:$port/api/v1/search" "${H[@]}")" "$want"
+done < "$work/probe.ports"
+echo "failures: $fails"
+exit $fails

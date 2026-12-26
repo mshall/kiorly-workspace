@@ -91,6 +91,20 @@
 		}
 	}
 
+	# Kernel-owner paths (P12-08): nine path prefixes that belong to the platform kernel owner go to platform-api:4000 explicitly, ahead of the generic @platform
+	# handler, so a later unmount of the marketplace default upstream cannot strand them. Same upstream as @platform today, so with the flag off or on the
+	# destination does not change. OFF unless KX_KERNEL_OWNER_ROUTE=on on the caddy container (no override sets it yet; a TEST window is a coordinator decision).
+	# Rollback: KX_KERNEL_OWNER_ROUTE=off (or remove this block) and recreate caddy; set it back to off BEFORE removing the rules.
+	# The path list is copied from kiorly-marketplace infra/kx-test-services/Caddyfile.services.snippet (generated, @kernel_owner_paths; never hand-edit it here).
+	@kernel_owner_route {
+		expression `"{$KX_KERNEL_OWNER_ROUTE:off}" == "on"`
+		header_regexp X-Kx-Service ^(kiorex\.api|kiorex\.marketplace|kiorex\.admin)$
+		path_regexp kernel_owner ^/api/v1/(admin/internal/help|admin/policy|admin/reference-catalogues|admin/status|admin/support|reference/v1|status|support/guest-tickets|support/policy)(/.*)?$
+	}
+	handle @kernel_owner_route {
+		import upstream platform-api:4000
+	}
+
 	# the patient web and the ops console call /api/* on their own CDN host, so those two CDN hosts also reach the platform API
 	@platform header_regexp X-Kx-Service ^(kiorex\.api|kiorex\.marketplace|kiorex\.admin)$
 	handle @platform {
