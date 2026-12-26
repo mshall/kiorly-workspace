@@ -92,8 +92,10 @@ export const UI_COMPONENTS_ENTRIES: readonly string[] = [
   "/strings", "/extensions", "/tokens", "/tokens.css", "/styles.css", "/tailwind-preset", "/shadcn-bridge.css", "/cards.css", "/paper.css", "/shell.css",
   "/review-status.json", "/package.json",
 ];
-/** Web apps (browser UI): apps/web, apps/dental-web and the Passport web app apps/passport-ui. Mobile (Expo) and API apps are not web apps. */
-const WEB_APP_SOURCE = /^[^/]+\/apps\/(web|dental-web|passport-ui)\/src\//;
+/** Web apps (browser UI): apps/web, apps/dental-web, the Passport web app apps/passport-ui and the admin web app apps/ops (Vite, W581). Mobile (Expo) and API apps are not web apps.
+ *  apps/ops entry (reviewed, W581): it declares the package itself in its package.json, `file:../../vendor/kiorly-ui-components-0.11.0.tgz` (marketplace PR 588), the same
+ *  vendored tarball as the repository root, sha256 cbf8237911c02f1068d34cb6a3ba89a892533992056e42edd69372e017b58b37 (recorded in that repository's libs.lock.json). Only `src/` counts: ops e2e and config files stay outside the rule. */
+const WEB_APP_SOURCE = /^[^/]+\/apps\/(web|dental-web|passport-ui|ops)\/src\//;
 export function isPublishedUiComponentsEntry(spec: string): boolean {
   const m = /^@kiorly\/ui-components(\/[^?#]*)?(?:[?#].*)?$/.exec(spec);
   return m !== null && UI_COMPONENTS_ENTRIES.includes(m[1] ?? "");
@@ -185,6 +187,21 @@ test("R2 rule itself: ui-components only in a web app, product-to-product import
   assert.equal(isAllowedCrossImport("@kiorly/lab-shared", "kiorly-pharmacy/apps/web/src/x.ts"), false);
   assert.equal(isAllowedCrossImport("@kiorly/pharmacy-core", "kiorly-lab/apps/api/src/x.ts"), false);
   assert.equal(isAllowedCrossImport("@kiorly/contracts", "kiorly-lab/apps/api/src/x.ts"), true);
+});
+
+test("R2 rule itself: apps/ops (admin web app, W581) may use published ui-components entries in src/ only; look-alike apps, its e2e, unpublished subpaths and the API still fail", () => {
+  const ops = "kiorex-platform/apps/ops/src/pages/pay-recovery/PayRecoveryAdminPage.tsx";
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/react", ops), true);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/tokens.css", ops), true);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/styles.css", ops), true);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/internal", ops), false);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/src/react", ops), false);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/react", "kiorex-platform/apps/ops/e2e/x.spec.ts"), false);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/react", "kiorex-platform/apps/ops-api/src/x.ts"), false);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/react", "kiorex-platform/apps/opsx/src/x.ts"), false);
+  assert.equal(isAllowedCrossImport("@kiorly/ui-components/react", "kiorex-platform/apps/api/src/ops/x.ts"), false);
+  assert.equal(isAllowedCrossImport("@kiorly/lab-shared", ops), false);
+  assert.equal(isAllowedCrossImport("@kiorly/pharmacy-core", ops), false);
 });
 
 test("R2 rule itself: ui-components published entries (for example /guides) in a web app only; unpublished subpaths, mobile and API apps stay banned", () => {
