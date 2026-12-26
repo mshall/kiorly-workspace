@@ -195,7 +195,7 @@ test('18 CLI: git state is read from the checkout (HEAD sha, dirty tree)', async
 
 // ================= follow-up (review fixes) =================
 import { run as runCli, resolveNow } from '../check.mjs';
-import { buildVerdict, MAX_EVIDENCE_BYTES } from '../local-evidence.mjs';
+import { buildVerdict, MAX_EVIDENCE_BYTES, RESIDUE_ALLOWED, verifyVerdict } from '../local-evidence.mjs';
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 import crypto from 'node:crypto';
 
@@ -287,9 +287,9 @@ test('F7 verdict: expected residue is accepted only as a verdict, never as exit 
   assert.equal(mk(['CB-08'], []).verdict, 'FAIL');
 });
 
-test('F8 expectedResidue / requiredSteps in the decision are validated (never CB-01, never the replaced ids except CB-09)', () => {
+test('F8 expectedResidue / requiredSteps in the decision are validated', () => {
   for (const bad of [['CB-01'], ['CB-02'], ['CB-11'], ['CB-99'], 'CB-08']) assert.equal(run({ localRegistry: approved({ expectedResidue: bad }) }).localCi.active, false, JSON.stringify(bad));
-  assert.equal(run({ localRegistry: approved({ expectedResidue: ['CB-08', 'CB-14', 'CB-20', 'CB-09', 'CB-21'] }) }).localCi.active, true);
+  assert.equal(run({ localRegistry: approved({ expectedResidue: ['CB-08', 'CB-14', 'CB-20', 'CB-09'] }) }).localCi.active, true); // the whole allow-list; CB-21 and everything else is refused (F16)
   assert.equal(run({ localRegistry: approved({ requiredSteps: ['Bad Slug'] }) }).localCi.active, false);
 });
 
@@ -372,4 +372,145 @@ test('F15 non-exemptible ids stay hosted-only even in the full two-phase flow', 
     for (const id of ['CB-08', 'CB-14', 'CB-20']) assert.equal(json.results.find((q) => q.id === id).status, 'FAIL');
     assert.equal(json.results.find((q) => q.id === 'CB-21').status, 'UNVERIFIED'); assert.ok(json.failures > 0);
   } finally { w.done(); }
+});
+
+// ================= final review fixes: verifier, stale verdict, unverifiedIds, residue allow-list =================
+const fresh = () => new Date().toISOString();
+const soon = () => new Date(Date.now() + 30 * 86400000).toISOString();
+// world with the compliant template committed in the checkout, so only the local mapping decides the outcome
+function tworld({ residue = [], mutateFiles, registry } = {}) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lci-t-')); git(dir, 'init', '-q');
+  const f = baseFiles(); mutateFiles?.(f);
+  for (const [k, v] of Object.entries(f)) { fs.mkdirSync(path.dirname(path.join(dir, k)), { recursive: true }); fs.writeFileSync(path.join(dir, k), v); }
+  git(dir, 'add', '-A'); git(dir, 'commit', '-qm', 'init', '--no-gpg-sign'); const head = git(dir, 'rev-parse', 'HEAD');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'lci-root-')); const edir = path.join(root, REPO); fs.mkdirSync(edir);
+  const rec = seal({ ...JSON.parse(JSON.stringify(good()).replaceAll(HEAD, head)), createdAt: fresh() });
+  const file = path.join(edir, `PREFLIGHT_${head}.json`); fs.writeFileSync(file, JSON.stringify(rec, null, 2) + '\n');
+  const reg = registry ?? approved({ expires: soon(), expectedResidue: residue });
+  const inject = { evidenceRoot: root, localRegistry: reg, checkerWorkspace: { commit: 'c'.repeat(40), dirty: false } };
+  const args = [dir, '--repo', REPO, '--visibility', 'PRIVATE', '--local-evidence', file];
+  const vfile = path.join(edir, `VERDICT_${head}.json`);
+  const verify = (inj = inject) => runCli([dir, '--repo', REPO, '--verify-verdict', vfile], inj);
+  return { dir, head, root, edir, file, vfile, inject, args, reg, verify, rd: (n) => JSON.parse(fs.readFileSync(path.join(edir, n), 'utf8')), done: () => { fs.rmSync(dir, { recursive: true, force: true }); fs.rmSync(root, { recursive: true, force: true }); } };
+}
+const rehash = (o) => { const { verdictSha256: _x, ...b } = o; return { ...b, verdictSha256: sha(JSON.stringify(b)) }; };
+
+test('V1 --verify-verdict: a genuine verdict verifies (exit 0 for LOCAL_ONLY_PASS); mode banner printed', () => {
+  const w = tworld();
+  try {
+    const r = runCli([...w.args], w.inject); assert.match(r.out, /wrote CHECKER_/);
+    const v = JSON.parse(fs.readFileSync(w.vfile, 'utf8')); assert.equal(v.verdict, 'LOCAL_ONLY_PASS', JSON.stringify(v.failingIds)); assert.ok(Array.isArray(v.unverifiedIds) && v.unverifiedIds.includes('CB-21'));
+    const c = w.verify(); assert.equal(c.code, 0, c.out); assert.match(c.out, /VERIFIED verdict LOCAL_ONLY_PASS/); assert.match(c.out, /not a hosted-CI equivalent/);
+  } finally { w.done(); }
+});
+
+test('V2 a hand-edited verdict with a recomputed self-hash fails verification (the verdict must match what the CHECKER file supports)', () => {
+  const w = tworld();
+  try {
+    // make a genuinely failing run: evidence step FAIL
+    const rec = JSON.parse(fs.readFileSync(w.file, 'utf8')); step(rec, 'unit-tests').status = 'FAIL'; step(rec, 'unit-tests').exitCode = 1; fs.writeFileSync(w.file, JSON.stringify(seal(rec), null, 2) + '\n');
+    runCli(w.args, w.inject); const v = w.rd(`VERDICT_${w.head}.json`); assert.equal(v.verdict, 'FAIL');
+    const forged = rehash({ ...v, verdict: 'LOCAL_ONLY_PASS', failingIds: [], unexpectedFailures: [], errors: 0 });
+    fs.writeFileSync(w.vfile, JSON.stringify(forged, null, 2));
+    const c = w.verify(); assert.equal(c.code, 1); assert.match(c.out, /not what the CHECKER file supports/); assert.match(c.out, /NOT VERIFIED/);
+    // without recomputing the self-hash it is caught too
+    fs.writeFileSync(w.vfile, JSON.stringify({ ...v, verdict: 'LOCAL_ONLY_PASS' })); assert.match(w.verify().out, /verdictSha256 does not match/);
+  } finally { w.done(); }
+});
+
+test('V3 the verdict hash covers the phase-1 and CHECKER file hashes; changing either file or the reference fails', () => {
+  const w = tworld();
+  try {
+    runCli(w.args, w.inject); const orig = fs.readFileSync(w.vfile, 'utf8'); const v = JSON.parse(orig);
+    const { verdictSha256, ...body } = v; assert.ok(JSON.stringify(body).includes(v.phase1.fileSha256) && JSON.stringify(body).includes(v.checker.fileSha256));
+    // edit the CHECKER file
+    const cf = path.join(w.edir, `CHECKER_${w.head}.json`); const ck = fs.readFileSync(cf, 'utf8'); fs.writeFileSync(cf, ck.replace('"exitCode": 0', '"exitCode": 7')); assert.match(w.verify().out, /CHECKER file hash does not match/);
+    fs.writeFileSync(cf, ck);
+    // edit the phase-1 file after phase 2
+    const pf = w.file; const pk = fs.readFileSync(pf, 'utf8'); fs.writeFileSync(pf, pk.replace('"result": "OK"', '"result": "ALTERED"')); assert.match(w.verify().out, /phase-1 file hash no longer matches/);
+    fs.writeFileSync(pf, pk);
+    // reference changed in the verdict with a recomputed self-hash
+    fs.writeFileSync(w.vfile, JSON.stringify(rehash({ ...v, phase1: { ...v.phase1, fileSha256: '0'.repeat(64) } }))); assert.equal(w.verify().code, 1);
+    fs.writeFileSync(w.vfile, orig); assert.equal(w.verify().code, 0);
+  } finally { w.done(); }
+});
+
+test('V4 verification binds the verdict to the checkout: HEAD moved, dirty tree, other repo, old verdict, changed registry', () => {
+  const w = tworld();
+  try {
+    runCli(w.args, w.inject);
+    fs.writeFileSync(path.join(w.dir, 'x.txt'), '1'); assert.match(w.verify().out, /dirty/); fs.rmSync(path.join(w.dir, 'x.txt'));
+    git(w.dir, 'commit', '-q', '--allow-empty', '-m', 'next', '--no-gpg-sign'); assert.match(w.verify().out, /repository HEAD is/);
+    git(w.dir, 'reset', '-q', '--hard', w.head); assert.equal(w.verify().code, 0);
+    const v = JSON.parse(fs.readFileSync(w.vfile, 'utf8')); fs.writeFileSync(w.vfile, JSON.stringify(rehash({ ...v, createdAt: '2026-12-01T00:00:00.000Z' }))); assert.match(w.verify().out, /older than/);
+    fs.writeFileSync(w.vfile, JSON.stringify(v));
+    assert.match(w.verify({ ...w.inject, localRegistry: {} }).out, /not in LOCAL_CI_BY_DECISION/);
+    assert.match(w.verify({ ...w.inject, localRegistry: approved({ expires: soon(), expectedResidue: ['CB-08'] }) }).out, /differs from the current registry entry/);
+    assert.match(w.verify({ ...w.inject, localRegistry: approved({ expires: '2026-12-01' }) }).out, /decision no longer valid/);
+    assert.equal(runCli([w.dir, '--repo', 'other-repo', '--verify-verdict', w.vfile], w.inject).code, 1);
+    assert.equal(runCli([w.dir, '--repo', REPO, '--verify-verdict', path.join(w.dir, 'x')], w.inject).code, 1);
+  } finally { w.done(); }
+});
+
+test('V5 accepted residue verifies, a FAIL verdict verifies as FAIL with exit 3 (never 0)', () => {
+  const w = tworld({ residue: ['CB-08', 'CB-14', 'CB-20', 'CB-09'], mutateFiles: (f) => { f['.github/workflows/ci.yml'] = f['.github/workflows/ci.yml'].replace(/ {2}gitleaks:\n {4}uses: .*\n\n/, '').replace('test, guards, gitleaks,', 'test, guards,'); } });
+  try {
+    runCli(w.args, w.inject); const v = w.rd(`VERDICT_${w.head}.json`);
+    assert.equal(v.verdict, 'LOCAL_ONLY_ACCEPTED_RESIDUE', JSON.stringify(v.failingIds)); assert.ok(v.failingIds.includes('CB-08')); assert.equal(w.verify().code, 0);
+    const f = tworld(); try { const rec = JSON.parse(fs.readFileSync(f.file, 'utf8')); step(rec, 'forbidden-words').exitCode = 1; step(rec, 'forbidden-words').status = 'FAIL'; fs.writeFileSync(f.file, JSON.stringify(seal(rec))); runCli(f.args, f.inject);
+      const c = f.verify(); assert.equal(c.code, 3); assert.match(c.out, /VERIFIED verdict FAIL/); } finally { f.done(); }
+  } finally { w.done(); }
+});
+
+test('V6 evidence not loadable in phase 2: an older verdict for the same commit is overwritten with FAIL (and verifies as FAIL, exit 3)', () => {
+  const w = tworld();
+  try {
+    runCli(w.args, w.inject); assert.equal(w.rd(`VERDICT_${w.head}.json`).verdict, 'LOCAL_ONLY_PASS');
+    const out = path.join(os.tmpdir(), `PREFLIGHT_${w.head}.json`); fs.copyFileSync(w.file, out); // outside the evidence directory
+    const r = runCli([w.dir, '--repo', REPO, '--visibility', 'PRIVATE', '--local-evidence', out], w.inject);
+    assert.match(r.out, /wrote FAIL VERDICT_/); const v = w.rd(`VERDICT_${w.head}.json`); assert.equal(v.verdict, 'FAIL'); assert.equal(v.phase1, null); assert.equal(v.sha, w.head);
+    const c = w.verify(); assert.equal(c.code, 3, c.out);
+    // a symlinked path overwrites too, a missing file too
+    runCli(w.args, w.inject); assert.equal(w.rd(`VERDICT_${w.head}.json`).verdict, 'LOCAL_ONLY_PASS');
+    runCli([w.dir, '--repo', REPO, '--visibility', 'PRIVATE', '--local-evidence', path.join(w.edir, 'missing.json')], w.inject); assert.equal(w.rd(`VERDICT_${w.head}.json`).verdict, 'FAIL');
+    fs.rmSync(out, { force: true });
+  } finally { w.done(); }
+});
+
+test('V7 stale-verdict overwrite happens only when the mode applies (unregistered repo or invalid decision writes nothing)', () => {
+  const w = tworld(); const stub = path.join(os.tmpdir(), `PREFLIGHT_${w.head}.json`);
+  try {
+    runCli(w.args, w.inject); const before = fs.readFileSync(w.vfile, 'utf8'); fs.copyFileSync(w.file, stub);
+    for (const reg of [{}, approved({ expires: '2026-12-01' })]) { runCli([w.dir, '--repo', REPO, '--visibility', 'PRIVATE', '--local-evidence', stub], { ...w.inject, localRegistry: reg }); assert.equal(fs.readFileSync(w.vfile, 'utf8'), before); }
+  } finally { fs.rmSync(stub, { force: true }); w.done(); }
+});
+
+test('V8 verdict lists unverifiedIds and the CHECKER file carries the per-requirement statuses the verdict is derived from', () => {
+  const w = tworld();
+  try { runCli(w.args, w.inject); const v = w.rd(`VERDICT_${w.head}.json`); const c = w.rd(`CHECKER_${w.head}.json`);
+    assert.deepEqual(v.unverifiedIds, c.results.filter((x) => x.status === 'UNVERIFIED').map((x) => x.id)); assert.ok(v.unverifiedIds.includes('CB-21'));
+    assert.equal(c.results.length, 24); assert.deepEqual(c.expectedResidue, v.expectedResidue); } finally { w.done(); }
+});
+
+test('V9 verdict path is constrained like evidence (outside root and symlink refused, wrong name refused)', () => {
+  const w = tworld();
+  try {
+    runCli(w.args, w.inject); const copy = path.join(os.tmpdir(), `VERDICT_${w.head}.json`); fs.copyFileSync(w.vfile, copy);
+    assert.equal(runCli([w.dir, '--repo', REPO, '--verify-verdict', copy], w.inject).code, 1); fs.rmSync(copy);
+    const link = path.join(w.edir, `VERDICT_${'9'.repeat(40)}.json`); fs.symlinkSync(w.vfile, link); assert.equal(runCli([w.dir, '--repo', REPO, '--verify-verdict', link], w.inject).code, 1);
+    assert.equal(runCli([w.dir, '--repo', REPO, '--verify-verdict', w.file], w.inject).code, 1); // a PREFLIGHT file is not a verdict
+  } finally { w.done(); }
+});
+
+test('V10 expectedResidue is restricted to CB-08, CB-14, CB-20, CB-09: every other id is refused (CB-21 can never be residue)', () => {
+  assert.deepEqual(RESIDUE_ALLOWED, ['CB-08', 'CB-14', 'CB-20', 'CB-09']);
+  const ids = Array.from({ length: 24 }, (_, i) => `CB-${String(i + 1).padStart(2, '0')}`);
+  for (const id of ids) assert.equal(run({ localRegistry: approved({ expectedResidue: [id] }) }).localCi.active, RESIDUE_ALLOWED.includes(id), id);
+  assert.equal(run({ localRegistry: approved({ expectedResidue: ['CB-08', 'CB-21'] }) }).localCi.active, false);
+  assert.match(run({ localRegistry: approved({ expectedResidue: ['CB-21'] }) }).localCi.errors[0], /expectedResidue/);
+});
+
+test('V11 README states the verifier contract and the limit of an unkeyed hash', () => {
+  const readme = fs.readFileSync(path.join(here, '../README.md'), 'utf8');
+  for (const needle of ['--verify-verdict', 'malicious local writer', 'unverifiedIds', 'exit 3']) assert.ok(readme.includes(needle), needle);
 });

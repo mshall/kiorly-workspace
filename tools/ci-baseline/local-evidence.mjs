@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { EXEMPT_APPROVERS, MAX_EXEMPTION_DAYS, NON_EXEMPTIBLE, IDS } from './requirements.mjs';
+import { EXEMPT_APPROVERS, MAX_EXEMPTION_DAYS, NON_EXEMPTIBLE } from './requirements.mjs';
 
 export const LOCAL_CI_BANNER = 'LOCAL_CI_BY_DECISION: not a hosted-CI equivalent';
 export const INVALID_EVIDENCE = Symbol('invalid-local-evidence');
@@ -42,8 +42,8 @@ export const LOCAL_STEP_MAP = {
 export const LOCAL_REPLACES = Object.keys(LOCAL_STEP_MAP);
 // Hard guard: the mapping table can never touch a non-exemptible requirement.
 for (const id of NON_EXEMPTIBLE) if (id in LOCAL_STEP_MAP) throw new Error(`LOCAL_STEP_MAP must not map ${id}`);
-// expectedResidue (founder decision, per repo) may name only requirements the mode does not replace plus CB-09 (until a scan producer exists); never CB-01.
-const RESIDUE_ALLOWED = IDS.filter((id) => id !== 'CB-01' && (!LOCAL_REPLACES.includes(id) || id === 'CB-09'));
+// expectedResidue (founder decision, per repo) may name only the ids in RESIDUE_ALLOWED.
+export const RESIDUE_ALLOWED = ['CB-08', 'CB-14', 'CB-20', 'CB-09']; // first registration: the non-exemptible hosted checks plus CB-09 until a scan producer exists. CB-21 can never be residue.
 
 const HEX40 = /^[0-9a-f]{40}$/; const HEX64 = /^[0-9a-f]{64}$/;
 
@@ -63,7 +63,7 @@ export function validateDecision(e, now) {
 
 /** The only trusted evidence location: <root>/<repo>/PREFLIGHT_<sha>.json. `root` is injectable in code and tests only, never by env or CLI. */
 export const defaultEvidenceRoot = () => path.join(os.userInfo().homedir, '.kiorly-evidence'); // passwd entry, not $HOME
-export function loadEvidenceFile(file, { repo, root = defaultEvidenceRoot() } = {}) {
+export function loadEvidenceFile(file, { repo, root = defaultEvidenceRoot(), prefix = 'PREFLIGHT' } = {}) {
   const bad = (reason) => ({ ok: false, reason });
   try {
     if (typeof file !== 'string' || !file) return bad('no evidence path');
@@ -73,8 +73,8 @@ export function loadEvidenceFile(file, { repo, root = defaultEvidenceRoot() } = 
     const real = fs.realpathSync(file);
     const rel = path.relative(dir, real);
     if (!rel || rel.startsWith('..') || path.isAbsolute(rel) || rel.includes(path.sep)) return bad(`evidence file must be directly inside ${path.join(root, repo)}`);
-    const m = /^PREFLIGHT_([0-9a-f]{40})\.json$/.exec(path.basename(real));
-    if (!m) return bad('evidence file name must be PREFLIGHT_<40-hex sha>.json');
+    const m = new RegExp(`^${prefix}_([0-9a-f]{40})\\.json$`).exec(path.basename(real));
+    if (!m) return bad(`evidence file name must be ${prefix}_<40-hex sha>.json`);
     const stat = fs.statSync(real);
     if (!stat.isFile()) return bad('evidence path is not a regular file');
     if (stat.size > MAX_EVIDENCE_BYTES) return bad(`evidence file larger than ${MAX_EVIDENCE_BYTES} bytes`);
@@ -147,14 +147,73 @@ export function evaluateLocalMode({ repo, registry, evidence, evidenceError = nu
   return out;
 }
 
-/** Phase 2 outputs. Never modifies the phase-1 record. */
-export function buildVerdict({ repo, headSha, result, entry, loaded, checkerFileSha256, checkerFileName, now }) {
-  const failing = result.results.filter((r) => r.status === 'FAIL').map((r) => r.id);
-  const residue = entry?.expectedResidue ?? [];
+/** Pure verdict derivation from per-requirement statuses; used both when writing and when verifying (so a verdict cannot say more than its CHECKER file supports). */
+export function deriveVerdict({ results, residue, errors }) {
+  const failing = results.filter((r) => r.status === 'FAIL').map((r) => r.id);
+  const unverified = results.filter((r) => r.status === 'UNVERIFIED').map((r) => r.id);
   const unexpected = failing.filter((id) => !residue.includes(id));
-  const extraErrors = result.exemptionErrors.length + (result.localCi?.errors.length ?? 0);
-  const verdict = extraErrors === 0 && failing.length === 0 ? 'LOCAL_ONLY_PASS' : extraErrors === 0 && unexpected.length === 0 ? 'LOCAL_ONLY_ACCEPTED_RESIDUE' : 'FAIL';
-  const body = { schema: 1, kind: 'ci-baseline-local-verdict', notice: LOCAL_CI_BANNER, repo, sha: headSha, verdict, failingIds: failing, expectedResidue: residue, unexpectedFailures: unexpected, errors: extraErrors,
-    phase1: { file: path.basename(loaded.file), fileSha256: loaded.fileSha256, evidenceSha256: loaded.evidence.evidenceSha256 }, checker: { file: checkerFileName, fileSha256: checkerFileSha256 }, createdAt: new Date(now).toISOString() };
-  return { ...body, verdictSha256: sha256(JSON.stringify(body)) };
+  const verdict = errors === 0 && failing.length === 0 ? 'LOCAL_ONLY_PASS' : errors === 0 && unexpected.length === 0 ? 'LOCAL_ONLY_ACCEPTED_RESIDUE' : 'FAIL';
+  return { verdict, failingIds: failing, unexpectedFailures: unexpected, unverifiedIds: unverified };
+}
+const seal = (body) => ({ ...body, verdictSha256: sha256(JSON.stringify(body)) });
+export const checkerSummary = (result, entry) => ({ results: result.results.map((r) => ({ id: r.id, status: r.status })), expectedResidue: entry?.expectedResidue ?? [], errors: result.exemptionErrors.length + (result.localCi?.errors.length ?? 0) });
+
+/** Phase 2 verdict. phase1 and checker file hashes are inside the hashed body. */
+export function buildVerdict({ repo, headSha, result, entry, loaded, checkerFileSha256, checkerFileName, now }) {
+  const sum = checkerSummary(result, entry);
+  const d = deriveVerdict({ results: sum.results, residue: sum.expectedResidue, errors: sum.errors });
+  return seal({ schema: 1, kind: 'ci-baseline-local-verdict', notice: LOCAL_CI_BANNER, repo, sha: headSha, verdict: d.verdict, failingIds: d.failingIds, unverifiedIds: d.unverifiedIds, expectedResidue: sum.expectedResidue, unexpectedFailures: d.unexpectedFailures, errors: sum.errors,
+    phase1: { file: path.basename(loaded.file), fileSha256: loaded.fileSha256, evidenceSha256: loaded.evidence.evidenceSha256 }, checker: { file: checkerFileName, fileSha256: checkerFileSha256 }, createdAt: new Date(now).toISOString() });
+}
+/** FAIL verdict written when the mode applies but the evidence could not be loaded, so an older verdict for the same commit cannot survive. */
+export function buildFailVerdict({ repo, headSha, reason, now }) {
+  return seal({ schema: 1, kind: 'ci-baseline-local-verdict', notice: LOCAL_CI_BANNER, repo, sha: headSha, verdict: 'FAIL', failingIds: [], unverifiedIds: [], expectedResidue: [], unexpectedFailures: [], errors: 1, reason: String(reason).slice(0, 200), phase1: null, checker: null, createdAt: new Date(now).toISOString() });
+}
+
+/**
+ * Re-verifies a phase-2 verdict. Returns { ok, verdict, problems[] }. Uses only files, the checkout state and the in-code registry.
+ * An unkeyed hash is forgeable by anyone who can write the evidence directory and recompute every hash by hand: this protects against accidents,
+ * stale or partly edited artefacts and a verdict that claims more than its CHECKER file supports, NOT against a malicious local writer.
+ */
+export function verifyVerdict({ file, repo, headSha, treeDirty, now, root = defaultEvidenceRoot(), registry }) {
+  const problems = []; const P = (m) => problems.push(m);
+  const v = loadEvidenceFile(file, { repo, root, prefix: 'VERDICT' });
+  if (!v.ok) return { ok: false, verdict: null, problems: [v.reason] };
+  const vd = v.evidence;
+  if (vd.kind !== 'ci-baseline-local-verdict' || vd.schema !== 1) P('not a schema 1 verdict file');
+  const { verdictSha256, ...body } = vd;
+  if (sha256(JSON.stringify(body)) !== verdictSha256) P('verdictSha256 does not match the verdict content');
+  if (vd.repo !== repo) P('verdict is for another repo');
+  if (!HEX40.test(headSha ?? '')) P('cannot determine the repository HEAD commit'); else if (vd.sha !== headSha) P(`verdict is for ${String(vd.sha).slice(0, 12)}, repository HEAD is ${headSha.slice(0, 12)}`);
+  if (treeDirty !== false) P('working tree is dirty or unknown');
+  const t = Date.parse(vd.createdAt);
+  if (Number.isNaN(t) || t > now + 5 * 60000) P('verdict createdAt invalid or in the future'); else if (now - t > MAX_EVIDENCE_AGE_MS) P(`verdict older than ${MAX_EVIDENCE_AGE_MS / 86400000} days`);
+  if (!['LOCAL_ONLY_PASS', 'LOCAL_ONLY_ACCEPTED_RESIDUE', 'FAIL'].includes(vd.verdict)) P('unknown verdict value');
+  if (vd.verdict === 'FAIL' && vd.phase1 === null) return { ok: problems.length === 0, verdict: vd.verdict, problems }; // stub FAIL verdict: nothing further to prove
+  if (vd.phase1 === null || vd.checker === null) { P('verdict lacks phase1/checker references'); return { ok: false, verdict: vd.verdict, problems }; }
+  const entry = registry && Object.hasOwn(registry, repo) ? registry[repo] : undefined;
+  if (!entry) P(`${repo} is not in LOCAL_CI_BY_DECISION`); else { const bad = validateDecision(entry, now); if (bad) P(`decision no longer valid: ${bad}`); }
+  const read = (name, prefix) => loadEvidenceFile(path.join(v.dir, name), { repo, root, prefix });
+  const c = read(`CHECKER_${vd.sha}.json`, 'CHECKER');
+  const ph = read(`PREFLIGHT_${vd.sha}.json`, 'PREFLIGHT');
+  if (!c.ok) P(`CHECKER file: ${c.reason}`); else {
+    if (c.fileSha256 !== vd.checker?.fileSha256) P('CHECKER file hash does not match the verdict');
+    const ck = c.evidence;
+    if (ck.kind !== 'ci-baseline-local-checker-run' || ck.repo !== repo) P('CHECKER file is not a checker run for this repo');
+    if (ck.evidenceFileSha256 !== vd.phase1?.fileSha256 || ck.evidenceSha256 !== vd.phase1?.evidenceSha256) P('CHECKER file does not reference the same phase-1 record as the verdict');
+    if (!Array.isArray(ck.results) || !Array.isArray(ck.expectedResidue) || typeof ck.errors !== 'number') P('CHECKER file lacks results/expectedResidue/errors');
+    else {
+      const d = deriveVerdict({ results: ck.results, residue: ck.expectedResidue, errors: ck.errors });
+      for (const k of ['verdict', 'failingIds', 'unexpectedFailures', 'unverifiedIds']) if (JSON.stringify(d[k]) !== JSON.stringify(vd[k])) P(`verdict ${k} is not what the CHECKER file supports`);
+      if (JSON.stringify(ck.expectedResidue) !== JSON.stringify(vd.expectedResidue) || ck.errors !== vd.errors) P('verdict residue/errors differ from the CHECKER file');
+      if (entry && JSON.stringify(ck.expectedResidue) !== JSON.stringify(entry.expectedResidue ?? [])) P('expectedResidue differs from the current registry entry');
+    }
+  }
+  if (!ph.ok) P(`phase-1 file: ${ph.reason}`); else {
+    if (ph.fileSha256 !== vd.phase1?.fileSha256) P('phase-1 file hash no longer matches the verdict (record changed after phase 2)');
+    if (recordDigest(ph.evidence) !== ph.evidence.evidenceSha256 || ph.evidence.evidenceSha256 !== vd.phase1?.evidenceSha256) P('phase-1 evidenceSha256 mismatch');
+    const created = Date.parse(ph.evidence.createdAt);
+    if (Number.isNaN(created) || now - created > MAX_EVIDENCE_AGE_MS) P('phase-1 record too old or undated');
+  }
+  return { ok: problems.length === 0, verdict: vd.verdict, problems };
 }

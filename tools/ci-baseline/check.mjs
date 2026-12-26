@@ -9,7 +9,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { REQUIREMENTS, IDS, NON_EXEMPTIBLE, EXEMPT_APPROVERS, MAX_EXEMPTION_DAYS, PRIVATE_BY_DECISION, LOCAL_CI_BY_DECISION, SHARD_WALL_MIN } from './requirements.mjs';
-import { evaluateLocalMode, LOCAL_CI_BANNER, INVALID_EVIDENCE, PASS_LOCAL, loadEvidenceFile, buildVerdict, sha256 } from './local-evidence.mjs';
+import { evaluateLocalMode, LOCAL_CI_BANNER, INVALID_EVIDENCE, PASS_LOCAL, loadEvidenceFile, buildVerdict, buildFailVerdict, checkerSummary, verifyVerdict, defaultEvidenceRoot, sha256 } from './local-evidence.mjs';
 
 const LIB = 'mshall/kiorly-workspace';
 const WF = /^\.github\/workflows\/[^/]+\.ya?ml$/;
@@ -357,7 +357,7 @@ export function renderChecklist() {
 /** Clock: `--now` is honoured only for plain runs. With `--local-evidence` the real clock is always used (an untrusted flag must not move decision expiry or evidence age). */
 export function resolveNow(argv) {
   const i = argv.indexOf('--now');
-  if (argv.includes('--local-evidence') || i < 0) return Date.now();
+  if (argv.includes('--local-evidence') || argv.includes('--verify-verdict') || i < 0) return Date.now();
   return Date.parse(argv[i + 1]);
 }
 function checkerWorkspace() {
@@ -370,9 +370,17 @@ export function run(argv, inject = {}) {
   const L = []; const log = (t) => L.push(t);
   if (argv.includes('--print-checklist')) { log(renderChecklist()); return { code: 0, out: L.join('\n') + '\n' }; }
   const opt = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined; };
-  const dir = argv.find((a) => !a.startsWith('--') && a !== opt('--repo') && a !== opt('--visibility') && a !== opt('--evidence') && a !== opt('--budget-file') && a !== opt('--now') && a !== opt('--local-evidence'));
+  const dir = argv.find((a) => !a.startsWith('--') && a !== opt('--repo') && a !== opt('--visibility') && a !== opt('--evidence') && a !== opt('--budget-file') && a !== opt('--now') && a !== opt('--local-evidence') && a !== opt('--verify-verdict'));
   const repo = opt('--repo');
-  if (!dir || !repo || !fs.existsSync(dir)) return { code: 2, err: 'usage: check.mjs <checkout> --repo NAME [--visibility PUBLIC|PRIVATE] [--evidence F] [--budget-file F] [--now ISO] [--local-evidence F] [--json] [--enforce]\n', out: '' };
+  if (!dir || !repo || !fs.existsSync(dir)) return { code: 2, err: 'usage: check.mjs <checkout> --repo NAME [--visibility PUBLIC|PRIVATE] [--evidence F] [--budget-file F] [--now ISO] [--local-evidence F] [--verify-verdict F] [--json] [--enforce]\n', out: '' };
+  if (argv.includes('--verify-verdict')) { // consumers call this instead of parsing the verdict file; exit 0 only for a verified, non-FAIL verdict
+    const g = gitState(dir); const v = verifyVerdict({ file: opt('--verify-verdict'), repo, headSha: g.headSha, treeDirty: g.treeDirty, now: Date.now(), root: inject.evidenceRoot ?? defaultEvidenceRoot(), registry: inject.localRegistry ?? LOCAL_CI_BY_DECISION });
+    log(`!! ${LOCAL_CI_BANNER} !!`);
+    for (const m of v.problems) log(`VERDICT-PROBLEM ${m}`);
+    log(`verdict-check ${repo}: ${v.ok ? 'VERIFIED' : 'NOT VERIFIED'}${v.verdict ? ` verdict ${v.verdict}` : ''}`);
+    const code = !v.ok ? 1 : v.verdict === 'FAIL' ? 3 : 0;
+    return { code, out: L.join('\n') + '\n' };
+  }
   const { files, tree } = collect(dir);
   let evidence = null; if (opt('--evidence')) evidence = JSON.parse(fs.readFileSync(opt('--evidence'), 'utf8'));
   let budgetMin = 20; if (opt('--budget-file')) budgetMin = JSON.parse(fs.readFileSync(opt('--budget-file'), 'utf8')).budgets?.[repo]?.pr_p50_min ?? 20;
@@ -400,7 +408,7 @@ export function run(argv, inject = {}) {
   if (r.localCi?.active && loaded?.ok) {
     const ws = inject.checkerWorkspace ?? checkerWorkspace(); const at = Date.now();
     const checker = { schema: 1, kind: 'ci-baseline-local-checker-run', notice: LOCAL_CI_BANNER, repo, sha: loaded.sha, exitCode: code, outputSha256: sha256(text),
-      args: argv.map((a) => (a === opt('--local-evidence') ? path.basename(a) : a)), checkerWorkspace: ws, evidenceFileSha256: loaded.fileSha256, evidenceSha256: loaded.evidence.evidenceSha256, createdAt: new Date(at).toISOString() };
+      args: argv.map((a) => (a === opt('--local-evidence') ? path.basename(a) : a)), checkerWorkspace: ws, ...checkerSummary(r, (inject.localRegistry ?? LOCAL_CI_BY_DECISION)[repo]), evidenceFileSha256: loaded.fileSha256, evidenceSha256: loaded.evidence.evidenceSha256, createdAt: new Date(at).toISOString() };
     const checkerName = `CHECKER_${loaded.sha}.json`;
     const checkerText = JSON.stringify(checker, null, 2) + '\n';
     try {
@@ -410,6 +418,16 @@ export function run(argv, inject = {}) {
       fs.writeFileSync(path.join(loaded.dir, `VERDICT_${loaded.sha}.json`), JSON.stringify(verdict, null, 2) + '\n', { mode: 0o600 });
       if (!argv.includes('--json')) L.push(`wrote ${checkerName} and VERDICT_${loaded.sha}.json (verdict ${verdict.verdict})`);
     } catch (e) { L.push(`LOCAL-CI-ERROR could not write phase-2 files (${e.code ?? 'error'})`); return { code: 1, out: L.join('\n') + '\n' }; }
+  }
+  else if (r.localCi?.active && loaded && !loaded.ok) { // mode applies but evidence could not be loaded: overwrite any older verdict for this commit with FAIL
+    const g = gitState(dir);
+    try {
+      const edir = fs.realpathSync(path.join(inject.evidenceRoot ?? defaultEvidenceRoot(), repo));
+      if (/^[\w.-]+$/.test(repo) && /^[0-9a-f]{40}$/.test(g.headSha ?? '')) {
+        fs.writeFileSync(path.join(edir, `VERDICT_${g.headSha}.json`), JSON.stringify(buildFailVerdict({ repo, headSha: g.headSha, reason: loaded.reason, now: Date.now() }), null, 2) + '\n', { mode: 0o600 });
+        if (!argv.includes('--json')) L.push(`wrote FAIL VERDICT_${g.headSha}.json (evidence not loadable)`);
+      }
+    } catch { /* no evidence directory: there is no verdict to overwrite */ }
   }
   return { code, out: L.join('\n') + '\n' };
 }
