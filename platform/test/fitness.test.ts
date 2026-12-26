@@ -115,7 +115,8 @@ export const PUBLISHED_VENDORED_PACKAGES: Readonly<Record<string, { readonly ver
   // 0.3.1 (W410) fixes the native Node ESM entries of 0.3.0 (W409: web live camera, error strings, ocr-handoff entry); Clinic bumped to 0.3.1 (PR 632), so 0.3.0 was removed from `alsoPinned` (W429).
   "@kiorly/document-capture": { version: "0.3.1", sha256: "5bd035c13e67fbe990614e3fd41db8ecb0bc0288dc7e0b45548f31caf78d787c", entries: ["", "/runtime", "/session", "/upload", "/web", "/react", "/ocr-handoff", "/package.json"] },
   "@kiorly/network-adaptation": { version: "0.1.1", sha256: "18a46603e6b97ea8e69ac544662276bbf605526fc06f40e796e739e8c1899cc8", entries: ["", "/classify", "/backoff", "/budgets", "/ports", "/controller", "/strings", "/flag", "/package.json"] },
-  "@kiorly/offline": { version: "0.1.1", sha256: "04be569ca4666646856b0c823a4053b8661732ebb85f3d117b822c8cab724b98", entries: ["", "/testing", "/package.json"] },
+  // 0.2.0 (KUXF-OFFLINE-CASH-1, W580) adds the `/cash` entry (physical cash receipt capability); pharmacy pins it. Source of the hash: `vendor/kiorly-offline-0.2.0.tgz.sha256` in mshall/kiorly-business-mobile, equal to the bytes of the tarball pharmacy vendors. 0.1.1 stays pinned by the products that have not bumped yet.
+  "@kiorly/offline": { version: "0.2.0", sha256: "c7b53b92cf7955dc66d0fe3c593028433d094fbb11008dc42260b2bebf73cd28", entries: ["", "/testing", "/cash", "/package.json"], alsoPinned: [{ version: "0.1.1", sha256: "04be569ca4666646856b0c823a4053b8661732ebb85f3d117b822c8cab724b98" }] },
   "@kiorly/printing": { version: "0.1.1", sha256: "25a79c151575b969b7a454975ecacb8e6a636974ad3d34961a0ca355f017add0", entries: ["", "/testing", "/web", "/node", "/package.json"] },
   "@kiorly/search": { version: "0.1.0", sha256: "4e7aa6fccdc959500d6e2b3fb67b7b19ff91d386b92fe4ffbab43c9881f2f37d", entries: ["", "/normalize", "/rank", "/federation", "/package.json"] },
   "@kiorly/secure-sharing": { version: "0.1.1", sha256: "d2010d3ee1d1e9959fe2bb30831faedcc7a3066f024d9f7fc87d90355cf50e02", entries: ["", "/package.json"] },
@@ -266,8 +267,11 @@ test("R2 rule itself: published vendored KUXF packages need an exact entry, an e
   // deep-links and offline (W429): only 0.1.1 passes; the replaced 0.1.0 pins fail even with their old hashes
   const OF = PUBLISHED_VENDORED_PACKAGES["@kiorly/offline"] as { version: string; sha256: string };
   assert.equal(DL.version, "0.1.1");
-  assert.equal(OF.version, "0.1.1");
-  assert.equal(isPublishedVendoredImport("@kiorly/offline", { dep: "file:../../vendor/kiorly-offline-0.1.1.tgz", sha256: OF.sha256 }), true);
+  assert.equal(OF.version, "0.2.0");
+  assert.equal(isPublishedVendoredImport("@kiorly/offline/cash", { dep: "file:../../vendor/kiorly-offline-0.2.0.tgz", sha256: OF.sha256 }), true);
+  assert.equal(isPublishedVendoredImport("@kiorly/offline", { dep: "file:../../vendor/kiorly-offline-0.1.1.tgz", sha256: "04be569ca4666646856b0c823a4053b8661732ebb85f3d117b822c8cab724b98" }), true);
+  assert.equal(isPublishedVendoredImport("@kiorly/offline/cash", { dep: "file:../../vendor/kiorly-offline-0.2.0.tgz", sha256: "04be569ca4666646856b0c823a4053b8661732ebb85f3d117b822c8cab724b98" }), false);
+  assert.equal(isPublishedVendoredImport("@kiorly/offline/src/cash", { dep: "file:../../vendor/kiorly-offline-0.2.0.tgz", sha256: OF.sha256 }), false);
   assert.equal(isPublishedVendoredImport("@kiorly/deep-links/presets", { dep: "file:vendor/kiorly-deep-links-0.1.0.tgz", sha256: "590a527889b1b97a455effc8676a5c342b77d6cd05235af2a0e5548f9de31094" }), false);
   assert.equal(isPublishedVendoredImport("@kiorly/offline", { dep: "file:vendor/kiorly-offline-0.1.0.tgz", sha256: "10b724fb730bfd73bc7614835921e90bff18229a275f81e16d1d463be67b7e98" }), false);
   assert.equal(isPublishedVendoredImport("@kiorly/offline", { dep: "file:vendor/kiorly-offline-0.1.0.tgz", sha256: OF.sha256 }), false);
