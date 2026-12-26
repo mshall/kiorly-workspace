@@ -7,10 +7,13 @@
 #   - provider paths reach the provider only when the split is on; both-zone paths follow the provider split;
 #   - a probe copy of the file (kernel block pointed at a separate stub) proves the block is gated by the flag, matches exactly the 9 prefixes
 #     (and their sub-paths), only for the three API service ids, and sits before @platform and after @provider_split_unresolved.
-#   bash infra/tofu/deploy/scripts/test-kernel-owner-route.sh [path-to-Caddyfile.services.snippet]
+#   OLD_API=<legacy api service id> bash infra/tofu/deploy/scripts/test-kernel-owner-route.sh [path-to-Caddyfile.services.snippet]
+# The kernel block accepts only the new ids (kiorly.api, kiorly.marketing, kiorly.admin); the legacy api id is supplied by the caller in OLD_API
+# (never written in this file) and must still reach platform-api through @platform.
 # With a snippet path (kiorly-marketplace infra/kx-test-services/Caddyfile.services.snippet) the 9 prefixes are also compared with the generated list.
 set -uo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"; caddyfile="$here/../compose/Caddyfile"; snippet="${1:-}"
+OLD_API="${OLD_API:-}"; [ -n "$OLD_API" ] || { echo "usage: OLD_API=<legacy api service id> $0 [snippet]"; exit 2; }
 id="kxko$$"; net="$id-net"; work="$(mktemp -d)"; fails=0; IMG=caddy:2-alpine
 ORIGIN=synthetic-origin-secret
 PREFIXES="admin/internal/help|admin/policy|admin/reference-catalogues|admin/status|admin/support|reference/v1|status|support/guest-tickets|support/policy"
@@ -48,10 +51,12 @@ for s in off on; do for k in off on; do
 done; done
 sleep 4
 body() { curl -s --max-time 5 "$@"; }
-H=(-H "X-Origin-Secret: $ORIGIN" -H "X-Kx-Service: kiorex.api")
+H=(-H "X-Origin-Secret: $ORIGIN" -H "X-Kx-Service: $OLD_API")      # legacy id: @platform / provider matchers
+HN=(-H "X-Origin-Secret: $ORIGIN" -H "X-Kx-Service: kiorly.api")   # new id: the kernel block only
 IFS='|' read -ra P <<< "$PREFIXES"
 while read -r s k port; do
   for p in "${P[@]}"; do ok "real split=$s kernel=$k: /api/v1/$p -> platform-api" "$(body "http://127.0.0.1:$port/api/v1/$p" "${H[@]}")" platform-api; done
+  if [ "$k" = on ]; then for p in "${P[@]}"; do ok "real split=$s kernel=on: /api/v1/$p with the new api id -> platform-api" "$(body "http://127.0.0.1:$port/api/v1/$p" "${HN[@]}")" platform-api; done; fi
   ok "real split=$s kernel=$k: kernel sub-path -> platform-api" "$(body "http://127.0.0.1:$port/api/v1/admin/policy/x/y" "${H[@]}")" platform-api
   want=platform-api; [ "$s" = on ] && want=platform-provider
   ok "real split=$s kernel=$k: provider path /api/v1/search -> $want" "$(body "http://127.0.0.1:$port/api/v1/search" "${H[@]}")" "$want"
@@ -59,16 +64,17 @@ while read -r s k port; do
 done < "$work/real.ports"
 while read -r s k port; do
   for p in "${P[@]}"; do
-    want=platform-api; [ "$k" = on ] && want=kernel-probe
-    ok "probe split=$s kernel=$k: /api/v1/$p -> $want" "$(body "http://127.0.0.1:$port/api/v1/$p" "${H[@]}")" "$want"
+    want=platform-api; HH=("${H[@]}"); [ "$k" = on ] && want=kernel-probe && HH=("${HN[@]}")
+    ok "probe split=$s kernel=$k: /api/v1/$p -> $want" "$(body "http://127.0.0.1:$port/api/v1/$p" "${HH[@]}")" "$want"
   done
-  want=platform-api; [ "$k" = on ] && want=kernel-probe
-  ok "probe split=$s kernel=$k: sub-path /api/v1/status/x -> $want" "$(body "http://127.0.0.1:$port/api/v1/status/x" "${H[@]}")" "$want"
+  want=platform-api; HH=("${H[@]}"); [ "$k" = on ] && want=kernel-probe && HH=("${HN[@]}")
+  ok "probe split=$s kernel=$k: sub-path /api/v1/status/x -> $want" "$(body "http://127.0.0.1:$port/api/v1/status/x" "${HH[@]}")" "$want"
+  ok "probe split=$s kernel=$k: the legacy api id still reaches platform-api through @platform" "$(body "http://127.0.0.1:$port/api/v1/status" "${H[@]}")" platform-api
   ok "probe split=$s kernel=$k: near-miss /api/v1/statusx is not a kernel path" "$(body "http://127.0.0.1:$port/api/v1/statusx" "${H[@]}")" platform-api
   ok "probe split=$s kernel=$k: /api/v1/admin/policyx is not a kernel path" "$(body "http://127.0.0.1:$port/api/v1/admin/policyx" "${H[@]}")" platform-api
   ok "probe split=$s kernel=$k: a prefix not at the start is not a kernel path" "$(body "http://127.0.0.1:$port/x/api/v1/status" "${H[@]}")" platform-api
   ok "probe split=$s kernel=$k: unknown service id never reaches the kernel stub" "$(body "http://127.0.0.1:$port/api/v1/status" -H "X-Origin-Secret: $ORIGIN" -H "X-Kx-Service: kiorly.nothing")" "not found"
-  ok "probe split=$s kernel=$k: no origin secret is refused" "$(body "http://127.0.0.1:$port/api/v1/status" -H "X-Kx-Service: kiorex.api")" forbidden
+  ok "probe split=$s kernel=$k: no origin secret is refused" "$(body "http://127.0.0.1:$port/api/v1/status" -H "X-Kx-Service: kiorly.api")" forbidden
   want=platform-api; [ "$s" = on ] && want=platform-provider
   ok "probe split=$s kernel=$k: provider path is never taken by the kernel block" "$(body "http://127.0.0.1:$port/api/v1/search" "${H[@]}")" "$want"
 done < "$work/probe.ports"

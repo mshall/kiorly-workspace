@@ -96,9 +96,11 @@
 	# destination does not change. OFF unless KX_KERNEL_OWNER_ROUTE=on on the caddy container (no override sets it yet; a TEST window is a coordinator decision).
 	# Rollback: KX_KERNEL_OWNER_ROUTE=off (or remove this block) and recreate caddy; set it back to off BEFORE removing the rules.
 	# The path list is copied from kiorly-marketplace infra/kx-test-services/Caddyfile.services.snippet (generated, @kernel_owner_paths; never hand-edit it here).
+	# New service ids only (dual-accept design): the legacy ids keep reaching platform-api through @platform (same upstream). Turn the flag on in an environment only after
+	# dual-accept step 2 (CDN sends the new ids) has TEST evidence there; until then this rule is inert.
 	@kernel_owner_route {
 		expression `"{$KX_KERNEL_OWNER_ROUTE:off}" == "on"`
-		header_regexp X-Kx-Service ^(kiorex\.api|kiorex\.marketplace|kiorex\.admin)$
+		header_regexp X-Kx-Service ^(kiorly\.api|kiorly\.marketing|kiorly\.admin)$
 		path_regexp kernel_owner ^/api/v1/(admin/internal/help|admin/policy|admin/reference-catalogues|admin/status|admin/support|reference/v1|status|support/guest-tickets|support/policy)(/.*)?$
 	}
 	handle @kernel_owner_route {
