@@ -41,15 +41,18 @@ for s in off on; do for k in off on; do ok "caddy validate: split=$s kernel=$k" 
 docker network create "$net" >/dev/null
 stub() { docker run -d --name "$id-$1" --network "$net" --network-alias "$1" $IMG caddy respond --listen ":$2" --body "$1" >/dev/null; }
 stub platform-api 4000; stub platform-provider 4020; stub kernel-probe 4001
-port=44100
+port=$((30000 + (RANDOM % 150) * 200))   # random base per run so concurrent runs (other reviewers) do not share host ports
 for s in off on; do for k in off on; do
   port=$((port+1)); n="$id-c-$s-$k"
-  docker run -d --name "$n" --network "$net" -p "127.0.0.1:$port:80" -v "$caddyfile:/etc/caddy/Caddyfile:ro" -e KX_ORIGIN_SECRET="$ORIGIN" -e KX_ENV=test -e KX_PROVIDER_SPLIT=$s -e KX_KERNEL_OWNER_ROUTE=$k $IMG >/dev/null
+  docker run -d --name "$n" --network "$net" -p "127.0.0.1:$port:80" -v "$caddyfile:/etc/caddy/Caddyfile:ro" -e KX_ORIGIN_SECRET="$ORIGIN" -e KX_ENV=test -e KX_PROVIDER_SPLIT=$s -e KX_KERNEL_OWNER_ROUTE=$k $IMG >/dev/null || { echo "FAIL could not start the real container on port $port"; fails=$((fails+1)); }
   echo "$s $k $port" >> "$work/real.ports"
   p2=$((port+100)); docker run -d --name "$n-probe" --network "$net" -p "127.0.0.1:$p2:80" -v "$work/Caddyfile.probe:/etc/caddy/Caddyfile:ro" -e KX_ORIGIN_SECRET="$ORIGIN" -e KX_ENV=test -e KX_PROVIDER_SPLIT=$s -e KX_KERNEL_OWNER_ROUTE=$k $IMG >/dev/null
   echo "$s $k $p2" >> "$work/probe.ports"
 done; done
-sleep 4
+# readiness poll (max 30 s per port) instead of a fixed sleep, so a slow runner does not flake
+for pf in "$work/real.ports" "$work/probe.ports"; do while read -r _s _k port; do
+  for _i in $(seq 1 60); do [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 2 "http://127.0.0.1:$port/__health")" = 200 ] && break; sleep 0.5; done
+done < "$pf"; done
 body() { curl -s --max-time 5 "$@"; }
 H=(-H "X-Origin-Secret: $ORIGIN" -H "X-Kx-Service: $OLD_API")      # legacy id: @platform / provider matchers
 HN=(-H "X-Origin-Secret: $ORIGIN" -H "X-Kx-Service: kiorly.api")   # new id: the kernel block only
@@ -70,6 +73,7 @@ while read -r s k port; do
   want=platform-api; HH=("${H[@]}"); [ "$k" = on ] && want=kernel-probe && HH=("${HN[@]}")
   ok "probe split=$s kernel=$k: sub-path /api/v1/status/x -> $want" "$(body "http://127.0.0.1:$port/api/v1/status/x" "${HH[@]}")" "$want"
   ok "probe split=$s kernel=$k: the legacy api id still reaches platform-api through @platform" "$(body "http://127.0.0.1:$port/api/v1/status" "${H[@]}")" platform-api
+  [ "$k" = off ] && ok "probe split=$s kernel=off: the new api id is not taken by the kernel block (flag gating)" "$([ "$(body "http://127.0.0.1:$port/api/v1/status" "${HN[@]}")" = kernel-probe ] && echo kernel-probe || echo other)" other
   ok "probe split=$s kernel=$k: near-miss /api/v1/statusx is not a kernel path" "$(body "http://127.0.0.1:$port/api/v1/statusx" "${H[@]}")" platform-api
   ok "probe split=$s kernel=$k: /api/v1/admin/policyx is not a kernel path" "$(body "http://127.0.0.1:$port/api/v1/admin/policyx" "${H[@]}")" platform-api
   ok "probe split=$s kernel=$k: a prefix not at the start is not a kernel path" "$(body "http://127.0.0.1:$port/x/api/v1/status" "${H[@]}")" platform-api
