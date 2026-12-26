@@ -25,6 +25,12 @@
 // "check" mode counts a window as duplicated when it occurs in another file of the same root or of a --reference root.
 // "scan" mode counts cross-repo and intra-repo duplicates over every --root.
 // The committed baseline holds caps (counts only, no paths, no hashes) and an allowlist that may only shrink.
+// Optional, additive, off by default (a baseline without these keys behaves byte-identically to before):
+//   baseline "exemptions": [{ a, b, kind: "ts-js-mirror" | "type-shape", reason, parityTest }]  pair-level, not file-level,
+//        shrink-only (a pair that no longer duplicates is stale and fails), not counted against allowlistMax,
+//        listed in the report. See .github/DUP_WATCH.md.
+//   baseline "exemptionsMax": number (optional ceiling on exemptions.length, may only go down)
+//   --exclude-type-only  or baseline "excludeTypeOnly": true  leaves type aliases and interfaces out of the near-duplicate-function metric.
 // The full baseline (per-file detail, private paths) belongs in /Users/shall/Documents/Peraonal/Work/_private-findings/dup-watch/, never in a repo.
 
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSync } from "node:fs";
@@ -275,12 +281,12 @@ function extractDecls(f) {
   for (let i = 0; i < L.length; i++) {
     const line = L[i];
     if (!line || /^\s/.test(line)) continue;
-    let name = null, exported = /^export\b/.test(line);
+    let name = null, exported = /^export\b/.test(line), typeOnly = false;
     let m;
     if ((m = line.match(rx[0]))) name = m[4];
     else if ((m = line.match(rx[1]))) name = m[3];
     else if ((m = line.match(rx[2]))) name = m[4];
-    else if ((m = line.match(rx[3]))) name = m[2];
+    else if ((m = line.match(rx[3]))) { name = m[2]; typeOnly = m[1] === "interface" || m[1] === "type"; }
     if (!name) continue;
     let depth = 0, seen = false, end = i;
     for (let j = i; j < L.length && j < i + 400; j++) {
@@ -294,20 +300,20 @@ function extractDecls(f) {
     if (body.length < 4) continue;
     const bodyText = body.join("\n");
     const t2 = bodyText.replace(/(["'`])(?:\\.|(?!\1).)*\1/g, "S").replace(/\b\d[\d_.]*\b/g, "N").replace(/[A-Za-z_$][\w$]*/g, (w) => (KEYWORDS.has(w) ? w : "I"));
-    out.push({ name, exported, lines: body.length, h: sha(bodyText), t2: sha(t2), start: i + 1 });
+    out.push({ name, exported, typeOnly, lines: body.length, h: sha(bodyText), t2: sha(t2), start: i + 1 });
   }
   return out;
 }
 
-function detectDecls(files, minFn, allowlistRe, scope) {
+function detectDecls(files, minFn, allowlistRe, scope, opts = {}) {
   const byName = new Map(); const byT2 = new Map();
   for (const f of files) {
     if (f.gen || !/\.(m|c)?[jt]sx?$/.test(f.ext) || !f.clean) continue;
     for (const d of extractDecls(f)) {
-      const rec = { repo: f.repo, path: f.path, name: d.name, lines: d.lines, h: d.h, cls: f.cls };
+      const rec = { repo: f.repo, path: f.path, name: d.name, lines: d.lines, h: d.h, cls: f.cls, typeOnly: d.typeOnly };
       if (allowlistRe && allowlistRe.some((r) => r.test(f.path))) continue;
       if (d.exported && !GENERIC_NAMES.has(d.name) && d.name.length > 3) { const k = d.name; if (!byName.has(k)) byName.set(k, []); byName.get(k).push(rec); }
-      if (d.lines >= minFn) { if (!byT2.has(d.t2)) byT2.set(d.t2, []); byT2.get(d.t2).push(rec); }
+      if (d.lines >= minFn && !(opts.excludeTypeOnly && d.typeOnly)) { if (!byT2.has(d.t2)) byT2.set(d.t2, []); byT2.get(d.t2).push(rec); }
     }
   }
   const crossOk = (arr) => (scope === "cross" ? new Set(arr.map((r) => r.repo)).size > 1 : new Set(arr.map((r) => r.repo + ":" + r.path)).size > 1);
@@ -329,7 +335,7 @@ function detectDecls(files, minFn, allowlistRe, scope) {
     const repos = [...new Set(dedup.map((r) => r.repo))];
     const max = Math.max(...dedup.map((r) => r.lines));
     const red = dedup.reduce((s, r) => s + r.lines, 0) - max;
-    fnOut.push({ names: [...new Set(dedup.map((r) => r.name))].sort(), exactBody: new Set(dedup.map((r) => r.h)).size === 1, repos, copies: dedup.length, redundantLines: red, score: red * repos.length, members: dedup.map((r) => ({ repo: r.repo, path: r.path, name: r.name, lines: r.lines })) });
+    fnOut.push({ names: [...new Set(dedup.map((r) => r.name))].sort(), exactBody: new Set(dedup.map((r) => r.h)).size === 1, repos, copies: dedup.length, redundantLines: red, score: red * repos.length, members: dedup.map((r) => (opts.trackKinds ? { repo: r.repo, path: r.path, name: r.name, lines: r.lines, typeOnly: r.typeOnly } : { repo: r.repo, path: r.path, name: r.name, lines: r.lines })) });
   }
   fnOut.sort((a, b) => b.score - a.score || (a.names[0] < b.names[0] ? -1 : 1));
   return { exports: exportsOut, functions: fnOut };
@@ -415,8 +421,90 @@ function recommend(f, sharedRepoNames) {
   return "move to kiorly-backend-components";
 }
 
+// ---------- pair exemptions (additive, off unless the baseline has "exemptions") ----------
+const EXEMPTION_KINDS = ["ts-js-mirror", "type-shape"];
+const stripExt = (p) => p.replace(/\.d\.ts$/, "").replace(/\.[cm]?[jt]sx?$/, "");
+const sidePath = (x) => (x.includes(":") ? x.slice(x.indexOf(":") + 1) : x);
+const sideMatches = (m, x) => m.path === x || m.repo + ":" + m.path === x;
+const normPosix = (p) => { const out = []; for (const seg of p.split("/")) { if (!seg || seg === ".") continue; if (seg === "..") { if (out.length && out[out.length - 1] !== "..") out.pop(); else out.push(".."); } else out.push(seg); } return out.join("/"); };
+const rootDirOf = (spec) => resolve(spec.indexOf("=") > 0 ? spec.slice(spec.indexOf("=") + 1) : spec);
+
+// true when the test text names the target file: by import specifier (resolved against the test folder), or by its repo-relative path.
+function testReferences(text, testRel, target) {
+  const t = stripExt(normPosix(target));
+  if (text.includes(target)) return true;
+  const dir = testRel.includes("/") ? testRel.slice(0, testRel.lastIndexOf("/")) : "";
+  const re = /(["'`])([^"'`\n]+)\1/g; let m;
+  while ((m = re.exec(text))) {
+    const lit = m[2];
+    if (!/[./]/.test(lit)) continue;
+    const cand = stripExt(normPosix(lit.startsWith(".") ? dir + "/" + lit : lit));
+    if (cand === t || cand === t + "/index") return true;
+  }
+  return false;
+}
+
+// Validates entries (shape, kind, reason, parity test) and returns state objects the group scan updates.
+function prepareExemptions(list, roots) {
+  const dirs = roots.map(rootDirOf);
+  const states = []; const seenKeys = new Set();
+  list.forEach((ex, idx) => {
+    const st = { ex, errors: [], seen: false, covered: 0, id: `exemptions[${idx}]` };
+    states.push(st);
+    if (!ex || typeof ex !== "object" || Array.isArray(ex)) { st.errors.push("entry must be an object"); return; }
+    const isStr = (v) => typeof v === "string" && v.trim() !== "";
+    if (!isStr(ex.a) || !isStr(ex.b)) st.errors.push("a and b must be non-empty path strings");
+    else { if (sidePath(ex.a) === sidePath(ex.b) && ex.a === ex.b) st.errors.push("a and b must be different files"); st.key = [ex.a, ex.b].sort().join("\u0000"); if (seenKeys.has(st.key)) st.errors.push("duplicate exemption for this pair"); seenKeys.add(st.key); }
+    if (!EXEMPTION_KINDS.includes(ex.kind)) st.errors.push(`kind must be one of ${EXEMPTION_KINDS.join(", ")}`);
+    if (!isStr(ex.reason)) st.errors.push("reason is required (non-empty)");
+    const needTest = ex.kind === "ts-js-mirror";
+    if (ex.parityTest === undefined || ex.parityTest === null || ex.parityTest === "") { if (needTest) st.errors.push("parityTest is required for ts-js-mirror"); }
+    else if (!isStr(ex.parityTest) || ex.parityTest.startsWith("/") || normPosix(ex.parityTest).startsWith("..")) st.errors.push("parityTest must be a path inside the repo");
+    else {
+      const rel = normPosix(ex.parityTest);
+      const dir = dirs.find((d) => { try { return statSync(join(d, rel)).isFile(); } catch { return false; } });
+      if (!dir) st.errors.push(`parityTest does not exist: ${ex.parityTest}`);
+      else if (needTest && isStr(ex.a) && isStr(ex.b)) {
+        const text = readFileSync(join(dir, rel), "utf8");
+        for (const side of [ex.a, ex.b]) if (!testReferences(text, rel, normPosix(sidePath(side)))) st.errors.push(`parityTest does not reference ${side}`);
+      }
+    }
+  });
+  return states;
+}
+
+// Drops groups whose every pair of distinct files is excused by a valid exemption of an applicable kind.
+// kinds: which exemption kinds may excuse this group type. A group that still holds a non-excused pair stays whole (pair-level, never file-level).
+function excuseGroups(groups, membersOf, kinds, states, typeCheck) {
+  const active = states.filter((st) => !st.errors.length && kinds.includes(st.ex.kind));
+  if (!active.length) return groups;
+  return groups.filter((g) => {
+    const members = membersOf(g);
+    const byFile = new Map(); for (const m of members) { const k = m.repo + ":" + m.path; if (!byFile.has(k)) byFile.set(k, []); byFile.get(k).push(m); }
+    const files = [...byFile.values()];
+    let allCovered = files.length > 1; const used = [];
+    for (let i = 0; i < files.length; i++) for (let j = i + 1; j < files.length; j++) {
+      const ma = files[i][0], mb = files[j][0];
+      let covered = false;
+      for (const st of active) {
+        const { a, b } = st.ex;
+        if (!((sideMatches(ma, a) && sideMatches(mb, b)) || (sideMatches(ma, b) && sideMatches(mb, a)))) continue;
+        st.seen = true;
+        if (typeCheck && st.ex.kind === "type-shape") {
+          const bad = [...files[i], ...files[j]].find((m) => m.typeOnly !== true);
+          if (bad) { const msg = `declaration ${bad.name} in ${bad.path} is not type-only`; if (!st.errors.includes(msg)) st.errors.push(msg); continue; }
+        }
+        covered = true; used.push(st);
+      }
+      if (!covered) allCovered = false;
+    }
+    if (allCovered) { for (const st of new Set(used)) st.covered++; return false; }
+    return true;
+  });
+}
+
 // ---------- analyze ----------
-export function analyze({ roots, refs = [], K = 10, minEdge = 6, scope = "cross", allowlist = [] }) {
+export function analyze({ roots, refs = [], K = 10, minEdge = 6, scope = "cross", allowlist = [], exemptions = [], excludeTypeOnly = false }) {
   const { files, repos } = loadRoots(roots, refs);
   const allowRe = allowlist.map((g) => globToRe(typeof g === "string" ? g : g.path));
   const fam = detectFamilies(files, K, minEdge, allowRe);
@@ -425,7 +513,15 @@ export function analyze({ roots, refs = [], K = 10, minEdge = 6, scope = "cross"
   fam.families = fam.families.map((f) => ({ ...f, members: f.members })).filter((f) => f.members.some(prim));
   for (const f of fam.families) f.recommendation = recommend(f);
   const scopeMode = scope;
-  const decl = detectDecls(files.filter((f) => !f.ref || scopeMode === "intra"), 6, allowRe, scopeMode);
+  const exStates = exemptions.length ? prepareExemptions(exemptions, roots) : [];
+  const decl = detectDecls(files.filter((f) => !f.ref || scopeMode === "intra"), 6, allowRe, scopeMode, { excludeTypeOnly, trackKinds: exStates.length > 0 });
+  if (exStates.length) {
+    const before = fam.families.length;
+    fam.families = excuseGroups(fam.families, (g) => g.members, ["ts-js-mirror"], exStates, false);
+    if (fam.families.length !== before) fam.families.forEach((f, i) => { f.rank = i + 1; });
+    decl.exports = excuseGroups(decl.exports, (g) => g.members, ["ts-js-mirror"], exStates, false);
+    decl.functions = excuseGroups(decl.functions, (g) => g.members, ["ts-js-mirror", "type-shape"], exStates, true);
+  }
   const prisma = detectPrisma(files, scopeMode);
   const css = detectCss(files);
   const gen = detectGenerated(files);
@@ -444,7 +540,8 @@ export function analyze({ roots, refs = [], K = 10, minEdge = 6, scope = "cross"
     exportNamesDuplicated: decl.exports.length, exportNamesIdentical: decl.exports.filter((e) => e.identical).length,
     nearDuplicateFunctions: decl.functions.length, prismaSameNameModels: prisma.sameName.length, cssRedundantTokenPairs: css.redundantTokenPairs, generatedRedundantLines: gen.redundantLines,
   };
-  return { version: 1, params: { windowSignificantLines: K, minEdgeWindows: minEdge, scope }, repos: repos.map((r) => ({ name: r.name, reference: r.ref, filesScanned: r.files })), totals, crossRepoFamilies: crossFamilies, repoStats, boilerplateWindowsSkipped: fam.boilerplateSkipped, metrics, families: fam.families, exports: decl.exports, functions: decl.functions, prisma, css, generated: gen };
+  const exReport = exStates.map((st) => ({ a: st.ex?.a, b: st.ex?.b, kind: st.ex?.kind, reason: st.ex?.reason, parityTest: st.ex?.parityTest ?? null, status: st.errors.length ? "invalid" : st.seen ? "active" : "stale", excusedGroups: st.covered, errors: st.errors.length ? st.errors : (st.seen ? [] : ["stale: this pair no longer duplicates (remove the entry)"]) }));
+  return { version: 1, params: excludeTypeOnly ? { windowSignificantLines: K, minEdgeWindows: minEdge, scope, excludeTypeOnly: true } : { windowSignificantLines: K, minEdgeWindows: minEdge, scope }, repos: repos.map((r) => ({ name: r.name, reference: r.ref, filesScanned: r.files })), totals, crossRepoFamilies: crossFamilies, repoStats, boilerplateWindowsSkipped: fam.boilerplateSkipped, metrics, families: fam.families, exports: decl.exports, functions: decl.functions, prisma, css, generated: gen, ...(exStates.length ? { exemptions: exReport } : {}) };
 }
 
 // ---------- reporting ----------
@@ -455,6 +552,7 @@ export function toMarkdown(r, top = 25, publicSafe = false) {
   for (const k of Object.keys(r.totals)) L.push(`| ${k} | ${r.totals[k].families} | ${r.totals[k].redundantLines} | ${r.totals[k].repos} |`);
   L.push("", `Cross-repo families: ${r.crossRepoFamilies}. Same-name duplicated exports: ${r.metrics.exportNamesDuplicated} (${r.metrics.exportNamesIdentical} identical). Near-duplicate functions: ${r.metrics.nearDuplicateFunctions}. Prisma same-name models: ${r.metrics.prismaSameNameModels}. Redundant CSS token pairs: ${r.metrics.cssRedundantTokenPairs}. Generated redundant lines (not ranked): ${r.metrics.generatedRedundantLines}.`, "");
   if (publicSafe) return L.join("\n") + "\n";
+  if (r.exemptions?.length) { L.push("## Pair exemptions (shrink-only, not counted against allowlistMax)", "", "| Kind | Pair | Status | Reason | Parity test |", "|---|---|---|---|---|"); for (const e of r.exemptions) L.push(`| ${e.kind} | \`${e.a}\` and \`${e.b}\` | ${e.status} | ${e.reason ?? ""} | ${e.parityTest ? "`" + e.parityTest + "`" : ""} |`); L.push(""); }
   L.push(`## Top ${top} families (score = redundant lines x repos)`, "", "| # | Class | Repos | Files | Redundant | Score | Tags | Proposed owner | Example |", "|---|---|---|---|---|---|---|---|---|");
   for (const f of r.families.slice(0, top)) L.push(`| ${f.rank} | ${f.cls} | ${f.repos.length} | ${f.files} | ${f.redundantLines} | ${f.score} | ${f.tags.join(", ")} | ${f.recommendation} | \`${f.members[0].repo}:${f.members[0].path}\` |`);
   L.push("", "## Same-name exports (top)", "", "| Name | Identical | Repos | Files | Redundant |", "|---|---|---|---|---|");
@@ -464,13 +562,16 @@ export function toMarkdown(r, top = 25, publicSafe = false) {
   return L.join("\n") + "\n";
 }
 
-function publicCaps(r, prev, allowlist) {
+function publicCaps(r, prev, allowlist, excludeTypeOnly = false) {
   return {
     version: 1,
     note: "Counts only (no paths, no hashes). Caps may only go down; allowlistMax may only go down.",
     caps: { redundantLines: r.metrics.redundantLines, families: r.metrics.families, exportNamesIdentical: r.metrics.exportNamesIdentical, nearDuplicateFunctions: r.metrics.nearDuplicateFunctions, prismaSameNameModels: r.metrics.prismaSameNameModels },
     allowlist: allowlist.map((a) => (typeof a === "string" ? { path: a, reason: "" } : a)),
     allowlistMax: allowlist.length,
+    ...(prev && Array.isArray(prev.exemptions) ? { exemptions: prev.exemptions } : {}),
+    ...(prev && typeof prev.exemptionsMax === "number" ? { exemptionsMax: prev.exemptionsMax } : {}),
+    ...(excludeTypeOnly ? { excludeTypeOnly: true } : {}),
   };
 }
 
@@ -487,7 +588,10 @@ function main() {
   let baseline = null; const baselinePath = a.flags.baseline || (check ? ".dup-watch.baseline.json" : null);
   if (baselinePath && existsSync(baselinePath)) baseline = JSON.parse(readFileSync(baselinePath, "utf8"));
   const allowlist = baseline?.allowlist || [];
-  const r = analyze({ roots, refs: a.refs, K, minEdge, scope: check ? "intra" : "cross", allowlist });
+  const excludeTypeOnly = !!a.flags["exclude-type-only"] || baseline?.excludeTypeOnly === true;
+  const exemptionsRaw = baseline?.exemptions;
+  const exemptionsShapeOk = exemptionsRaw === undefined || Array.isArray(exemptionsRaw);
+  const r = analyze({ roots, refs: a.refs, K, minEdge, scope: check ? "intra" : "cross", allowlist, exemptions: exemptionsShapeOk ? exemptionsRaw || [] : [], excludeTypeOnly });
   const out = a.flags.out ? resolve(a.flags.out) : null;
   if (out) {
     mkdirSync(out, { recursive: true });
@@ -500,6 +604,15 @@ function main() {
     const live = new Set(); for (const root of roots) { const dir = resolve(root.includes("=") ? root.slice(root.indexOf("=") + 1) : root); for (const f of listFiles(dir)) live.add(f); }
     for (const al of allowlist) { const re = globToRe(typeof al === "string" ? al : al.path); if (![...live].some((p) => re.test(p))) { fail = true; msgs.push(`allowlist entry matches no file (remove it): ${typeof al === "string" ? al : al.path}`); } }
     if (typeof baseline.allowlistMax === "number" && allowlist.length > baseline.allowlistMax) { fail = true; msgs.push(`allowlist grew: ${allowlist.length} > allowlistMax ${baseline.allowlistMax} (allowlist may only shrink)`); }
+  }
+  if (baseline && !exemptionsShapeOk) { fail = true; msgs.push("exemptions must be an array"); }
+  if (baseline && exemptionsShapeOk && Array.isArray(exemptionsRaw)) {
+    if (typeof baseline.exemptionsMax === "number" && exemptionsRaw.length > baseline.exemptionsMax) { fail = true; msgs.push(`exemptions grew: ${exemptionsRaw.length} > exemptionsMax ${baseline.exemptionsMax} (exemptions may only shrink)`); }
+    for (const e of r.exemptions || []) {
+      const label = `exemption [${e.kind}] ${e.a} <-> ${e.b}`;
+      if (e.status === "active") msgs.push(`${label}: reason: ${e.reason}${e.parityTest ? "; parity test: " + e.parityTest : ""}`);
+      else { fail = true; for (const er of e.errors) msgs.push(`${label}: ${er}`); }
+    }
   }
   if (check && baseline) {
     const cur = flatNumbers({ redundantLines: r.metrics.redundantLines, families: r.metrics.families, exportNamesIdentical: r.metrics.exportNamesIdentical, nearDuplicateFunctions: r.metrics.nearDuplicateFunctions, prismaSameNameModels: r.metrics.prismaSameNameModels });
@@ -524,7 +637,7 @@ function main() {
   }
   if (a.flags["write-baseline-full"]) { mkdirSync(resolve(a.flags["write-baseline-full"], ".."), { recursive: true }); writeFileSync(a.flags["write-baseline-full"], JSON.stringify(r, null, 1) + "\n"); msgs.push("full baseline written (keep private)"); }
   if (a.flags["update-caps"] && baselinePath) {
-    const next = publicCaps(r, baseline, allowlist);
+    const next = publicCaps(r, baseline, allowlist, excludeTypeOnly);
     if (baseline && !a.flags["allow-raise"]) { const old = flatNumbers(baseline.caps || {}), nw = flatNumbers(next.caps); for (const k of Object.keys(nw)) if (k in old && nw[k] > old[k]) { console.error(`refusing to raise cap ${k}: ${old[k]} -> ${nw[k]} (use --allow-raise only with a reviewed reason)`); process.exit(1); } }
     writeFileSync(baselinePath, JSON.stringify(next, null, 2) + "\n"); msgs.push(`caps written to ${baselinePath}`);
   }
