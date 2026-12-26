@@ -12,6 +12,10 @@ export const PRIVATE_BY_DECISION = {
   'kiorly-premium-components': 'private: licensed marketing effects (shared components rule)',
   'kiorly-health-twin': 'private: third-party licensed delivery (Health Twin delivery decision)',
 };
+// Repositories allowed to use the explicit local-evidence mode (see local-evidence.mjs). Ships EMPTY: an entry is a coordinator/founder-approved PR.
+// Entry: { 'repo-slug': { reason (>= 20 chars), owner, approvedBy: 'coordinator'|'founder', expires: ISO date (<= 90 days ahead) } }.
+// A registered repo must ALSO be in PRIVATE_BY_DECISION, otherwise CB-01 fails. This is not a hosted-CI equivalent and never a default.
+export const LOCAL_CI_BY_DECISION = {};
 export const SHARD_WALL_MIN = 8; // a repo whose primary PR run is under this needs no sharding (CB-05)
 
 export const REQUIREMENTS = [

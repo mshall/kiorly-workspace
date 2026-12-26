@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "sha": "LOCAL_CI_SHA",
+  "treeClean": true,
+  "createdAt": "2026-12-26T09:30:00.000Z",
+  "result": "OK",
+  "steps": [
+    {
+      "name": "unit tests (node --test)",
+      "status": "PASS",
+      "ms": 10,
+      "checkId": "unit-tests",
+      "command": "node --test",
+      "sha": "LOCAL_CI_SHA",
+      "exitCode": 0,
+      "outputSha256": "00d0e4e593878fd0338887fdbf4e433b452be2c0019bceea398ac58e9acdb2a1",
+      "toolVersion": "v24.15.0",
+      "startedAt": "2026-12-26T09:00:00.000Z",
+      "treeClean": true
+    },
+    {
+      "name": "dependency licenses (zero deps)",
+      "status": "PASS",
+      "ms": 10,
+      "checkId": "dependency-licenses",
+      "command": "(in-process check)",
+      "sha": "LOCAL_CI_SHA",
+      "exitCode": 0,
+      "outputSha256": "35c803bea30c43f650e7ebdca60220f2163b0547684a86c29766c495f3a89f1b",
+      "toolVersion": null,
+      "startedAt": "2026-12-26T09:00:00.000Z",
+      "treeClean": true
+    },
+    {
+      "name": "dependency audit (zero runtime deps, lockfile)",
+      "status": "PASS",
+      "ms": 10,
+      "checkId": "dependency-audit",
+      "command": "(in-process check)",
+      "sha": "LOCAL_CI_SHA",
+      "exitCode": 0,
+      "outputSha256": "713f07af0e26a471d034423a09120289a8865975a58ea778c57a6b6728b16d72",
+      "toolVersion": null,
+      "startedAt": "2026-12-26T09:00:00.000Z",
+      "treeClean": true
+    },
+    {
+      "name": "forbidden words",
+      "status": "PASS",
+      "ms": 10,
+      "checkId": "forbidden-words",
+      "command": "(in-process check)",
+      "sha": "LOCAL_CI_SHA",
+      "exitCode": 0,
+      "outputSha256": "82b9b190f4d1edbe079ea549c142cbf86e63b946019bed9a79cbd083860bdf47",
+      "toolVersion": null,
+      "startedAt": "2026-12-26T09:00:00.000Z",
+      "treeClean": true
+    },
+    {
+      "name": "dup-watch (no-copies ratchet)",
+      "status": "PASS",
+      "ms": 10,
+      "checkId": "dup-watch",
+      "command": "(in-process check)",
+      "sha": "LOCAL_CI_SHA",
+      "exitCode": 0,
+      "outputSha256": "6e284c5fd332fe478bfa8f4a9d83a545b6b0a2745cc12926790a0c199174fb08",
+      "toolVersion": null,
+      "startedAt": "2026-12-26T09:00:00.000Z",
+      "treeClean": true
+    },
+    {
+      "name": "gitleaks tree",
+      "status": "PASS",
+      "ms": 10,
+      "checkId": "gitleaks-tree",
+      "command": "gitleaks dir",
+      "sha": "LOCAL_CI_SHA",
+      "exitCode": 0,
+      "outputSha256": "b7d3e380675d9a0e68d611aa0342b2cc5a61761b5ed61d158dee54744795bd0d",
+      "toolVersion": "8.30.1",
+      "startedAt": "2026-12-26T09:00:00.000Z",
+      "treeClean": true
+    },
+    {
+      "name": "gitleaks history with baseline",
+      "status": "PASS",
+      "ms": 10,
+      "checkId": "gitleaks-history-with-baseline",
+      "command": "gitleaks git",
+      "sha": "LOCAL_CI_SHA",
+      "exitCode": 0,
+      "outputSha256": "1dd80ca3ab7f4fbbf2021487a5afa8e0f2268df0ad52ab9f8d4f47592777aa79",
+      "toolVersion": "8.30.1",
+      "startedAt": "2026-12-26T09:00:00.000Z",
+      "treeClean": true
+    },
+    {
+      "name": "scheduled local scan record",
+      "status": "PASS",
+      "ms": 10,
+      "checkId": "scheduled-local-scan",
+      "command": "local scheduled task record",
+      "sha": "LOCAL_CI_SHA",
+      "exitCode": 0,
+      "outputSha256": "e23225abbab76dc5ff47363d2519a6d044cb0cd10ade7c0d7ba5d8cc49fdbc7e",
+      "toolVersion": "v24.15.0",
+      "startedAt": "2026-12-26T09:00:00.000Z",
+      "treeClean": true
+    }
+  ]
+}
