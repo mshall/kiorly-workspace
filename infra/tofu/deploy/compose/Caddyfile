@@ -1,5 +1,7 @@
 # Origin router. TLS ends at the CDN; this listens on plain HTTP and ONLY answers requests that carry the shared origin secret.
 # The CDN adds X-Origin-Secret and X-Kx-Service (the registry service id), so routing works on default CDN host names too.
+# Dual-accept (step 1 of infra/tofu/deploy/docs/SERVICE_ID_DUAL_ACCEPT_DESIGN.md): the five API-handler matchers below accept the legacy id AND the new id. All are
+# anchored regexps on both ends with escaped dots (the plain `header` matcher takes one value only). Test: infra/tofu/deploy/scripts/test-service-id-dual-accept.sh.
 {
 	auto_https off
 	admin off
@@ -48,7 +50,7 @@
 	# The path list is copied from kiorly-marketplace infra/kx-test-services/Caddyfile.services.snippet (generated; paths owned by both zones are NOT split).
 	@provider_split {
 		expression `"{$KX_PROVIDER_SPLIT:off}" == "on"`
-		header_regexp X-Kx-Service ^(kiorex\.api|kiorex\.marketplace|kiorex\.admin)$
+		header_regexp X-Kx-Service ^(kiorex\.api|kiorly\.api|kiorex\.marketplace|kiorly\.marketing|kiorex\.admin|kiorly\.admin)$
 		path_regexp provider ^/api/v1/(admin/enterprise-onboarding|admin/imaging|admin/kiorly-offers|admin/kiorly-plans|admin/lab/bookings|admin/lab/facility-review/[^/]+|admin/lab/facility-review/proposals|admin/onboarding|admin/onboarding-kpis|admin/pharmacy|admin/provider-domains|admin/provider-ops|admin/provider-signals|admin/provider-subdomains|admin/provider-success|admin/provisioning|admin/safety|admin/waitlist|applicant|booking-policy|bookings/[^/]+/calendar\.ics|bookings/[^/]+/cancel|bookings/[^/]+/confirm|bookings/[^/]+/deposit-checkout|bookings/[^/]+/family-shares|bookings/[^/]+/queue-estimate|bookings/[^/]+/release|bookings/[^/]+/report-problem|bookings/[^/]+/reschedule|bookings/[^/]+/safety-card|care-plans|care-types|home|imaging|lab/bookings|lab/slots|lab/tests|me/care/bookings|me/care/family|me/care/forms|me/care/holds|me/care/plans|me/care/programmes|me/care/providers|me/dental|me/imaging|onboarding|partners/v1/connection-requests|partners/v1/provider-applications|pharmacy|professional|provider-applications|provider/my-website|provider/website|providers/[^/]+/slots|providers/[^/]+/view|public/plans|public/provider-sites|public/visit-status|search|site-redirects|specialties|surveys|telemedicine/clinician/bookings/[^/]+/end|telemedicine/clinician/bookings/[^/]+/token|telemedicine/providers|telemedicine/sessions|telemedicine/visits|vertical/grants|vertical/provider-success|waitlist|widget)(/.*)?$
 	}
 	handle @provider_split {
@@ -71,7 +73,7 @@
 	# paths owned by both zones (route map `unresolved`): the generated snippet sends them to the provider (W105 check 4)
 	@provider_split_unresolved {
 		expression `"{$KX_PROVIDER_SPLIT:off}" == "on"`
-		header_regexp X-Kx-Service ^(kiorex\.api|kiorex\.marketplace|kiorex\.admin)$
+		header_regexp X-Kx-Service ^(kiorex\.api|kiorly\.api|kiorex\.marketplace|kiorly\.marketing|kiorex\.admin|kiorly\.admin)$
 		path /api/v1/bookings /api/v1/bookings/* /api/v1/providers/*
 	}
 	handle @provider_split_unresolved {
@@ -92,13 +94,13 @@
 	}
 
 	# the patient web and the ops console call /api/* on their own CDN host, so those two CDN hosts also reach the platform API
-	@platform header_regexp X-Kx-Service ^(kiorex\.api|kiorex\.marketplace|kiorex\.admin)$
+	@platform header_regexp X-Kx-Service ^(kiorex\.api|kiorly\.api|kiorex\.marketplace|kiorly\.marketing|kiorex\.admin|kiorly\.admin)$
 	handle @platform {
 		import upstream platform-api:4000
 	}
 
 	# partner webhooks: only the webhook path is exposed on this host name
-	@webhooks header X-Kx-Service kiorex.webhooks
+	@webhooks header_regexp X-Kx-Service ^(kiorex\.webhooks|kiorly\.webhooks)$
 	handle @webhooks {
 		@wh path /api/v1/webhooks/*
 		handle @wh {
@@ -107,7 +109,7 @@
 		respond 404
 	}
 
-	@passport header X-Kx-Service kiorex.passport
+	@passport header_regexp X-Kx-Service ^(kiorex\.passport|kiorly\.passport)$
 	handle @passport {
 		import upstream passport:4400
 	}
