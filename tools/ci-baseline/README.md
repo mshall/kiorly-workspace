@@ -19,11 +19,22 @@ Exit codes: 0 ok (or shadow), 1 FAIL with `--enforce`, 2 usage. In CI use `.gith
 
 **Not a hosted-CI equivalent and never a default.** For a repository that cannot run hosted CI by recorded decision, the checker can verify local preflight evidence instead of the hosted-workflow checks. Output always says `LOCAL_CI_BY_DECISION: not a hosted-CI equivalent`.
 
-Active only when both hold: the repo has an entry in `LOCAL_CI_BY_DECISION` (`requirements.mjs`, ships empty; an entry is a coordinator- or founder-approved PR, same fields and 90-day limit as exemptions) **and** the run passes `--local-evidence <preflight evidence json>`. The flag alone for an unregistered repo is refused and fails the run; a registered repo without the flag behaves exactly as before.
+Active only when both hold: the repo has an entry in `LOCAL_CI_BY_DECISION` (`requirements.mjs`, ships empty; an entry is a coordinator- or founder-approved PR, same fields and 90-day limit as exemptions) **and** the run passes `--local-evidence <file>`. The flag alone for an unregistered repo is refused and fails the run; a registered repo without the flag behaves exactly as before. With the flag, `--now` is ignored (real clock only).
 
 `node tools/ci-baseline/check.mjs <checkout> --repo NAME --visibility PRIVATE --local-evidence <file> --enforce`
 
-- Replaces only CB-02, CB-03, CB-09, CB-10, CB-11, CB-12. Each maps (table `LOCAL_STEP_MAP` in `local-evidence.mjs`) to local steps that must be PASS with `checkId`, `command`, `sha`, `exitCode` 0, `outputSha256`, `toolVersion`, `startedAt`, `treeClean` true; the record `sha` must equal the checkout HEAD and the checkout must be clean.
-- Never mapped: CB-08, CB-14, CB-20, CB-21 (non-exemptible, evaluated exactly as without the mode).
-- CB-01 stays governed by `PRIVATE_BY_DECISION`: the repo must be listed there and run as PRIVATE, otherwise CB-01 fails.
-- Fail closed: missing, unreadable, mismatched, dirty, duplicated or malformed evidence is a FAIL. Local evidence is only as trustworthy as the machine that produced it; an independent re-run on the exact commit is expected before relying on it.
+### What it replaces
+- Only CB-02, CB-03, CB-09, CB-10, CB-11, CB-12, through the table `LOCAL_STEP_MAP` in `local-evidence.mjs`. CB-02/CB-03 are structural CI-speed rules; the mode only checks that every required local step passed for the exact commit and that the record covers the full step list. That is a weak equivalence and says so in the output.
+- A local pass is reported as **`PASS-LOCAL`** (never `PASS`), every replaced result carries `source: "local"` in text (`[source:local]`) and JSON, and `localCi.hostedCi` is `false`. **exit 0 never implies hosted CI**; read the status words, not only the exit code.
+- Never mapped: CB-08, CB-14, CB-20, CB-21 (non-exemptible, evaluated exactly as without the mode). For a repo with no hosted workflows CB-08, CB-14 and CB-20 therefore keep the checker red by design (CB-21 stays UNVERIFIED).
+- CB-01 stays governed by `PRIVATE_BY_DECISION` (own-property lookup): the repo must be listed there **and** run with `--visibility PRIVATE`. A `PUBLIC` repo has free hosted CI, so the mode fails CB-01 for it.
+
+### Acceptance rule for a repo with no hosted workflows
+Statuses and the exit code never change. The expected residue is a founder decision recorded in the registry entry as `expectedResidue` (a list of requirement ids; only ids the mode does not replace, plus CB-09 until a scan producer exists; never CB-01). Phase 2 writes a verdict file: `LOCAL_ONLY_PASS` (no failures), `LOCAL_ONLY_ACCEPTED_RESIDUE` (every failure is in `expectedResidue`, no errors) or `FAIL`. Consumers gate on the verdict file, never on the exit code or on a bare `PASS-LOCAL`. The decision template is `LOCAL_CI_DECISION_TEMPLATE.md`.
+
+### Two-phase protocol (no self-reference)
+- **phase 1**: the local preflight writes `PREFLIGHT_<sha>.json` (schema 2) into `<evidence root>/<repo>/` with every step except the checker step, seals it with `evidenceSha256`, and never modifies it afterwards.
+- **phase 2**: this checker reads that file. It refuses a record that contains a `ci-baseline-checker` step (FAILED or not), whose `evidenceSha256` does not match its content (altered after writing), with unknown top-level fields, older than 7 days or dated in the future. It then writes `CHECKER_<sha>.json` (exit code, SHA-256 of the printed output, arguments, checker workspace commit, evidence file SHA-256) and `VERDICT_<sha>.json` (references both by SHA-256) next to it. Only a run where the mode applied writes files; the phase-1 file is never touched.
+- Evidence input is constrained: the file must be a regular, non-symlink `PREFLIGHT_<sha>.json` directly inside `<evidence root>/<repo>/` (real path), at most 5 MB. The root is the account's own `.kiorly-evidence` directory and can be changed in code and tests only, never by environment variable or CLI flag.
+- Every mapped step needs status PASS, exit code 0, `sha` equal to the checkout HEAD, `treeClean` true, `outputSha256`, `command`, `toolVersion`, `startedAt`; the checkout must be clean. Missing, duplicate, malformed or mismatched evidence is a FAIL. The step slugs come from the real step names (`fixtures/local-evidence/step-names.json`; a test recomputes them and fails on drift).
+- Local evidence is only as trustworthy as the machine that produced it; an independent re-run on the exact commit is expected before relying on it.

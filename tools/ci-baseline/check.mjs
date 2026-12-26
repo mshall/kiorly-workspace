@@ -9,7 +9,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { REQUIREMENTS, IDS, NON_EXEMPTIBLE, EXEMPT_APPROVERS, MAX_EXEMPTION_DAYS, PRIVATE_BY_DECISION, LOCAL_CI_BY_DECISION, SHARD_WALL_MIN } from './requirements.mjs';
-import { evaluateLocalMode, LOCAL_CI_BANNER, INVALID_EVIDENCE } from './local-evidence.mjs';
+import { evaluateLocalMode, LOCAL_CI_BANNER, INVALID_EVIDENCE, PASS_LOCAL, loadEvidenceFile, buildVerdict, sha256 } from './local-evidence.mjs';
 
 const LIB = 'mshall/kiorly-workspace';
 const WF = /^\.github\/workflows\/[^/]+\.ya?ml$/;
@@ -80,7 +80,7 @@ export function loadExemptions(files, now) {
   return out;
 }
 
-export function checkRepo({ files, tree = [], repo = '(repo)', visibility = 'PUBLIC', evidence = null, budgetMin = 20, now = Date.now(), isLibraryRepo = false, localEvidence, headSha = null, treeDirty = null, localRegistry = LOCAL_CI_BY_DECISION, privateRegistry = PRIVATE_BY_DECISION }) {
+export function checkRepo({ files, tree = [], repo = '(repo)', visibility = 'PUBLIC', evidence = null, budgetMin = 20, now = Date.now(), isLibraryRepo = false, localEvidence, localEvidenceError = null, headSha = null, treeDirty = null, localRegistry = LOCAL_CI_BY_DECISION, privateRegistry = PRIVATE_BY_DECISION }) {
   const wfs = Object.entries(files).filter(([p]) => WF.test(p)).map(([p, t]) => parseWorkflow(p, t));
   const ci = wfs.filter((w) => w.isCI);
   const allText = wfs.map((w) => w.raw).join('\n');
@@ -92,10 +92,10 @@ export function checkRepo({ files, tree = [], repo = '(repo)', visibility = 'PUB
   const hasUse = (name, set = uses) => set.some((u) => u.target.includes(name));
 
   // LOCAL_CI_BY_DECISION: only with an explicit --local-evidence AND a registry entry; otherwise nothing below changes
-  const local = localEvidence === undefined ? null : evaluateLocalMode({ repo, registry: localRegistry, evidence: localEvidence, headSha, treeDirty, now });
+  const local = localEvidence === undefined ? null : evaluateLocalMode({ repo, registry: localRegistry, evidence: localEvidence, evidenceError: localEvidenceError, headSha, treeDirty, now });
   // CB-01
-  out['CB-01'] = visibility === 'PUBLIC' ? res('PASS', 'public') : privateRegistry[repo] ? res('N-A', privateRegistry[repo]) : res('FAIL', `visibility ${visibility} and not in PRIVATE_BY_DECISION`);
-  if (local?.applies && (!privateRegistry[repo] || visibility === 'PUBLIC')) out['CB-01'] = res('FAIL', `LOCAL_CI_BY_DECISION requires a repo that is both in PRIVATE_BY_DECISION and run with visibility PRIVATE (visibility ${visibility}, ${privateRegistry[repo] ? 'listed' : 'not in PRIVATE_BY_DECISION'})`);
+  out['CB-01'] = visibility === 'PUBLIC' ? res('PASS', 'public') : Object.hasOwn(privateRegistry, repo) ? res('N-A', privateRegistry[repo]) : res('FAIL', `visibility ${visibility} and not in PRIVATE_BY_DECISION`);
+  if (local?.applies && (!Object.hasOwn(privateRegistry, repo) || visibility === 'PUBLIC')) out['CB-01'] = res('FAIL', `LOCAL_CI_BY_DECISION requires a repo that is both in PRIVATE_BY_DECISION and run with visibility PRIVATE (visibility ${visibility}, ${Object.hasOwn(privateRegistry, repo) ? 'listed' : 'not in PRIVATE_BY_DECISION'})`);
 
   // CB-24: GAOP reference line in AGENTS.md (local grep only)
   { const a = files['AGENTS.md'];
@@ -315,7 +315,7 @@ export function checkRepo({ files, tree = [], repo = '(repo)', visibility = 'PUB
   });
   const base = { repo, results, exemptionErrors: ex.errors, failures: results.filter((r) => r.status === 'FAIL').length + ex.errors.length };
   if (!local) return base; // unchanged shape and values for every run without --local-evidence
-  return { ...base, localCi: { banner: LOCAL_CI_BANNER, active: local.applies, errors: local.errors }, failures: base.failures + local.errors.length };
+  return { ...base, localCi: { banner: LOCAL_CI_BANNER, active: local.applies, errors: local.errors, hostedCi: false }, failures: base.failures + local.errors.length };
 }
 
 // ---- on-disk loader ----
@@ -354,20 +354,64 @@ export function renderChecklist() {
     ...REQUIREMENTS.map((r) => `| ${r.id} | ${e(r.title)} | ${e(r.requirement)} | ${e(r.yaml)} | ${e(r.evidence)} | ${e(r.exemption)} |`)].join('\n');
 }
 
-function main(argv) {
-  if (argv.includes('--print-checklist')) { console.log(renderChecklist()); return 0; }
+/** Clock: `--now` is honoured only for plain runs. With `--local-evidence` the real clock is always used (an untrusted flag must not move decision expiry or evidence age). */
+export function resolveNow(argv) {
+  const i = argv.indexOf('--now');
+  if (argv.includes('--local-evidence') || i < 0) return Date.now();
+  return Date.parse(argv[i + 1]);
+}
+function checkerWorkspace() {
+  const dir = path.dirname(fileURLToPath(import.meta.url));
+  try { const g = (a) => execFileSync('git', ['-C', dir, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); return { commit: g(['rev-parse', 'HEAD']), dirty: g(['status', '--porcelain', '--', '.']).length > 0 }; } catch { return { commit: null, dirty: null }; }
+}
+
+/** Testable entry: returns { code, out }. `inject` (code and tests only; never env or CLI): evidenceRoot, localRegistry, privateRegistry, checkerWorkspace. */
+export function run(argv, inject = {}) {
+  const L = []; const log = (t) => L.push(t);
+  if (argv.includes('--print-checklist')) { log(renderChecklist()); return { code: 0, out: L.join('\n') + '\n' }; }
   const opt = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined; };
   const dir = argv.find((a) => !a.startsWith('--') && a !== opt('--repo') && a !== opt('--visibility') && a !== opt('--evidence') && a !== opt('--budget-file') && a !== opt('--now') && a !== opt('--local-evidence'));
   const repo = opt('--repo');
-  if (!dir || !repo || !fs.existsSync(dir)) { console.error('usage: check.mjs <checkout> --repo NAME [--visibility PUBLIC|PRIVATE] [--evidence F] [--budget-file F] [--now ISO] [--local-evidence F] [--json] [--enforce]'); return 2; }
+  if (!dir || !repo || !fs.existsSync(dir)) return { code: 2, err: 'usage: check.mjs <checkout> --repo NAME [--visibility PUBLIC|PRIVATE] [--evidence F] [--budget-file F] [--now ISO] [--local-evidence F] [--json] [--enforce]\n', out: '' };
   const { files, tree } = collect(dir);
   let evidence = null; if (opt('--evidence')) evidence = JSON.parse(fs.readFileSync(opt('--evidence'), 'utf8'));
   let budgetMin = 20; if (opt('--budget-file')) budgetMin = JSON.parse(fs.readFileSync(opt('--budget-file'), 'utf8')).budgets?.[repo]?.pr_p50_min ?? 20;
-  let localEvidence; // undefined = mode not requested (default); never inferred from the registry alone
-  if (argv.includes('--local-evidence')) { try { localEvidence = JSON.parse(fs.readFileSync(opt('--local-evidence') ?? '', 'utf8')); } catch { localEvidence = INVALID_EVIDENCE; } }
-  const r = checkRepo({ files, tree, repo, visibility: opt('--visibility') ?? 'PUBLIC', evidence, budgetMin, now: opt('--now') ? Date.parse(opt('--now')) : Date.now(), isLibraryRepo: repo === 'kiorly-workspace', localEvidence, ...(localEvidence === undefined ? {} : gitState(dir)) });
-  if (argv.includes('--json')) console.log(JSON.stringify(r, null, 1));
-  else { if (r.localCi) console.log(`!! ${LOCAL_CI_BANNER} (${r.localCi.active ? 'mode active' : 'mode NOT applied'}) !!`); for (const x of r.results) console.log(`${x.id} ${x.status.padEnd(10)} ${x.detail}`); for (const e of r.exemptionErrors) console.log(`EXEMPTION-ERROR ${e}`); for (const e of r.localCi?.errors ?? []) console.log(`LOCAL-CI-ERROR ${e}`); console.log(`ci-baseline ${repo}: ${r.failures} failure(s)`); if (r.localCi) console.log(`!! ${LOCAL_CI_BANNER} !!`); }
-  return argv.includes('--enforce') && r.failures ? 1 : 0;
+  const localMode = argv.includes('--local-evidence');
+  let localEvidence; let localEvidenceError = null; let loaded = null; // undefined = mode not requested (default); never inferred from the registry alone
+  if (localMode) {
+    loaded = loadEvidenceFile(opt('--local-evidence'), { repo, ...(inject.evidenceRoot ? { root: inject.evidenceRoot } : {}) });
+    localEvidence = loaded.ok ? loaded.evidence : INVALID_EVIDENCE; localEvidenceError = loaded.ok ? null : loaded.reason;
+  }
+  const now = resolveNow(argv);
+  const r = checkRepo({ files, tree, repo, visibility: opt('--visibility') ?? 'PUBLIC', evidence, budgetMin, now, isLibraryRepo: repo === 'kiorly-workspace', localEvidence, localEvidenceError, ...(localMode ? gitState(dir) : {}), ...(inject.localRegistry ? { localRegistry: inject.localRegistry } : {}), ...(inject.privateRegistry ? { privateRegistry: inject.privateRegistry } : {}) });
+  if (argv.includes('--json')) log(JSON.stringify(r, null, 1));
+  else {
+    if (r.localCi) log(`!! ${LOCAL_CI_BANNER} (${r.localCi.active ? 'mode active' : 'mode NOT applied'}) !!`);
+    if (localMode && argv.includes('--now')) log('NOTE --now is ignored with --local-evidence (real clock only)');
+    for (const x of r.results) log(`${x.id} ${x.status.padEnd(10)} ${x.source ? `[source:${x.source}] ` : ''}${x.detail}`);
+    for (const e of r.exemptionErrors) log(`EXEMPTION-ERROR ${e}`);
+    for (const e of r.localCi?.errors ?? []) log(`LOCAL-CI-ERROR ${e}`);
+    log(`ci-baseline ${repo}: ${r.failures} failure(s)`);
+    if (r.localCi) { log(`!! ${LOCAL_CI_BANNER}; exit 0 never implies hosted CI; ${PASS_LOCAL} is not PASS !!`); }
+  }
+  const code = argv.includes('--enforce') && r.failures ? 1 : 0;
+  const text = L.join('\n') + '\n';
+  // phase 2 outputs: only when the mode applied to a validated evidence file; the phase-1 record is never modified
+  if (r.localCi?.active && loaded?.ok) {
+    const ws = inject.checkerWorkspace ?? checkerWorkspace(); const at = Date.now();
+    const checker = { schema: 1, kind: 'ci-baseline-local-checker-run', notice: LOCAL_CI_BANNER, repo, sha: loaded.sha, exitCode: code, outputSha256: sha256(text),
+      args: argv.map((a) => (a === opt('--local-evidence') ? path.basename(a) : a)), checkerWorkspace: ws, evidenceFileSha256: loaded.fileSha256, evidenceSha256: loaded.evidence.evidenceSha256, createdAt: new Date(at).toISOString() };
+    const checkerName = `CHECKER_${loaded.sha}.json`;
+    const checkerText = JSON.stringify(checker, null, 2) + '\n';
+    try {
+      fs.writeFileSync(path.join(loaded.dir, checkerName), checkerText, { mode: 0o600 });
+      const entry = (inject.localRegistry ?? LOCAL_CI_BY_DECISION)[repo];
+      const verdict = buildVerdict({ repo, headSha: loaded.sha, result: r, entry, loaded, checkerFileSha256: sha256(checkerText), checkerFileName: checkerName, now: at });
+      fs.writeFileSync(path.join(loaded.dir, `VERDICT_${loaded.sha}.json`), JSON.stringify(verdict, null, 2) + '\n', { mode: 0o600 });
+      if (!argv.includes('--json')) L.push(`wrote ${checkerName} and VERDICT_${loaded.sha}.json (verdict ${verdict.verdict})`);
+    } catch (e) { L.push(`LOCAL-CI-ERROR could not write phase-2 files (${e.code ?? 'error'})`); return { code: 1, out: L.join('\n') + '\n' }; }
+  }
+  return { code, out: L.join('\n') + '\n' };
 }
+function main(argv) { const r = run(argv); if (r.err) console.error(r.err.trimEnd()); process.stdout.write(r.out); return r.code; }
 if (process.argv[1] === fileURLToPath(import.meta.url)) process.exit(main(process.argv.slice(2)));
