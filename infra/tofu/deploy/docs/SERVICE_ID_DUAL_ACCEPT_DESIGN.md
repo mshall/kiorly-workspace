@@ -26,7 +26,8 @@ Total **35 files, 132 lines** (129 plain-dot lines plus 3 escaped-dot regex line
 | 3 | `claude/w907-caddy` (unmerged): `@kernel_owner_route` regexp, same text | +1 | live matcher once merged | A | merge with dual form from the start (rebase the branch onto step 1) |
 | 4 | `claude/w907-caddy`: `scripts/test-kernel-owner-route.sh` sends `X-Kx-Service: <old api id>` in the probes (2 lines) | +2 | test | A | step 1 (loop over both ids), step 4 |
 | 5 | `infra/tofu/modules/static_site/aws/main.tf:276` literal Passport id for the `/idp/*` origin (plus comment in `variables.tf:15`) | 2 | **CDN header value** | A | step 2 (make it a variable) |
-| 6 | `infra/tofu/modules/cdn_api_edge/{aws,huawei}/main.tf`: header = `backend_service` or the service key | 0 literal | CDN header value | A | step 2 (no literal; value comes from tfvars) |
+| 6 | `infra/tofu/modules/cdn_api_edge/aws/main.tf`: header = `backend_service`, falling back to the service key | 0 literal | CDN header value | A | step 2 (no literal; value comes from tfvars) |
+| 6b | `infra/tofu/modules/cdn_api_edge/huawei/main.tf:36`: header hard-coded to `each.key`; the module takes no `backend_service` and the stack passes no aliases | 0 literal, but no override path | CDN header value (Huawei only) | A | before step 4 (see 5.1a); never applied from this series |
 | 7 | `infra/tofu/modules/stack/{main,variables}.tf`: `api_host_aliases` (alias host => backend id; **validation requires the value to be a deployed service key**) and `api_service` on static sites | 1 comment + validation | CDN header value | A | step 2 needs one additive variable (4.2) |
 | 8 | `infra/tofu/envs/test/terraform.tfvars`: service keys (5), `api_service = "<old>"` on `kiorly.marketing` and `kiorly.admin`, `retired_services`, `api_host_aliases` values | 10 | CDN header values + keys | A and B | step 2 edits only the **header-id map**; keys stay |
 | 9 | `infra/tofu/envs/{pilot,prod}/terraform.tfvars`: service keys (active distributions on LIVE) | 5 + 5 | keys; header defaults to the key | A and B | step 2 on LIVE only after TEST evidence and the coordinator window |
@@ -55,9 +56,9 @@ The registry already names these hosts; the rule "header value = id of the host 
 | marketplace (patient web `/api/*`) | `kiorly.marketing` | The registry id that serves the patient site on TEST today (`api_service` of that site). |
 | admin (legacy ops console `/api/*`) | `kiorly.admin` | Existing registry id, canonical admin origin. |
 
-Decisions for the coordinator (not blockers for step 1, which only needs the final list):
-- **D1** `kiorly.api` as a header id overloads the registry note for `kiorly.api` ("planned gateway, path per product"). Recommended: accept (it is already the live alias host and the stale note is fixed in step 4). Alternative if the product gateway is real: `kiorly.platform-api`. Choose before step 2; step 1 accepts only the ids listed in 4.1 and must be re-run if the list changes.
-- **D2** `kiorly.marketing` names a site that may later be split from the patient web. Same alternative handling.
+Decisions (made by the coordinator, 26 Dec 2026, routine and reversible; reviewer recommendation matched):
+- **D1 DECIDED: accept `kiorly.api`** as the platform API header id (it is already the live alias host; the stale registry note is fixed in step 4). If a product gateway is later planned under that id, a rename costs one more dual-accept cycle. Step 1 accepts exactly the ids listed in 4.1; a later change means re-running step 1 and the offline script (`NEW_API` override).
+- **D2 DECIDED: accept `kiorly.marketing`** for the patient web `/api/*` (the registry id serving it today). A later split of the patient site costs one more dual-accept cycle (`NEW_MARKETPLACE` override).
 - Never reuse a product id (`kiorly.pharmacies`, `kiorly.labs`, `kiorly.radiology`, `kiorly.dental`, `kiorly.sites`) as an API-handler id; the test asserts they stay rejected.
 
 ## 4. Step 0 and step 1: make every consumer accept both (no behaviour change)
@@ -89,7 +90,7 @@ Step 1 summary: risk **low** (superset matcher, flags unchanged); rollback **rev
 ## 5. Steps 2 to 4
 
 ### 5.1 Step 2, change the injected header on TEST (founder directive: TEST actions pre-approved; coordinator grants the window)
-Set `service_header_ids` in `envs/test/terraform.tfvars` and `idp_service`; `tofu apply` changes only the origin `custom_header` value (in-place update; CloudFront propagation takes minutes per distribution). **One distribution per window, least to most critical**, probe after each:
+Set `service_header_ids` in `envs/test/terraform.tfvars` and `idp_service`; `tofu apply` changes only the origin `custom_header` value (in-place update; CloudFront propagation takes minutes per distribution). **Least to most critical, probe after each window** (granularity caveat in 5.1b):
 1. `kiorly.admin` (ops console, internal users)
 2. `kiorly.marketing` (patient web `/api/*`)
 3. `kiorly.webhooks` (inbound partner traffic; provider callbacks are signed and retried)
@@ -97,6 +98,16 @@ Set `service_header_ids` in `envs/test/terraform.tfvars` and `idp_service`; `tof
 5. `kiorly.passport` and the `/idp/*` behaviour of `kiorly.app` (sign-in is the most sensitive: last)
 
 Risk: a distribution still sending an id that the deployed Caddy does not accept = outage of that host. Mitigation: step 1 deployed and probed on TEST **first**; plan reviewed to contain only `custom_header` updates (no create/destroy: stop if the plan shows any). Rollback: put the old value back in the map and apply (dual-accept makes both states valid); expected 5 to 15 minutes. Verification probe after each apply: 6.2. Who: coordinator window; an agent runs it (operating policy: TEST pre-approved). LIVE (pilot/prod distributions are active and carry the real clinic data; never touch Dr Ahmed's live data): same sequence, only after step 3 evidence on TEST, under the coordinator deploy window and the launch guard; safeguard flags, the guard itself and MFA-gated flags stay founder-only.
+
+### 5.1a Huawei CDN module (finding 1 of the V22 review)
+`cdn_api_edge/huawei/main.tf:36` sets the header to `each.key` and has no `backend_service` input, so `service_header_ids` cannot reach it. Huawei is never applied from this series, but pilot and prod may select it. Before step 4 on any environment, one of these must be recorded with evidence:
+- the Huawei module gets the same additive lookup as the AWS module (`lookup(var.service_header_ids, each.key, each.key)`, default = key, so a default plan shows 0 changes), or
+- the environment's tfvars show the Huawei CDN module is **not deployed** there (state or tfvars evidence attached).
+Otherwise step 4 would lock out a Huawei deployment that still sends the registry key. No Huawei apply happens in this series.
+
+### 5.1b Granularity and ordering of step 2
+- `service_header_ids` is keyed by the **current** header value, so one entry (for example the legacy API id) flips **every** distribution that shares that backend at once: the API host, the widget host and any direct use. "One distribution per window" therefore cannot hold for the API and widget hosts; the group sharing a backend is the unit of change, and the probe in 6.2 runs on every member of the group after the apply.
+- Step 2 must not start until step 1 is **deployed and probed on every origin host of that environment**, not on one host. A mixed fleet (one host still on the old matchers) is the same outage as no step 1.
 
 ### 5.2 What must never happen (all steps)
 - Never rename the Caddyfile regexp alone, and never change a CDN header before step 1 is **deployed and probed** on that same environment.
@@ -134,6 +145,7 @@ Rename the 11 legacy-prefixed registry ids and tofu keys only after step 4, in i
 
 ## 9. Open items
 - Step 0 sweep of Pharmacy, Lab, Passport, provider-services for header readers (UNVERIFIED).
-- CloudFront enumeration of unmanaged shells and the Huawei CDN module (validated only, never applied) (UNVERIFIED).
-- D1 and D2 naming confirmation (section 3).
+- CloudFront enumeration of unmanaged shells (UNVERIFIED).
+- Huawei CDN module: lookup added, or not-deployed evidence recorded, before step 4 (5.1a) (UNVERIFIED).
+- D1 and D2 are decided (section 3); no open naming question remains.
 - Merge order with W907 (`@kernel_owner_route`): rebase it onto the dual form so the fourth copy is never added in the old form.
