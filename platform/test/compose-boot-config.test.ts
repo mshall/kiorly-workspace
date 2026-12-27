@@ -6,7 +6,7 @@
  * and refuses any provider-owned *_REMOTE=false. A compose file that leaves those containers without the marketplace peer
  * settings crash-loops the API on TEST (release 20261222T...-ae689c65). This file is the config check: it fails before a
  * deploy when the compose would hit that FATAL, and it pins the post-#465 topology (platform-api is the single marketplace
- * service; no platform-marketplace service; no provider-path fallback to platform-api in Caddy).
+ * service; platform-marketplace only as the dormant marketplace-split profile service; no provider-path fallback to platform-api in Caddy).
  */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -120,11 +120,41 @@ describe("compose boot config — post-#465 marketplace service", () => {
     }
   });
 
-  it("the duplicate platform-marketplace service is gone and nothing references it", () => {
-    assert.equal(base["platform-marketplace"], undefined);
-    assert.equal(override["platform-marketplace"], undefined);
-    const all = read(COMPOSE) + read(OVERRIDE) + read(CADDY);
-    assert.equal(all.includes("platform-marketplace"), false);
+  it("platform-marketplace exists only as the dormant marketplace-split profile service (AH-C2 Phase B, DR-2 P-A) and nothing routes to it", () => {
+    const text = read(COMPOSE);
+    // service block: from its header to the next top-level service header
+    const m = /^  platform-marketplace:\n((?:(?!  [A-Za-z0-9_.-]+:\s*(?:#.*)?$).*\n?)*)/m.exec(text);
+    assert.ok(m, "platform-marketplace service block must exist");
+    const block = m[1];
+    const profileLines = block.split("\n").filter((l) => /^    profiles:/.test(l));
+    assert.deepEqual(profileLines, ["    profiles: [marketplace-split]"], "only the off-by-default marketplace-split profile");
+    // no other service may use that profile, and every other service listing is unaffected: only platform-marketplace carries it
+    const carriers = text.split("\n").filter((l) => /^    profiles:.*marketplace-split/.test(l));
+    assert.equal(carriers.length, 1);
+    assert.equal(override["platform-marketplace"], undefined, "TEST override does not touch the dormant service");
+    // a second env file is required (no `required: false`), so it can never fall back to the kernel DATABASE_URL
+    assert.ok(block.includes("/opt/kx/env/marketplace-split.env"));
+    assert.equal(/marketplace-split\.env[^\n]*required:\s*false/.test(block) || /path:\s*\/opt\/kx\/env\/marketplace-split\.env\s*\n\s*required:\s*false/.test(block), false);
+    // the edge is owned elsewhere and must not reference it yet
+    assert.equal(read(CADDY).includes("platform-marketplace"), false);
+    assert.equal(read(OVERRIDE).includes("platform-marketplace"), false);
+    // no other service refers to it (depends_on, env, comments outside its own block)
+    assert.equal(text.replace(m[0], "").replace("  platform-marketplace:\n", "").includes("platform-marketplace:"), false);
+    assert.equal(/depends_on:[^\n]*platform-marketplace/.test(text), false);
+  });
+
+  it("platform-marketplace pins the P-A env: business role, no jobs, no migrate, remote Pay owner at platform-api:4000", () => {
+    const env = mergedEnv("platform-marketplace");
+    assert.equal(env.KIORLY_SERVICE_ROLE, "marketplace");
+    assert.equal(env.JOBS_ENABLED, "false");
+    assert.equal(env.PRISMA_MIGRATE_ON_BOOT, "false");
+    assert.equal(env.PAY_OWNER_PORT_REMOTE, "true");
+    assert.equal(env.SEPARATION_PEER_SHARED_URL, "http://platform-api:4000");
+    assert.equal(env.PORT, "4010");
+    assert.equal(env.SEPARATION_PEER_PROVIDER_URL, "http://platform-provider:4020");
+    assert.equal(env.DATABASE_URL, undefined, "DATABASE_URL comes only from the required env file, never inline");
+    // the owner stays platform-api: unchanged Pay owner settings
+    assert.equal(mergedEnv("platform-api").PAY_OWNER_PORT_REMOTE, undefined);
   });
 
   it("provider reaches the marketplace at platform-api:4000 and the TEST override serves the marketplace-owned handles", () => {
