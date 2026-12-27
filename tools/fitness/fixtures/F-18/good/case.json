@@ -1,0 +1,11 @@
+{
+  "files": {
+    "m/a.ts": "import { b } from '../p/b';\nimport type { D } from '../t/d';\nexport const a = b;\nexport const lazy = () => import('../lazy/l');\n",
+    "p/b.ts": "import { type A } from '../m/a';\nexport type B = A;\nexport const b = 1;\n",
+    "t/d.ts": "import type { A } from '../m/a';\nexport type D = A;\n",
+    "lazy/l.ts": "import { a } from '../m/a';\nexport const l = a;\n",
+    "m/c.ts": "import './d.ts';\nimport type { X } from './t';\nexport const c = 1;\n",
+    "m/d.ts": "export const d = 1;\n",
+    "m/t.ts": "export type X = number;\n"
+  }
+}

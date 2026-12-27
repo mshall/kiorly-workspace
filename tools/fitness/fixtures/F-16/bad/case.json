@@ -1,0 +1,12 @@
+{
+  "files": {
+    "m/cron.ts": "import { Cron } from '@nestjs/schedule';\nexport class J { @Cron('0 * * * *') run() {} }\n",
+    "m/interval.ts": "import { Interval } from '@nestjs/schedule';\nexport class J { @Interval(5000) run() {} }\n",
+    "m/alias-cron.ts": "import { Cron as Tick } from '@nestjs/schedule';\nexport class J { @Tick('*/5 * * * *') run() {} }\n",
+    "m/scheduler-registry.ts": "export class R { constructor(private registry: any) {} run(j: any) { this.registry.addCronJob('x', j); this.registry.addInterval('y', j); } }\n",
+    "m/schedule-module.ts": "import { ScheduleModule } from '@nestjs/schedule';\nexport const imports = [ScheduleModule.forRoot()];\n",
+    "m/unmanaged-interval.ts": "export const timer = setInterval(() => {}, 1000);\n",
+    "jobs/approved.ts": "export const timer = setInterval(() => {}, 1000); // in allowed file, but no clearInterval anywhere in this file\n",
+    "m/bootstrap.ts": "import { NestFactory } from '@nestjs/core';\nexport const a = () => NestFactory.create(AppModule);\nexport const b = () => NestFactory.createApplicationContext(AppModule);\n"
+  }
+}
