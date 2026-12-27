@@ -55,7 +55,7 @@ runs:
 
     - name: Setup Node (version from file)
       if: ${{ inputs.node-version-file != '' }}
-      uses: actions/setup-node@v7
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
       with:
         node-version-file: ${{ inputs.node-version-file }}
         cache: npm
@@ -63,7 +63,7 @@ runs:
 
     - name: Setup Node (explicit version)
       if: ${{ inputs.node-version-file == '' }}
-      uses: actions/setup-node@v7
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
       with:
         node-version: ${{ inputs.node-version }}
         cache: npm
@@ -72,7 +72,7 @@ runs:
     - name: Restore node_modules (exact lockfile key)
       id: nm
       if: ${{ inputs.node-modules-cache == 'true' }}
-      uses: actions/cache@v6
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
       with:
         path: ${{ inputs.node-modules-paths }}
         # Exact key only, no restore-keys: never reuse a module tree from a different lockfile.
