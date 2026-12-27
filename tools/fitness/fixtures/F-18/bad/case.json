@@ -1,0 +1,15 @@
+{
+  "allowed": [
+    [
+      "a/index.ts",
+      "b/mod.ts"
+    ]
+  ],
+  "files": {
+    "a/index.ts": "import { b } from '../b/mod';\nexport const a = b;\n",
+    "b/mod.ts": "import { a } from '../a/index';\nexport const b = a;\n",
+    "x/x.ts": "export * from '../y/y';\n",
+    "y/y.ts": "const x = require('../x/x');\nexport const y = 1;\n",
+    "s/s.ts": "import './s';\nexport const s = 1;\n"
+  }
+}

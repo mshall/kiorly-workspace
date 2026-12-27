@@ -1,0 +1,10 @@
+{
+  "zone": "MARKETPLACE",
+  "files": {
+    "m/inject-token-alias.ts": "import { PROVIDER_OWNED_READS as PR } from '@kiorly/platform/tokens';\nexport class A { constructor(@Inject(PR) private readonly h: unknown) {} }\n",
+    "m/provider-registration.ts": "export const M = { providers: [{ provide: PROVIDER_OWNED_READS, useClass: StandIn }] };\n",
+    "m/ctor-handle-type.ts": "import { ProviderOwnedReads } from '@kiorly/platform/handles';\nexport class B { constructor(private readonly h: ProviderOwnedReads) {} }\n",
+    "m/string-token-provide.ts": "export const M = { providers: [{ provide: 'PROVIDER_OWNED_READS', useValue: x }] };\n",
+    "m/extra-token-map.ts": "export const C = { constructor(@Inject(PLATFORM_SECRET_HANDLE) h: any) {} };"
+  }
+}

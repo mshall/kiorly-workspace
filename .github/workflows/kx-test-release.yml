@@ -44,6 +44,11 @@ on:
         required: false
         type: string
         default: ""
+      admin_image_platform:
+        description: "Admin image platform (os/arch, e.g. linux/arm64), passed by the Marketplace release jobs from the repository variable vars.KX_ADMIN_IMAGE_PLATFORM and exported to deploy.sh as KX_ADMIN_IMAGE_PLATFORM. Optional: empty (default) = unset, nothing changes for existing callers. This workflow has no default value for it; the Admin publish checks that read it come in later changes."
+        required: false
+        type: string
+        default: ""
       workspace_ref:
         description: "kiorly-workspace ref to run deploy scripts from"
         required: false
@@ -96,6 +101,7 @@ jobs:
           KX_PROTECT_BOOTSTRAP: ${{ inputs.protect && inputs.protect_bootstrap && '1' || '0' }}
           KX_COMPAT_JSON: ${{ inputs.compat_json }}
           KX_COMPAT_DESCRIPTOR: ${{ inputs.compat_descriptor }}
+          KX_ADMIN_IMAGE_PLATFORM: ${{ inputs.admin_image_platform }}
         run: |
           set -euo pipefail
           if [ -n "$KX_COMPAT_JSON" ]; then printf '%s' "$KX_COMPAT_JSON" > "$RUNNER_TEMP/compat.json"; export KX_COMPAT_FILE="$RUNNER_TEMP/compat.json"; fi

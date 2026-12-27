@@ -489,6 +489,185 @@
       },
       "mode": "shadow",
       "owner": "unassigned (propose at enforce time)"
+    },
+    {
+      "id": "F-14",
+      "name": "Foreign-owner handle access (handles, aliases, bracket and computed)",
+      "rule": {
+        "kind": "foreign-handle-access",
+        "text": "A module of zone Z may not read or use a data handle bound to another zone (via typed handle parameter/property/local variable, @Inject(foreign token), handle token from .get(), const alias, destructured delegate or method alias, literal/dynamic bracket access, or bare handle escape); bare value escapes of foreign handles fail closed and unclassified module zones fail closed. No exception allowlist.",
+        "params": {}
+      },
+      "dataSource": [
+        {
+          "repo": "kiorly-workspace",
+          "path": "tools/fitness/extended-boundaries.mjs",
+          "status": "NEW"
+        },
+        {
+          "repo": "kiorly-workspace",
+          "path": "tools/fitness/boundary-r1-r6.mjs",
+          "status": "EXISTS"
+        },
+        {
+          "repo": "kiorly-provider-services",
+          "path": "scripts/handle-reads-guard.mjs",
+          "status": "EXISTS"
+        }
+      ],
+      "baseline": {
+        "value": null,
+        "reason": "shadow only: baseline counts unchanged and no allowlist inflation; measure per consumer in shadow before coordinator decides any future enforce step"
+      },
+      "negativeFixture": "fixtures/F-14",
+      "runner": {
+        "repo": "kiorly-workspace",
+        "job": "shadow only (node tools/fitness/extended-boundaries.mjs F-14 <checkout> --classification module-zones.json [--enforce] [--json])"
+      },
+      "budgetSeconds": 60,
+      "mode": "shadow",
+      "owner": "unassigned (propose at enforce time)"
+    },
+    {
+      "id": "F-15",
+      "name": "Foreign-owner handle injection and provider binding",
+      "rule": {
+        "kind": "foreign-owner-handle-injection",
+        "text": "A module of zone Z may not inject or register a foreign-owner handle token via @Inject(TOKEN) (import or const alias resolved), module provider { provide: FOREIGN_TOKEN, ... } or string token literal, or constructor parameter typed with a foreign-owner handle interface (import alias resolved). Unclassified module zones fail closed; no allowlist.",
+        "params": {
+          "handleTokens": {
+            "PLATFORM_SECRET_HANDLE": "PLATFORM"
+          }
+        }
+      },
+      "dataSource": [
+        {
+          "repo": "kiorly-workspace",
+          "path": "tools/fitness/extended-boundaries.mjs",
+          "status": "NEW"
+        },
+        {
+          "repo": "kiorly-backend-components",
+          "path": "src/service-ports/platform-model-reader.ts",
+          "status": "EXISTS"
+        }
+      ],
+      "baseline": {
+        "value": null,
+        "reason": "shadow only: null baseline by policy (mode shadow); measure real consumer trees before any enforce proposal"
+      },
+      "negativeFixture": "fixtures/F-15",
+      "runner": {
+        "repo": "kiorly-workspace",
+        "job": "shadow only (node tools/fitness/extended-boundaries.mjs F-15 <checkout> --classification module-zones.json)"
+      },
+      "budgetSeconds": 60,
+      "mode": "shadow",
+      "owner": "unassigned (propose at enforce time)"
+    },
+    {
+      "id": "F-16",
+      "name": "Undeclared scheduler or application module registration",
+      "rule": {
+        "kind": "undeclared-scheduler-or-module",
+        "text": "Cron/Interval decorators (incl. import/namespace aliases), SchedulerRegistry addCronJob/addInterval, ScheduleModule.forRoot and setInterval may appear only in declared schedulerAllowedFiles, and any file with setInterval must also contain clearInterval (even allowed files). NestFactory.create / createApplicationContext may appear only in bootstrapAllowedFiles. Required params arrays fail closed when absent; no allowlist beyond the explicit declared entrypoint file lists.",
+        "params": {
+          "schedulerAllowedFiles": [
+            "jobs/approved.ts"
+          ],
+          "bootstrapAllowedFiles": [
+            "boot/main.ts"
+          ]
+        }
+      },
+      "dataSource": [
+        {
+          "repo": "kiorly-workspace",
+          "path": "tools/fitness/extended-boundaries.mjs",
+          "status": "NEW"
+        }
+      ],
+      "baseline": {
+        "value": null,
+        "reason": "shadow only: null baseline; per-consumer entrypoint file lists (schedulerAllowedFiles, bootstrapAllowedFiles) are declared by each consumer before any enforce proposal"
+      },
+      "negativeFixture": "fixtures/F-16",
+      "runner": {
+        "repo": "kiorly-workspace",
+        "job": "shadow only (node tools/fitness/extended-boundaries.mjs F-16 <checkout> --params consumer-f16-params.json)"
+      },
+      "budgetSeconds": 60,
+      "mode": "shadow",
+      "owner": "unassigned (propose at enforce time)"
+    },
+    {
+      "id": "F-17",
+      "name": "Cross-owner and duplicate writers (prisma aliases, brackets, handles)",
+      "rule": {
+        "kind": "cross-owner-or-duplicate-writer",
+        "text": "A model write (create/createMany/createManyAndReturn/update/updateMany/upsert/delete/deleteMany) may not cross the model owner zone, occur from an unclassified module or through an unresolved dynamic model key, and a non-replicated model may not be written from more than one zone (duplicate writer). Covers prisma/tx alias roots, literal and computed bracket delegates, data handles and handle delegate aliases; spec/test files skipped; NO exception allowlist parameter (sharedOwners and replicatedOwners describe model topology only).",
+        "params": {
+          "replicatedOwners": [
+            "ALL"
+          ],
+          "sharedOwners": [
+            "ALL",
+            "SHARED"
+          ]
+        }
+      },
+      "dataSource": [
+        {
+          "repo": "kiorly-workspace",
+          "path": "tools/fitness/extended-boundaries.mjs",
+          "status": "NEW"
+        },
+        {
+          "repo": "kiorly-workspace",
+          "path": "tools/fitness/boundary-checks.mjs",
+          "status": "EXISTS"
+        }
+      ],
+      "baseline": {
+        "value": null,
+        "reason": "shadow only: complements F-11 with zero exception bypass and handle/bracket/duplicate-writer coverage; measured in shadow before any consumer proposal"
+      },
+      "negativeFixture": "fixtures/F-17",
+      "runner": {
+        "repo": "kiorly-workspace",
+        "job": "shadow only (node tools/fitness/extended-boundaries.mjs F-17 <checkout> --classification module-zones.json --ownership model-databases.json)"
+      },
+      "budgetSeconds": 60,
+      "mode": "shadow",
+      "owner": "unassigned (propose at enforce time)"
+    },
+    {
+      "id": "F-18",
+      "name": "Runtime import cycles (no allowlist)",
+      "rule": {
+        "kind": "runtime-import-cycles",
+        "text": "No static runtime module graph cycle (import ... from, bare side-effect import, export ... from / export * from, require) of size > 1 or self-import loop. Type-only import/export statements and all-type named braces and dynamic import() are excluded by design (lazy/type-only boundaries). Any allowed list in data or params is ignored — NO allowlist. Empty scan fails closed.",
+        "params": {}
+      },
+      "dataSource": [
+        {
+          "repo": "kiorly-workspace",
+          "path": "tools/fitness/extended-boundaries.mjs",
+          "status": "NEW"
+        }
+      ],
+      "baseline": {
+        "value": null,
+        "reason": "shadow only: cycles reported for measurement in shadow per consumer before any enforce proposal; allowlist never accepted"
+      },
+      "negativeFixture": "fixtures/F-18",
+      "runner": {
+        "repo": "kiorly-workspace",
+        "job": "shadow only (node tools/fitness/extended-boundaries.mjs F-18 <checkout> [--params consumer-aliases.json])"
+      },
+      "budgetSeconds": 60,
+      "mode": "shadow",
+      "owner": "unassigned (propose at enforce time)"
     }
   ]
 }
