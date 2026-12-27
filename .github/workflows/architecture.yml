@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: { path: kiorly-workspace }
       - name: check out the product repositories next to the workspace
         run: |
@@ -48,7 +48,7 @@ jobs:
             git -C kiorly-contracts tag --list 'v*' | tail -1 | grep -q . || { echo "::error::kiorly-contracts has no release tag: the compatibility gate cannot compare"; echo kiorly-contracts >> ../missing-repos.txt; }
           else echo "::warning::could not clone kiorly-contracts"; echo kiorly-contracts >> ../missing-repos.txt; fi
           if [ -s ../missing-repos.txt ]; then echo "Missing: $(paste -sd' ' ../missing-repos.txt)"; fi
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with: { node-version: 26 }
       - name: TypeScript 6 compiler API (dev-only tools/ts-api; TypeScript 7 has no JS API, rule D1 needs it)
         run: cd kiorly-workspace/tools/ts-api && npm ci --ignore-scripts --no-audit --no-fund
@@ -70,8 +70,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with: { node-version: 26 }
       - name: brand build dependencies (sharp, no scripts beyond its installer)
         run: cd _brand && npm install --no-audit --no-fund --no-package-lock

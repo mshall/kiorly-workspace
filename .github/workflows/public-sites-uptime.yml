@@ -15,5 +15,5 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10   # a hung probe must not hold one of the 20 account job slots (a tick every 15 min)
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: bash infra/tofu/envs/public-sites/monitor.sh

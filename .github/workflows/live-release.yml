@@ -112,14 +112,14 @@ jobs:
           [ -n "$WINDOW_REF" ] || { echo "::error::window_ref is required"; exit 1; }
 
       - name: Checkout product at the exact release sha
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ inputs.sha }}
           fetch-depth: 0
           path: product
 
       - name: Checkout guard bundle at the immutable workspace sha
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: mshall/kiorly-workspace
           ref: ${{ inputs.workspace_sha }}
@@ -149,7 +149,7 @@ jobs:
             --policy workspace/scripts/launch-block/guard-policy.json --evidence "$RUNNER_TEMP/live-evidence.json" --classes "$CLASSES" --resources "$RESOURCES"
 
       - name: Configure AWS (OIDC, LIVE role)
-        uses: aws-actions/configure-aws-credentials@v6
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6
         with:
           role-to-assume: ${{ secrets.AWS_LIVE_DEPLOY_ROLE_ARN }}
           aws-region: ${{ inputs.aws_region }}
