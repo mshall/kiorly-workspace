@@ -6,6 +6,8 @@
 #
 # Requires (env): DEPLOY_BUCKET, SSM_DOCUMENT, AWS_REGION, KX_REGISTRY
 # Optional: LOCK_WAIT_MINUTES (default 30), LOCK_STALE_MINUTES (default 40)
+# Optional: KX_ADMIN_IMAGE_PLATFORM (os/arch of the Admin image, e.g. linux/arm64; from the workflow input admin_image_platform). Exported to deploy.sh unchanged, empty when unset;
+#           this script has no default for it and does not interpret it.
 #
 # Cross-repo races: two product workflows must not rewrite release.env at once. This script takes an
 # S3 create-only lock under locks/gha-deploy.lock before calling deploy.sh.
@@ -176,7 +178,7 @@ done
 
 echo "releasing to kx-test: ${tags[*]-} ${hold:+(--$hold marketplace)}"
 DEPLOY_BUCKET="$DEPLOY_BUCKET" SSM_DOCUMENT="$SSM_DOCUMENT" AWS_REGION="$AWS_REGION" \
-  KX_REGISTRY="$KX_REGISTRY" \
+  KX_REGISTRY="$KX_REGISTRY" KX_ADMIN_IMAGE_PLATFORM="${KX_ADMIN_IMAGE_PLATFORM:-}" \
   bash "$here/deploy.sh" test "${tag_args[@]}"
 
 smoke() {
