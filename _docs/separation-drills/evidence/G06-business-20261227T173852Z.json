@@ -1,0 +1,17 @@
+{
+  "gate": "G06", "level": "business",
+  "gateTitle": "Marketplace down while Provider Services keep operating",
+  "environment": "AWS TEST",
+  "buildId": "df72d2aebb7cebc6ed076340c02e585627f54eae",
+  "buildAt": "2026-12-27T17:34:17.346Z",
+  "finishedAt": "2026-12-27T17:38:52Z",
+  "result": "PARTIAL", "evidenceLabel": "REAL_TEST",
+  "caveat": "W791 FYI: TEST build-id may be mislabelled (shows main tip) until Marketplace PR 607 merges.",
+  "checks": [
+    {"check": "marketplace api health while stopped", "observed": "502", "expected": "non-200 (marketplace down)"},
+    {"check": "provider specialties while marketplace down", "observed": "200", "expected": "200"},
+    {"check": "provider care-types while marketplace down", "observed": "200", "expected": "200"},
+    {"check": "restored", "observed": "health 200", "expected": "200"}
+  ],
+  "notes": "G06 business-level re-run after TEST build-id.json reported df72d2ae (builtAt 17:34:17Z). Preflight READY. kx-test-platform-api-1 stopped via SSM; api.test specialties+care-types 200; admin health/ready 502; started; health 200."
+}
