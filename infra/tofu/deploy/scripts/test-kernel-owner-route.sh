@@ -3,20 +3,20 @@
 # The REAL Caddyfile is run in front of stub upstreams on a private network (platform-api:4000, platform-provider:4020; each stub answers its own name).
 # Proves, for KX_PROVIDER_SPLIT off/on x KX_KERNEL_OWNER_ROUTE off/on:
 #   - `caddy validate` accepts the file;
-#   - the 10 kernel-owner prefixes reach platform-api, never the provider, whatever the flags (so the flag changes no destination today);
+#   - the 12 kernel-owner prefixes reach platform-api, never the provider, whatever the flags (so the flag changes no destination today);
 #   - provider paths reach the provider only when the split is on; both-zone paths follow the provider split;
-#   - a probe copy of the file (kernel block pointed at a separate stub) proves the block is gated by the flag, matches exactly the 10 prefixes
+#   - a probe copy of the file (kernel block pointed at a separate stub) proves the block is gated by the flag, matches exactly the 12 prefixes
 #     (and their sub-paths), only for the three API service ids, and sits before @platform and after @provider_split_unresolved.
 #   OLD_API=<legacy api service id> bash infra/tofu/deploy/scripts/test-kernel-owner-route.sh [path-to-Caddyfile.services.snippet]
 # The kernel block accepts only the new ids (kiorly.api, kiorly.marketing, kiorly.admin); the legacy api id is supplied by the caller in OLD_API
 # (never written in this file) and must still reach platform-api through @platform.
-# With a snippet path (kiorly-marketplace infra/kx-test-services/Caddyfile.services.snippet) the 10 prefixes are also compared with the generated list.
+# With a snippet path (kiorly-marketplace infra/kx-test-services/Caddyfile.services.snippet) the 12 prefixes are also compared with the generated list.
 set -uo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"; caddyfile="$here/../compose/Caddyfile"; snippet="${1:-}"
 OLD_API="${OLD_API:-}"; [ -n "$OLD_API" ] || { echo "usage: OLD_API=<legacy api service id> $0 [snippet]"; exit 2; }
 id="kxko$$"; net="$id-net"; work="$(mktemp -d)"; fails=0; IMG=caddy:2-alpine
 ORIGIN=synthetic-origin-secret
-PREFIXES="admin/internal/help|admin/policy|admin/qualification|admin/reference-catalogues|admin/status|admin/support|reference/v1|status|support/guest-tickets|support/policy"
+PREFIXES="admin/internal/help|admin/policy|admin/provider-adapters|admin/qualification|admin/reference-catalogues|admin/status|admin/support|reference/v1|status|support/guest-tickets|support/policy|webhooks/inbox"
 cleanup() { docker rm -f $(docker ps -aq --filter "name=^$id-") >/dev/null 2>&1; docker network rm "$net" >/dev/null 2>&1; rm -rf "$work"; }
 trap cleanup EXIT
 ok() { if [ "$2" = "$3" ]; then echo "ok   $1"; else echo "FAIL $1 (got $2, wanted $3)"; fails=$((fails+1)); fi; }
@@ -26,7 +26,7 @@ command -v docker >/dev/null && docker info >/dev/null 2>&1 || { echo "UNVERIFIE
 ok "flag defaults to off in the Caddyfile" "$(grep -c 'KX_KERNEL_OWNER_ROUTE:off' "$caddyfile")" 1
 ln_unres=$(grep -n '@provider_split_unresolved {' "$caddyfile" | head -1 | cut -d: -f1); ln_k=$(grep -n '@kernel_owner_route {' "$caddyfile" | head -1 | cut -d: -f1); ln_p=$(grep -n '^	@platform header_regexp' "$caddyfile" | head -1 | cut -d: -f1)
 ok "order: @provider_split_unresolved < @kernel_owner_route < @platform" "$([ "$ln_unres" -lt "$ln_k" ] && [ "$ln_k" -lt "$ln_p" ] && echo yes || echo no)" yes
-ok "the block lists exactly the 10 prefixes" "$(grep -c "path_regexp kernel_owner ^/api/v1/($PREFIXES)(/.\*)?\\$" "$caddyfile")" 1
+ok "the block lists exactly the 12 prefixes" "$(grep -c "path_regexp kernel_owner ^/api/v1/($PREFIXES)(/.\*)?\\$" "$caddyfile")" 1
 if [ -n "$snippet" ]; then
   # Generated-map diff check: every prefix here must appear in the generated list, in the generated order (additive subset, no hand-made entry).
   gen=$(sed -n 's#.*path_regexp kernel_owner ^/api/v1/(\(.*\))(/\.\*)?\$.*#\1#p' "$snippet" | head -1 | tr '|' '\n')
@@ -81,6 +81,8 @@ while read -r s k port; do
   ok "probe split=$s kernel=$k: the legacy api id still reaches platform-api through @platform" "$(body "http://127.0.0.1:$port/api/v1/status" "${H[@]}")" platform-api
   [ "$k" = off ] && ok "probe split=$s kernel=off: the new api id is not taken by the kernel block (flag gating)" "$([ "$(body "http://127.0.0.1:$port/api/v1/status" "${HN[@]}")" = kernel-probe ] && echo kernel-probe || echo other)" other
   ok "probe split=$s kernel=$k: /api/v1/admin/qualification/devices reaches the right upstream" "$(body "http://127.0.0.1:$port/api/v1/admin/qualification/devices" "${HH[@]}")" "$want"
+  ok "probe split=$s kernel=$k: /api/v1/admin/provider-adapters/overview reaches the right upstream" "$(body "http://127.0.0.1:$port/api/v1/admin/provider-adapters/overview" "${HH[@]}")" "$want"
+  ok "probe split=$s kernel=$k: /api/v1/webhooks/inbox/replay reaches the right upstream" "$(body "http://127.0.0.1:$port/api/v1/webhooks/inbox/replay" "${HH[@]}")" "$want"
   ok "probe split=$s kernel=$k: near-miss /api/v1/statusx is not a kernel path" "$(body "http://127.0.0.1:$port/api/v1/statusx" "${H[@]}")" platform-api
   ok "probe split=$s kernel=$k: /api/v1/admin/policyx is not a kernel path" "$(body "http://127.0.0.1:$port/api/v1/admin/policyx" "${H[@]}")" platform-api
   ok "probe split=$s kernel=$k: a prefix not at the start is not a kernel path" "$(body "http://127.0.0.1:$port/x/api/v1/status" "${H[@]}")" platform-api
