@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { checkImports, checkOwnerWrites, checkDirection, BUDGET_SECONDS } from './boundary-checks.mjs';
+import { checkForeignHandleAccess, checkForeignHandleInjection, checkUndeclaredSchedulerOrModule, checkCrossOwnerOrDuplicateWriter, checkRuntimeImportCycles } from './extended-boundaries.mjs';
 import { evaluateCase } from '../ci-baseline/check.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
@@ -76,6 +77,12 @@ export const EVALUATORS = {
   'owner-only-write': (data, params) => checkOwnerWrites(data, params),
   'dependency-direction': (data, params) => checkDirection(data, params),
   // AH-V14 mandatory CI baseline (tools/ci-baseline): F-13 evaluates a repo checkout (case.dir or the bootstrap template) against CB-01..CB-20.
+  // Extended boundaries (STEER addendum 20261226T2342Z): F-14 handle/alias foreign access, F-15 foreign handle injection, F-16 undeclared scheduler/bootstrap, F-17 cross-owner/duplicate writers, F-18 runtime cycles. No allowlist.
+  'foreign-handle-access': (data, params) => checkForeignHandleAccess(data, params),
+  'foreign-owner-handle-injection': (data, params) => checkForeignHandleInjection(data, params),
+  'undeclared-scheduler-or-module': (data, params) => checkUndeclaredSchedulerOrModule(data, params),
+  'cross-owner-or-duplicate-writer': (data, params) => checkCrossOwnerOrDuplicateWriter(data, params),
+  'runtime-import-cycles': (data, params) => checkRuntimeImportCycles(data, params),
   'ci-baseline': (data) => evaluateCase(data, ROOT),
 };
 

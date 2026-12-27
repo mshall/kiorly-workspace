@@ -1,0 +1,10 @@
+{
+  "zone": "MARKETPLACE",
+  "files": {
+    "m/typed-foreign.ts": "import { ProviderOwnedReads as POR } from '@kiorly/platform/handles';\nexport class S { constructor(private readonly h: POR) {} run() { return this.h.labOrder.findMany({}); } }\n",
+    "m/alias-bracket.ts": "const h: ProviderOwnedReads = getHandle();\nconst b = h;\nconst key = 'labOrder';\nexport const run = async () => b[key].findMany({});\n",
+    "m/destructure.ts": "const h: ProviderOwnedReads = getHandle();\nconst { labOrder: l } = h;\nexport const run = () => l.findMany({});\n",
+    "m/method-destructure.ts": "const h: ProviderOwnedReads = getHandle();\nconst { findMany } = h.labOrder;\nexport const run = (q: unknown) => findMany(q);\n",
+    "m/token-inject.ts": "export class T { constructor(@Inject(PROVIDER_OWNED_READS) private readonly h: any) {} run() { return this.h.labOrder.count({}); } }\n"
+  }
+}

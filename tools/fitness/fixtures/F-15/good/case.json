@@ -1,0 +1,9 @@
+{
+  "zone": "MARKETPLACE",
+  "files": {
+    "m/local-inject.ts": "import { MarketplaceOwnedReads } from '@kiorly/platform/handles';\nexport class A { constructor(@Inject(MARKETPLACE_OWNED_READS) private readonly h: MarketplaceOwnedReads) {} run(q: unknown) { return q; } }\n",
+    "m/local-provide.ts": "export const M = { providers: [{ provide: MARKETPLACE_OWNED_READS, useClass: LocalReads }] };\n",
+    "m/method-param-type.ts": "import { ProviderOwnedReads } from '@kiorly/platform/handles';\nexport function help(h: ProviderOwnedReads) { return typeof h; } // plain function parameter, not constructor injection\n",
+    "m/prototype-key-provide.ts": "export const M = { providers: [{ provide: 'constructor', useValue: x }, { provide: '__proto__', useValue: y }] };\n"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "classification": {
+    "modules": {
+      "m": {
+        "zone": "MARKETPLACE"
+      },
+      "p": {
+        "zone": "PROVIDER"
+      }
+    }
+  },
+  "ownership": {
+    "LabOrder": "MARKETPLACE",
+    "Invoice": "PROVIDER",
+    "SharedLedger": "SHARED",
+    "GlobalSeq": "ALL"
+  },
+  "files": {
+    "m/alias-bracket.ts": "export async function run() { const p = this.prisma; return p['invoice'].update({ where: {} }); }\n",
+    "m/handle-write.ts": "import { ProviderOwnedAccess } from '@kiorly/platform/handles';\nexport class W { constructor(private h: ProviderOwnedAccess) {} run() { return this.h.invoice.create({ data: {} }); } }\n",
+    "m/delegate-alias-write.ts": "const h: ProviderOwnedAccess = getH();\nconst { invoice } = h;\nexport const run = () => invoice.delete({ where: {} });\n",
+    "m/dynamic-model.ts": "declare const modelKey: string;\ndeclare const prisma: any;\nexport const run = () => prisma[modelKey].upsert({});\n",
+    "p/ledger-p.ts": "export const w = () => prisma.sharedLedger.create({});\n",
+    "m/ledger-m.ts": "export const w = () => prisma.sharedLedger.update({});\n"
+  }
+}
