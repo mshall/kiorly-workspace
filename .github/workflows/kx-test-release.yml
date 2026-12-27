@@ -24,6 +24,31 @@ on:
         required: false
         type: string
         default: ""
+      protect:
+        description: "Copy the running and the released images into the protected release repository and write the release manifest (W277). Needs the release repository (tofu apply by the founder); default off."
+        required: false
+        type: boolean
+        default: false
+      protect_bootstrap:
+        description: "First adoption of protect (W415, D-T): sets KX_PROTECT_BOOTSTRAP=1 so images already expired from the build repository are listed instead of fatal and a running manifest without the snapshot compat keys is adopted (the candidate is still checked). Only used when protect is true; use once, then leave off."
+        required: false
+        type: boolean
+        default: false
+      compat_json:
+        description: 'Compatibility metadata per service for the release manifest, e.g. {"platform-sites":{"appVersion":"...","dbSchema":"none","apiContract":"v1","rendererVersion":"1.4.0","snapshotSchemaMax":2}} (only used when protect is true)'
+        required: false
+        type: string
+        default: ""
+      compat_descriptor:
+        description: 'D-T compatibility gate (W311): the provider-sites packages/compat/compat.json of the release SHA, as a JSON string. With protect true the release is REFUSED before any deploy step when it would upgrade or roll the snapshot renderer/publisher unsafely, and the manifest compat values for platform-sites and platform-provider are taken from it (a disagreeing compat_json value is refused). Empty (default) = no gate, nothing changes.'
+        required: false
+        type: string
+        default: ""
+      admin_image_platform:
+        description: "Admin image platform (os/arch, e.g. linux/arm64), passed by the Marketplace release jobs from the repository variable vars.KX_ADMIN_IMAGE_PLATFORM and exported to deploy.sh as KX_ADMIN_IMAGE_PLATFORM. Optional: empty (default) = unset, nothing changes for existing callers. This workflow has no default value for it; the Admin publish checks that read it come in later changes."
+        required: false
+        type: string
+        default: ""
       workspace_ref:
         description: "kiorly-workspace ref to run deploy scripts from"
         required: false
@@ -71,8 +96,26 @@ jobs:
 
       - name: Release to kx-test host
         working-directory: workspace
+        env:
+          KX_RELEASE_PROTECT: ${{ inputs.protect && 'on' || 'off' }}
+          KX_PROTECT_BOOTSTRAP: ${{ inputs.protect && inputs.protect_bootstrap && '1' || '0' }}
+          KX_COMPAT_JSON: ${{ inputs.compat_json }}
+          KX_COMPAT_DESCRIPTOR: ${{ inputs.compat_descriptor }}
+          KX_ADMIN_IMAGE_PLATFORM: ${{ inputs.admin_image_platform }}
         run: |
           set -euo pipefail
+          if [ -n "$KX_COMPAT_JSON" ]; then printf '%s' "$KX_COMPAT_JSON" > "$RUNNER_TEMP/compat.json"; export KX_COMPAT_FILE="$RUNNER_TEMP/compat.json"; fi
+          if [ -n "$KX_COMPAT_DESCRIPTOR" ]; then
+            if [ "$KX_RELEASE_PROTECT" = on ]; then
+              printf '%s' "$KX_COMPAT_DESCRIPTOR" > "$RUNNER_TEMP/compat-descriptor.json"; export KX_COMPAT_DESCRIPTOR_FILE="$RUNNER_TEMP/compat-descriptor.json"
+              [ -f "$RUNNER_TEMP/compat.json" ] || echo '{}' > "$RUNNER_TEMP/compat.json"
+              # manifest values come from the descriptor; a compat_json value that disagrees refuses the release here, before the deploy
+              node infra/tofu/deploy/scripts/release-compat.mjs derive --descriptor "$KX_COMPAT_DESCRIPTOR_FILE" --base "$RUNNER_TEMP/compat.json" --out "$RUNNER_TEMP/compat.derived.json"
+              mv "$RUNNER_TEMP/compat.derived.json" "$RUNNER_TEMP/compat.json"; export KX_COMPAT_FILE="$RUNNER_TEMP/compat.json"
+            else
+              echo "::notice::compat_descriptor ignored: protect is false (the D-T gate runs only with protect true)"
+            fi
+          fi
           args=()
           for t in ${{ inputs.tags }}; do
             args+=(--tag "$t")

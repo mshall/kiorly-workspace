@@ -169,8 +169,18 @@ resource "aws_vpc_security_group_egress_rule" "all" {
 
 # ---------------------------------------------------------------- the host(s)
 locals {
-  host_files_gz = { for n, c in var.host_files : n => base64gzip(c) }
-  cli_install   = "curl -fsSL https://awscli.amazonaws.com/awscli-exe-linux-$(uname -m).zip -o /tmp/awscli.zip && unzip -q /tmp/awscli.zip -d /tmp && /tmp/aws/install"
+  cli_install = "curl -fsSL https://awscli.amazonaws.com/awscli-exe-linux-$(uname -m).zip -o /tmp/awscli.zip && unzip -q /tmp/awscli.zip -d /tmp && /tmp/aws/install"
+
+  # The EC2 user data limit is 16384 bytes, checked by the provider on `user_data`. The bootstrap files travel as plain text (YAML block
+  # scalars) and the WHOLE cloud-config is gzipped once and passed as user_data_base64: cloud-init unpacks a gzipped user-data document by
+  # itself, and one stream compresses the shared script text far better than per-file gzip+base64 (roughly 8.6 KB against 17.3 KB).
+  # `user_data_gz_bytes` and tests/user_data.tftest.hcl keep it under 90% of the limit.
+  user_data_rendered = [for i in range(var.host_count) : templatefile("${path.module}/../../../deploy/host/cloud-init.yaml.tftpl", {
+    provider       = "aws", env = var.env, region = var.region, deploy_bucket = var.deploy_bucket_name, backup_bucket = var.backup_bucket_name,
+    secrets_prefix = var.secrets_prefix, registry_url = var.registry_url, db_mode = var.database_mode, databases = join(" ", var.databases),
+    deploy_mode    = var.deploy_mode, jobs_host = i == 0 ? "true" : "false", files = {}, files_plain = var.host_files, provider_cli_install = local.cli_install
+  })]
+  user_data_gz = [for r in local.user_data_rendered : base64gzip(r)]
 }
 
 resource "aws_instance" "host" {
@@ -200,18 +210,14 @@ resource "aws_instance" "host" {
     # snapshot policy, which targets that tag, never ran (found in the kx-test DR drill, 4 Dec 2026; CloudTrail DeleteTags on 27 Nov).
     tags = merge(var.tags, { Name = "${var.name_prefix}-root-${count.index}" })
   }
-  user_data = templatefile("${path.module}/../../../deploy/host/cloud-init.yaml.tftpl", {
-    provider       = "aws", env = var.env, region = var.region, deploy_bucket = var.deploy_bucket_name, backup_bucket = var.backup_bucket_name,
-    secrets_prefix = var.secrets_prefix, registry_url = var.registry_url, db_mode = var.database_mode, databases = join(" ", var.databases),
-    deploy_mode    = var.deploy_mode, jobs_host = count.index == 0 ? "true" : "false", files = local.host_files_gz, provider_cli_install = local.cli_install
-  })
+  user_data_base64 = local.user_data_gz[count.index]
   tags = merge(var.tags, {
     Name  = "${var.name_prefix}-host-${count.index}"
     KxEnv = var.env
   })
 
   lifecycle {
-    ignore_changes = [ami, user_data] # a new AMI or edited bootstrap never replaces a host that holds data; see RUNBOOK (host replacement)
+    ignore_changes = [ami, user_data, user_data_base64] # a new AMI or edited bootstrap never replaces a host that holds data; see RUNBOOK (host replacement)
   }
 }
 

@@ -93,9 +93,16 @@ services:
 
   platform-provider:
     profiles: [services]
-    image: ${KX_REGISTRY}/platform:${PLATFORM_PROVIDER_TAG:-unset}
+    # W445: the Provider image is pulled from its own repository kx-test/provider (same digest as kx-test/platform:<tag>, provider-services pushes both). Rollback: set this line back to /platform and release.
+    image: ${KX_REGISTRY}/provider:${PLATFORM_PROVIDER_TAG:-unset}
     restart: unless-stopped
-    env_file: [/opt/kx/env/platform.env]
+    # AH-C2 Phase A (W536, DORMANT): an optional second env file; the later file wins, so a file that holds `DATABASE_URL=...` moves the Provider to its own database. NOTHING renders
+    # /opt/kx/env/provider-database.env (it is not a <product>.env, kx-render-env.sh never writes it): it exists only when the cutover step creates it by hand from the
+    # kiorly_provider product env, and removing it plus a release is the rollback. Absent file = byte-for-byte today's behaviour (shared database). Never required.
+    env_file:
+      - /opt/kx/env/platform.env
+      - path: /opt/kx/env/provider-database.env
+        required: false
     environment: { NODE_ENV: production, PORT: "4020", KIORLY_SERVICE_ROLE: provider, JOBS_ENABLED: "false", PRISMA_MIGRATE_ON_BOOT: "false", TRUSTED_PROXY_HOPS: "1", SEPARATION_PORT_CALLER: provider, SEPARATION_PORT_PROVIDER_DIRECTORY_SERVE: "${SEPARATION_PORT_PROVIDER_DIRECTORY_SERVE:-false}", SEPARATION_PORT_BOOKING_SERVE: "${SEPARATION_PORT_BOOKING_SERVE:-false}", SEPARATION_PORT_SERVICE_HANDLE_PROVIDER_SERVE: "${SEPARATION_PORT_SERVICE_HANDLE_PROVIDER_SERVE:-true}", SEPARATION_PORT_OWNER_READ_MARKETPLACE_REMOTE: "${SEPARATION_PORT_OWNER_READ_MARKETPLACE_REMOTE:-false}", SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_REMOTE: "${SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_REMOTE:-false}", SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_REMOTE: "${SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_REMOTE:-false}", SEPARATION_PEER_MARKETPLACE_URL: "http://platform-api:4000" }
     volumes: ["/srv/kx/vault:/data/vault"]
     # B7 (W189): no depends_on on platform-api, so the Provider can be released, restarted or rolled back alone (release/rollback matrix cases B, D, F, H) and
@@ -110,6 +117,24 @@ services:
       start_period: 90s
       retries: 3
     mem_limit: 384m
+    logging: *logging
+
+  platform-sites:
+    # Provider-site snapshot data plane (kiorly-provider-sites apps/snapshot-server). Profile `sites`: runs only when the release carries PLATFORM_SITES_TAG (host/kx-deploy.sh).
+    # No database, no Marketplace or Provider call at request time; it only reads published snapshots. The snapshot store and revocation adapters are not built yet, so a
+    # release today starts, passes /healthz and refuses every site request. Routing is OFF (Caddyfile @sites, KX_SITES_ROUTE) and PROVIDER_SITES_ENABLED stays off.
+    # sites.env is OPTIONAL: it holds PROVIDER_SITE_INGRESS_SECRETS once the founder creates the `sites` secret (host/kx-render-env.sh); without it the service refuses every request (fail closed).
+    profiles: [sites]
+    image: ${KX_REGISTRY}/platform:${PLATFORM_SITES_TAG:-unset}
+    restart: unless-stopped
+    env_file:
+      - path: /opt/kx/env/sites.env
+        required: false
+    environment: { NODE_ENV: production, PORT: "4320", KX_ENV: "${KX_ENV}" }
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
     logging: *logging
 
   otp-guard:

@@ -139,6 +139,7 @@ module "container_registry_aws" {
   env                          = var.env_id
   region                       = var.region
   images                       = var.images
+  retention_count_by_image     = var.retention_count_by_image
   github_repos                 = var.github_repos
   extra_oidc_subjects          = var.extra_oidc_subjects
   create_github_oidc_provider  = var.create_github_oidc_provider
@@ -166,6 +167,7 @@ module "secrets_aws" {
   tags              = local.all_tags
   secrets_prefix    = local.sec_pfx
   names             = local.secret_names
+  adopted_names     = var.adopted_secret_names
   edge_secret_value = random_password.origin.result
   set_edge_secret   = true
 }
@@ -263,6 +265,9 @@ module "database_aws" {
   managed_multi_az        = var.database.managed_multi_az
   managed_backup_days     = var.database.managed_backup_days
   engine_version          = var.database.engine_version
+
+  restore_reader_enabled        = var.restore_reader_enabled
+  restore_reader_principal_arns = var.restore_reader_principal_arns
 }
 module "database_huawei" {
   count                        = local.is_hw ? 1 : 0

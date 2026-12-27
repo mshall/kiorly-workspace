@@ -411,6 +411,17 @@ services:
       RM_PUBLIC_BASE_URL: "{url:kiorly.radiology}"
       RM_PASSPORT_ISSUER: "{url:kiorex.passport}"
       RM_PASSPORT_WEB_CLIENT_ID: "kiorly-radiology-web"
+  - id: kiorly.sites
+    domain: kiorly
+    label: sites-origin
+    kind: api
+    exposure: public
+    dns: public
+    repo: kiorly-provider-sites
+    core: false
+    envs: [test]
+    status: planned
+    note: "25 Dec 2026 (W268, G15 preparation, NOT applied): HTTPS origin of the provider-site edge on kx-test. The label sites-origin is already a reserved provider slug, so no provider can claim it. The origin host answers only requests that carry the origin secret; the snapshot server then verifies the signed edge host itself. Routing is off (Caddyfile KX_SITES_ROUTE) and PROVIDER_SITES_ENABLED stays off; DNS, TLS, CORS and the flag are founder gates."
   - id: kiorly.dental
     domain: kiorly
     label: dental

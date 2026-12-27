@@ -6,7 +6,6 @@
 // Rules E1/P1/M1/D1 return violation lists; `ratchet` compares them with a checked-in baseline so a NEW violation fails while old ones stay visible until fixed.
 // Run it from any repo: see README of @kiorly/engines. Needs `typescript` only for D1 (every product already has it).
 import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 
@@ -92,13 +91,15 @@ export function moduleViolations(moduleRoot: string, root: string, opts: { publi
 export interface Fingerprint { engine: string; name: string; hash: string; shape: string; tokens: number }
 const MIN_TOKENS = 40;
 const MIN_SHAPE_TOKENS = 80; // a structure-only match (identifiers erased) needs a body this big to count as a copy, so short generic helpers do not collide
-const TS_API_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "tools", "ts-api"); // dev-only TypeScript 6 compiler API (TypeScript 7 has no JS API)
+// Resolved from the working directory, not import.meta: this file is also compiled to CommonJS by kiorex-engines/build.mjs (@kiorly/engines), where import.meta is a compile error (TS1343).
+// The tests run with platform/ as the working directory and the engines build with kiorex-engines/, both siblings of tools/; a run from the repository root is covered by the second candidate.
+const TS_API_DIRS = [resolve(process.cwd(), "..", "tools", "ts-api"), resolve(process.cwd(), "tools", "ts-api")]; // dev-only TypeScript 6 compiler API (TypeScript 7 has no JS API)
 function loadTs(from: string[]): any { // the JS compiler API: tools/ts-api first, then the products; a typescript without ScriptTarget (TypeScript 7) is skipped, never used
   const seen: string[] = [];
-  for (const base of [TS_API_DIR, ...from]) {
+  for (const base of [...TS_API_DIRS, ...from]) {
     try { const m = createRequire(join(base, "noop.js"))("typescript"); if (m?.ScriptTarget && m.transpileModule) return m; seen.push(`${base} (typescript ${m?.version ?? "?"} has no JS compiler API)`); } catch { /* try next */ }
   }
-  throw new Error(`a TypeScript with the JS compiler API (6.x) was not found from: ${[TS_API_DIR, ...from].join(", ")}${seen.length ? `; skipped: ${seen.join("; ")}` : ""}. Run: cd tools/ts-api && npm ci --ignore-scripts (rule D1 needs it)`);
+  throw new Error(`a TypeScript with the JS compiler API (6.x) was not found from: ${[...TS_API_DIRS, ...from].join(", ")}${seen.length ? `; skipped: ${seen.join("; ")}` : ""}. Run: cd tools/ts-api && npm ci --ignore-scripts (rule D1 needs it)`);
 }
 function hashText(s: string): string { return `${s.length.toString(36)}-${[...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7).toString(36)}-${[...s].reduce((h, c) => (Math.imul(h, 131) + c.charCodeAt(0)) >>> 0, 11).toString(36)}`; }
 /** Every function-like body of a source file, type-erased: exact token hash (names kept) and shape hash (identifiers erased). Bodies under MIN_TOKENS tokens are ignored. */

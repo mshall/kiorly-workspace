@@ -1,14 +1,5 @@
-# Security tools (pentest 2026-11)
+# Moved to access-controlled documentation
 
-Exploration scripts used during the penetration test (run with `npx tsx security-tools/<file>.ts` from `e2e/`, Node 26 on PATH). They are read-mostly and
-are meant for the **isolated sec stack** (`scripts/sec-stack.sh up --prod`, ports 4300-4303, throw-away `sec_*` databases), never the shared dev stack:
+The tooling that lived in this folder is no longer kept in the public tree (founder decisions D-AI and D-V, 25 Dec 2026). Authorised agents find it at the same relative path under `workspace-snapshot/` in the private repository `mshall/kiorly-workspace-private` (same GitHub login as the other private Kiorly repositories).
 
-| Script | What it does |
-|---|---|
-| `matrix-kiorex.ts` | role x endpoint matrix from the Kiorly OpenAPI document: anonymous / patient / ops status per operation (flags unexpected 2xx and 5xx) |
-| `matrix-clinic.ts <out.txt>` | same for Kiorly Clinic with five staff roles plus a second tenant, and a cross-tenant GET-by-id sweep |
-| `idor-kiorex.ts`, `idor-write.ts` | harvest ids owned by patient A, replay them as patient B / anonymous on every GET and every single-id write |
-| `jwt.ts`, `oidc.ts`, `hmac.ts` | token forgery matrix, Passport authorization-endpoint abuse (PKCE, redirect_uri, code and refresh reuse), marketplace HMAC replay / skew |
-| `races.ts`, `money.ts`, `money2.ts` | parallel holds / confirms / cancels, deposit capture and refund races, partial-refund math |
-
-The asserted, repeatable subset lives in `test/30-security.e2e.ts` (`npm run test:security`).
+The public git history is unchanged and is preserved as evidence. Do not copy the content back into a public repository.

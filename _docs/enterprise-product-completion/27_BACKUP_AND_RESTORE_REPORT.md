@@ -29,7 +29,7 @@ PASS: SC-08 dry-run — runbook, report template, and script present (region=eu-
 ## Intended rehearsal steps (operator)
 
 1. `./scripts/backup-restore-drill.sh --mode aws` (requires AWS creds + approval).
-2. On restore instance: `npx prisma migrate deploy` (apps/api) against restore `DATABASE_URL`.
+2. On restore instance: `npx prisma@7 migrate deploy` (apps/api) against restore `DATABASE_URL`.
 3. Smoke: `curl …/api/v1/health/ready` → `database: ok` (synthetic login optional).
 4. Record RPO/RTO in [`Docs/SC08_BACKUP_RESTORE_DRILL_REPORT.md`](../../../kiorly-clinics-management/Docs/SC08_BACKUP_RESTORE_DRILL_REPORT.md) drill log table.
 5. Tear down restore instance.

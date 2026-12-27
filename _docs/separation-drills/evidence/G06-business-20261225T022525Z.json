@@ -1,0 +1,17 @@
+{
+  "gate": "G06", "level": "business",
+  "gateTitle": "Marketplace down while Provider Services keep operating",
+  "environment": "AWS TEST",
+  "buildId": "0297ff444d55cedaec0b0c8456609898384c1254",
+  "buildAt": "2026-12-25T02:20:54.273Z",
+  "finishedAt": "2026-12-25T02:25:25Z",
+  "result": "PARTIAL", "evidenceLabel": "REAL_TEST",
+  "checks": [
+    {"check": "marketplace api health while stopped", "observed": "502", "expected": "non-200 (marketplace down)"},
+    {"check": "provider specialties (routed via api.test) while marketplace down", "observed": "200", "expected": "200"},
+    {"check": "provider care-types (routed via api.test) while marketplace down", "observed": "200", "expected": "200"},
+    {"check": "restored", "observed": "api health 200", "expected": "200"}
+  ],
+  "notExercised": ["provider sites (robots 403 FEATURE_DISABLED, flag off)", "CLINIC_LINK booking", "widget", "onboarding flow", "provider log 0 requests to marketplace", "attribution outbox queueing"],
+  "notes": "G06 business-level re-run after TEST build 0297ff44 (builtAt 02:20:54Z). First attempt overlapped the redeploy (containers recreated; docker start said Failed / container missing) so it was discarded and repeated after health returned 200. Second attempt clean: kx-test-platform-api-1 stopped via SSM; api.test specialties+care-types 200; admin.test health/ready 502; started; health 200."
+}

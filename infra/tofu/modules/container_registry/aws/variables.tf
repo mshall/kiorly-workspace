@@ -13,6 +13,15 @@ variable "retention_count" {
   type    = number
   default = 15
 }
+variable "retention_count_by_image" {
+  type        = map(number)
+  default     = {}
+  description = "Per-repository override of retention_count (key = an entry of images). Default {} = every repository keeps the newest retention_count images, exactly as before."
+  validation {
+    condition     = alltrue([for k, v in var.retention_count_by_image : contains(var.images, k) && v >= 1])
+    error_message = "retention_count_by_image keys must be names listed in images and values must be >= 1."
+  }
+}
 variable "kms_key_id" {
   type    = string
   default = null

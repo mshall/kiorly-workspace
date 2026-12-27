@@ -21,4 +21,7 @@ t "dental on prod is still refused" 65 "registry.local/kx" prod --tag dental-api
 t "radiology api tag without its web tag is refused" 65 "registry.local/kx" test --tag radiology-api=t
 t "dental api tag without its web tag is refused" 65 "registry.local/kx" test --tag dental-api=t
 t "dental outside test is allowed now (production mode) but still needs its registry service" 65 "registry.local/kx" pilot --tag dental-api=t --tag dental-web=t
+t "provider-sites image tag is accepted on test" 0 "registry.local/kx" test --tag platform-sites=t
+t "provider-sites image tag on pilot is refused (TEST only)" 65 "registry.local/kx" pilot --tag platform-sites=t
+t "provider-sites image tag on prod is refused (TEST only)" 65 "registry.local/kx" prod --tag platform-sites=t
 exit $fails

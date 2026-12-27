@@ -3,17 +3,9 @@
 // to a test that exists; it is NOT a pass result. Output: evidence/test-index.json
 import { readFileSync, readdirSync, statSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
-import { REPOS, WORKSPACE, SNAP, skipDir, SRC_EXT, isTestFile } from "./lib/repos.mjs";
+import { REPOS, WORKSPACE, SNAP, skipDir, SRC_EXT, isTestFile, walkSource } from "./lib/repos.mjs";
 
-function* walk(dir) {
-  for (const name of readdirSync(dir)) {
-    if (skipDir(name)) continue;
-    const p = join(dir, name);
-    let st; try { st = statSync(p); } catch { continue; }
-    if (st.isDirectory()) yield* walk(p);
-    else if (SRC_EXT.test(name) && !name.endsWith(".d.ts") && st.size < 800_000) yield p;
-  }
-}
+const walk = (dir) => walkSource(dir, 800_000);
 const lineOf = (t, i) => { let n = 1; for (let k = 0; k < i; k++) if (t.charCodeAt(k) === 10) n++; return n; };
 const roots = [...REPOS.map((r) => ({ id: r.id, path: r.path }))];
 const wsRoot = SNAP ? join(SNAP, "workspace-root") : WORKSPACE;

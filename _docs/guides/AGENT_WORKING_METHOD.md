@@ -10,14 +10,14 @@ Read `_docs/LLM_HANDOFF.md` first. This page is the method one session used end 
 - Find what exists before building: `grep` the code and the registries (`platform/traceability/*.json`). Example: nurse care plans already existed (`nurse/care-plan.service.ts`); the new visit plans were built on them, not beside them.
 
 ## 2. Dependencies and generated code in a worktree
-- **Clinic** (`clinics-management`): Prisma generates into `node_modules/.prisma` (the default output). Never run `prisma generate` through a symlink to another checkout's `node_modules`; it changes the client for every session. Run `npm ci --ignore-scripts` in the worktree, then `npm run build -w packages/field-visit`, then `DATABASE_URL=postgres://x:x@127.0.0.1:1/x npx prisma generate` in `apps/api`.
+- **Clinic** (`clinics-management`): Prisma generates into `node_modules/.prisma` (the default output). Never run `prisma generate` through a symlink to another checkout's `node_modules`; it changes the client for every session. Run `npm ci --ignore-scripts` in the worktree, then `npm run build -w packages/field-visit`, then `DATABASE_URL=postgres://x:x@127.0.0.1:1/x npx prisma@7 generate` in `apps/api`.
 - **kiorex-platform**: Prisma output is in-tree (`apps/api/src/prisma/generated`), but the main checkout's `node_modules` can be too old for `origin/main` (missing `@kiorly/pay-contract/psp-vendors`). Run `npm ci` in the worktree.
 - **kiorly-radiology**: from a worktree the browser tests cannot find axe-core by their relative paths; set `AXE_CORE_PATH=<kiorex-platform>/node_modules/axe-core/axe.min.js`. Use `KX_REQUIRE_BROWSER=1 KX_REQUIRE_ORTHANC=1` so missing tooling is a failure, not a silent skip (18 real failures were hidden by skips once).
 - **kiorex-contracts**: `test/*.ts-E` files are tracked (old sed backups). Never delete them with a glob; `sed -i ''` on macOS creates no backup, so none are needed.
 
 ## 3. Databases and ports
 - Never use the shared Postgres on 5433, and never ports 3000, 5173 or 5175. Use a private Postgres (this session used `127.0.0.1:55731`) with one database per task.
-- Clinic integration tests: create the DB, `npx prisma migrate deploy`, `npm run db:seed`, then `DATABASE_URL=... NODE_ENV=test node --import tsx --test --test-concurrency=1 <files>`. The tenant-isolation sweep runs only with `CI=true` and a `JWT_SECRET`.
+- Clinic integration tests: create the DB, `npx prisma@7 migrate deploy`, `npm run db:seed`, then `DATABASE_URL=... NODE_ENV=test node --import tsx --test --test-concurrency=1 <files>`. The tenant-isolation sweep runs only with `CI=true` and a `JWT_SECRET`.
 - kiorex-platform integration tests default to a database on 5433: always set `TEST_DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:<private port>/<db>?schema=public`. `npm run test:contract` uses an old jest flag; run `npx jest --selectProjects integration --runInBand --testPathPatterns 'contract|flag-off|openapi'`.
 - Radiology and Dental: `RM_TEST_ADMIN_URL` and `KD_TEST_ADMIN_URL` must point at the private Postgres (their default is 5433).
 

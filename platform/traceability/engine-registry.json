@@ -5,68 +5,68 @@
   "commits": {
    "kiorly-clinic": {
     "sha": "99b52e85",
-    "ref": "HEAD",
+    "ref": "origin/main",
     "localHead": "99b52e85"
    },
    "kiorex-platform": {
     "sha": "ce00d363",
-    "ref": "HEAD",
+    "ref": "origin/main",
     "localHead": "ce00d363"
    },
    "kiorly-pharmacy": {
     "sha": "74c0b4b6",
-    "ref": "HEAD",
+    "ref": "origin/main",
     "localHead": "74c0b4b6"
    },
    "kiorly-lab": {
     "sha": "7fc8e368",
-    "ref": "HEAD",
+    "ref": "origin/main",
     "localHead": "7fc8e368"
    },
    "kiorly-radiology": {
     "sha": "36657981",
-    "ref": "HEAD",
+    "ref": "origin/main",
     "localHead": "36657981"
    },
    "kiorly-dental": {
     "sha": "339f3f27",
-    "ref": "HEAD",
+    "ref": "origin/main",
     "localHead": "339f3f27"
    },
    "kiorex-account": {
     "sha": "f61a1db8",
-    "ref": "HEAD",
+    "ref": "origin/main",
     "localHead": "f61a1db8"
    },
    "kiorex-erx-core": {
     "sha": "ec914967",
-    "ref": "HEAD",
+    "ref": "origin/main",
     "localHead": "ec914967"
    },
    "kiorex-patient-identity": {
     "sha": "58615f27",
-    "ref": "HEAD",
+    "ref": "origin/main",
     "localHead": "58615f27"
    },
    "kiorex-pay-contract": {
     "sha": "050dca2c",
-    "ref": "HEAD",
+    "ref": "origin/main",
     "localHead": "050dca2c"
    },
    "kiorly-staff-app": {
     "sha": "4e35fae7",
-    "ref": "HEAD",
+    "ref": "origin/main",
     "localHead": "4e35fae7"
    },
    "kiorex-contracts": {
-    "sha": "23d9d5dd",
-    "ref": "HEAD",
-    "localHead": "23d9d5dd"
+    "sha": "65a8d1e0",
+    "ref": "origin/main",
+    "localHead": "65a8d1e0"
    },
    "workspace-root": {
     "sha": "8026a8eb",
     "ref": "origin/main",
-    "localHead": "7fb185a5"
+    "localHead": "8026a8eb"
    }
   },
   "labels": [
@@ -180,7 +180,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "subject.deleted",
@@ -191,7 +191,7 @@
    "eventsEmitsEvidence": [
     {
      "event": "subject.deleted",
-     "emission": "EMITTED_VIA_CONSTANT_OR_MAPPER"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "session.revoked",
@@ -199,11 +199,11 @@
     },
     {
      "event": "guardian.link.changed",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "account.merged",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     }
    ],
    "eventNote": null,
@@ -298,7 +298,7 @@
      "policy"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -370,7 +370,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -463,7 +463,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "membership.changed",
@@ -472,11 +472,11 @@
    "eventsEmitsEvidence": [
     {
      "event": "membership.changed",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "MarketOnboardingStateChanged",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     }
    ],
    "eventNote": null,
@@ -567,7 +567,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -652,7 +652,7 @@
      "flag-gate"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "flag.changed"
@@ -660,7 +660,7 @@
    "eventsEmitsEvidence": [
     {
      "event": "flag.changed",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     }
    ],
    "eventNote": null,
@@ -759,7 +759,7 @@
      "config-store"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -840,7 +840,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -936,7 +936,7 @@
      "provider-kyc"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "ProviderApplicationStatusChanged",
@@ -950,15 +950,15 @@
    "eventsEmitsEvidence": [
     {
      "event": "ProviderApplicationStatusChanged",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "ProviderCredentialStatusChanged",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "ProviderActivationChanged",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "PROVIDER_PROFILE_UPDATED",
@@ -1067,7 +1067,7 @@
      "provider-nid"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "PatientRegistrationStarted",
@@ -1125,7 +1125,7 @@
     },
     {
      "event": "HealthPassportRedeemed",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     }
    ],
    "eventNote": null,
@@ -1214,7 +1214,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "PatientProfileUpdated",
@@ -1310,7 +1310,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "AssessmentScored",
@@ -1443,7 +1443,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "VerticalVisitOutcome",
@@ -1630,7 +1630,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -1729,7 +1729,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "LabOrderPlaced",
@@ -1866,7 +1866,7 @@
      "provider-esign"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "PrescriptionIssued",
@@ -2176,7 +2176,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "LabResultReleased",
@@ -2202,11 +2202,11 @@
     },
     {
      "event": "LabResultDeliveryHeld",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "LabResultDeliveryResolved",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "LabReportCorrected",
@@ -2323,7 +2323,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "ReferralIssued",
@@ -2445,7 +2445,7 @@
      "consent"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "FormSubmitted",
@@ -2463,7 +2463,7 @@
     },
     {
      "event": "PatientConsentUpdated",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "PatientConsentGranted",
@@ -2475,7 +2475,7 @@
     },
     {
      "event": "CommunicationOptOutRecorded",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "RadiologyReportShared",
@@ -2560,7 +2560,7 @@
      "terminology"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -2645,7 +2645,7 @@
      "pathway"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "CARE_PLAN_SUGGESTED",
@@ -2772,7 +2772,7 @@
      "safety-rules"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "SAFETY_ALERT_RAISED",
@@ -2909,7 +2909,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -2991,7 +2991,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -3085,7 +3085,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "OrderReady",
@@ -3195,7 +3195,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "SerialDispensed"
@@ -3274,7 +3274,7 @@
      "maker-checker"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -3373,7 +3373,7 @@
      "provider-maps"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "OrderOutForDelivery",
@@ -3488,7 +3488,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "LabInvoiceIssued",
@@ -3588,25 +3588,140 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "RefundDestinationChosen",
     "PaymentIntentStatusChanged",
-    "PaymentRefundStatusChanged"
+    "PaymentRefundStatusChanged",
+    "pay.recovery.refund_after_payout_requested.v1",
+    "pay.recovery.refund_after_payout_approved.v1",
+    "pay.recovery.refund_after_payout_executed.v1",
+    "pay.recovery.planned.v1",
+    "pay.recovery.executed.v1",
+    "pay.recovery.failed.v1",
+    "pay.recovery.closed.v1",
+    "pay.balance.negative_opened.v1",
+    "pay.balance.negative_closed.v1",
+    "pay.reserve.created.v1",
+    "pay.reserve.released.v1",
+    "pay.hold.requested.v1",
+    "pay.hold.activated.v1",
+    "pay.hold.review_due.v1",
+    "pay.hold.extended.v1",
+    "pay.hold.partially_released.v1",
+    "pay.hold.released.v1",
+    "pay.hold.legally_restricted.v1",
+    "pay.hold.resolved.v1",
+    "pay.appeal.submitted.v1",
+    "pay.appeal.decided.v1",
+    "pay.policy.version_state_changed.v1",
+    "pay.gate.inactive_blocked.v1"
    ],
    "eventsEmitsEvidence": [
     {
      "event": "RefundDestinationChosen",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "PaymentIntentStatusChanged",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "PaymentRefundStatusChanged",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
+    },
+    {
+     "event": "pay.recovery.refund_after_payout_requested.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "pay.recovery.refund_after_payout_approved.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "pay.recovery.refund_after_payout_executed.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "pay.recovery.planned.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "pay.recovery.executed.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "pay.recovery.failed.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "pay.recovery.closed.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "pay.balance.negative_opened.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "pay.balance.negative_closed.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "pay.reserve.created.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "pay.reserve.released.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "pay.hold.requested.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "pay.hold.activated.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "pay.hold.review_due.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "pay.hold.extended.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "pay.hold.partially_released.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "pay.hold.released.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "pay.hold.legally_restricted.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "pay.hold.resolved.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "pay.appeal.submitted.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "pay.appeal.decided.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "pay.policy.version_state_changed.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "pay.gate.inactive_blocked.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
     }
    ],
    "eventNote": null,
@@ -3689,14 +3804,22 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "LabPaymentRecorded",
     "ProviderCreditGranted",
     "ProviderCreditConsumed",
     "ProviderCreditExpired",
-    "DentalPaymentRecorded"
+    "DentalPaymentRecorded",
+    "accounting.period.state_changed.v1",
+    "accounting.period.close_requested.v1",
+    "accounting.period.close_approved.v1",
+    "accounting.period.reopen_requested.v1",
+    "accounting.period.reopen_approved.v1",
+    "accounting.adjustment.posted.v1",
+    "accounting.period.readiness_evaluated.v1",
+    "accounting.guard.decision_audited.v1"
    ],
    "eventsEmitsEvidence": [
     {
@@ -3718,6 +3841,38 @@
     {
      "event": "DentalPaymentRecorded",
      "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "accounting.period.state_changed.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "accounting.period.close_requested.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "accounting.period.close_approved.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "accounting.period.reopen_requested.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "accounting.period.reopen_approved.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "accounting.adjustment.posted.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "accounting.period.readiness_evaluated.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "accounting.guard.decision_audited.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
     }
    ],
    "eventNote": null,
@@ -3800,11 +3955,18 @@
      "provider-bank"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
-   "eventsOwned": [],
-   "eventsEmitsEvidence": [],
-   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "eventsOwned": [
+    "pay.reconciliation.exception_raised.v1"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "pay.reconciliation.exception_raised.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    }
+   ],
+   "eventNote": null,
    "intendedFlows": [
     "payment"
    ],
@@ -3896,7 +4058,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -3990,7 +4152,7 @@
      "provider-insurance"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "InsuranceClaimStateChanged"
@@ -4075,7 +4237,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "COMMISSION_CHARGE_CREATED",
@@ -4205,7 +4367,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "PrescriptionPharmacyChosen"
@@ -4213,7 +4375,7 @@
    "eventsEmitsEvidence": [
     {
      "event": "PrescriptionPharmacyChosen",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     }
    ],
    "eventNote": null,
@@ -4287,20 +4449,30 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "SeoQualityGateFailed",
-    "SeoVitalBudgetBreached"
+    "SeoVitalBudgetBreached",
+    "growth.slug.upserted.v1",
+    "growth.slug.removed.v1"
    ],
    "eventsEmitsEvidence": [
     {
      "event": "SeoQualityGateFailed",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "SeoVitalBudgetBreached",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
+    },
+    {
+     "event": "growth.slug.upserted.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "growth.slug.removed.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
     }
    ],
    "eventNote": null,
@@ -4408,7 +4580,7 @@
      "provider-otp"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "CommunicationRequested",
@@ -4424,15 +4596,15 @@
     },
     {
      "event": "CommunicationDelivered",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "CommunicationRead",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "CommunicationFailed",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "MedicationReminderScheduled",
@@ -4525,7 +4697,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "telehealth.session.created",
@@ -4553,7 +4725,7 @@
     },
     {
      "event": "AssistantConversationEscalated",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     }
    ],
    "eventNote": null,
@@ -4641,7 +4813,7 @@
      "engagement"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "AttributionAssigned",
@@ -4690,11 +4862,11 @@
    "eventsEmitsEvidence": [
     {
      "event": "AttributionAssigned",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "PatientAcquisitionRecorded",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "ReferralLinkCreated",
@@ -4706,71 +4878,71 @@
     },
     {
      "event": "CampaignCreated",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "CampaignStatusChanged",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "CampaignBudgetThresholdReached",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "CampaignApprovalDecided",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "ReferralCodeIssued",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "ReferralRelationshipCreated",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "ReferralQualified",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "ReferralRejected",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "RewardIssued",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "RewardRedeemed",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "RewardReversed",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "RewardExpired",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "RewardHeld",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "LifecycleDecisionRecorded",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "ProductAcquisitionFact",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "RewardRestored",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "GoodwillGranted",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "PROVIDER_PROMOTION_UPDATED",
@@ -4778,7 +4950,7 @@
     },
     {
      "event": "PromotionReviewDecided",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "SponsoredDiscountReserved",
@@ -4798,11 +4970,11 @@
     },
     {
      "event": "CorporateAccountCreated",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "CorporateCodeRedeemed",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "CorporateLeadReferred",
@@ -4810,51 +4982,51 @@
     },
     {
      "event": "ExperimentStarted",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "ExperimentStopped",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "ExperimentConcluded",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "ExperimentSrmDetected",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "ExperimentShipRequested",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "FraudCaseOpened",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "FraudCaseResolved",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "GrowthJourneyPublished",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "GrowthJourneyKilled",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "LoyaltyPointsAccrued",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "LoyaltyPointsConverted",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "PartnershipCodeRedeemed",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     }
    ],
    "eventNote": null,
@@ -4936,7 +5108,7 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "ProviderRatingUpdated",
@@ -4946,7 +5118,7 @@
    "eventsEmitsEvidence": [
     {
      "event": "ProviderRatingUpdated",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "REVIEW_INVITATION_ELIGIBLE",
@@ -5038,7 +5210,7 @@
      "ai-orchestration"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "AssistantBudgetBreakerTripped",
@@ -5048,15 +5220,15 @@
    "eventsEmitsEvidence": [
     {
      "event": "AssistantBudgetBreakerTripped",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "GrowthRecommendationProposed",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     },
     {
      "event": "GrowthRecommendationDecided",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     }
    ],
    "eventNote": null,
@@ -5108,7 +5280,7 @@
      "rag"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -5195,7 +5367,7 @@
      "maker-checker"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -5311,7 +5483,7 @@
      "providers"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
     "IntegrationRunFailed"
@@ -5319,7 +5491,7 @@
    "eventsEmitsEvidence": [
     {
      "event": "IntegrationRunFailed",
-     "emission": "EMITTED_DIRECT_SITE"
+     "emission": "OTHER_REPO_ONLY_UNVERIFIED_ROLE"
     }
    ],
    "eventNote": null,
@@ -5411,7 +5583,7 @@
      "inbox-runner"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -5503,15 +5675,25 @@
      "provider-malware"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [
-    "ImagingStudyReceived"
+    "ImagingStudyReceived",
+    "WalletPassStateChanged",
+    "WalletPassRevoked"
    ],
    "eventsEmitsEvidence": [
     {
      "event": "ImagingStudyReceived",
      "emission": "EMITTED_DIRECT_SITE"
+    },
+    {
+     "event": "WalletPassStateChanged",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    },
+    {
+     "event": "WalletPassRevoked",
+     "emission": "NO_EMISSION_SITE_FOUND"
     }
    ],
    "eventNote": null,
@@ -5607,7 +5789,7 @@
      "provider-audit"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],
@@ -5703,11 +5885,18 @@
    "sharedModules": {
     "names": [],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
-   "eventsOwned": [],
-   "eventsEmitsEvidence": [],
-   "eventNote": "No registered domain event is mapped to this engine: synchronous API / local contracts (master prompt section 6)",
+   "eventsOwned": [
+    "analytics.event.recorded.v1"
+   ],
+   "eventsEmitsEvidence": [
+    {
+     "event": "analytics.event.recorded.v1",
+     "emission": "NO_EMISSION_SITE_FOUND"
+    }
+   ],
+   "eventNote": null,
    "intendedFlows": [],
    "evidence": {
     "inventoryNote": "Per-product.",
@@ -5797,7 +5986,7 @@
      "request-stats"
     ],
     "package": "@kiorex/engines",
-    "sourceVersion": "0.27.0"
+    "sourceVersion": "1.1.0"
    },
    "eventsOwned": [],
    "eventsEmitsEvidence": [],

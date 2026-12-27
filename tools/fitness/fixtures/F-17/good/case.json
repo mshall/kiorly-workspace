@@ -1,0 +1,22 @@
+{
+  "classification": {
+    "modules": {
+      "m": {
+        "zone": "MARKETPLACE"
+      },
+      "p": {
+        "zone": "PROVIDER"
+      }
+    }
+  },
+  "ownership": {
+    "LabOrder": "MARKETPLACE",
+    "Invoice": "PROVIDER",
+    "AuditTrail": "ALL"
+  },
+  "files": {
+    "m/own.ts": "import { MarketplaceOwnedAccess } from '@kiorly/platform/handles';\nexport class A { constructor(private prisma: any, private h: MarketplaceOwnedAccess) {} run() { this.prisma.labOrder.create({}); this.prisma.auditTrail.create({}); return this.h.labOrder.upsert({}); } }\n",
+    "p/own.ts": "declare const prisma: any;\nexport const run = () => prisma.invoice.update({});\n",
+    "m/spec.spec.ts": "declare const prisma: any;\nexport const w = () => prisma.invoice.delete({}); // spec files excluded\n"
+  }
+}

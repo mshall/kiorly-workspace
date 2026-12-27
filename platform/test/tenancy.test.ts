@@ -30,8 +30,12 @@ const GLOBAL: Record<string, string[]> = {
     "MhMappingTemplate", "MhConnectorPackage", "MhAuditEvent"],
   pharmacy: ["Tenant", "PassportRevocation", "LogoutTokenSeen", "SubstitutionGroup", "FlagSnapshotCache", "ProviderWebhookEvent", "HandoffCode", "RateLimitBucket", "PlanPrice", "DemoMarker", "ReferenceCatalogueState", "ReferenceDrug",
     // e-Rx dispensing entitlement ledger (WP5, 12 Dec 2026): ONE record per prescription shared by every pharmacy on Kiorly Pharmacy (a per-tenant copy would let two pharmacies dispense the same quantity). Reservation and journal rows carry the acting pharmacy tenantId; all access goes through the entitlement service only.
-    "DispensingEntitlement", "DispensingEntitlementLine", "EntitlementReservation", "EntitlementJournal"],
-  lab: ["Tenant", "PasswordResetToken", "PassportRevocation", "LogoutTokenSeen", "FlagSnapshotCache", "ProviderWebhookEvent", "HandoffCode", "RateLimitBucket", "PlanPrice", "DemoMarker", "ReferenceCatalogueState", "ReferenceLabTest"],
+    "DispensingEntitlement", "DispensingEntitlementLine", "EntitlementReservation", "EntitlementJournal",
+    // Accounting period engine (U7, 25 Dec 2026): per-country policy registry (countryCode, parameter, value, validation status). Platform reference data, no tenant or patient data; reviewed global. The period models themselves carry orgId.
+    "CountryAccountingPolicy"],
+  lab: ["Tenant", "PasswordResetToken", "PassportRevocation", "LogoutTokenSeen", "FlagSnapshotCache", "ProviderWebhookEvent", "HandoffCode", "RateLimitBucket", "PlanPrice", "DemoMarker", "ReferenceCatalogueState", "ReferenceLabTest",
+    // Accounting period engine (U7, 25 Dec 2026): per-country policy registry; platform reference data, no tenant or patient data; reviewed global.
+    "CountryAccountingPolicy"],
 };
 function parse(src: string) {
   const models = new Map<string, { tenant: boolean; rels: string[] }>();

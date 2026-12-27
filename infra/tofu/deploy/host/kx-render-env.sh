@@ -18,6 +18,13 @@ for product in $KX_PRODUCTS; do
   fi
   mv "$f" "$OUT/$product.env"
 done
+# Provider-site snapshot data plane (compose service platform-sites): no database, so it is not a KX_PRODUCTS entry. Its env file holds only what the optional `sites` secret bag
+# carries (PROVIDER_SITE_INGRESS_SECRETS). No bag, no file: the service starts with no ingress secret and refuses every request (fail closed). Created by the founder, never by an agent.
+if kx_secret_exists sites 2>/dev/null; then
+  f="$OUT/sites.env.new"; : > "$f"
+  jq -r 'to_entries[] | select(.value|type=="string") | "\(.key)=\(.value)"' <<<"$(kx_secret_get sites 2>/dev/null || echo '{}')" >> "$f"
+  mv "$f" "$OUT/sites.env"
+fi
 # Edge gate for Caddy: reject any request that did not come through our CDN.
 printf 'KX_ORIGIN_SECRET=%s\n' "$(kx_secret_get edge | jq -r .origin_secret)" > "$OUT/edge.env"
 printf 'POSTGRES_PASSWORD=%s\n' "$(jq -r .superuser_password <<<"$pg")" > "$OUT/postgres.env"

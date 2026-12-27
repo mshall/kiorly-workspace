@@ -34,12 +34,13 @@ export const EVENT_OWNERS = {
   E26: ["SerialDispensed"],
   E28: ["OrderOutForDelivery", "HOME_VISIT_ASSIGNED", "HOME_VISIT_EN_ROUTE", "HOME_VISIT_ABORTED_UNSAFE"],
   E29: ["LabInvoiceIssued", "RadiologyChargeCaptured", "DentalInvoiceIssued"],
-  E30: ["RefundDestinationChosen", "PaymentIntentStatusChanged", "PaymentRefundStatusChanged"], // Kiorly Pay product callbacks (contracts 1.46+, WS1/WS2)
-  E31: ["LabPaymentRecorded", "ProviderCreditGranted", "ProviderCreditConsumed", "ProviderCreditExpired", "DentalPaymentRecorded"],
+  E30: ["RefundDestinationChosen", "PaymentIntentStatusChanged", "PaymentRefundStatusChanged", "pay.recovery.refund_after_payout_requested.v1", "pay.recovery.refund_after_payout_approved.v1", "pay.recovery.refund_after_payout_executed.v1", "pay.recovery.planned.v1", "pay.recovery.executed.v1", "pay.recovery.failed.v1", "pay.recovery.closed.v1", "pay.balance.negative_opened.v1", "pay.balance.negative_closed.v1", "pay.reserve.created.v1", "pay.reserve.released.v1", "pay.hold.requested.v1", "pay.hold.activated.v1", "pay.hold.review_due.v1", "pay.hold.extended.v1", "pay.hold.partially_released.v1", "pay.hold.released.v1", "pay.hold.legally_restricted.v1", "pay.hold.resolved.v1", "pay.appeal.submitted.v1", "pay.appeal.decided.v1", "pay.policy.version_state_changed.v1", "pay.gate.inactive_blocked.v1"], // Kiorly Pay product callbacks (contracts 1.46+, WS1/WS2); contracts 2.27.0 (Kiorly Pay refund recovery and payout holds, W516 regeneration): recovery, negative balance, reserve, hold, appeal, policy-version and inactive-gate events belong to the Kiorly Pay engine (mapping to verify)
+  E32: ["pay.reconciliation.exception_raised.v1"], // contracts 2.27.0 (W516 regeneration): reconciliation exceptions belong to Reconciliation and Settlement (mapping to verify)
+  E31: ["LabPaymentRecorded", "ProviderCreditGranted", "ProviderCreditConsumed", "ProviderCreditExpired", "DentalPaymentRecorded", "accounting.period.state_changed.v1", "accounting.period.close_requested.v1", "accounting.period.close_approved.v1", "accounting.period.reopen_requested.v1", "accounting.period.reopen_approved.v1", "accounting.adjustment.posted.v1", "accounting.period.readiness_evaluated.v1", "accounting.guard.decision_audited.v1"],  // contracts 2.24.0 (accounting period engine, D-FIN-PERIOD-CLOSE-1, W504 regeneration): period lifecycle, dated adjustments and guard audit belong to the Financial Ledger
   E34: ["InsuranceClaimStateChanged"],
   E35: ["COMMISSION_CHARGE_CREATED", "COMMISSION_CHARGE_REVERSED", "COMMISSION_CHARGE_STATUS_CHANGED", "CommissionAdjusted"],
   E36: ["PrescriptionPharmacyChosen"],
-  E37: ["SeoQualityGateFailed", "SeoVitalBudgetBreached"],
+  E37: ["SeoQualityGateFailed", "SeoVitalBudgetBreached", "growth.slug.upserted.v1", "growth.slug.removed.v1"],
   // ADR-101 single communication layer (contracts 1.28.0): the Kiorex MessagingHub is the only sender; Delivered/Failed realise the master prompt E38 candidates NotificationDelivered/NotificationFailed.
   E38: ["CommunicationRequested", "CommunicationDelivered", "CommunicationRead", "CommunicationFailed", "MedicationReminderScheduled"],
   E39: ["telehealth.session.created", "telehealth.session.started", "telehealth.session.ended", "telehealth.session.missed", "AssistantConversationEscalated"],
@@ -47,7 +48,8 @@ export const EVENT_OWNERS = {
   E41: ["ProviderRatingUpdated", "REVIEW_INVITATION_ELIGIBLE", "REVIEW_REPLY_POSTED"],
   E42: ["AssistantBudgetBreakerTripped", "GrowthRecommendationProposed", "GrowthRecommendationDecided"],
   E45: ["IntegrationRunFailed"],
-  E47: ["ImagingStudyReceived"],
+  E47: ["ImagingStudyReceived", "WalletPassStateChanged", "WalletPassRevoked"], // contracts 2.23.0 (KUXF-WALLET-SIGN-1, W504 regeneration): wallet pass lifecycle is an issued-document lifecycle; no dedicated wallet engine exists in E01..E50, owner to confirm (mapping to verify)
+  E49: ["analytics.event.recorded.v1"], // contracts 2.3.0 (analytics.event.v1, provider handle-reads wave 3): the Marketplace owns the analytics event rows; the Provider emits this event instead of writing the table
   // 1.26.0 (G-P1-03): Radiology and Dental domain events added to E12, E13, E15, E16, E17, E18, E19, E21, E22, E29, E31 and E47 above (mapping to verify, like the rest).
 };
 

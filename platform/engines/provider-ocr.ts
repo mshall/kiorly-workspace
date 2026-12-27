@@ -14,7 +14,7 @@ export interface AnalyseInput extends Idem {
   /** The malware scan verdict from the object-store upload policy; anything but CLEAN is refused. */ scanVerdict: "CLEAN" | "INFECTED" | "UNKNOWN" | "ERROR";
 }
 export interface ExtractedField { name: string; value: string; confidence: number }
-export interface Provenance { source: "FIXTURE" | "VENDOR"; adapterId: string; model?: string; analysedAt: string; inputSha256: string; realProviderVerified: false }
+export interface Provenance { source: "FIXTURE" | "VENDOR" | "LOCAL"; adapterId: string; model?: string; analysedAt: string; inputSha256: string; realProviderVerified: false }
 export type Route = "MANUAL_REVIEW" | "ASK_PROVIDER_REPLACE" | "HUMAN_CONFIRM";
 export interface DocumentAnalysis {
   classification: { kind: string; confidence: number; matchesDeclared: boolean };

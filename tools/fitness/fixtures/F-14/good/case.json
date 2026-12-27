@@ -1,0 +1,8 @@
+{
+  "zone": "MARKETPLACE",
+  "files": {
+    "m/local-typed.ts": "import type { ProviderOwnedReads } from 'x';\nimport { MarketplaceOwnedReads } from 'x';\nexport class S { constructor(private readonly h: MarketplaceOwnedReads) {} run() { const b = this.h; const { labOrder } = b; return labOrder.findMany({}); } }",
+    "m/local-token.ts": "export class T { constructor(@Inject(MARKETPLACE_OWNED_READS) private readonly h: any) {} run() { return this.h.labOrder.count({}); } }",
+    "m/not-a-handle.ts": "export class R { constructor(private readonly repo: OrderRepository) {} run() { return this.repo.findMany({}); } }\nconst doc = { note: 'ProviderOwnedReads in a plain string is not a handle' };\nexport const x = doc;\n"
+  }
+}

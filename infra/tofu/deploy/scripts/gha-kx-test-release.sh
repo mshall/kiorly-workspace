@@ -6,6 +6,8 @@
 #
 # Requires (env): DEPLOY_BUCKET, SSM_DOCUMENT, AWS_REGION, KX_REGISTRY
 # Optional: LOCK_WAIT_MINUTES (default 30), LOCK_STALE_MINUTES (default 40)
+# Optional: KX_ADMIN_IMAGE_PLATFORM (os/arch of the Admin image, e.g. linux/arm64; from the workflow input admin_image_platform). Exported to deploy.sh unchanged, empty when unset;
+#           this script has no default for it and does not interpret it.
 #
 # Cross-repo races: two product workflows must not rewrite release.env at once. This script takes an
 # S3 create-only lock under locks/gha-deploy.lock before calling deploy.sh.
@@ -159,6 +161,15 @@ EOF
 }
 preflight_host_disk
 
+# Image protection (W277, opt-in: KX_RELEASE_PROTECT=on, default off). Before the deploy the running release is copied into the protected release repository, so the
+# image a rollback needs can no longer be expired by the build-repository lifecycle rule; after the smoke the manifest is written and the deployed-/rollback- tags move.
+# Needs the release repository (tofu: container_registry protected.tf) and ecr:* on it for this role; see docs/IMAGE_RETENTION_ROLLBACK.md. Fails closed when enabled.
+if [ "${KX_RELEASE_PROTECT:-off}" = on ] && [ "${#tags[@]}" -gt 0 ]; then
+  echo "protecting the running release images"
+  # D-T gate (W311): the products of this release, so the compatibility gate knows which snapshot service changes; unset descriptor = gate off
+  KX_DEPLOY_SERVICES="$(for t in "${tags[@]}"; do printf '%s\n' "${t%%=*}"; done | paste -sd, -)" bash "$here/kx-release-protect.sh" pre
+fi
+
 tag_args=()
 for t in ${tags[@]+"${tags[@]}"}; do
   tag_args+=(--tag "$t")
@@ -167,7 +178,7 @@ done
 
 echo "releasing to kx-test: ${tags[*]-} ${hold:+(--$hold marketplace)}"
 DEPLOY_BUCKET="$DEPLOY_BUCKET" SSM_DOCUMENT="$SSM_DOCUMENT" AWS_REGION="$AWS_REGION" \
-  KX_REGISTRY="$KX_REGISTRY" \
+  KX_REGISTRY="$KX_REGISTRY" KX_ADMIN_IMAGE_PLATFORM="${KX_ADMIN_IMAGE_PLATFORM:-}" \
   bash "$here/deploy.sh" test "${tag_args[@]}"
 
 smoke() {
@@ -216,4 +227,31 @@ if printf '%s\n' "$applied_env" | grep -qx 'KX_MARKETPLACE_SCALE=0'; then
   echo "clamd smoke: SKIPPED (UNVERIFIED): Marketplace is held (S0), platform-jobs does not run. Run it after --unhold."
 else
   clamd_smoke
+fi
+
+# Provider Applicant Portal scanner smoke (W367): when this release carries the Provider (platform-provider=<tag>), run the real applicant scanner inside the Provider container against
+# the shared clamd (clean synthetic buffer must scan clean, EICAR must be rejected). No auth, nothing stored. Independent of the S0 Marketplace hold (the Provider runs during a hold).
+# An image without the applicant scanner (a rollback to an older tag) prints SKIPPED (UNVERIFIED) and passes; any other result fails the release step (fail closed).
+provider_scan_smoke() {
+  local instance_id cid status out b64 host_cmd
+  instance_id="$(aws ec2 describe-instances --region "$AWS_REGION" \
+    --filters "Name=tag:KxEnv,Values=test" "Name=instance-state-name,Values=running" \
+    --query 'Reservations[0].Instances[0].InstanceId' --output text 2>/dev/null || true)"
+  if [ -z "$instance_id" ] || [ "$instance_id" = "None" ]; then echo "::error::provider scan smoke: kx-test instance not found" >&2; return 1; fi
+  b64="$(base64 < "$here/kx-provider-scan-smoke.mjs" | tr -d '\n')"
+  host_cmd="c=\$(docker ps -q --filter label=com.docker.compose.service=platform-provider --filter status=running | head -n1); [ -n \"\$c\" ] || { echo 'no running platform-provider container'; exit 1; }; echo ${b64} | base64 -d | docker exec -i -e KX_PROVIDER_SCAN_SMOKE=1 \"\$c\" node --input-type=module - 180"
+  cid="$(aws ssm send-command --region "$AWS_REGION" --instance-ids "$instance_id" --document-name AWS-RunShellScript \
+    --comment "kx-test provider scanner smoke" --parameters "$(jq -n --arg c "$host_cmd" '{commands:[$c]}')" --query Command.CommandId --output text)"
+  aws ssm wait command-executed --region "$AWS_REGION" --command-id "$cid" --instance-id "$instance_id" || true
+  status="$(aws ssm get-command-invocation --region "$AWS_REGION" --command-id "$cid" --instance-id "$instance_id" --query Status --output text)"
+  out="$(aws ssm get-command-invocation --region "$AWS_REGION" --command-id "$cid" --instance-id "$instance_id" --query StandardOutputContent --output text)"
+  printf 'provider scanner smoke: %s\n' "$out"
+  if [ "$status" != "Success" ]; then echo "::error::kx-test provider scanner smoke failed (status=$status)" >&2; return 1; fi
+}
+provider_in_release=0
+for t in ${tags[@]+"${tags[@]}"}; do case "${t%%=*}" in platform-provider) provider_in_release=1 ;; esac; done
+if [ "$provider_in_release" = 1 ]; then provider_scan_smoke; fi
+
+if [ "${KX_RELEASE_PROTECT:-off}" = on ] && [ "${#tags[@]}" -gt 0 ]; then
+  echo "protecting the released images and writing the release manifest"; KX_DEPLOY_SERVICES="$(for t in "${tags[@]}"; do printf '%s\n' "${t%%=*}"; done | paste -sd, -)" bash "$here/kx-release-protect.sh" post
 fi

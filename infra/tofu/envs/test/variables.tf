@@ -60,9 +60,20 @@ variable "images" {
   description = "Container image names to create repositories for (built from each product repo's Dockerfile)."
 }
 
+variable "retention_count_by_image" {
+  type        = map(number)
+  default     = {}
+  description = "Per-repository override of the registry retention count, see modules/container_registry/aws."
+}
+
 variable "databases" {
   type        = list(string)
   description = "One database (and one secret bag) per product: platform, passport, pharmacy, lab."
+}
+variable "adopted_secret_names" {
+  type        = list(string)
+  default     = []
+  description = "Secret bags that already exist (created outside OpenTofu) and are adopted by import.tf. See modules/secrets/aws."
 }
 
 variable "enable_custom_domains" {
@@ -203,4 +214,15 @@ variable "extra_ci_site_buckets" {
   type        = list(string)
   default     = []
   description = "Site buckets outside this stack that the CI role may still sync to (for example the retired site buckets until the deploy workflow stops using them, and the Kiorly marketplace bucket)."
+}
+
+variable "restore_reader_enabled" {
+  type        = bool
+  default     = false
+  description = "Create the optional read-only backup restore role (D-AF design, TEST only; default false = nothing is created)."
+}
+variable "restore_reader_principal_arns" {
+  type        = list(string)
+  default     = []
+  description = "The ONE principal allowed to assume the restore role (empty by default; pass at plan time, never committed)."
 }

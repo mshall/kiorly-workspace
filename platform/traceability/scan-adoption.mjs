@@ -4,7 +4,7 @@
 // Static only: a path match shows code exists there, never that it works, is enabled or is deployed.
 import { readFileSync, readdirSync, statSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, relative } from "node:path";
-import { REPOS, WORKSPACE, SNAPSHOT_MANIFEST, skipDir, SRC_EXT, isTestFile } from "./lib/repos.mjs";
+import { REPOS, WORKSPACE, SNAPSHOT_MANIFEST, skipDir, SRC_EXT, isTestFile, walkSource } from "./lib/repos.mjs";
 import { ENGINES } from "./curated/engine-defs.mjs";
 import { ENGINE_MODULES, KVF_MODULES, PACKAGE_ENGINES, CONTENT_SIGNATURES, WORKSPACE_MANIFESTS, ROLE_SIGNATURES } from "./curated/adoption-sources.mjs";
 const roleDuplicates = {}; // product -> [{role, file, why}]
@@ -43,15 +43,7 @@ const prove = (eng, prod, rel, via) => { const c = ((proven[eng] ??= {})[prod] ?
 const importRe = /import\s+(type\s+)?([^;]*?)\s+from\s+["']([^"']+)["']|(?:import|require)\(\s*["']([^"']+)["']\s*\)/g;
 const namesOf = (clause) => { const out = []; const b = clause.match(/\{([^}]*)\}/); if (b) for (const x of b[1].split(",")) { const n = x.trim().replace(/^type\s+/, "").split(/\s+as\s+/)[0].trim(); if (n) out.push(n); } return out; };
 
-function* walk(dir) {
-  for (const name of readdirSync(dir)) {
-    if (skipDir(name)) continue;
-    const p = join(dir, name);
-    let st; try { st = statSync(p); } catch { continue; }
-    if (st.isDirectory()) yield* walk(p);
-    else if (SRC_EXT.test(name) && !name.endsWith(".d.ts") && st.size < 600_000) yield p;
-  }
-}
+const walk = (dir) => walkSource(dir, 600_000);
 /** product of a (repo, rel) pair; N is the Nurse slice of Clinic */
 function productsOf(repo, rel) {
   if (repo === "kiorly-clinic") return /(nurse|home-visits?|field-visit|care-plan|lab-sample)/i.test(rel) ? ["C", "N"] : ["C"];

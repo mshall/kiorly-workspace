@@ -1,0 +1,7 @@
+{
+  "files": {
+    "jobs/approved.ts": "const t = setInterval(() => {}, 1000);\nexport function stop() { clearInterval(t); }\n",
+    "boot/main.ts": "import { NestFactory } from '@nestjs/core';\nexport const bootstrap = () => NestFactory.create(AppModule);\n",
+    "m/plain.ts": "export const txt = 'setInterval(() => {}) @Cron'; // @Cron and ScheduleModule.forRoot() in a comment or string are not AST code\nexport const ok = clearInterval;\n"
+  }
+}

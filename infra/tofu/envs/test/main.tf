@@ -24,7 +24,9 @@ module "stack" {
   tags                        = var.tags
   services                    = var.services
   images                      = var.images
+  retention_count_by_image    = var.retention_count_by_image
   databases                   = var.databases
+  adopted_secret_names        = var.adopted_secret_names
   enable_custom_domains       = var.enable_custom_domains
   create_dns_zones            = var.create_dns_zones
   compute                     = var.compute
@@ -41,4 +43,7 @@ module "stack" {
   clinic_distribution_id      = local.on_aws ? var.clinic_distribution_id : ""
   admin_alias_redirect        = var.admin_alias_redirect
   api_host_aliases            = var.api_host_aliases
+
+  restore_reader_enabled        = var.restore_reader_enabled
+  restore_reader_principal_arns = var.restore_reader_principal_arns
 }

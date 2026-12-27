@@ -1,0 +1,212 @@
+# Reusable routine-LIVE release (ONE workflow for every product; no per-product copies). Founder directive 25 Dec 2026, GAOP section 13.
+#
+# INERT until a product registers a `live:<product>` target in the Clinic guard policy (launch-gates/guard-policy.json, synced to scripts/launch-block/).
+# With no registered target the guard step refuses and nothing after it runs. There is NO push, schedule or workflow_run trigger: a human or the
+# coordinator dispatches it inside a coordinator window, with the exact SHA. It never reads or sets G20 or founder approval; public activation, MFA-gated
+# and LAUNCH_LOCKED flags, flag activation, public registry publish, destructive operations and the AH-C2 cutover are refused by the guard.
+#
+# Order: checkout -> evidence (read only, no credentials) -> guard PREFLIGHT -> credentials -> restore point (snapshot + restore check) -> guard PREDEPLOY
+#        -> deploy (progressive canary then full where the target registers it) -> smoke -> automatic rollback + smoke on a failed deploy or smoke.
+#
+# Product contract: scripts in the CALLER repo at the release sha, paths limited to scripts/live/*.sh (no inline commands). See Clinic
+# _docs/launch-gates/LIVE_RELEASE_CLASS.md. Caller example (in a product repo, workflow_dispatch only):
+#   jobs:
+#     live:
+#       uses: mshall/kiorly-workspace/.github/workflows/live-release.yml@<workspace sha>
+#       with: { target: "live:<product>", sha: "<40 hex>", base_sha: "<currently deployed LIVE sha>", previous_artifact: "<id>", window_ref: "<coordinator message>", ... }
+#       secrets: { AWS_LIVE_DEPLOY_ROLE_ARN: ${{ secrets.AWS_LIVE_DEPLOY_ROLE_ARN }} }
+
+name: live release
+
+on:
+  workflow_dispatch:
+    inputs:
+      target: { description: "LIVE guard target, e.g. live:<product> (must be registered in the guard policy)", required: true, type: string }
+      sha: { description: "Exact 40-hex release commit (must be on main and green)", required: true, type: string }
+      base_sha: { description: "40-hex commit currently deployed on LIVE (additive-migration baseline)", required: true, type: string }
+      previous_artifact: { description: "Identifier of the previous LIVE artifact to roll back to (image tag or digest)", required: true, type: string }
+      test_run_id: { description: "Run id of the registered TEST deploy workflow for this exact sha", required: true, type: string }
+      test_environment: { description: "kx-test or staging", required: false, type: string, default: kx-test }
+      window_ref: { description: "Coordinator window message reference for this release", required: true, type: string }
+      workspace_sha: { description: "40-hex kiorly-workspace commit that supplies the guard bundle and this workflow's scripts (immutable)", required: true, type: string }
+      resources: { description: "Space-separated LIVE resource names touched (checked against the target's explicit allow regex)", required: true, type: string }
+      rollout: { description: "all-at-once or progressive (mandatory progressive where the target registers it)", required: false, type: string, default: all-at-once }
+      classes: { description: "Comma-separated declared change classes (blocked classes are refused)", required: false, type: string, default: "" }
+      flag_value_changes: { description: "Flag keys whose VALUE changes in this release; must be empty (routine LIVE never changes a flag value)", required: false, type: string, default: "" }
+      snapshot_script: { required: false, type: string, default: scripts/live/snapshot.sh }
+      deploy_script: { required: false, type: string, default: scripts/live/deploy.sh }
+      smoke_script: { required: false, type: string, default: scripts/live/smoke.sh }
+      rollback_script: { required: false, type: string, default: scripts/live/rollback.sh }
+      aws_region: { required: false, type: string, default: eu-central-1 }
+  workflow_call:
+    inputs:
+      target: { description: "LIVE guard target, e.g. live:<product> (must be registered in the guard policy)", required: true, type: string }
+      sha: { description: "Exact 40-hex release commit (must be on main and green)", required: true, type: string }
+      base_sha: { description: "40-hex commit currently deployed on LIVE (additive-migration baseline)", required: true, type: string }
+      previous_artifact: { description: "Identifier of the previous LIVE artifact to roll back to (image tag or digest)", required: true, type: string }
+      test_run_id: { description: "Run id of the registered TEST deploy workflow for this exact sha", required: true, type: string }
+      test_environment: { description: "kx-test or staging", required: false, type: string, default: kx-test }
+      window_ref: { description: "Coordinator window message reference for this release", required: true, type: string }
+      workspace_sha: { description: "40-hex kiorly-workspace commit that supplies the guard bundle and this workflow's scripts (immutable)", required: true, type: string }
+      resources: { description: "Space-separated LIVE resource names touched (checked against the target's explicit allow regex)", required: true, type: string }
+      rollout: { description: "all-at-once or progressive (mandatory progressive where the target registers it)", required: false, type: string, default: all-at-once }
+      classes: { description: "Comma-separated declared change classes (blocked classes are refused)", required: false, type: string, default: "" }
+      flag_value_changes: { description: "Flag keys whose VALUE changes in this release; must be empty (routine LIVE never changes a flag value)", required: false, type: string, default: "" }
+      snapshot_script: { required: false, type: string, default: scripts/live/snapshot.sh }
+      deploy_script: { required: false, type: string, default: scripts/live/deploy.sh }
+      smoke_script: { required: false, type: string, default: scripts/live/smoke.sh }
+      rollback_script: { required: false, type: string, default: scripts/live/rollback.sh }
+      aws_region: { required: false, type: string, default: eu-central-1 }
+    secrets:
+      AWS_LIVE_DEPLOY_ROLE_ARN:
+        required: true
+
+permissions:
+  id-token: write
+  contents: read
+  actions: read
+  checks: read
+
+concurrency:
+  # One release per target at a time; queue, never cancel (cancelling mid-deploy can leave a stack half-updated).
+  group: live-release-${{ inputs.target }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: live release
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      TARGET: ${{ inputs.target }}
+      SHA: ${{ inputs.sha }}
+      BASE_SHA: ${{ inputs.base_sha }}
+      PREVIOUS_ARTIFACT: ${{ inputs.previous_artifact }}
+      TEST_RUN_ID: ${{ inputs.test_run_id }}
+      TEST_ENV: ${{ inputs.test_environment }}
+      WINDOW_REF: ${{ inputs.window_ref }}
+      WORKSPACE_SHA: ${{ inputs.workspace_sha }}
+      RESOURCES: ${{ inputs.resources }}
+      ROLLOUT: ${{ inputs.rollout }}
+      CLASSES: ${{ inputs.classes }}
+      FLAG_CHANGES: ${{ inputs.flag_value_changes }}
+      SNAPSHOT_SCRIPT: ${{ inputs.snapshot_script }}
+      DEPLOY_SCRIPT: ${{ inputs.deploy_script }}
+      SMOKE_SCRIPT: ${{ inputs.smoke_script }}
+      ROLLBACK_SCRIPT: ${{ inputs.rollback_script }}
+      REPO_NAME: ${{ github.event.repository.name }}
+      GH_TOKEN: ${{ github.token }}
+      AWS_REGION: ${{ inputs.aws_region }}
+    steps:
+      - name: Validate inputs (shape only; the guard decides)
+        run: |
+          set -euo pipefail
+          hex40='^[0-9a-f]{40}$'
+          for v in SHA BASE_SHA WORKSPACE_SHA; do [[ "${!v}" =~ $hex40 ]] || { echo "::error::$v must be a full 40-hex commit id"; exit 1; }; done
+          [[ "$TARGET" =~ ^live:[a-z0-9][a-z0-9-]*$ ]] || { echo "::error::target must be live:<product>"; exit 1; }
+          [[ "$TEST_RUN_ID" =~ ^[0-9]+$ ]] || { echo "::error::test_run_id must be numeric"; exit 1; }
+          [[ "$ROLLOUT" =~ ^(all-at-once|progressive)$ ]] || { echo "::error::rollout must be all-at-once or progressive"; exit 1; }
+          [[ "$TEST_ENV" =~ ^(kx-test|staging)$ ]] || { echo "::error::test_environment must be kx-test or staging"; exit 1; }
+          for v in SNAPSHOT_SCRIPT DEPLOY_SCRIPT SMOKE_SCRIPT ROLLBACK_SCRIPT; do [[ "${!v}" =~ ^scripts/live/[A-Za-z0-9._-]+\.sh$ ]] || { echo "::error::$v must be scripts/live/<name>.sh"; exit 1; }; done
+          [[ "$PREVIOUS_ARTIFACT" =~ ^[A-Za-z0-9._:@/-]+$ ]] || { echo "::error::previous_artifact has unexpected characters"; exit 1; }
+          [ -n "$WINDOW_REF" ] || { echo "::error::window_ref is required"; exit 1; }
+
+      - name: Checkout product at the exact release sha
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.sha }}
+          fetch-depth: 0
+          path: product
+
+      - name: Checkout guard bundle at the immutable workspace sha
+        uses: actions/checkout@v7
+        with:
+          repository: mshall/kiorly-workspace
+          ref: ${{ inputs.workspace_sha }}
+          path: workspace
+
+      - name: Release sha must be an ancestor of main (merged exact head)
+        working-directory: product
+        run: |
+          set -euo pipefail
+          git fetch --quiet origin main
+          [ "$(git rev-parse HEAD)" = "$SHA" ] || { echo "::error::checkout is not the requested sha"; exit 1; }
+          git merge-base --is-ancestor "$SHA" origin/main || { echo "::error::sha is not on main"; exit 1; }
+          git merge-base --is-ancestor "$BASE_SHA" "$SHA" || { echo "::error::base_sha (deployed LIVE) is not an ancestor of the release sha"; exit 1; }
+
+      - name: Collect evidence (read only, no cloud credentials)
+        run: |
+          set -euo pipefail
+          node workspace/scripts/launch-block/live-evidence.mjs collect \
+            --target "$TARGET" --repo "$REPO_NAME" --sha "$SHA" --base-sha "$BASE_SHA" --window-ref "$WINDOW_REF" \
+            --test-run-id "$TEST_RUN_ID" --test-environment "$TEST_ENV" --previous-artifact "$PREVIOUS_ARTIFACT" \
+            --rollout "$ROLLOUT" --classes "$CLASSES" --flag-changes "$FLAG_CHANGES" --rollback-automatic true \
+            --git-dir product --policy workspace/scripts/launch-block/guard-policy.json --out "$RUNNER_TEMP/live-evidence.json"
+
+      - name: Launch block, routine-LIVE class, PREFLIGHT (fail closed)
+        run: |
+          node workspace/scripts/launch-block/launch-guard.mjs --target "$TARGET" --repo "$REPO_NAME" --sha "$SHA" --phase preflight \
+            --policy workspace/scripts/launch-block/guard-policy.json --evidence "$RUNNER_TEMP/live-evidence.json" --classes "$CLASSES" --resources "$RESOURCES"
+
+      - name: Configure AWS (OIDC, LIVE role)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_LIVE_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ inputs.aws_region }}
+
+      - name: Restore point (snapshot plus restore check), immediately before the deploy
+        id: snapshot
+        working-directory: product
+        run: |
+          set -euo pipefail
+          test -f "$SNAPSHOT_SCRIPT" || { echo "::error::$SNAPSHOT_SCRIPT missing: no restore point, no deploy"; exit 1; }
+          LIVE_OUT="$RUNNER_TEMP/restore-point.json" bash "$SNAPSHOT_SCRIPT"
+          test -s "$RUNNER_TEMP/restore-point.json" || { echo "::error::snapshot script wrote no restore-point.json"; exit 1; }
+          node ../workspace/scripts/launch-block/live-evidence.mjs attach-restore-point --evidence "$RUNNER_TEMP/live-evidence.json" --restore-point "$RUNNER_TEMP/restore-point.json"
+
+      - name: Launch block, routine-LIVE class, PREDEPLOY (restore point fresh and checked)
+        run: |
+          node workspace/scripts/launch-block/launch-guard.mjs --target "$TARGET" --repo "$REPO_NAME" --sha "$SHA" --phase predeploy \
+            --policy workspace/scripts/launch-block/guard-policy.json --evidence "$RUNNER_TEMP/live-evidence.json" --classes "$CLASSES" --resources "$RESOURCES"
+
+      - name: Deploy (canary first when the release is progressive)
+        id: deploy
+        working-directory: product
+        run: |
+          set -euo pipefail
+          test -f "$DEPLOY_SCRIPT" && test -f "$SMOKE_SCRIPT" || { echo "::error::deploy or smoke script missing"; exit 1; }
+          if [ "$ROLLOUT" = progressive ]; then
+            LIVE_ROLLOUT=canary LIVE_SHA="$SHA" bash "$DEPLOY_SCRIPT"
+            LIVE_PHASE=canary bash "$SMOKE_SCRIPT"
+            LIVE_ROLLOUT=full LIVE_SHA="$SHA" bash "$DEPLOY_SCRIPT"
+          else
+            LIVE_ROLLOUT=full LIVE_SHA="$SHA" bash "$DEPLOY_SCRIPT"
+          fi
+
+      - name: Health check and smoke after the deploy (synthetic data only)
+        id: smoke
+        working-directory: product
+        run: LIVE_PHASE=post-deploy bash "$SMOKE_SCRIPT"
+
+      - name: Automatic rollback (previous artifact, no data rewrite) and smoke
+        id: rollback
+        if: failure() && (steps.deploy.outcome == 'failure' || steps.smoke.outcome == 'failure')
+        working-directory: product
+        run: |
+          set -euo pipefail
+          echo "::error::deploy or smoke failed; rolling back to $PREVIOUS_ARTIFACT"
+          test -f "$ROLLBACK_SCRIPT" || { echo "::error::$ROLLBACK_SCRIPT missing: MANUAL rollback needed (see the registered rollback document)"; exit 1; }
+          LIVE_PREVIOUS_ARTIFACT="$PREVIOUS_ARTIFACT" bash "$ROLLBACK_SCRIPT"
+          LIVE_PHASE=post-rollback bash "$SMOKE_SCRIPT"
+          echo "rollback applied and smoke passed; this run stays RED because the release failed"
+
+      - name: Deployment record (four statuses are reported by the coordinator, never merged)
+        if: always()
+        run: |
+          {
+            echo "### live release record"
+            echo "- target: \`$TARGET\`  repo: \`$REPO_NAME\`  sha: \`$SHA\`  base: \`$BASE_SHA\`"
+            echo "- window: \`$WINDOW_REF\`  TEST evidence run: \`$TEST_RUN_ID\` ($TEST_ENV)  run id: \`${{ github.run_id }}\`"
+            echo "- snapshot: ${{ steps.snapshot.outcome }}  deploy: ${{ steps.deploy.outcome }}  smoke: ${{ steps.smoke.outcome }}  rollback: ${{ steps.rollback.outcome }}"
+            echo "- label: DEPLOYED only if deploy and smoke are success and rollback is skipped; activation status is separate (flags unchanged by this workflow)"
+          } >> "$GITHUB_STEP_SUMMARY"

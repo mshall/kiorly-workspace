@@ -1,0 +1,33 @@
+# Structure self-test for the reusable routine-LIVE release workflow. Runs only when it changes. Standard runner, no secrets, no cloud.
+name: live-release-selftest
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/live-release.yml"
+      - ".github/workflows/live-release-selftest.yml"
+      - "tools/live-release/**"
+      - "scripts/launch-block/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-release-selftest-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 26 }
+      - name: workflow structure
+        run: node --test tools/live-release/*.test.mjs
+      - name: guard bundle carries the routine-LIVE class and the evidence builder
+        run: |
+          set -euo pipefail
+          test -f scripts/launch-block/live-evidence.mjs
+          node -e "const p=require('./scripts/launch-block/guard-policy.json'); if(p.policyVersion<2||!p.liveRules||!p.liveTargets) process.exit(1)"

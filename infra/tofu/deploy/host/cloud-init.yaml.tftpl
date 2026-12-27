@@ -24,6 +24,12 @@ write_files:
     encoding: gzip+base64
     content: ${b64}
 %{ endfor ~}
+%{ for name, c in files_plain ~}
+  - path: /usr/local/lib/kx/${name}
+    permissions: "${endswith(name, ".sh") ? "0755" : "0644"}"
+    content: |
+      ${indent(6, trimsuffix(c, "\n"))}
+%{ endfor ~}
 runcmd:
   - [bash, -c, "set -e; install -d -m 0755 /opt/kx/releases /usr/local/lib/kx"]
   - [bash, -c, "set -e; install -m 0755 -d /etc/apt/keyrings; curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc; echo \"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo $VERSION_CODENAME) stable\" > /etc/apt/sources.list.d/docker.list; apt-get update -y; apt-get install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin"]

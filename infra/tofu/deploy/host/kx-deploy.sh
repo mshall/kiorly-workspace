@@ -34,6 +34,8 @@ for p in radiology dental; do
 done
 # Post-#465: platform-api IS the marketplace service (KIORLY_SERVICE_ROLE=marketplace); profile `services` only adds the independent provider service when the release carries its image tag.
 grep -q '^PLATFORM_PROVIDER_TAG=.' release.env && profiles="${profiles:+$profiles,}services"
+# Provider-site snapshot data plane: profile `sites` only when the release carries its image tag (the route stays off until KX_SITES_ROUTE=on, Caddyfile @sites).
+grep -q '^PLATFORM_SITES_TAG=.' release.env && profiles="${profiles:+$profiles,}sites"
 export COMPOSE_PROFILES="$profiles"
 docker compose --env-file release.env pull
 if [ "$KX_DB_MODE" = "host" ]; then

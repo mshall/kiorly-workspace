@@ -30,3 +30,8 @@ variable "set_edge_secret" {
   default     = false
   description = "Write edge_secret_value into the edge secret (a plain flag, so count never depends on the value)."
 }
+variable "adopted_names" {
+  type        = list(string)
+  default     = []
+  description = "Names (subset of names) whose container already exists and was created outside OpenTofu: managed as aws_secretsmanager_secret.adopted (import first, destroy protected, metadata and values not managed). Default [] = unchanged."
+}

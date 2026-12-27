@@ -6,6 +6,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateRegistry, EVALUATORS } from './lib.mjs';
 
+// Extended F-14..F-18 unit and CLI suite also runs here so ci-library-selftest's explicit `node --test` list executes it without editing a workflow.
+import './extended-boundaries.test.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const real = JSON.parse(fs.readFileSync(path.join(here, 'registry.json'), 'utf8'));
 
@@ -21,9 +23,9 @@ function sandbox(mutate) {
 }
 const errs = (mutate) => validateRegistry(sandbox(mutate).file);
 
-test('committed registry is valid and holds F-01..F-13', () => {
+test('committed registry is valid and holds F-01..F-18', () => {
   assert.deepEqual(validateRegistry(path.join(here, 'registry.json')), []);
-  assert.deepEqual(real.functions.map((f) => f.id), ['F-01', 'F-02', 'F-03', 'F-04', 'F-05', 'F-06', 'F-07', 'F-08', 'F-09', 'F-10', 'F-11', 'F-12', 'F-13']);
+  assert.deepEqual(real.functions.map((f) => f.id), ['F-01', 'F-02', 'F-03', 'F-04', 'F-05', 'F-06', 'F-07', 'F-08', 'F-09', 'F-10', 'F-11', 'F-12', 'F-13', 'F-14', 'F-15', 'F-16', 'F-17', 'F-18']);
 });
 
 test('every rule kind used has a bad fixture that fails and a good fixture that passes', () => {

@@ -1,0 +1,17 @@
+{
+  "gate": "G06", "level": "business",
+  "gateTitle": "Marketplace down while Provider Services keep operating",
+  "environment": "AWS TEST",
+  "buildId": "7284a7056c0406d1a9fa4e552a31b900147943ad",
+  "buildAt": "2026-12-26T22:44:06.520Z",
+  "finishedAt": "2026-12-26T22:51:53Z",
+  "result": "PARTIAL", "evidenceLabel": "REAL_TEST",
+  "caveat": "W791 FYI: TEST build-id may be mislabelled (shows main tip) until Marketplace PR 607 merges.",
+  "checks": [
+    {"check": "marketplace api health while stopped", "observed": "502", "expected": "non-200 (marketplace down)"},
+    {"check": "provider specialties while marketplace down", "observed": "200", "expected": "200"},
+    {"check": "provider care-types while marketplace down", "observed": "200", "expected": "200"},
+    {"check": "restored", "observed": "health 200", "expected": "200"}
+  ],
+  "notes": "G06 business-level re-run after TEST build-id.json reported 7284a705 (builtAt 22:44:06Z). Preflight READY. FIRST ATTEMPT was interrupted mid-run: after docker stop the probe passed (502) but the start failed 'No such container: kx-test-platform-api-1' because a deploy replaced the containers (api down/502 for a few minutes); env settled (api healthy, health 200, same build 7284a705) and the whole drill was re-run cleanly: pre-health 200 -> stop -> 502; api.test specialties+care-types 200; admin health/ready 502 -> start -> health 200."
+}

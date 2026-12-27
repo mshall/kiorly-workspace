@@ -15,8 +15,12 @@ SQL
   # Kiorly Radiology / Dental run tenant queries as a NOLOGIN row-level-security role (rm_app / kd_app) that their first migration would otherwise
   # have to create (the product login role has no CREATEROLE). Create it here and make the product role a member so `set local role` works.
   case "$db" in radiology) app=rm_app;; dental) app=kd_app;; *) app="";; esac
-  [ -n "$app" ] && docker exec -i "$c" psql -U postgres -v ON_ERROR_STOP=1 <<SQL
+  # `if`, not `[ -n "$app" ] && ...`: the && form leaves status 1 as the last command of the loop for any database without an app role, so the script (and the whole
+  # deploy under set -e) failed whenever such a database came last in KX_DATABASES (TEST deploys failed this way after `kiorly_provider` was appended, 25 Dec 2026, W539).
+  if [ -n "$app" ]; then
+    docker exec -i "$c" psql -U postgres -v ON_ERROR_STOP=1 <<SQL
 SELECT format('CREATE ROLE %I NOLOGIN', '$app') WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='$app')\gexec
 GRANT "$app" TO "$db";
 SQL
+  fi
 done

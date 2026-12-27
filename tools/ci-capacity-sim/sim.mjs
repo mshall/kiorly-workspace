@@ -2,16 +2,8 @@
 // Kiorly repos. Pure logic, no network, no dependencies. See README.md and the AH-V5 doc in the Clinic repo.
 // Time unit: minutes. Same seed and parameters always give the same result.
 
-export function mulberry32(seed) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+import { mulberry32 } from '../lib/prng.mjs';
+export { mulberry32 };
 
 export function percentile(xs, q) {
   if (!xs.length) return null;

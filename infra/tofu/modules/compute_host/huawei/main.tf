@@ -96,7 +96,7 @@ resource "huaweicloud_compute_instance" "host" {
   user_data = templatefile("${path.module}/../../../deploy/host/cloud-init.yaml.tftpl", {
     provider       = "huawei", env = var.env, region = var.region, deploy_bucket = var.deploy_bucket_name, backup_bucket = var.backup_bucket_name,
     secrets_prefix = var.secrets_prefix, registry_url = var.registry_url, db_mode = var.database_mode, databases = join(" ", var.databases),
-    deploy_mode    = "poll", jobs_host = count.index == 0 ? "true" : "false", files = local.files, provider_cli_install = local.cli_install
+    deploy_mode    = "poll", jobs_host = count.index == 0 ? "true" : "false", files = local.files, files_plain = {}, provider_cli_install = local.cli_install
   })
 
   lifecycle {
