@@ -7,8 +7,9 @@
 // (they must NOT answer 200: a 200 is a FAIL, the hold is not in effect). Without the flag or without the key nothing is remapped and every failure stays a FAIL.
 // Exit 1 on any FAIL. UNVERIFIED / SKIP are reported with the missing prerequisite and do not fail.
 // Readiness (Q-486): before the single-shot suite, every health URL (and the apex flags route) is polled until it has answered 200 on every poll for 15 s
-// (exponential backoff while failing), under one shared cap (--ready-timeout <s>, default 180, max 600, 0 = off). A target not ready by the cap is a FAIL row (fail closed); the suite
-// itself still probes each URL once, so a fault that outlives the wait is never retried away.
+// (exponential backoff while failing), under one shared cap (--ready-timeout <s>, default 180, max 600, 0 = off, shown as a SKIP row). Only 502, 503, 504 and network errors are
+// retried; any other non-200 (4xx, 500, a final 3xx) ends that target's wait at once. A target not ready by the cap, or stopped early, is a FAIL row (fail closed); the suite
+// itself still probes each URL once, so a fault that outlives the wait is never retried away. Worst case the wait adds the cap plus one probe timeout (180 + 20 s by default).
 import { readFileSync, writeFileSync } from 'node:fs';
 
 export const HOSTS = [
@@ -105,17 +106,26 @@ export function readinessTargets({ held }) {
   return t;
 }
 
-/** Poll one target until it has answered 200 on every poll for READY_STABLE_MS, or the deadline. Bounded: at most one probe (TIMEOUT_MS) starts after the deadline. */
+/** Answers that mean "not ready yet" (edge has no healthy origin, or network error / probe timeout = 0). Any other non-200 is deterministic and is not retried. */
+const RETRYABLE_STATUSES = new Set([0, 502, 503, 504]);
+export function isRetryableStatus(status) { return RETRYABLE_STATUSES.has(status); }
+
+/**
+ * Poll one target until it has answered 200 on every poll for READY_STABLE_MS, or the deadline. Bounded: at most one probe (TIMEOUT_MS) starts after the deadline.
+ * A non-200 outside RETRYABLE_STATUSES ends the wait at once (terminal: true), so a 4xx regression fails fast instead of burning the cap.
+ */
 export async function waitReady(target, { get: probe = get, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), now = Date.now, deadline }) {
   const start = now();
   let polls = 0, streakStart = null, delay = READY_BASE_DELAY_MS, last;
   const nonOk = {};
+  const result = (ready, terminal) => ({ name: target.name, ready, terminal, polls, ms: now() - start, last, nonOk });
   for (;;) {
     last = await probe(target.url); polls++;
     if (last.status === 200) streakStart ??= now(); else { streakStart = null; nonOk[last.status] = (nonOk[last.status] ?? 0) + 1; }
-    if (streakStart !== null && now() - streakStart >= READY_STABLE_MS) return { name: target.name, ready: true, polls, ms: now() - start, last, nonOk };
+    if (last.status !== 200 && !isRetryableStatus(last.status)) return result(false, true);
+    if (streakStart !== null && now() - streakStart >= READY_STABLE_MS) return result(true, false);
     const remaining = deadline - now();
-    if (remaining <= 0) return { name: target.name, ready: false, polls, ms: now() - start, last, nonOk };
+    if (remaining <= 0) return result(false, false);
     if (last.status === 200) { delay = READY_BASE_DELAY_MS; await sleep(Math.min(READY_STABLE_POLL_MS, remaining)); }
     else { await sleep(Math.min(delay, remaining)); delay = Math.min(delay * 2, READY_MAX_DELAY_MS); }
   }
@@ -127,8 +137,11 @@ export async function waitAllReady(targets, { timeoutMs, now = Date.now, ...opts
 }
 
 export function readinessRows(results, timeoutS) {
-  if (!results) return [];
-  const rows = results.filter((r) => !r.ready).map((r) => row('readiness', r.name, 'FAIL', `not ready within ${timeoutS} s: ${r.polls} polls, last HTTP ${r.last.status}${r.last.error ? ' ' + r.last.error : ''}${cdnNote(r.last)}`));
+  if (!results) return [row('readiness', 'all targets', 'SKIP', 'readiness wait disabled (--ready-timeout 0): the suite probes each URL once without waiting')];
+  const lastNote = (r) => `last HTTP ${r.last.status}${r.last.error ? ' ' + r.last.error : ''}${cdnNote(r.last)}`;
+  const rows = results.filter((r) => !r.ready).map((r) => row('readiness', r.name, 'FAIL', r.terminal
+    ? `terminal after ${r.polls} polls: HTTP ${r.last.status} is not retried (only 502, 503, 504 and network errors are), ${lastNote(r)}`
+    : `not ready within ${timeoutS} s: ${r.polls} polls, ${lastNote(r)}`));
   const ready = results.filter((r) => r.ready);
   if (ready.length) {
     const slowest = ready.reduce((a, b) => (b.ms > a.ms ? b : a));
@@ -137,6 +150,11 @@ export function readinessRows(results, timeoutS) {
     rows.unshift(row('readiness', `${ready.length} targets`, 'PASS', `200 for ${READY_STABLE_MS / 1000} s within ${timeoutS} s cap (slowest: ${slowest.name} ${(slowest.ms / 1000).toFixed(1)} s, ${slowest.polls} polls)${seen.length ? `; non-200 before ready: ${seen.join(', ')}` : ''}`));
   }
   return rows;
+}
+
+/** Per-target readiness log for --json / --out, so every retried host shows its own poll count, not only the slowest one. */
+export function readinessReport(results, timeoutS) {
+  return { timeoutS, targets: (results ?? []).map((r) => ({ name: r.name, ready: r.ready, terminal: r.terminal, polls: r.polls, ms: r.ms, lastStatus: r.last.status, nonOk: r.nonOk ?? {} })) };
 }
 
 function row(check, target, status, detail) { return { check, target, status, detail }; }
@@ -228,9 +246,10 @@ if (isMain) {
   let rows = [...readinessRows(readiness, readyTimeoutS), ...(await run())];
   if (held) { rows = applyMarketplaceHold(rows); console.log('S0: the applied release.env records the Marketplace hold; Marketplace-served rows are checked as EXPECTED_DOWN'); }
   const summary = summarize(rows);
-  if (process.argv.includes('--json')) console.log(JSON.stringify({ at: new Date().toISOString(), summary, rows }, null, 2));
+  const report = () => ({ at: new Date().toISOString(), summary, rows, readiness: readinessReport(readiness, readyTimeoutS) });
+  if (process.argv.includes('--json')) console.log(JSON.stringify(report(), null, 2));
   else { printTable(rows); console.log(`\n${summary.PASS} pass, ${summary.FAIL} fail, ${summary.UNVERIFIED} unverified, ${summary.SKIP} skip, ${summary.EXPECTED_DOWN ?? 0} expected down`); }
   const out = process.argv.indexOf('--out');
-  if (out > 0 && process.argv[out + 1]) writeFileSync(process.argv[out + 1], JSON.stringify({ at: new Date().toISOString(), summary, rows }, null, 2) + '\n');
+  if (out > 0 && process.argv[out + 1]) writeFileSync(process.argv[out + 1], JSON.stringify(report(), null, 2) + '\n');
   process.exitCode = hasFailures(rows) ? 1 : 0;
 }
