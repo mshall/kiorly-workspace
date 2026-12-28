@@ -1,5 +1,5 @@
-// Q-533 per-service env rendering: offline fixture test. Synthetic sentinel values only: no cloud, no SSM, no docker,
-// no real secret is read or written. Run: node --test infra/tofu/deploy/scripts/per-service-env-render.test.mjs
+// Q-533 per-service env rendering and Q-524 per-domain key env delivery: offline fixture test. Synthetic sentinel values
+// only: no cloud, no SSM, no docker, no real secret is read or written. Run: node --test infra/tofu/deploy/scripts/per-service-env-render.test.mjs
 //
 // What it proves (Q-370 design section 3, PR 646 review notes N4/N6):
 //   - the two names-only allowlists agree with the owner map (secret-like names) and the compose switch is clean under the guard;
@@ -8,6 +8,9 @@
 //   - unknown bag keys and platform-only secret names never reach the two new files;
 //   - a name with a missing or empty value is absent, and with no allowlisted value at all the file is absent (a stale copy removed);
 //   - missing/empty/invalid/duplicate allowlists fail closed and write neither new file; logs never contain a value.
+// Q-524 additions (rulings R1/R2/R6 and Q-531 section 4.1): the names that intentionally carry distinct per-domain values
+// under one env name (FIELD_ENCRYPTION_KEY, FIELD_ENCRYPTION_KEY_PREVIOUS, the per-caller KIORLY_CLIENT_KEY/SECRET) may be
+// overridden from the optional per-domain secret bag (provider|marketplace); shared-group names may not. No value here.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, statSync, rmSync, readdirSync, copyFileSync } from 'node:fs';
@@ -30,11 +33,13 @@ const STUB_LIB = [
   'kx_secret_exists() { [ -f "$FIXTURE_DIR/$1.json" ]; }',
 ].join('\n');
 
-const readAllowlist = (svc) =>
-  readFileSync(join(envDir, `${svc}.env.template`), 'utf8')
+const readTemplate = (file) =>
+  readFileSync(join(envDir, file), 'utf8')
     .split('\n')
     .map((l) => l.replace(/#.*$/, '').trim())
     .filter(Boolean);
+const readAllowlist = (svc) => readTemplate(`${svc}.env.template`);
+const readPerDomain = (svc) => readTemplate(`${svc}.per-domain.template`);
 
 const fxVal = (name) => `fixture-${name.toLowerCase()}-value`;
 
@@ -90,8 +95,8 @@ const noTempFiles = (fx) => assert.deepEqual(readdirSync(fx.dirs.out).filter((f)
 test('Q-533 parity: allowlists are names only and equal the owner map secret names; compose loads own-owner files', () => {
   const provider = readAllowlist('provider');
   const marketplace = readAllowlist('marketplace');
-  assert.equal(provider.length, 39, 'provider.env.template: 31 provider .env.example names + 5 shared-config secrets + 3 registry URL names (OIDC_ISSUER already in the 31)');
-  assert.equal(marketplace.length, 96, 'marketplace.env.template: 99 names - 4 platform-only + SEPARATION_PORT_SECRET');
+  assert.equal(provider.length, 40, 'provider.env.template: 31 provider .env.example names + 5 shared-config secrets + 3 registry URL names (OIDC_ISSUER already in the 31) + FIELD_ENCRYPTION_KEY_PREVIOUS (Q-531 section 4.1)');
+  assert.equal(marketplace.length, 97, 'marketplace.env.template: 99 names - 4 platform-only + SEPARATION_PORT_SECRET + FIELD_ENCRYPTION_KEY_PREVIOUS (Q-531 section 4.1)');
   assert.equal(new Set(provider).size, provider.length);
   assert.equal(new Set(marketplace).size, marketplace.length);
   for (const n of [...provider, ...marketplace]) assert.match(n, /^[A-Za-z_][A-Za-z0-9_]*$/);
@@ -114,6 +119,33 @@ test('Q-533 parity: allowlists are names only and equal the owner map secret nam
   for (const n of manifest.envFiles['/opt/kx/env/platform.env'].secretNames) {
     assert.ok(provider.includes(n) || marketplace.includes(n) || platformOnly.has(n), `platform.env secret-like name ${n} is in no allowlist and not declared platform-only`);
   }
+
+  // Q-524 (rulings R1/R2/R6, Q-531 section 4.1): per-domain override allowlists mirror the owner map per-domain
+  // annotations, name only the ruled per-domain/per-caller names, and never list a shared-group name.
+  assert.deepEqual(manifest.domainSecretBags, { provider: 'provider', marketplace: 'marketplace' });
+  const sharedGroups = ['KIORLY_WEBHOOK_SECRET', 'KIORLY_RECORD_SHARE_HMAC_SECRET', 'LINK_TOUCH_SIGNING_SECRET', 'SEPARATION_PORT_SECRET'];
+  for (const [svc, allow] of [['provider', provider], ['marketplace', marketplace]]) {
+    const perDomain = readPerDomain(svc);
+    assert.deepEqual([...perDomain].sort(), ['FIELD_ENCRYPTION_KEY', 'FIELD_ENCRYPTION_KEY_PREVIOUS', 'KIORLY_CLIENT_KEY', 'KIORLY_CLIENT_SECRET'], `${svc}.per-domain.template must list exactly the ruled per-domain/per-caller names`);
+    const fileOwner = manifest.envFiles[`/opt/kx/env/${svc}.env`].owner;
+    for (const n of perDomain) {
+      assert.ok(allow.includes(n), `${svc}: per-domain name ${n} must also be in the main allowlist`);
+      assert.equal(manifest.secretNames[n].perDomain[svc].owner, fileOwner, `${svc}: ${n} per-domain owner must match the env-file owner`);
+      assert.equal(manifest.secretNames[n].perDomain[svc].source, `${svc} domain secret bag override`, `${svc}: ${n} source annotation`);
+    }
+    for (const n of sharedGroups) assert.ok(!perDomain.includes(n), `${svc}: shared-group name ${n} must not be a per-domain override`);
+  }
+  for (const n of ['FIELD_ENCRYPTION_KEY', 'FIELD_ENCRYPTION_KEY_PREVIOUS', 'KIORLY_CLIENT_KEY', 'KIORLY_CLIENT_SECRET']) {
+    assert.ok(manifest.envFiles['/opt/kx/env/platform.env'].secretNames.includes(n), `platform.env secretNames must declare ${n}`);
+    assert.deepEqual(Object.keys(manifest.secretNames[n].perDomain).sort(), ['marketplace', 'platform', 'provider'], `${n}: per-domain annotations for the three processes`);
+    assert.equal(manifest.secretNames[n].perDomain.platform.owner, 'platform');
+    assert.equal(manifest.secretNames[n].perDomain.platform.source, 'platform bag (platform.env)');
+  }
+  for (const n of ['FIELD_ENCRYPTION_KEY', 'FIELD_ENCRYPTION_KEY_PREVIOUS']) {
+    assert.equal(manifest.secretNames[n].owner, 'per-domain', `${n}: R2 target is per-domain distinct keys, no sharedSecrets`);
+  }
+  assert.equal(manifest.secretNames.KIORLY_CLIENT_KEY.owner, 'clinic', 'R6: clinic is the issuer');
+  assert.equal(manifest.secretNames.KIORLY_CLIENT_SECRET.owner, 'clinic', 'R6: clinic is the issuer');
 
   // Compose switch: both services load their own owner file and never platform.env; the Q-370 guard is clean.
   const parsed = parseComposeServiceEnvFiles(compose);
@@ -278,14 +310,43 @@ test('fail closed: missing, empty, invalid or duplicate allowlist writes neither
     const fx = makeFixture({ urls, platformBag });
     const allowDir = join(fx.root, 'allow');
     mkdirSync(allowDir, { recursive: true });
-    copyFileSync(join(envDir, 'provider.env.template'), join(allowDir, 'provider.env.template'));
-    copyFileSync(join(envDir, 'marketplace.env.template'), join(allowDir, 'marketplace.env.template'));
+    for (const f of ['provider.env.template', 'marketplace.env.template', 'provider.per-domain.template', 'marketplace.per-domain.template']) {
+      copyFileSync(join(envDir, f), join(allowDir, f));
+    }
     mutate(allowDir);
     try {
       const r = runRenderer(fx, { allowlistDir: allowDir });
       assert.equal(r.status, 65, `${label}: must fail closed with exit 65 (got ${r.status}: ${r.stderr})`);
       assert.ok(!existsSync(join(fx.dirs.out, 'provider.env')), `${label}: provider.env must not be written`);
       assert.ok(!existsSync(join(fx.dirs.out, 'marketplace.env')), `${label}: marketplace.env must not be written (both allowlists are validated first)`);
+      noTempFiles(fx);
+      assert.ok(r.stderr.includes('allowlist'), `${label}: a clear names-only error is printed`);
+      for (const s of Object.values(platformBag)) assert.ok(!r.stdout.includes(s) && !r.stderr.includes(s), `${label}: no value leaked`);
+    } finally {
+      rmSync(fx.root, { recursive: true, force: true });
+    }
+  }
+  // Q-524: the per-domain override allowlists fail closed too (missing, empty, invalid, duplicate, or not a subset of the main allowlist).
+  const perDomainCases = [
+    ['per-domain missing', (dir) => rmSync(join(dir, 'provider.per-domain.template'))],
+    ['per-domain empty', (dir) => writeFileSync(join(dir, 'marketplace.per-domain.template'), '# only comments\n')],
+    ['per-domain invalid name', (dir) => writeFileSync(join(dir, 'provider.per-domain.template'), `${readFileSync(join(envDir, 'provider.per-domain.template'), 'utf8')}NOT-A-NAME\n`)],
+    ['per-domain duplicate name', (dir) => writeFileSync(join(dir, 'marketplace.per-domain.template'), `${readFileSync(join(envDir, 'marketplace.per-domain.template'), 'utf8')}FIELD_ENCRYPTION_KEY\n`)],
+    ['per-domain name not in main allowlist', (dir) => writeFileSync(join(dir, 'provider.per-domain.template'), `${readFileSync(join(envDir, 'provider.per-domain.template'), 'utf8')}PAY_LINK_SECRET\n`)],
+  ];
+  for (const [label, mutate] of perDomainCases) {
+    const fx = makeFixture({ urls, platformBag });
+    const allowDir = join(fx.root, 'allow');
+    mkdirSync(allowDir, { recursive: true });
+    for (const f of ['provider.env.template', 'marketplace.env.template', 'provider.per-domain.template', 'marketplace.per-domain.template']) {
+      copyFileSync(join(envDir, f), join(allowDir, f));
+    }
+    mutate(allowDir);
+    try {
+      const r = runRenderer(fx, { allowlistDir: allowDir });
+      assert.equal(r.status, 65, `${label}: must fail closed with exit 65 (got ${r.status}: ${r.stderr})`);
+      assert.ok(!existsSync(join(fx.dirs.out, 'provider.env')), `${label}: provider.env must not be written`);
+      assert.ok(!existsSync(join(fx.dirs.out, 'marketplace.env')), `${label}: marketplace.env must not be written`);
       noTempFiles(fx);
       assert.ok(r.stderr.includes('allowlist'), `${label}: a clear names-only error is printed`);
       for (const s of Object.values(platformBag)) assert.ok(!r.stdout.includes(s) && !r.stderr.includes(s), `${label}: no value leaked`);
@@ -307,5 +368,149 @@ test('platform not rendered: KX_PRODUCTS without platform fails closed instead o
     noTempFiles(fx);
   } finally {
     rmSync(fx.root, { recursive: true, force: true });
+  }
+});
+
+test('Q-524 fixture: per-domain secret bags override only per-domain names; shared groups and platform.env stay unchanged; no value logged', () => {
+  const provider = readAllowlist('provider');
+  const marketplace = readAllowlist('marketplace');
+  const urls = 'OIDC_ISSUER=fixture-url-issuer-value\nWIDGET_HOST=fixture-url-widget-value\nKIORLY_BASE_URL=fixture-url-base-value\n';
+  const platformBag = {
+    OIDC_ISSUER: 'fixture-bag-issuer-value',
+    FIELD_ENCRYPTION_KEY: 'fixture-shared-field-key',
+    FIELD_ENCRYPTION_KEY_PREVIOUS: 'fixture-shared-previous-key',
+    KIORLY_CLIENT_KEY: 'fixture-shared-client-key',
+    KIORLY_CLIENT_SECRET: 'fixture-shared-client-secret',
+    KIORLY_WEBHOOK_SECRET: 'fixture-platform-webhook-value',
+    KIORLY_RECORD_SHARE_HMAC_SECRET: 'fixture-platform-record-share-value',
+    SEPARATION_PORT_SECRET: 'fixture-port-secret-value',
+    PAY_LINK_SECRET: 'fixture-pay-link-value',
+  };
+  const providerBag = {
+    FIELD_ENCRYPTION_KEY: 'fixture-provider-field-key',
+    FIELD_ENCRYPTION_KEY_PREVIOUS: 'fixture-provider-previous-key',
+    KIORLY_CLIENT_KEY: 'fixture-provider-client-key',
+    KIORLY_CLIENT_SECRET: 'fixture-provider-client-secret',
+    // Shared-group names are never overridable from a domain bag: these two must be ignored.
+    KIORLY_WEBHOOK_SECRET: 'fixture-provider-bogus-webhook-must-be-ignored',
+    KIORLY_RECORD_SHARE_HMAC_SECRET: 'fixture-provider-bogus-record-share-must-be-ignored',
+    UNKNOWN_DOMAIN_NAME: 'fixture-domain-unknown-value',
+    PLATFORM_NUMBER: 42,
+    EMPTY_DOMAIN_VALUE: '',
+  };
+  const marketplaceBag = {
+    FIELD_ENCRYPTION_KEY: 'fixture-marketplace-field-key',
+    FIELD_ENCRYPTION_KEY_PREVIOUS: 'fixture-marketplace-previous-key',
+    KIORLY_CLIENT_KEY: 'fixture-marketplace-client-key',
+    KIORLY_CLIENT_SECRET: 'fixture-marketplace-client-secret',
+    LINK_TOUCH_SIGNING_SECRET: 'fixture-marketplace-bogus-link-touch-must-be-ignored',
+  };
+  const fx = makeFixture({ urls, platformBag, extraBags: { provider: providerBag, marketplace: marketplaceBag } });
+  try {
+    const r = runRenderer(fx);
+    assert.equal(r.status, 0, r.stderr);
+    for (const f of ['platform.env', 'provider.env', 'marketplace.env']) {
+      assert.ok(existsSync(join(fx.dirs.out, f)), `${f} should exist`);
+      assert.ok(mode600(join(fx.dirs.out, f)), `${f} must be 0600`);
+    }
+    noTempFiles(fx);
+    const platformMap = readEnvMap(join(fx.dirs.out, 'platform.env'));
+    const providerMap = readEnvMap(join(fx.dirs.out, 'provider.env'));
+    const marketplaceMap = readEnvMap(join(fx.dirs.out, 'marketplace.env'));
+    // platform.env is unchanged: the platform bag is the platform domain's own source (no domain override for platform).
+    assert.equal(platformMap.get('FIELD_ENCRYPTION_KEY'), 'fixture-shared-field-key');
+    assert.equal(platformMap.get('FIELD_ENCRYPTION_KEY_PREVIOUS'), 'fixture-shared-previous-key');
+    assert.equal(platformMap.get('KIORLY_CLIENT_KEY'), 'fixture-shared-client-key');
+    assert.equal(platformMap.get('KIORLY_CLIENT_SECRET'), 'fixture-shared-client-secret');
+    // Each derived file carries its own domain's distinct values under the same env names.
+    assert.equal(providerMap.get('FIELD_ENCRYPTION_KEY'), 'fixture-provider-field-key');
+    assert.equal(providerMap.get('FIELD_ENCRYPTION_KEY_PREVIOUS'), 'fixture-provider-previous-key');
+    assert.equal(providerMap.get('KIORLY_CLIENT_KEY'), 'fixture-provider-client-key');
+    assert.equal(providerMap.get('KIORLY_CLIENT_SECRET'), 'fixture-provider-client-secret');
+    assert.equal(marketplaceMap.get('FIELD_ENCRYPTION_KEY'), 'fixture-marketplace-field-key');
+    assert.equal(marketplaceMap.get('FIELD_ENCRYPTION_KEY_PREVIOUS'), 'fixture-marketplace-previous-key');
+    assert.equal(marketplaceMap.get('KIORLY_CLIENT_KEY'), 'fixture-marketplace-client-key');
+    assert.equal(marketplaceMap.get('KIORLY_CLIENT_SECRET'), 'fixture-marketplace-client-secret');
+    assert.notEqual(providerMap.get('FIELD_ENCRYPTION_KEY'), marketplaceMap.get('FIELD_ENCRYPTION_KEY'));
+    assert.notEqual(providerMap.get('KIORLY_CLIENT_KEY'), marketplaceMap.get('KIORLY_CLIENT_KEY'));
+    // Shared-group names keep the platform-union value: a domain bag can never override them.
+    for (const m of [providerMap, marketplaceMap]) {
+      assert.equal(m.get('KIORLY_WEBHOOK_SECRET'), 'fixture-platform-webhook-value');
+      assert.equal(m.get('KIORLY_RECORD_SHARE_HMAC_SECRET'), 'fixture-platform-record-share-value');
+      assert.equal(m.get('SEPARATION_PORT_SECRET'), 'fixture-port-secret-value');
+    }
+    // Unknown, non-string and empty domain keys never reach either file; platform-only names stay out.
+    for (const m of [providerMap, marketplaceMap]) {
+      for (const n of ['UNKNOWN_DOMAIN_NAME', 'PLATFORM_NUMBER', 'EMPTY_DOMAIN_VALUE', 'PAY_LINK_SECRET']) assert.ok(!m.has(n), `${n} must not reach a per-service file`);
+    }
+    // Order stays the main allowlist order (provider: DATABASE_URL is generated, then allowlisted names with a value).
+    assert.deepEqual([...providerMap.keys()], provider.filter((n) => n === 'DATABASE_URL' || platformMap.has(n) || (typeof providerBag[n] === 'string' && providerBag[n] !== '')));
+    assert.deepEqual([...marketplaceMap.keys()], marketplace.filter((n) => platformMap.has(n) || (typeof marketplaceBag[n] === 'string' && marketplaceBag[n] !== '')));
+    // No value is printed on stdout or stderr.
+    const sentinels = [
+      ...Object.values(platformBag), ...Object.values(providerBag).filter((v) => typeof v === 'string'), ...Object.values(marketplaceBag),
+      'fixture-db-password', 'fixture-provider-db-password', 'fixture-superuser-password', 'fixture-edge-origin-value',
+    ];
+    for (const s of sentinels) {
+      if (!s) continue;
+      assert.ok(!r.stdout.includes(s), 'stdout must not contain a value');
+      assert.ok(!r.stderr.includes(s), 'stderr must not contain a value');
+    }
+  } finally {
+    rmSync(fx.root, { recursive: true, force: true });
+  }
+});
+
+test('Q-524 fixture: absent/empty per-domain values fall back to the platform union; bad per-domain bags fail closed', () => {
+  const urls = 'OIDC_ISSUER=fixture-url-issuer-value\n';
+  const platformBag = {
+    FIELD_ENCRYPTION_KEY: 'fixture-shared-field-key',
+    FIELD_ENCRYPTION_KEY_PREVIOUS: 'fixture-shared-previous-key',
+    KIORLY_CLIENT_KEY: 'fixture-shared-client-key',
+    KIORLY_CLIENT_SECRET: 'fixture-shared-client-secret',
+  };
+  const providerBag = {
+    FIELD_ENCRYPTION_KEY: 'fixture-provider-field-key',
+    FIELD_ENCRYPTION_KEY_PREVIOUS: '', // empty = no override, the platform-union _PREVIOUS value leaves the provider's file healthy
+    KIORLY_CLIENT_KEY: 7, // non-string = ignored
+    // KIORLY_CLIENT_SECRET absent = platform-union fallback
+  };
+  const fx = makeFixture({ urls, platformBag, extraBags: { provider: providerBag } }); // no marketplace bag = no override
+  try {
+    const r = runRenderer(fx);
+    assert.equal(r.status, 0, r.stderr);
+    const pm = readEnvMap(join(fx.dirs.out, 'provider.env'));
+    const mm = readEnvMap(join(fx.dirs.out, 'marketplace.env'));
+    assert.equal(pm.get('FIELD_ENCRYPTION_KEY'), 'fixture-provider-field-key', 'non-empty domain value wins');
+    assert.equal(pm.get('FIELD_ENCRYPTION_KEY_PREVIOUS'), 'fixture-shared-previous-key', 'an empty domain value must not clear the platform-union fallback');
+    assert.equal(pm.get('KIORLY_CLIENT_KEY'), 'fixture-shared-client-key', 'a non-string domain value is ignored');
+    assert.equal(pm.get('KIORLY_CLIENT_SECRET'), 'fixture-shared-client-secret', 'an absent domain value falls back');
+    for (const n of ['FIELD_ENCRYPTION_KEY', 'FIELD_ENCRYPTION_KEY_PREVIOUS', 'KIORLY_CLIENT_KEY', 'KIORLY_CLIENT_SECRET']) {
+      assert.equal(mm.get(n), platformBag[n], `marketplace keeps the platform-union value for ${n} when its domain bag is absent`);
+    }
+    for (const s of Object.values(platformBag)) assert.ok(!r.stdout.includes(s) && !r.stderr.includes(s), 'no value on stdout/stderr');
+  } finally {
+    rmSync(fx.root, { recursive: true, force: true });
+  }
+
+  const badBags = [
+    ['provider bag is not a JSON object', { provider: 'fixture-not-an-object' }],
+    ['marketplace bag is not a JSON object', { marketplace: ['fixture-not-an-object'] }],
+    ['provider bag holds a newline in a value', { provider: { FIELD_ENCRYPTION_KEY: 'fixture-line-one\nINJECTED=fixture-line-two' } }],
+  ];
+  for (const [label, extraBags] of badBags) {
+    const f = makeFixture({ urls, platformBag, extraBags });
+    try {
+      const r = runRenderer(f);
+      assert.equal(r.status, 65, `${label}: must fail closed with exit 65 (got ${r.status}: ${r.stderr})`);
+      assert.ok(!existsSync(join(f.dirs.out, 'provider.env')), `${label}: provider.env must not be written`);
+      assert.ok(!existsSync(join(f.dirs.out, 'marketplace.env')), `${label}: marketplace.env must not be written (both bags are validated first)`);
+      noTempFiles(f);
+      assert.ok(r.stderr.includes('per-domain'), `${label}: a clear names-only error is printed`);
+      for (const s of Object.values(platformBag)) assert.ok(!r.stdout.includes(s) && !r.stderr.includes(s), `${label}: no value leaked`);
+      assert.ok(!r.stderr.includes('fixture-line-one') && !r.stderr.includes('fixture-line-two'), `${label}: no bag value leaked`);
+    } finally {
+      rmSync(f.root, { recursive: true, force: true });
+    }
   }
 });
