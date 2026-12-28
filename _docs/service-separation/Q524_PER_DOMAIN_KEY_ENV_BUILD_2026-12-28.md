@@ -119,7 +119,16 @@ The files contain names and script logic only; no value. If any hash differs, st
 1. Deliver the renderer and all four templates (the existing `host_files` glob ships all `deploy/env/*.template`; host bootstrap rewrites `/usr/local/lib/kx/`). Confirm the hashes; run the renderer on the host. Names-only check: `/opt/kx/env/provider.env` / `marketplace.env` remain `0600`, allowed names only; `platform.env` unchanged. With no domain bags present, output is identical to Q-533.
 2. When (and only when) the Q-531 code and window allow it, set the domain bags/values one domain at a time and re-run the renderer; verify only booleans/names (`FIELD_ENCRYPTION_KEY`, `KIORLY_CLIENT_KEY`/`SECRET` distinct per service; shared-group values identical to platform).
 3. Rollback of **this PR** (no secret is rotated or deleted): restore the previous `/usr/local/lib/kx/kx-render-env.sh` (PR 649 head) and remove `/usr/local/lib/kx/provider.per-domain.template` and `/usr/local/lib/kx/marketplace.per-domain.template`; if the previous 39/96-name templates are not restored, the old renderer ignores the two extra allowlisted names anyway, so restoring the old renderer is sufficient and removing the two new files is optional cleanup. Existing `/opt/kx/env/provider.env` and `/opt/kx/env/marketplace.env` are rewritten from the platform union on the next run; any domain-bag overrides disappear (they live only in the per-domain bags, not in `platform.env`). Because this PR performs no value split and Q-531's dual-key code/token horizons are not active yet, reverting returns to today's shared-key behavior. **After an S1 dual-key window has written `v2.<kid>` ciphertext**, rollback must follow the Q-531 state machine (swap `current`/`previous`); do not revert this PR as a key rollback.
-4. Audit rerun (separate evidence row; Q-370 design section 7): target `foreign_secrets: 0`, `foreign_env_files: 0`, `unclassified_references: 0`, `coverage_complete: true` (baseline MEASURED `88 / 6 / 14`, exit 1; negative control must still fail). This PR does not edit the audit config, does not register evidence and does not claim C2.
+4. Audit rerun (separate evidence row; quoted from Q-370 design section 7): read-only local command on fresh worktrees at the merged heads, names-only output:
+
+   ```sh
+   node scripts/separation/foreign-secret-audit.mjs \
+     --root clinic=<fresh clinic worktree> --root marketplace=<fresh marketplace worktree> \
+     --root provider=<fresh provider worktree> --root workspace=<fresh workspace worktree> \
+     --root backend=<fresh backend worktree> --out <names-only report.json>
+   ```
+
+   Target acceptance: exit code 0 and summary `foreign_secrets: 0`, `foreign_env_files: 0`, `unclassified_references: 0`, `coverage_complete: true`; `perService` rows for `platform-provider` and `platform-marketplace` at 0 foreign secrets, 0 foreign env files, 0 unclassified; negative control (`--negative-control`) still exits 1 (baseline MEASURED `88 / 6 / 14`, exit 1, coverage UNKNOWN). Prerequisites before the rerun can reach zero: build PR merged/applied in a window, audit config updated (Q-532), Group B `BUSINESS_PG_PASSWORD` per-role change landed (ruling + window), 27 UNKNOWN runtime checks recorded via the evidence path, and changed Pay names added only with evidence + ruling. This PR does not edit the audit config, does not register evidence and does not claim C2; C2 stays NOT MET until the coordinator/founder accepts a complete-coverage rerun.
 
 ## 7. Not in this PR
 
