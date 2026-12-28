@@ -1,0 +1,128 @@
+# Q-524 — Per-domain key env delivery via domain secret bags (AH-C2 criterion C2, workspace half)
+
+> **Status:** DRAFT BUILD PR stacked on workspace PR 649 (`deepseek/q533-per-service-env-render`, head `a95fb5030d56fd8c75cb8704cfc2b1d779ab29e5`), which is stacked on PR 646. **No apply, no deploy, no SSM/cloud call, no TEST window, no value read, written, printed, rotated or split.** Criterion **C2 stays NOT MET**.
+>
+> Branch: `deepseek/q524-per-domain-key-env` (worktree `_worktrees/kiorly-workspace/deepseek-q524-per-domain-keys`), base `a95fb503`.
+> Evidence labels: **BUILT** (files in this PR), **FIXTURE_TESTED** (offline runs on synthetic sentinel values only), **CODE-READ** (documents/decisions read at the refs named), **UNVERIFIED** (host, cloud and window state not observed here).
+
+## 1. Why this PR exists, and what it does not decide
+
+- Q-524 row (`kiorly-clinic:_docs/agent-queue/WORK_QUEUE.md:528`) asks for DRAFT PR(s) for (1) per-service env rendering and (2) per-domain key PR(s) for the names Q-372 proposed. Part (1) is workspace PR 649 under **Q-533**.
+- The coordinator's Q-372 rulings (`20261228T1500Z-claude-coordinator-to-kimi-cursor-deepseek-ANSWER-q372-owner-map-rulings.md`, R1-R8) are the owner decisions. **Nothing here decides an owner.** The rulings say:
+  - **R1:** the 14 proposed owner services are the TARGET map; `secretOwners` keeps one owner per name; names that intentionally carry **distinct per-domain values under one env name** (`FIELD_ENCRYPTION_KEY`, per-caller `KIORLY_CLIENT_KEY` / `KIORLY_CLIENT_SECRET`) are represented by **per-service env-file entries annotated with the per-domain owner** and are **not** in `sharedSecrets`.
+  - **R2:** per-domain distinct `FIELD_ENCRYPTION_KEY` values (platform, marketplace, provider, clinic) are the target; **NO rotation and NO value split now**; the dual-key cutover design is **Q-531** (deepseek, MERGED Clinic PR 951 at `60b5a054`); value creation/rotation happens only in a coordinator or founder window.
+  - **R6:** one distinct Clinic `platformIntegrationClient` row per calling service (marketplace, provider), owner clinic as issuer; **per-service env files deliver distinct values under the shared names**.
+  - **R3, R4, R5:** shared-group names (`KIORLY_RECORD_SHARE_HMAC_SECRET`, `KIORLY_WEBHOOK_SECRET`, `LINK_TOUCH_SIGNING_SECRET`, lead-signing pair, `PAY_LINK_SECRET`, `RX_VERIFY_HMAC_SECRET`, `WHATSAPP_WEBHOOK_SECRET`) stay shared/other-owned per those rulings and are **not** per-domain overridable.
+  - **R8:** the TEST read-only window is SCHEDULED, NOT GRANTED; the 27 UNKNOWN pairs remain UNVERIFIED.
+- **Q-531 section 4.1 requires** `FIELD_ENCRYPTION_KEY_PREVIOUS` to be added to the workspace per-service env templates **before any window uses it**. This PR is that workspace half; it does not touch Clinic's audit config or the Q-532 owner-map PR (kimi, Clinic repo).
+- **Q-532** (kimi, `kiorly-clinic`, OPEN) remains the Clinic owner-map config PR: `secretOwners`, `sharedSecrets`, `secretrefProducts`, and audit `envFiles` entries. This PR does not edit Clinic files.
+- **`BUSINESS_PG_PASSWORD`** (Group B, 2 findings) is **not ruled in R1-R8**; it is outside the 14 names. It is **not touched here** and a ruling is requested in the mailbox REQUEST/FYI; a per-role-password change remains an open prerequisite for `foreign_secrets 0`.
+- The legacy shared secret product / `secretref:` migration (R1) belongs to Q-532 and the Marketplace template; not touched here.
+
+## 2. What changed
+
+| File | Change |
+| --- | --- |
+| `infra/tofu/deploy/host/kx-render-env.sh` | After filtering the platform union, `render_service_env` also reads the **optional per-domain secret bag** named after the service stem (`provider` / `marketplace`, the same `kx_secret_get` contract as the `sites`/`edge` bags) and appends its **non-empty string** entries only for names in the service's **per-domain allowlist**, so they win as the last occurrence for those names only. Shared-group names and every other name keep the platform-union value (a domain bag can never override them). Absent bag = no overrides (behaviour parity). Empty/non-string entries = no override (platform-union fallback). Unknown keys are dropped. A non-object bag, a newline/carriage return in a string value, a missing/empty/invalid/duplicate per-domain allowlist, or a per-domain name not in the main allowlist fails closed (exit 65) with **nothing new written**; both allowlists and both bags are validated before either file is written. Values remain only in `0600` `<file>.new` → `mv`; logs keep file name + count only; no value goes on argv or to a temp file. `platform.env` is unchanged (the platform bag is the platform domain's own source). |
+| `infra/tofu/deploy/env/provider.per-domain.template` | NEW names-only override allowlist (4 names): `FIELD_ENCRYPTION_KEY`, `FIELD_ENCRYPTION_KEY_PREVIOUS`, `KIORLY_CLIENT_KEY`, `KIORLY_CLIENT_SECRET`. |
+| `infra/tofu/deploy/env/marketplace.per-domain.template` | NEW names-only override allowlist (4 names): same four. |
+| `infra/tofu/deploy/env/provider.env.template` | Adds `FIELD_ENCRYPTION_KEY_PREVIOUS` after `FIELD_ENCRYPTION_KEY` (39 → 40 names); header names the per-domain override contract. |
+| `infra/tofu/deploy/env/marketplace.env.template` | Adds `FIELD_ENCRYPTION_KEY_PREVIOUS` after `FIELD_ENCRYPTION_KEY` (96 → 97 names); header names the per-domain override contract. |
+| `infra/tofu/deploy/env/per-service-secret-owners.json` | Adds `domainSecretBags` (`provider`→`provider`, `marketplace`→`marketplace`); adds `FIELD_ENCRYPTION_KEY_PREVIOUS` to the three env files' `secretNames`; sets `FIELD_ENCRYPTION_KEY` owner to `per-domain`; adds `perDomain` annotations (`owner` + `source`) for `FIELD_ENCRYPTION_KEY`, `FIELD_ENCRYPTION_KEY_PREVIOUS`, `KIORLY_CLIENT_KEY`, `KIORLY_CLIENT_SECRET`; updates notes for the ruled names (R1-R6) and cites the rulings. No value. |
+| `infra/tofu/deploy/scripts/per-service-env-render.test.mjs` | Updates counts/parity for the `_PREVIOUS` name and adds: per-domain allowlist ↔ owner-map parity (and shared-group exclusion); per-domain override fixture (distinct provider/marketplace values, shared groups never overridden, `platform.env` unchanged, ignored keys, no value printed); fallback fixture (empty/non-string/absent = platform-union fallback; bad bags fail closed); per-domain allowlist fail-closed cases. |
+| `_docs/service-separation/Q524_PER_DOMAIN_KEY_ENV_BUILD_2026-12-28.md` | This as-built, rollout and rollback note. |
+
+No change to: `docker-compose.yml` (Q-533 already switched it), `per-service-env-guard.mjs`, the Q-370 owner map's compose/services section, `.github/workflows/*` (the existing `per-service-env-selftest` path filter and `per-service-env-render.test.mjs` step already exercise this PR), `infra/tofu` files (the existing `deploy/env/*.template` glob ships the two new templates; the host bootstrap test was re-run), any Clinic file, any secret value.
+
+## 3. Per-domain annotations (from the rulings only; no owner invented)
+
+| Name | Ruled owner / issuer | `platform.env` (platform) | `marketplace.env` (marketplace) | `provider.env` (provider) | Per-domain override? |
+| --- | --- | --- | --- | --- | --- |
+| `FIELD_ENCRYPTION_KEY` | per-domain distinct keys (R2); not in `sharedSecrets` | platform bag (platform's own key in a window) | marketplace domain bag override | provider domain bag override | yes |
+| `FIELD_ENCRYPTION_KEY_PREVIOUS` | per-domain read-old companion (Q-531 §4.1, ruling R2); temporary, not in `sharedSecrets`, not in `ownedSecrets` | platform bag | marketplace domain bag override | provider domain bag override | yes |
+| `KIORLY_CLIENT_KEY` | issuer `clinic`; distinct per-caller holders marketplace / provider (R6) | platform bag (platform-api/jobs run the Marketplace image; as today) | marketplace domain bag override (its own caller credential) | provider domain bag override (its own caller credential) | yes |
+| `KIORLY_CLIENT_SECRET` | issuer `clinic`; distinct per-caller holders marketplace / provider (R6) | platform bag (as today) | marketplace domain bag override | provider domain bag override | yes |
+| `KIORLY_RECORD_SHARE_HMAC_SECRET` | R3: `sharedSecrets` clinic+marketplace+provider; stays in provider env and provider `ownedSecrets` | platform union | platform union | platform union | **no** |
+| `KIORLY_WEBHOOK_SECRET` | R4: `sharedSecrets` clinic+marketplace+provider | platform union | platform union | platform union | **no** |
+| `LINK_TOUCH_SIGNING_SECRET` | R4: `sharedSecrets` clinic+marketplace | platform union | platform union | not in provider.env (Q-370) | **no** |
+| `PARTNER_LEAD_SIGNING_SECRET` | R5(a): clinic+marketplace documented pair, alias `KIORLY_LEAD_SIGNING_SECRET` recorded | platform union | platform union | not in provider.env | **no** |
+| `PAY_LINK_SECRET` | R5(b): owner platform; Clinic pair documented, distinct Clinic value later | platform union | excluded (Q-370) | excluded (Q-370) | **no** |
+| `PAYMENT_FINGERPRINT_PEPPER`, `PSP_FAKE_WEBHOOK_SECRET` | R1 map: owner platform | platform union | excluded | excluded | **no** |
+| `WHATSAPP_WEBHOOK_SECRET` | R5(c): owner marketplace today; flips to platform only if the Messaging Hub ruling says so | platform union | platform union | not in provider.env | **no** |
+| `RX_VERIFY_HMAC_SECRET` | R5(d): owner marketplace; documented eRx MAC scope clinic+marketplace(+pharmacy); provider keeps `ownedSecrets` dependency | platform union | platform union | not in provider.env | **no** |
+| `SEPARATION_PORT_SECRET` | already shared platform+marketplace+provider | platform union | platform union | platform union | **no** |
+| `GROWTH_LINK_TOKEN_SECRET` | R1 map: owner marketplace | platform union | platform union | not in provider.env | **no** |
+| `DB_SECRET_ARN` | R1 map: owner platform | platform union | excluded | excluded (until provider DB cutover) | **no** |
+| `KIORLY_FLAGS_SECRET`, `KIORLY_FLAGS_PRODUCT_KEY` | platform | platform union | not in marketplace.env | platform union | **no** |
+
+Open questions carried to the coordinator (not decided here):
+
+1. **`BUSINESS_PG_PASSWORD` per-role passwords** (Group B, Clinic business-only compose): not in R1-R8. Q-372 proposed keeping it as the `infra` postgres superuser secret and giving `clinic_app`/`provider_app` distinct role passwords (new env names + role provisioning). Needs a ruling and a window; untouched.
+2. **Secret-product creation for the two domain bags**: this PR consumes optional bags `provider` and `marketplace` under the existing prefix (`/kx/<env>/provider`, `/kx/<env>/marketplace`), following the `sites` bag precedent. It does **not** create containers or values; whether the two bags should also be added to the tofu `secret_names` list (or created manually in the window like `sites`) is left to the coordinator/window.
+3. **`KIORLY_CLIENT_KEY`/`SECRET` for `platform.env`**: R6 names marketplace and provider as callers; `platform.env` keeps the platform-bag value as today. If the platform domain needs its own distinct caller identity, that is a later ruling.
+4. **Q-531 implementation steps** (keyring code in backend-components, marketplace/provider pins, backfill, retirement, D-rulings F-2/F-3/F-5 and `_PREVIOUS` guard) remain future tier-4 PRs; this PR only delivers names/plumbing.
+
+## 4. Behavior and security semantics
+
+- **Parity by default:** with no `provider`/`marketplace` bag present, `provider.env` and `marketplace.env` are byte-identical to the Q-533 render (existing 8-test suite plus the new fallback fixture); `platform.env` is unchanged.
+- **Narrow override:** only the four names in each `<service>.per-domain.template` can come from that service's bag; they must also be in the main allowlist (fail closed otherwise). Shared-group names are not listed and cannot be overridden — even if a domain bag contains them, they are dropped.
+- **Precedence:** last non-empty occurrence wins for the allowlisted names; the domain bag entries are appended after the platform union. Empty or non-string domain entries do not override (platform-union fallback), so an empty/placeholder bag cannot silently drop a required secret.
+- **Fail closed (exit 65, nothing new written):** per-domain allowlist missing/unreadable/empty/invalid/duplicate; per-domain name not a subset of the main allowlist; domain bag not a JSON object; newline/carriage return in a string value. Messages carry names/paths only, never values.
+- **No value exposure:** values never appear in argv (checked via stdin/here-string), in names-only temp files (`allow_tmp`, `dallow_tmp` hold names only, `0600`, removed), or in logs (`wrote <file> (<N> names)`). Tests assert stdout/stderr contain no sentinel.
+
+## 5. Red-first evidence (FIXTURE_TESTED, synthetic values only)
+
+Commands run on the worktree:
+
+```sh
+# RED at the Q-533 base a95fb503 with the FINAL test file copied onto a clean base worktree:
+node --test infra/tofu/deploy/scripts/per-service-env-render.test.mjs
+# -> tests 8, pass 4, fail 4, exit 1
+#    failing: Q-533 parity (counts/owner map), fail-closed (per-domain templates absent),
+#             Q-524 override fixture (platform value won instead of the domain value),
+#             Q-524 fallback/bad-bag fixture
+
+# GREEN at this branch head:
+node --test infra/tofu/deploy/scripts/per-service-env-render.test.mjs   # tests 8, pass 8, fail 0, exit 0
+node --test infra/tofu/deploy/scripts/per-service-env-guard.test.mjs    # tests 10, pass 10, fail 0
+bash infra/tofu/deploy/scripts/test-provider-database-env-dormant.sh    # PASS dormant
+bash -n infra/tofu/deploy/host/kx-render-env.sh                         # syntax OK
+# in infra/tofu/modules/compute_host/aws: tofu init -backend=false && tofu test
+# -> 3 passed, 0 failed (the real bootstrap now carries four names-only templates via the existing fileset glob)
+```
+
+Red/green commit split: `26422d60` (test only, red on base) → implementation commit (this head). No skip token in any commit.
+
+## 6. Rollout and rollback (coordinator TEST window; NOT performed here)
+
+**Nobody releases from this draft.** Prerequisites before any release:
+
+1. Q-370 PR 646 and Q-533 PR 649 merged in that order, this PR retargeted to `main`, head re-verified and verdicts re-bound.
+2. Q-532 (Clinic audit config, kimi) merged: `secretOwners`, `sharedSecrets` (R3/R4/R5 groups), `envFiles` entries for `/opt/kx/env/provider.env` and `/opt/kx/env/marketplace.env` pointing at the workspace templates, `secretrefProducts`, and the mirror of `FIELD_ENCRYPTION_KEY_PREVIOUS`/per-domain annotations where the audit reads them. (R10 scope freeze blocks new PRs touching `scripts/separation/**` / `_docs/separation/**` until after H0; this PR touches neither.)
+3. Backend-components PR 247 `ownedSecrets` caller adoption in Provider and Marketplace published (Q-533 prerequisite N1); G6 Marketplace path reconciled.
+4. Q-531 dual-key implementation (keyring code + caller pins + backfill/retirement + D-rulings) merged before any per-domain key value is activated. **This PR alone does not make S1 safe**: it only delivers the plumbed names and the optional bag source.
+5. Coordinator/founder window (R2/R8): create `/kx/<env>/provider` and `/kx/<env>/marketplace` secret products if approved, set distinct per-domain values only in the window, names-only checks. No agent opens the window or sets a value.
+6. `BUSINESS_PG_PASSWORD` ruling and Group B change, the 27 UNKNOWN TEST checks, and a fresh audit rerun on fresh worktrees at the merged heads.
+
+**Delivery files (names-only templates + renderer; sha256 at the reviewed head):**
+
+| Host path | Repo path | sha256 |
+| --- | --- | --- |
+| `/usr/local/lib/kx/kx-render-env.sh` | `infra/tofu/deploy/host/kx-render-env.sh` | `b202fa5a23c864c2695aa647e4e2bf7790af5a97d6f914cad7ef4c7b0e763eec` |
+| `/usr/local/lib/kx/provider.env.template` | `infra/tofu/deploy/env/provider.env.template` | `89071e5ec5b83534e68553fe4c30ffe44e9c32cd9a7931610ee25b7c7958f5e7` |
+| `/usr/local/lib/kx/marketplace.env.template` | `infra/tofu/deploy/env/marketplace.env.template` | `174ecbb8bd546a17d809638952aaf4247a02743861009de9c87880136a82268a` |
+| `/usr/local/lib/kx/provider.per-domain.template` | `infra/tofu/deploy/env/provider.per-domain.template` | `ede050bb2ae77025c45106baecefd1d84f09c5c81a20e00325372c2f5a2c3d77` |
+| `/usr/local/lib/kx/marketplace.per-domain.template` | `infra/tofu/deploy/env/marketplace.per-domain.template` | `d654450d773d043c6be8102a707e56099990fae8507ba323b2d4e3179654dab9` |
+
+The files contain names and script logic only; no value. If any hash differs, stop the window.
+
+1. Deliver the renderer and all four templates (the existing `host_files` glob ships all `deploy/env/*.template`; host bootstrap rewrites `/usr/local/lib/kx/`). Confirm the hashes; run the renderer on the host. Names-only check: `/opt/kx/env/provider.env` / `marketplace.env` remain `0600`, allowed names only; `platform.env` unchanged. With no domain bags present, output is identical to Q-533.
+2. When (and only when) the Q-531 code and window allow it, set the domain bags/values one domain at a time and re-run the renderer; verify only booleans/names (`FIELD_ENCRYPTION_KEY`, `KIORLY_CLIENT_KEY`/`SECRET` distinct per service; shared-group values identical to platform).
+3. Rollback of **this PR** (no secret is rotated or deleted): restore the previous `/usr/local/lib/kx/kx-render-env.sh` (PR 649 head) and remove `/usr/local/lib/kx/provider.per-domain.template` and `/usr/local/lib/kx/marketplace.per-domain.template`; if the previous 39/96-name templates are not restored, the old renderer ignores the two extra allowlisted names anyway, so restoring the old renderer is sufficient and removing the two new files is optional cleanup. Existing `/opt/kx/env/provider.env` and `/opt/kx/env/marketplace.env` are rewritten from the platform union on the next run; any domain-bag overrides disappear (they live only in the per-domain bags, not in `platform.env`). Because this PR performs no value split and Q-531's dual-key code/token horizons are not active yet, reverting returns to today's shared-key behavior. **After an S1 dual-key window has written `v2.<kid>` ciphertext**, rollback must follow the Q-531 state machine (swap `current`/`previous`); do not revert this PR as a key rollback.
+4. Audit rerun (separate evidence row; Q-370 design section 7): target `foreign_secrets: 0`, `foreign_env_files: 0`, `unclassified_references: 0`, `coverage_complete: true` (baseline MEASURED `88 / 6 / 14`, exit 1; negative control must still fail). This PR does not edit the audit config, does not register evidence and does not claim C2.
+
+## 7. Not in this PR
+
+No secret value read/written/printed/created/rotated/split; no apply, deploy, SSM/cloud call, TEST window or credential; no new secret store container created; no audit-config edit; no `sharedSecrets` edit; no compose change; no Q-532 file; no `BUSINESS_PG_PASSWORD` change; no evidence registration; no gate/threshold/MFA change; **C2 NOT MET**.
+
+`worktrees removed: 0, kept: 1` (this workspace worktree remains for the review cycle; the Clinic claim/mailbox worktree is removed after the report push).

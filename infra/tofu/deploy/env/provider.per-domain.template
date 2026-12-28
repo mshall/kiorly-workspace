@@ -1,0 +1,10 @@
+# Q-524 per-domain override allowlist for /opt/kx/env/provider.env (owner provider).
+# NAMES ONLY, one per line; values never live here. A name listed here may take its value from the optional per-domain secret
+# bag `provider` (secret product /kx/<env>/provider, set only in a coordinator/founder window), overriding the platform union
+# for provider.env only. A name not listed here is never overridable from that bag; shared-group names are never listed.
+# Q-372 rulings: R2 (per-domain FIELD_ENCRYPTION_KEY, not sharedSecrets), R6 (per-caller KIORLY_CLIENT_KEY/SECRET, issuer clinic),
+# Q-531 section 4.1 (FIELD_ENCRYPTION_KEY_PREVIOUS, optional read-old companion, temporary).
+FIELD_ENCRYPTION_KEY
+FIELD_ENCRYPTION_KEY_PREVIOUS
+KIORLY_CLIENT_KEY
+KIORLY_CLIENT_SECRET
