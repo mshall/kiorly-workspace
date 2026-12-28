@@ -439,13 +439,14 @@ test('Q-524 fixture: per-domain secret bags override only per-domain names; shar
       assert.equal(m.get('KIORLY_RECORD_SHARE_HMAC_SECRET'), 'fixture-platform-record-share-value');
       assert.equal(m.get('SEPARATION_PORT_SECRET'), 'fixture-port-secret-value');
     }
+    assert.ok(!marketplaceMap.has('LINK_TOUCH_SIGNING_SECRET'), 'a bogus LINK_TOUCH_SIGNING_SECRET in the marketplace bag must be ignored, not resurrected');
     // Unknown, non-string and empty domain keys never reach either file; platform-only names stay out.
     for (const m of [providerMap, marketplaceMap]) {
       for (const n of ['UNKNOWN_DOMAIN_NAME', 'PLATFORM_NUMBER', 'EMPTY_DOMAIN_VALUE', 'PAY_LINK_SECRET']) assert.ok(!m.has(n), `${n} must not reach a per-service file`);
     }
     // Order stays the main allowlist order (provider: DATABASE_URL is generated, then allowlisted names with a value).
     assert.deepEqual([...providerMap.keys()], provider.filter((n) => n === 'DATABASE_URL' || platformMap.has(n) || (typeof providerBag[n] === 'string' && providerBag[n] !== '')));
-    assert.deepEqual([...marketplaceMap.keys()], marketplace.filter((n) => platformMap.has(n) || (typeof marketplaceBag[n] === 'string' && marketplaceBag[n] !== '')));
+    assert.deepEqual([...marketplaceMap.keys()], marketplace.filter((n) => platformMap.has(n)));
     // No value is printed on stdout or stderr.
     const sentinels = [
       ...Object.values(platformBag), ...Object.values(providerBag).filter((v) => typeof v === 'string'), ...Object.values(marketplaceBag),
