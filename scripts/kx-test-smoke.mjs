@@ -6,7 +6,10 @@
 // S0 (W189): with --release-env pointing at the APPLIED release.env, a recorded Marketplace hold (KX_MARKETPLACE_SCALE=0) turns the Marketplace-served rows into EXPECTED_DOWN
 // (they must NOT answer 200: a 200 is a FAIL, the hold is not in effect). Without the flag or without the key nothing is remapped and every failure stays a FAIL.
 // Exit 1 on any FAIL. UNVERIFIED / SKIP are reported with the missing prerequisite and do not fail.
-import { writeFileSync } from 'node:fs';
+// Readiness (Q-486): before the single-shot suite, every health URL (and the apex flags route) is polled until it has answered 200 on every poll for 15 s
+// (exponential backoff while failing), under one shared cap (--ready-timeout <s>, default 180, max 600, 0 = off). A target not ready by the cap is a FAIL row (fail closed); the suite
+// itself still probes each URL once, so a fault that outlives the wait is never retried away.
+import { readFileSync, writeFileSync } from 'node:fs';
 
 export const HOSTS = [
   { name: 'admin', base: 'https://admin.test.kiorly.com', health: '/api/v1/health/ready', buildId: '/build-id.json' },
@@ -72,10 +75,68 @@ async function get(url) {
   try {
     const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS), redirect: 'follow', headers: { accept: 'application/json,text/html;q=0.9,*/*;q=0.8' } });
     const text = await res.text();
-    return { status: res.status, text };
+    return { status: res.status, text, cache: res.headers.get('x-cache') };
   } catch (e) {
     return { status: 0, text: '', error: String(e?.message ?? e) };
   }
+}
+
+/** CDN marker of a failed answer ("Error from cloudfront" = the edge answered, not the origin), so a 502 says where it came from. */
+function cdnNote(r) { return r.status !== 200 && r.cache ? ` (x-cache: ${r.cache})` : ''; }
+
+export const READY_TIMEOUT_DEFAULT_S = 180;
+export const READY_TIMEOUT_MAX_S = 600;
+// The observed 502s start 9-17 s after the first ready answer, so one or two quick 200s are not readiness: a target must answer 200 on every poll for this long.
+export const READY_STABLE_MS = 15000;
+const READY_STABLE_POLL_MS = 5000;
+const READY_BASE_DELAY_MS = 2000;
+const READY_MAX_DELAY_MS = 15000;
+
+export function parseReadyTimeout(v) {
+  if (v === undefined) return READY_TIMEOUT_DEFAULT_S;
+  if (!/^\d+$/.test(String(v)) || Number(v) > READY_TIMEOUT_MAX_S) throw new Error(`--ready-timeout must be an integer number of seconds 0..${READY_TIMEOUT_MAX_S}, got "${v}"`);
+  return Number(v);
+}
+
+/** What the readiness wait polls: every health URL plus the apex flags route; with the S0 hold recorded the Marketplace-served ones are expected down and skipped. */
+export function readinessTargets({ held }) {
+  const t = HOSTS.filter((h) => !(held && MARKETPLACE_HOSTS.includes(h.name))).map((h) => ({ name: h.name, url: h.base + h.health }));
+  if (!held) t.push({ name: 'flags', url: FLAGS_URL });
+  return t;
+}
+
+/** Poll one target until it has answered 200 on every poll for READY_STABLE_MS, or the deadline. Bounded: at most one probe (TIMEOUT_MS) starts after the deadline. */
+export async function waitReady(target, { get: probe = get, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), now = Date.now, deadline }) {
+  const start = now();
+  let polls = 0, streakStart = null, delay = READY_BASE_DELAY_MS, last;
+  const nonOk = {};
+  for (;;) {
+    last = await probe(target.url); polls++;
+    if (last.status === 200) streakStart ??= now(); else { streakStart = null; nonOk[last.status] = (nonOk[last.status] ?? 0) + 1; }
+    if (streakStart !== null && now() - streakStart >= READY_STABLE_MS) return { name: target.name, ready: true, polls, ms: now() - start, last, nonOk };
+    const remaining = deadline - now();
+    if (remaining <= 0) return { name: target.name, ready: false, polls, ms: now() - start, last, nonOk };
+    if (last.status === 200) { delay = READY_BASE_DELAY_MS; await sleep(Math.min(READY_STABLE_POLL_MS, remaining)); }
+    else { await sleep(Math.min(delay, remaining)); delay = Math.min(delay * 2, READY_MAX_DELAY_MS); }
+  }
+}
+
+export async function waitAllReady(targets, { timeoutMs, now = Date.now, ...opts }) {
+  const deadline = now() + timeoutMs;
+  return Promise.all(targets.map((t) => waitReady(t, { ...opts, now, deadline })));
+}
+
+export function readinessRows(results, timeoutS) {
+  if (!results) return [];
+  const rows = results.filter((r) => !r.ready).map((r) => row('readiness', r.name, 'FAIL', `not ready within ${timeoutS} s: ${r.polls} polls, last HTTP ${r.last.status}${r.last.error ? ' ' + r.last.error : ''}${cdnNote(r.last)}`));
+  const ready = results.filter((r) => r.ready);
+  if (ready.length) {
+    const slowest = ready.reduce((a, b) => (b.ms > a.ms ? b : a));
+    const seen = ready.filter((r) => Object.keys(r.nonOk ?? {}).length)
+      .map((r) => `${r.name} (${Object.entries(r.nonOk).map(([s, n]) => `HTTP ${s} x${n}`).join(', ')})`);
+    rows.unshift(row('readiness', `${ready.length} targets`, 'PASS', `200 for ${READY_STABLE_MS / 1000} s within ${timeoutS} s cap (slowest: ${slowest.name} ${(slowest.ms / 1000).toFixed(1)} s, ${slowest.polls} polls)${seen.length ? `; non-200 before ready: ${seen.join(', ')}` : ''}`));
+  }
+  return rows;
 }
 
 function row(check, target, status, detail) { return { check, target, status, detail }; }
@@ -98,13 +159,13 @@ async function checkBuildIds(rows) {
 async function checkHealth(rows) {
   for (const h of HOSTS) {
     const r = await get(h.base + h.health);
-    rows.push(row('health/ready', h.name, r.status === 200 ? 'PASS' : 'FAIL', `HTTP ${r.status} ${h.health}`));
+    rows.push(row('health/ready', h.name, r.status === 200 ? 'PASS' : 'FAIL', `HTTP ${r.status} ${h.health}${cdnNote(r)}`));
   }
 }
 
 async function checkFlags(rows) {
   const r = await get(FLAGS_URL);
-  if (r.status !== 200) { rows.push(row('flags effective', 'test.kiorly.com', 'FAIL', `HTTP ${r.status}`)); return; }
+  if (r.status !== 200) { rows.push(row('flags effective', 'test.kiorly.com', 'FAIL', `HTTP ${r.status}${cdnNote(r)}`)); return; }
   let j; try { j = JSON.parse(r.text); } catch { rows.push(row('flags effective', 'test.kiorly.com', 'FAIL', 'not JSON')); return; }
   const flags = j.flags ?? {};
   const legacy = legacyFlagKeys(flags);
@@ -153,14 +214,19 @@ export function printTable(rows) {
 
 const isMain = process.argv[1] && import.meta.url === `file://${process.argv[1]}`;
 if (isMain) {
-  let rows = await run();
+  let held = false;
   const re = process.argv.indexOf('--release-env');
   if (re > 0) {
-    const { readFileSync } = await import('node:fs');
     const file = process.argv[re + 1];
     if (!file) { console.error('--release-env needs a file'); process.exit(2); }
-    if (holdRecorded(readFileSync(file, 'utf8'))) { rows = applyMarketplaceHold(rows); console.log('S0: the applied release.env records the Marketplace hold; Marketplace-served rows are checked as EXPECTED_DOWN'); }
+    held = holdRecorded(readFileSync(file, 'utf8'));
   }
+  const rt = process.argv.indexOf('--ready-timeout');
+  let readyTimeoutS;
+  try { readyTimeoutS = parseReadyTimeout(rt > 0 ? process.argv[rt + 1] ?? '' : undefined); } catch (e) { console.error(e.message); process.exit(2); }
+  const readiness = readyTimeoutS > 0 ? await waitAllReady(readinessTargets({ held }), { timeoutMs: readyTimeoutS * 1000 }) : null;
+  let rows = [...readinessRows(readiness, readyTimeoutS), ...(await run())];
+  if (held) { rows = applyMarketplaceHold(rows); console.log('S0: the applied release.env records the Marketplace hold; Marketplace-served rows are checked as EXPECTED_DOWN'); }
   const summary = summarize(rows);
   if (process.argv.includes('--json')) console.log(JSON.stringify({ at: new Date().toISOString(), summary, rows }, null, 2));
   else { printTable(rows); console.log(`\n${summary.PASS} pass, ${summary.FAIL} fail, ${summary.UNVERIFIED} unverified, ${summary.SKIP} skip, ${summary.EXPECTED_DOWN ?? 0} expected down`); }
