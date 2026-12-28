@@ -67,14 +67,15 @@ services:
     # AH-C2 Phase B, DR-2 option P-A (coordinator ruling 28 Dec 2026), DORMANT: the Marketplace business container beside platform-api. Compose profile `marketplace-split` is OFF by default, so
     # nothing starts it: no release, `up -d` or --wait touches it until a coordinator-opened TEST window enables the profile. Same image as platform-api; platform-api stays the Pay owner on the kernel
     # database. The business process reaches the 19 money tables over the signed pay-owner port (PAY_OWNER_PORT_REMOTE=true, SEPARATION_PEER_SHARED_URL = the in-network Pay owner, the same default as
-    # kx-provider-split-env.sh). JOBS_ENABLED=false: platform-jobs keeps the single scheduler (O-3). It never migrates. The later env file wins, so its DATABASE_URL points at kiorly_marketplace;
-    # it is required (no `required: false`) so the container can never fall back to the kernel DATABASE_URL of platform.env. Template: env/marketplace-split.env.example (placeholders only).
+    # kx-provider-split-env.sh). JOBS_ENABLED=false: platform-jobs keeps the single scheduler (O-3). It never migrates. Q-533: it loads its OWN owner file
+    # /opt/kx/env/marketplace.env (owner marketplace; never platform.env), then the required /opt/kx/env/marketplace-split.env, which is the only file carrying
+    # DATABASE_URL (kiorly_marketplace) for this container. Template: env/marketplace-split.env.example (placeholders only).
     # No Caddy route points here yet (the edge is owned elsewhere); the *_MARKETPLACE_SERVE flags stay false until the window.
     profiles: [marketplace-split]
     image: ${KX_REGISTRY}/platform:${PLATFORM_TAG}
     restart: unless-stopped
     env_file:
-      - /opt/kx/env/platform.env
+      - /opt/kx/env/marketplace.env
       - /opt/kx/env/marketplace-split.env
     environment: { NODE_ENV: production, PORT: "4010", KIORLY_SERVICE_ROLE: marketplace, JOBS_ENABLED: "false", PRISMA_MIGRATE_ON_BOOT: "false", TRUSTED_PROXY_HOPS: "1", PAY_OWNER_PORT_REMOTE: "true", SEPARATION_PEER_SHARED_URL: "http://platform-api:4000", SEPARATION_PEER_PROVIDER_URL: "http://platform-provider:4020", SEPARATION_PORT_CALLER: marketplace, SEPARATION_PORT_OWNER_READ_MARKETPLACE_SERVE: "${SEPARATION_PORT_OWNER_READ_MARKETPLACE_SERVE:-false}", SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_SERVE: "${SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_SERVE:-false}", SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_SERVE: "${SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_SERVE:-false}" }
     volumes: ["/srv/kx/vault:/data/vault"]
@@ -120,11 +121,12 @@ services:
     # W445: the Provider image is pulled from its own repository kx-test/provider (same digest as kx-test/platform:<tag>, provider-services pushes both). Rollback: set this line back to /platform and release.
     image: ${KX_REGISTRY}/provider:${PLATFORM_PROVIDER_TAG:-unset}
     restart: unless-stopped
+    # Q-533: the Provider loads its OWN owner file /opt/kx/env/provider.env first (owner provider; never platform.env), derived for the Provider only.
     # AH-C2 Phase A (W536, DORMANT): an optional second env file; the later file wins, so a file that holds `DATABASE_URL=...` moves the Provider to its own database. NOTHING renders
     # /opt/kx/env/provider-database.env (it is not a <product>.env, kx-render-env.sh never writes it): it exists only when the cutover step creates it by hand from the
     # kiorly_provider product env, and removing it plus a release is the rollback. Absent file = byte-for-byte today's behaviour (shared database). Never required.
     env_file:
-      - /opt/kx/env/platform.env
+      - /opt/kx/env/provider.env
       - path: /opt/kx/env/provider-database.env
         required: false
     environment: { NODE_ENV: production, PORT: "4020", KIORLY_SERVICE_ROLE: provider, JOBS_ENABLED: "false", PRISMA_MIGRATE_ON_BOOT: "false", TRUSTED_PROXY_HOPS: "1", SEPARATION_PORT_CALLER: provider, SEPARATION_PORT_PROVIDER_DIRECTORY_SERVE: "${SEPARATION_PORT_PROVIDER_DIRECTORY_SERVE:-false}", SEPARATION_PORT_BOOKING_SERVE: "${SEPARATION_PORT_BOOKING_SERVE:-false}", SEPARATION_PORT_SERVICE_HANDLE_PROVIDER_SERVE: "${SEPARATION_PORT_SERVICE_HANDLE_PROVIDER_SERVE:-true}", SEPARATION_PORT_OWNER_READ_MARKETPLACE_REMOTE: "${SEPARATION_PORT_OWNER_READ_MARKETPLACE_REMOTE:-false}", SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_REMOTE: "${SEPARATION_PORT_OWNER_WRITE_MARKETPLACE_REMOTE:-false}", SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_REMOTE: "${SEPARATION_PORT_SERVICE_HANDLE_MARKETPLACE_REMOTE:-false}", SEPARATION_PEER_MARKETPLACE_URL: "http://platform-api:4000" }

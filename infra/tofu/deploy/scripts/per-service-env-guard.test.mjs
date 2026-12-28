@@ -1,10 +1,11 @@
 // Q-370 per-service env rendering: RED-FIRST guard test. Run: node --test infra/tofu/deploy/scripts/per-service-env-guard.test.mjs
 //
 // Names only: this test reads the checked-in compose files and the checked-in owner map; it never opens a rendered env file.
-// The fixture tests below are green and prove the guard detects a leak. The two tests marked RED (Q-370) fail on the
-// current tree because platform-marketplace and platform-provider still load /opt/kx/env/platform.env (owner platform):
-// the build PR that renders provider.env / marketplace.env and switches the compose env_file entries turns them green
-// without editing this test or the owner map (see the target-state test).
+// The fixture tests below are green and prove the guard detects a leak. The two tests marked RED (Q-370) were red on the
+// Q-370 design head because platform-marketplace and platform-provider still loaded /opt/kx/env/platform.env (owner
+// platform); Q-533 rendered provider.env / marketplace.env and switched the two compose env_file entries, so both now
+// pass with the owner map unchanged. The target-state test keeps a negative control: putting the two old env_file blocks
+// back into an in-memory copy reproduces the exact red state (2 foreign env files, 13 foreign secret-name pairs).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -84,8 +85,8 @@ test('fixture: unlisted env file, foreign file without names and unlisted servic
 test('parser: reads the inline list, the block list and the - path:/required: form of env_file', () => {
   const parsed = parseComposeServiceEnvFiles(baseCompose);
   assert.deepEqual(parsed['platform-api'], ['/opt/kx/env/platform.env']);
-  assert.deepEqual(parsed['platform-marketplace'], ['/opt/kx/env/platform.env', '/opt/kx/env/marketplace-split.env']);
-  assert.deepEqual(parsed['platform-provider'], ['/opt/kx/env/platform.env', '/opt/kx/env/provider-database.env']);
+  assert.deepEqual(parsed['platform-marketplace'], ['/opt/kx/env/marketplace.env', '/opt/kx/env/marketplace-split.env']);
+  assert.deepEqual(parsed['platform-provider'], ['/opt/kx/env/provider.env', '/opt/kx/env/provider-database.env']);
   assert.deepEqual(parsed['platform-sites'], ['/opt/kx/env/sites.env']);
   assert.deepEqual(parsed['caddy'], ['/opt/kx/env/edge.env']);
   assert.deepEqual(parsed['otp-guard'], []);
@@ -127,14 +128,18 @@ test('RED (Q-370): no service env file contains another service\'s secret name',
 });
 
 test('target state: the documented compose switch alone turns the guard green with this owner map', () => {
-  // The build PR changes ONLY these two env_file lists (design section 3); the owner map stays as shipped in this PR.
+  // Q-533 applied exactly these two env_file switches (design section 3); the owner map stays as shipped in PR 646.
   const marketplaceBefore = '    env_file:\n      - /opt/kx/env/platform.env\n      - /opt/kx/env/marketplace-split.env\n';
   const marketplaceAfter = '    env_file:\n      - /opt/kx/env/marketplace.env\n      - /opt/kx/env/marketplace-split.env\n';
   const providerBefore = '    env_file:\n      - /opt/kx/env/platform.env\n      - path: /opt/kx/env/provider-database.env\n';
   const providerAfter = '    env_file:\n      - /opt/kx/env/provider.env\n      - path: /opt/kx/env/provider-database.env\n';
-  assert.ok(baseCompose.includes(marketplaceBefore), 'platform-marketplace env_file block not found as expected');
-  assert.ok(baseCompose.includes(providerBefore), 'platform-provider env_file block not found as expected');
-  const target = baseCompose.replace(marketplaceBefore, marketplaceAfter).replace(providerBefore, providerAfter);
-  const r = checkPerServiceEnv({ composeText: target, manifest });
+  assert.ok(baseCompose.includes(marketplaceAfter), 'platform-marketplace env_file block not found as expected');
+  assert.ok(baseCompose.includes(providerAfter), 'platform-provider env_file block not found as expected');
+  const r = checkPerServiceEnv({ composeText: baseCompose, manifest });
   assert.deepEqual(r.violations, [], formatViolations(r.violations));
+  // Negative control: why the switch matters. Putting the two platform.env blocks back in memory reproduces the Q-370 red state.
+  const before = baseCompose.replace(marketplaceAfter, marketplaceBefore).replace(providerAfter, providerBefore);
+  const red = checkPerServiceEnv({ composeText: before, manifest });
+  assert.equal(codes(red, 'FOREIGN_ENV_FILE').length, 2);
+  assert.equal(red.violations.filter((v) => v.code === 'FOREIGN_SECRET_NAME').length, 13);
 });

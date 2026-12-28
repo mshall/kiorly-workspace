@@ -1,0 +1,49 @@
+# Q-533 per-service env rendering selftest: the Q-370 guard (red cases green after the compose switch), the offline
+# renderer fixture test and the allowlist/owner-map parity test, the Provider database env dormancy test and the
+# Provider split helper suite. Offline, synthetic values only: no cloud, no SSM, no docker, no secret.
+name: per-service-env-selftest
+
+on:
+  pull_request:
+    paths:
+      - "infra/tofu/deploy/host/kx-render-env.sh"
+      - "infra/tofu/deploy/env/**"
+      - "infra/tofu/deploy/scripts/per-service-env-*"
+      - "infra/tofu/deploy/scripts/test-provider-database-env-dormant.sh"
+      - "infra/tofu/deploy/scripts/test-provider-split-env.sh"
+      - "infra/tofu/deploy/compose/docker-compose.yml"
+      - ".github/workflows/per-service-env-selftest.yml"
+  push:
+    branches: [main]
+    paths:
+      - "infra/tofu/deploy/host/kx-render-env.sh"
+      - "infra/tofu/deploy/env/**"
+      - "infra/tofu/deploy/scripts/per-service-env-*"
+      - "infra/tofu/deploy/scripts/test-provider-database-env-dormant.sh"
+      - "infra/tofu/deploy/compose/docker-compose.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: per-service-env-selftest-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 26 }
+      - name: shell syntax
+        run: bash -n infra/tofu/deploy/host/kx-render-env.sh && bash -n infra/tofu/deploy/scripts/test-provider-database-env-dormant.sh
+      - name: Q-370 guard (own-owner env files and secret names; the two red cases are green after Q-533)
+        run: node --test infra/tofu/deploy/scripts/per-service-env-guard.test.mjs
+      - name: Q-533 renderer fixture and allowlist/owner-map parity (offline, synthetic values)
+        run: node --test infra/tofu/deploy/scripts/per-service-env-render.test.mjs
+      - name: Provider database env stays dormant; provider.env listed first, platform.env never loaded
+        run: bash infra/tofu/deploy/scripts/test-provider-database-env-dormant.sh
+      - name: Provider split helper unaffected (offline, synthetic)
+        run: bash infra/tofu/deploy/scripts/test-provider-split-env.sh
