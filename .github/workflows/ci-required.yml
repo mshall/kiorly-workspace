@@ -1,0 +1,46 @@
+# Aggregate gate (additive): `ci-required` succeeds only when every other workflow run for the PR head sha has completed successfully (skipped and neutral count as
+# pass; anything else, or a timeout, fails). The Clinic safe-merge wrapper requires a `ci-required` check run on the exact head. No path filter and no checkout of PR code.
+name: ci-required
+
+on:
+  pull_request:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: ci-required-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  ci-required:
+    name: ci-required
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      # The verdict rule is read from the BASE commit, never from the PR head; the first PR that adds it falls back to the head.
+      - name: wait for every other workflow run on the head sha
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          SELF: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          rule=scripts/ci/ci-required-verdict.jq
+          fetch() { gh api -H 'Accept: application/vnd.github.raw+json' "repos/$REPO/contents/$rule?ref=$1" > verdict.jq 2>/dev/null; }
+          fetch "$BASE_SHA" || fetch "$HEAD_SHA"
+          sleep 90   # let GitHub create the other runs for this head
+          for _ in $(seq 1 120); do
+            runs="$(gh api --paginate "repos/$REPO/actions/runs?head_sha=$HEAD_SHA&per_page=100" --jq '.workflow_runs[]' | jq -s .)"
+            v="$(jq -r --argjson self "$SELF" -f verdict.jq <<<"$runs")"
+            echo "$v"
+            case "$v" in
+              pass) exit 0 ;;
+              fail:*) exit 1 ;;
+            esac
+            sleep 20
+          done
+          echo "timed out waiting for other runs"; exit 1
