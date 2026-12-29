@@ -214,13 +214,16 @@ KX_ENV=test KX_PROTECT_BOOTSTRAP=1 bash "$here/kx-release-protect.sh" pre >"$T/o
 has "bootstrap run says the preflight was skipped" "preflight skipped: KX_PROTECT_BOOTSTRAP=1"
 has "bootstrap run lists the missing running image" "MISSING image for platform-sites"
 
-# --- 15. KX_PROTECT_BOOTSTRAP=1 skips the target-release preflight but never weakens the rollback gate
+# --- 15. KX_PROTECT_BOOTSTRAP=1 skips the target-release preflight only together with protect=on (first adoption); it never weakens the rollback gate
 reset; export PF_MISSING_TAGS=3cb372dc-sites
-KX_PROTECT_BOOTSTRAP=1 bash "$here/deploy.sh" test --tag pharmacy-api=ph3 >"$T/out" 2>&1; rc=$?
-[ "$rc" = 0 ] && ok "normal release with KX_PROTECT_BOOTSTRAP=1 skips the preflight (adoption run)" || { bad "bootstrap normal release exit $rc"; sed 's/^/    | /' "$T/out" | head -14; }
+KX_RELEASE_PROTECT=on KX_PROTECT_BOOTSTRAP=1 bash "$here/deploy.sh" test --tag pharmacy-api=ph3 >"$T/out" 2>&1; rc=$?
+[ "$rc" = 0 ] && ok "normal release with protect=on and KX_PROTECT_BOOTSTRAP=1 skips the preflight (adoption run)" || { bad "bootstrap normal release exit $rc"; sed 's/^/    | /' "$T/out" | head -14; }
 has "bootstrap normal release says the preflight was skipped" "preflight skipped: KX_PROTECT_BOOTSTRAP=1"
 reset; export PF_MISSING_TAGS=3cb372dc-sites
-KX_PROTECT_BOOTSTRAP=1 bash "$here/deploy.sh" test --rollback >"$T/out" 2>&1; rc=$?
-[ "$rc" = 67 ] && ok "rollback still refuses an expired pin under KX_PROTECT_BOOTSTRAP=1 (exit 67)" || { bad "bootstrap rollback exit $rc (wanted 67)"; sed 's/^/    | /' "$T/out" | head -14; }
+KX_RELEASE_PROTECT=on KX_PROTECT_BOOTSTRAP=1 bash "$here/deploy.sh" test --rollback >"$T/out" 2>&1; rc=$?
+[ "$rc" = 67 ] && ok "rollback still refuses an expired pin under protect=on + KX_PROTECT_BOOTSTRAP=1 (exit 67)" || { bad "bootstrap rollback exit $rc (wanted 67)"; sed 's/^/    | /' "$T/out" | head -14; }
 [ "$(cat "$S3/releases/current/RELEASE_ID" 2>/dev/null)" = "cur-rid" ] && ok "no rollback promotion under bootstrap with an expired pin" || bad "rollback promoted under bootstrap with an expired pin"
+reset; export PF_MISSING_TAGS=3cb372dc-sites
+KX_RELEASE_PROTECT=off KX_PROTECT_BOOTSTRAP=1 bash "$here/deploy.sh" test --tag pharmacy-api=ph3 >"$T/out" 2>&1; rc=$?
+[ "$rc" = 67 ] && ok "KX_PROTECT_BOOTSTRAP=1 with protect=off does NOT skip the preflight (exit 67)" || { bad "bootstrap without protect exit $rc (wanted 67)"; sed 's/^/    | /' "$T/out" | head -14; }
 exit $fails

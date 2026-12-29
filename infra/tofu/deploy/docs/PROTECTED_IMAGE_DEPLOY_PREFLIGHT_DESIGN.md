@@ -33,7 +33,7 @@ Three call sites, because the protect=on release path would otherwise fail first
 | `deploy.sh` normal release | after the guards and target `release.env` build, **before** the dry-run exit and any upload/trigger | the **target** release pins (running values + `--tag`) |
 | `deploy.sh --rollback` | after `releases/previous` is downloaded (read-only), **before** `sync_up` promotes it | the **previous** release pins |
 
-First-adoption exception (preserves W415): when `KX_PROTECT_BOOTSTRAP=1` the preflight is skipped with a printed notice (`preflight skipped: KX_PROTECT_BOOTSTRAP=1`), because that one-off run explicitly lists expired running images instead of failing them and adopts the running manifest. A rollback never honours `KX_PROTECT_BOOTSTRAP`. After adoption the next release uses the preflight; expired pins must be restored before it.
+First-adoption exception (preserves W415): when `KX_PROTECT_BOOTSTRAP=1` **and** `KX_RELEASE_PROTECT=on` the target preflight is skipped with a printed notice (`preflight skipped: KX_PROTECT_BOOTSTRAP=1`), because that one-off run explicitly lists expired running images instead of failing them and adopts the running manifest. A stray `KX_PROTECT_BOOTSTRAP=1` with protect off does **not** skip the preflight, and a rollback never honours `KX_PROTECT_BOOTSTRAP`. After adoption the next release uses the preflight; expired pins must be restored before it.
 
 | Step | Normal release (`deploy.sh <env> [--tag …]`) | Rollback (`deploy.sh <env> --rollback`) |
 |---|---|---|
@@ -42,7 +42,7 @@ First-adoption exception (preserves W415): when `KX_PROTECT_BOOTSTRAP=1` the pre
 | Manifest read (read-only) | `releases/manifests/<env>/<running RELEASE_ID>.json`, then `releases/manifests/<env>/latest.json` | `releases/manifests/<env>/<previous RELEASE_ID>.json`, then `releases/manifests/<env>/latest.json` |
 | Result | exit 0 and `preflight ok: …`; or exit 67 and nothing uploaded / triggered | exit 0 and the promotion proceeds; or exit 67 and `releases/current` is still the running release |
 | `KX_OFFLINE=1` | Preflight skipped with a printed notice (`preflight skipped: KX_OFFLINE=1`); existing offline dry-run guards unchanged | Same |
-| `KX_PROTECT_BOOTSTRAP=1` | Target preflight skipped with a printed notice (first-adoption listing; W415); a rollback does not honour bootstrap | Same (rollback always preflights unless `KX_OFFLINE=1`) |
+| `KX_PROTECT_BOOTSTRAP=1` **with `KX_RELEASE_PROTECT=on`** | Target preflight skipped with a printed notice (first-adoption listing; W415); alone (protect off) it does not skip; a rollback does not honour bootstrap | Same (rollback always preflights unless `KX_OFFLINE=1`) |
 
 ### 3.1 What is checked per pinned image
 
@@ -93,7 +93,7 @@ Green on the implementation (all offline; fake AWS CLI + fake object store; no c
 
 | Check | Command | Result |
 |---|---|---|
-| Preflight fixture: incident refusal, restore, rollback, digest move, probe error, unprotected tag, absent pin, offline skip, latest fallback, protect=on path, bootstrap skip | `bash infra/tofu/deploy/scripts/test-deploy-preflight.sh` | **62 ok, 0 fail**, exit 0 |
+| Preflight fixture: incident refusal, restore, rollback, digest move, probe error, unprotected tag, absent pin, offline skip, latest fallback, protect=on path, bootstrap skip (and no skip without protect=on) | `bash infra/tofu/deploy/scripts/test-deploy-preflight.sh` | **63 ok, 0 fail**, exit 0 |
 | Preflight report/probe unit tests | `node --test infra/tofu/deploy/scripts/deploy-preflight.test.mjs` | 9/9 pass |
 | Manifest/rotation/policy tests (incl. new `pinnedRefs` cases) | `node --test infra/tofu/deploy/scripts/release-protect.test.mjs` | 20/20 pass |
 | Compat descriptor tests | `node --test infra/tofu/deploy/scripts/release-compat.test.mjs` | 16/16 pass |

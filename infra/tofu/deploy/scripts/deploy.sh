@@ -12,8 +12,8 @@
 #
 # Pinned-image preflight (Q-614, D-AG): before ANY upload or rollback promotion, every image pinned in the target release.env must resolve in its build repository and match the
 # digest the release manifest recorded. A missing/moved/unverifiable pin is refused with exit 67 and the message names the release manifest and `ecr-protect.sh restore --manifest`
-# (see infra/tofu/docs/IMAGE_RETENTION_ROLLBACK.md). KX_OFFLINE=1 skips the preflight (it never contacts the cloud); the one-off first-adoption KX_PROTECT_BOOTSTRAP=1 skips the
-# target-release preflight but never the rollback one.
+# (see infra/tofu/docs/IMAGE_RETENTION_ROLLBACK.md). KX_OFFLINE=1 skips the preflight (it never contacts the cloud); the one-off first-adoption KX_PROTECT_BOOTSTRAP=1 (only
+# together with KX_RELEASE_PROTECT=on) skips the target-release preflight but never the rollback one.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"; root="$(cd "$here/.." && pwd)"; tofu_root="$(cd "$root/.." && pwd)"; ws="$(cd "$tofu_root/../.." && pwd)"
 env_id="${1:?usage: deploy.sh <test|pilot|prod> [--tag product=tag]... [--rollback] [--dry-run]}"; shift
@@ -147,7 +147,7 @@ for f in platform passport pharmacy lab; do [ -s "$rel/urls/$f.env" ] || { echo 
 #    carried forward from the running release.env (e.g. PLATFORM_SITES_TAG=3cb372dc-sites) can expire from kx-test/platform while its protected copy in kx-test/release survives.
 #    The running release manifest (current RELEASE_ID, else latest.json) supplies the recorded digest and protectedRef named in the refusal.
 if [ "${KX_OFFLINE:-0}" = 1 ]; then echo "preflight skipped: KX_OFFLINE=1 (no cloud contact)"
-elif [ "${KX_PROTECT_BOOTSTRAP:-0}" = 1 ]; then echo "preflight skipped: KX_PROTECT_BOOTSTRAP=1 (first adoption lists expired pins; restore them before the next release)"
+elif [ "${KX_PROTECT_BOOTSTRAP:-0}" = 1 ] && [ "${KX_RELEASE_PROTECT:-off}" = on ]; then echo "preflight skipped: KX_PROTECT_BOOTSTRAP=1 (first adoption lists expired pins; restore them before the next release)"
 else
   node "$here/deploy-preflight.mjs" --release-env "$rel/release.env" --compose "$rel/docker-compose.yml" --registry "${reg:-}" --env "$env_id" \
     --bucket "${DEPLOY_BUCKET:-}" --provider "$provider" --region "${AWS_REGION:-eu-central-1}" --current-id "$(cat "$work/prev/RELEASE_ID" 2>/dev/null || true)" || exit $?
