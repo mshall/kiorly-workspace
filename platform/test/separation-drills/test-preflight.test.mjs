@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseBuildId, checkBuildId, isTestUrl, preflight, evaluateG08Prerequisites, G08_PREFLIGHT_PREREQ_IDS, DS3_COMMIT, BUILD_ID_URL } from './test-preflight.mjs';
+import { parseBuildId, checkBuildId, isTestUrl, preflight, evaluateG08Prerequisites, checkDeployOverlap, G08_PREFLIGHT_PREREQ_IDS, DS3_COMMIT, BUILD_ID_URL } from './test-preflight.mjs';
 
 const good = { buildId: 'bdf86560' + 'a'.repeat(32), builtAt: '2026-12-20T10:00:00Z' };
 const oldBody = { buildId: 'a71799ff' + 'b'.repeat(32), builtAt: '2026-12-20T09:44:25Z' };
@@ -83,4 +83,51 @@ test('DS-4b G08 Reading A: READY only when the prerequisite gate is met with evi
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('Q-211 IR 20261230T0232Z: deploy-overlap guard blocks on a held deploy lock, an active deploy run, or unreadable state (fail closed)', async () => {
+  const notFound = () => { const e = new Error('Command failed'); e.stderr = 'An error occurred (404) when calling the HeadObject operation: Not Found'; throw e; };
+  const headOk = async () => ({ stdout: '2026-12-30T02:20:00.000Z\n', stderr: '' });
+  const runsExec = (byWorkflow) => async (cmd, args) => {
+    if (cmd === 'aws') return notFound();
+    const wf = args[args.indexOf('--workflow') + 1];
+    return { stdout: JSON.stringify(byWorkflow[wf] ?? []), stderr: '' };
+  };
+  const free = await checkDeployOverlap({ exec: async (cmd) => { if (cmd === 'aws') return notFound(); return { stdout: '[]', stderr: '' }; } });
+  assert.equal(free.ok, true);
+  const held = await checkDeployOverlap({ exec: async (cmd, args) => {
+    if (cmd === 'aws' && args[0] === 's3api') return headOk();
+    if (cmd === 'aws') return { stdout: 'run=52664609886 repo=mshall/kiorly-marketplace at=2026-12-30T02:39:40Z\n', stderr: '' };
+    return { stdout: '[]', stderr: '' };
+  } });
+  assert.equal(held.ok, false);
+  assert.match(held.reason, /deploy lock is held/);
+  assert.match(held.reason, /run=52664609886/);
+  const active = await checkDeployOverlap({ exec: runsExec({ 'deploy-kx-test.yml': [{ databaseId: 52664609886, status: 'in_progress', conclusion: null, headSha: 'f8580f0a79aaaa', createdAt: '2026-12-30T02:39:39Z', updatedAt: '2026-12-30T02:40:00Z' }] }) });
+  assert.equal(active.ok, false);
+  assert.match(active.reason, /active deploy run 52664609886/);
+  const queued = await checkDeployOverlap({ exec: runsExec({ 'deploy-kx-test-services.yml': [{ databaseId: 42, status: 'queued', headSha: 'abc', createdAt: 'x' }] }) });
+  assert.equal(queued.ok, false);
+  assert.match(queued.reason, /active deploy run 42/);
+  const done = await checkDeployOverlap({ exec: runsExec({ 'deploy-kx-test.yml': [{ databaseId: 1, status: 'completed', conclusion: 'success', headSha: 'f8580f0a79', createdAt: 'x' }] }) });
+  assert.equal(done.ok, true);
+  const badLock = await checkDeployOverlap({ exec: async (cmd) => { if (cmd === 'aws') { const e = new Error('Command failed'); e.stderr = 'An error occurred (403) when calling the HeadObject operation: Forbidden'; throw e; } return { stdout: '[]', stderr: '' }; } });
+  assert.equal(badLock.ok, false);
+  assert.match(badLock.reason, /deploy lock state unreadable/);
+  const badGh = await checkDeployOverlap({ exec: async (cmd) => { if (cmd === 'aws') return notFound(); throw new Error('gh not logged in'); } });
+  assert.equal(badGh.ok, false);
+  assert.match(badGh.reason, /deploy run state unreadable/);
+});
+
+test('Q-211 IR 20261230T0232Z: preflight refuses READY while the deploy-overlap guard blocks, and a throwing guard never passes', async () => {
+  const fake = (body) => async () => ({ ok: true, status: 200, json: async () => body });
+  const blocked = await preflight({ gate: 'G06', fetchImpl: fake(good), deployGuard: async () => ({ ok: false, reason: 'active deploy run 52664609886' }) });
+  assert.equal(blocked.decision, 'BLOCKED');
+  assert.match(blocked.reason, /deploy overlap guard: active deploy run 52664609886/);
+  const threw = await preflight({ gate: 'G06', fetchImpl: fake(good), deployGuard: async () => { throw new Error('boom'); } });
+  assert.equal(threw.decision, 'BLOCKED');
+  assert.match(threw.reason, /deploy overlap guard failed/);
+  const ready = await preflight({ gate: 'G06', fetchImpl: fake(good), deployGuard: async () => ({ ok: true, reason: 'deploy lock is not held and no deploy run is queued or in progress' }) });
+  assert.equal(ready.decision, 'READY');
+  assert.equal(ready.deployOverlap.ok, true);
 });

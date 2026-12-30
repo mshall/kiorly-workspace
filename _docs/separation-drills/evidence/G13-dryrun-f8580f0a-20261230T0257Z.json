@@ -866,26 +866,26 @@
   "observationsProvided": false,
   "executedLive": false,
   "preflight": null,
-  "buildId": "39ef5e546ed5a4b481561c2e6c410953817fb135",
-  "builtAt": "2026-12-30T02:16:31.108Z",
-  "buildIdBefore": "39ef5e546ed5a4b481561c2e6c410953817fb135",
-  "buildIdAfter": "39ef5e546ed5a4b481561c2e6c410953817fb135",
+  "buildId": "f8580f0a792bd9123f71b0a6a6d32d10691e3175",
+  "builtAt": "2026-12-30T02:47:42.536Z",
+  "buildIdBefore": "f8580f0a792bd9123f71b0a6a6d32d10691e3175",
+  "buildIdAfter": "f8580f0a792bd9123f71b0a6a6d32d10691e3175",
   "buildUnchanged": true,
   "build": {
     "before": {
       "ok": true,
       "url": "https://admin.test.kiorly.com/build-id.json",
-      "fetchedAt": "2026-12-30T02:22:24Z",
-      "buildId": "39ef5e546ed5a4b481561c2e6c410953817fb135",
-      "builtAt": "2026-12-30T02:16:31.108Z",
+      "fetchedAt": "2026-12-30T02:57:41Z",
+      "buildId": "f8580f0a792bd9123f71b0a6a6d32d10691e3175",
+      "builtAt": "2026-12-30T02:47:42.536Z",
       "reason": "ok"
     },
     "after": {
       "ok": true,
       "url": "https://admin.test.kiorly.com/build-id.json",
-      "fetchedAt": "2026-12-30T02:22:25Z",
-      "buildId": "39ef5e546ed5a4b481561c2e6c410953817fb135",
-      "builtAt": "2026-12-30T02:16:31.108Z",
+      "fetchedAt": "2026-12-30T02:57:42Z",
+      "buildId": "f8580f0a792bd9123f71b0a6a6d32d10691e3175",
+      "builtAt": "2026-12-30T02:47:42.536Z",
       "reason": "ok"
     },
     "unchanged": true
@@ -897,7 +897,7 @@
     "record cleanup list and residue; coordinator records the gate row"
   ],
   "notes": "Prepared expected-status table + config-driven harness (BUILT). Dry-run only until the trigger is posted; dry-run never PASS. No G13 PASS claimed. Coordinator owns dispatch; one deploy at a time.",
-  "startedAt": "2026-12-30T02:22:24Z",
-  "finishedAt": "2026-12-30T02:22:25Z",
-  "artifact": "_docs/separation-drills/evidence/G13-dryrun-39ef5e54-20261230T0222Z.json"
+  "startedAt": "2026-12-30T02:57:41Z",
+  "finishedAt": "2026-12-30T02:57:42Z",
+  "artifact": "_docs/separation-drills/evidence/G13-dryrun-f8580f0a-20261230T0257Z.json"
 }
