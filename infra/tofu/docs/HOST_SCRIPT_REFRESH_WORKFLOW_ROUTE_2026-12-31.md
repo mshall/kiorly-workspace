@@ -51,8 +51,9 @@ coordinator; no IAM change is part of this route.
 actions: read`, `concurrency: group: kx-test-release, cancel-in-progress: false` (same group as the TEST release workflow; in addition the
 driver holds the cross-repo S3 deploy lock `locks/gha-deploy.lock` for apply and refuses plan while that lock exists). Launch guard runs
 before credentials: `--target kx-test:release-host --repo kiorly-workspace --resources "$DEPLOY_BUCKET"` (`DEPLOY_BUCKET` fixed to the kx-test
-deploy bucket). The driver fails closed on: `DEPLOY_BUCKET` outside the strict allowlist `^kx-test-[a-z0-9][a-z0-9-]{0,62}$` (it is
-interpolated into the remote script text; no spaces/quotes/`$`/`;`/`/`/`..`) and names looking like prod/live/pilot/public; `AWS_REGION`
+deploy bucket). The driver fails closed on: `DEPLOY_BUCKET` outside a **whole-value** character allowlist (`kx-test-` + `[a-z0-9]` then
+`[a-z0-9-]*`, at most 71 chars; `case` patterns match the entire value, so an embedded newline or any shell metacharacter is refused; it is
+interpolated into the remote script text) and names looking like prod/live/pilot/public; `AWS_REGION`
 other than `eu-central-1`; repo other than `mshall/kiorly-marketplace`/`mshall/kiorly-workspace`; **`GITHUB_REF` unset or not
 `refs/heads/main`**; a non-40-hex pin; an instance not tagged `KxEnv=test` (resolved by tag and re-checked). The refresh script itself
 refuses `KX_ENV` other than `test` from `/etc/kx/host.env`. The Marketplace job also has `if: github.ref == 'refs/heads/main'`.
@@ -104,9 +105,11 @@ Inputs:
    post-apply `--plan` (must be `rc=0`, `changes=0`) and the second `--apply` (`already in sync: nothing to do`); then Step 5
    `--verify-render` (names only).
    **SSM completion polling:** every Run Command is polled with `get-command-invocation` to a terminal status within
-   `KX_HOST_REFRESH_WAIT_SECONDS` (default 600 s); `InvocationDoesNotExist` is tolerated as pending. A command still non-terminal at the
-   bound stops with "still running on the host; not reported as failed or restored — check the host (mode=plan)"; the CLI wait limit
-   (~100 s) is not relied on.
+   `KX_HOST_REFRESH_WAIT_SECONDS` (default 600 s); `InvocationDoesNotExist` and throttling are tolerated as pending (retried inside the
+   bound). A command still non-terminal at the bound stops with "still running on the host; not reported as failed or restored — check the
+   host (mode=plan)"; the CLI wait limit (~100 s) is not relied on. When the state is unknown or a command may still be running, the S3
+   deploy lock is **left in place** (stale after `LOCK_STALE_MINUTES`) so no release starts against a half-finished state, and the backup
+   stamp is named when one exists.
    **Stage-honest failures:** a failed first `--apply` says the refresh script restores the pre-refresh lib/units on a failed install/verify
    (or that a lock-held rc=3 changed nothing) and names the backup stamp if one was printed. A failure of the post-apply plan / second
    apply is reported as "the first --apply reported success (backup stamp …) but the post-apply check failed — the host was NOT rolled
@@ -149,7 +152,7 @@ failed first release is normally rolled back at the release level (runbook secti
 
 ## 5. Tests (offline, FIXTURE_TESTED)
 
-`node --test infra/tofu/deploy/scripts/gha-kx-test-host-refresh.test.mjs` (16 cases, all pass locally on bash 3.2 and in a real
+`node --test infra/tofu/deploy/scripts/gha-kx-test-host-refresh.test.mjs` (17 cases, all pass locally on bash 3.2 and in a real
 `git clone --depth 1`; CI `release-protect-selftest` runs it and `bash -n`): the REAL driver runs against `test/host-refresh-shim/aws`
 (fake S3 store; SSM `send-command` executes the driver's remote script locally with the fixture refresh env overrides so the real
 `kx-host-refresh.sh` runs end to end), `gh` (fake run metadata) and `flock` (no util-linux on macOS). Cases: plan (staging from
@@ -158,10 +161,10 @@ tooling digests printed); plan determinism across runs; apply (plan-run + digest
 second apply, render, lock released, env incl. nested key + dotfile unchanged, no secret in logs); apply without `plan_run_id`; missing
 marker; host changed since plan (digest mismatch, nothing applied); tampered tooling / expired marker; failing or wrong-branch or API-error
 plan-run metadata; held deploy lock (plan refused, apply times out, nothing changed); failed host apply (host lock held) stops clearly; a
-non-terminal SSM command is reported as still running (honest, no marker); a tampered staged tooling file is refused on the host before it
+non-terminal SSM command is reported as still running (honest, no marker); a non-terminal apply is not called failed/restored and keeps the deploy lock; a tampered staged tooling file is refused on the host before it
 runs (digest mismatch); a failure after a successful first apply is worded by stage (NOT auto-restored; backup stamp named); denied AWS
 permissions (`s3:PutObject`, `ssm:SendCommand`, `ec2:DescribeInstances`, `s3:ListBucket`) stop and NAME the permission without widening IAM;
-non-kx-test or metachar bucket / non-eu-central-1 region / foreign repo / non-main or unset ref / bad mode / non-numeric plan id refused
+non-kx-test or metachar or multi-line bucket / non-eu-central-1 region / foreign repo / non-main or unset ref / bad mode / non-numeric plan id refused
 before any AWS call; script executable and syntax-checked.
 
 Not tested live: AWS IAM/SSM/S3 behaviour is UNVERIFIED until the first dispatched run; no cloud call is made by the tests or this PR.

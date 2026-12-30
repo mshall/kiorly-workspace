@@ -64,7 +64,7 @@ GITHUB_SHA="${GITHUB_SHA:-}"
 PLAN_RUN_ID="${PLAN_RUN_ID:-}"
 
 STAGE=""; TMP=""; INSTANCE_ID=""; LOCK_HELD=0; LOCK_BODY=""; PINNED_FROM_WORKTREE=0
-SH_SHA=""; MF_SHA=""; GEN_SHA=""
+SH_SHA=""; MF_SHA=""; GEN_SHA=""; HOST_BACKUP_NOTE=""
 PLAN_OUT=""; PLAN_RC=""; PLAN_DIGEST=""; PLAN_CHANGES=""
 MARKER_FILE=""; MARKER_PLAN_DIGEST=""; MARKER_PLAN_RC=""; MARKER_HEAD_SHA=""
 BACKUP_STAMP=""
@@ -105,9 +105,12 @@ summary() { [ -z "${GITHUB_STEP_SUMMARY:-}" ] || printf '%s\n' "$1" >> "$GITHUB_
 validate_env() {
   case "$MODE" in plan|apply) ;; *) echo "STOP: MODE must be plan or apply (got '${MODE}')" >&2; usage ;; esac
   [ "$AWS_REGION" = "eu-central-1" ] || fail "refusing: AWS_REGION must be eu-central-1 (kx-test); got '${AWS_REGION}'"
-  # DEPLOY_BUCKET is interpolated into remote script text: strict character allowlist first (no spaces, quotes, $, ;, /, ..).
-  printf '%s' "$DEPLOY_BUCKET" | grep -Eq '^kx-test-[a-z0-9][a-z0-9-]{0,62}$' \
-    || fail "refusing: DEPLOY_BUCKET must match ^kx-test-[a-z0-9][a-z0-9-]*$ (got '${DEPLOY_BUCKET}')"
+  # DEPLOY_BUCKET is interpolated into remote script text: whole-value character allowlist (case patterns match the entire value, so
+  # an embedded newline or any shell metacharacter is refused; a line-wise regex would accept "kx-test-a\n$(cmd)").
+  case "$DEPLOY_BUCKET" in kx-test-*) ;; *) fail "refusing: DEPLOY_BUCKET must match ^kx-test-[a-z0-9][a-z0-9-]*$ (got '${DEPLOY_BUCKET}')" ;; esac
+  case "${DEPLOY_BUCKET#kx-test-}" in ''|[!a-z0-9]*) fail "refusing: DEPLOY_BUCKET must match ^kx-test-[a-z0-9][a-z0-9-]*$ (got '${DEPLOY_BUCKET}')" ;; esac
+  case "${DEPLOY_BUCKET#kx-test-}" in *[!a-z0-9-]*) fail "refusing: DEPLOY_BUCKET must match ^kx-test-[a-z0-9][a-z0-9-]*$ (got '${DEPLOY_BUCKET}')" ;; esac
+  [ "${#DEPLOY_BUCKET}" -le 71 ] || fail "refusing: DEPLOY_BUCKET is longer than the allowed 71 characters"
   case "$DEPLOY_BUCKET" in
     *prod*|*live*|*pilot*|*public*) fail "refusing: DEPLOY_BUCKET looks like production/live/pilot" ;;
   esac
@@ -210,6 +213,20 @@ resolve_instance() {
   echo "host: resolved kx-test instance by tag KxEnv=test"
 }
 
+# Used when the SSM state is unknown or a command may still be running on the host: leave the deploy lock in place (it goes stale after
+# LOCK_STALE_MINUTES) so a release cannot start against a half-finished state, and name the backup stamp when one exists.
+keep_lock_and_fail() {
+  local msg="$1"
+  if [ "$LOCK_HELD" = 1 ]; then
+    echo "NOTE: the deploy lock $LOCK_KEY is left in place (stale after ${LOCK_STALE_MINUTES}m) because a command may still be running" >&2
+    LOCK_HELD=0
+  fi
+  if [ -n "$HOST_BACKUP_NOTE" ]; then
+    echo "NOTE: backup stamp $HOST_BACKUP_NOTE is the rollback point (/var/backups/kx-host-refresh/$HOST_BACKUP_NOTE)" >&2
+  fi
+  fail "$msg"
+}
+
 HOST_LAST_OUT=""; HOST_LAST_STATUS=""
 host_exec() { # label, remote-script-file; polls the invocation to a terminal status within WAIT_SECONDS
   local label="$1" script="$2" b64 cid params inv st out err tries max_tries code
@@ -231,16 +248,16 @@ host_exec() { # label, remote-script-file; polls the invocation to a terminal st
       if grep -qE 'AccessDenied|AccessDeniedException|Forbidden' "$TMP/aws.err"; then
         aws_fail "ssm:GetCommandInvocation" "the kx-test command for $label" "$TMP/aws.err"
       fi
-      if grep -q 'InvocationDoesNotExist' "$TMP/aws.err"; then
-        st="InvocationDoesNotExist"
+      if grep -qE 'InvocationDoesNotExist|Throttl|TooManyRequests' "$TMP/aws.err"; then
+        st="$(grep -q 'InvocationDoesNotExist' "$TMP/aws.err" && echo InvocationDoesNotExist || echo Throttled)"
       else
         code="$(grep -oE '\(([A-Za-z0-9]+)\)' "$TMP/aws.err" | head -1 | tr -d '()')"
-        fail "could not read the SSM invocation for $label (AWS code: ${code:-unknown}); state unknown - check the host before any further action"
+        keep_lock_and_fail "could not read the SSM invocation for $label (AWS code: ${code:-unknown}); state unknown - check the host before any further action"
       fi
     fi
     tries=$((tries + 1))
     if [ "$tries" -ge "$max_tries" ]; then
-      fail "SSM command for $label is still ${st} after ${WAIT_SECONDS}s; it was NOT reported as failed or restored and may still be running on the host - do not retry blindly; check the host (mode=plan) before any further action"
+      keep_lock_and_fail "SSM command for $label is still ${st} after ${WAIT_SECONDS}s; it was NOT reported as failed or restored and may still be running on the host - do not retry blindly; check the host (mode=plan) before any further action"
     fi
     sleep 5
   done
@@ -558,6 +575,7 @@ run_apply() {
   printf '%s\n' "$HOST_LAST_OUT" | grep -q '^@@APPLY_RC=0$' || fail "host apply output lacks @@APPLY_RC=0"
   BACKUP_STAMP="$(printf '%s\n' "$HOST_LAST_OUT" | sed -n 's/^backup: .*\/\([^/]*\) (lib, units, env, release.txt) - root-only$/\1/p' | tail -1)"
   [ -n "$BACKUP_STAMP" ] || fail "apply output did not name the backup stamp"
+  HOST_BACKUP_NOTE="$BACKUP_STAMP"
   remote_post > "$TMP/remote-post.sh"
   if ! host_exec "post-apply plan + idempotency" "$TMP/remote-post.sh"; then
     echo "STOP: the first --apply reported success (backup stamp $BACKUP_STAMP), but the post-apply check failed (SSM status=$HOST_LAST_STATUS)." >&2

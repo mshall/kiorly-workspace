@@ -201,6 +201,7 @@ function ssm(argv) {
     if (!fs.existsSync(f)) err('An error occurred (InvocationDoesNotExist) when calling the GetCommandInvocation operation: Invocation does not exist');
     const inv = JSON.parse(fs.readFileSync(f, 'utf8'));
     if (process.env.FAKE_SSM_STATUS) inv.Status = process.env.FAKE_SSM_STATUS;
+    if (process.env.FAKE_SSM_INPROGRESS_CALL && String(opts['command-id']).split('-').pop() === String(process.env.FAKE_SSM_INPROGRESS_CALL)) inv.Status = 'InProgress';
     process.stdout.write(JSON.stringify(inv));
     return;
   }

@@ -317,6 +317,9 @@ test('refuses non-kx-test targets, a non-main ref and bad inputs before any AWS 
     r = run(f, { MODE: 'plan', DEPLOY_BUCKET: 'kx-test-x;touch /tmp/pwned' });
     assert.equal(r.code, 1, r.out);
     assert.match(r.out, /DEPLOY_BUCKET must match \^kx-test-/);
+    r = run(f, { MODE: 'plan', DEPLOY_BUCKET: 'kx-test-a\n$(id)' });
+    assert.equal(r.code, 1, r.out);
+    assert.match(r.out, /DEPLOY_BUCKET must match \^kx-test-/);
     r = run(f, { MODE: 'plan', AWS_REGION: 'us-east-1' });
     assert.equal(r.code, 1, r.out);
     assert.match(r.out, /AWS_REGION must be eu-central-1/);
@@ -348,6 +351,22 @@ test('a non-terminal SSM command is reported as still running (honest, not faile
     assert.ok(!existsSync(markerPath(f, 9001)), 'no plan marker on a non-terminal plan');
     assert.equal(readFileSync(join(f.lib, 'kx-render-env.sh'), 'utf8'), '# stale host renderer (3 Dec)\n');
     assert.equal(readdirSync(f.backups).length, 0);
+  } finally { rmSync(f.root, { recursive: true, force: true }); }
+});
+
+test('a non-terminal apply command is not called failed/restored, keeps the deploy lock and names the backup point', () => {
+  const f = fixture();
+  try {
+    let r = run(f, { MODE: 'plan' }); // SSM calls 1-3
+    assert.equal(r.code, 0, r.out);
+    // apply run: call 4 verify-source, 5 plan, 6 apply -> reported InProgress at the bound
+    r = run(f, { MODE: 'apply', PLAN_RUN_ID: '9001', GITHUB_RUN_ID: '9100', GITHUB_SHA: APPLY_SHA, FAKE_SSM_INPROGRESS_CALL: '6', KX_HOST_REFRESH_WAIT_SECONDS: '0' });
+    assert.equal(r.code, 1, r.out);
+    assert.match(r.out, /SSM command for apply is still InProgress after 0s; it was NOT reported as failed or restored and may still be running on the host/);
+    assert.match(r.out, /the deploy lock locks\/gha-deploy\.lock is left in place/);
+    assert.ok(existsSync(lockPath(f)), 'deploy lock is left in place while the command may still be running');
+    assert.ok(!/host --apply failed/.test(r.out), 'a non-terminal status must not be reported as a failed apply');
+    assertNoSecrets(r.out);
   } finally { rmSync(f.root, { recursive: true, force: true }); }
 });
 
