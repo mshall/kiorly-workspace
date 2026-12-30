@@ -8,9 +8,10 @@
 # Q-524: the names in {provider,marketplace}.per-domain.template may take their value from the optional per-domain secret bag
 # named after the service stem (provider|marketplace), overriding the platform union for that service file only. Shared-group
 # names (KIORLY_WEBHOOK_SECRET, KIORLY_RECORD_SHARE_HMAC_SECRET, LINK_TOUCH_SIGNING_SECRET, SEPARATION_PORT_SECRET) are never in
-# the per-domain allowlists. An absent bag means no overrides; a non-object bag, a newline in a string value, a missing/empty/
-# invalid/duplicate per-domain allowlist or a per-domain name outside the main allowlist fails closed (exit 65) with nothing new
-# written. The renderer never writes a secret store and never creates a value: bags are created/valued only in a window.
+# the per-domain allowlists. An absent bag means no overrides; an EXISTING bag that cannot be read or is empty is never treated as
+# absent (exit 65, no silent fallback to the platform-union keys), and a non-object bag, a newline in a string value, a
+# missing/empty/invalid/duplicate per-domain allowlist or a per-domain name outside the main allowlist fails closed (exit 65)
+# with nothing new written. A failed `mv` into place is also exit 65 (never logs "wrote" for a rename that did not happen). The renderer never writes a secret store and never creates a value: bags are created/valued only in a window.
 # Test-only path overrides (never set on the host): KX_LIB, KX_RELEASE_DIR, KX_ENV_OUT, KX_ENV_ALLOWLIST_DIR.
 . "${KX_LIB:-/usr/local/lib/kx/kx-lib.sh}"
 REL="${KX_RELEASE_DIR:-/opt/kx/releases/current}"; OUT="${KX_ENV_OUT:-/opt/kx/env}"; ALLOWLIST_DIR="${KX_ENV_ALLOWLIST_DIR:-/usr/local/lib/kx}"; umask 077; mkdir -p "$OUT"
@@ -29,7 +30,7 @@ for product in $KX_PRODUCTS; do
   else
     [ -n "$pw" ] && printf 'DATABASE_URL=postgresql://%s:%s@%s:%s/%s?schema=public\n' "$product" "$pw" "$host" "$port" "$product" >> "$f"
   fi
-  mv "$f" "$OUT/$product.env"
+  if ! mv "$f" "$OUT/$product.env"; then rm -f "$f"; echo "kx-render-env: could not write $OUT/$product.env (rename failed)" >&2; exit 65; fi
   # Q-533: keep the platform union of this very run in memory for the two per-service files derived below (same lines, same order).
   if [ "$product" = platform ]; then platform_union="$(cat "$OUT/$product.env")"; platform_rendered=1; fi
 done
@@ -56,7 +57,15 @@ load_allowlist() { # $1 = allowlist path; prints the sanitized names one per lin
 }
 load_domain_bag() { # $1 = service stem (provider|marketplace); prints the bag JSON ('{}' when absent); fails closed (65) on a non-object or a newline in a string value
   local svc="$1" bag
-  bag="$(kx_secret_get "$svc" 2>/dev/null || echo '{}')"; [ -n "$bag" ] || bag='{}'
+  if kx_secret_exists "$svc"; then
+    # An EXISTING bag that cannot be read or comes back empty must never look like "no overrides": that would silently hand the
+    # service the platform-union FIELD_ENCRYPTION_KEY/client credentials (wrong-key start once per-domain keys differ). Fail closed.
+    if ! bag="$(kx_secret_get "$svc" 2>/dev/null)" || [ -z "$bag" ]; then
+      echo "kx-render-env: per-domain secret bag $svc exists but could not be read (nothing written)" >&2; return 65
+    fi
+  else
+    bag='{}'
+  fi
   if ! jq -e 'type == "object"' >/dev/null 2>&1 <<<"$bag"; then
     echo "kx-render-env: per-domain secret bag $svc is not a JSON object (nothing written)" >&2; return 65
   fi
@@ -102,7 +111,7 @@ render_service_env() { # $1 = service stem, $2 = main allowlist names, $3 = per-
     kx_log "per-service env $target not written (no allowlisted name has a value)"
     return 0
   fi
-  mv "$new" "$target"
+  if ! mv "$new" "$target"; then rm -f "$new"; echo "kx-render-env: could not write $target (rename failed)" >&2; return 65; fi
   kx_log "wrote $target ($count names)"
 }
 if [ "$platform_rendered" != 1 ]; then echo "kx-render-env: platform is not in KX_PRODUCTS; cannot derive the per-service env files" >&2; exit 65; fi

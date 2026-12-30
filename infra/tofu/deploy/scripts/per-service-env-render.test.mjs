@@ -13,7 +13,7 @@
 // overridden from the optional per-domain secret bag (provider|marketplace); shared-group names may not. No value here.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, statSync, rmSync, readdirSync, copyFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -74,6 +74,7 @@ function runRenderer(fx, opts = {}) {
     KX_PRODUCTS: opts.products ?? 'platform kiorly_provider',
     KX_DATABASES: opts.databases ?? 'platform kiorly_provider',
     KX_DB_MODE: opts.dbMode ?? 'host',
+    ...(opts.env ?? {}),
   };
   const r = spawnSync('bash', [renderer], { encoding: 'utf8', env });
   return { status: r.status, stdout: r.stdout ?? '', stderr: r.stderr ?? '' };
@@ -515,3 +516,70 @@ test('Q-524 fixture: absent/empty per-domain values fall back to the platform un
     }
   }
 });
+
+test('Q-524 item-2 fix: an EXISTING per-domain bag that cannot be read or is empty fails closed 65 (never falls back to platform-union keys)', () => {
+  const urls = 'OIDC_ISSUER=fixture-url-issuer-value\n';
+  const platformBag = { FIELD_ENCRYPTION_KEY: 'fixture-platform-field-key-value', KIORLY_CLIENT_KEY: 'fixture-platform-client-key-value', KIORLY_CLIENT_SECRET: 'fixture-platform-client-secret-value' };
+  const failures = [
+    ['read fails (throttled/denied)', 'kx_secret_get() { if [ "$1" = provider ]; then return 1; fi; local f="$FIXTURE_DIR/$1.json"; [ -f "$f" ] && cat "$f" || return 1; }'],
+    ['read returns empty', 'kx_secret_get() { if [ "$1" = provider ]; then return 0; fi; local f="$FIXTURE_DIR/$1.json"; [ -f "$f" ] && cat "$f" || return 1; }'],
+  ];
+  for (const [label, override] of failures) {
+    const fx = makeFixture({ urls, platformBag });
+    try {
+      // The provider secret EXISTS (kx_secret_exists true) but the read fails/returns empty; the other secrets read normally.
+      writeFileSync(join(fx.dirs.lib, 'kx-lib.sh'), STUB_LIB + '\n' + 'kx_secret_exists() { [ "$1" = provider ] && return 0; [ -f "$FIXTURE_DIR/$1.json" ]; }\n' + override + '\n');
+      const r = runRenderer(fx);
+      assert.equal(r.status, 65, `${label}: must fail closed with exit 65 (got ${r.status}: ${r.stderr})`);
+      assert.ok(r.stderr.includes('provider') && r.stderr.includes('could not be read'), `${label}: clear names-only error (no value)`);
+      assert.ok(!existsSync(join(fx.dirs.out, 'provider.env')), `${label}: provider.env must not be written`);
+      assert.ok(!existsSync(join(fx.dirs.out, 'marketplace.env')), `${label}: marketplace.env must not be written (both bags are validated first)`);
+      noTempFiles(fx);
+      for (const s of Object.values(platformBag)) assert.ok(!r.stdout.includes(s) && !r.stderr.includes(s), `${label}: no value leaked`);
+    } finally {
+      rmSync(fx.root, { recursive: true, force: true });
+    }
+  }
+});
+
+test('Q-524 item-2 fix: an absent provider bag still means no overrides (the platform-union fallback) while marketplace bag works', () => {
+  const fx = makeFixture({ urls: 'OIDC_ISSUER=fixture-url-issuer-value\n', platformBag: { FIELD_ENCRYPTION_KEY: 'fixture-platform-field-key-value', KIORLY_CLIENT_KEY: 'fixture-platform-client-key-value', KIORLY_CLIENT_SECRET: 'fixture-platform-client-secret-value' } });
+  try {
+    const r = runRenderer(fx);
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(readEnvMap(join(fx.dirs.out, 'provider.env')).get('FIELD_ENCRYPTION_KEY'), 'fixture-platform-field-key-value', 'absent bag: platform-union value stays');
+    noTempFiles(fx);
+  } finally {
+    rmSync(fx.root, { recursive: true, force: true });
+  }
+});
+
+test('Q-524 item-2 fix: a failed mv never logs "wrote" and exits 65 (both the product loop and the per-service rename)', () => {
+  const urls = 'OIDC_ISSUER=fixture-url-issuer-value\n';
+  const platformBag = { FIELD_ENCRYPTION_KEY: 'fixture-platform-field-key-value' };
+  const mkStub = (fx, failTarget) => {
+    const bin = join(fx.root, 'bin'); mkdirSync(bin, { recursive: true });
+    writeFileSync(join(bin, 'mv'), `#!/usr/bin/env bash\nfor last; do :; done\nif [ "$last" = "${failTarget}" ]; then echo "mv: simulated rename failure" >&2; exit 1; fi\nexec /bin/mv "$@"\n`);
+    chmodSync(join(bin, 'mv'), 0o755);
+    return bin;
+  };
+  for (const [label, failName, absentName] of [
+    ['per-service provider.env rename', 'provider.env', 'provider.env'],
+    ['product platform.env rename', 'platform.env', 'platform.env'],
+  ]) {
+    const fx = makeFixture({ urls, platformBag });
+    try {
+      const out = fx.dirs.out;
+      const bin = mkStub(fx, join(out, failName));
+      const r = runRenderer(fx, { env: { PATH: `${bin}:${process.env.PATH}` } });
+      assert.equal(r.status, 65, `${label}: must fail closed with exit 65 (got ${r.status}: ${r.stderr})`);
+      assert.ok(r.stderr.includes('could not write'), `${label}: clear names-only error`);
+      assert.ok(!r.stderr.includes('wrote '), `${label}: never logs wrote when the rename failed`);
+      assert.ok(!existsSync(join(out, absentName)), `${label}: target must not exist after a failed rename`);
+      noTempFiles(fx);
+    } finally {
+      rmSync(fx.root, { recursive: true, force: true });
+    }
+  }
+});
+
