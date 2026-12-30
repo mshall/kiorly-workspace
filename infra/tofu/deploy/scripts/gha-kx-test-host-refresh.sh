@@ -57,7 +57,7 @@ GITHUB_RUN_ATTEMPT="${GITHUB_RUN_ATTEMPT:-1}"
 GITHUB_SHA="${GITHUB_SHA:-}"
 PLAN_RUN_ID="${PLAN_RUN_ID:-}"
 
-STAGE=""; TMP=""; INSTANCE_ID=""; LOCK_HELD=0; LOCK_BODY=""
+STAGE=""; TMP=""; INSTANCE_ID=""; LOCK_HELD=0; LOCK_BODY=""; PINNED_FROM_WORKTREE=0
 PLAN_OUT=""; PLAN_RC=""; PLAN_DIGEST=""; PLAN_CHANGES=""
 MARKER_FILE=""; MARKER_PLAN_DIGEST=""; MARKER_PLAN_RC=""; MARKER_HEAD_SHA=""
 BACKUP_STAMP=""
@@ -141,10 +141,24 @@ prepare_stage() {
   STAGE="$(mktemp -d "${TMPDIR:-/tmp}/kx-gha-refresh.XXXXXX")" || fail "cannot create a staging dir"
   jq -e --arg pin "$PIN" '.pinnedCommit == $pin' "$here/host-refresh-manifest.json" >/dev/null 2>&1 \
     || fail "manifest pinnedCommit is not the expected pin $PIN"
+  local name want got
   for p in $(jq -r '.files[].path' "$here/host-refresh-manifest.json"); do
-    git -C "$root" show "$PIN:$p" > "$STAGE/$(basename "$p")" 2>"$TMP/git.err" \
-      || fail "git show $PIN:$p failed (the workflow checks out full history; fetch-depth: 0)"
+    name="$(basename "$p")"
+    if git -C "$root" cat-file -e "$PIN:$p" 2>/dev/null; then
+      git -C "$root" show "$PIN:$p" > "$STAGE/$name" 2>"$TMP/git.err" || fail "git show $PIN:$p failed"
+    else
+      # Shallow CI checkout (for example a pull_request selftest with fetch-depth 1): the pinned commit object is absent.
+      # The manifest pins every payload file by sha256 (and pinnedCommit must equal PIN); take the working-tree file ONLY if its
+      # sha256 equals that pinned value. The production workflow checks out full history (fetch-depth: 0) so it uses git show.
+      [ -f "$root/$p" ] || fail "pinned commit $PIN object absent and $p is missing from the working tree"
+      want="$(jq -r --arg n "$name" '.files[] | select(.name == $n) | .sha256' "$here/host-refresh-manifest.json")"
+      got="$(sha256_file "$root/$p")"
+      [ "$want" = "$got" ] || fail "pinned commit $PIN object absent and working-tree $p does not match the manifest sha256; cannot stage"
+      cp "$root/$p" "$STAGE/$name" || fail "cannot copy $p into the staging dir"
+      PINNED_FROM_WORKTREE=1
+    fi
   done
+  if [ "${PINNED_FROM_WORKTREE:-0}" = 1 ]; then echo "step0_note: pinned commit object absent in this shallow checkout; payload staged from the working tree with every manifest sha256 matched"; fi
   cp "$here/kx-host-refresh.sh" "$here/kx-host-refresh-manifest.mjs" "$here/host-refresh-manifest.json" "$STAGE/" \
     || fail "cannot copy the refresh tooling into the staging dir"
   printf 'KX_ENV=test\n' > "$STAGE/.host.env.test"   # non-secret stand-in so --verify-source can run off-host
