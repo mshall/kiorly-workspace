@@ -1,0 +1,6 @@
+# Q-524 per-domain override allowlist for /opt/kx/env/provider.env (owner provider). NAMES ONLY, one line each; values never live here.
+# A listed name may be overridden only from the optional `provider` per-domain secret bag; never list shared-group names (Q-524 doc: R2/R6, Q-531 4.1).
+FIELD_ENCRYPTION_KEY
+FIELD_ENCRYPTION_KEY_PREVIOUS
+KIORLY_CLIENT_KEY
+KIORLY_CLIENT_SECRET
