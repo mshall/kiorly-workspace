@@ -194,7 +194,7 @@
       "id": "G07-P9",
       "kind": "prerequisite",
       "chainRow": null,
-      "label": "SSM path ready: account 990597228737, region eu-central-1, instance i-0823d9ef0bcda4a52, document AWS-RunShellScript; every CommandId recorded",
+      "label": "SSM path ready: account 990597228737, region eu-central-1, instance kx-test-host-0, document AWS-RunShellScript; every CommandId recorded",
       "state": "UNVERIFIED",
       "met": false,
       "applicable": true,
@@ -323,7 +323,7 @@
       "id": "G07-P9",
       "kind": "prerequisite",
       "state": "UNVERIFIED",
-      "label": "SSM path ready: account 990597228737, region eu-central-1, instance i-0823d9ef0bcda4a52, document AWS-RunShellScript; every CommandId recorded",
+      "label": "SSM path ready: account 990597228737, region eu-central-1, instance kx-test-host-0, document AWS-RunShellScript; every CommandId recorded",
       "owner": "operator"
     },
     {
