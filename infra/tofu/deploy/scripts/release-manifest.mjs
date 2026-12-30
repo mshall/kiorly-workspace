@@ -16,6 +16,7 @@
 //   rollback-check --target target.json --current current.json compatibility of rolling back from current to target
 //   plan-rotation --inventory inventory.json --service S --digest D [--depth N]   prints the ordered tag operations ("tag <tag> <digest>") that keep every old digest protected
 //   inventory-oci --repo <registry-host/repository>            prints {repository, images:[{digest,tags}]} through the OCI distribution API (token in KX_REGISTRY_BASIC=user:password)
+//   pinned-refs  --release-env release.env --compose docker-compose.yml [--registry R]   every image the release.env pins (Q-614 deploy preflight), one "service<TAB>sourceRef" per line
 // Exit codes: 0 ok, 1 findings, 64 usage.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -46,6 +47,20 @@ export function parseComposeImages(text) {
   return out;
 }
 export const serviceId = (envVar) => envVar.replace(/_TAG$/, '').toLowerCase().replace(/_/g, '-');
+
+// Q-614 (D-AG): every image the release.env pins, resolved through the same compose-image single source buildManifest uses. Absent and "unset" tags are not pins.
+export function pinnedRefs(releaseEnvText, composeText, registry) {
+  const rel = parseEnv(releaseEnvText);
+  const base = String(registry || rel.KX_REGISTRY || '').replace(/\/$/, '');
+  if (!base) throw new Error('registry is required (pass --registry or set KX_REGISTRY)');
+  const out = [];
+  for (const { repository, envVar } of parseComposeImages(composeText)) {
+    const tag = rel[envVar];
+    if (!tag || tag === 'unset') continue;
+    out.push({ service: serviceId(envVar), envVar, repository, tag, sourceRef: `${base}/${repository}:${tag}` });
+  }
+  return out;
+}
 
 // W415 (D-T): the first real protected release showed that every service in release.env needs compat values, so a release that carries only its own product's values failed after the deploy.
 // A service whose image digest is UNCHANGED since the previous manifest keeps the values recorded there (provenance 'carried-forward'); with `bootstrap` (first adoption only), the
@@ -182,6 +197,11 @@ async function main(argv) {
   if (cmd === 'rollback-check') { const errs = rollbackCheck(read(arg(a, '--target')), read(arg(a, '--current'))); if (errs.length) return fail(errs); console.log('ok rollback is compatible'); return 0; }
   if (cmd === 'plan-rotation') { const { ops } = planRotation(read(arg(a, '--inventory')), arg(a, '--service'), arg(a, '--digest'), Number(arg(a, '--depth') ?? DEFAULT_DEPTH)); for (const o of ops) console.log(o.join(' ')); return 0; }
   if (cmd === 'inventory-oci') { process.stdout.write(JSON.stringify(await inventoryOci(arg(a, '--repo'))) + '\n'); return 0; }
-  console.error('usage: release-manifest.mjs build|validate|verify|rollback-check|plan-rotation|inventory-oci ...'); return 64;
+  if (cmd === 'pinned-refs') {
+    const text = readFileSync(arg(a, '--release-env'), 'utf8');
+    for (const r of pinnedRefs(text, readFileSync(arg(a, '--compose'), 'utf8'), arg(a, '--registry'))) console.log(`${r.service}\t${r.sourceRef}`);
+    return 0;
+  }
+  console.error('usage: release-manifest.mjs build|validate|verify|rollback-check|plan-rotation|inventory-oci|pinned-refs ...'); return 64;
 }
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main(process.argv.slice(2)).then((rc) => process.exit(rc), (e) => { console.error(`FAIL ${e.message}`); process.exit(1); });
