@@ -25,7 +25,7 @@
   "routing": {
     "method": "eth0-rx-tx-differential",
     "interface": "eth0",
-    "collectedVia": "SSM RunShellScript on i-0823d9ef0bcda4a52 (eu-central-1, account 990597228737): docker exec <container> cat /proc/net/dev (eth0 only; lo excluded)",
+    "collectedVia": "SSM RunShellScript on kx-test-host-0 (eu-central-1, account 990597228737): docker exec <container> cat /proc/net/dev (eth0 only; lo excluded)",
     "quietBaseline": {
       "window": { "fromUtc": "REPLACE_QUIET_START_UTC", "toUtc": "REPLACE_QUIET_END_UTC" },
       "before": { "kx-test-platform-provider-1": { "rxBytes": 0, "txBytes": 0 }, "kx-test-platform-api-1": { "rxBytes": 0, "txBytes": 0 } },

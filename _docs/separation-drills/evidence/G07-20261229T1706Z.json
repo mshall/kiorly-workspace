@@ -1,0 +1,114 @@
+{
+ "gate": "G07",
+ "level": "health+availability (two-service Provider Services container)",
+ "title": "Provider Services down while Marketplace browses and shows honest unavailable states",
+ "environment": "AWS TEST",
+ "kind": "REAL_TEST",
+ "mockOnly": false,
+ "evidenceLabel": "REAL_TEST",
+ "buildId": "1073f5f0682459fcabc42edeb454dbe0ea27c01a",
+ "buildAt": "2026-12-29T16:17:04.196Z",
+ "startedAt": "2026-12-29T17:05:29Z",
+ "finishedAt": "2026-12-29T17:06:02Z",
+ "artifact": "_docs/separation-drills/evidence/G07-20261229T1706Z.json",
+ "injection": "AWS SSM on kx-test-host-0: docker stop kx-test-platform-provider-1 (Provider Services); restored with docker start kx-test-platform-provider-1. No deploy, no flag, no production/pilot.",
+ "checks": [
+  {
+   "name": "preflight build-id",
+   "observed": "1073f5f0682459fcabc42edeb454dbe0ea27c01a",
+   "ok": true
+  },
+  {
+   "name": "providers down: marketplace api health",
+   "request": "GET https://api.test.kiorly.com/api/v1/health/ready",
+   "observed": "200",
+   "expected": "200 (marketplace stays up)",
+   "ok": true
+  },
+  {
+   "name": "providers down: admin health",
+   "request": "GET https://admin.test.kiorly.com/api/v1/health/ready",
+   "observed": "200",
+   "expected": "200",
+   "ok": true
+  },
+  {
+   "name": "providers down: marketplace browse availability/decision?market=EG",
+   "request": "GET https://api.test.kiorly.com/api/v1/availability/decision?market=EG",
+   "observed": "200",
+   "expected": "200 (marketplace browse continues)",
+   "ok": true
+  },
+  {
+   "name": "providers down: provider-backed search",
+   "request": "GET https://api.test.kiorly.com/api/v1/search/providers?specialty=cardiology",
+   "observed": "502 (no fake data)",
+   "expected": "honest unavailable (non-200, no fake data)",
+   "ok": true
+  },
+  {
+   "name": "providers down: specialties",
+   "request": "GET https://api.test.kiorly.com/api/v1/specialties",
+   "observed": "503",
+   "expected": "honest unavailable (non-200)",
+   "ok": true
+  },
+  {
+   "name": "providers down: care-types",
+   "request": "GET https://api.test.kiorly.com/api/v1/care-types",
+   "observed": "503",
+   "expected": "honest unavailable (non-200)",
+   "ok": true
+  },
+  {
+   "name": "other provider apps unaffected: dental/healthz",
+   "request": "GET https://dental.test.kiorly.com/healthz",
+   "observed": "200",
+   "expected": "200 (only Provider Services was stopped)",
+   "ok": true
+  },
+  {
+   "name": "other provider apps unaffected: radiology/healthz",
+   "request": "GET https://radiology.test.kiorly.com/healthz",
+   "observed": "200",
+   "expected": "200 (only Provider Services was stopped)",
+   "ok": true
+  },
+  {
+   "name": "restored: provider container healthy",
+   "observed": "healthy (Up 15 seconds, healthy at 2026-12-29T17:06:02Z)",
+   "expected": "healthy",
+   "ok": true
+  },
+  {
+   "name": "restored: marketplace health",
+   "observed": "200",
+   "expected": "200",
+   "ok": true
+  },
+  {
+   "name": "restored: specialties",
+   "request": "GET https://api.test.kiorly.com/api/v1/specialties",
+   "observed": "200 at 2026-12-29T17:06:00Z",
+   "expected": "200",
+   "ok": true
+  },
+  {
+   "name": "restored: build-id unchanged",
+   "observed": "1073f5f0682459fcabc42edeb454dbe0ea27c01a",
+   "expected": "1073f5f0682459fcabc42edeb454dbe0ea27c01a",
+   "ok": true
+  }
+ ],
+ "notExercised": [
+  "search and directory served from the read model (stale, marked) — read-model projections not in place",
+  "booking and quote show 'unavailable, retry' (honest unavailable state) — needs a synthetic booking flow/auth",
+  "growth, content, reviews keep working",
+  "recover and reconcile clean; no false confirmations or duplicate writes"
+ ],
+ "cleanup": [
+  "kx-test-platform-provider-1 restarted and healthy at 2026-12-29T17:06:02Z; marketplace api health 200; specialties 200 at 17:06:00Z; build-id unchanged 1073f5f0; only the platform-provider container was stopped"
+ ],
+ "verdict": "PARTIAL",
+ "verdictNote": "Q-211 rerun at TEST build 1073f5f0 (17:06Z), health/availability level on the two-service Provider Services container; the spec read-model and booking expectations remain unmet. G07 remains BLOCKED / not PASS in the drill runner; nothing marked MET; no flag, no LIVE, no deploy."
+}

@@ -17,5 +17,5 @@
     {"check": "restored", "observed": "api health 200", "expected": "200"}
   ],
   "notExercised": ["provider sites (robots 403 FEATURE_DISABLED, flag off)", "CLINIC_LINK booking", "widget", "onboarding flow", "provider log 0 requests to marketplace", "attribution outbox queueing"],
-  "notes": "G06 business-level re-run after TEST build 7916e0de (builtAt 18:04:58Z) after preflight READY. kx-test-platform-api-1 stopped via SSM on i-0823d9ef0bcda4a52; api.test specialties+care-types stayed 200; admin.test health/ready and api.test health/ready 502; container started again; health 200. Same PARTIAL subset as the 21 Dec business probe; full spec not yet exercised."
+  "notes": "G06 business-level re-run after TEST build 7916e0de (builtAt 18:04:58Z) after preflight READY. kx-test-platform-api-1 stopped via SSM on kx-test-host-0; api.test specialties+care-types stayed 200; admin.test health/ready and api.test health/ready 502; container started again; health 200. Same PARTIAL subset as the 21 Dec business probe; full spec not yet exercised."
 }
