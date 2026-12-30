@@ -16,7 +16,7 @@
 #   Compose (docker compose config, else UNVERIFIED; text checks always): the TEST override adds platform-control-plane with the platform image tag
 #     (moves with PLATFORM_TAG), container_name kx-test-platform-control-plane, platform.env, PORT=4030, KIORLY_SERVICE_ROLE=control-plane,
 #     JOBS_ENABLED=false, PRISMA_MIGRATE_ON_BOOT=false, NODE_ENV=production, TRUSTED_PROXY_HOPS=1, no published ports, no depends_on, healthcheck on
-#     /api/v1/health/ready, mem_limit 256m, inline logging; caddy gets KX_CONTROL_PLANE_SNAPSHOT=on on TEST only; base compose and the pilot/prod
+#     /api/v1/health/live, mem_limit 256m, inline logging; caddy gets KX_CONTROL_PLANE_SNAPSHOT=on on TEST only; base compose and the pilot/prod
 #     overrides are unchanged and render without the service and with the flag unset (default off).
 # Exit code = number of failed assertions (0 = pass). Docker-dependent blocks print UNVERIFIED when their prerequisite is absent.
 set -uo pipefail
@@ -146,7 +146,7 @@ if [ "$have_compose" = 1 ]; then
     jv "no published host ports" "$work/test.json" '(.services["platform-control-plane"].ports // []) | length' 0
     jv "no depends_on (not on platform-api or platform-provider)" "$work/test.json" '(.services["platform-control-plane"].depends_on // {}) | length' 0
     jv "no compose profile (starts on every TEST release)" "$work/test.json" '(.services["platform-control-plane"].profiles // []) | length' 0
-    jv "healthcheck probes http://127.0.0.1:4030/api/v1/health/ready" "$work/test.json" '.services["platform-control-plane"].healthcheck.test | join(" ") | contains("http://127.0.0.1:4030/api/v1/health/ready")' true
+    jv "healthcheck probes http://127.0.0.1:4030/api/v1/health/live" "$work/test.json" '.services["platform-control-plane"].healthcheck.test | join(" ") | contains("http://127.0.0.1:4030/api/v1/health/live")' true
     jv "healthcheck timing matches platform-provider's style (30s/5s/90s/3)" "$work/test.json" '[.services["platform-control-plane"].healthcheck.interval, .services["platform-control-plane"].healthcheck.timeout, .services["platform-control-plane"].healthcheck.start_period, (.services["platform-control-plane"].healthcheck.retries | tostring)] | join(",")' "30s,5s,1m30s,3"
     jv "mem_limit is 256m" "$work/test.json" '.services["platform-control-plane"].mem_limit' "268435456"
     jv "logging is inline json-file, 10m x 3" "$work/test.json" '.services["platform-control-plane"].logging | .driver + " " + .options["max-size"] + " " + .options["max-file"]' "json-file 10m 3"
