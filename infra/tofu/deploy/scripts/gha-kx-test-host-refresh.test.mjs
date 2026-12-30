@@ -82,6 +82,7 @@ test('plan: stages from the pinned commit, uploads under releases/host-refresh, 
     assert.equal(r.code, 0, r.out);
     assert.match(r.out, /step0: source expected=17 missing=0 mismatch=0 pinned=4ccea5df98c1d3538923cb2ae3d73753ec5be712/);
     assert.match(r.out, /step1: staged objects=21 prefix=s3:\/\/<deploy-bucket>\/releases\/host-refresh\/4ccea5df\/stage\//);
+    assert.match(r.out, /^tooling_digests: kx-host-refresh\.sh=[0-9a-f]{12} host-refresh-manifest\.json=[0-9a-f]{12} kx-host-refresh-manifest\.mjs=[0-9a-f]{12} \(carried into every SSM command\)$/m);
     assert.match(r.out, /^plan: digest=[0-9a-f]{64} rc=1 changes=3$/m);
     assert.match(r.out, /^verify_render: done \(names only; temp dir removed\)$/m);
     assert.match(r.out, /^PLAN_OK run=9001 pin=4ccea5df98c1d3538923cb2ae3d73753ec5be712 tooling_sha256=[0-9a-f]{64} plan_digest=[0-9a-f]{64} plan_rc=1 changes=3 marker=s3:\/\/<deploy-bucket>\/releases\/host-refresh\/4ccea5df\/plan-9001\.json$/m);
@@ -312,7 +313,10 @@ test('refuses non-kx-test targets, a non-main ref and bad inputs before any AWS 
   try {
     let r = run(f, { MODE: 'plan', DEPLOY_BUCKET: 'prod-deploy-111111111111' });
     assert.equal(r.code, 1, r.out);
-    assert.match(r.out, /must be a kx-test deploy bucket/);
+    assert.match(r.out, /DEPLOY_BUCKET must match \^kx-test-/);
+    r = run(f, { MODE: 'plan', DEPLOY_BUCKET: 'kx-test-x;touch /tmp/pwned' });
+    assert.equal(r.code, 1, r.out);
+    assert.match(r.out, /DEPLOY_BUCKET must match \^kx-test-/);
     r = run(f, { MODE: 'plan', AWS_REGION: 'us-east-1' });
     assert.equal(r.code, 1, r.out);
     assert.match(r.out, /AWS_REGION must be eu-central-1/);
@@ -321,13 +325,60 @@ test('refuses non-kx-test targets, a non-main ref and bad inputs before any AWS 
     assert.match(r.out, /this route is for mshall\/kiorly-marketplace or mshall\/kiorly-workspace only/);
     r = run(f, { MODE: 'plan', GITHUB_REF: 'refs/heads/dev' });
     assert.equal(r.code, 1, r.out);
-    assert.match(r.out, /run only from refs\/heads\/main/);
+    assert.match(r.out, /GITHUB_REF must be refs\/heads\/main/);
+    r = run(f, { MODE: 'plan', GITHUB_REF: '' });
+    assert.equal(r.code, 1, r.out);
+    assert.match(r.out, /GITHUB_REF must be refs\/heads\/main \(got 'unset'\)/);
     r = run(f, { MODE: 'bogus' });
     assert.equal(r.code, 64, r.out);
     r = run(f, { MODE: 'apply', PLAN_RUN_ID: 'abc', GITHUB_RUN_ID: '9100', GITHUB_SHA: APPLY_SHA });
     assert.equal(r.code, 1, r.out);
     assert.match(r.out, /PLAN_RUN_ID must be numeric/);
     assert.ok(!existsSync(join(f.s3, FAKE_BUCKET)), 'no object was written for any refused input');
+  } finally { rmSync(f.root, { recursive: true, force: true }); }
+});
+
+test('a non-terminal SSM command is reported as still running (honest, not failed/restored) and does not write a marker', () => {
+  const f = fixture();
+  try {
+    const r = run(f, { MODE: 'plan', FAKE_SSM_STATUS: 'InProgress', KX_HOST_REFRESH_WAIT_SECONDS: '0' });
+    assert.equal(r.code, 1, r.out);
+    assert.match(r.out, /SSM command for verify-source is still InProgress after 0s; it was NOT reported as failed or restored/);
+    assert.match(r.out, /do not retry blindly; check the host \(mode=plan\)/);
+    assert.ok(!existsSync(markerPath(f, 9001)), 'no plan marker on a non-terminal plan');
+    assert.equal(readFileSync(join(f.lib, 'kx-render-env.sh'), 'utf8'), '# stale host renderer (3 Dec)\n');
+    assert.equal(readdirSync(f.backups).length, 0);
+  } finally { rmSync(f.root, { recursive: true, force: true }); }
+});
+
+test('a tampered staged tooling file is refused on the host before it runs (runner digests carried in the SSM command)', () => {
+  const f = fixture();
+  try {
+    const r = run(f, { MODE: 'plan', FAKE_AWS_CORRUPT_KEY: 'stage/kx-host-refresh.sh' });
+    assert.equal(r.code, 1, r.out);
+    assert.match(r.out, /STOP: staged tooling digest mismatch: kx-host-refresh\.sh/);
+    assert.match(r.out, /host --verify-source failed/);
+    assert.ok(!existsSync(markerPath(f, 9001)), 'no plan marker when the staged tooling does not match the runner digest');
+    assert.equal(readFileSync(join(f.lib, 'kx-render-env.sh'), 'utf8'), '# stale host renderer (3 Dec)\n');
+    assert.equal(readdirSync(f.backups).length, 0);
+  } finally { rmSync(f.root, { recursive: true, force: true }); }
+});
+
+test('a failure after a successful first apply is worded by stage: the host is NOT rolled back automatically and the backup stamp is named', () => {
+  const f = fixture();
+  try {
+    let r = run(f, { MODE: 'plan' });
+    assert.equal(r.code, 0, r.out);
+    // plan run used SSM calls 1-3; the apply run calls are 4 verify-source, 5 plan, 6 apply, 7 post-apply, 8 verify-render
+    r = run(f, { MODE: 'apply', PLAN_RUN_ID: '9001', GITHUB_RUN_ID: '9100', GITHUB_SHA: APPLY_SHA, FAKE_SSM_FAIL_CALL: '7' });
+    assert.equal(r.code, 1, r.out);
+    assert.match(r.out, /the first --apply reported success \(backup stamp \d{8}T\d{6}Z\), but the post-apply check failed/);
+    assert.match(r.out, /the host was NOT rolled back automatically\. Backup \/var\/backups\/kx-host-refresh\/\d{8}T\d{6}Z is the rollback point/);
+    // the first apply really did run: files are refreshed and the backup exists
+    assert.equal(sha(readFileSync(join(f.lib, 'kx-render-env.sh'))), manifest.files.find((x) => x.name === 'kx-render-env.sh').sha256);
+    assert.equal(readdirSync(f.backups).length, 1);
+    assert.ok(!existsSync(lockPath(f)), 'the workflow deploy lock is released on failure');
+    assertNoSecrets(r.out);
   } finally { rmSync(f.root, { recursive: true, force: true }); }
 });
 

@@ -44,6 +44,11 @@ function parse(argv) {
 const s3url = (uri) => { const m = /^s3:\/\/([^/]+)\/(.*)$/.exec(uri); if (!m) err(`fake aws: bad s3 uri ${uri}`); return { bucket: m[1], key: m[2] }; };
 const sp = (bucket, key) => path.join(S3, bucket, key);
 function copyTree(src, dst) {
+  if (process.env.FAKE_AWS_CORRUPT_KEY && String(dst).includes(process.env.FAKE_AWS_CORRUPT_KEY)) {
+    fs.mkdirSync(path.dirname(dst), { recursive: true });
+    fs.writeFileSync(dst, '# corrupted-by-test\n');
+    return;
+  }
   const st = fs.statSync(src);
   if (st.isDirectory()) {
     fs.mkdirSync(dst, { recursive: true });
@@ -181,6 +186,10 @@ function ssm(argv) {
     fs.writeFileSync(file, script);
     const r = spawnSync('bash', [file], { env: process.env, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
     const inv = { Status: r.status === 0 ? 'Success' : 'Failed', StandardOutputContent: r.stdout || '', StandardErrorContent: r.stderr || '' };
+    if (process.env.FAKE_SSM_FAIL_CALL && String(cid.split('-').pop()) === String(process.env.FAKE_SSM_FAIL_CALL)) {
+      inv.Status = 'Failed';
+      inv.StandardErrorContent = `${inv.StandardErrorContent}\nsimulated SSM failure for call ${cid.split('-').pop()}`;
+    }
     fs.writeFileSync(path.join(STATE, `inv-${cid}.json`), JSON.stringify(inv));
     process.stdout.write(cid + '\n');
     return;
@@ -190,7 +199,9 @@ function ssm(argv) {
     if (deny('ssm:GetCommandInvocation')) denied('GetCommandInvocation', 'ssm:GetCommandInvocation');
     const f = path.join(STATE, `inv-${opts['command-id']}.json`);
     if (!fs.existsSync(f)) err('An error occurred (InvocationDoesNotExist) when calling the GetCommandInvocation operation: Invocation does not exist');
-    process.stdout.write(fs.readFileSync(f, 'utf8'));
+    const inv = JSON.parse(fs.readFileSync(f, 'utf8'));
+    if (process.env.FAKE_SSM_STATUS) inv.Status = process.env.FAKE_SSM_STATUS;
+    process.stdout.write(JSON.stringify(inv));
     return;
   }
   err(`fake aws: unsupported ssm ${op}`, 250);

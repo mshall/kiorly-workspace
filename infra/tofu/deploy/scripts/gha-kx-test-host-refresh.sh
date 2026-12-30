@@ -30,7 +30,12 @@
 #               mshall/kiorly-workspace - the repo whose Actions run this is), GITHUB_RUN_ID, GITHUB_SHA; for apply: PLAN_RUN_ID
 #               (numeric) and GH_TOKEN (plan-run metadata check via gh api).
 # Optional: KX_HOST_REFRESH_PIN (default 4ccea5df98c1d3538923cb2ae3d73753ec5be712), PLAN_MAX_AGE_MINUTES (default 240),
-#           LOCK_WAIT_MINUTES (default 15), LOCK_STALE_MINUTES (default 40).
+#           LOCK_WAIT_MINUTES (default 15), LOCK_STALE_MINUTES (default 40), KX_HOST_REFRESH_WAIT_SECONDS (SSM completion bound,
+#           default 600; every SSM command is polled to a terminal status - a non-terminal command at the bound is reported as
+#           "still running", never as failed/restored).
+# Provenance: every SSM command carries the runner-computed sha256 of the three staged tooling files (kx-host-refresh.sh, manifest,
+# generator) and the host verifies them before running anything as root; payload files are verified against the pinned manifest.
+# DEPLOY_BUCKET is validated by a strict character allowlist because it is interpolated into the remote script text.
 # Output: names, sha256 digests, counts, statuses and run ids only - never an env file content, a secret value, an instance id or an
 # account id. Exit 0 success; 1 refused/failed (the message says what); 64 usage.
 set -u
@@ -47,6 +52,7 @@ LOCK_KEY="locks/gha-deploy.lock"
 LOCK_WAIT_MINUTES="${LOCK_WAIT_MINUTES:-15}"
 LOCK_STALE_MINUTES="${LOCK_STALE_MINUTES:-40}"
 PLAN_MAX_AGE_MINUTES="${PLAN_MAX_AGE_MINUTES:-240}"
+WAIT_SECONDS="${KX_HOST_REFRESH_WAIT_SECONDS:-600}"
 
 MODE="${MODE:-}"
 AWS_REGION="${AWS_REGION:-}"
@@ -58,6 +64,7 @@ GITHUB_SHA="${GITHUB_SHA:-}"
 PLAN_RUN_ID="${PLAN_RUN_ID:-}"
 
 STAGE=""; TMP=""; INSTANCE_ID=""; LOCK_HELD=0; LOCK_BODY=""; PINNED_FROM_WORKTREE=0
+SH_SHA=""; MF_SHA=""; GEN_SHA=""
 PLAN_OUT=""; PLAN_RC=""; PLAN_DIGEST=""; PLAN_CHANGES=""
 MARKER_FILE=""; MARKER_PLAN_DIGEST=""; MARKER_PLAN_RC=""; MARKER_HEAD_SHA=""
 BACKUP_STAMP=""
@@ -88,7 +95,7 @@ aws_fail() { # action resource error-file
     echo "STOP: report this permission name + error code to the coordinator; do not add IAM permissions in this route." >&2
   else
     echo "STOP: AWS call failed: ${action} on ${resource} (AWS code: ${code:-unknown})." >&2
-    cat "$ef" >&2 2>/dev/null || true
+    echo "STOP: raw AWS error output suppressed (it may contain identifiers); record only the operation label and the code token." >&2
   fi
   exit 1
 }
@@ -98,17 +105,17 @@ summary() { [ -z "${GITHUB_STEP_SUMMARY:-}" ] || printf '%s\n' "$1" >> "$GITHUB_
 validate_env() {
   case "$MODE" in plan|apply) ;; *) echo "STOP: MODE must be plan or apply (got '${MODE}')" >&2; usage ;; esac
   [ "$AWS_REGION" = "eu-central-1" ] || fail "refusing: AWS_REGION must be eu-central-1 (kx-test); got '${AWS_REGION}'"
-  case "$DEPLOY_BUCKET" in
-    kx-test-*) ;;
-    *) fail "refusing: DEPLOY_BUCKET must be a kx-test deploy bucket (got '${DEPLOY_BUCKET}')" ;;
-  esac
+  # DEPLOY_BUCKET is interpolated into remote script text: strict character allowlist first (no spaces, quotes, $, ;, /, ..).
+  printf '%s' "$DEPLOY_BUCKET" | grep -Eq '^kx-test-[a-z0-9][a-z0-9-]{0,62}$' \
+    || fail "refusing: DEPLOY_BUCKET must match ^kx-test-[a-z0-9][a-z0-9-]*$ (got '${DEPLOY_BUCKET}')"
   case "$DEPLOY_BUCKET" in
     *prod*|*live*|*pilot*|*public*) fail "refusing: DEPLOY_BUCKET looks like production/live/pilot" ;;
   esac
   case "$GITHUB_REPOSITORY" in mshall/kiorly-marketplace|mshall/kiorly-workspace) ;; *) fail "refusing: this route is for mshall/kiorly-marketplace or mshall/kiorly-workspace only (got '${GITHUB_REPOSITORY}')" ;; esac
-  [ "${GITHUB_REF:-refs/heads/main}" = "refs/heads/main" ] || fail "refusing: run only from refs/heads/main"
-  case "$PIN" in ????????????????????????????????????????) ;; *) fail "refusing: KX_HOST_REFRESH_PIN must be a 40-hex commit sha" ;; esac
+  [ "${GITHUB_REF:-}" = "refs/heads/main" ] || fail "refusing: GITHUB_REF must be refs/heads/main (got '${GITHUB_REF:-unset}'); this route runs only from main"
+  printf '%s' "$PIN" | grep -Eq '^[0-9a-f]{40}$' || fail "refusing: KX_HOST_REFRESH_PIN must be a 40-hex commit sha"
   case "$GITHUB_RUN_ID" in ''|*[!0-9]*) fail "GITHUB_RUN_ID must be numeric (set by GitHub Actions)" ;; esac
+  case "$WAIT_SECONDS" in ''|*[!0-9]*) fail "KX_HOST_REFRESH_WAIT_SECONDS must be a whole number" ;; esac
   [ -n "$GITHUB_SHA" ] || fail "GITHUB_SHA is required"
   command -v jq >/dev/null 2>&1 || fail "jq is required"
   command -v git >/dev/null 2>&1 || fail "git is required"
@@ -204,8 +211,9 @@ resolve_instance() {
 }
 
 HOST_LAST_OUT=""; HOST_LAST_STATUS=""
-host_exec() { # label, remote-script-file
-  local label="$1" script="$2" b64 cid params inv st out err
+host_exec() { # label, remote-script-file; polls the invocation to a terminal status within WAIT_SECONDS
+  local label="$1" script="$2" b64 cid params inv st out err tries max_tries code
+  max_tries=$((WAIT_SECONDS / 5 + 1)); [ "$max_tries" -lt 1 ] && max_tries=1
   b64="$(base64 < "$script" | tr -d '\n')"
   params="$(jq -n --arg c "echo ${b64} | base64 -d | bash" '{commands:[$c]}')"
   if ! cid="$(aws ssm send-command --region "$AWS_REGION" --instance-ids "$INSTANCE_ID" --document-name AWS-RunShellScript \
@@ -214,11 +222,28 @@ host_exec() { # label, remote-script-file
   fi
   cid="$(printf '%s' "$cid" | tr -d '\r\n')"
   [ -n "$cid" ] && [ "$cid" != "None" ] || fail "SSM send-command returned no command id for $label"
-  aws ssm wait command-executed --region "$AWS_REGION" --command-id "$cid" --instance-id "$INSTANCE_ID" >/dev/null 2>&1 || true
-  if ! inv="$(aws ssm get-command-invocation --region "$AWS_REGION" --command-id "$cid" --instance-id "$INSTANCE_ID" --output json 2>"$TMP/aws.err")"; then
-    aws_fail "ssm:GetCommandInvocation" "the kx-test command for $label" "$TMP/aws.err"
-  fi
-  st="$(printf '%s' "$inv" | jq -r '.Status // "Unknown"')"
+  tries=0; st=""; inv=""
+  while :; do
+    if inv="$(aws ssm get-command-invocation --region "$AWS_REGION" --command-id "$cid" --instance-id "$INSTANCE_ID" --output json 2>"$TMP/aws.err")"; then
+      st="$(printf '%s' "$inv" | jq -r '.Status // "Unknown"')"
+      case "$st" in Success|Failed|Cancelled|TimedOut) break ;; esac
+    else
+      if grep -qE 'AccessDenied|AccessDeniedException|Forbidden' "$TMP/aws.err"; then
+        aws_fail "ssm:GetCommandInvocation" "the kx-test command for $label" "$TMP/aws.err"
+      fi
+      if grep -q 'InvocationDoesNotExist' "$TMP/aws.err"; then
+        st="InvocationDoesNotExist"
+      else
+        code="$(grep -oE '\(([A-Za-z0-9]+)\)' "$TMP/aws.err" | head -1 | tr -d '()')"
+        fail "could not read the SSM invocation for $label (AWS code: ${code:-unknown}); state unknown - check the host before any further action"
+      fi
+    fi
+    tries=$((tries + 1))
+    if [ "$tries" -ge "$max_tries" ]; then
+      fail "SSM command for $label is still ${st} after ${WAIT_SECONDS}s; it was NOT reported as failed or restored and may still be running on the host - do not retry blindly; check the host (mode=plan) before any further action"
+    fi
+    sleep 5
+  done
   out="$(printf '%s' "$inv" | jq -r '.StandardOutputContent // ""')"
   err="$(printf '%s' "$inv" | jq -r '.StandardErrorContent // ""')"
   echo "--- host $label: status=$st ---"
@@ -228,18 +253,36 @@ host_exec() { # label, remote-script-file
   [ "$st" = "Success" ]
 }
 
+# Host-side provenance check: the runner-computed sha256 of the three tooling files is carried INSIDE every SSM command and verified
+# on the host before any of them is executed as root. (Payload files are pinned by the manifest; --verify-source checks them.)
+remote_tooling_check() {
+  cat <<EOF
+sha_of() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "\$1" | awk '{print \$1}'; else shasum -a 256 "\$1" | awk '{print \$1}'; fi; }
+bad=0
+_got=\$(sha_of "\$D/kx-host-refresh.sh" 2>/dev/null || true)
+[ "\$_got" = "$SH_SHA" ] || { echo "STOP: staged tooling digest mismatch: kx-host-refresh.sh"; bad=1; }
+_got=\$(sha_of "\$D/host-refresh-manifest.json" 2>/dev/null || true)
+[ "\$_got" = "$MF_SHA" ] || { echo "STOP: staged tooling digest mismatch: host-refresh-manifest.json"; bad=1; }
+_got=\$(sha_of "\$D/kx-host-refresh-manifest.mjs" 2>/dev/null || true)
+[ "\$_got" = "$GEN_SHA" ] || { echo "STOP: staged tooling digest mismatch: kx-host-refresh-manifest.mjs"; bad=1; }
+[ "\$bad" = 0 ] || exit 1
+EOF
+}
 remote_verify_source() {
   cat <<EOF
 set -eu
 D=$D_REMOTE
 install -d -m 0700 "\$D"
 aws s3 sync "s3://$DEPLOY_BUCKET/$S3_HOST_PREFIX/stage/" "\$D/" --only-show-errors
+$(remote_tooling_check)
 bash "\$D/kx-host-refresh.sh" --verify-source --source-dir "\$D" --manifest "\$D/host-refresh-manifest.json"
 EOF
 }
 remote_plan() {
   cat <<EOF
+set -u
 D=$D_REMOTE
+$(remote_tooling_check)
 out=\$(bash "\$D/kx-host-refresh.sh" --plan --source-dir "\$D" --manifest "\$D/host-refresh-manifest.json" 2>&1)
 rc=\$?
 printf '%s\n' "\$out"
@@ -249,22 +292,35 @@ EOF
 }
 remote_apply() {
   cat <<EOF
+set -u
 D=$D_REMOTE
+$(remote_tooling_check)
 M="\$D/host-refresh-manifest.json"
 bash "\$D/kx-host-refresh.sh" --apply --source-dir "\$D" --manifest "\$M"; rc=\$?
 printf '@@APPLY_RC=%s\n' "\$rc"
-[ "\$rc" = 0 ] || exit 1
+exit "\$rc"
+EOF
+}
+remote_post() {
+  cat <<EOF
+set -u
+D=$D_REMOTE
+$(remote_tooling_check)
+M="\$D/host-refresh-manifest.json"
 bash "\$D/kx-host-refresh.sh" --plan --source-dir "\$D" --manifest "\$M"; rc=\$?
 printf '@@PLAN_AFTER_RC=%s\n' "\$rc"
 [ "\$rc" = 0 ] || exit 1
 bash "\$D/kx-host-refresh.sh" --apply --source-dir "\$D" --manifest "\$M"; rc=\$?
 printf '@@APPLY_AGAIN_RC=%s\n' "\$rc"
 [ "\$rc" = 0 ] || exit 1
+exit 0
 EOF
 }
 remote_verify_render() {
   cat <<EOF
+set -u
 D=$D_REMOTE
+$(remote_tooling_check)
 TS=\$(date -u +%Y%m%dT%H%M%SZ)
 bash "\$D/kx-host-refresh.sh" --verify-render --tmp-dir "/root/kx-env-dryrun-\$TS"
 rc=\$?
@@ -303,13 +359,19 @@ release_lock() {
   LOCK_HELD=0
 }
 ensure_unlocked_for_plan() {
+  local code
   if aws s3api head-object --bucket "$DEPLOY_BUCKET" --key "$LOCK_KEY" >/dev/null 2>"$TMP/aws.err"; then
     fail "deploy lock $LOCK_KEY is held (a release is running); wait for it to finish and re-run mode=plan"
   fi
   if grep -qE 'AccessDenied|AccessDeniedException|Forbidden' "$TMP/aws.err"; then
     aws_fail "s3:GetObject" "object $LOCK_KEY in the deploy bucket" "$TMP/aws.err"
   fi
-  echo "lock: no deploy running ($LOCK_KEY absent)"
+  if grep -qE '\(404\)|NotFound|NoSuchKey|Not Found' "$TMP/aws.err"; then
+    echo "lock: no deploy running ($LOCK_KEY absent)"
+    return 0
+  fi
+  code="$(grep -oE '\(([A-Za-z0-9]+)\)' "$TMP/aws.err" | head -1 | tr -d '()')"
+  fail "could not read the deploy lock object $LOCK_KEY (AWS code: ${code:-unknown}); lock state unknown, refusing mode=plan"
 }
 acquire_lock_for_apply() {
   local i age
@@ -482,16 +544,29 @@ run_apply() {
   [ "$PLAN_DIGEST" = "$MARKER_PLAN_DIGEST" ] || fail "host state changed since plan run $PLAN_RUN_ID (plan digest differs from the reviewed plan); no apply was run - run mode=plan again"
   echo "plan_check: host plan digest equals the reviewed plan ($MARKER_PLAN_DIGEST); applying"
   remote_apply > "$TMP/remote-apply.sh"
-  if ! host_exec "apply + verify" "$TMP/remote-apply.sh"; then
-    echo "STOP: host --apply failed. The refresh script restores the pre-refresh lib/units state automatically on a failed apply (it prints RESTORE_REMOVED lines; existing files are restored from the backup). Do NOT retry blindly; report the names-only output to the coordinator." >&2
+  if ! host_exec "apply" "$TMP/remote-apply.sh"; then
+    BACKUP_STAMP="$(printf '%s\n' "$HOST_LAST_OUT" | sed -n 's/^backup: .*\/\([^/]*\) (lib, units, env, release.txt) - root-only$/\1/p' | tail -1)"
+    echo "STOP: host --apply failed (SSM status=$HOST_LAST_STATUS; see output above)." >&2
+    echo "STOP: a failed install/verify restores the pre-refresh lib/units itself (RESTORE_REMOVED lines); a lock-held rc=3 changed nothing." >&2
+    if [ -n "$BACKUP_STAMP" ]; then
+      echo "STOP: backup stamp $BACKUP_STAMP is the rollback point; do NOT retry blindly - report the names-only output to the coordinator." >&2
+    else
+      echo "STOP: no backup line was printed before the failure point; report the names-only output to the coordinator (do not retry blindly)." >&2
+    fi
     exit 1
   fi
   printf '%s\n' "$HOST_LAST_OUT" | grep -q '^@@APPLY_RC=0$' || fail "host apply output lacks @@APPLY_RC=0"
-  printf '%s\n' "$HOST_LAST_OUT" | grep -q '^@@PLAN_AFTER_RC=0$' || fail "post-apply --plan did not return rc=0 (the host does not match the manifest); report names-only output"
-  printf '%s\n' "$HOST_LAST_OUT" | grep -q '^@@APPLY_AGAIN_RC=0$' || fail "second --apply did not return rc=0 (idempotency check failed)"
-  printf '%s\n' "$HOST_LAST_OUT" | grep -q '^already in sync: nothing to do$' || fail "second --apply did not report 'already in sync: nothing to do'"
   BACKUP_STAMP="$(printf '%s\n' "$HOST_LAST_OUT" | sed -n 's/^backup: .*\/\([^/]*\) (lib, units, env, release.txt) - root-only$/\1/p' | tail -1)"
   [ -n "$BACKUP_STAMP" ] || fail "apply output did not name the backup stamp"
+  remote_post > "$TMP/remote-post.sh"
+  if ! host_exec "post-apply plan + idempotency" "$TMP/remote-post.sh"; then
+    echo "STOP: the first --apply reported success (backup stamp $BACKUP_STAMP), but the post-apply check failed (SSM status=$HOST_LAST_STATUS)." >&2
+    echo "STOP: the host was NOT rolled back automatically. Backup /var/backups/kx-host-refresh/$BACKUP_STAMP is the rollback point; report the names-only output to the coordinator." >&2
+    exit 1
+  fi
+  printf '%s\n' "$HOST_LAST_OUT" | grep -q '^@@PLAN_AFTER_RC=0$' || { echo "STOP: post-apply --plan did not return rc=0; the host was NOT rolled back automatically (backup stamp $BACKUP_STAMP). Report names-only output." >&2; exit 1; }
+  printf '%s\n' "$HOST_LAST_OUT" | grep -q '^@@APPLY_AGAIN_RC=0$' || { echo "STOP: second --apply did not return rc=0; the host was NOT rolled back automatically (backup stamp $BACKUP_STAMP). Report names-only output." >&2; exit 1; }
+  printf '%s\n' "$HOST_LAST_OUT" | grep -q '^already in sync: nothing to do$' || { echo "STOP: second --apply did not report 'already in sync: nothing to do'; the host was NOT rolled back automatically (backup stamp $BACKUP_STAMP). Report names-only output." >&2; exit 1; }
   host_verify_render
   echo "APPLY_OK run=$GITHUB_RUN_ID plan_run=$PLAN_RUN_ID pin=$PIN tooling_sha256=$TOOLING_SHA256 plan_digest=$PLAN_DIGEST backup_stamp=$BACKUP_STAMP"
   echo "rollback_pointer: bash $D_REMOTE/kx-host-refresh.sh --rollback $BACKUP_STAMP --manifest $D_REMOTE/host-refresh-manifest.json (runbook section 6; needs the SSM route)"
@@ -516,7 +591,11 @@ main() {
   trap 'exit 130' INT TERM
   trap cleanup EXIT
   TOOLING_SHA256="$(tooling_hash)" || exit 1
+  SH_SHA="$(sha256_file "$here/kx-host-refresh.sh")" || fail "cannot hash kx-host-refresh.sh"
+  MF_SHA="$(sha256_file "$here/host-refresh-manifest.json")" || fail "cannot hash host-refresh-manifest.json"
+  GEN_SHA="$(sha256_file "$here/kx-host-refresh-manifest.mjs")" || fail "cannot hash kx-host-refresh-manifest.mjs"
   echo "route: kx-test host-script refresh; mode=$MODE pin=$PIN tooling_sha256=$TOOLING_SHA256"
+  echo "tooling_digests: kx-host-refresh.sh=$(printf '%.12s' "$SH_SHA") host-refresh-manifest.json=$(printf '%.12s' "$MF_SHA") kx-host-refresh-manifest.mjs=$(printf '%.12s' "$GEN_SHA") (carried into every SSM command)"
   case "$MODE" in
     plan) run_plan ;;
     apply) run_apply ;;
