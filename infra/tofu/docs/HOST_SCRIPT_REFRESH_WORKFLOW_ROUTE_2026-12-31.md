@@ -25,20 +25,20 @@ operations used by `Deploy to kx-test` / `kx-test-host-status`):
 
 | Statement | Allows | Used here for |
 |---|---|---|
-| `ReleaseUpload` | `s3:PutObject`, `s3:GetObject`, `s3:ListBucket`, `s3:DeleteObject` on the deploy bucket, `releases/*`, `locks/gha-deploy.lock` | staging payload under `releases/host-refresh/4ccea5df/stage/`, plan markers under `releases/host-refresh/4ccea5df/`, the deploy lock `locks/gha-deploy.lock` |
+| `ReleaseUpload` | `s3:PutObject`, `s3:GetObject`, `s3:ListBucket`, `s3:DeleteObject` on the deploy bucket, `releases/*`, `locks/gha-deploy.lock` | staging payload under `releases/host-refresh/e165b419/stage/`, plan markers under `releases/host-refresh/e165b419/`, the deploy lock `locks/gha-deploy.lock` |
 | `ReleaseStateRead` | `s3:GetObject` on `state/*` | not used |
 | `TriggerDeployDocumentOnly` | `ssm:SendCommand` on `AWS-RunShellScript` | host Steps 2-5 via Run Command |
 | `TriggerOnTaggedHosts` | `ssm:SendCommand` on `instance/*` with `ssm:resourceTag/KxEnv` = `test` | the kx-test instance only |
 | `ReadResult` | `ssm:GetCommandInvocation`, `ssm:ListCommandInvocations`, `ec2:DescribeInstances` | reading the invocation output, resolving the kx-test instance |
 
 **Prefix deviation from runbook section 4:** the role cannot write objects under `host-refresh/*` (that prefix is not in `releases/*`). The
-payload is therefore staged under **`releases/host-refresh/4ccea5df/stage/`** (inside `releases/*`, which the role can write), and the plan
-marker is `releases/host-refresh/4ccea5df/plan-<run_id>.json`. The host side (`D=/root/kx-host-refresh-4ccea5df`, `--source-dir`,
+payload is therefore staged under **`releases/host-refresh/e165b419/stage/`** (inside `releases/*`, which the role can write), and the plan
+marker is `releases/host-refresh/e165b419/plan-<run_id>.json`. The host side (`D=/root/kx-host-refresh-e165b419`, `--source-dir`,
 `--manifest`, host backup dir `/var/backups/kx-host-refresh/`) and every `kx-host-refresh.sh` command are unchanged from the runbook. The
 `releases/` prefix is only read as `releases/current/` and `releases/previous/` by the release and status code (CODE-READ: `deploy.sh`,
 `kx-deploy.sh`, `kx-test-host-status.sh`); nothing enumerates `releases/*`, so the staging subtree is not treated as a release. The S3
 staging objects and the root-only host dir hold only host scripts/templates and names-only markers, no secret; cleanup stays with the
-coordinator per runbook section 7 (`aws s3 rm --recursive s3://<deploy-bucket>/releases/host-refresh/4ccea5df/stage/`; the plan markers are
+coordinator per runbook section 7 (`aws s3 rm --recursive s3://<deploy-bucket>/releases/host-refresh/e165b419/stage/`; the plan markers are
 small evidence files).
 
 **If the existing role lacks any permission**, the driver stops and prints the missing action + resource class + AWS error code, and does
@@ -68,11 +68,11 @@ Inputs:
 
 ### 3.1 `mode=plan` (default; read-only on the host)
 
-1. **Step 0** (runner): stage the pinned payload from `git show 4ccea5df:<path>` (workflow checks out the workspace with `fetch-depth: 0`),
+1. **Step 0** (runner): stage the pinned payload from `git show e165b419:<path>` (workflow checks out the workspace with `fetch-depth: 0`),
    copy the three tooling files (`kx-host-refresh.sh`, manifest, generator), write a non-secret `.host.env.test` stand-in, run
-   `--verify-source` (expects `expected=17 missing=0 mismatch=0 pinned=4ccea5df…`). 21 staged objects.
-2. **Step 1** (runner): upload to `releases/host-refresh/4ccea5df/stage/`; expects 21 objects listed.
-3. **Step 2** (host): `aws s3 sync` the stage into root-only `/root/kx-host-refresh-4ccea5df`; **before anything runs as root the host
+   `--verify-source` (expects `expected=17 missing=0 mismatch=0 pinned=e165b419…`). 21 staged objects.
+2. **Step 1** (runner): upload to `releases/host-refresh/e165b419/stage/`; expects 21 objects listed.
+3. **Step 2** (host): `aws s3 sync` the stage into root-only `/root/kx-host-refresh-e165b419`; **before anything runs as root the host
    verifies the runner-computed sha256 of the three staged tooling files** (`kx-host-refresh.sh`, `host-refresh-manifest.json`,
    `kx-host-refresh-manifest.mjs`), which the runner carries inside every SSM command (provenance; mismatch → `STOP: staged tooling digest
    mismatch`); then `--verify-source` checks the 17 payload files against the pinned manifest.
@@ -82,7 +82,7 @@ Inputs:
    **No renderer is executed by `plan`.** (Fixed after MP PR 753 review: the pre-refresh host renderer hard-codes `OUT=/opt/kx/env` and
    ignores `KX_ENV_OUT`, so running `--verify-render` before the install would have overwritten the live env files from the secret bags
    with no backup or lock. `--verify-render` runs only in `apply`, after the pinned renderer is installed — runbook Step 5.)
-5. Writes a **plan marker** object `releases/host-refresh/4ccea5df/plan-<GITHUB_RUN_ID>.json` (via `s3:PutObject` on `releases/*`) with:
+5. Writes a **plan marker** object `releases/host-refresh/e165b419/plan-<GITHUB_RUN_ID>.json` (via `s3:PutObject` on `releases/*`) with:
    `schemaVersion`, `mode: "plan"`, `repo`, `runId`, `runAttempt`, `headSha`, `ref`, `host: "kx-test"`, `pin`,
    `toolingSha256` (sha256 of the four workspace tooling files), `planDigest` (sha256 of the names-only `--plan` stdout), `planRc`,
    `planChanges`, `createdAt`, `createdAtEpoch`, `expiresAtEpoch` (`PLAN_MAX_AGE_MINUTES`, default 240). Nothing on the host is changed:
@@ -164,8 +164,8 @@ Tests assert synthetic sentinels (including a multi-line value fragment) never a
      `mode=rollback` is the route-level undo.
 4. Separate action: run the first MP `Deploy to kx-test` (runbook Step 6); then undraft/merge WS PR 660 with its first release
    `--tag platform=<tag>` per the 1137Z hold ruling; verify `build-id.json` and `/api/v1/health/ready`.
-5. Cleanup (runbook section 7): remove `/root/kx-host-refresh-4ccea5df` and any `/root/kx-env-dryrun-*` on the host, and
-   `releases/host-refresh/4ccea5df/stage/` in the bucket after the window; plan markers may be kept as evidence.
+5. Cleanup (runbook section 7): remove `/root/kx-host-refresh-e165b419` and any `/root/kx-env-dryrun-*` on the host, and
+   `releases/host-refresh/e165b419/stage/` in the bucket after the window; plan markers may be kept as evidence.
 
 **Rollback (available through the same route; coordinator ruling `20261230T1724Z`):** a failed `--apply` install/verify restores the
 pre-refresh lib/units itself, and a failed post-apply check says so explicitly (NOT auto-restored; the backup stamp is the rollback point).
@@ -182,7 +182,7 @@ section 6 second bullet) before considering a refresh rollback.
 `git clone --depth 1`; CI `release-protect-selftest` runs it and `bash -n`): the REAL driver runs against `test/host-refresh-shim/aws`
 (fake S3 store; SSM `send-command` executes the driver's remote script locally with the fixture refresh env overrides so the real
 `kx-host-refresh.sh` runs end to end), `gh` (fake run metadata) and `flock` (no util-linux on macOS). Cases: plan (staging from
-`4ccea5df`, 21 objects, names-only plan, marker fields, host unchanged, no lock/backup/env change, no instance id/bucket/secret in logs,
+`e165b419`, 21 objects, names-only plan, marker fields, host unchanged, no lock/backup/env change, no instance id/bucket/secret in logs,
 tooling digests printed); plan determinism across runs; apply (plan-run + digest check, real apply, backup, post-apply plan, idempotent
 second apply, render, lock released, env incl. nested key + dotfile unchanged, no secret in logs); apply without `plan_run_id`; missing
 marker; host changed since plan (digest mismatch, nothing applied); tampered tooling / expired marker; failing or wrong-branch or API-error

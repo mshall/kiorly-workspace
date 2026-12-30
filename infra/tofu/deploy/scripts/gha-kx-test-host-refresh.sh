@@ -35,7 +35,7 @@
 #               mshall/kiorly-workspace - the repo whose Actions run this is), GITHUB_REF=refs/heads/main, GITHUB_RUN_ID, GITHUB_SHA;
 #               for apply: PLAN_RUN_ID (numeric) and GH_TOKEN (plan-run metadata check via gh api); for rollback: ROLLBACK_STAMP
 #               (YYYYMMDDTHHMMSSZ from the APPLY_OK line; validated by whole-value case match).
-# Optional: KX_HOST_REFRESH_PIN (default 4ccea5df98c1d3538923cb2ae3d73753ec5be712), PLAN_MAX_AGE_MINUTES (default 240),
+# Optional: KX_HOST_REFRESH_PIN (default e165b4198a844c194c1aa58ccd9bdc263669bd74), PLAN_MAX_AGE_MINUTES (default 240),
 #           LOCK_WAIT_MINUTES (default 15), LOCK_STALE_MINUTES (default 40), KX_HOST_REFRESH_WAIT_SECONDS (SSM completion bound,
 #           default 600; every SSM command is polled to a terminal status - a non-terminal command at the bound is reported as
 #           "still running", never as failed/restored).
@@ -50,7 +50,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 root="$(cd "$here/../../../.." && pwd)"
 WORKFLOW_PATH=".github/workflows/kx-test-host-refresh.yml"   # in the repo that runs this workflow (kiorly-marketplace)
 
-PIN="${KX_HOST_REFRESH_PIN:-4ccea5df98c1d3538923cb2ae3d73753ec5be712}"
+PIN="${KX_HOST_REFRESH_PIN:-e165b4198a844c194c1aa58ccd9bdc263669bd74}"
 SHORT="$(printf '%.8s' "$PIN")"
 D_REMOTE="/root/kx-host-refresh-$SHORT"
 S3_HOST_PREFIX="releases/host-refresh/$SHORT"      # role allows object RW only under releases/* (not host-refresh/*)
