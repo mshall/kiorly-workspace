@@ -96,7 +96,7 @@ const noTempFiles = (fx) => assert.deepEqual(readdirSync(fx.dirs.out).filter((f)
 test('Q-533 parity: allowlists are names only and equal the owner map secret names; compose loads own-owner files', () => {
   const provider = readAllowlist('provider');
   const marketplace = readAllowlist('marketplace');
-  assert.equal(provider.length, 40, 'provider.env.template: 31 provider .env.example names + 5 shared-config secrets + 3 registry URL names (OIDC_ISSUER already in the 31) + FIELD_ENCRYPTION_KEY_PREVIOUS (Q-531 section 4.1)');
+  assert.equal(provider.length, 43, 'provider.env.template: 31 provider .env.example names + 5 shared-config secrets + 3 registry URL names (OIDC_ISSUER already in the 31) + FIELD_ENCRYPTION_KEY_PREVIOUS (Q-531 section 4.1) + 3 Q-861 temporary names (PSP_FAKE_WEBHOOK_SECRET, RX_VERIFY_HMAC_SECRET, WHATSAPP_WEBHOOK_SECRET)');
   assert.equal(marketplace.length, 97, 'marketplace.env.template: 99 names - 4 platform-only + SEPARATION_PORT_SECRET + FIELD_ENCRYPTION_KEY_PREVIOUS (Q-531 section 4.1)');
   assert.equal(new Set(provider).size, provider.length);
   assert.equal(new Set(marketplace).size, marketplace.length);
@@ -107,8 +107,10 @@ test('Q-533 parity: allowlists are names only and equal the owner map secret nam
     const declared = [...manifest.envFiles[`/opt/kx/env/${svc}.env`].secretNames].sort();
     assert.deepEqual(names.filter(secretLike).sort(), declared, `${svc}: allowlist secret-like names and owner map secretNames diverged`);
   }
-  // The 9 names the owner map removes from the Provider must not be allowlisted there (Q-370 red list).
-  for (const n of ['DB_SECRET_ARN', 'GROWTH_LINK_TOKEN_SECRET', 'LINK_TOUCH_SIGNING_SECRET', 'PARTNER_LEAD_SIGNING_SECRET', 'PAYMENT_FINGERPRINT_PEPPER', 'PAY_LINK_SECRET', 'PSP_FAKE_WEBHOOK_SECRET', 'RX_VERIFY_HMAC_SECRET', 'WHATSAPP_WEBHOOK_SECRET']) {
+  // Q-861 temporary: the three names below are deliberately allowlisted for the Provider until the ownedSecrets Provider image is deployed
+  // (TEST payment mode is non-real, so PSP_FAKE_WEBHOOK_SECRET is required even by that image); the other 6 names stay removed (Q-370 red list).
+  for (const n of ['PSP_FAKE_WEBHOOK_SECRET', 'RX_VERIFY_HMAC_SECRET', 'WHATSAPP_WEBHOOK_SECRET']) assert.ok(provider.includes(n), `Q-861 temporary: provider allowlist must contain ${n} until the ownedSecrets Provider image is deployed`);
+  for (const n of ['DB_SECRET_ARN', 'GROWTH_LINK_TOKEN_SECRET', 'LINK_TOUCH_SIGNING_SECRET', 'PARTNER_LEAD_SIGNING_SECRET', 'PAYMENT_FINGERPRINT_PEPPER', 'PAY_LINK_SECRET']) {
     assert.ok(!provider.includes(n), `provider allowlist must not contain ${n}`);
   }
   // Marketplace must not carry the kernel DATABASE_URL/DB_SECRET_ARN or the platform-only Pay names.
@@ -116,7 +118,7 @@ test('Q-533 parity: allowlists are names only and equal the owner map secret nam
     assert.ok(!marketplace.includes(n), `marketplace allowlist must not contain ${n}`);
   }
   // Every secret-like name of platform.env is accounted for by one of the new allowlists, or is deliberately platform-only.
-  const platformOnly = new Set(['DB_SECRET_ARN', 'PAYMENT_FINGERPRINT_PEPPER', 'PAY_LINK_SECRET', 'PSP_FAKE_WEBHOOK_SECRET']);
+  const platformOnly = new Set(['DB_SECRET_ARN', 'PAYMENT_FINGERPRINT_PEPPER', 'PAY_LINK_SECRET']);
   for (const n of manifest.envFiles['/opt/kx/env/platform.env'].secretNames) {
     assert.ok(provider.includes(n) || marketplace.includes(n) || platformOnly.has(n), `platform.env secret-like name ${n} is in no allowlist and not declared platform-only`);
   }

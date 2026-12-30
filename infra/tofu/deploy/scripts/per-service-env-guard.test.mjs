@@ -150,5 +150,6 @@ test('target state: the documented compose switch alone turns the guard green wi
   const before = baseCompose.replace(marketplaceAfter, marketplaceBefore).replace(providerAfter, providerBefore);
   const red = checkPerServiceEnv({ composeText: before, manifest });
   assert.equal(codes(red, 'FOREIGN_ENV_FILE').length, 2);
-  assert.equal(red.violations.filter((v) => v.code === 'FOREIGN_SECRET_NAME').length, 13);
+  // Q-861 temporary: 10 (was 13) because PSP_FAKE_WEBHOOK_SECRET, RX_VERIFY_HMAC_SECRET and WHATSAPP_WEBHOOK_SECRET are now allowlisted for provider.
+  assert.equal(red.violations.filter((v) => v.code === 'FOREIGN_SECRET_NAME').length, 10);
 });
