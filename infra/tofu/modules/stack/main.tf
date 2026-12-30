@@ -20,10 +20,15 @@ locals {
   backup_bucket = local.is_aws ? "${local.prefix}-backups-${local.acct}" : "${local.prefix}-backups"
   secret_names  = concat(var.databases, ["postgres", "edge"])
 
-  host_files = {
-    for f in fileset("${path.module}/../../deploy/host", "*") : f => file("${path.module}/../../deploy/host/${f}")
-    if f != "cloud-init.yaml.tftpl" && !endswith(f, ".md")
-  }
+  # Q-533: host scripts/units plus the two names-only per-service env allowlists (deploy/env/*.template), installed to
+  # /usr/local/lib/kx/ where kx-render-env.sh reads them. Names only: no value ever travels in the bootstrap.
+  host_files = merge(
+    {
+      for f in fileset("${path.module}/../../deploy/host", "*") : f => file("${path.module}/../../deploy/host/${f}")
+      if f != "cloud-init.yaml.tftpl" && !endswith(f, ".md")
+    },
+    { for f in fileset("${path.module}/../../deploy/env", "*.template") : f => file("${path.module}/../../deploy/env/${f}") },
+  )
 
   managed_db         = var.database.mode == "managed"
   subnet_ids         = try(module.network_aws[0].public_subnet_ids, module.network_huawei[0].public_subnet_ids)

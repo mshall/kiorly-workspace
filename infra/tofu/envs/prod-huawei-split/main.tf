@@ -7,10 +7,14 @@ locals {
   all_tags      = merge(var.tags, { EnvTag = var.env_tag, ManagedBy = "opentofu" })
   deploy_bucket = "${local.prefix}-deploy"
   backup_bucket = "${local.prefix}-backups"
-  host_files = {
-    for f in fileset("${path.module}/../../deploy/host", "*") : f => file("${path.module}/../../deploy/host/${f}")
-    if f != "cloud-init.yaml.tftpl" && !endswith(f, ".md")
-  }
+  # Q-533: include the names-only per-service env allowlists (deploy/env/*.template) with the host files.
+  host_files = merge(
+    {
+      for f in fileset("${path.module}/../../deploy/host", "*") : f => file("${path.module}/../../deploy/host/${f}")
+      if f != "cloud-init.yaml.tftpl" && !endswith(f, ".md")
+    },
+    { for f in fileset("${path.module}/../../deploy/env", "*.template") : f => file("${path.module}/../../deploy/env/${f}") },
+  )
 }
 
 module "network" {

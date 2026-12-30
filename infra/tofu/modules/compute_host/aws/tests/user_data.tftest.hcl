@@ -27,7 +27,10 @@ variables {
   secrets_prefix     = "/kx/test"
   registry_url       = "111111111111.dkr.ecr.eu-central-1.amazonaws.com"
   databases          = ["platform", "passport", "pharmacy", "lab", "radiology", "dental", "kiorly_provider"]
-  host_files         = { for f in fileset("../../../deploy/host", "*") : f => file("../../../deploy/host/${f}") if f != "cloud-init.yaml.tftpl" && !endswith(f, ".md") }
+  host_files = merge(
+    { for f in fileset("../../../deploy/host", "*") : f => file("../../../deploy/host/${f}") if f != "cloud-init.yaml.tftpl" && !endswith(f, ".md") },
+    { for f in fileset("../../../deploy/env", "*.template") : f => file("../../../deploy/env/${f}") },
+  )
 }
 
 run "user_data_stays_under_90_percent_of_the_ec2_limit" {
@@ -56,6 +59,7 @@ run "guard_trips_on_an_oversize_file" {
     # a poorly compressible 70 KB blob must push the document over 90% (negative control for the guard itself)
     host_files = merge(
       { for f in fileset("../../../deploy/host", "*") : f => file("../../../deploy/host/${f}") if f != "cloud-init.yaml.tftpl" && !endswith(f, ".md") },
+      { for f in fileset("../../../deploy/env", "*.template") : f => file("../../../deploy/env/${f}") },
       { "kx-big.sh" = join("\n", [for i in range(1000) : "echo ${sha256("seed-${i}")}"]) }
     )
   }
