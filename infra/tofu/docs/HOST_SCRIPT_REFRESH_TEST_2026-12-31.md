@@ -188,6 +188,12 @@ Expected: `plan_rc=0` with `plan: changes=0 (file=0 unit=0) same=17 expected=17`
 
 ### Step 5 — dry-run render into a root-only temp dir; compare variable NAMES only
 
+**Order and renderer safety (after the MP PR 753 review):** run this **after Step 4 `--apply`** (never before it — the pre-refresh host
+renderer hard-codes `OUT=/opt/kx/env` and ignores `KX_ENV_OUT`, so an early dry run would overwrite the live env files from the secret bags
+with no backup/lock). `--verify-render` now refuses a renderer that does not mention `KX_ENV_OUT` before executing it, fails when the
+dry run writes no env files into the temp dir, and fails (names only) if the live env dir fingerprint changed during the run; the workflow
+route (`mode=plan`) does not run any renderer.
+
 ```bash
 run_ssm 'D=/root/kx-host-refresh-4ccea5df' \
   'TS=$(date -u +%Y%m%dT%H%M%SZ)' \
@@ -279,8 +285,8 @@ currently needs a manual refresh or host replacement (RUNBOOK section 8). Propos
 
 ## 8. Tests (offline, FIXTURE_TESTED)
 
-`node --test infra/tofu/deploy/scripts/kx-host-refresh.test.mjs` — 14 cases (all pass locally on bash 3.2; CI `release-protect-selftest`
-runs the suite and `bash -n` on the script):
+`node --test infra/tofu/deploy/scripts/kx-host-refresh.test.mjs` — 17 cases (all pass locally on bash 3.2; CI `release-protect-selftest`
+runs the suite and `bash -n` on the script; the 3 added cases cover the `--verify-render` renderer guards above):
 manifest matches the working tree (17 files from `deploy/host` + `deploy/env` templates); generator rebuilds it from the pinned commit;
 `--verify-source` accepts/refuses tampered files; `--plan` is read-only and names-only (DIFF/MISSING/SAME/UNIT_MISSING/LIVE_EXTRA/ENVFILE/
 HOST_ENV_FACTS/RELEASE_ID) and does not take the lock; non-test `KX_ENV` refused (exit 2); `--apply` takes the deploy lock, backs up first,

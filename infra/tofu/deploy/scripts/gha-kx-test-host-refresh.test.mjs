@@ -84,7 +84,7 @@ test('plan: stages from the pinned commit, uploads under releases/host-refresh, 
     assert.match(r.out, /step1: staged objects=21 prefix=s3:\/\/<deploy-bucket>\/releases\/host-refresh\/4ccea5df\/stage\//);
     assert.match(r.out, /^tooling_digests: kx-host-refresh\.sh=[0-9a-f]{12} host-refresh-manifest\.json=[0-9a-f]{12} kx-host-refresh-manifest\.mjs=[0-9a-f]{12} \(carried into every SSM command\)$/m);
     assert.match(r.out, /^plan: digest=[0-9a-f]{64} rc=1 changes=3$/m);
-    assert.match(r.out, /^verify_render: done \(names only; temp dir removed\)$/m);
+    assert.doesNotMatch(r.out, /verify_render:/, 'plan must not execute the renderer (pre-refresh renderer ignores KX_ENV_OUT)');
     assert.match(r.out, /^PLAN_OK run=9001 pin=4ccea5df98c1d3538923cb2ae3d73753ec5be712 tooling_sha256=[0-9a-f]{64} plan_digest=[0-9a-f]{64} plan_rc=1 changes=3 marker=s3:\/\/<deploy-bucket>\/releases\/host-refresh\/4ccea5df\/plan-9001\.json$/m);
     // marker is a valid plan record under releases/ (the only object prefix the OIDC role can write)
     const m = readMarker(f, 9001);
@@ -105,6 +105,43 @@ test('plan: stages from the pinned commit, uploads under releases/host-refresh, 
     // the marker object set is exactly the 21 staged objects + the plan marker
     const stageDir = join(f.s3, FAKE_BUCKET, 'releases', 'host-refresh', '4ccea5df', 'stage');
     assert.equal(readdirSync(stageDir).length, 21);
+  } finally { rmSync(f.root, { recursive: true, force: true }); }
+});
+
+test('plan never executes the renderer; apply runs --verify-render only after the pinned renderer is installed', () => {
+  const f = fixture();
+  try {
+    const spy = join(f.root, 'renderer-spy.log');
+    const spyScript = join(f.root, 'spy-renderer.sh');
+    writeFileSync(spyScript, `#!/usr/bin/env bash\n: "\${KX_ENV_OUT:?}"\necho called >> '${spy}'\nexec '${join(f.bin, 'kx-render-env.sh')}' "$@"\n`);
+    chmodSync(spyScript, 0o755);
+    const summary = join(f.root, 'step-summary.md');
+    const extra = { KX_REFRESH_RENDERER: spyScript, GITHUB_STEP_SUMMARY: summary };
+    let r = run(f, { MODE: 'plan', ...extra });
+    assert.equal(r.code, 0, r.out);
+    assert.ok(!existsSync(spy), 'plan must not run any renderer');
+    assert.doesNotMatch(r.out, /verify_render:/);
+    assert.match(readFileSync(summary, 'utf8'), /no renderer was executed by this plan/);
+    r = run(f, { MODE: 'apply', PLAN_RUN_ID: '9001', GITHUB_RUN_ID: '9100', GITHUB_SHA: APPLY_SHA, ...extra });
+    assert.equal(r.code, 0, r.out);
+    assert.ok(existsSync(spy), 'apply runs --verify-render after --apply (runbook Step 5)');
+    assert.match(r.out, /^verify_render: done \(names only; temp dir removed\)$/m);
+  } finally { rmSync(f.root, { recursive: true, force: true }); }
+});
+
+test('host stderr is printed with identifier-like lines redacted (account/instance/ARN/s3 uri), safe lines kept', () => {
+  const f = fixture();
+  try {
+    const r = run(f, { MODE: 'plan', FAKE_SSM_STDERR_UNSAFE: '1' });
+    assert.equal(r.code, 0, r.out);
+    assert.match(r.out, /\[redacted host stderr line: identifier-like content\]/);
+    assert.match(r.out, /^SAFE host note: deploy lock held \(rc=3\)$/m, 'non-identifier host stderr lines are kept');
+    assert.ok(!r.out.includes('123456789012'), 'account-id-like digits redacted');
+    assert.ok(!r.out.includes('arn:aws:'), 'ARN redacted');
+    assert.ok(!r.out.includes(FAKE_INSTANCE), 'instance id redacted');
+    assert.ok(!r.out.includes('s3://kx-test-deploy-123456789012'), 'unsafe s3 uri line redacted');
+    assert.ok(!r.out.includes('aws failed:'), 'the identifier-bearing stderr line is not printed');
+    assertNoSecrets(r.out);
   } finally { rmSync(f.root, { recursive: true, force: true }); }
 });
 
@@ -359,8 +396,8 @@ test('a non-terminal apply command is not called failed/restored, keeps the depl
   try {
     let r = run(f, { MODE: 'plan' }); // SSM calls 1-3
     assert.equal(r.code, 0, r.out);
-    // apply run: call 4 verify-source, 5 plan, 6 apply -> reported InProgress at the bound
-    r = run(f, { MODE: 'apply', PLAN_RUN_ID: '9001', GITHUB_RUN_ID: '9100', GITHUB_SHA: APPLY_SHA, FAKE_SSM_INPROGRESS_CALL: '6', KX_HOST_REFRESH_WAIT_SECONDS: '0' });
+    // plan run uses SSM calls 1-2; apply run: call 3 verify-source, 4 plan, 5 apply -> reported InProgress at the bound
+    r = run(f, { MODE: 'apply', PLAN_RUN_ID: '9001', GITHUB_RUN_ID: '9100', GITHUB_SHA: APPLY_SHA, FAKE_SSM_INPROGRESS_CALL: '5', KX_HOST_REFRESH_WAIT_SECONDS: '0' });
     assert.equal(r.code, 1, r.out);
     assert.match(r.out, /SSM command for apply is still InProgress after 0s; it was NOT reported as failed or restored and may still be running on the host/);
     assert.match(r.out, /the deploy lock locks\/gha-deploy\.lock is left in place/);
@@ -389,8 +426,8 @@ test('a failure after a successful first apply is worded by stage: the host is N
   try {
     let r = run(f, { MODE: 'plan' });
     assert.equal(r.code, 0, r.out);
-    // plan run used SSM calls 1-3; the apply run calls are 4 verify-source, 5 plan, 6 apply, 7 post-apply, 8 verify-render
-    r = run(f, { MODE: 'apply', PLAN_RUN_ID: '9001', GITHUB_RUN_ID: '9100', GITHUB_SHA: APPLY_SHA, FAKE_SSM_FAIL_CALL: '7' });
+    // plan run uses SSM calls 1-2; apply run: 3 verify-source, 4 plan, 5 apply, 6 post-apply, 7 verify-render
+    r = run(f, { MODE: 'apply', PLAN_RUN_ID: '9001', GITHUB_RUN_ID: '9100', GITHUB_SHA: APPLY_SHA, FAKE_SSM_FAIL_CALL: '6' });
     assert.equal(r.code, 1, r.out);
     assert.match(r.out, /the first --apply reported success \(backup stamp \d{8}T\d{6}Z\), but the post-apply check failed/);
     assert.match(r.out, /the host was NOT rolled back automatically\. Backup \/var\/backups\/kx-host-refresh\/\d{8}T\d{6}Z is the rollback point/);
