@@ -1,0 +1,110 @@
+{
+  "gate": "G07",
+  "level": "health+availability (two-service Provider Services container)",
+  "title": "Provider Services down while Marketplace browses and shows honest unavailable states",
+  "environment": "AWS TEST",
+  "kind": "REAL_TEST",
+  "mockOnly": false,
+  "evidenceLabel": "REAL_TEST",
+  "buildId": "41033529d69d56b5281dc95f7d32e2a18f8faf26",
+  "buildAt": "2026-12-29T20:50:30.703Z",
+  "startedAt": "2026-12-29T22:04:47Z",
+  "finishedAt": "2026-12-29T22:05:24Z",
+  "artifact": "_docs/separation-drills/evidence/G07-20261229T2204Z.json",
+  "injection": "AWS SSM on kx-test-host-0 (i-0823d9ef0bcda4a52): docker stop kx-test-platform-provider-1; restored with docker start kx-test-platform-provider-1. No deploy, no flag, no production/pilot; synthetic-only G07 health/availability observation.",
+  "checks": [
+    {
+      "check": "marketplace api health while provider stopped",
+      "request": "GET https://api.test.kiorly.com/api/v1/health/ready",
+      "observed": "200",
+      "expected": "200",
+      "ok": true
+    },
+    {
+      "check": "admin health while provider stopped",
+      "request": "GET https://admin.test.kiorly.com/api/v1/health/ready",
+      "observed": "200",
+      "expected": "200",
+      "ok": true
+    },
+    {
+      "check": "marketplace availability while provider down",
+      "request": "GET https://api.test.kiorly.com/api/v1/availability/decision?market=EG",
+      "observed": "200",
+      "expected": "200",
+      "ok": true
+    },
+    {
+      "check": "provider search while down",
+      "request": "GET https://api.test.kiorly.com/api/v1/search/providers?specialty=cardiology",
+      "observed": "502",
+      "expected": "non-200 (honest unavailable)",
+      "ok": true
+    },
+    {
+      "check": "provider specialties while down",
+      "request": "GET https://api.test.kiorly.com/api/v1/specialties",
+      "observed": "503",
+      "expected": "non-200 (honest unavailable)",
+      "ok": true
+    },
+    {
+      "check": "provider care-types while down",
+      "request": "GET https://api.test.kiorly.com/api/v1/care-types",
+      "observed": "503",
+      "expected": "non-200 (honest unavailable)",
+      "ok": true
+    },
+    {
+      "check": "dental healthz while provider down",
+      "request": "GET https://dental.test.kiorly.com/healthz",
+      "observed": "200",
+      "expected": "200",
+      "ok": true
+    },
+    {
+      "check": "radiology healthz while provider down",
+      "request": "GET https://radiology.test.kiorly.com/healthz",
+      "observed": "200",
+      "expected": "200",
+      "ok": true
+    },
+    {
+      "check": "restored: provider specialties",
+      "request": "GET https://api.test.kiorly.com/api/v1/specialties",
+      "observed": "200",
+      "expected": "200",
+      "ok": true
+    },
+    {
+      "check": "restored: marketplace api health",
+      "request": "GET https://api.test.kiorly.com/api/v1/health/ready",
+      "observed": "200",
+      "expected": "200",
+      "ok": true
+    },
+    {
+      "check": "provider container restored and healthy",
+      "request": "SSM docker ps --filter name=kx-test-platform-provider-1",
+      "observed": "kx-test-platform-provider-1 Up 10 seconds (healthy)",
+      "expected": "container Up (healthy)",
+      "ok": true
+    },
+    {
+      "check": "build-id unchanged",
+      "request": "GET https://admin.test.kiorly.com/build-id.json",
+      "observed": "41033529d69d56b5281dc95f7d32e2a18f8faf26",
+      "expected": "41033529d69d56b5281dc95f7d32e2a18f8faf26",
+      "ok": true
+    }
+  ],
+  "notExercised": [
+    "search and directory served from the read model (stale, marked) \u2014 read-model projections not in place",
+    "booking and quote show 'unavailable, retry' (honest unavailable state) \u2014 needs a synthetic booking flow/auth",
+    "growth, content, reviews keep working",
+    "recover and reconcile clean; no false confirmations or duplicate writes"
+  ],
+  "cleanup": [
+    "kx-test-platform-provider-1 restarted and healthy (kx-test-platform-provider-1 Up 10 seconds (healthy)); marketplace api health 200; specialties 200; build-id unchanged 41033529; only the platform-provider container was stopped"
+  ]
+}

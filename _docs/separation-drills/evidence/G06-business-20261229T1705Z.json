@@ -1,0 +1,85 @@
+{
+ "gate": "G06",
+ "level": "business",
+ "gateTitle": "Marketplace down while Provider Services keep operating",
+ "environment": "AWS TEST",
+ "kind": "REAL_TEST",
+ "mockOnly": false,
+ "evidenceLabel": "REAL_TEST",
+ "buildId": "1073f5f0682459fcabc42edeb454dbe0ea27c01a",
+ "buildAt": "2026-12-29T16:17:04.196Z",
+ "startedAt": "2026-12-29T17:04:57Z",
+ "finishedAt": "2026-12-29T17:05:24Z",
+ "artifact": "_docs/separation-drills/evidence/G06-business-20261229T1705Z.json",
+ "injection": "AWS SSM on kx-test-host-0 (i-0823d9ef0bcda4a52): docker stop kx-test-platform-api-1; restored with docker start kx-test-platform-api-1. No deploy, no flag, no production/pilot; synthetic-only G06 health probes.",
+ "checks": [
+  {
+   "check": "marketplace api health while stopped",
+   "request": "GET https://api.test.kiorly.com/api/v1/health/ready",
+   "observed": "502",
+   "expected": "non-200 (marketplace down)",
+   "ok": true
+  },
+  {
+   "check": "admin health while stopped",
+   "request": "GET https://admin.test.kiorly.com/api/v1/health/ready",
+   "observed": "502",
+   "expected": "non-200 (marketplace down)",
+   "ok": true
+  },
+  {
+   "check": "provider specialties while marketplace down",
+   "request": "GET https://api.test.kiorly.com/api/v1/specialties",
+   "observed": "200",
+   "expected": "200",
+   "ok": true
+  },
+  {
+   "check": "provider care-types while marketplace down",
+   "request": "GET https://api.test.kiorly.com/api/v1/care-types",
+   "observed": "200",
+   "expected": "200",
+   "ok": true
+  },
+  {
+   "check": "marketplace browse while down",
+   "request": "GET https://api.test.kiorly.com/api/v1/availability/decision?market=EG",
+   "observed": "502",
+   "expected": "non-200 (marketplace down)",
+   "ok": true
+  },
+  {
+   "check": "restored: marketplace api health",
+   "request": "GET https://api.test.kiorly.com/api/v1/health/ready",
+   "observed": "200",
+   "expected": "200",
+   "ok": true
+  },
+  {
+   "check": "restored: admin health",
+   "request": "GET https://admin.test.kiorly.com/api/v1/health/ready",
+   "observed": "200",
+   "expected": "200",
+   "ok": true
+  },
+  {
+   "check": "build-id unchanged",
+   "request": "GET https://admin.test.kiorly.com/build-id.json",
+   "observed": "1073f5f0682459fcabc42edeb454dbe0ea27c01a",
+   "expected": "1073f5f0682459fcabc42edeb454dbe0ea27c01a",
+   "ok": true
+  }
+ ],
+ "notExercised": [
+  "G06 matrix rows 4-7 (provider search / profile / slots / booking intent-confirm): need synthetic TEST provider accounts/session credentials",
+  "row 8 review summary DEGRADED-BY-DESIGN (503 flag)",
+  "row 9 analytics aggregate DEGRADED-BY-DESIGN (503 -> zeros + analyticsDegraded)",
+  "row 10 growth slug / widget policy DEGRADED-BY-DESIGN (503)",
+  "row 11 no hidden Marketplace traffic during the stop window: needs a provider outbound counter/log read with the TEST role"
+ ],
+ "cleanup": [
+  "kx-test-platform-api-1 restarted; api.test health 200 at 2026-12-29T17:05:23Z; admin.test health 200 at 17:05:23Z; build-id unchanged 1073f5f0; no other container touched"
+ ],
+ "verdict": "PARTIAL",
+ "verdictNote": "Q-211 rerun at TEST build 1073f5f0 (17:05Z). Business health-level only; G06 remains BLOCKED / not PASS in the drill runner; nothing marked MET; no flag, no LIVE, no deploy. Labels: REAL_TEST observation, PARTIAL verdict."
+}
