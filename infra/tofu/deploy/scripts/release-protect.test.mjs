@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { simulate } from './ecr-lifecycle-sim.mjs';
-import { buildManifest, validateManifest, verifyProtected, rollbackCheck, planRotation, protectedTags, isProtectedTag, parseComposeImages, serviceId, inventoryOci } from './release-manifest.mjs';
+import { buildManifest, validateManifest, verifyProtected, rollbackCheck, planRotation, protectedTags, isProtectedTag, parseComposeImages, serviceId, inventoryOci, pinnedRefs } from './release-manifest.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const moduleDir = join(here, '../../modules/container_registry/aws');
@@ -89,6 +89,24 @@ const mk = (over = {}) => buildManifest({ env: 'test', releaseId: '20261226T0000
 test('compose image lines map tag variables to repositories and service ids', () => {
   const m = Object.fromEntries(parseComposeImages(compose).map((x) => [x.envVar, x.repository]));
   assert.equal(m.PLATFORM_SITES_TAG, 'platform'); assert.equal(m.PLATFORM_PROVIDER_TAG, 'provider'); assert.equal(m.PHARMACY_API_TAG, 'pharmacy-api'); assert.equal(serviceId('PLATFORM_PROVIDER_TAG'), 'platform-provider');
+});
+// Q-614 (D-AG): the deploy preflight resolves every pinned image through the same compose-image single source buildManifest uses; absent and "unset" tags are not pins.
+test('Q-614 pinnedRefs: every pinned compose image is resolved, absent and unset tags are skipped', () => {
+  const env = 'KX_REGISTRY=' + reg + '\nPLATFORM_TAG=aaaa1111\nPLATFORM_SITES_TAG=bbbb2222-sites\nPLATFORM_PROVIDER_TAG=unset\nPASSPORT_TAG=dddd4444\nPHARMACY_API_TAG=eeee5555\nLAB_API_TAG=ffff6666\n';
+  const refs = pinnedRefs(env, compose, reg);
+  assert.deepEqual(refs.map((r) => [r.service, r.envVar, r.repository, r.tag]), [
+    ['platform', 'PLATFORM_TAG', 'platform', 'aaaa1111'],
+    ['platform-sites', 'PLATFORM_SITES_TAG', 'platform', 'bbbb2222-sites'],
+    ['passport', 'PASSPORT_TAG', 'passport', 'dddd4444'],
+    ['pharmacy-api', 'PHARMACY_API_TAG', 'pharmacy-api', 'eeee5555'],
+    ['lab-api', 'LAB_API_TAG', 'lab-api', 'ffff6666'],
+  ]);
+  assert.equal(refs[1].sourceRef, `${reg}/platform:bbbb2222-sites`);
+  assert.ok(!refs.some((r) => r.service === 'platform-provider'), 'unset is not a pinned image');
+  assert.ok(!refs.some((r) => r.service === 'radiology-api'), 'absent is not a pinned image');
+  // a trailing slash on the registry must not double the separator in the source reference
+  assert.equal(pinnedRefs(env, compose, reg + '/')[0].sourceRef, `${reg}/platform:aaaa1111`);
+  assert.throws(() => pinnedRefs('PLATFORM_TAG=a\n', compose, ''), /registry is required/);
 });
 test('build produces a valid manifest with compatibility metadata for exactly the released services', () => {
   const m = mk(); assert.deepEqual(validateManifest(m), []);

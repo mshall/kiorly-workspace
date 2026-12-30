@@ -1,0 +1,17 @@
+{
+  "gate": "G06", "level": "business",
+  "gateTitle": "Marketplace down while Provider Services keep operating",
+  "environment": "AWS TEST",
+  "buildId": "b2eafeb4febf43a50808c938f1adc367930f8e69",
+  "buildAt": "2026-12-28T13:17:22.874Z",
+  "finishedAt": "2026-12-28T13:27:00Z",
+  "result": "PARTIAL", "evidenceLabel": "REAL_TEST",
+  "caveat": "W791 FYI: TEST build-id may be mislabelled (shows main tip) until Marketplace PR 607 merges.",
+  "checks": [
+    {"check": "marketplace api health while stopped", "observed": "502", "expected": "non-200 (marketplace down)"},
+    {"check": "provider specialties while marketplace down", "observed": "200", "expected": "200"},
+    {"check": "provider care-types while marketplace down", "observed": "200", "expected": "200"},
+    {"check": "restored", "observed": "health 200", "expected": "200"}
+  ],
+  "notes": "G06 business-level re-run after TEST build-id.json reported b2eafeb4 (builtAt 13:17:22Z); container platform:b2eafeb4 became healthy (up ~1 min), preflight READY; health 200 before stop; kx-test-platform-api-1 stopped via SSM; api.test specialties+care-types 200; admin health/ready 502; started; health 200. Note Q-486: attempt 1 on b2eafeb4 deploy smoke had 502s after release; this G06 run used the live container after it became healthy."
+}

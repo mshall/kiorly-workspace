@@ -116,9 +116,11 @@ test('Q-533 parity: allowlists are names only and equal the owner map secret nam
   }
 
   // Compose switch: both services load their own owner file and never platform.env; the Q-370 guard is clean.
+  // platform-provider additionally reads the optional sites.env bag as a documented shared reader (Q-612 journey route;
+  // readers:["sites","provider"] on the sites.env entry, PROVIDER_SITE_INGRESS_SECRETS allowedIn includes provider).
   const parsed = parseComposeServiceEnvFiles(compose);
   assert.deepEqual(parsed['platform-marketplace'], ['/opt/kx/env/marketplace.env', '/opt/kx/env/marketplace-split.env']);
-  assert.deepEqual(parsed['platform-provider'], ['/opt/kx/env/provider.env', '/opt/kx/env/provider-database.env']);
+  assert.deepEqual(parsed['platform-provider'], ['/opt/kx/env/provider.env', '/opt/kx/env/provider-database.env', '/opt/kx/env/sites.env']);
   assert.deepEqual(checkPerServiceEnv({ composeText: compose, manifest }).violations, []);
 });
 

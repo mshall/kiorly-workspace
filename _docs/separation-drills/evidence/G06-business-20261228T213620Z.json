@@ -1,0 +1,17 @@
+{
+  "gate": "G06", "level": "business",
+  "gateTitle": "Marketplace down while Provider Services keep operating",
+  "environment": "AWS TEST",
+  "buildId": "00c8d7430c1c8b5561ad04704659bf4b2b09cf89",
+  "buildAt": "2026-12-28T21:18:26.563Z",
+  "finishedAt": "2026-12-28T21:36:20Z",
+  "result": "PARTIAL", "evidenceLabel": "REAL_TEST",
+  "caveat": "W791 FYI: TEST build-id may be mislabelled (shows main tip) until Marketplace PR 607 merges.",
+  "checks": [
+    {"check": "marketplace api health while stopped", "observed": "502", "expected": "non-200 (marketplace down)"},
+    {"check": "provider specialties while marketplace down", "observed": "200", "expected": "200"},
+    {"check": "provider care-types while marketplace down", "observed": "200", "expected": "200"},
+    {"check": "restored", "observed": "health 200", "expected": "200"}
+  ],
+  "notes": "G06 business-level re-run after TEST build-id.json reported 00c8d743 (builtAt 21:18:26Z, MP 720 merge). Deploy run 52386513969 completed success; container platform:00c8d743 healthy; preflight READY; no deploy in progress at stop time. Stop via SSM; api.test specialties+care-types 200; admin health/ready 502; start; health 200."
+}
