@@ -1,0 +1,207 @@
+#!/usr/bin/env node
+// Offline stand-in for the AWS CLI used only by gha-kx-test-host-refresh.test.mjs (no cloud, no credentials, no real service).
+// Emulates the exact calls the workflow driver makes: ec2 describe-instances (kx-test by tag), s3api head-object/put-object
+// (deploy lock), s3 cp/ls/sync/rm (fake object store under $FAKE_S3_ROOT), ssm send-command/wait/get-command-invocation
+// (executes the remote script locally under $FAKE_HOST_ROOT with the fixture env overrides). FAKE_AWS_DENY=<comma list> makes
+// the named actions return AccessDenied so the driver's "name the missing permission, do not widen IAM" path is testable.
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const { spawnSync } = require('child_process');
+
+const S3 = process.env.FAKE_S3_ROOT;
+const HOST = process.env.FAKE_HOST_ROOT;
+const STATE = process.env.FAKE_AWS_STATE;
+if (!S3 || !HOST || !STATE) { process.stderr.write('fake aws: FAKE_S3_ROOT/FAKE_HOST_ROOT/FAKE_AWS_STATE required\n'); process.exit(250); }
+
+const DENY = (process.env.FAKE_AWS_DENY || '').split(',').map((s) => s.trim()).filter(Boolean);
+const deny = (action) => DENY.includes(action);
+function denied(op, action) {
+  process.stderr.write(`\nAn error occurred (AccessDenied) when calling the ${op} operation: Access Denied\n`);
+  process.exit(254);
+}
+function err(text, code) { process.stderr.write(`${text}\n`); process.exit(code || 254); }
+
+const VALUE_FLAGS = new Set(['region', 'output', 'query', 'profile', 'bucket', 'key', 'body', 'content-type', 'if-none-match', 'instance-ids',
+  'document-name', 'comment', 'parameters', 'filters', 'command-id', 'instance-id', 'sse', 'max-results', 'starting-token', 'max-items',
+  'expected-bucket-owner', 'version-id', 'sse-kms-key-id', 'max-keys', 'prefix', 'delimiter']);
+function parse(argv) {
+  const opts = {}; const pos = [];
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a.startsWith('--')) {
+      const name = a.slice(2);
+      if (VALUE_FLAGS.has(name)) {
+        const v = argv[++i];
+        if (opts[name] === undefined) opts[name] = v;
+        else if (Array.isArray(opts[name])) opts[name].push(v);
+        else opts[name] = [opts[name], v];
+      } else opts[name] = true;
+    } else pos.push(a);
+  }
+  return { opts, pos };
+}
+const s3url = (uri) => { const m = /^s3:\/\/([^/]+)\/(.*)$/.exec(uri); if (!m) err(`fake aws: bad s3 uri ${uri}`); return { bucket: m[1], key: m[2] }; };
+const sp = (bucket, key) => path.join(S3, bucket, key);
+function copyTree(src, dst) {
+  const st = fs.statSync(src);
+  if (st.isDirectory()) {
+    fs.mkdirSync(dst, { recursive: true });
+    for (const name of fs.readdirSync(src)) copyTree(path.join(src, name), path.join(dst, name));
+  } else {
+    fs.mkdirSync(path.dirname(dst), { recursive: true });
+    fs.copyFileSync(src, dst);
+  }
+}
+function walk(dir, base = dir) {
+  if (!fs.existsSync(dir)) return [];
+  const out = [];
+  for (const name of fs.readdirSync(dir)) {
+    const p = path.join(dir, name);
+    const st = fs.statSync(p);
+    if (st.isDirectory()) out.push(...walk(p, base));
+    else out.push({ p, rel: path.relative(base, p), name });
+  }
+  return out;
+}
+
+function ec2(argv) {
+  const { opts } = parse(argv);
+  const op = argv[0];
+  if (op !== 'describe-instances') err(`fake aws: unsupported ec2 ${op}`, 250);
+  if (deny('ec2:DescribeInstances')) denied('DescribeInstances', 'ec2:DescribeInstances');
+  if (opts['instance-ids']) process.stdout.write('test\n');
+  else process.stdout.write('i-0fa4e5test0001\n');
+}
+
+function s3api(argv) {
+  const { opts } = parse(argv);
+  const op = argv[0];
+  if (op === 'head-object') {
+    if (deny('s3:GetObject')) denied('HeadObject', 's3:GetObject');
+    const p = sp(opts.bucket, opts.key);
+    if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) err('An error occurred (404) when calling the HeadObject operation: Not Found');
+    process.stdout.write(JSON.stringify({ LastModified: new Date(fs.statSync(p).mtimeMs).toISOString() }) + '\n');
+    return;
+  }
+  if (op === 'put-object') {
+    if (deny('s3:PutObject')) denied('PutObject', 's3:PutObject');
+    const p = sp(opts.bucket, opts.key);
+    if (opts['if-none-match'] === '*' && fs.existsSync(p)) err('An error occurred (PreconditionFailed) when calling the PutObject operation: At least one of the pre-conditions you specified did not hold');
+    fs.mkdirSync(path.dirname(p), { recursive: true });
+    fs.copyFileSync(opts.body, p);
+    return;
+  }
+  err(`fake aws: unsupported s3api ${op}`, 250);
+}
+
+function s3(argv) {
+  const op = argv[0];
+  const { opts, pos } = parse(argv.slice(1));
+  if (op === 'ls') {
+    if (deny('s3:ListBucket')) denied('ListObjectsV2', 's3:ListBucket');
+    if (!pos[0]) err('fake aws: s3 ls needs a uri');
+    const { bucket, key } = s3url(pos[0]);
+    const dir = sp(bucket, key);
+    let names = [];
+    if (fs.existsSync(dir) && fs.statSync(dir).isDirectory()) names = fs.readdirSync(dir).filter((n) => fs.statSync(path.join(dir, n)).isFile());
+    for (const n of names) process.stdout.write(`2026-12-30 00:00:00       123 ${n}\n`);
+    return;
+  }
+  if (op === 'cp') {
+    const src = pos[0]; const dst = pos[1];
+    if (!src || !dst) err('fake aws: s3 cp needs src and dst');
+    if (src.startsWith('s3://')) {
+      if (deny('s3:GetObject')) denied('GetObject', 's3:GetObject');
+      const { bucket, key } = s3url(src);
+      const p = sp(bucket, key);
+      if (dst === '-') { if (!fs.existsSync(p)) err('An error occurred (NoSuchKey) when calling the GetObject operation: The specified key does not exist.'); process.stdout.write(fs.readFileSync(p)); return; }
+      if (!fs.existsSync(p)) err('An error occurred (NoSuchKey) when calling the GetObject operation: The specified key does not exist.');
+      copyTree(p, dst);
+      return;
+    }
+    if (dst.startsWith('s3://')) {
+      if (deny('s3:PutObject')) denied('PutObject', 's3:PutObject');
+      const { bucket, key } = s3url(dst);
+      const t = sp(bucket, key);
+      if (!fs.existsSync(src)) err('fake aws: s3 cp source missing');
+      copyTree(src, t);
+      return;
+    }
+    err('fake aws: unsupported s3 cp combination', 250);
+  }
+  if (op === 'sync') {
+    const src = pos[0]; const dst = pos[1];
+    if (!src || !dst) err('fake aws: s3 sync needs src and dst');
+    if (src.startsWith('s3://')) {
+      if (deny('s3:ListBucket')) denied('ListObjectsV2', 's3:ListBucket');
+      if (deny('s3:GetObject')) denied('GetObject', 's3:GetObject');
+      const { bucket, key } = s3url(src);
+      const base = sp(bucket, key);
+      for (const e of walk(base)) copyTree(e.p, path.join(dst, e.rel));
+      return;
+    }
+    if (dst.startsWith('s3://')) {
+      if (deny('s3:PutObject')) denied('PutObject', 's3:PutObject');
+      const { bucket, key } = s3url(dst);
+      const base = sp(bucket, key);
+      for (const e of walk(src)) copyTree(e.p, path.join(base, e.rel));
+      return;
+    }
+    err('fake aws: unsupported s3 sync combination', 250);
+  }
+  if (op === 'rm') {
+    if (deny('s3:DeleteObject')) denied('DeleteObject', 's3:DeleteObject');
+    if (!pos[0]) err('fake aws: s3 rm needs a uri');
+    const { bucket, key } = s3url(pos[0]);
+    const p = sp(bucket, key);
+    if (!fs.existsSync(p)) err('An error occurred (404) when calling the DeleteObject operation: Not Found');
+    if (fs.statSync(p).isDirectory()) fs.rmSync(p, { recursive: true, force: true }); else fs.unlinkSync(p);
+    return;
+  }
+  err(`fake aws: unsupported s3 ${op}`, 250);
+}
+
+function ssm(argv) {
+  const { opts } = parse(argv);
+  const op = argv[0];
+  const ctr = path.join(STATE, 'cmd-counter');
+  const nextId = () => { let n = fs.existsSync(ctr) ? Number(fs.readFileSync(ctr, 'utf8')) : 0; n += 1; fs.writeFileSync(ctr, String(n)); return `fake-cmd-${n}`; };
+  if (op === 'send-command') {
+    if (deny('ssm:SendCommand')) denied('SendCommand', 'ssm:SendCommand');
+    const params = JSON.parse(opts.parameters || '{}');
+    const cmd = (params.commands || [])[0] || '';
+    const m = /^echo ([A-Za-z0-9+/=]+) \| base64 -d \| bash$/.exec(cmd);
+    if (!m) err(`fake aws: unsupported SSM command shape: ${cmd.slice(0, 80)}`, 250);
+    const script = Buffer.from(m[1], 'base64').toString('utf8')
+      .split('/root/kx-host-refresh-4ccea5df').join(`${HOST}/kx-host-refresh-4ccea5df`)
+      .split('/root/kx-env-dryrun-').join(`${HOST}/kx-env-dryrun-`);
+    const cid = nextId();
+    const file = path.join(STATE, `remote-${cid}.sh`);
+    fs.writeFileSync(file, script);
+    const r = spawnSync('bash', [file], { env: process.env, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
+    const inv = { Status: r.status === 0 ? 'Success' : 'Failed', StandardOutputContent: r.stdout || '', StandardErrorContent: r.stderr || '' };
+    fs.writeFileSync(path.join(STATE, `inv-${cid}.json`), JSON.stringify(inv));
+    process.stdout.write(cid + '\n');
+    return;
+  }
+  if (op === 'wait') return;
+  if (op === 'get-command-invocation') {
+    if (deny('ssm:GetCommandInvocation')) denied('GetCommandInvocation', 'ssm:GetCommandInvocation');
+    const f = path.join(STATE, `inv-${opts['command-id']}.json`);
+    if (!fs.existsSync(f)) err('An error occurred (InvocationDoesNotExist) when calling the GetCommandInvocation operation: Invocation does not exist');
+    process.stdout.write(fs.readFileSync(f, 'utf8'));
+    return;
+  }
+  err(`fake aws: unsupported ssm ${op}`, 250);
+}
+
+function main() {
+  const [svc, ...rest] = process.argv.slice(2);
+  if (svc === 'ec2') return ec2(rest);
+  if (svc === 's3api') return s3api(rest);
+  if (svc === 's3') return s3(rest);
+  if (svc === 'ssm') return ssm(rest);
+  err(`fake aws: unsupported service ${svc}`, 250);
+}
+main();

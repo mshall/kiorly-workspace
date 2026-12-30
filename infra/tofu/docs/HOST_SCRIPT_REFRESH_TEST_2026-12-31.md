@@ -10,6 +10,13 @@ everywhere; tooling comes from the reviewed PR 661 head/merge commit (`TOOLING_S
 dotfiles); `--verify-render` prints only names matching `^[A-Z][A-Z0-9_]*=`; `--apply`/`--rollback` take the deploy lock via `flock(1)`;
 failed apply restores the pre-refresh state exactly.
 
+**Workflow route (Q-861 follow-up, see `HOST_SCRIPT_REFRESH_WORKFLOW_ROUTE_2026-12-31.md`).** When the coordinator cannot run SSM/S3
+directly, the manual `kiorly-marketplace/.github/workflows/kx-test-host-refresh.yml` workflow runs this runbook's Steps 0-5 through the
+existing GitHub OIDC deploy role (`mode=plan` read-only, then `mode=apply` with `plan_run_id`). Because that role can write S3 objects only
+under `releases/*` and `locks/gha-deploy.lock`, that route stages the payload under **`releases/host-refresh/4ccea5df/stage/`** (not
+`host-refresh/4ccea5df/`) and stores its plan marker under `releases/host-refresh/4ccea5df/`; all host-side commands, `D`, the backup dir
+and rollback are unchanged. The literal commands below remain the direct-SSM route.
+
 ## 1. Cause and scope
 
 The TEST host (`kx-test`, `i-0823d9ef0bcda4a52`, container `kx-test-postgres-1`) runs host scripts installed by cloud-init at first boot.

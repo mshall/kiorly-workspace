@@ -1,0 +1,14 @@
+#!/usr/bin/env node
+// Offline stand-in for `gh api repos/<repo>/actions/runs/<id>` used only by gha-kx-test-host-refresh.test.mjs.
+// Reads the run metadata from $FAKE_GH_RUN_FILE (JSON object or array of objects with .id); FAKE_GH_FAIL=1 simulates an API error.
+'use strict';
+const fs = require('fs');
+const args = process.argv.slice(2);
+if (args[0] !== 'api') { process.stderr.write('fake gh: only `gh api <path>` is supported\n'); process.exit(250); }
+if (process.env.FAKE_GH_FAIL === '1') { process.stderr.write('gh: HTTP 403: Resource not accessible by integration\n'); process.exit(1); }
+const m = /^repos\/([^/]+\/[^/]+)\/actions\/runs\/(\d+)$/.exec(args[1] || '');
+if (!m) { process.stderr.write(`fake gh: unsupported path ${args[1]}\n`); process.exit(250); }
+const all = JSON.parse(fs.readFileSync(process.env.FAKE_GH_RUN_FILE, 'utf8'));
+const run = Array.isArray(all) ? all.find((r) => String(r.id) === m[2]) : all;
+if (!run) { process.stderr.write(`gh: HTTP 404: run ${m[2]} not found\n`); process.exit(1); }
+process.stdout.write(JSON.stringify(run) + '\n');

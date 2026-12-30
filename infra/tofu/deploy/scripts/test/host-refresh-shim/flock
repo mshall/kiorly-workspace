@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Offline stand-in for flock(1) on hosts without util-linux (macOS developer machines); the refresh script only needs the exit status of
+# "flock -n 9". FAKE_FLOCK_FAIL=1 simulates a held lock. Never installed on the TEST host (which has real util-linux flock).
+if [ "${FAKE_FLOCK_FAIL:-0}" = "1" ]; then echo "flock: lock held (fake)" >&2; exit 1; fi
+exit 0
