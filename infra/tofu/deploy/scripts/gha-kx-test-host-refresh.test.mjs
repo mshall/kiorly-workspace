@@ -56,7 +56,7 @@ function fixture() {
   const envs = {
     PATH: `${bin}:${process.env.PATH}`,
     AWS_REGION: 'eu-central-1', DEPLOY_BUCKET: FAKE_BUCKET,
-    GITHUB_REPOSITORY: 'mshall/kiorly-marketplace', GITHUB_RUN_ID: '9001', GITHUB_RUN_ATTEMPT: '1', GITHUB_SHA: PLAN_SHA, GH_TOKEN: 'fake-token',
+    GITHUB_REPOSITORY: 'mshall/kiorly-marketplace', GITHUB_REF: 'refs/heads/main', GITHUB_RUN_ID: '9001', GITHUB_RUN_ATTEMPT: '1', GITHUB_SHA: PLAN_SHA, GH_TOKEN: 'fake-token',
     FAKE_S3_ROOT: s3, FAKE_HOST_ROOT: hostRoot, FAKE_AWS_STATE: state, FAKE_GH_RUN_FILE: runFile,
     KX_REFRESH_HOST_ENV: join(hostRoot, 'host.env'), KX_REFRESH_LIB_DIR: lib, KX_REFRESH_ENV_DIR: env, KX_REFRESH_UNITS_DIR: units,
     KX_REFRESH_BACKUP_ROOT: backups, KX_REFRESH_RELEASE_LINK: rel, KX_REFRESH_SYSTEMCTL: 'none', KX_REFRESH_LOCK: join(lockdir, 'kx-deploy.lock'),
