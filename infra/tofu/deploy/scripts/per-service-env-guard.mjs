@@ -81,7 +81,8 @@ export function parseComposeServiceEnvFiles(text) {
 
 /**
  * Runs the guard on a compose text and an owner-map manifest. Returns `{ violations, serviceEnvFiles }`.
- * Violation codes: UNLISTED_SERVICE, UNLISTED_ENV_FILE, FOREIGN_ENV_FILE, UNKNOWN_FOREIGN_ENV_NAMES,
+ * Violation codes: UNLISTED_SERVICE, UNLISTED_ENV_FILE, FOREIGN_ENV_FILE (an env file owned by another service that
+ * does not list this service as a documented shared reader), UNKNOWN_FOREIGN_ENV_NAMES,
  * UNCLASSIFIED_SECRET_NAME, FOREIGN_SECRET_NAME.
  */
 export function checkPerServiceEnv({ composeText, manifest }) {
@@ -100,7 +101,10 @@ export function checkPerServiceEnv({ composeText, manifest }) {
         continue;
       }
       const fileOwner = entry.owner;
-      const foreignFile = fileOwner !== serviceOwner;
+      // A file owned by another service is still foreign; a documented shared reader (`readers` on the env-file entry,
+      // e.g. platform-provider reading the optional sites.env after Q-612 routed the journey API through it) is allowed.
+      const sharedReader = Array.isArray(entry.readers) && entry.readers.includes(serviceOwner);
+      const foreignFile = fileOwner !== serviceOwner && !sharedReader;
       if (foreignFile) violations.push({ code: 'FOREIGN_ENV_FILE', service, serviceOwner, file, fileOwner });
       const names = entry.secretNames;
       if (!Array.isArray(names)) {
