@@ -20,7 +20,8 @@
 #     near-miss paths -> platform-api, unknown service id -> 404, kernel-owner/provider paths unchanged.
 #   Compose (docker compose config, else UNVERIFIED; text checks always): the TEST override adds platform-control-plane with the platform image tag
 #     (moves with PLATFORM_TAG), container_name kx-test-platform-control-plane, platform.env, PORT=4030, KIORLY_SERVICE_ROLE=control-plane,
-#     JOBS_ENABLED=false, PRISMA_MIGRATE_ON_BOOT=false, NODE_ENV=production, TRUSTED_PROXY_HOPS=1, no published ports, no depends_on, healthcheck on
+#     JOBS_ENABLED=false, PRISMA_MIGRATE_ON_BOOT=false, NODE_ENV=production, TRUSTED_PROXY_HOPS=1, CMS_DAM_CLAMD_HOST=clamd, CMS_DAM_CLAMD_PORT=3310
+#     (shared TEST clamd, no local clamd in the 256m container), no published ports, no depends_on, healthcheck on
 #     /api/v1/health/live, mem_limit 256m, inline logging; caddy gets KX_CONTROL_PLANE_SNAPSHOT=on on TEST only; base compose and the pilot/prod
 #     overrides are unchanged and render without the service and with the flag unset (default off).
 # Exit code = number of failed assertions (0 = pass). Docker-dependent blocks print UNVERIFIED when their prerequisite is absent.
@@ -165,6 +166,8 @@ if [ "$have_compose" = 1 ]; then
     jv "JOBS_ENABLED is false" "$work/test.json" '.services["platform-control-plane"].environment.JOBS_ENABLED' "false"
     jv "PRISMA_MIGRATE_ON_BOOT is false" "$work/test.json" '.services["platform-control-plane"].environment.PRISMA_MIGRATE_ON_BOOT' "false"
     jv "TRUSTED_PROXY_HOPS is 1" "$work/test.json" '.services["platform-control-plane"].environment.TRUSTED_PROXY_HOPS' "1"
+    jv "CMS_DAM_CLAMD_HOST is clamd (shared TEST clamd; no local clamd in the 256m container)" "$work/test.json" '.services["platform-control-plane"].environment.CMS_DAM_CLAMD_HOST' "clamd"
+    jv "CMS_DAM_CLAMD_PORT is 3310" "$work/test.json" '.services["platform-control-plane"].environment.CMS_DAM_CLAMD_PORT' "3310"
     jv "no published host ports" "$work/test.json" '(.services["platform-control-plane"].ports // []) | length' 0
     jv "no depends_on (not on platform-api or platform-provider)" "$work/test.json" '(.services["platform-control-plane"].depends_on // {}) | length' 0
     jv "no compose profile (starts on every TEST release)" "$work/test.json" '(.services["platform-control-plane"].profiles // []) | length' 0

@@ -10,7 +10,9 @@ services:
   # DATABASE_URL on TEST; U-9 accepted for TEST). KIORLY_SERVICE_ROLE=control-plane selects the narrow entry (main-control-plane.js in the marketplace image). No host
   # port: Caddy reaches platform-control-plane:4030 over the compose network only, and only while KX_CONTROL_PLANE_SNAPSHOT is on. No depends_on on platform-api or
   # platform-provider (it is independent of the Marketplace and the Provider, also while the Marketplace is held). JOBS_ENABLED=false (the single scheduler stays in
-  # platform-jobs); PRISMA_MIGRATE_ON_BOOT=false (platform-api migrates; this service never writes at boot). mem_limit 256m is U-7 (measure on the 4 GB TEST host).
+  # platform-jobs); PRISMA_MIGRATE_ON_BOOT=false (platform-api migrates; this service never writes at boot). CMS_DAM_CLAMD_HOST=clamd and
+  # CMS_DAM_CLAMD_PORT=3310 point the entrypoint at the shared TEST clamd so no local clamd starts in this 256m container (review B1; the role
+  # scans nothing). mem_limit 256m is U-7 (measure on the 4 GB TEST host after B1).
   # Rollback: set KX_CONTROL_PLANE_SNAPSHOT off on caddy and recreate caddy FIRST, then remove this service from the override and release (or release the previous
   # PLATFORM_TAG). The service follows PLATFORM_TAG on release and rollback like platform-api (U-8).
   platform-control-plane:
@@ -25,6 +27,11 @@ services:
       JOBS_ENABLED: "false"
       PRISMA_MIGRATE_ON_BOOT: "false"
       TRUSTED_PROXY_HOPS: "1"
+      # Review B1 (Q-794 WS 660): the image entrypoint starts a local clamd for every role unless CMS_DAM_CLAMD_HOST is not loopback; this
+      # 256m container must use the shared TEST clamd like platform-api/platform-jobs (which records 420-795 MB RSS OOM kills for a local daemon).
+      # The snapshot role scans nothing; no depends_on is needed (clamd already exists in the override).
+      CMS_DAM_CLAMD_HOST: clamd
+      CMS_DAM_CLAMD_PORT: "3310"
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4030/api/v1/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 30s
