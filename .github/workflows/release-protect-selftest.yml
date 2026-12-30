@@ -19,10 +19,13 @@ on:
       - ".github/workflows/kx-test-release.yml"
       - "infra/tofu/deploy/scripts/test-admin-image-platform-input.sh"
       - "infra/tofu/deploy/scripts/kx-host-refresh*"
+      - "infra/tofu/deploy/scripts/gha-kx-test-host-refresh*"
+      - "infra/tofu/deploy/scripts/test/host-refresh-shim/**"
       - "infra/tofu/deploy/scripts/host-refresh-manifest.json"
       - "infra/tofu/deploy/host/**"
       - "infra/tofu/deploy/env/*.template"
       - "infra/tofu/docs/HOST_SCRIPT_REFRESH_TEST_2026-12-31.md"
+      - "infra/tofu/docs/HOST_SCRIPT_REFRESH_WORKFLOW_ROUTE_2026-12-31.md"
       - "infra/tofu/deploy/compose/docker-compose.yml"
       - "infra/tofu/modules/container_registry/aws/**"
       - ".github/workflows/release-protect-selftest.yml"
@@ -61,6 +64,14 @@ jobs:
           node --test infra/tofu/deploy/scripts/kx-host-refresh.test.mjs
           bash -n infra/tofu/deploy/scripts/kx-host-refresh.sh
           node --check infra/tofu/deploy/scripts/kx-host-refresh-manifest.mjs
+      - name: "TEST host-script refresh workflow route: plan marker, plan-gated apply, lock, permission naming, names-only logs (offline, Q-861 follow-up)"
+        run: |
+          node --test infra/tofu/deploy/scripts/gha-kx-test-host-refresh.test.mjs
+          bash -n infra/tofu/deploy/scripts/gha-kx-test-host-refresh.sh
+          bash -n infra/tofu/deploy/scripts/test/host-refresh-shim/flock
+          bash -n infra/tofu/deploy/scripts/test/host-refresh-shim/kx-render-env.sh
+          node --check infra/tofu/deploy/scripts/test/host-refresh-shim/aws
+          node --check infra/tofu/deploy/scripts/test/host-refresh-shim/gh
       - name: compat descriptor checks, upgrade and rollback refusals (offline, W307)
         run: node --test infra/tofu/deploy/scripts/release-compat.test.mjs
       - name: "deploy pinned-image preflight: incident refusal, restore guidance and rollback gate (offline, Q-614)"
