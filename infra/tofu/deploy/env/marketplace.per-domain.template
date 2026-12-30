@@ -1,9 +1,5 @@
-# Q-524 per-domain override allowlist for /opt/kx/env/marketplace.env (owner marketplace).
-# NAMES ONLY, one per line; values never live here. A name listed here may take its value from the optional per-domain secret
-# bag `marketplace` (secret product /kx/<env>/marketplace, set only in a coordinator/founder window), overriding the platform
-# union for marketplace.env only. A name not listed here is never overridable from that bag; shared-group names are never listed.
-# Q-372 rulings: R2 (per-domain FIELD_ENCRYPTION_KEY, not sharedSecrets), R6 (per-caller KIORLY_CLIENT_KEY/SECRET, issuer clinic),
-# Q-531 section 4.1 (FIELD_ENCRYPTION_KEY_PREVIOUS, optional read-old companion, temporary).
+# Q-524 per-domain override allowlist for /opt/kx/env/marketplace.env (owner marketplace). NAMES ONLY, one line each; values never live here.
+# A listed name may be overridden only from the optional `marketplace` per-domain secret bag; never list shared-group names (Q-524 doc: R2/R6, Q-531 4.1).
 FIELD_ENCRYPTION_KEY
 FIELD_ENCRYPTION_KEY_PREVIOUS
 KIORLY_CLIENT_KEY

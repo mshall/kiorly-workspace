@@ -1,22 +1,12 @@
 #!/usr/bin/env bash
-# Builds /opt/kx/env/<product>.env (0600) from: registry URLs shipped in the release + the product secret bag + DATABASE_URL.
-# Q-370/Q-533: after the product loop this also derives /opt/kx/env/provider.env and /opt/kx/env/marketplace.env from the SAME
-# rendered platform union, filtered by the names-only allowlists infra/tofu/deploy/env/{provider,marketplace}.env.template
-# (installed to /usr/local/lib/kx/ by the host bootstrap). Values only ever go into 0600 files: logs carry a file name and a
-# count of names, never a value. A name whose value is absent or empty is omitted; an allowlist that is missing, empty,
-# invalid or has a duplicate name fails closed (exit 65) and nothing new is written for that run.
-# Q-524: the names in {provider,marketplace}.per-domain.template may take their value from the optional per-domain secret bag
-# named after the service stem (provider|marketplace), overriding the platform union for that service file only. Shared-group
-# names (KIORLY_WEBHOOK_SECRET, KIORLY_RECORD_SHARE_HMAC_SECRET, LINK_TOUCH_SIGNING_SECRET, SEPARATION_PORT_SECRET) are never in
-# the per-domain allowlists. An absent bag means no overrides; an EXISTING bag that cannot be read or is empty is never treated as
-# absent (exit 65, no silent fallback to the platform-union keys), and a non-object bag, a newline in a string value, a
-# missing/empty/invalid/duplicate per-domain allowlist or a per-domain name outside the main allowlist fails closed (exit 65)
-# with nothing new written. A failed `mv` into place is also exit 65 (never logs "wrote" for a rename that did not happen). The renderer never writes a secret store and never creates a value: bags are created/valued only in a window.
-# Partial-failure rule (Q-772): all four allowlists and both per-domain bags are validated BEFORE either per-service file is
-# written; provider.env is rendered first and marketplace.env second. If the run fails partway after that validation, ONLY
-# provider.env may have been written (possibly with the new content); marketplace.env is left exactly as it was (absent on a
-# first run, stale from an earlier run otherwise) and no later env file (sites/edge/postgres) is written after the failure.
-# The script exits 65; fix the cause and rerun — a half-rendered pair is never a complete render.
+# Builds /opt/kx/env/<product>.env (0600) from release registry URLs + the product secret bag + DATABASE_URL; after the product loop it derives
+# provider.env and marketplace.env from the SAME rendered platform union, filtered by infra/tofu/deploy/env/{provider,marketplace}.env.template
+# (installed to /usr/local/lib/kx/). Logs carry names only, never values; absent/empty values are omitted.
+# Q-524: names in {provider,marketplace}.per-domain.template may be overridden from the optional per-domain bag (stem = provider|marketplace) for that
+# service file only; shared-group names are never listed there. Fail closed (exit 65, nothing new written): missing/empty/invalid/duplicate allowlist,
+# a per-domain name outside the main allowlist, a non-object bag, a newline in a string value, an EXISTING bag that cannot be read or is empty, or a
+# failed `mv`. All four allowlists and both bags are validated before either per-service file is written (provider.env first, marketplace.env second);
+# partial-failure rule: only provider.env may have been written, no later env file is. The renderer never writes a secret store or creates a value.
 # Test-only path overrides (never set on the host): KX_LIB, KX_RELEASE_DIR, KX_ENV_OUT, KX_ENV_ALLOWLIST_DIR.
 . "${KX_LIB:-/usr/local/lib/kx/kx-lib.sh}"
 REL="${KX_RELEASE_DIR:-/opt/kx/releases/current}"; OUT="${KX_ENV_OUT:-/opt/kx/env}"; ALLOWLIST_DIR="${KX_ENV_ALLOWLIST_DIR:-/usr/local/lib/kx}"; umask 077; mkdir -p "$OUT"

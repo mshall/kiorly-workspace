@@ -1,6 +1,6 @@
 # Q-524 — Per-domain key env delivery via domain secret bags (AH-C2 criterion C2, workspace half)
 
-> **Status:** DRAFT BUILD PR stacked on workspace PR 649 (`deepseek/q533-per-service-env-render`, head `a95fb5030d56fd8c75cb8704cfc2b1d779ab29e5`), which is stacked on PR 646. **No apply, no deploy, no SSM/cloud call, no TEST window, no value read, written, printed, rotated or split.** Criterion **C2 stays NOT MET**.
+> **Status:** READY BUILD PR retargeted to `main` after workspace PR 649 merged (`b43fc46376`, 10:03:55Z) and PR 646 merged (`71eef8f7`); head `41ed63c93ab2366b2280f02246156438b9d4c08e` (the merge keeps main's 649/Q-612 content). **No apply, no deploy, no SSM/cloud call, no TEST window, no value read, written, printed, rotated or split.** Criterion **C2 stays NOT MET**.
 >
 > Branch: `deepseek/q524-per-domain-key-env` (worktree `_worktrees/kiorly-workspace/deepseek-q524-per-domain-keys`), base `a95fb503`.
 > Evidence labels: **BUILT** (files in this PR), **FIXTURE_TESTED** (offline runs on synthetic sentinel values only), **CODE-READ** (documents/decisions read at the refs named), **UNVERIFIED** (host, cloud and window state not observed here).
@@ -108,13 +108,17 @@ Red/green commit split: `26422d60` (test only, red on base) → implementation c
 
 | Host path | Repo path | sha256 |
 | --- | --- | --- |
-| `/usr/local/lib/kx/kx-render-env.sh` | `infra/tofu/deploy/host/kx-render-env.sh` | `2f0c19e45a23c1166553c726b45e3fc90e5906c33663ca32fe9cfc84f28c7764` |
+| `/usr/local/lib/kx/kx-render-env.sh` | `infra/tofu/deploy/host/kx-render-env.sh` | `4218a23fadfe36b8324ef58db3006c337b446e1fa63f06231e36ae30293ef1e2` |
 | `/usr/local/lib/kx/provider.env.template` | `infra/tofu/deploy/env/provider.env.template` | `89071e5ec5b83534e68553fe4c30ffe44e9c32cd9a7931610ee25b7c7958f5e7` |
 | `/usr/local/lib/kx/marketplace.env.template` | `infra/tofu/deploy/env/marketplace.env.template` | `174ecbb8bd546a17d809638952aaf4247a02743861009de9c87880136a82268a` |
-| `/usr/local/lib/kx/provider.per-domain.template` | `infra/tofu/deploy/env/provider.per-domain.template` | `ede050bb2ae77025c45106baecefd1d84f09c5c81a20e00325372c2f5a2c3d77` |
-| `/usr/local/lib/kx/marketplace.per-domain.template` | `infra/tofu/deploy/env/marketplace.per-domain.template` | `d654450d773d043c6be8102a707e56099990fae8507ba323b2d4e3179654dab9` |
+| `/usr/local/lib/kx/provider.per-domain.template` | `infra/tofu/deploy/env/provider.per-domain.template` | `a96267c62b8e2b4b22e25b100ced25f2b1feb94685402e8eb7ded5d4c7c3b41d` |
+| `/usr/local/lib/kx/marketplace.per-domain.template` | `infra/tofu/deploy/env/marketplace.per-domain.template` | `0da083c67394d4bef809b1a409651d1f1b2d49453a30d391692c0186a8a1d2ce` |
 
 The files contain names and script logic only; no value. If any hash differs, stop the window.
+
+### IR review 1015Z finding fixed — EC2 user-data size guard (no behaviour change)
+
+The 650 PR head `41ed63c9` failed `infra/tofu/modules/compute_host/aws/tests/user_data.tftest.hcl` (`user_data_gz_bytes` 14874 > 14745 = 90% of the 16384-byte EC2 user-data limit; `origin/main` was 12960). The two new per-domain templates and the larger renderer pushed the cloud-config over the guard. **Fixed at the current head** by trimming verbose header comments only (renderer `kx-render-env.sh` and the two `*.per-domain.template` files; every rule, guard and code line is unchanged; the per-domain templates keep a trailing newline so the plain-encoding roundtrip is byte-identical). Measured: `tofu test` in `infra/tofu/modules/compute_host/aws` -> **3 passed, 0 failed** (size guard, roundtrip, oversize negative control); `bash -n` OK; render 12/12, guard 11/11, dormant PASS. The row's sha256 table above is refreshed for the three edited files (the two main templates are unchanged). No value, no behaviour and no gate changed; CI has no `tofu test` job — this finding was reviewer-run only.
 
 ### Partial-failure rule (Q-772) and fail-closed bag/rename fixes (Q-774, Q-775)
 
