@@ -30,8 +30,12 @@ jobs:
         run: |
           set -euo pipefail
           rule=scripts/ci/ci-required-verdict.jq
-          fetch() { gh api -H 'Accept: application/vnd.github.raw+json' "repos/$REPO/contents/$rule?ref=$1" > verdict.jq 2>/dev/null; }
-          fetch "$BASE_SHA" || fetch "$HEAD_SHA"
+          fetch() { gh api -H 'Accept: application/vnd.github.raw+json' "repos/$REPO/contents/$rule?ref=$1" > verdict.jq 2> fetch.err; }
+          # Head fallback only when the base commit has no rule (404, the PR that adds it). Any other error fails the job.
+          if ! fetch "$BASE_SHA"; then
+            grep -q 'HTTP 404' fetch.err || { cat fetch.err; exit 1; }
+            fetch "$HEAD_SHA"
+          fi
           sleep 90   # let GitHub create the other runs for this head
           for _ in $(seq 1 120); do
             runs="$(gh api --paginate "repos/$REPO/actions/runs?head_sha=$HEAD_SHA&per_page=100" --jq '.workflow_runs[]' | jq -s .)"
