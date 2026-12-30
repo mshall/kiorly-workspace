@@ -9,10 +9,11 @@
 # role and the existing SSM AWS-RunShellScript path. TEST only; no IAM change; no cloud call is made when the workflow is not dispatched.
 #
 # Modes (workflow_dispatch input `mode`):
-#   plan  (default) read-only on the host: stage + upload the pinned payload, sync + verify it on the host, run `--plan`, run the
-#                   dry-run `--verify-render` (variable NAMES only). It writes a plan marker object under releases/host-refresh/.
-#                   Nothing on the host is changed except a root-only staging dir /root/kx-host-refresh-<short>/ and a transient
-#                   root-only render temp dir removed by the script itself.
+#   plan  (default) read-only on the host: stage + upload the pinned payload, sync + verify it on the host, run `--plan` (runbook
+#                   Steps 0-3 only). It writes a plan marker object under releases/host-refresh/. NO renderer is executed by plan:
+#                   the pre-refresh host renderer hard-codes /opt/kx/env and would overwrite the live env files (the pinned renderer
+#                   is only installed by --apply; `--verify-render` runs after apply, runbook Step 5). The only host writes are a
+#                   root-only staging dir /root/kx-host-refresh-<short>/.
 #   rollback        requires `rollback_stamp`: the backup stamp printed in APPLY_OK. Runs runbook section 6 first bullet
 #                   (`--rollback <stamp> --manifest ...`) with the same ref guard, deploy lock, staged tooling and host-side digest
 #                   checks: restores the pre-refresh lib/units/env tree exactly (subdirs + dotfiles), removes files/units the refresh
@@ -288,7 +289,16 @@ host_exec() { # label, remote-script-file; polls the invocation to a terminal st
   err="$(printf '%s' "$inv" | jq -r '.StandardErrorContent // ""')"
   echo "--- host $label: status=$st ---"
   [ -z "$out" ] || printf '%s\n' "$out"
-  [ -z "$err" ] || { echo "--- host $label stderr ---"; printf '%s\n' "$err"; }
+  if [ -n "$err" ]; then
+    echo "--- host $label stderr (identifier-like lines redacted; names/hashes only) ---"
+    printf '%s\n' "$err" | while IFS= read -r _line; do
+      if printf '%s' "$_line" | grep -qE 'arn:aws:|s3://|i-[0-9a-f]{8,}|(^|[^0-9])[0-9]{12}([^0-9]|$)'; then
+        echo "[redacted host stderr line: identifier-like content]"
+      else
+        printf '%s\n' "$_line"
+      fi
+    done
+  fi
   HOST_LAST_OUT="$out"; HOST_LAST_STATUS="$st"
   [ "$st" = "Success" ]
 }
@@ -570,14 +580,13 @@ run_plan() {
   ensure_unlocked_for_plan
   host_verify_source
   host_plan_capture
-  host_verify_render
   write_plan_marker
   marker_key="$MARKER_KEY"
   echo "PLAN_OK run=$GITHUB_RUN_ID pin=$PIN tooling_sha256=$TOOLING_SHA256 plan_digest=$PLAN_DIGEST plan_rc=$PLAN_RC changes=$PLAN_CHANGES marker=s3://<deploy-bucket>/$marker_key"
   summary "### kx-test host-script refresh — plan (read-only)"
   summary ""
   summary "- run: \`$GITHUB_RUN_ID\`; pin: \`$PIN\`; tooling sha256: \`$TOOLING_SHA256\`"
-  summary "- host plan: digest \`$PLAN_DIGEST\`, rc=$PLAN_RC, changes=$PLAN_CHANGES; dry-run render: names only, safe"
+  summary "- host plan: digest \`$PLAN_DIGEST\`, rc=$PLAN_RC, changes=$PLAN_CHANGES; no renderer was executed by this plan (the dry-run render runs only after apply, runbook Step 5)"
   summary "- plan marker: \`s3://<deploy-bucket>/$marker_key\` (valid ${PLAN_MAX_AGE_MINUTES}m; pass run id $GITHUB_RUN_ID as plan_run_id to mode=apply)"
   summary "- Nothing on the host was changed by this plan; the next action is a reviewed mode=apply (separate dispatch)."
   summary "- Runbook Step 6 (first MP release) is a separate action; this route does not deploy."

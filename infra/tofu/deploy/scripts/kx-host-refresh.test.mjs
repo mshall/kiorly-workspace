@@ -292,10 +292,60 @@ test('a failing renderer is reported without values and the temp dir is removed 
   const f = fixture();
   try {
     const mock = join(f.root, 'bad-renderer.sh');
-    writeFileSync(mock, '#!/usr/bin/env bash\necho "renderer: allowlist missing" >&2\nexit 65\n');
+    writeFileSync(mock, '#!/usr/bin/env bash\n: "${KX_ENV_OUT:?}"\necho "renderer: allowlist missing" >&2\nexit 65\n');
     const tmp = join(f.root, 'kx-env-dryrun-bad');
     const r = run(['--verify-render', '--tmp-dir', tmp], f.envs, { KX_REFRESH_RENDERER: mock, TMPDIR: f.root });
     assert.equal(r.code, 1); assert.match(r.out, /render_dry_run=failed rc=65/);
+    assert.ok(!existsSync(tmp));
+    assertNoSecrets(r.out);
+  } finally { rmSync(f.root, { recursive: true, force: true }); }
+});
+
+test('--verify-render refuses a renderer that does not honour KX_ENV_OUT before running it (pre-refresh host renderer) and leaves the live env dir unchanged', () => {
+  const f = fixture();
+  try {
+    // af533458-style renderer: OUT is a fixed directory, KX_ENV_OUT is never referenced; it would overwrite live env files if run.
+    const fixed = join(f.root, 'fixed-out'); mkdirSync(fixed);
+    const old = join(f.root, 'old-renderer.sh');
+    writeFileSync(old, `#!/usr/bin/env bash\nset -eu\nOUT='${fixed}'\nprintf 'OVERWRITTEN=1\\n' > "$OUT/provider.env"\n`);
+    const before = readFileSync(join(f.env, 'provider.env'), 'utf8');
+    const tmp = join(f.root, 'kx-env-dryrun-old');
+    const r = run(['--verify-render', '--tmp-dir', tmp], f.envs, { KX_REFRESH_RENDERER: old, TMPDIR: f.root });
+    assert.equal(r.code, 2, r.out);
+    assert.match(r.out, /does not honour KX_ENV_OUT/);
+    assert.equal(readFileSync(join(f.env, 'provider.env'), 'utf8'), before, 'live env dir unchanged');
+    assert.ok(!existsSync(join(fixed, 'provider.env')), 'the old renderer was not executed at all');
+    assert.ok(!existsSync(tmp));
+    assertNoSecrets(r.out);
+  } finally { rmSync(f.root, { recursive: true, force: true }); }
+});
+
+test('--verify-render stops when a renderer ignores KX_ENV_OUT at runtime (touches the live env dir, writes nothing to the temp dir)', () => {
+  const f = fixture();
+  try {
+    // Mentions KX_ENV_OUT only in a comment, writes into the live env dir and leaves the temp dir empty.
+    const sneaky = join(f.root, 'sneaky-renderer.sh');
+    writeFileSync(sneaky, `#!/usr/bin/env bash\n# KX_ENV_OUT is mentioned but ignored\nset -eu\nprintf 'OVERWRITTEN=1\\n' > '${f.env}/provider.env'\n`);
+    const tmp = join(f.root, 'kx-env-dryrun-sneaky');
+    const r = run(['--verify-render', '--tmp-dir', tmp], f.envs, { KX_REFRESH_RENDERER: sneaky, TMPDIR: f.root });
+    assert.equal(r.code, 1, r.out);
+    assert.match(r.out, /the renderer modified the live env dir .* during the dry run/);
+    assert.notEqual(readFileSync(join(f.env, 'provider.env'), 'utf8'), 'SECRET_A=TOPSECRET_SENTINEL_123\nOTHER=2\n', 'the guard detects the live env change (names only in output)');
+    assert.ok(!existsSync(tmp));
+    assertNoSecrets(r.out);
+  } finally { rmSync(f.root, { recursive: true, force: true }); }
+});
+
+test('--verify-render fails when a renderer honours KX_ENV_OUT but writes no env files', () => {
+  const f = fixture();
+  try {
+    const empty = join(f.root, 'empty-renderer.sh'); mkdirSync(join(f.root, 'emptyout'));
+    writeFileSync(empty, `#!/usr/bin/env bash\nset -eu\n# KX_ENV_OUT honoured: writes only a non-env marker\nprintf 'x\\n' > "$KX_ENV_OUT/NOTES.txt"\n`);
+    const tmp = join(f.root, 'kx-env-dryrun-empty');
+    const r = run(['--verify-render', '--tmp-dir', tmp], f.envs, { KX_REFRESH_RENDERER: empty, TMPDIR: f.root });
+    assert.equal(r.code, 1, r.out);
+    assert.match(r.out, /no env files were written to the temp dir/);
+    assert.equal(readFileSync(join(f.env, 'provider.env'), 'utf8'), 'SECRET_A=TOPSECRET_SENTINEL_123\nOTHER=2\n');
     assert.ok(!existsSync(tmp));
     assertNoSecrets(r.out);
   } finally { rmSync(f.root, { recursive: true, force: true }); }
@@ -305,7 +355,7 @@ test('a terminated --verify-render removes the root-only temp dir (signal trap)'
   const f = fixture();
   try {
     const mock = join(f.root, 'slow-renderer.sh');
-    writeFileSync(mock, '#!/usr/bin/env bash\nsleep 30\n');
+    writeFileSync(mock, '#!/usr/bin/env bash\n: "${KX_ENV_OUT:?}"\nsleep 30\n');
     const tmp = join(f.root, 'kx-env-dryrun-term');
     const child = spawn('bash', [SCRIPT, '--verify-render', '--tmp-dir', tmp], { env: { ...process.env, ...f.envs, KX_REFRESH_RENDERER: mock, TMPDIR: f.root }, detached: true, stdio: 'ignore' });
     const exited = new Promise((resolveExit) => child.on('exit', (code, signal) => resolveExit({ code, signal })));

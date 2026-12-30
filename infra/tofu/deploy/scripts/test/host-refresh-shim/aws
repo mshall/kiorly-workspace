@@ -186,6 +186,9 @@ function ssm(argv) {
     fs.writeFileSync(file, script);
     const r = spawnSync('bash', [file], { env: process.env, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
     const inv = { Status: r.status === 0 ? 'Success' : 'Failed', StandardOutputContent: r.stdout || '', StandardErrorContent: r.stderr || '' };
+    if (process.env.FAKE_SSM_STDERR_UNSAFE === '1') {
+      inv.StandardErrorContent = `${inv.StandardErrorContent}\naws failed: arn:aws:s3:::kx-test-deploy-123456789012/key for i-0fa4e5test0001 account 123456789012\nSAFE host note: deploy lock held (rc=3)\n`;
+    }
     if (process.env.FAKE_SSM_FAIL_CALL && String(cid.split('-').pop()) === String(process.env.FAKE_SSM_FAIL_CALL)) {
       inv.Status = 'Failed';
       inv.StandardErrorContent = `${inv.StandardErrorContent}\nsimulated SSM failure for call ${cid.split('-').pop()}`;

@@ -79,9 +79,10 @@ Inputs:
 4. **Step 3** (host): `--plan` (names/hashes only: `DIFF`/`MISSING`/`SAME`/`UNIT_*`/`LIVE_EXTRA`/`ENVFILE`/`HOST_ENV_FILE`/`HOST_ENV_FACTS`/
    `RELEASE_*`, summary `plan: changes=N (file=N unit=…) same=N expected=17`). Expected baseline: `changes=3` (`DIFF kx-render-env.sh`,
    `MISSING provider.env.template`, `MISSING provider.per-domain.template`); the real list is what the host prints.
-5. **Step 5** (host): `--verify-render` into a root-only temp dir, comparing variable **NAMES only**; the directory is removed on success,
-   renderer failure and SIGINT/SIGTERM.
-6. Writes a **plan marker** object `releases/host-refresh/4ccea5df/plan-<GITHUB_RUN_ID>.json` (via `s3:PutObject` on `releases/*`) with:
+   **No renderer is executed by `plan`.** (Fixed after MP PR 753 review: the pre-refresh host renderer hard-codes `OUT=/opt/kx/env` and
+   ignores `KX_ENV_OUT`, so running `--verify-render` before the install would have overwritten the live env files from the secret bags
+   with no backup or lock. `--verify-render` runs only in `apply`, after the pinned renderer is installed — runbook Step 5.)
+5. Writes a **plan marker** object `releases/host-refresh/4ccea5df/plan-<GITHUB_RUN_ID>.json` (via `s3:PutObject` on `releases/*`) with:
    `schemaVersion`, `mode: "plan"`, `repo`, `runId`, `runAttempt`, `headSha`, `ref`, `host: "kx-test"`, `pin`,
    `toolingSha256` (sha256 of the four workspace tooling files), `planDigest` (sha256 of the names-only `--plan` stdout), `planRc`,
    `planChanges`, `createdAt`, `createdAtEpoch`, `expiresAtEpoch` (`PLAN_MAX_AGE_MINUTES`, default 240). Nothing on the host is changed:
@@ -104,7 +105,9 @@ Inputs:
 5. Runs Step 4 on the host as separate SSM commands (each re-verifies the tooling digests): `--apply` (takes the host lock
    `/var/lock/kx-deploy.lock`; backups to `/var/backups/kx-host-refresh/<stamp>`; idempotent; restores exactly on failure); then the
    post-apply `--plan` (must be `rc=0`, `changes=0`) and the second `--apply` (`already in sync: nothing to do`); then Step 5
-   `--verify-render` (names only).
+   `--verify-render` (names only) — now against the **installed pinned renderer**. The refresher refuses a renderer that does not mention
+   `KX_ENV_OUT` before running it, fails when a dry run writes no env files into the temp dir, and fails (names only) if the live env
+   dir fingerprint changed during the run; it prints only the host renderer's names-only output.
    **SSM completion polling:** every Run Command is polled with `get-command-invocation` to a terminal status within
    `KX_HOST_REFRESH_WAIT_SECONDS` (default 600 s); `InvocationDoesNotExist` and throttling are tolerated as pending (retried inside the
    bound). A command still non-terminal at the bound stops with "still running on the host; not reported as failed or restored — check the
@@ -140,8 +143,9 @@ the host runs its pre-refresh scripts again; the coordinator re-assesses before 
 The driver prints file names, sha256 digests, counts, statuses and run ids. It never prints env file contents, secret values, the instance
 id or the account id; the bucket is shown as `<deploy-bucket>` in its own lines (the workflow env already names it, as in the existing TEST
 workflows). Raw AWS error bodies are suppressed (they may contain identifiers): only the operation label and the error code token are
-printed. Host outputs are the names-only output of `kx-host-refresh.sh`. Tests assert synthetic sentinels (including a multi-line value
-fragment) never appear.
+printed. **Host stdout is the names-only output of `kx-host-refresh.sh`; host stderr is filtered**: lines containing an ARN, `s3://`, an
+instance id or 12-digit account-like number are replaced by `[redacted host stderr line: identifier-like content]`, other lines are kept.
+Tests assert synthetic sentinels (including a multi-line value fragment) never appear.
 
 ## 4. Execution (coordinator; after independent review and merge of both PRs)
 
@@ -174,7 +178,7 @@ section 6 second bullet) before considering a refresh rollback.
 
 ## 5. Tests (offline, FIXTURE_TESTED)
 
-`node --test infra/tofu/deploy/scripts/gha-kx-test-host-refresh.test.mjs` (20 cases, all pass locally on bash 3.2 and in a real
+`node --test infra/tofu/deploy/scripts/gha-kx-test-host-refresh.test.mjs` (22 cases, all pass locally on bash 3.2 and in a real
 `git clone --depth 1`; CI `release-protect-selftest` runs it and `bash -n`): the REAL driver runs against `test/host-refresh-shim/aws`
 (fake S3 store; SSM `send-command` executes the driver's remote script locally with the fixture refresh env overrides so the real
 `kx-host-refresh.sh` runs end to end), `gh` (fake run metadata) and `flock` (no util-linux on macOS). Cases: plan (staging from
@@ -187,9 +191,13 @@ non-terminal SSM command is reported as still running (honest, no marker); a non
 runs (digest mismatch); a failure after a successful first apply is worded by stage (NOT auto-restored; backup stamp named); rollback mode
 (plan → apply → rollback: deploy lock taken/released, exact pre-refresh lib/units/env tree restored, `ROLLBACK_OK stamp=…`, names/counts
 only, no instance/bucket/secret in logs; missing/malformed stamp refused before any AWS call; valid-format stamp without a backup fails
-closed and changes nothing); denied AWS
+closed and changes nothing); **plan never executes the renderer (spy) while apply runs `--verify-render` after the install**; **host stderr
+redaction** (identifier-like lines replaced, safe lines kept); denied AWS
 permissions (`s3:PutObject`, `ssm:SendCommand`, `ec2:DescribeInstances`, `s3:ListBucket`) stop and NAME the permission without widening IAM;
 non-kx-test or metachar or multi-line bucket / non-eu-central-1 region / foreign repo / non-main or unset ref / bad mode / non-numeric plan id refused
 before any AWS call; script executable and syntax-checked.
 
-Not tested live: AWS IAM/SSM/S3 behaviour is UNVERIFIED until the first dispatched run; no cloud call is made by the tests or this PR.
+`kx-host-refresh.test.mjs` is 17 cases (the 14 earlier + `--verify-render` refuses a renderer that does not honour `KX_ENV_OUT` before
+running it — old host renderer — leaving the live env dir unchanged; detects a sneaky renderer that touches the live env dir at runtime;
+fails when a renderer writes no env files). Not tested live: AWS IAM/SSM/S3 behaviour is UNVERIFIED until the first dispatched run; no
+cloud call is made by the tests or this PR.

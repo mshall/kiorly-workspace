@@ -72,6 +72,15 @@ short() { printf '%.12s' "$1"; }
 # is never treated as a name and never printed. Used for plan counts and the --verify-render names comparison.
 env_names_of() { sed -n 's/^\([A-Z][A-Z0-9_]*\)=.*/\1/p' "$1" | sort -u; }
 count_words() { printf '%s' "$1" | wc -w | tr -d ' '; }
+sha256_stdin() {
+  if command -v sha256sum >/dev/null 2>&1; then sha256sum | awk '{print $1}'
+  elif command -v shasum >/dev/null 2>&1; then shasum -a 256 | awk '{print $1}'
+  else openssl dgst -sha256 | awk '{print $NF}'; fi
+}
+env_tree_fingerprint() { # sha256 over sorted (relative path, file sha256) pairs; names/hashes only, no values
+  [ -d "$ENV_DIR" ] || { echo "absent"; return 0; }
+  ( cd "$ENV_DIR" 2>/dev/null && find . -type f -print | LC_ALL=C sort | while IFS= read -r _f; do printf '%s ' "$_f"; sha256_of "$_f"; done ) | sha256_stdin
+}
 
 # Serialize with kx-deploy: take /var/lock/kx-deploy.lock via flock(1) for the whole --apply / --rollback run.
 acquire_lock() {
@@ -351,16 +360,35 @@ do_verify_render() {
   esac
   [ -L "$TMP_DIR" ] && die2 "--tmp-dir must not be a symlink: refusing to clear $TMP_DIR"
   [ -f "$RENDERER" ] || die2 "renderer not found: $RENDERER"
+  # SAFETY: a dry run must never touch the live env dir. The pre-refresh host renderers hard-code OUT=/opt/kx/env and ignore
+  # KX_ENV_OUT (they would overwrite the live env files from the secret bags with no backup and no deploy lock). Refuse any
+  # renderer that does not reference KX_ENV_OUT before it is executed; the pinned renderer (installed by --apply) honours it.
+  if ! grep -q 'KX_ENV_OUT' "$RENDERER"; then
+    die2 "renderer $RENDERER does not honour KX_ENV_OUT (it would write to a fixed env dir); refusing --verify-render - run it only after --apply installed the pinned renderer"
+  fi
   # Always clean the root-only temp dir on exit, including SIGINT/SIGTERM and renderer failure.
   CLEANUP_TMP_DIR="$TMP_DIR"
   trap 'if [ -n "${CLEANUP_TMP_DIR:-}" ]; then rm -rf "$CLEANUP_TMP_DIR"; fi' EXIT
   trap 'exit 130' INT TERM
   rm -rf "$TMP_DIR" && mkdir -m 700 "$TMP_DIR" || die3 "cannot create root-only temp dir $TMP_DIR"
+  local before_fp after_fp n_env=0
+  before_fp="$(env_tree_fingerprint)"
   local rc=0
   KX_ENV_OUT="$TMP_DIR" bash "$RENDERER" >/dev/null 2>"$TMP_DIR/.render.err" || rc=$?
   if [ "$rc" != 0 ]; then echo "render_dry_run=failed rc=$rc (temp files removed; no values printed)"; rm -rf "$TMP_DIR"; CLEANUP_TMP_DIR=""; return 1; fi
   rm -f "$TMP_DIR/.render.err"
-  local f b tmp_names live_names added removed
+  local f
+  for f in "$TMP_DIR"/*.env; do [ -f "$f" ] && n_env=$((n_env + 1)); done
+  after_fp="$(env_tree_fingerprint)"
+  if [ "$after_fp" != "$before_fp" ]; then
+    echo "STOP: the renderer modified the live env dir ($ENV_DIR) during the dry run - it does not honour KX_ENV_OUT. The live env was changed by the renderer (not a dry run); report this and restore/rotate as needed. Temp dir removed; names only."
+    rm -rf "$TMP_DIR"; CLEANUP_TMP_DIR=""; return 1
+  fi
+  if [ "$n_env" = 0 ]; then
+    echo "render_dry_run=failed: no env files were written to the temp dir (renderer did not honour KX_ENV_OUT); live env unchanged. Temp dir removed; names only."
+    rm -rf "$TMP_DIR"; CLEANUP_TMP_DIR=""; return 1
+  fi
+  local b tmp_names live_names added removed
   for f in "$TMP_DIR"/*.env; do
     [ -f "$f" ] || continue
     b="${f##*/}"
