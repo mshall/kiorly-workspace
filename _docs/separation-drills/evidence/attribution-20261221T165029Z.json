@@ -8,7 +8,7 @@
   "aws": {
     "accountId": "990597228737",
     "region": "eu-central-1",
-    "instanceId": "i-0823d9ef0bcda4a52",
+    "instanceId": "kx-test-host-0",
     "ssmDocument": "AWS-RunShellScript",
     "ssmCommandId": "82646c70-5370-4f91-9441-30f4adbf37b9",
     "ssmInvocationStatus": "Success"

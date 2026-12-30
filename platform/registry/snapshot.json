@@ -29,6 +29,7 @@
       "clinic.data_requests [on]",
       "clinic.data_retention_v2 [locked]",
       "clinic.digital_forms [on]",
+      "clinic.direct_site_api_v1 [locked]",
       "clinic.enterprise_org [locked]",
       "clinic.eprescription_handoff [on]",
       "clinic.feedback [on]",
