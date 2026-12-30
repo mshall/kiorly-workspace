@@ -81,11 +81,19 @@ test('fixture: unlisted env file, foreign file without names and unlisted servic
   assert.deepEqual(codes(r3, 'UNLISTED_SERVICE').map((v) => v.service), ['svc-a']);
 });
 
+test('fixture: an env-file shared reader is allowed only when the entry lists the reading service; an unlisted reader is still foreign', () => {
+  const withReader = { ...fxManifest, envFiles: { ...fxManifest.envFiles, '/e/b.env': { owner: 'b', readers: ['a', 'b'], secretNames: ['A_SECRET'] } }, secretNames: { ...fxManifest.secretNames, A_SECRET: { owner: 'b', allowedIn: ['a', 'b'] } } };
+  const ok = checkPerServiceEnv({ composeText: fx('/e/b.env'), manifest: withReader });
+  assert.deepEqual(ok.violations, [], formatViolations(ok.violations));
+  const noReader = checkPerServiceEnv({ composeText: fx('/e/b.env'), manifest: fxManifest });
+  assert.deepEqual(codes(noReader, 'FOREIGN_ENV_FILE').map((v) => v.file), ['/e/b.env']);
+});
+
 test('parser: reads the inline list, the block list and the - path:/required: form of env_file', () => {
   const parsed = parseComposeServiceEnvFiles(baseCompose);
   assert.deepEqual(parsed['platform-api'], ['/opt/kx/env/platform.env']);
   assert.deepEqual(parsed['platform-marketplace'], ['/opt/kx/env/platform.env', '/opt/kx/env/marketplace-split.env']);
-  assert.deepEqual(parsed['platform-provider'], ['/opt/kx/env/platform.env', '/opt/kx/env/provider-database.env']);
+  assert.deepEqual(parsed['platform-provider'], ['/opt/kx/env/platform.env', '/opt/kx/env/provider-database.env', '/opt/kx/env/sites.env']);
   assert.deepEqual(parsed['platform-sites'], ['/opt/kx/env/sites.env']);
   assert.deepEqual(parsed['caddy'], ['/opt/kx/env/edge.env']);
   assert.deepEqual(parsed['otp-guard'], []);
@@ -107,7 +115,8 @@ test('RED (Q-370): every compose service loads only env files owned by the servi
   const r = checkPerServiceEnv({ composeText: baseCompose, manifest });
   const foreign = codes(r, 'FOREIGN_ENV_FILE');
   // The base env_file list is identical in kx-test, kx-pilot and kx-prod (the overrides add none): each violation here
-  // is 3 foreign env files in the AH-C2 audit's compose-set count (2 services x 3 sets = 6 today).
+  // is 2 foreign env files in the AH-C2 audit's compose-set count (2 services x 3 sets = 6 today). platform-provider's
+  // optional sites.env read (Q-612) is a documented shared reader on the sites.env entry, so it is not foreign.
   assert.equal(
     foreign.length,
     0,
