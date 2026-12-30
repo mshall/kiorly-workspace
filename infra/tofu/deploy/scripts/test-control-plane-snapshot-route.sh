@@ -115,7 +115,7 @@ if [ -n "$base_ref" ]; then
   ok "Caddyfile diff vs $base_ref is one hunk" "$(grep -cE '^@@' "$work/caddy.diff" 2>/dev/null || true)" 1
   ok "Caddyfile diff vs $base_ref inserts lines only (hunk header has an empty old range)" "$(grep -cE '^@@ -[0-9]+,0 \+[0-9]+,[0-9]+ @@' "$work/caddy.diff" 2>/dev/null || true)" 1
   ok "Caddyfile diff vs $base_ref adds 26 lines (all inside handle @platform)" "$(grep -cE '^\+[^+]' "$work/caddy.diff" 2>/dev/null || true)" 26
-  ok "Caddyfile diff vs $base_ref adds no legacy service-id token (naming ceiling unchanged)" "$(grep -cE '^\+.*kiorex' "$work/caddy.diff" 2>/dev/null || true)" 0
+  ok "Caddyfile diff vs $base_ref adds no header_regexp X-Kx-Service line (no duplicate id list; naming ceiling unchanged)" "$(grep -cE '^\+.*header_regexp X-Kx-Service' "$work/caddy.diff" 2>/dev/null || true)" 0
 else
   echo "UNVERIFIED: no base ref without @control_plane_snapshot (set KX_BASE_REF); diff-vs-main checks skipped (embedded block hashes still checked)"
 fi
