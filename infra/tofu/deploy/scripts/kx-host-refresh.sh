@@ -20,7 +20,8 @@
 #       3 install/verify/rollback failed (backup restored where possible).
 #
 # Test-only path overrides (never set on the host): KX_REFRESH_HOST_ENV, KX_REFRESH_LIB_DIR, KX_REFRESH_ENV_DIR, KX_REFRESH_UNITS_DIR,
-# KX_REFRESH_BACKUP_ROOT, KX_REFRESH_RELEASE_LINK, KX_REFRESH_RENDERER, KX_REFRESH_SYSTEMCTL (set to "none" to skip daemon-reload).
+# KX_REFRESH_BACKUP_ROOT, KX_REFRESH_RELEASE_LINK, KX_REFRESH_RENDERER, KX_REFRESH_SYSTEMCTL (set to "none" to skip daemon-reload),
+# KX_REFRESH_LOCK (default /var/lock/kx-deploy.lock; set to "none" to skip the flock guard in tests).
 set -u
 
 MODE=""; SOURCE_DIR=""; MANIFEST=""; STAMP=""; TMP_DIR=""
@@ -47,6 +48,8 @@ BACKUP_ROOT="${KX_REFRESH_BACKUP_ROOT:-/var/backups/kx-host-refresh}"
 RELEASE_LINK="${KX_REFRESH_RELEASE_LINK:-/opt/kx/releases/current}"
 RENDERER="${KX_REFRESH_RENDERER:-/usr/local/lib/kx/kx-render-env.sh}"
 SYSTEMCTL="${KX_REFRESH_SYSTEMCTL:-systemctl}"
+LOCK_FILE="${KX_REFRESH_LOCK:-/var/lock/kx-deploy.lock}"
+CLEANUP_TMP_DIR=""
 
 [ -n "$MODE" ] || die2 "no mode given (try --help)"
 [ -r "$HOST_ENV" ] || die2 "host env file is missing or unreadable: $HOST_ENV"
@@ -64,6 +67,29 @@ mode_of() {
 }
 norm_mode() { printf '%s' "$1" | sed 's/^0*//'; }
 short() { printf '%.12s' "$1"; }
+
+# Variable NAMES only. Strict ^[A-Z][A-Z0-9_]*= so a continuation line of a multi-line value (for example "SyntheticFragment=...")
+# is never treated as a name and never printed. Used for plan counts and the --verify-render names comparison.
+env_names_of() { sed -n 's/^\([A-Z][A-Z0-9_]*\)=.*/\1/p' "$1" | sort -u; }
+count_words() { printf '%s' "$1" | wc -w | tr -d ' '; }
+
+# Serialize with kx-deploy: take /var/lock/kx-deploy.lock via flock(1) for the whole --apply / --rollback run.
+acquire_lock() {
+  if [ "$LOCK_FILE" = "none" ]; then echo "lock: skipped (KX_REFRESH_LOCK=none)"; return 0; fi
+  command -v flock >/dev/null 2>&1 || die3 "flock(1) is required to take the deploy lock $LOCK_FILE"
+  exec 9>"$LOCK_FILE" || die3 "cannot open lock file $LOCK_FILE"
+  flock -n 9 || die3 "deploy lock $LOCK_FILE is held (another kx-deploy or refresh is running); nothing was changed"
+  echo "lock: acquired $LOCK_FILE"
+}
+# Daemon-reload runs when systemd is real: either KX_REFRESH_SYSTEMCTL is an explicit absolute path (tests) or the default
+# systemctl is on PATH and UNITS_DIR is the real /etc/systemd/system.
+systemctl_available() {
+  [ "$SYSTEMCTL" != "none" ] || return 1
+  case "$SYSTEMCTL" in
+    /*) return 0 ;;
+    *) [ "$UNITS_DIR" = "/etc/systemd/system" ] && command -v "$SYSTEMCTL" >/dev/null 2>&1 ;;
+  esac
+}
 
 # ---------------------------------------------------------------- manifest + staged source
 MF_NAMES=""; MF_COUNT=0
@@ -152,10 +178,14 @@ plan() { # prints a names-only diff; returns 1 when changes are pending
   if [ -d "$ENV_DIR" ]; then
     for f in "$ENV_DIR"/*.env; do
       [ -f "$f" ] || continue
-      cnt="$(sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\)=.*/\1/p' "$f" | sort -u | wc -l | tr -d ' ')"
+      cnt="$(env_names_of "$f" | wc -l | tr -d ' ')"
       echo "ENVFILE ${f##*/} names=$cnt (names only; values never printed)"
     done
   else echo "ENV_DIR_ABSENT $ENV_DIR"; fi
+  # /etc/kx/host.env is written only by cloud-init as well (user_data has ignore_changes); this refresh does NOT update it.
+  # Report its facts (no secrets: env, db mode, counts of the product/database lists) so a stale bootstrap file is visible.
+  echo "HOST_ENV_FILE $HOST_ENV (cloud-init only; NOT refreshed by this script)"
+  echo "HOST_ENV_FACTS KX_ENV=${KX_ENV:-} KX_DB_MODE=${KX_DB_MODE:-unset} KX_PRODUCTS=$(count_words "${KX_PRODUCTS:-}") KX_DATABASES=$(count_words "${KX_DATABASES:-}")"
   if [ -e "$RELEASE_LINK" ]; then
     echo "RELEASE_LINK $(readlink -f "$RELEASE_LINK" 2>/dev/null || echo present)"
     [ -f "$RELEASE_LINK/RELEASE_ID" ] && echo "RELEASE_ID $(cat "$RELEASE_LINK/RELEASE_ID")"
@@ -166,12 +196,13 @@ plan() { # prints a names-only diff; returns 1 when changes are pending
 }
 
 # ---------------------------------------------------------------- backup / restore
-restore_lib_from() { # backup dir; best-effort exact restore of the files recorded in its lib/
+restore_lib_from() { # backup dir; exact restore of every file recorded in its lib/ (cp -p keeps modes)
   local bdir="$1" f b
+  [ -d "$bdir/lib" ] || return 0
   for f in "$bdir/lib"/*; do
     [ -f "$f" ] || continue
     b="${f##*/}"
-    cp "$f" "$LIB_DIR/.$b.restore.$$" && mv "$LIB_DIR/.$b.restore.$$" "$LIB_DIR/$b" || return 1
+    cp -p "$f" "$LIB_DIR/.$b.restore.$$" && mv "$LIB_DIR/.$b.restore.$$" "$LIB_DIR/$b" || return 1
   done
   return 0
 }
@@ -181,23 +212,42 @@ restore_units_from() {
   for f in "$bdir/units"/*; do
     [ -f "$f" ] || continue
     b="${f##*/}"
-    cp "$f" "$UNITS_DIR/.$b.restore.$$" && mv "$UNITS_DIR/.$b.restore.$$" "$UNITS_DIR/$b" || return 1
+    cp -p "$f" "$UNITS_DIR/.$b.restore.$$" && mv "$UNITS_DIR/.$b.restore.$$" "$UNITS_DIR/$b" || return 1
   done
   return 0
 }
-restore_env_from() {
-  local bdir="$1" f b
-  [ -d "$bdir/env" ] || return 0
-  mkdir -p "$ENV_DIR" && chmod 700 "$ENV_DIR" || return 1
-  for f in "$bdir/env"/*; do
-    [ -f "$f" ] || continue
-    b="${f##*/}"
-    cp "$f" "$ENV_DIR/.$b.restore.$$" && chmod 600 "$ENV_DIR/.$b.restore.$$" && mv "$ENV_DIR/.$b.restore.$$" "$ENV_DIR/$b" || return 1
+remove_added_since_backup() { # remove manifest-managed lib files / unit copies that were absent before the apply (MISSING)
+  local bdir="$1" n
+  if [ -z "$MANIFEST" ] || [ ! -r "$MANIFEST" ]; then echo "restore_note: no manifest given; files added by the refresh (if any) were not removed" >&2; return 0; fi
+  load_manifest >/dev/null 2>&1 || return 0
+  for n in $MF_NAMES; do
+    if [ ! -f "$bdir/lib/$n" ] && [ -f "$LIB_DIR/$n" ]; then rm -f "$LIB_DIR/$n" && echo "RESTORE_REMOVED $n (absent before the refresh)"; fi
+    case "$n" in *.service|*.timer) if [ ! -f "$bdir/units/$n" ] && [ -f "$UNITS_DIR/$n" ]; then rm -f "$UNITS_DIR/$n" && echo "RESTORE_REMOVED_UNIT $n"; fi ;; esac
   done
+  return 0
+}
+restore_all_after_failure() { # best-effort EXACT restore after a failed apply: lib, units and newly added files; env is never written by --apply
+  local bdir="$1"
+  restore_lib_from "$bdir"; restore_units_from "$bdir"; remove_added_since_backup "$bdir"
+}
+restore_env_exact() { # backup dir, keep-aside path; replace the live env dir with a full copy of the backup (subdirs + dotfiles), names only in output
+  local bdir="$1" saved="${2:-}" tmp="$ENV_DIR.restore.$$"
+  [ -d "$bdir/env" ] || return 0
+  rm -rf "$tmp"
+  cp -a "$bdir/env" "$tmp" && chmod -R go-rwx "$tmp" || { rm -rf "$tmp"; return 1; }
+  if [ -e "$ENV_DIR" ] || [ -L "$ENV_DIR" ]; then
+    if [ -z "$saved" ] || [ -e "$saved" ]; then rm -rf "$tmp"; return 1; fi
+    mv "$ENV_DIR" "$saved" || { rm -rf "$tmp"; return 1; }
+  fi
+  if ! mv "$tmp" "$ENV_DIR"; then
+    [ -n "$saved" ] && [ -e "$saved" ] && [ ! -e "$ENV_DIR" ] && mv "$saved" "$ENV_DIR"
+    rm -rf "$tmp"; return 1
+  fi
   return 0
 }
 
 do_apply() {
+  acquire_lock
   verify_source >/dev/null || die2 "staged source does not match the pinned manifest (run --verify-source)"
   if plan; then echo "already in sync: nothing to do"; return 0; fi
   local n_updated n_installed
@@ -223,11 +273,11 @@ do_apply() {
   local n want want_mode src tmp unit_changed_now=0
   for n in $CHANGED_NAMES $INSTALL_NAMES; do
     want="$(manifest_field "$n" sha256)"; want_mode="$(manifest_field "$n" mode)"; src="$SOURCE_DIR/$n"; tmp="$LIB_DIR/.$n.refresh.$$"
-    if ! cp "$src" "$tmp" || ! chmod "$want_mode" "$tmp" || ! mv "$tmp" "$LIB_DIR/$n"; then rm -f "$tmp"; echo "ERROR install of $n failed; restoring backup" >&2; restore_lib_from "$bdir"; restore_units_from "$bdir"; die3 "install of $n failed (backup restored)"; fi
-    if [ "$(sha256_of "$LIB_DIR/$n")" != "$want" ]; then echo "ERROR $n sha256 mismatch after install; restoring backup" >&2; restore_lib_from "$bdir"; restore_units_from "$bdir"; die3 "verify of $n failed (backup restored)"; fi
+    if ! cp "$src" "$tmp" || ! chmod "$want_mode" "$tmp" || ! mv "$tmp" "$LIB_DIR/$n"; then rm -f "$tmp"; echo "ERROR install of $n failed; restoring backup" >&2; restore_all_after_failure "$bdir"; die3 "install of $n failed (backup restored)"; fi
+    if [ "$(sha256_of "$LIB_DIR/$n")" != "$want" ]; then echo "ERROR $n sha256 mismatch after install; restoring backup" >&2; restore_all_after_failure "$bdir"; die3 "verify of $n failed (backup restored)"; fi
     case "$n" in
       *.service|*.timer)
-        if cp "$LIB_DIR/$n" "$UNITS_DIR/.$n.refresh.$$" && chmod 0644 "$UNITS_DIR/.$n.refresh.$$" && mv "$UNITS_DIR/.$n.refresh.$$" "$UNITS_DIR/$n"; then unit_changed_now=1; else rm -f "$UNITS_DIR/.$n.refresh.$$"; restore_lib_from "$bdir"; restore_units_from "$bdir"; die3 "unit install of $n failed (backup restored)"; fi ;;
+        if cp "$LIB_DIR/$n" "$UNITS_DIR/.$n.refresh.$$" && chmod 0644 "$UNITS_DIR/.$n.refresh.$$" && mv "$UNITS_DIR/.$n.refresh.$$" "$UNITS_DIR/$n"; then unit_changed_now=1; else rm -f "$UNITS_DIR/.$n.refresh.$$"; restore_all_after_failure "$bdir"; die3 "unit install of $n failed (backup restored)"; fi ;;
     esac
     echo "INSTALLED $n mode=$want_mode sha256=$(short "$want")"
   done
@@ -237,16 +287,16 @@ do_apply() {
       *.service|*.timer)
         want="$(manifest_field "$n" sha256)"
         if [ ! -f "$UNITS_DIR/$n" ] || [ "$(sha256_of "$UNITS_DIR/$n")" != "$want" ]; then
-          if cp "$LIB_DIR/$n" "$UNITS_DIR/.$n.refresh.$$" && chmod 0644 "$UNITS_DIR/.$n.refresh.$$" && mv "$UNITS_DIR/.$n.refresh.$$" "$UNITS_DIR/$n"; then unit_changed_now=1; else rm -f "$UNITS_DIR/.$n.refresh.$$"; die3 "unit copy of $n failed"; fi
+          if cp "$LIB_DIR/$n" "$UNITS_DIR/.$n.refresh.$$" && chmod 0644 "$UNITS_DIR/.$n.refresh.$$" && mv "$UNITS_DIR/.$n.refresh.$$" "$UNITS_DIR/$n"; then unit_changed_now=1; else rm -f "$UNITS_DIR/.$n.refresh.$$"; restore_all_after_failure "$bdir"; die3 "unit copy of $n failed (backup restored)"; fi
           echo "UNIT_INSTALLED $n"
         fi ;;
     esac
   done
-  if [ "$unit_changed_now" = 1 ] && [ "$SYSTEMCTL" != "none" ] && [ "$UNITS_DIR" = "/etc/systemd/system" ] && command -v systemctl >/dev/null 2>&1; then
-    if systemctl daemon-reload; then echo "unit_daemon_reload=ok"; else restore_lib_from "$bdir"; restore_units_from "$bdir"; die3 "systemctl daemon-reload failed (backup restored)"; fi
+  if [ "$unit_changed_now" = 1 ] && systemctl_available; then
+    if "$SYSTEMCTL" daemon-reload; then echo "unit_daemon_reload=ok"; else restore_all_after_failure "$bdir"; die3 "systemctl daemon-reload failed (backup restored)"; fi
   elif [ "$unit_changed_now" = 1 ]; then echo "unit_daemon_reload=skipped (override dir or KX_REFRESH_SYSTEMCTL=none)"; fi
   # Final verification: the host must now match the manifest exactly, unit copies included.
-  if plan >/dev/null; then :; else echo "ERROR post-install verification failed; restoring backup" >&2; restore_lib_from "$bdir"; restore_units_from "$bdir"; restore_env_from "$bdir"; die3 "post-install verification failed (backup restored)"; fi
+  if plan >/dev/null; then :; else echo "ERROR post-install verification failed; restoring backup" >&2; restore_all_after_failure "$bdir"; die3 "post-install verification failed (backup restored)"; fi
   echo "applied: updated=$n_updated installed=$n_installed units_changed=$unit_changed_now backup=$bdir"
   echo "note: running containers and env files were NOT changed; the next kx-deploy run uses the refreshed scripts. No service was restarted."
   return 0
@@ -256,50 +306,66 @@ do_rollback() {
   local bdir="$BACKUP_ROOT/$STAMP"
   [ -d "$bdir/lib" ] || die2 "backup not found: $bdir"
   [ "${KX_ENV:-}" = "test" ] || die2 "refusing: not the test environment"
-  # env files hold secret values: move the current env dir aside (root-only) and restore the backup copy; print names only.
+  acquire_lock
+  # env files hold secret values: the current env dir is kept root-only aside only at swap time and the backup copy replaces it
+  # exactly (subdirectories and dotfiles included); output prints names/counts only.
   local saved_env=""
-  if [ -d "$ENV_DIR" ]; then saved_env="$BACKUP_ROOT/pre-rollback-$STAMP-env"; [ -e "$saved_env" ] && die2 "saved env dir already exists: $saved_env"; mv "$ENV_DIR" "$saved_env" || die3 "cannot move current env dir aside"; fi
-  restore_lib_from "$bdir" || die3 "rollback of lib dir failed (current env backup at ${saved_env:-none})"
-  restore_env_from "$bdir" || die3 "rollback of env dir failed (current env backup at ${saved_env:-none})"
-  restore_units_from "$bdir" || die3 "rollback of unit copies failed"
+  if [ -d "$bdir/env" ] && { [ -e "$ENV_DIR" ] || [ -L "$ENV_DIR" ]; }; then
+    saved_env="$BACKUP_ROOT/pre-rollback-$STAMP-env"
+    [ -e "$saved_env" ] && die2 "saved env dir already exists: $saved_env"
+  fi
+  restore_lib_from "$bdir" || die3 "rollback of lib dir failed (env not touched)"
+  restore_units_from "$bdir" || die3 "rollback of unit copies failed (env not touched)"
   # Remove files this refresh installed that did not exist in the pre-refresh backup (manifest-managed names only; extras untouched).
   local _n
   if [ -n "$MANIFEST" ] && [ -r "$MANIFEST" ]; then load_manifest >/dev/null 2>&1 || true; for _n in $MF_NAMES; do
     if [ ! -f "$bdir/lib/$_n" ] && [ -f "$LIB_DIR/$_n" ]; then rm -f "$LIB_DIR/$_n" && echo "ROLLBACK_REMOVED $_n (absent before the refresh)"; fi
     case "$_n" in *.service|*.timer) if [ ! -f "$bdir/units/$_n" ] && [ -f "$UNITS_DIR/$_n" ]; then rm -f "$UNITS_DIR/$_n" && echo "ROLLBACK_REMOVED_UNIT $_n"; fi ;; esac
   done; else echo "rollback_note: no --manifest given; files added by the refresh (if any) are not removed"; fi
-  if [ "$SYSTEMCTL" != "none" ] && [ "$UNITS_DIR" = "/etc/systemd/system" ] && command -v systemctl >/dev/null 2>&1; then systemctl daemon-reload || die3 "daemon-reload failed after rollback"; echo "unit_daemon_reload=ok"; fi
-  # Verify lib files restored to the backup's sha256 values (the backup is the source of truth for rollback).
+  restore_env_exact "$bdir" "$saved_env" || die3 "rollback of env dir failed (lib/units restored; env left as it was)"
+  if systemctl_available; then "$SYSTEMCTL" daemon-reload || die3 "daemon-reload failed after rollback"; echo "unit_daemon_reload=ok"; fi
+  # Verify lib files restored to the backup's sha256 values, and the env tree matches the backup exactly (names only).
   local f b bad=0
   for f in "$bdir/lib"/*; do
     [ -f "$f" ] || continue
     b="${f##*/}"
     if [ "$(sha256_of "$LIB_DIR/$b")" != "$(sha256_of "$f")" ]; then echo "ROLLBACK_MISMATCH $b"; bad=1; fi
   done
-  echo "rollback: stamp=$STAMP lib_restored=$(ls "$bdir/lib" | wc -l | tr -d ' ') env_restored=$( [ -d "$bdir/env" ] && ls "$bdir/env" | wc -l | tr -d ' ' || echo 0 ) units_restored=$( [ -d "$bdir/units" ] && ls "$bdir/units" | wc -l | tr -d ' ' || echo 0 ) mismatches=$bad"
-  [ -n "$saved_env" ] && echo "note: the env dir from before this rollback was kept root-only at $saved_env (names only here)"
+  if [ -d "$bdir/env" ]; then
+    if diff -rq "$bdir/env" "$ENV_DIR" >/dev/null 2>&1; then :; else echo "ROLLBACK_MISMATCH env (env tree differs from the backup; names only)"; bad=1; fi
+  fi
+  local env_n
+  env_n=$([ -d "$bdir/env" ] && ls -A "$bdir/env" | wc -l | tr -d ' ' || echo 0)
+  echo "rollback: stamp=$STAMP lib_restored=$(ls "$bdir/lib" | wc -l | tr -d ' ') env_restored=$env_n units_restored=$( [ -d "$bdir/units" ] && ls -A "$bdir/units" | wc -l | tr -d ' ' || echo 0 ) mismatches=$bad"
+  [ -n "$saved_env" ] && [ -e "$saved_env" ] && echo "note: the env dir from before this rollback was kept root-only at $saved_env (names only here)"
   [ "$bad" = 0 ] || return 3
   return 0
 }
 
 do_verify_render() {
   [ -n "$TMP_DIR" ] || die2 "--verify-render needs --tmp-dir"
+  case "$TMP_DIR" in *..*) die2 "--tmp-dir must not contain '..': refusing to clear $TMP_DIR" ;; esac
   case "$TMP_DIR" in
     /root/kx-env-dryrun-*|"${TMPDIR:-/tmp}"/kx-env-dryrun-*) : ;;
     *) die2 "--tmp-dir must be under /root or \$TMPDIR and start with kx-env-dryrun-: refusing to clear $TMP_DIR" ;;
   esac
+  [ -L "$TMP_DIR" ] && die2 "--tmp-dir must not be a symlink: refusing to clear $TMP_DIR"
   [ -f "$RENDERER" ] || die2 "renderer not found: $RENDERER"
+  # Always clean the root-only temp dir on exit, including SIGINT/SIGTERM and renderer failure.
+  CLEANUP_TMP_DIR="$TMP_DIR"
+  trap 'if [ -n "${CLEANUP_TMP_DIR:-}" ]; then rm -rf "$CLEANUP_TMP_DIR"; fi' EXIT
+  trap 'exit 130' INT TERM
   rm -rf "$TMP_DIR" && mkdir -m 700 "$TMP_DIR" || die3 "cannot create root-only temp dir $TMP_DIR"
   local rc=0
   KX_ENV_OUT="$TMP_DIR" bash "$RENDERER" >/dev/null 2>"$TMP_DIR/.render.err" || rc=$?
-  if [ "$rc" != 0 ]; then echo "render_dry_run=failed rc=$rc (temp files removed; no values printed)"; rm -rf "$TMP_DIR"; return 1; fi
+  if [ "$rc" != 0 ]; then echo "render_dry_run=failed rc=$rc (temp files removed; no values printed)"; rm -rf "$TMP_DIR"; CLEANUP_TMP_DIR=""; return 1; fi
   rm -f "$TMP_DIR/.render.err"
   local f b tmp_names live_names added removed
   for f in "$TMP_DIR"/*.env; do
     [ -f "$f" ] || continue
     b="${f##*/}"
-    tmp_names="$(sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\)=.*/\1/p' "$f" | sort -u)"
-    if [ -f "$ENV_DIR/$b" ]; then live_names="$(sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\)=.*/\1/p' "$ENV_DIR/$b" | sort -u)"; else live_names=""; fi
+    tmp_names="$(env_names_of "$f")"
+    if [ -f "$ENV_DIR/$b" ]; then live_names="$(env_names_of "$ENV_DIR/$b")"; else live_names=""; fi
     added="$(comm -13 <(printf '%s\n' "$live_names" | sed '/^$/d') <(printf '%s\n' "$tmp_names" | sed '/^$/d') | tr '\n' ' ' | sed 's/ $//')"
     removed="$(comm -23 <(printf '%s\n' "$live_names" | sed '/^$/d') <(printf '%s\n' "$tmp_names" | sed '/^$/d') | tr '\n' ' ' | sed 's/ $//')"
     echo "render_names $b live=$(printf '%s\n' "$live_names" | sed '/^$/d' | wc -l | tr -d ' ') dry=$(printf '%s\n' "$tmp_names" | sed '/^$/d' | wc -l | tr -d ' ') added=[${added:-}] removed=[${removed:-}]"
@@ -309,10 +375,11 @@ do_verify_render() {
     for f in "$ENV_DIR"/*.env; do
       [ -f "$f" ] || continue
       b="${f##*/}"
-      [ -f "$TMP_DIR/$b" ] || echo "render_names $b live=$(sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\)=.*/\1/p' "$f" | sort -u | wc -l | tr -d ' ') dry=absent (not rendered: kept live)"
+      [ -f "$TMP_DIR/$b" ] || echo "render_names $b live=$(env_names_of "$f" | wc -l | tr -d ' ') dry=absent (not rendered: kept live)"
     done
   fi
   rm -rf "$TMP_DIR" || echo "warning: temp dir $TMP_DIR could not be removed - remove it before leaving the session"
+  CLEANUP_TMP_DIR=""
   echo "verify_render: done (names only; temp dir removed)"
   return 0
 }
