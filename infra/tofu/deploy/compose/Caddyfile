@@ -161,6 +161,20 @@
 		header X-Kx-Service kiorly.sites
 	}
 	handle @sites {
+		# Q-612 (D-AG): the public provider-site journey API is served by the provider service (ProviderSiteJourneyModule), not the snapshot server. Same signed edge
+		# host headers and same visitor X-Forwarded-For hop as the snapshot path (visitor = the entry before the last; platform-provider runs with TRUSTED_PROXY_HOPS=1),
+		# all behind KX_SITES_ROUTE. Rollback: KX_SITES_ROUTE=off (or remove this sub-block) and recreate caddy.
+		@journey path /api/v1/public/provider-sites/journey /api/v1/public/provider-sites/journey/*
+		handle @journey {
+			@jviewer header_regexp jviewer X-Forwarded-For (?:^|[,\s])([0-9A-Fa-f.:]+)\s*,\s*[0-9A-Fa-f.:]+\s*$
+			reverse_proxy @jviewer platform-provider:4020 {
+				header_up X-Forwarded-For {re.jviewer.1}
+				header_up X-Forwarded-Proto https
+			}
+			reverse_proxy platform-provider:4020 {
+				header_up X-Forwarded-Proto https
+			}
+		}
 		@sviewer header_regexp sviewer X-Forwarded-For (?:^|[,\s])([0-9A-Fa-f.:]+)\s*,\s*[0-9A-Fa-f.:]+\s*$
 		reverse_proxy @sviewer platform-sites:4320 {
 			header_up X-Forwarded-For {re.sviewer.1}

@@ -9,6 +9,13 @@ on:
       - "infra/tofu/deploy/scripts/test-ecr-protect.sh"
       - "infra/tofu/deploy/scripts/kx-release-protect.sh"
       - "infra/tofu/deploy/scripts/gha-kx-test-release.sh"
+      - "infra/tofu/deploy/scripts/deploy.sh"
+      - "infra/tofu/deploy/scripts/deploy-preflight.mjs"
+      - "infra/tofu/deploy/scripts/deploy-preflight.test.mjs"
+      - "infra/tofu/deploy/scripts/test-deploy-preflight.sh"
+      - "infra/tofu/deploy/scripts/test-deploy-guards.sh"
+      - "infra/tofu/deploy/scripts/test-marketplace-hold.sh"
+      - "infra/tofu/deploy/scripts/test/hold-shim/**"
       - ".github/workflows/kx-test-release.yml"
       - "infra/tofu/deploy/scripts/test-admin-image-platform-input.sh"
       - "infra/tofu/deploy/compose/docker-compose.yml"
@@ -19,6 +26,12 @@ on:
     paths:
       - "infra/tofu/deploy/scripts/release-*.mjs"
       - "infra/tofu/deploy/scripts/ecr-*"
+      - "infra/tofu/deploy/scripts/deploy.sh"
+      - "infra/tofu/deploy/scripts/deploy-preflight.*"
+      - "infra/tofu/deploy/scripts/test-deploy-preflight.sh"
+      - "infra/tofu/deploy/scripts/test-deploy-guards.sh"
+      - "infra/tofu/deploy/scripts/test-marketplace-hold.sh"
+      - "infra/tofu/deploy/scripts/test/hold-shim/**"
       - "infra/tofu/modules/container_registry/aws/**"
 
 permissions:
@@ -40,9 +53,20 @@ jobs:
         run: node --test infra/tofu/deploy/scripts/release-protect.test.mjs
       - name: compat descriptor checks, upgrade and rollback refusals (offline, W307)
         run: node --test infra/tofu/deploy/scripts/release-compat.test.mjs
+      - name: "deploy pinned-image preflight: incident refusal, restore guidance and rollback gate (offline, Q-614)"
+        run: |
+          node --test infra/tofu/deploy/scripts/deploy-preflight.test.mjs
+          bash infra/tofu/deploy/scripts/test-deploy-preflight.sh
       - name: shell syntax
-        run: for f in ecr-protect.sh kx-release-protect.sh ecr-policy-preview.sh gha-kx-test-release.sh test-ecr-protect.sh; do bash -n "infra/tofu/deploy/scripts/$f"; done
+        run: |
+          for f in deploy.sh ecr-protect.sh kx-release-protect.sh ecr-policy-preview.sh gha-kx-test-release.sh test-ecr-protect.sh test-deploy-preflight.sh test-deploy-guards.sh test-marketplace-hold.sh test/hold-shim/aws; do bash -n "infra/tofu/deploy/scripts/$f"; done
+          node --check infra/tofu/deploy/scripts/deploy-preflight.mjs
+          node --check infra/tofu/deploy/scripts/release-manifest.mjs
       - name: protect, delete the build copies, restore the previous digest (private registry container)
         run: bash infra/tofu/deploy/scripts/test-ecr-protect.sh
       - name: admin_image_platform input and wrapper pass-through (offline, Admin design step 1)
         run: bash infra/tofu/deploy/scripts/test-admin-image-platform-input.sh
+      - name: deploy guards and S0 hold regression (offline; real deploy.sh against the stand-in AWS CLI)
+        run: |
+          bash infra/tofu/deploy/scripts/test-deploy-guards.sh
+          bash infra/tofu/deploy/scripts/test-marketplace-hold.sh

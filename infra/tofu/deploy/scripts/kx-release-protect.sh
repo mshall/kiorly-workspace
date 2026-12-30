@@ -26,6 +26,18 @@ export KX_REGISTRY_BASIC="AWS:$(aws ecr get-login-password --region "$AWS_REGION
 aws s3 cp "s3://$DEPLOY_BUCKET/releases/current/release.env" "$work/release.env" --only-show-errors
 rid="$(aws s3 cp "s3://$DEPLOY_BUCKET/releases/current/RELEASE_ID" - --only-show-errors 2>/dev/null || echo unknown)"
 
+# Q-614 (D-AG) pinned-image preflight on the RUNNING release: with protect=on this script runs before deploy.sh, so a running pin that already expired from its build repository
+# must be refused HERE with the release manifest and `ecr-protect.sh restore --manifest` guidance. (deploy.sh's own preflight then checks the target release.) Read-only.
+# Skipped for the one-off first-adoption bootstrap (KX_PROTECT_BOOTSTRAP=1), which lists expired images instead of failing (W415); restore them before the next release.
+if [ "$phase" = pre ]; then
+  if [ "${KX_PROTECT_BOOTSTRAP:-0}" = 1 ]; then
+    echo "preflight skipped: KX_PROTECT_BOOTSTRAP=1 (first adoption lists expired running images; restore them before the next release)"
+  else
+    node "$here/deploy-preflight.mjs" --release-env "$work/release.env" --compose "$compose" --registry "$reg" --env "$env_id" --bucket "$DEPLOY_BUCKET" \
+      --provider aws --region "${AWS_REGION:-eu-central-1}" --current-id "$rid" || exit $?
+  fi
+fi
+
 # digests of every image the release.env references (services with a tag set and not "unset")
 node --input-type=module -e '
 import {readFileSync} from "node:fs"; const m=await import(process.argv[1]);

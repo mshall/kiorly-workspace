@@ -9,6 +9,11 @@
 #
 # Needs: DEPLOY_BUCKET (and for AWS push mode SSM_DOCUMENT, AWS_REGION) in the environment, or `tofu` able to read the env's outputs.
 # KX_PROVIDER=aws (default) uses S3 + SSM Run Command; KX_PROVIDER=huawei uses OBS (obsutil) and the host polls every 60 s.
+#
+# Pinned-image preflight (Q-614, D-AG): before ANY upload or rollback promotion, every image pinned in the target release.env must resolve in its build repository and match the
+# digest the release manifest recorded. A missing/moved/unverifiable pin is refused with exit 67 and the message names the release manifest and `ecr-protect.sh restore --manifest`
+# (see infra/tofu/docs/IMAGE_RETENTION_ROLLBACK.md). KX_OFFLINE=1 skips the preflight (it never contacts the cloud); the one-off first-adoption KX_PROTECT_BOOTSTRAP=1 (only
+# together with KX_RELEASE_PROTECT=on) skips the target-release preflight but never the rollback one.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"; root="$(cd "$here/.." && pwd)"; tofu_root="$(cd "$root/.." && pwd)"; ws="$(cd "$tofu_root/../.." && pwd)"
 env_id="${1:?usage: deploy.sh <test|pilot|prod> [--tag product=tag]... [--rollback] [--dry-run]}"; shift
@@ -64,9 +69,17 @@ if [ "$rollback" = 1 ]; then
   [ "$dry" = 1 ] && { echo "would promote releases/previous to releases/current for $env_id and apply it"; exit 0; }
   rb="$(mktemp -d)"; trap 'rm -rf "$rb"' EXIT
   sync_dn "$(scheme)/releases/previous/" "$rb/prev"; [ -f "$rb/prev/RELEASE_ID" ] || { echo "no previous release to roll back to" >&2; exit 66; }
+  prev_rid="$(cat "$rb/prev/RELEASE_ID")"
+  # Q-614: preflight BEFORE the promotion. A rollback target that pins an image expired from its build repository is refused here (exit 67), while releases/current still
+  # points at the running release, and the message names the previous release's manifest and `ecr-protect.sh restore --manifest`.
+  if [ "${KX_OFFLINE:-0}" = 1 ]; then echo "preflight skipped: KX_OFFLINE=1 (no cloud contact)"
+  else
+    node "$here/deploy-preflight.mjs" --release-env "$rb/prev/release.env" --compose "$rb/prev/docker-compose.yml" --registry "${reg:-}" --env "$env_id" \
+      --bucket "${DEPLOY_BUCKET:-}" --provider "$provider" --region "${AWS_REGION:-eu-central-1}" --rollback --previous-id "$prev_rid" || exit $?
+  fi
   # promote in object storage first, so a pull-mode host (which follows releases/current) does not flip back to the bad release
   sync_up "$rb/prev/" "$(scheme)/releases/current/"
-  trigger apply "$(cat "$rb/prev/RELEASE_ID")"; exit $?
+  trigger apply "$prev_rid"; exit $?
 fi
 
 work="$(mktemp -d)"; trap 'rm -rf "$work"' EXIT; rel="$work/release"; mkdir -p "$rel/urls"
@@ -130,7 +143,17 @@ done
 # an empty url file means the registry emitted nothing for that product (typo in the environment, missing services): the containers would start without their host names
 for f in platform passport pharmacy lab; do [ -s "$rel/urls/$f.env" ] || { echo "urls/$f.env is empty: the URL registry emitted no values for $f in env $env_id; refusing to release" >&2; exit 65; }; done
 
-# 3. release id and upload (previous release is kept for rollback)
+# 3. pinned-image preflight (Q-614, D-AG): nothing is uploaded while a pinned tag is unpullable in its build repository. `platform-sites` is the motivating case: a tag
+#    carried forward from the running release.env (e.g. PLATFORM_SITES_TAG=3cb372dc-sites) can expire from kx-test/platform while its protected copy in kx-test/release survives.
+#    The running release manifest (current RELEASE_ID, else latest.json) supplies the recorded digest and protectedRef named in the refusal.
+if [ "${KX_OFFLINE:-0}" = 1 ]; then echo "preflight skipped: KX_OFFLINE=1 (no cloud contact)"
+elif [ "${KX_PROTECT_BOOTSTRAP:-0}" = 1 ] && [ "${KX_RELEASE_PROTECT:-off}" = on ]; then echo "preflight skipped: KX_PROTECT_BOOTSTRAP=1 (first adoption lists expired pins; restore them before the next release)"
+else
+  node "$here/deploy-preflight.mjs" --release-env "$rel/release.env" --compose "$rel/docker-compose.yml" --registry "${reg:-}" --env "$env_id" \
+    --bucket "${DEPLOY_BUCKET:-}" --provider "$provider" --region "${AWS_REGION:-eu-central-1}" --current-id "$(cat "$work/prev/RELEASE_ID" 2>/dev/null || true)" || exit $?
+fi
+
+# 4. release id and upload (previous release is kept for rollback)
 rid="$(date -u +%Y%m%dT%H%M%SZ)-$(cat "$rel/release.env" "$rel/docker-compose.yml" | shasum | cut -c1-8)"; echo "$rid" > "$rel/RELEASE_ID"
 echo "release $rid"; sed 's/^/  /' "$rel/release.env"
 [ "$dry" = 1 ] && { echo "dry run: nothing uploaded"; exit 0; }
