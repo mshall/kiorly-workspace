@@ -13,6 +13,10 @@
 #                   dry-run `--verify-render` (variable NAMES only). It writes a plan marker object under releases/host-refresh/.
 #                   Nothing on the host is changed except a root-only staging dir /root/kx-host-refresh-<short>/ and a transient
 #                   root-only render temp dir removed by the script itself.
+#   rollback        requires `rollback_stamp`: the backup stamp printed in APPLY_OK. Runs runbook section 6 first bullet
+#                   (`--rollback <stamp> --manifest ...`) with the same ref guard, deploy lock, staged tooling and host-side digest
+#                   checks: restores the pre-refresh lib/units/env tree exactly (subdirs + dotfiles), removes files/units the refresh
+#                   added and keeps the pre-rollback env dir root-only. Prints ROLLBACK_OK with names/counts only.
 #   apply           requires `plan_run_id`: the run id of the successful plan run for the SAME tooling. Apply reads and verifies that
 #                   run's plan marker, re-runs `--plan` and requires the names-only plan digest to be IDENTICAL to the reviewed plan
 #                   (host state unchanged since the plan), then runs `--apply` (backup first, idempotent; takes
@@ -27,8 +31,9 @@
 # bucket. A denied permission stops and is NAMED; IAM is never widened here.
 #
 # Requires env: MODE, AWS_REGION (eu-central-1), DEPLOY_BUCKET (kx-test-*), GITHUB_REPOSITORY (mshall/kiorly-marketplace or
-#               mshall/kiorly-workspace - the repo whose Actions run this is), GITHUB_RUN_ID, GITHUB_SHA; for apply: PLAN_RUN_ID
-#               (numeric) and GH_TOKEN (plan-run metadata check via gh api).
+#               mshall/kiorly-workspace - the repo whose Actions run this is), GITHUB_REF=refs/heads/main, GITHUB_RUN_ID, GITHUB_SHA;
+#               for apply: PLAN_RUN_ID (numeric) and GH_TOKEN (plan-run metadata check via gh api); for rollback: ROLLBACK_STAMP
+#               (YYYYMMDDTHHMMSSZ from the APPLY_OK line; validated by whole-value case match).
 # Optional: KX_HOST_REFRESH_PIN (default 4ccea5df98c1d3538923cb2ae3d73753ec5be712), PLAN_MAX_AGE_MINUTES (default 240),
 #           LOCK_WAIT_MINUTES (default 15), LOCK_STALE_MINUTES (default 40), KX_HOST_REFRESH_WAIT_SECONDS (SSM completion bound,
 #           default 600; every SSM command is polled to a terminal status - a non-terminal command at the bound is reported as
@@ -62,6 +67,7 @@ GITHUB_RUN_ID="${GITHUB_RUN_ID:-}"
 GITHUB_RUN_ATTEMPT="${GITHUB_RUN_ATTEMPT:-1}"
 GITHUB_SHA="${GITHUB_SHA:-}"
 PLAN_RUN_ID="${PLAN_RUN_ID:-}"
+ROLLBACK_STAMP="${ROLLBACK_STAMP:-}"
 
 STAGE=""; TMP=""; INSTANCE_ID=""; LOCK_HELD=0; LOCK_BODY=""; PINNED_FROM_WORKTREE=0
 SH_SHA=""; MF_SHA=""; GEN_SHA=""; HOST_BACKUP_NOTE=""
@@ -71,7 +77,7 @@ BACKUP_STAMP=""
 TOOLING_FILES="infra/tofu/deploy/scripts/gha-kx-test-host-refresh.sh infra/tofu/deploy/scripts/kx-host-refresh.sh infra/tofu/deploy/scripts/host-refresh-manifest.json infra/tofu/deploy/scripts/kx-host-refresh-manifest.mjs"
 
 fail() { echo "STOP: $*" >&2; exit 1; }
-usage() { echo "usage: MODE=plan|apply gha-kx-test-host-refresh.sh (see header)" >&2; exit 64; }
+usage() { echo "usage: MODE=plan|apply|rollback gha-kx-test-host-refresh.sh (see header)" >&2; exit 64; }
 
 sha256_stdin() {
   if command -v sha256sum >/dev/null 2>&1; then sha256sum | awk '{print $1}'
@@ -103,7 +109,7 @@ aws_fail() { # action resource error-file
 summary() { [ -z "${GITHUB_STEP_SUMMARY:-}" ] || printf '%s\n' "$1" >> "$GITHUB_STEP_SUMMARY"; }
 
 validate_env() {
-  case "$MODE" in plan|apply) ;; *) echo "STOP: MODE must be plan or apply (got '${MODE}')" >&2; usage ;; esac
+  case "$MODE" in plan|apply|rollback) ;; *) echo "STOP: MODE must be plan, apply or rollback (got '${MODE}')" >&2; usage ;; esac
   [ "$AWS_REGION" = "eu-central-1" ] || fail "refusing: AWS_REGION must be eu-central-1 (kx-test); got '${AWS_REGION}'"
   # DEPLOY_BUCKET is interpolated into remote script text: whole-value character allowlist (case patterns match the entire value, so
   # an embedded newline or any shell metacharacter is refused; a line-wise regex would accept "kx-test-a\n$(cmd)").
@@ -131,6 +137,13 @@ validate_env() {
     [ -n "$PLAN_RUN_ID" ] || fail "apply requires plan_run_id (the run id of a successful mode=plan run); nothing was changed"
     [ "$PLAN_RUN_ID" != "$GITHUB_RUN_ID" ] || fail "apply requires the PLAN run id, not this run's id"
     [ -n "${GH_TOKEN:-}" ] || fail "GH_TOKEN is required for the plan-run metadata check (workflow sets it from github.token)"
+  fi
+  if [ "$MODE" = "rollback" ]; then
+    # Whole-value match (case patterns): only the backup stamp format YYYYMMDDTHHMMSSZ; no newline/metachar can pass.
+    case "$ROLLBACK_STAMP" in
+      [0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]T[0-9][0-9][0-9][0-9][0-9][0-9]Z) ;;
+      *) fail "refusing: rollback requires rollback_stamp in the form YYYYMMDDTHHMMSSZ from the APPLY_OK line (got '${ROLLBACK_STAMP}')" ;;
+    esac
   fi
 }
 
@@ -221,8 +234,14 @@ keep_lock_and_fail() {
     echo "NOTE: the deploy lock $LOCK_KEY is left in place (stale after ${LOCK_STALE_MINUTES}m) because a command may still be running" >&2
     LOCK_HELD=0
   fi
-  if [ -n "$HOST_BACKUP_NOTE" ]; then
-    echo "NOTE: backup stamp $HOST_BACKUP_NOTE is the rollback point (/var/backups/kx-host-refresh/$HOST_BACKUP_NOTE)" >&2
+  local stamp="$HOST_BACKUP_NOTE"
+  if [ -z "$stamp" ]; then
+    stamp="$(printf '%s\n' "${HOST_LAST_OUT:-}" | sed -n 's/^backup: .*\/\([^/]*\) (lib, units, env, release.txt) - root-only$/\1/p' | tail -1)"
+  fi
+  if [ -n "$stamp" ]; then
+    echo "NOTE: backup stamp $stamp is the rollback point (/var/backups/kx-host-refresh/$stamp); re-run mode=rollback with rollback_stamp=$stamp after checking the host" >&2
+  else
+    echo "NOTE: the backup stamp is not visible yet (the command may still be running); check /var/backups/kx-host-refresh/ on the host (mode=plan first) before any rollback" >&2
   fi
   fail "$msg"
 }
@@ -250,11 +269,15 @@ host_exec() { # label, remote-script-file; polls the invocation to a terminal st
       fi
       if grep -qE 'InvocationDoesNotExist|Throttl|TooManyRequests' "$TMP/aws.err"; then
         st="$(grep -q 'InvocationDoesNotExist' "$TMP/aws.err" && echo InvocationDoesNotExist || echo Throttled)"
+        inv=""
       else
         code="$(grep -oE '\(([A-Za-z0-9]+)\)' "$TMP/aws.err" | head -1 | tr -d '()')"
+        inv=""
+        HOST_LAST_OUT=""
         keep_lock_and_fail "could not read the SSM invocation for $label (AWS code: ${code:-unknown}); state unknown - check the host before any further action"
       fi
     fi
+    [ -n "$inv" ] && HOST_LAST_OUT="$(printf '%s' "$inv" | jq -r '.StandardOutputContent // ""')"
     tries=$((tries + 1))
     if [ "$tries" -ge "$max_tries" ]; then
       keep_lock_and_fail "SSM command for $label is still ${st} after ${WAIT_SECONDS}s; it was NOT reported as failed or restored and may still be running on the host - do not retry blindly; check the host (mode=plan) before any further action"
@@ -331,6 +354,18 @@ bash "\$D/kx-host-refresh.sh" --apply --source-dir "\$D" --manifest "\$M"; rc=\$
 printf '@@APPLY_AGAIN_RC=%s\n' "\$rc"
 [ "\$rc" = 0 ] || exit 1
 exit 0
+EOF
+}
+remote_rollback() {
+  cat <<EOF
+set -u
+D=$D_REMOTE
+$(remote_tooling_check)
+M="\$D/host-refresh-manifest.json"
+bash "\$D/kx-host-refresh.sh" --rollback "$ROLLBACK_STAMP" --manifest "\$M"
+rc=\$?
+printf '@@ROLLBACK_RC=%s\n' "\$rc"
+exit "\$rc"
 EOF
 }
 remote_verify_render() {
@@ -548,6 +583,31 @@ run_plan() {
   summary "- Runbook Step 6 (first MP release) is a separate action; this route does not deploy."
 }
 
+run_rollback() {
+  acquire_lock_for_apply
+  prepare_stage
+  upload_stage
+  resolve_instance
+  host_verify_source
+  remote_rollback > "$TMP/remote-rollback.sh"
+  if ! host_exec "rollback" "$TMP/remote-rollback.sh"; then
+    echo "STOP: host --rollback did not return rc=0 (SSM status=$HOST_LAST_STATUS; see output above)." >&2
+    echo "STOP: a 'backup not found'/lock/precondition error changed nothing; otherwise check the printed ROLLBACK_* lines and mismatches and report names-only output." >&2
+    echo "STOP: if the env swap happened, the pre-rollback env dir is kept root-only at /var/backups/kx-host-refresh/pre-rollback-$ROLLBACK_STAMP-env." >&2
+    exit 1
+  fi
+  printf '%s\n' "$HOST_LAST_OUT" | grep -q '^@@ROLLBACK_RC=0$' || fail "rollback output lacks @@ROLLBACK_RC=0"
+  printf '%s\n' "$HOST_LAST_OUT" | grep -q "^rollback: stamp=${ROLLBACK_STAMP} lib_restored=[0-9][0-9]* env_restored=[0-9][0-9]* units_restored=[0-9][0-9]* mismatches=0$" \
+    || fail "rollback output does not show 'rollback: stamp=${ROLLBACK_STAMP} lib_restored=… env_restored=… units_restored=… mismatches=0'; report the names-only output"
+  echo "ROLLBACK_OK run=$GITHUB_RUN_ID pin=$PIN tooling_sha256=$TOOLING_SHA256 stamp=$ROLLBACK_STAMP"
+  echo "note: pre-refresh host scripts, unit copies and env tree are restored (the pre-rollback env dir is kept root-only at /var/backups/kx-host-refresh/pre-rollback-$ROLLBACK_STAMP-env; backup /var/backups/kx-host-refresh/$ROLLBACK_STAMP kept); the next release uses the restored scripts."
+  summary "### kx-test host-script refresh — rollback"
+  summary ""
+  summary "- run: \`$GITHUB_RUN_ID\`; pin: \`$PIN\`; tooling sha256: \`$TOOLING_SHA256\`; backup stamp rolled back: \`$ROLLBACK_STAMP\`"
+  summary "- host: \`--rollback\` restored lib/units/env exactly (\`mismatches=0\`, names/counts only); pre-rollback env kept root-only; no container or release pointer changed."
+  summary "- after a rollback the host runs its pre-refresh scripts again; run the first release only after the coordinator re-assesses."
+}
+
 run_apply() {
   acquire_lock_for_apply
   fetch_and_validate_marker
@@ -617,6 +677,7 @@ main() {
   case "$MODE" in
     plan) run_plan ;;
     apply) run_apply ;;
+    rollback) run_rollback ;;
   esac
 }
 

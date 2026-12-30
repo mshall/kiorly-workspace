@@ -364,6 +364,7 @@ test('a non-terminal apply command is not called failed/restored, keeps the depl
     assert.equal(r.code, 1, r.out);
     assert.match(r.out, /SSM command for apply is still InProgress after 0s; it was NOT reported as failed or restored and may still be running on the host/);
     assert.match(r.out, /the deploy lock locks\/gha-deploy\.lock is left in place/);
+    assert.match(r.out, /NOTE: backup stamp \d{8}T\d{6}Z is the rollback point \(\/var\/backups\/kx-host-refresh\/\d{8}T\d{6}Z\); re-run mode=rollback with rollback_stamp=\d{8}T\d{6}Z/);
     assert.ok(existsSync(lockPath(f)), 'deploy lock is left in place while the command may still be running');
     assert.ok(!/host --apply failed/.test(r.out), 'a non-terminal status must not be reported as a failed apply');
     assertNoSecrets(r.out);
@@ -401,13 +402,74 @@ test('a failure after a successful first apply is worded by stage: the host is N
   } finally { rmSync(f.root, { recursive: true, force: true }); }
 });
 
+test('rollback mode: takes the deploy lock, restores the exact pre-refresh host state via --rollback <stamp>, names/counts only', () => {
+  const f = fixture();
+  try {
+    let r = run(f, { MODE: 'plan' });
+    assert.equal(r.code, 0, r.out);
+    r = run(f, { MODE: 'apply', PLAN_RUN_ID: '9001', GITHUB_RUN_ID: '9100', GITHUB_SHA: APPLY_SHA });
+    assert.equal(r.code, 0, r.out);
+    const stamp = r.out.match(/backup_stamp=(\d{8}T\d{6}Z)/)[1];
+    assert.equal(sha(readFileSync(join(f.lib, 'kx-render-env.sh'))), manifest.files.find((x) => x.name === 'kx-render-env.sh').sha256);
+    // rollback run: SSM calls 9 (verify-source, re-syncs D + checks tooling) and 10 (--rollback <stamp>)
+    r = run(f, { MODE: 'rollback', ROLLBACK_STAMP: stamp, GITHUB_RUN_ID: '9200', GITHUB_SHA: APPLY_SHA });
+    assert.equal(r.code, 0, r.out);
+    assert.match(r.out, /^lock: acquired locks\/gha-deploy\.lock$/m);
+    assert.match(r.out, new RegExp(`^rollback: stamp=${stamp} lib_restored=\\d+ env_restored=\\d+ units_restored=\\d+ mismatches=0$`, 'm'));
+    assert.match(r.out, new RegExp(`^ROLLBACK_OK run=9200 pin=4ccea5df98c1d3538923cb2ae3d73753ec5be712 tooling_sha256=[0-9a-f]{64} stamp=${stamp}$`, 'm'));
+    assert.match(r.out, /^deploy lock released$/m);
+    // exact pre-refresh state: stale renderer back, provider templates removed, units removed, manual extra + env tree intact
+    assert.equal(readFileSync(join(f.lib, 'kx-render-env.sh'), 'utf8'), '# stale host renderer (3 Dec)\n');
+    assert.ok(!existsSync(join(f.lib, 'provider.env.template')));
+    assert.ok(!existsSync(join(f.lib, 'provider.per-domain.template')));
+    assert.equal(readdirSync(f.units).length, 0);
+    assert.equal(readFileSync(join(f.lib, 'manual-extra.sh'), 'utf8'), 'echo keep\n');
+    assert.equal(readFileSync(join(f.env, 'provider.env'), 'utf8'), 'SECRET_A=TOPSECRET_SENTINEL_123\nOTHER=2\n');
+    assert.equal(readFileSync(join(f.env, 'orthanc-keys', 'master.key'), 'utf8'), 'MASTERKEY_SENTINEL_789\n');
+    assert.equal(readFileSync(join(f.env, '.envstate'), 'utf8'), 'DOTFILE_SENTINEL_111\n');
+    assert.ok(!existsSync(lockPath(f)), 'deploy lock released after rollback');
+    assertNoSecrets(r.out);
+    assert.ok(!r.out.includes(FAKE_INSTANCE));
+    assert.ok(!r.out.includes(FAKE_BUCKET));
+  } finally { rmSync(f.root, { recursive: true, force: true }); }
+});
+
+test('rollback mode refuses a missing or malformed stamp before any AWS call (whole-value match)', () => {
+  const f = fixture();
+  try {
+    let r = run(f, { MODE: 'rollback', GITHUB_RUN_ID: '9200', GITHUB_SHA: APPLY_SHA });
+    assert.equal(r.code, 1, r.out);
+    assert.match(r.out, /rollback requires rollback_stamp in the form YYYYMMDDTHHMMSSZ/);
+    for (const bad of ['20261230T210000Z\nX', '20261230T210000Z; id', '2026-12-30T21:00:00Z', '20261230T210000Z ']) {
+      r = run(f, { MODE: 'rollback', ROLLBACK_STAMP: bad, GITHUB_RUN_ID: '9200', GITHUB_SHA: APPLY_SHA });
+      assert.equal(r.code, 1, r.out);
+      assert.match(r.out, /rollback requires rollback_stamp in the form YYYYMMDDTHHMMSSZ/);
+    }
+    assert.ok(!existsSync(join(f.s3, FAKE_BUCKET)), 'no AWS object was touched for a refused rollback');
+  } finally { rmSync(f.root, { recursive: true, force: true }); }
+});
+
+test('rollback mode with a valid-format stamp but no matching backup on the host fails closed and changes nothing', () => {
+  const f = fixture();
+  try {
+    const r = run(f, { MODE: 'rollback', ROLLBACK_STAMP: '20260101T000000Z', GITHUB_RUN_ID: '9200', GITHUB_SHA: APPLY_SHA });
+    assert.equal(r.code, 1, r.out);
+    assert.match(r.out, /backup not found/);
+    assert.match(r.out, /host --rollback did not return rc=0/);
+    assert.equal(readFileSync(join(f.lib, 'kx-render-env.sh'), 'utf8'), '# stale host renderer (3 Dec)\n');
+    assert.ok(!existsSync(join(f.lib, 'provider.env.template')));
+    assert.ok(!existsSync(lockPath(f)), 'deploy lock released on failure');
+    assertNoSecrets(r.out);
+  } finally { rmSync(f.root, { recursive: true, force: true }); }
+});
+
 test('the driver script is executable, stays bash-3.2 compatible syntax, and the workflow contract names are present', () => {
   const mode = statSync(SCRIPT).mode & 0o777;
   assert.ok((mode & 0o111) !== 0, 'driver must be executable');
   const r = spawnSync('bash', ['-n', SCRIPT], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
   const src = readFileSync(SCRIPT, 'utf8');
-  for (const needle of ['releases/host-refresh/$SHORT', 'mode=plan', 'PLAN_RUN_ID', 'plan-$GITHUB_RUN_ID.json', 'locks/gha-deploy.lock', 'AWS-RunShellScript', 'kx-host-refresh.sh', 'verify-render', 'already in sync']) {
+  for (const needle of ['releases/host-refresh/$SHORT', 'mode=plan', 'PLAN_RUN_ID', 'ROLLBACK_STAMP', 'plan-$GITHUB_RUN_ID.json', 'locks/gha-deploy.lock', 'AWS-RunShellScript', 'kx-host-refresh.sh', 'verify-render', 'already in sync', '--rollback']) {
     assert.ok(src.includes(needle), `driver source must contain ${needle}`);
   }
 });

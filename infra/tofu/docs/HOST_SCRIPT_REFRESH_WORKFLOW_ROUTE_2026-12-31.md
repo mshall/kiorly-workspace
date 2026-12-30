@@ -62,8 +62,9 @@ Inputs:
 
 | Input | Values | Meaning |
 |---|---|---|
-| `mode` | `plan` (default) or `apply` | `plan` is read-only on the host; `apply` needs `plan_run_id` |
+| `mode` | `plan` (default), `apply` or `rollback` | `plan` is read-only on the host; `apply` needs `plan_run_id`; `rollback` needs `rollback_stamp` |
 | `plan_run_id` | digits (required for `apply`) | run id of the successful `mode=plan` run whose reviewed plan this apply consumes |
+| `rollback_stamp` | `YYYYMMDDTHHMMSSZ` (required for `rollback`) | backup stamp printed in `APPLY_OK … backup_stamp=<stamp>` (also named on a non-terminal apply when visible); validated by whole-value case match |
 
 ### 3.1 `mode=plan` (default; read-only on the host)
 
@@ -118,7 +119,23 @@ Inputs:
    names/hashes-only step summary. No container, release pointer, env file or secret is changed; the refreshed scripts take effect on the
    next `kx-deploy` release (runbook Step 6, separate MP release action). `D` and the backup are kept for the window.
 
-### 3.3 Logs and evidence (names and hashes only)
+### 3.3 `mode=rollback` (runbook section 6 first bullet; added per coordinator ruling `20261230T1724Z`)
+
+Appleable after a successful `apply` (or to abort one) — a non-reversible apply is not accepted. Same ref guard, same S3 deploy lock
+`locks/gha-deploy.lock`, same staging/tooling provenance checks (runner digests verified on the host before anything runs as root), and
+`rollback_stamp` validated by whole-value match (`[0-9]{8}T[0-9]{6}Z`; no newline/metachar). Steps:
+1. take the deploy lock; stage the pinned payload and verify it locally; resolve the kx-test instance; sync/verify `D` on the host (so a
+   rollback still works if `D` was removed);
+2. run `--rollback <stamp> --manifest "$D/host-refresh-manifest.json"` on the host (the script's own host lock `/var/lock/kx-deploy.lock`,
+   exact lib/units/env tree restore including env subdirs + dotfiles, removes manifest files/units the refresh added, keeps the pre-rollback
+   env dir root-only at `/var/backups/kx-host-refresh/pre-rollback-<stamp>-env`);
+3. require `@@ROLLBACK_RC=0` and `rollback: stamp=<stamp> lib_restored=… env_restored=… units_restored=… mismatches=0`; print
+   `ROLLBACK_OK run=… pin=… tooling_sha256=… stamp=…` and a names/counts-only summary.
+A rollback failure stops without touching the host beyond what `--rollback` itself verified; a non-terminal command keeps the deploy lock
+and names the stamp (as in §3.2). No IAM/trust/permission change is needed (same S3/SSM/lock permissions as plan/apply). After a rollback
+the host runs its pre-refresh scripts again; the coordinator re-assesses before the next release.
+
+### 3.4 Logs and evidence (names and hashes only)
 
 The driver prints file names, sha256 digests, counts, statuses and run ids. It never prints env file contents, secret values, the instance
 id or the account id; the bucket is shown as `<deploy-bucket>` in its own lines (the workflow env already names it, as in the existing TEST
@@ -137,22 +154,27 @@ fragment) never appear.
      `LIVE_EXTRA`/render `removed` is unexpected, or if a `STOP: missing permission` line appears.
    - `mode=apply`, `plan_run_id=<plan run id>`. It re-checks the plan digest; success prints `APPLY_OK … backup_stamp=…` and the
      `verify_render: done` line.
+   - `mode=rollback`, `rollback_stamp=<stamp from APPLY_OK>` — if the refresh must be undone (runbook section 6 first bullet), through the
+     same route (coordinator ruling `20261230T1724Z`; §3.3). A failed first `--apply` install/verify and a lock-held failure already
+     restore/leave the host unchanged; a post-apply check failure or a failed first release may be handled at release level first, and
+     `mode=rollback` is the route-level undo.
 4. Separate action: run the first MP `Deploy to kx-test` (runbook Step 6); then undraft/merge WS PR 660 with its first release
    `--tag platform=<tag>` per the 1137Z hold ruling; verify `build-id.json` and `/api/v1/health/ready`.
 5. Cleanup (runbook section 7): remove `/root/kx-host-refresh-4ccea5df` and any `/root/kx-env-dryrun-*` on the host, and
    `releases/host-refresh/4ccea5df/stage/` in the bucket after the window; plan markers may be kept as evidence.
 
-**Rollback (decide before the first `apply`):** a failed `--apply` install/verify restores the pre-refresh lib/units itself, and a failed
-post-apply check says so explicitly (NOT auto-restored; the backup stamp is the rollback point). To roll back a **successful** refresh, the
-refresh script's `--rollback <stamp> --manifest …` still needs an SSM route; this PR's input contract is `mode=plan|apply` only, so **rollback
-of a successful refresh is not available through this route** until a follow-up adds `mode=rollback` + `rollback_stamp` (the host staging dir
-`D` and the backup are kept so that command can run; runbook section 6). Before the first `apply`, the coordinator should decide whether to
-accept that (or request the rollback mode in this PR / use a separate SSM route). Nothing in this route changes a container or release, so a
-failed first release is normally rolled back at the release level (runbook section 6 second bullet) before considering a refresh rollback.
+**Rollback (available through the same route; coordinator ruling `20261230T1724Z`):** a failed `--apply` install/verify restores the
+pre-refresh lib/units itself, and a failed post-apply check says so explicitly (NOT auto-restored; the backup stamp is the rollback point).
+After a successful `apply`, run `mode=rollback` with `rollback_stamp=<stamp from APPLY_OK>` (§3.3): it runs the refresher's
+`--rollback <stamp> --manifest …` under the same ref guard, deploy lock and host tooling-digest checks and restores the exact pre-refresh
+lib/units/env tree (`mismatches=0` required), keeping the pre-rollback env dir root-only. The backup and `D` are kept for the window. No
+IAM/trust/permission change is needed; if the first live rollback is ever denied a permission, the driver stops and names it (never widens
+IAM). Nothing in this route changes a container or release, so a failed first release is normally rolled back at the release level (runbook
+section 6 second bullet) before considering a refresh rollback.
 
 ## 5. Tests (offline, FIXTURE_TESTED)
 
-`node --test infra/tofu/deploy/scripts/gha-kx-test-host-refresh.test.mjs` (17 cases, all pass locally on bash 3.2 and in a real
+`node --test infra/tofu/deploy/scripts/gha-kx-test-host-refresh.test.mjs` (20 cases, all pass locally on bash 3.2 and in a real
 `git clone --depth 1`; CI `release-protect-selftest` runs it and `bash -n`): the REAL driver runs against `test/host-refresh-shim/aws`
 (fake S3 store; SSM `send-command` executes the driver's remote script locally with the fixture refresh env overrides so the real
 `kx-host-refresh.sh` runs end to end), `gh` (fake run metadata) and `flock` (no util-linux on macOS). Cases: plan (staging from
@@ -162,7 +184,10 @@ second apply, render, lock released, env incl. nested key + dotfile unchanged, n
 marker; host changed since plan (digest mismatch, nothing applied); tampered tooling / expired marker; failing or wrong-branch or API-error
 plan-run metadata; held deploy lock (plan refused, apply times out, nothing changed); failed host apply (host lock held) stops clearly; a
 non-terminal SSM command is reported as still running (honest, no marker); a non-terminal apply is not called failed/restored and keeps the deploy lock; a tampered staged tooling file is refused on the host before it
-runs (digest mismatch); a failure after a successful first apply is worded by stage (NOT auto-restored; backup stamp named); denied AWS
+runs (digest mismatch); a failure after a successful first apply is worded by stage (NOT auto-restored; backup stamp named); rollback mode
+(plan → apply → rollback: deploy lock taken/released, exact pre-refresh lib/units/env tree restored, `ROLLBACK_OK stamp=…`, names/counts
+only, no instance/bucket/secret in logs; missing/malformed stamp refused before any AWS call; valid-format stamp without a backup fails
+closed and changes nothing); denied AWS
 permissions (`s3:PutObject`, `ssm:SendCommand`, `ec2:DescribeInstances`, `s3:ListBucket`) stop and NAME the permission without widening IAM;
 non-kx-test or metachar or multi-line bucket / non-eu-central-1 region / foreign repo / non-main or unset ref / bad mode / non-numeric plan id refused
 before any AWS call; script executable and syntax-checked.
