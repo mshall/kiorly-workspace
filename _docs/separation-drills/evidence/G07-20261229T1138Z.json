@@ -11,7 +11,7 @@
   "startedAt": "2026-12-29T11:37:33Z",
   "finishedAt": "2026-12-29T11:38:25Z",
   "artifact": "_docs/separation-drills/evidence/G07-20261229T1138Z.json",
-  "injection": "AWS SSM on kx-test-host-0 (i-0823d9ef0bcda4a52): docker stop kx-test-platform-provider-1 (Provider Services); restored with docker start kx-test-platform-provider-1. No deploy, no flag, no production/pilot.",
+  "injection": "AWS SSM on kx-test-host-0: docker stop kx-test-platform-provider-1 (Provider Services); restored with docker start kx-test-platform-provider-1. No deploy, no flag, no production/pilot.",
   "checks": [
     {
       "name": "preflight build-id",

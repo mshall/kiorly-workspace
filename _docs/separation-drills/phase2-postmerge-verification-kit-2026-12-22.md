@@ -168,7 +168,7 @@ The kit's independent check returns `registry-classification: PASS` and `registr
 
 ### 5.1 Method (read-only; operator-collected via the approved TEST SSM path)
 
-- Host: AWS account `990597228737`, `eu-central-1`, SSM instance `i-0823d9ef0bcda4a52`; probe origin `https://api.test.kiorly.com` (cache-busted `?cb=<unique>` GETs).
+- Host: AWS account `990597228737`, `eu-central-1`, SSM instance `kx-test-host-0`; probe origin `https://api.test.kiorly.com` (cache-busted `?cb=<unique>` GETs).
 - Containers of record: provider **`kx-test-platform-provider-1`** (listener :4020) and marketplace/platform-api **`kx-test-platform-api-1`** (listener :4000). Caddy is `kx-test-caddy-1`.
 - Counters: `docker exec <container> cat /proc/net/dev` → read **`eth0` rx_bytes / tx_bytes only** (exclude `lo`; container healthchecks call 127.0.0.1 and never touch eth0). Snapshot before → 10 GETs → snapshot after; sample a quiet baseline (and quiet gaps) to measure background drift. `docker exec` itself adds no container traffic.
 - Cache: every request must carry **`x-cache: Miss from cloudfront`** (a `Hit` never reaches the origin and cannot be attributed). `x-cache` values are recorded per request.

@@ -16,7 +16,7 @@
     "business health-level observation only; spec rows 4-7 and 11 remain not exercised"
   ],
   "verdictNote": "Subset observation at the live TEST build; PARTIAL, nothing marked MET or PASS.",
-  "injection": "AWS SSM on kx-test-host-0 (i-0823d9ef0bcda4a52): docker stop kx-test-platform-api-1; restored with docker start kx-test-platform-api-1. No deploy, no flag, no production/pilot; synthetic-only G06 health observation.",
+  "injection": "AWS SSM on kx-test-host-0: docker stop kx-test-platform-api-1; restored with docker start kx-test-platform-api-1. No deploy, no flag, no production/pilot; synthetic-only G06 health observation.",
   "checks": [
     {
       "check": "marketplace api health while stopped",
