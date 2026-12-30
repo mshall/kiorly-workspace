@@ -1,0 +1,149 @@
+// Q-370 per-service env rendering: RED-FIRST guard test. Run: node --test infra/tofu/deploy/scripts/per-service-env-guard.test.mjs
+//
+// Names only: this test reads the checked-in compose files and the checked-in owner map; it never opens a rendered env file.
+// The fixture tests below are green and prove the guard detects a leak. The two tests marked RED (Q-370) fail on the
+// current tree because platform-marketplace and platform-provider still load /opt/kx/env/platform.env (owner platform):
+// the build PR that renders provider.env / marketplace.env and switches the compose env_file entries turns them green
+// without editing this test or the owner map (see the target-state test).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { checkPerServiceEnv, formatViolations, parseComposeServiceEnvFiles } from './per-service-env-guard.mjs';
+
+const here = fileURLToPath(new URL('.', import.meta.url));
+const composeDir = `${here}../compose/`;
+const manifest = JSON.parse(readFileSync(new URL('../env/per-service-secret-owners.json', import.meta.url), 'utf8'));
+const baseCompose = readFileSync(`${composeDir}docker-compose.yml`, 'utf8');
+
+// ---------------------------------------------------------------------------------------------------------------
+// Fixtures: the guard must be able to fail (negative controls), not only be able to pass.
+// ---------------------------------------------------------------------------------------------------------------
+const fxManifest = {
+  serviceOwners: { 'svc-a': 'a', 'svc-b': 'b' },
+  envFiles: {
+    '/e/a.env': { owner: 'a', secretNames: ['A_SECRET', 'PAIR_SECRET'] },
+    '/e/b.env': { owner: 'b', secretNames: ['B_SECRET', 'PAIR_SECRET'] },
+    '/e/leak.env': { owner: 'a', secretNames: ['A_SECRET', 'B_SECRET'] },
+    '/e/unknown.env': { owner: 'a', secretNames: ['A_SECRET', 'MYSTERY_TOKEN'] },
+    '/e/nonames.env': { owner: 'b' },
+  },
+  secretNames: {
+    A_SECRET: { owner: 'a', allowedIn: ['a'] },
+    B_SECRET: { owner: 'b', allowedIn: ['b'] },
+    PAIR_SECRET: { owner: 'a', allowedIn: ['a', 'b'] },
+  },
+};
+const fx = (aFile, bFile = '/e/b.env') => `name: fx\nservices:\n  svc-a:\n    env_file: [${aFile}]\n  svc-b:\n    env_file:\n      - ${bFile}\nvolumes:\n  v: {}\n`;
+const codes = (r, code) => r.violations.filter((v) => v.code === code);
+
+test('fixture: clean compose (own env files, shared allowlisted name) has no violations', () => {
+  const r = checkPerServiceEnv({ composeText: fx('/e/a.env'), manifest: fxManifest });
+  assert.deepEqual(r.violations, [], formatViolations(r.violations));
+});
+
+test('fixture: a foreign env file is a FOREIGN_ENV_FILE violation', () => {
+  const r = checkPerServiceEnv({ composeText: fx('/e/b.env'), manifest: fxManifest });
+  const v = codes(r, 'FOREIGN_ENV_FILE');
+  assert.equal(v.length, 1);
+  assert.equal(v[0].service, 'svc-a');
+  assert.equal(v[0].file, '/e/b.env');
+  assert.equal(v[0].fileOwner, 'b');
+  assert.match(formatViolations(v), /FOREIGN_ENV_FILE svc-a \(owner a\) loads \/e\/b\.env owned by b/);
+});
+
+test('fixture: a service env containing another service\'s secret name is a FOREIGN_SECRET_NAME violation', () => {
+  // (1) through a foreign-owned file: svc-a (owner a) loads /e/b.env, which carries B_SECRET owned by b.
+  const foreign = codes(checkPerServiceEnv({ composeText: fx('/e/b.env'), manifest: fxManifest }), 'FOREIGN_SECRET_NAME');
+  assert.deepEqual(foreign.map((v) => [v.service, v.name, v.nameOwner]), [['svc-a', 'B_SECRET', 'b']]);
+  assert.match(formatViolations(foreign), /FOREIGN_SECRET_NAME svc-a \(owner a\) env \/e\/b\.env contains B_SECRET owned by b/);
+  // (2) even inside an OWN file: /e/leak.env belongs to a but lists B_SECRET (owner b, not allowlisted for a).
+  const own = codes(checkPerServiceEnv({ composeText: fx('/e/leak.env'), manifest: fxManifest }), 'FOREIGN_SECRET_NAME');
+  assert.deepEqual(own.map((v) => [v.service, v.file, v.name, v.nameOwner]), [['svc-a', '/e/leak.env', 'B_SECRET', 'b']]);
+  // PAIR_SECRET is allowlisted for both owners and must not be reported.
+  assert.ok(![...foreign, ...own].some((v) => v.name === 'PAIR_SECRET'));
+});
+
+test('fixture: a secret-like name missing from the owner map fails closed (UNCLASSIFIED_SECRET_NAME)', () => {
+  const r = checkPerServiceEnv({ composeText: fx('/e/unknown.env'), manifest: fxManifest });
+  assert.deepEqual(codes(r, 'UNCLASSIFIED_SECRET_NAME').map((v) => v.name), ['MYSTERY_TOKEN']);
+  assert.deepEqual(codes(r, 'FOREIGN_SECRET_NAME'), []);
+});
+
+test('fixture: unlisted env file, foreign file without names and unlisted service all fail closed', () => {
+  const r1 = checkPerServiceEnv({ composeText: fx('/e/not-in-map.env'), manifest: fxManifest });
+  assert.deepEqual(codes(r1, 'UNLISTED_ENV_FILE').map((v) => v.file), ['/e/not-in-map.env']);
+  const r2 = checkPerServiceEnv({ composeText: fx('/e/nonames.env'), manifest: fxManifest });
+  assert.equal(codes(r2, 'FOREIGN_ENV_FILE').length, 1);
+  assert.equal(codes(r2, 'UNKNOWN_FOREIGN_ENV_NAMES').length, 1);
+  assert.deepEqual(codes(r2, 'FOREIGN_SECRET_NAME'), []); // never assumed clean: the file itself is unknown
+  const r3 = checkPerServiceEnv({ composeText: fx('/e/a.env'), manifest: { ...fxManifest, serviceOwners: { 'svc-b': 'b' } } });
+  assert.deepEqual(codes(r3, 'UNLISTED_SERVICE').map((v) => v.service), ['svc-a']);
+});
+
+test('fixture: an env-file shared reader is allowed only when the entry lists the reading service; an unlisted reader is still foreign', () => {
+  const withReader = { ...fxManifest, envFiles: { ...fxManifest.envFiles, '/e/b.env': { owner: 'b', readers: ['a', 'b'], secretNames: ['A_SECRET'] } }, secretNames: { ...fxManifest.secretNames, A_SECRET: { owner: 'b', allowedIn: ['a', 'b'] } } };
+  const ok = checkPerServiceEnv({ composeText: fx('/e/b.env'), manifest: withReader });
+  assert.deepEqual(ok.violations, [], formatViolations(ok.violations));
+  const noReader = checkPerServiceEnv({ composeText: fx('/e/b.env'), manifest: fxManifest });
+  assert.deepEqual(codes(noReader, 'FOREIGN_ENV_FILE').map((v) => v.file), ['/e/b.env']);
+});
+
+test('parser: reads the inline list, the block list and the - path:/required: form of env_file', () => {
+  const parsed = parseComposeServiceEnvFiles(baseCompose);
+  assert.deepEqual(parsed['platform-api'], ['/opt/kx/env/platform.env']);
+  assert.deepEqual(parsed['platform-marketplace'], ['/opt/kx/env/platform.env', '/opt/kx/env/marketplace-split.env']);
+  assert.deepEqual(parsed['platform-provider'], ['/opt/kx/env/platform.env', '/opt/kx/env/provider-database.env', '/opt/kx/env/sites.env']);
+  assert.deepEqual(parsed['platform-sites'], ['/opt/kx/env/sites.env']);
+  assert.deepEqual(parsed['caddy'], ['/opt/kx/env/edge.env']);
+  assert.deepEqual(parsed['otp-guard'], []);
+  const fixture = 'services:\n  s1:\n    env_file: ["/x/one.env", /x/two.env]\n  s2:\n    env_file:\n      - path: /x/three.env\n        required: false\n      - /x/four.env\n';
+  assert.deepEqual(parseComposeServiceEnvFiles(fixture), { s1: ['/x/one.env', '/x/two.env'], s2: ['/x/three.env', '/x/four.env'] });
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// The shipped compose and owner map.
+// ---------------------------------------------------------------------------------------------------------------
+test('environment overrides add no env_file entries (the base compose list is the complete list)', () => {
+  for (const env of ['test', 'pilot', 'prod']) {
+    const override = readFileSync(`${composeDir}${env}/docker-compose.override.yml`, 'utf8');
+    assert.ok(!/^\s*env_file:/m.test(override), `${env} override must not add env_file entries outside the guard`);
+  }
+});
+
+test('RED (Q-370): every compose service loads only env files owned by the service owner', () => {
+  const r = checkPerServiceEnv({ composeText: baseCompose, manifest });
+  const foreign = codes(r, 'FOREIGN_ENV_FILE');
+  // The base env_file list is identical in kx-test, kx-pilot and kx-prod (the overrides add none): each violation here
+  // is 2 foreign env files in the AH-C2 audit's compose-set count (2 services x 3 sets = 6 today). platform-provider's
+  // optional sites.env read (Q-612) is a documented shared reader on the sites.env entry, so it is not foreign.
+  assert.equal(
+    foreign.length,
+    0,
+    `${foreign.length} service/env_file pairs x 3 compose sets are foreign env files (target 0):\n${formatViolations(foreign)}`,
+  );
+});
+
+test('RED (Q-370): no service env file contains another service\'s secret name', () => {
+  const r = checkPerServiceEnv({ composeText: baseCompose, manifest });
+  const names = r.violations.filter((v) => v.code === 'FOREIGN_SECRET_NAME' || v.code === 'UNCLASSIFIED_SECRET_NAME');
+  assert.deepEqual(codes(r, 'UNCLASSIFIED_SECRET_NAME'), []);
+  assert.equal(
+    names.length,
+    0,
+    `${names.length} service/secret-name pairs (each x 3 compose sets) are not owned by or allowlisted for the service (target 0):\n${formatViolations(names)}`,
+  );
+});
+
+test('target state: the documented compose switch alone turns the guard green with this owner map', () => {
+  // The build PR changes ONLY these two env_file lists (design section 3); the owner map stays as shipped in this PR.
+  const marketplaceBefore = '    env_file:\n      - /opt/kx/env/platform.env\n      - /opt/kx/env/marketplace-split.env\n';
+  const marketplaceAfter = '    env_file:\n      - /opt/kx/env/marketplace.env\n      - /opt/kx/env/marketplace-split.env\n';
+  const providerBefore = '    env_file:\n      - /opt/kx/env/platform.env\n      - path: /opt/kx/env/provider-database.env\n';
+  const providerAfter = '    env_file:\n      - /opt/kx/env/provider.env\n      - path: /opt/kx/env/provider-database.env\n';
+  assert.ok(baseCompose.includes(marketplaceBefore), 'platform-marketplace env_file block not found as expected');
+  assert.ok(baseCompose.includes(providerBefore), 'platform-provider env_file block not found as expected');
+  const target = baseCompose.replace(marketplaceBefore, marketplaceAfter).replace(providerBefore, providerAfter);
+  const r = checkPerServiceEnv({ composeText: target, manifest });
+  assert.deepEqual(r.violations, [], formatViolations(r.violations));
+});
