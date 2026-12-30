@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "pinnedCommit": "4ccea5df98c1d3538923cb2ae3d73753ec5be712",
+  "pinnedAt": "2026-12-30T12:47:40+01:00",
+  "files": [
+    {
+      "name": "kx-backup.service",
+      "kind": "host",
+      "mode": "0644",
+      "sha256": "712409de08572c7f4c66ab2dc711fd892a41580e2a6b4744bdb0a2f850892878",
+      "path": "infra/tofu/deploy/host/kx-backup.service"
+    },
+    {
+      "name": "kx-backup.sh",
+      "kind": "host",
+      "mode": "0755",
+      "sha256": "572bfe4561ebaffb8fc16165149312bbc67c206e9e747a8f8bb9a7399f507f03",
+      "path": "infra/tofu/deploy/host/kx-backup.sh"
+    },
+    {
+      "name": "kx-backup.timer",
+      "kind": "host",
+      "mode": "0644",
+      "sha256": "4e4c8c6ab79b7c4c12409780de43ac0f4c14636403623a989fb134d276a5b368",
+      "path": "infra/tofu/deploy/host/kx-backup.timer"
+    },
+    {
+      "name": "kx-deploy-poll.service",
+      "kind": "host",
+      "mode": "0644",
+      "sha256": "b9f817caf34c24f4126cf5336080fe1d6f9bbb1fae8adde132694eeba12e5ad7",
+      "path": "infra/tofu/deploy/host/kx-deploy-poll.service"
+    },
+    {
+      "name": "kx-deploy-poll.timer",
+      "kind": "host",
+      "mode": "0644",
+      "sha256": "a0376e2a22fef720d15dafe9b2f889e3d44f57f2af1ca321619757fa648f100b",
+      "path": "infra/tofu/deploy/host/kx-deploy-poll.timer"
+    },
+    {
+      "name": "kx-deploy.sh",
+      "kind": "host",
+      "mode": "0755",
+      "sha256": "3033c4fa8d4fa0ee3c0456ef6da2253687287c578d26280aa5d50b9a7ecd3ac3",
+      "path": "infra/tofu/deploy/host/kx-deploy.sh"
+    },
+    {
+      "name": "kx-init-secrets.sh",
+      "kind": "host",
+      "mode": "0755",
+      "sha256": "a4afac7eb3d6b115003e9659fc349ef25a35416448863430579e6891f6573de9",
+      "path": "infra/tofu/deploy/host/kx-init-secrets.sh"
+    },
+    {
+      "name": "kx-lib.sh",
+      "kind": "host",
+      "mode": "0755",
+      "sha256": "9c8c40074374d1d32a5c5ec71954d4bf0fa3aabe9ef0aea71a9655a34edf9ac2",
+      "path": "infra/tofu/deploy/host/kx-lib.sh"
+    },
+    {
+      "name": "kx-mount-data.sh",
+      "kind": "host",
+      "mode": "0755",
+      "sha256": "8ee5731e7a2ef38687e5ee29220462b199077c9c077ba6b991756ca42f1b9f99",
+      "path": "infra/tofu/deploy/host/kx-mount-data.sh"
+    },
+    {
+      "name": "kx-pg-reconcile.sh",
+      "kind": "host",
+      "mode": "0755",
+      "sha256": "023648177e433df63a74fe00602ae33f8798ac85cee521e95928ad6d2c495981",
+      "path": "infra/tofu/deploy/host/kx-pg-reconcile.sh"
+    },
+    {
+      "name": "kx-provider-split-env.sh",
+      "kind": "host",
+      "mode": "0755",
+      "sha256": "b1ada7b2f541b66d9bf794e121c149d2c2259c212b6dbd167d26d4074f0b3424",
+      "path": "infra/tofu/deploy/host/kx-provider-split-env.sh"
+    },
+    {
+      "name": "kx-render-env.sh",
+      "kind": "host",
+      "mode": "0755",
+      "sha256": "4218a23fadfe36b8324ef58db3006c337b446e1fa63f06231e36ae30293ef1e2",
+      "path": "infra/tofu/deploy/host/kx-render-env.sh"
+    },
+    {
+      "name": "kx.service",
+      "kind": "host",
+      "mode": "0644",
+      "sha256": "529dcd00adb3ad07ae415b68abce9386ce1db9ffed0376439b7f77754a14d2f5",
+      "path": "infra/tofu/deploy/host/kx.service"
+    },
+    {
+      "name": "marketplace.env.template",
+      "kind": "template",
+      "mode": "0644",
+      "sha256": "174ecbb8bd546a17d809638952aaf4247a02743861009de9c87880136a82268a",
+      "path": "infra/tofu/deploy/env/marketplace.env.template"
+    },
+    {
+      "name": "marketplace.per-domain.template",
+      "kind": "template",
+      "mode": "0644",
+      "sha256": "0da083c67394d4bef809b1a409651d1f1b2d49453a30d391692c0186a8a1d2ce",
+      "path": "infra/tofu/deploy/env/marketplace.per-domain.template"
+    },
+    {
+      "name": "provider.env.template",
+      "kind": "template",
+      "mode": "0644",
+      "sha256": "89071e5ec5b83534e68553fe4c30ffe44e9c32cd9a7931610ee25b7c7958f5e7",
+      "path": "infra/tofu/deploy/env/provider.env.template"
+    },
+    {
+      "name": "provider.per-domain.template",
+      "kind": "template",
+      "mode": "0644",
+      "sha256": "a96267c62b8e2b4b22e25b100ced25f2b1feb94685402e8eb7ded5d4c7c3b41d",
+      "path": "infra/tofu/deploy/env/provider.per-domain.template"
+    }
+  ]
+}
