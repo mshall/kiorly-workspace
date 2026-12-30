@@ -112,6 +112,32 @@
 	# the patient web and the ops console call /api/* on their own CDN host, so those two CDN hosts also reach the platform API
 	@platform header_regexp X-Kx-Service ^(kiorex\.api|kiorly\.api|kiorex\.marketplace|kiorly\.marketing|kiorex\.admin|kiorly\.admin)$
 	handle @platform {
+		# Control-plane flag snapshot (Q-440 Option 1, Q-794 slice 2): the one signed snapshot read path goes to the snapshot-only owner
+		# service platform-control-plane:4030 ahead of the generic platform-api:4000 upstream (the Marketplace role answers 404 for this
+		# path). Nested inside handle @platform so the service-id scoping is exactly @platform's header_regexp and no other host/service id
+		# can reach it; this adds no duplicate legacy service-id list (workspace naming gate) and changes no existing line.
+		# Exactly one path, GET only: no other /api/v1/control/** or admin path is routed here. OFF unless KX_CONTROL_PLANE_SNAPSHOT=on
+		# on the caddy container (set in the TEST override only), so pilot and prod never route here. Rollback: set
+		# KX_CONTROL_PLANE_SNAPSHOT=off (or remove this block) and recreate caddy BEFORE removing the service; the snapshot read path then
+		# falls to platform-api:4000 (today's 404). Rollback order: flag off first, then the service.
+		@control_plane_snapshot {
+			expression `"{$KX_CONTROL_PLANE_SNAPSHOT:off}" == "on"`
+			method GET
+			path /api/v1/control/v1/flags/snapshot
+		}
+		handle @control_plane_snapshot {
+			# Same viewer-address handling as the (upstream) snippet (exactly the last X-Forwarded-For entry, else the peer), inlined under a
+			# distinct matcher name because this handle sits in the same block as the platform-api upstream import below (a second @viewer
+			# definition would be refused by caddy). Upstream and headers are otherwise identical to every other origin route.
+			@cp_viewer header_regexp viewer X-Forwarded-For (?:^|[,\s])([0-9A-Fa-f.:]+)\s*$
+			reverse_proxy @cp_viewer platform-control-plane:4030 {
+				header_up X-Forwarded-For {re.viewer.1}
+				header_up X-Forwarded-Proto https
+			}
+			reverse_proxy platform-control-plane:4030 {
+				header_up X-Forwarded-Proto https
+			}
+		}
 		import upstream platform-api:4000
 	}
 
