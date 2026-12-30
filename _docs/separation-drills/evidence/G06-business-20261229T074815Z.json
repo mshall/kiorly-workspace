@@ -11,7 +11,7 @@
   "startedAt": "2026-12-29T07:48:15Z",
   "finishedAt": "2026-12-29T07:48:42Z",
   "artifact": "_docs/separation-drills/evidence/G06-business-20261229T074815Z.json",
-  "injection": "AWS SSM on kx-test-host-0 (i-0823d9ef0bcda4a52): docker stop kx-test-platform-api-1; restored with docker start kx-test-platform-api-1. No deploy, no flag, no production/pilot; synthetic-only G06 health probes.",
+  "injection": "AWS SSM on kx-test-host-0: docker stop kx-test-platform-api-1; restored with docker start kx-test-platform-api-1. No deploy, no flag, no production/pilot; synthetic-only G06 health probes.",
   "checks": [
     {
       "check": "marketplace api health while stopped",

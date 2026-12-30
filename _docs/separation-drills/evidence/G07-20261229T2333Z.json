@@ -15,7 +15,7 @@
     "operator observation subset only; trigger not posted; spec rows requiring booking/quote flows not exercised"
   ],
   "verdictNote": "Subset real TEST observation at the live build; PARTIAL, nothing marked MET or PASS.",
-  "injection": "AWS SSM on kx-test-host-0 (i-0823d9ef0bcda4a52): docker stop kx-test-platform-provider-1; restored with docker start kx-test-platform-provider-1. No deploy, no flag, no production/pilot; synthetic-only probes.",
+  "injection": "AWS SSM on kx-test-host-0: docker stop kx-test-platform-provider-1; restored with docker start kx-test-platform-provider-1. No deploy, no flag, no production/pilot; synthetic-only probes.",
   "checks": [
     {
       "check": "marketplace api health while provider down",
