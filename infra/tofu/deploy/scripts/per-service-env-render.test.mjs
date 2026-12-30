@@ -583,3 +583,46 @@ test('Q-524 item-2 fix: a failed mv never logs "wrote" and exits 65 (both the pr
   }
 });
 
+test('Q-772 partial-failure rule: a mid-run failure while rendering marketplace leaves only provider.env written and marketplace.env absent or untouched', () => {
+  const urls = 'OIDC_ISSUER=fixture-url-issuer-value\n';
+  const platformBag = { FIELD_ENCRYPTION_KEY: 'fixture-platform-field-key-value', KIORLY_CLIENT_KEY: 'fixture-platform-client-key-value', KIORLY_CLIENT_SECRET: 'fixture-platform-client-secret-value' };
+  const mkMarketplaceMvStub = (fx) => {
+    const bin = join(fx.root, 'bin'); mkdirSync(bin, { recursive: true });
+    const target = join(fx.dirs.out, 'marketplace.env');
+    writeFileSync(join(bin, 'mv'), `#!/usr/bin/env bash\nfor last; do :; done\nif [ "$last" = "${target}" ]; then echo "mv: simulated rename failure" >&2; exit 1; fi\nexec /bin/mv "$@"\n`);
+    chmodSync(join(bin, 'mv'), 0o755);
+    return bin;
+  };
+  {
+    const fx = makeFixture({ urls, platformBag });
+    try {
+      const bin = mkMarketplaceMvStub(fx);
+      const r = runRenderer(fx, { env: { PATH: `${bin}:${process.env.PATH}` } });
+      assert.equal(r.status, 65, `fresh: exit 65 expected, got ${r.status}: ${r.stderr}`);
+      assert.ok(r.stderr.includes('could not write') && r.stderr.includes('marketplace.env'), 'fresh: names-only failure names the marketplace target');
+      assert.ok(!/wrote .*marketplace\.env/.test(r.stderr), 'fresh: never logs wrote for the failed marketplace rename');
+      assert.ok(existsSync(join(fx.dirs.out, 'provider.env')), 'fresh: provider.env may have been written before the marketplace failure');
+      assert.ok(!existsSync(join(fx.dirs.out, 'marketplace.env')), 'fresh: marketplace.env must not exist after a mid-run failure');
+      assert.ok(!existsSync(join(fx.dirs.out, 'sites.env')) && !existsSync(join(fx.dirs.out, 'edge.env')) && !existsSync(join(fx.dirs.out, 'postgres.env')), 'fresh: no later env file is written after the failure');
+      noTempFiles(fx);
+    } finally {
+      rmSync(fx.root, { recursive: true, force: true });
+    }
+  }
+  {
+    const fx = makeFixture({ urls, platformBag });
+    try {
+      const stale = 'STALE_MARKETPLACE=fixture-stale-value\n';
+      writeFileSync(join(fx.dirs.out, 'marketplace.env'), stale);
+      const bin = mkMarketplaceMvStub(fx);
+      const r = runRenderer(fx, { env: { PATH: `${bin}:${process.env.PATH}` } });
+      assert.equal(r.status, 65, `stale: exit 65 expected, got ${r.status}: ${r.stderr}`);
+      assert.equal(readFileSync(join(fx.dirs.out, 'marketplace.env'), 'utf8'), stale, 'stale: marketplace.env is left untouched on a mid-run failure');
+      assert.ok(existsSync(join(fx.dirs.out, 'provider.env')), 'stale: provider.env may have been written');
+      noTempFiles(fx);
+    } finally {
+      rmSync(fx.root, { recursive: true, force: true });
+    }
+  }
+});
+

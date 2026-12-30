@@ -12,6 +12,11 @@
 # absent (exit 65, no silent fallback to the platform-union keys), and a non-object bag, a newline in a string value, a
 # missing/empty/invalid/duplicate per-domain allowlist or a per-domain name outside the main allowlist fails closed (exit 65)
 # with nothing new written. A failed `mv` into place is also exit 65 (never logs "wrote" for a rename that did not happen). The renderer never writes a secret store and never creates a value: bags are created/valued only in a window.
+# Partial-failure rule (Q-772): all four allowlists and both per-domain bags are validated BEFORE either per-service file is
+# written; provider.env is rendered first and marketplace.env second. If the run fails partway after that validation, ONLY
+# provider.env may have been written (possibly with the new content); marketplace.env is left exactly as it was (absent on a
+# first run, stale from an earlier run otherwise) and no later env file (sites/edge/postgres) is written after the failure.
+# The script exits 65; fix the cause and rerun — a half-rendered pair is never a complete render.
 # Test-only path overrides (never set on the host): KX_LIB, KX_RELEASE_DIR, KX_ENV_OUT, KX_ENV_ALLOWLIST_DIR.
 . "${KX_LIB:-/usr/local/lib/kx/kx-lib.sh}"
 REL="${KX_RELEASE_DIR:-/opt/kx/releases/current}"; OUT="${KX_ENV_OUT:-/opt/kx/env}"; ALLOWLIST_DIR="${KX_ENV_ALLOWLIST_DIR:-/usr/local/lib/kx}"; umask 077; mkdir -p "$OUT"

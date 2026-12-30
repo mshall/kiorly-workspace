@@ -91,7 +91,7 @@ bash -n infra/tofu/deploy/host/kx-render-env.sh                         # syntax
 # -> 3 passed, 0 failed (the real bootstrap now carries four names-only templates via the existing fileset glob)
 ```
 
-Red/green commit split: `26422d60` (test only, red on base) → implementation commit (this head). No skip token in any commit.
+Red/green commit split: `26422d60` (test only, red on base) → implementation commit; follow-ups Q-774/Q-775 (`ea2ba7f0`): new tests red on `bf8500b5` (9 pass / 2 fail) → green at the fix head (11/11); Q-772 adds the partial-failure doc + fixture test (12/12). No skip token in any commit.
 
 ## 6. Rollout and rollback (coordinator TEST window; NOT performed here)
 
@@ -108,13 +108,20 @@ Red/green commit split: `26422d60` (test only, red on base) → implementation c
 
 | Host path | Repo path | sha256 |
 | --- | --- | --- |
-| `/usr/local/lib/kx/kx-render-env.sh` | `infra/tofu/deploy/host/kx-render-env.sh` | `b202fa5a23c864c2695aa647e4e2bf7790af5a97d6f914cad7ef4c7b0e763eec` |
+| `/usr/local/lib/kx/kx-render-env.sh` | `infra/tofu/deploy/host/kx-render-env.sh` | `2f0c19e45a23c1166553c726b45e3fc90e5906c33663ca32fe9cfc84f28c7764` |
 | `/usr/local/lib/kx/provider.env.template` | `infra/tofu/deploy/env/provider.env.template` | `89071e5ec5b83534e68553fe4c30ffe44e9c32cd9a7931610ee25b7c7958f5e7` |
 | `/usr/local/lib/kx/marketplace.env.template` | `infra/tofu/deploy/env/marketplace.env.template` | `174ecbb8bd546a17d809638952aaf4247a02743861009de9c87880136a82268a` |
 | `/usr/local/lib/kx/provider.per-domain.template` | `infra/tofu/deploy/env/provider.per-domain.template` | `ede050bb2ae77025c45106baecefd1d84f09c5c81a20e00325372c2f5a2c3d77` |
 | `/usr/local/lib/kx/marketplace.per-domain.template` | `infra/tofu/deploy/env/marketplace.per-domain.template` | `d654450d773d043c6be8102a707e56099990fae8507ba323b2d4e3179654dab9` |
 
 The files contain names and script logic only; no value. If any hash differs, stop the window.
+
+### Partial-failure rule (Q-772) and fail-closed bag/rename fixes (Q-774, Q-775)
+
+- **Validation happens first:** all four allowlists and both per-domain bags are validated before either per-service file is written; a broken bootstrap, template or bag fails the whole render with exit 65 and neither `provider.env` nor `marketplace.env` is written.
+- **Then `provider.env` is rendered first, `marketplace.env` second:** if the run fails partway after that validation (for example a failed rename for the marketplace file), **only `provider.env` may have been written** (possibly with the new content); `marketplace.env` is left exactly as it was (absent on a first run, stale from an earlier run otherwise) and no later env file (`sites.env`, `edge.env`, `postgres.env`) is written after the failure. The script exits 65; fix the cause and rerun — a half-rendered pair is never a complete render. Covered by the fixture test in `per-service-env-render.test.mjs` (fresh and stale cases; no gate changed).
+- **Existing bag read (Q-774):** if the per-domain bag EXISTS and its read fails or returns empty, the renderer exits 65 with a names-only error and never treats it as "no overrides" (which would silently hand the service the platform-union `FIELD_ENCRYPTION_KEY`/client credentials). An absent bag still means no overrides.
+- **Rename failure (Q-775):** both `mv` calls (product loop and per-service) are rc-checked; a failed rename removes the temp file and exits 65, and a failed per-service rename never logs "wrote".
 
 1. Deliver the renderer and all four templates (the existing `host_files` glob ships all `deploy/env/*.template`; host bootstrap rewrites `/usr/local/lib/kx/`). Confirm the hashes; run the renderer on the host. Names-only check: `/opt/kx/env/provider.env` / `marketplace.env` remain `0600`, allowed names only; `platform.env` unchanged. With no domain bags present, output is identical to Q-533.
 2. When (and only when) the Q-531 code and window allow it, set the domain bags/values one domain at a time and re-run the renderer; verify only booleans/names (`FIELD_ENCRYPTION_KEY`, `KIORLY_CLIENT_KEY`/`SECRET` distinct per service; shared-group values identical to platform).
