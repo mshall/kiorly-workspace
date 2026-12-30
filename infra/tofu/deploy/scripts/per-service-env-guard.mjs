@@ -24,7 +24,8 @@ const stripComment = (s) => s.replace(/\s+#.*$/, '');
  * Minimal reader for the compose subset this repository uses: for every service under `services:` it returns the
  * env_file entries as `{ service: [envFile, ...] }`. Supports `env_file: [/path, ...]` and the block list form
  * (`- /path`, `- path: /path` with nested `required:`). It does not merge overrides (the guard test asserts the
- * environment overrides add no env_file entries).
+ * pilot/prod overrides add no env_file entries and runs the guard on the TEST override, whose only env_file is the
+ * documented Q-794 platform-control-plane -> /opt/kx/env/platform.env pair, owner platform).
  */
 export function parseComposeServiceEnvFiles(text) {
   const out = {};

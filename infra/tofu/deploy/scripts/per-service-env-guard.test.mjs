@@ -105,19 +105,33 @@ test('parser: reads the inline list, the block list and the - path:/required: fo
 // ---------------------------------------------------------------------------------------------------------------
 // The shipped compose and owner map.
 // ---------------------------------------------------------------------------------------------------------------
-test('environment overrides add no env_file entries (the base compose list is the complete list)', () => {
-  for (const env of ['test', 'pilot', 'prod']) {
+test('environment overrides add no env_file entries except the documented TEST-only platform-control-plane service', () => {
+  for (const env of ['pilot', 'prod']) {
     const override = readFileSync(`${composeDir}${env}/docker-compose.override.yml`, 'utf8');
     assert.ok(!/^\s*env_file:/m.test(override), `${env} override must not add env_file entries outside the guard`);
   }
+  // Q-794 slice 2 (Q-440 Option 1): the snapshot-only owner service lives in the TEST override only (base compose, pilot and prod stay untouched). It belongs
+  // to owner `platform` and loads the owner `platform` file, so the guard runs on the override itself: the exception is exactly this one service/file pair.
+  const testOverride = readFileSync(`${composeDir}test/docker-compose.override.yml`, 'utf8');
+  const overrideEnvFiles = Object.fromEntries(Object.entries(parseComposeServiceEnvFiles(testOverride)).filter(([, files]) => files.length));
+  assert.deepEqual(overrideEnvFiles, { 'platform-control-plane': ['/opt/kx/env/platform.env'] });
+  const overrideGuard = checkPerServiceEnv({ composeText: testOverride, manifest });
+  assert.deepEqual(overrideGuard.violations, [], formatViolations(overrideGuard.violations));
+  // Negative controls: the override guard is not blind. An unlisted service loading platform.env is still UNLISTED_SERVICE, and the new service loading a
+  // foreign file is still FOREIGN_ENV_FILE.
+  const otherService = 'services:\n  platform-other:\n    env_file: [/opt/kx/env/platform.env]\n';
+  assert.deepEqual(codes(checkPerServiceEnv({ composeText: otherService, manifest }), 'UNLISTED_SERVICE').map((v) => v.service), ['platform-other']);
+  const foreignFile = 'services:\n  platform-control-plane:\n    env_file: [/opt/kx/env/provider.env]\n';
+  assert.deepEqual(codes(checkPerServiceEnv({ composeText: foreignFile, manifest }), 'FOREIGN_ENV_FILE').map((v) => v.service), ['platform-control-plane']);
 });
 
 test('RED (Q-370): every compose service loads only env files owned by the service owner', () => {
   const r = checkPerServiceEnv({ composeText: baseCompose, manifest });
   const foreign = codes(r, 'FOREIGN_ENV_FILE');
-  // The base env_file list is identical in kx-test, kx-pilot and kx-prod (the overrides add none): each violation here
-  // is 2 foreign env files in the AH-C2 audit's compose-set count (2 services x 3 sets = 6 today). platform-provider's
-  // optional sites.env read (Q-612) is a documented shared reader on the sites.env entry, so it is not foreign.
+  // The base env_file list is shared by all three environments (pilot/prod overrides add none; the TEST override adds only
+  // the Q-794 platform-control-plane -> platform.env pair, owner platform, checked above): each violation here would be
+  // 2 foreign env files in the AH-C2 audit's compose-set count. platform-provider's optional sites.env read (Q-612) is a
+  // documented shared reader on the sites.env entry, so it is not foreign.
   assert.equal(
     foreign.length,
     0,

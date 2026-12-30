@@ -5,6 +5,34 @@ services:
   # ClamAV runs in its own service (below): the entrypoint skips the in-container clamd when CMS_DAM_CLAMD_HOST is not loopback (apps/api/docker-clamd.mjs).
   # Before: clamd (420-795 MB RSS) lived inside api and jobs and was OOM-killed in both. jobs back to 640m without clamd (steady 251 MiB).
   platform-jobs: { mem_limit: 640m, environment: { CMS_DAM_CLAMD_HOST: clamd, CMS_DAM_CLAMD_PORT: "3310" } }
+  # Q-794 slice 2 (Q-440 Option 1), TEST only by file placement: snapshot-only flag owner for the one signed read path (Caddyfile @control_plane_snapshot). Same
+  # platform:<PLATFORM_TAG> image as platform-api/platform-jobs and the same kernel database: it loads platform.env (the only rendered file that carries the kernel
+  # DATABASE_URL on TEST; U-9 accepted for TEST). KIORLY_SERVICE_ROLE=control-plane selects the narrow entry (main-control-plane.js in the marketplace image). No host
+  # port: Caddy reaches platform-control-plane:4030 over the compose network only, and only while KX_CONTROL_PLANE_SNAPSHOT is on. No depends_on on platform-api or
+  # platform-provider (it is independent of the Marketplace and the Provider, also while the Marketplace is held). JOBS_ENABLED=false (the single scheduler stays in
+  # platform-jobs); PRISMA_MIGRATE_ON_BOOT=false (platform-api migrates; this service never writes at boot). mem_limit 256m is U-7 (measure on the 4 GB TEST host).
+  # Rollback: set KX_CONTROL_PLANE_SNAPSHOT off on caddy and recreate caddy FIRST, then remove this service from the override and release (or release the previous
+  # PLATFORM_TAG). The service follows PLATFORM_TAG on release and rollback like platform-api (U-8).
+  platform-control-plane:
+    image: ${KX_REGISTRY}/platform:${PLATFORM_TAG}
+    container_name: kx-${KX_ENV}-platform-control-plane
+    restart: unless-stopped
+    env_file: [/opt/kx/env/platform.env]
+    environment:
+      NODE_ENV: production
+      PORT: "4030"
+      KIORLY_SERVICE_ROLE: control-plane
+      JOBS_ENABLED: "false"
+      PRISMA_MIGRATE_ON_BOOT: "false"
+      TRUSTED_PROXY_HOPS: "1"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4030/api/v1/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 90s
+      retries: 3
+    mem_limit: 256m
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
   # ONE dedicated clamd for TEST, shared by the DAM scans (platform-api, platform-jobs) and the Provider Applicant Portal upload scan (platform-provider, W367).
   # Fail-closed behaviour is unchanged: while clamd is down or loading, every scan fails closed (DAM refuses, the portal answers 503 SCAN_UNAVAILABLE and stores nothing).
   # No second scanner container: a second clamd would add ~0.9 GiB resident for nothing. Budget and measurements: infra/tofu/docs/PROVIDER_APPLICANT_SCANNER_TEST.md. Not published on the host.
@@ -36,7 +64,9 @@ services:
       retries: 3
     logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
   # provider-only split (Caddyfile @provider_split): TEST only; set off (or remove) to roll back. No fallback to platform-api: after #465 it is the marketplace service and has no provider routes.
-  caddy: { environment: { KX_PROVIDER_SPLIT: "on" } }
+  # Q-794 slice 2: the control-plane snapshot route (Caddyfile @control_plane_snapshot) is TEST only too; set KX_CONTROL_PLANE_SNAPSHOT off (or remove the key) and recreate
+  # caddy to roll back (the path returns to @platform -> today's 404). No other environment sets it, so pilot and prod keep the default off.
+  caddy: { environment: { KX_PROVIDER_SPLIT: "on", KX_CONTROL_PLANE_SNAPSHOT: "on" } }
   passport: { mem_limit: 384m }
   pharmacy-api: { mem_limit: 384m }
   lab-api: { mem_limit: 384m }
