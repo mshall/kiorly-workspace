@@ -71,7 +71,7 @@ function run(f, extra = {}) {
 const SENTINELS = ['PROVIDER_SECRET_SENTINEL_000', 'MARKETPLACE_SECRET_SENTINEL_111', 'EDGE_SECRET_SENTINEL_222', 'PG_SECRET_SENTINEL_333',
   'LIVE_SECRET_SENTINEL_444', 'FRAGMENT_SENTINEL_555', 'TOPSECRET_SENTINEL_123', 'SECOND_SENTINEL_456', 'MASTERKEY_SENTINEL_789', 'DOTFILE_SENTINEL_111'];
 const assertNoSecrets = (out) => { for (const s of SENTINELS) assert.ok(!out.includes(s), `output leaked a secret value: ${s}`); };
-const markerPath = (f, runId) => join(f.s3, FAKE_BUCKET, 'releases', 'host-refresh', 'e165b419', `plan-${runId}.json`);
+const markerPath = (f, runId) => join(f.s3, FAKE_BUCKET, 'releases', 'host-refresh', 'fb5b0f0a', `plan-${runId}.json`);
 const lockPath = (f) => join(f.s3, FAKE_BUCKET, 'locks', 'gha-deploy.lock');
 const readMarker = (f, runId) => JSON.parse(readFileSync(markerPath(f, runId), 'utf8'));
 
@@ -80,16 +80,16 @@ test('plan: stages from the pinned commit, uploads under releases/host-refresh, 
   try {
     const r = run(f, { MODE: 'plan' });
     assert.equal(r.code, 0, r.out);
-    assert.match(r.out, /step0: source expected=17 missing=0 mismatch=0 pinned=e165b4198a844c194c1aa58ccd9bdc263669bd74/);
-    assert.match(r.out, /step1: staged objects=21 prefix=s3:\/\/<deploy-bucket>\/releases\/host-refresh\/e165b419\/stage\//);
+    assert.match(r.out, /step0: source expected=17 missing=0 mismatch=0 pinned=fb5b0f0ace567f7b44cde12b4bbcf3cdc84c4c42/);
+    assert.match(r.out, /step1: staged objects=21 prefix=s3:\/\/<deploy-bucket>\/releases\/host-refresh\/fb5b0f0a\/stage\//);
     assert.match(r.out, /^tooling_digests: kx-host-refresh\.sh=[0-9a-f]{12} host-refresh-manifest\.json=[0-9a-f]{12} kx-host-refresh-manifest\.mjs=[0-9a-f]{12} \(carried into every SSM command\)$/m);
     assert.match(r.out, /^plan: digest=[0-9a-f]{64} rc=1 changes=3$/m);
     assert.doesNotMatch(r.out, /verify_render:/, 'plan must not execute the renderer (pre-refresh renderer ignores KX_ENV_OUT)');
-    assert.match(r.out, /^PLAN_OK run=9001 pin=e165b4198a844c194c1aa58ccd9bdc263669bd74 tooling_sha256=[0-9a-f]{64} plan_digest=[0-9a-f]{64} plan_rc=1 changes=3 marker=s3:\/\/<deploy-bucket>\/releases\/host-refresh\/e165b419\/plan-9001\.json$/m);
+    assert.match(r.out, /^PLAN_OK run=9001 pin=fb5b0f0ace567f7b44cde12b4bbcf3cdc84c4c42 tooling_sha256=[0-9a-f]{64} plan_digest=[0-9a-f]{64} plan_rc=1 changes=3 marker=s3:\/\/<deploy-bucket>\/releases\/host-refresh\/fb5b0f0a\/plan-9001\.json$/m);
     // marker is a valid plan record under releases/ (the only object prefix the OIDC role can write)
     const m = readMarker(f, 9001);
     assert.equal(m.schemaVersion, 1); assert.equal(m.mode, 'plan'); assert.equal(m.workflow, 'kx-test-host-refresh');
-    assert.equal(m.repo, 'mshall/kiorly-marketplace'); assert.equal(m.runId, '9001'); assert.equal(m.pin, 'e165b4198a844c194c1aa58ccd9bdc263669bd74');
+    assert.equal(m.repo, 'mshall/kiorly-marketplace'); assert.equal(m.runId, '9001'); assert.equal(m.pin, 'fb5b0f0ace567f7b44cde12b4bbcf3cdc84c4c42');
     assert.equal(m.host, 'kx-test'); assert.equal(m.planRc, 1); assert.equal(m.planChanges, '3'); assert.match(m.planDigest, /^[0-9a-f]{64}$/);
     assert.match(m.toolingSha256, /^[0-9a-f]{64}$/); assert.ok(m.expiresAtEpoch > m.createdAtEpoch);
     // read-only on the host: stale renderer and missing templates unchanged; no units, no backup, no lock left, no env change
@@ -103,7 +103,7 @@ test('plan: stages from the pinned commit, uploads under releases/host-refresh, 
     assert.ok(!r.out.includes(FAKE_INSTANCE), 'logs must not print the instance id');
     assert.ok(!r.out.includes(FAKE_BUCKET), 'logs print <deploy-bucket>, not the literal bucket name');
     // the marker object set is exactly the 21 staged objects + the plan marker
-    const stageDir = join(f.s3, FAKE_BUCKET, 'releases', 'host-refresh', 'e165b419', 'stage');
+    const stageDir = join(f.s3, FAKE_BUCKET, 'releases', 'host-refresh', 'fb5b0f0a', 'stage');
     assert.equal(readdirSync(stageDir).length, 21);
   } finally { rmSync(f.root, { recursive: true, force: true }); }
 });
@@ -173,7 +173,7 @@ test('apply after a successful plan: verifies the plan run + digest, applies, pr
     assert.match(r.out, /^applied: updated=1 installed=2 units_changed=1 backup=/m);
     assert.match(r.out, /^already in sync: nothing to do$/m);
     assert.match(r.out, /^verify_render: done \(names only; temp dir removed\)$/m);
-    assert.match(r.out, /^APPLY_OK run=9100 plan_run=9001 pin=e165b4198a844c194c1aa58ccd9bdc263669bd74 tooling_sha256=[0-9a-f]{64} plan_digest=[0-9a-f]{64} backup_stamp=\d{8}T\d{6}Z$/m);
+    assert.match(r.out, /^APPLY_OK run=9100 plan_run=9001 pin=fb5b0f0ace567f7b44cde12b4bbcf3cdc84c4c42 tooling_sha256=[0-9a-f]{64} plan_digest=[0-9a-f]{64} backup_stamp=\d{8}T\d{6}Z$/m);
     assert.match(r.out, /^deploy lock released$/m);
     // host refreshed exactly: managed files match the manifest; unit copies exist; backup holds the pre-refresh state
     assert.equal(sha(readFileSync(join(f.lib, 'kx-render-env.sh'))), manifest.files.find((x) => x.name === 'kx-render-env.sh').sha256);
@@ -453,7 +453,7 @@ test('rollback mode: takes the deploy lock, restores the exact pre-refresh host 
     assert.equal(r.code, 0, r.out);
     assert.match(r.out, /^lock: acquired locks\/gha-deploy\.lock$/m);
     assert.match(r.out, new RegExp(`^rollback: stamp=${stamp} lib_restored=\\d+ env_restored=\\d+ units_restored=\\d+ mismatches=0$`, 'm'));
-    assert.match(r.out, new RegExp(`^ROLLBACK_OK run=9200 pin=e165b4198a844c194c1aa58ccd9bdc263669bd74 tooling_sha256=[0-9a-f]{64} stamp=${stamp}$`, 'm'));
+    assert.match(r.out, new RegExp(`^ROLLBACK_OK run=9200 pin=fb5b0f0ace567f7b44cde12b4bbcf3cdc84c4c42 tooling_sha256=[0-9a-f]{64} stamp=${stamp}$`, 'm'));
     assert.match(r.out, /^deploy lock released$/m);
     // exact pre-refresh state: stale renderer back, provider templates removed, units removed, manual extra + env tree intact
     assert.equal(readFileSync(join(f.lib, 'kx-render-env.sh'), 'utf8'), '# stale host renderer (3 Dec)\n');
