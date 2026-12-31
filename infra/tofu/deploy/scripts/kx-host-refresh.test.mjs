@@ -90,7 +90,7 @@ test('--plan is read-only, names only: DIFF/MISSING/SAME/UNIT_MISSING/EXTRA, env
     const before = readdirSync(f.lib).sort().join(',');
     const r = run(['--plan', '--source-dir', f.src, '--manifest', MANIFEST], f.envs);
     assert.equal(r.code, 1);
-    assert.match(r.out, /^DIFF kx-render-env\.sh live=\S+ pinned=4218a23fadfe/m);
+    assert.match(r.out, /^DIFF kx-render-env\.sh live=\S+ pinned=80b6cd39268c/m);
     assert.match(r.out, /^MISSING provider\.env\.template/m);
     assert.match(r.out, /^MISSING provider\.per-domain\.template/m);
     assert.match(r.out, /^SAME kx-lib\.sh /m);
