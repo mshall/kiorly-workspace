@@ -102,8 +102,9 @@ export function checkPerServiceEnv({ composeText, manifest }) {
         continue;
       }
       const fileOwner = entry.owner;
-      // A file owned by another service is still foreign; a documented shared reader (`readers` on the env-file entry,
-      // e.g. platform-provider reading the optional sites.env after Q-612 routed the journey API through it) is allowed.
+      // A file owned by another service is still foreign; a documented shared reader (`readers` on the env-file entry) is allowed.
+      // Q-1062 (H1 batch): platform-provider now reads its own provider-sites.env instead of the sites-owned sites.env, so no shipped
+      // service relies on a shared reader any more.
       const sharedReader = Array.isArray(entry.readers) && entry.readers.includes(serviceOwner);
       const foreignFile = fileOwner !== serviceOwner && !sharedReader;
       if (foreignFile) violations.push({ code: 'FOREIGN_ENV_FILE', service, serviceOwner, file, fileOwner });

@@ -128,9 +128,17 @@ render_service_env marketplace "$marketplace_names" "$marketplace_domain_names" 
 # Provider-site snapshot data plane (compose service platform-sites): no database, so it is not a KX_PRODUCTS entry. Its env file holds only what the optional `sites` secret bag
 # carries (PROVIDER_SITE_INGRESS_SECRETS). No bag, no file: the service starts with no ingress secret and refuses every request (fail closed). Created by the founder, never by an agent.
 if kx_secret_exists sites 2>/dev/null; then
+  sites_bag="$(kx_secret_get sites 2>/dev/null || echo '{}')"
   f="$OUT/sites.env.new"; : > "$f"
-  jq -r 'to_entries[] | select(.value|type=="string") | "\(.key)=\(.value)"' <<<"$(kx_secret_get sites 2>/dev/null || echo '{}')" >> "$f"
+  jq -r 'to_entries[] | select(.value|type=="string") | "\(.key)=\(.value)"' <<<"$sites_bag" >> "$f"
   mv "$f" "$OUT/sites.env"
+  # Q-1062 (H1 batch): the provider read of the sites-owned sites.env is split. platform-provider gets its own provider-owned copy holding only
+  # PROVIDER_SITE_INGRESS_SECRETS (Q-612 journey route); platform-sites keeps sites.env (owner sites). Written only when the `sites` bag exists and
+  # carries the ingress secret: no bag/key, no file (the journey route refuses every request, fail closed).
+  if jq -e '.PROVIDER_SITE_INGRESS_SECRETS|type=="string"' >/dev/null 2>&1 <<<"$sites_bag"; then
+    printf 'PROVIDER_SITE_INGRESS_SECRETS=%s\n' "$(jq -r .PROVIDER_SITE_INGRESS_SECRETS <<<"$sites_bag")" > "$OUT/provider-sites.env.new"
+    mv "$OUT/provider-sites.env.new" "$OUT/provider-sites.env"
+  fi
 fi
 # Edge gate for Caddy: reject any request that did not come through our CDN.
 printf 'KX_ORIGIN_SECRET=%s\n' "$(kx_secret_get edge | jq -r .origin_secret)" > "$OUT/edge.env"

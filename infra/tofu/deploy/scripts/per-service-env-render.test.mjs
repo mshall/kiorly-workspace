@@ -151,12 +151,35 @@ test('Q-533 parity: allowlists are names only and equal the owner map secret nam
   assert.equal(manifest.secretNames.KIORLY_CLIENT_SECRET.owner, 'clinic', 'R6: clinic is the issuer');
 
   // Compose switch: both services load their own owner file and never platform.env; the Q-370 guard is clean.
-  // platform-provider additionally reads the optional sites.env bag as a documented shared reader (Q-612 journey route;
-  // readers:["sites","provider"] on the sites.env entry, PROVIDER_SITE_INGRESS_SECRETS allowedIn includes provider).
+  // Q-1062 (H1 batch): platform-provider reads its own provider-sites.env (PROVIDER_SITE_INGRESS_SECRETS only) instead of the sites-owned
+  // sites.env; platform-sites keeps sites.env. No service reads another owner's env file.
   const parsed = parseComposeServiceEnvFiles(compose);
   assert.deepEqual(parsed['platform-marketplace'], ['/opt/kx/env/marketplace.env', '/opt/kx/env/marketplace-split.env']);
-  assert.deepEqual(parsed['platform-provider'], ['/opt/kx/env/provider.env', '/opt/kx/env/provider-database.env', '/opt/kx/env/sites.env']);
+  assert.deepEqual(parsed['platform-provider'], ['/opt/kx/env/provider.env', '/opt/kx/env/provider-database.env', '/opt/kx/env/provider-sites.env']);
+  assert.deepEqual(parsed['platform-sites'], ['/opt/kx/env/sites.env']);
   assert.deepEqual(checkPerServiceEnv({ composeText: compose, manifest }).violations, []);
+});
+
+test('Q-1062 (H1): the sites bag renders sites.env for platform-sites and a provider-owned provider-sites.env carrying only PROVIDER_SITE_INGRESS_SECRETS', () => {
+  const fx = makeFixture({ urls: 'OIDC_ISSUER=fixture-url-issuer-value\n', platformBag: { FIELD_ENCRYPTION_KEY: 'fixture-platform-field-key-value', KIORLY_CLIENT_KEY: 'fixture-platform-client-key-value', KIORLY_CLIENT_SECRET: 'fixture-platform-client-secret-value' }, extraBags: { sites: { PROVIDER_SITE_INGRESS_SECRETS: 'fixture-site-ingress-value', OTHER_SITE_KEY: 'fixture-other-site-value' } } });
+  try {
+    const r = runRenderer(fx);
+    assert.equal(r.status, 0, r.stderr);
+    assert.deepEqual([...readEnvMap(join(fx.dirs.out, 'provider-sites.env'))], [['PROVIDER_SITE_INGRESS_SECRETS', 'fixture-site-ingress-value']], 'provider-sites.env carries only the ingress secret');
+    assert.equal(readEnvMap(join(fx.dirs.out, 'sites.env')).get('PROVIDER_SITE_INGRESS_SECRETS'), 'fixture-site-ingress-value');
+    assert.equal(readEnvMap(join(fx.dirs.out, 'sites.env')).get('OTHER_SITE_KEY'), 'fixture-other-site-value', 'sites.env keeps its existing content');
+    assert.doesNotMatch(r.stderr, /fixture-site-ingress-value|fixture-other-site-value/, 'no value in logs');
+  } finally { rmSync(fx.root, { recursive: true, force: true }); }
+});
+
+test('Q-1062 (H1): without the sites bag no provider-sites.env (and no sites.env) is written', () => {
+  const fx = makeFixture({ urls: 'OIDC_ISSUER=fixture-url-issuer-value\n', platformBag: { FIELD_ENCRYPTION_KEY: 'fixture-platform-field-key-value', KIORLY_CLIENT_KEY: 'fixture-platform-client-key-value', KIORLY_CLIENT_SECRET: 'fixture-platform-client-secret-value' } });
+  try {
+    const r = runRenderer(fx);
+    assert.equal(r.status, 0, r.stderr);
+    assert.ok(!existsSync(join(fx.dirs.out, 'provider-sites.env')), 'no sites bag -> no provider-sites.env');
+    assert.ok(!existsSync(join(fx.dirs.out, 'sites.env')), 'no sites bag -> no sites.env');
+  } finally { rmSync(fx.root, { recursive: true, force: true }); }
 });
 
 test('fixture: full allowlisted bag renders exactly the allowlisted names, 0600, values equal platform.env, unknown keys dropped', () => {
@@ -607,7 +630,7 @@ test('Q-772 partial-failure rule: a mid-run failure while rendering marketplace 
       assert.ok(!/wrote .*marketplace\.env/.test(r.stderr), 'fresh: never logs wrote for the failed marketplace rename');
       assert.ok(existsSync(join(fx.dirs.out, 'provider.env')), 'fresh: provider.env may have been written before the marketplace failure');
       assert.ok(!existsSync(join(fx.dirs.out, 'marketplace.env')), 'fresh: marketplace.env must not exist after a mid-run failure');
-      assert.ok(!existsSync(join(fx.dirs.out, 'sites.env')) && !existsSync(join(fx.dirs.out, 'edge.env')) && !existsSync(join(fx.dirs.out, 'postgres.env')), 'fresh: no later env file is written after the failure');
+      assert.ok(!existsSync(join(fx.dirs.out, 'sites.env')) && !existsSync(join(fx.dirs.out, 'provider-sites.env')) && !existsSync(join(fx.dirs.out, 'edge.env')) && !existsSync(join(fx.dirs.out, 'postgres.env')), 'fresh: no later env file is written after the failure');
       noTempFiles(fx);
     } finally {
       rmSync(fx.root, { recursive: true, force: true });
