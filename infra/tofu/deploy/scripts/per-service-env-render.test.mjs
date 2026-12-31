@@ -30,7 +30,8 @@ const compose = readFileSync(join(deployDir, 'compose/docker-compose.yml'), 'utf
 const STUB_LIB = [
   'kx_log() { echo "kx $*" >&2; }',
   'kx_secret_get() { local f="$FIXTURE_DIR/$1.json"; [ -f "$f" ] && cat "$f" || return 1; }',
-  'kx_secret_exists() { [ -f "$FIXTURE_DIR/$1.json" ]; }',
+  // Q-1062 R2 H1: `deny-<name>` simulates a describe call that is throttled or denied (kx_secret_exists returns false even though the bag exists).
+  'kx_secret_exists() { [ -f "$FIXTURE_DIR/deny-$1" ] && return 1; [ -f "$FIXTURE_DIR/$1.json" ]; }',
 ].join('\n');
 
 const readTemplate = (file) =>
@@ -168,6 +169,8 @@ test('Q-1062 (H1): the sites bag renders sites.env for platform-sites and a prov
     assert.deepEqual([...readEnvMap(join(fx.dirs.out, 'provider-sites.env'))], [['PROVIDER_SITE_INGRESS_SECRETS', 'fixture-site-ingress-value']], 'provider-sites.env carries only the ingress secret');
     assert.equal(readEnvMap(join(fx.dirs.out, 'sites.env')).get('PROVIDER_SITE_INGRESS_SECRETS'), 'fixture-site-ingress-value');
     assert.equal(readEnvMap(join(fx.dirs.out, 'sites.env')).get('OTHER_SITE_KEY'), 'fixture-other-site-value', 'sites.env keeps its existing content');
+    assert.ok(mode600(join(fx.dirs.out, 'provider-sites.env')), 'provider-sites.env is mode 0600, same as sites.env');
+    assert.ok(mode600(join(fx.dirs.out, 'sites.env')), 'sites.env is mode 0600');
     assert.doesNotMatch(r.stderr, /fixture-site-ingress-value|fixture-other-site-value/, 'no value in logs');
   } finally { rmSync(fx.root, { recursive: true, force: true }); }
 });
@@ -180,6 +183,87 @@ test('Q-1062 (H1): without the sites bag no provider-sites.env (and no sites.env
     assert.ok(!existsSync(join(fx.dirs.out, 'provider-sites.env')), 'no sites bag -> no provider-sites.env');
     assert.ok(!existsSync(join(fx.dirs.out, 'sites.env')), 'no sites bag -> no sites.env');
   } finally { rmSync(fx.root, { recursive: true, force: true }); }
+});
+
+test('Q-1062 (H1) R2 H1: removing the ingress key or deleting the sites bag removes a stale provider-sites.env (revocation)', () => {
+  const fx = makeFixture({ urls: 'OIDC_ISSUER=fixture-url-issuer-value\n', platformBag: { FIELD_ENCRYPTION_KEY: 'fixture-platform-field-key-value', KIORLY_CLIENT_KEY: 'fixture-platform-client-key-value', KIORLY_CLIENT_SECRET: 'fixture-platform-client-secret-value' }, extraBags: { sites: { PROVIDER_SITE_INGRESS_SECRETS: 'fixture-site-ingress-value', OTHER_SITE_KEY: 'fixture-other-site-value' } } });
+  const sitesBag = join(fx.dirs.fx, 'sites.json');
+  const providerSites = join(fx.dirs.out, 'provider-sites.env');
+  const sitesEnv = join(fx.dirs.out, 'sites.env');
+  try {
+    let r = runRenderer(fx);
+    assert.equal(r.status, 0, r.stderr);
+    assert.ok(existsSync(providerSites), 'bag with the key -> provider-sites.env written');
+
+    // 1. Bag still exists, key removed: the stale provider-sites.env is removed; sites.env is rewritten without the ingress secret.
+    writeFileSync(sitesBag, JSON.stringify({ OTHER_SITE_KEY: 'fixture-other-site-value' }));
+    r = runRenderer(fx);
+    assert.equal(r.status, 0, r.stderr);
+    assert.ok(!existsSync(providerSites), 'key removed from the bag -> stale provider-sites.env removed');
+    assert.equal(readEnvMap(sitesEnv).has('PROVIDER_SITE_INGRESS_SECRETS'), false, 'sites.env no longer carries the ingress secret');
+    assert.equal(readEnvMap(sitesEnv).get('OTHER_SITE_KEY'), 'fixture-other-site-value');
+    assert.doesNotMatch(r.stderr, /fixture-site-ingress-value|fixture-other-site-value/, 'no value in logs');
+
+    // 2. Key present but not a string: no provider-sites.env, and no stale copy.
+    writeFileSync(sitesBag, JSON.stringify({ PROVIDER_SITE_INGRESS_SECRETS: 12345 }));
+    r = runRenderer(fx);
+    assert.equal(r.status, 0, r.stderr);
+    assert.ok(!existsSync(providerSites), 'non-string key -> no provider-sites.env');
+    assert.equal(readEnvMap(sitesEnv).has('PROVIDER_SITE_INGRESS_SECRETS'), false, 'a non-string value is not rendered into sites.env either');
+    assert.doesNotMatch(r.stderr, /12345/, 'no value in logs');
+
+    // 3. Stale copy from a good render, then the bag deleted: provider-sites.env is removed; sites.env is not rewritten (predates the split).
+    writeFileSync(sitesBag, JSON.stringify({ PROVIDER_SITE_INGRESS_SECRETS: 'fixture-site-ingress-value' }));
+    r = runRenderer(fx);
+    assert.equal(r.status, 0, r.stderr);
+    assert.ok(existsSync(providerSites), 'bag back with the key -> provider-sites.env written again');
+    const sitesBefore = readFileSync(sitesEnv, 'utf8');
+    rmSync(sitesBag);
+    r = runRenderer(fx);
+    assert.equal(r.status, 0, r.stderr);
+    assert.ok(!existsSync(providerSites), 'bag deleted -> stale provider-sites.env removed');
+    assert.equal(readFileSync(sitesEnv, 'utf8'), sitesBefore, 'the bag-deleted case for sites.env itself predates the split and is not rewritten');
+    assert.doesNotMatch(r.stderr, /fixture-site-ingress-value/, 'no value in logs');
+    noTempFiles(fx);
+  } finally { rmSync(fx.root, { recursive: true, force: true }); }
+});
+
+test('Q-1062 (H1) R2 H1: a throttled/denied sites describe (kx_secret_exists false) removes the stale provider-sites.env; sites.env is unchanged', () => {
+  const fx = makeFixture({ urls: 'OIDC_ISSUER=fixture-url-issuer-value\n', platformBag: { FIELD_ENCRYPTION_KEY: 'fixture-platform-field-key-value', KIORLY_CLIENT_KEY: 'fixture-platform-client-key-value', KIORLY_CLIENT_SECRET: 'fixture-platform-client-secret-value' }, extraBags: { sites: { PROVIDER_SITE_INGRESS_SECRETS: 'fixture-site-ingress-value' } } });
+  const providerSites = join(fx.dirs.out, 'provider-sites.env');
+  const sitesEnv = join(fx.dirs.out, 'sites.env');
+  try {
+    let r = runRenderer(fx);
+    assert.equal(r.status, 0, r.stderr);
+    assert.ok(existsSync(providerSites));
+    const sitesBefore = readFileSync(sitesEnv, 'utf8');
+    // The bag file still exists; only the describe call fails (throttled/denied) -> kx_secret_exists answers false. Fail closed.
+    writeFileSync(join(fx.dirs.fx, 'deny-sites'), '1');
+    r = runRenderer(fx);
+    assert.equal(r.status, 0, r.stderr);
+    assert.ok(!existsSync(providerSites), 'describe failure treated as absence -> stale provider-sites.env removed');
+    assert.equal(readFileSync(sitesEnv, 'utf8'), sitesBefore, 'the bag-deleted case for sites.env itself predates the split and is unchanged');
+    assert.doesNotMatch(r.stderr, /fixture-site-ingress-value/, 'no value in logs');
+    noTempFiles(fx);
+  } finally { rmSync(fx.root, { recursive: true, force: true }); }
+});
+
+test('Q-1062 (H1) R2 L1: a newline or carriage return in a sites value fails closed (65) and never adds a variable to either env file', () => {
+  const badValues = ['fixture-site-ingress-value\nDATABASE_URL=fixture-injected-url-value', 'fixture-site-cr-value\rINJECTED=fixture-injected-cr-value'];
+  for (const bad of badValues) {
+    const fx = makeFixture({ urls: 'OIDC_ISSUER=fixture-url-issuer-value\n', platformBag: { FIELD_ENCRYPTION_KEY: 'fixture-platform-field-key-value', KIORLY_CLIENT_KEY: 'fixture-platform-client-key-value', KIORLY_CLIENT_SECRET: 'fixture-platform-client-secret-value' }, extraBags: { sites: { PROVIDER_SITE_INGRESS_SECRETS: bad, OTHER_SITE_KEY: 'fixture-other-site-value' } } });
+    try {
+      // A stale copy from a previous good render must not survive a malformed bag.
+      writeFileSync(join(fx.dirs.out, 'provider-sites.env'), 'PROVIDER_SITE_INGRESS_SECRETS=fixture-stale-ingress-value\n');
+      const r = runRenderer(fx);
+      assert.equal(r.status, 65, `malformed sites bag fails closed: ${r.stderr}`);
+      assert.ok(!existsSync(join(fx.dirs.out, 'provider-sites.env')), 'stale provider-sites.env removed on a malformed bag');
+      assert.ok(!existsSync(join(fx.dirs.out, 'sites.env')), 'sites.env not written on a malformed bag');
+      assert.match(r.stderr, /sites secret bag is not a JSON object or has a newline or carriage return/, 'failure names the cause');
+      assert.doesNotMatch(r.stderr, /fixture-site-ingress-value|fixture-site-cr-value|fixture-injected-url-value|fixture-injected-cr-value|fixture-other-site-value|fixture-stale-ingress-value/, 'no value in logs');
+      noTempFiles(fx);
+    } finally { rmSync(fx.root, { recursive: true, force: true }); }
+  }
 });
 
 test('fixture: full allowlisted bag renders exactly the allowlisted names, 0600, values equal platform.env, unknown keys dropped', () => {
@@ -652,4 +736,3 @@ test('Q-772 partial-failure rule: a mid-run failure while rendering marketplace 
     }
   }
 });
-

@@ -26,8 +26,22 @@ Read-only validation, plans, DNS/TLS/routing/tenant-isolation/rollback evidence:
 |---|---|---|
 | image tag `PLATFORM_SITES_TAG` | `release.env` (workflow `Deploy to kx-test` in provider-sites, `release=true`) | present on TEST (`3cb372dc-sites`); empty/removed from the applied `release.env` = the `sites` profile is not enabled (the image is not started); **this does not turn the route off** — `KX_SITES_ROUTE` controls the route (the instant off switch is `KX_SITES_ROUTE=off` + caddy recreate); the existing `platform-sites` container is NOT removed by `docker compose up --remove-orphans` (a service behind an inactive profile is not an orphan) — remove it on the host with `sudo docker compose -p kx-test --env-file release.env --profile sites rm -sf platform-sites` from `/opt/kx/releases/current` (the host's `kx-deploy.sh` sets `COMPOSE_PROJECT_NAME=kx-test`; a manual shell without `-p` defaults to project `kx` and removes nothing). Omitting `--tag` carries the running value forward; `deploy.sh test --tag platform-sites=` writes an empty value |
 | `KX_SITES_ROUTE` | caddy container environment | unset = off: the route falls through to the final 404 |
-| `PROVIDER_SITE_INGRESS_SECRETS` | secret `<prefix>/sites`, rendered to `/opt/kx/env/sites.env` by `kx-render-env.sh` | no secret: the service refuses every request (fail closed) |
+| `PROVIDER_SITE_INGRESS_SECRETS` | secret `<prefix>/sites`, rendered by `kx-render-env.sh` to the sites-owned `/opt/kx/env/sites.env` (read by `platform-sites`) and, for the provider-site journey route, to the provider-owned `/opt/kx/env/provider-sites.env` holding only this name (read by `platform-provider`) | no secret: the service refuses every request (fail closed) |
 | `PROVIDER_SITES_ENABLED` | provider-services flag | off |
+
+## Release order for the `sites.env` split (Q-1062, H1 batch: host render refresh first, then compose)
+
+`platform-provider` now loads its own provider-owned `/opt/kx/env/provider-sites.env` (only `PROVIDER_SITE_INGRESS_SECRETS`); `platform-sites` keeps the sites-owned `/opt/kx/env/sites.env`. Both files are written by the host renderer `infra/tofu/deploy/host/kx-render-env.sh`.
+
+**Order, carried out before the first release that ships the split compose:**
+
+1. Apply the **host render refresh first** (`HOST_SCRIPT_REFRESH_TEST_2026-12-31.md`, route `HOST_SCRIPT_REFRESH_WORKFLOW_ROUTE_2026-12-31.md`), so `/opt/kx/env/provider-sites.env` is rendered on the host.
+2. Confirm the rendered **file name** before the release: `/opt/kx/env/provider-sites.env` exists (mode `0600`, root-only, only `PROVIDER_SITE_INGRESS_SECRETS`) when the `sites` bag carries that string; the `platform-sites` path still has `/opt/kx/env/sites.env`.
+3. Only then deploy the compose that mounts `provider-sites.env` in `platform-provider`.
+
+With the new compose on the old renderer the file is absent; `required: false` lets the release come up healthy, while the provider-site journey route refuses every request until steps 1-2 are done — so the release itself would show no failure. The reverse order (compose first) is not a supported rollout.
+
+**Revocation:** the renderer writes `provider-sites.env` only while the `sites` bag exists and carries a string `PROVIDER_SITE_INGRESS_SECRETS`. Removing the key (or setting it to a non-string) or deleting the bag removes a stale `provider-sites.env` on the next render, so the revoked ingress secret is no longer accepted. A describe call that is throttled or denied is treated as "no bag" (`kx_secret_exists` answers false), which also removes the file (fail closed; the next successful render restores it). A newline or carriage return in any `sites` value fails the render (exit 65) and removes any stale `provider-sites.env`.
 
 ## Tests that need no cloud
 `bash infra/tofu/deploy/scripts/test-deploy-guards.sh` (tag accepted on test, refused on pilot and prod) and `bash infra/tofu/deploy/scripts/test-sites-route.sh <snapshot-server image>` (real Caddyfile in front of the real image; needs Docker). Re-validated 29 Dec 2026 on the snapshot-server image built from `3cb372d`: provider-sites workspace tests 52 files / 858 tests pass; `npm run e2e:local` 24/24 on a clean re-run (one loaded run 22/24, timing checks only).
