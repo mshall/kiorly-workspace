@@ -125,6 +125,14 @@ test('environment overrides add no env_file entries except the documented TEST-o
   assert.deepEqual(codes(checkPerServiceEnv({ composeText: foreignFile, manifest }), 'FOREIGN_ENV_FILE').map((v) => v.service), ['platform-control-plane']);
 });
 
+test('Q-1062 (H1): platform-provider reading the sites-owned sites.env is FOREIGN_ENV_FILE; its own provider-sites.env passes', () => {
+  const old = baseCompose.replace('/opt/kx/env/provider-sites.env', '/opt/kx/env/sites.env');
+  assert.notEqual(old, baseCompose, 'the shipped compose names provider-sites.env');
+  const foreign = codes(checkPerServiceEnv({ composeText: old, manifest }), 'FOREIGN_ENV_FILE');
+  assert.deepEqual(foreign.map((v) => [v.service, v.file]), [['platform-provider', '/opt/kx/env/sites.env']]);
+  assert.deepEqual(codes(checkPerServiceEnv({ composeText: baseCompose, manifest }), 'FOREIGN_ENV_FILE'), []);
+});
+
 test('RED (Q-370): every compose service loads only env files owned by the service owner', () => {
   const r = checkPerServiceEnv({ composeText: baseCompose, manifest });
   const foreign = codes(r, 'FOREIGN_ENV_FILE');
