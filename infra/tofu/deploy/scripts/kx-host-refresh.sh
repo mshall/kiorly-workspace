@@ -398,12 +398,19 @@ do_verify_render() {
     removed="$(comm -23 <(printf '%s\n' "$live_names" | sed '/^$/d') <(printf '%s\n' "$tmp_names" | sed '/^$/d') | tr '\n' ' ' | sed 's/ $//')"
     echo "render_names $b live=$(printf '%s\n' "$live_names" | sed '/^$/d' | wc -l | tr -d ' ') dry=$(printf '%s\n' "$tmp_names" | sed '/^$/d' | wc -l | tr -d ' ') added=[${added:-}] removed=[${removed:-}]"
   done
-  # Env files that exist live but would not be re-rendered (sites.env is only written when the sites bag exists).
+  # Env files that exist live but were not produced by the dry run. A real render DELETES a stale provider-sites.env (no sites bag or no string
+  # PROVIDER_SITE_INGRESS_SECRETS) and a stale provider.env / marketplace.env (no allowlisted value); sites.env is only written when the sites bag exists
+  # and the bag-deleted case keeps the live copy (predates the Q-1062 split); hand-made files (provider-database.env, marketplace-split.env) are never
+  # touched. Report the real outcome, not "kept live" for a file the next render removes.
   if [ -d "$ENV_DIR" ]; then
     for f in "$ENV_DIR"/*.env; do
       [ -f "$f" ] || continue
       b="${f##*/}"
-      [ -f "$TMP_DIR/$b" ] || echo "render_names $b live=$(env_names_of "$f" | wc -l | tr -d ' ') dry=absent (not rendered: kept live)"
+      [ -f "$TMP_DIR/$b" ] || case "$b" in
+        provider-sites.env) echo "render_names $b live=$(env_names_of "$f" | wc -l | tr -d ' ') dry=absent (a real render removes it: no sites bag or no string PROVIDER_SITE_INGRESS_SECRETS)";;
+        provider.env|marketplace.env) echo "render_names $b live=$(env_names_of "$f" | wc -l | tr -d ' ') dry=absent (a real render removes it: no allowlisted value)";;
+        *) echo "render_names $b live=$(env_names_of "$f" | wc -l | tr -d ' ') dry=absent (not rendered: kept live)";;
+      esac
     done
   fi
   rm -rf "$TMP_DIR" || echo "warning: temp dir $TMP_DIR could not be removed - remove it before leaving the session"

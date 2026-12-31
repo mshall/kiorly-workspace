@@ -35,11 +35,13 @@ Read-only validation, plans, DNS/TLS/routing/tenant-isolation/rollback evidence:
 
 **Order, carried out before the first release that ships the split compose:**
 
-1. Apply the **host render refresh first** (`HOST_SCRIPT_REFRESH_TEST_2026-12-31.md`, route `HOST_SCRIPT_REFRESH_WORKFLOW_ROUTE_2026-12-31.md`), so `/opt/kx/env/provider-sites.env` is rendered on the host.
-2. Confirm the rendered **file name** before the release: `/opt/kx/env/provider-sites.env` exists (mode `0600`, root-only, only `PROVIDER_SITE_INGRESS_SECRETS`) when the `sites` bag carries that string; the `platform-sites` path still has `/opt/kx/env/sites.env`.
-3. Only then deploy the compose that mounts `provider-sites.env` in `platform-provider`.
+1. Apply the **host render refresh first** (`HOST_SCRIPT_REFRESH_TEST_2026-12-31.md`, route `HOST_SCRIPT_REFRESH_WORKFLOW_ROUTE_2026-12-31.md`). `--apply` installs the refreshed renderer and tooling; it does **not** itself change any file under `/opt/kx/env`. Preview the names-only render with `--verify-render` (it renders into a temp dir that it removes; it creates no live env file).
+2. Confirm from the `--verify-render` output line `render_names provider-sites.env ... added=[PROVIDER_SITE_INGRESS_SECRETS]` that the refreshed renderer will produce `/opt/kx/env/provider-sites.env` (when the `sites` bag carries that string); the `platform-sites` path still has `/opt/kx/env/sites.env`. Do not expect the live file to exist before the first deploy.
+3. Deploy the compose that mounts `provider-sites.env` in `platform-provider`. The refreshed renderer runs on the host before `compose up` (`host/kx-deploy.sh`), so that first deploy creates the live `/opt/kx/env/provider-sites.env` (root-only, mode `0600`, only `PROVIDER_SITE_INGRESS_SECRETS`); **check the live file after that release**.
 
 With the new compose on the old renderer the file is absent; `required: false` lets the release come up healthy, while the provider-site journey route refuses every request until steps 1-2 are done — so the release itself would show no failure. The reverse order (compose first) is not a supported rollout.
+
+**Malformed `sites` bag (fail closed, L3):** a non-object `sites` bag, or a newline/carriage return in a string value, fails the render (exit 65) and removes any stale `provider-sites.env`. Because the refreshed renderer runs inside the release before `compose up`, such a malformed optional secret stops the whole host release (all products) until the bag is fixed and a deploy is forced; the same fail-closed rule applies to the per-domain bags.
 
 **Revocation:** the renderer writes `provider-sites.env` only while the `sites` bag exists and carries a string `PROVIDER_SITE_INGRESS_SECRETS`. Removing the key (or setting it to a non-string) or deleting the bag removes a stale `provider-sites.env` on the next render, so the revoked ingress secret is no longer accepted. A describe call that is throttled or denied is treated as "no bag" (`kx_secret_exists` answers false), which also removes the file (fail closed; the next successful render restores it). A newline or carriage return in any `sites` value fails the render (exit 65) and removes any stale `provider-sites.env`.
 

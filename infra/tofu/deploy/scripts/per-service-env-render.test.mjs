@@ -29,7 +29,8 @@ const compose = readFileSync(join(deployDir, 'compose/docker-compose.yml'), 'utf
 
 const STUB_LIB = [
   'kx_log() { echo "kx $*" >&2; }',
-  'kx_secret_get() { local f="$FIXTURE_DIR/$1.json"; [ -f "$f" ] && cat "$f" || return 1; }',
+  // Q-1062 R2 L2: `failget-<name>` simulates a failing get-secret-value after a successful describe.
+  'kx_secret_get() { [ -f "$FIXTURE_DIR/failget-$1" ] && return 1; local f="$FIXTURE_DIR/$1.json"; [ -f "$f" ] && cat "$f" || return 1; }',
   // Q-1062 R2 H1: `deny-<name>` simulates a describe call that is throttled or denied (kx_secret_exists returns false even though the bag exists).
   'kx_secret_exists() { [ -f "$FIXTURE_DIR/deny-$1" ] && return 1; [ -f "$FIXTURE_DIR/$1.json" ]; }',
 ].join('\n');
@@ -243,6 +244,28 @@ test('Q-1062 (H1) R2 H1: a throttled/denied sites describe (kx_secret_exists fal
     assert.equal(r.status, 0, r.stderr);
     assert.ok(!existsSync(providerSites), 'describe failure treated as absence -> stale provider-sites.env removed');
     assert.equal(readFileSync(sitesEnv, 'utf8'), sitesBefore, 'the bag-deleted case for sites.env itself predates the split and is unchanged');
+    assert.doesNotMatch(r.stderr, /fixture-site-ingress-value/, 'no value in logs');
+    noTempFiles(fx);
+  } finally { rmSync(fx.root, { recursive: true, force: true }); }
+});
+
+test('Q-1062 (H1) R2 L2: a sites bag that exists but cannot be read fails closed (65), removes a stale provider-sites.env and never empties sites.env', () => {
+  const fx = makeFixture({ urls: 'OIDC_ISSUER=fixture-url-issuer-value\n', platformBag: { FIELD_ENCRYPTION_KEY: 'fixture-platform-field-key-value', KIORLY_CLIENT_KEY: 'fixture-platform-client-key-value', KIORLY_CLIENT_SECRET: 'fixture-platform-client-secret-value' }, extraBags: { sites: { PROVIDER_SITE_INGRESS_SECRETS: 'fixture-site-ingress-value' } } });
+  const providerSites = join(fx.dirs.out, 'provider-sites.env');
+  const sitesEnv = join(fx.dirs.out, 'sites.env');
+  try {
+    let r = runRenderer(fx);
+    assert.equal(r.status, 0, r.stderr);
+    assert.ok(existsSync(providerSites));
+    const sitesBefore = readFileSync(sitesEnv, 'utf8');
+    // The bag file and the stale provider-sites.env stay; only get-secret-value fails after the describe succeeded.
+    writeFileSync(join(fx.dirs.fx, 'failget-sites'), '1');
+    r = runRenderer(fx);
+    assert.equal(r.status, 65, r.stderr);
+    assert.ok(!existsSync(providerSites), 'stale provider-sites.env removed on a failed get');
+    assert.equal(readFileSync(sitesEnv, 'utf8'), sitesBefore, 'sites.env is not rewritten empty; the previous render is kept');
+    assert.match(r.stderr, /sites secret bag exists but could not be read/, 'the failure names the real cause');
+    assert.doesNotMatch(r.stderr, /carries no string/, 'the wrong cause is not logged');
     assert.doesNotMatch(r.stderr, /fixture-site-ingress-value/, 'no value in logs');
     noTempFiles(fx);
   } finally { rmSync(fx.root, { recursive: true, force: true }); }

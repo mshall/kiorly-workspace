@@ -134,7 +134,13 @@ render_service_env marketplace "$marketplace_names" "$marketplace_domain_names" 
 # revoked secret is no longer accepted (before the split platform-provider read sites.env, which the render empties when the key is removed). The journey route then refuses
 # every request until a later render succeeds (fail closed). The bag-deleted case for sites.env itself predates the split and is unchanged.
 if kx_secret_exists sites 2>/dev/null; then
-  sites_bag="$(kx_secret_get sites 2>/dev/null || echo '{}')"
+  # Q-1062 R2 L2: a successful describe followed by a failing or empty get must never look like "no overrides" (it emptied sites.env and logged the
+  # wrong cause); fail closed (65) like load_domain_bag, and remove any stale provider-sites.env.
+  if ! sites_bag="$(kx_secret_get sites 2>/dev/null)" || [ -z "$sites_bag" ]; then
+    rm -f "$OUT/provider-sites.env.new" "$OUT/provider-sites.env"
+    echo "kx-render-env: sites secret bag exists but could not be read (sites.env and provider-sites.env not written; stale provider-sites.env removed)" >&2
+    exit 65
+  fi
   # Q-1062 R2 L1: a non-object bag, or a newline/carriage return in a string value, could add lines/variables to sites.env or provider-sites.env;
   # fail closed (65) as load_domain_bag does. Any stale provider-sites.env is removed; sites.env is left as the previous render wrote it.
   if ! jq -e 'type == "object" and all(.[]; (type != "string") or (test("[\n\r]") | not))' >/dev/null 2>&1 <<<"$sites_bag"; then
