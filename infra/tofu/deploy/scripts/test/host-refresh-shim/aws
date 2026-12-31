@@ -179,7 +179,7 @@ function ssm(argv) {
     const m = /^echo ([A-Za-z0-9+/=]+) \| base64 -d \| bash$/.exec(cmd);
     if (!m) err(`fake aws: unsupported SSM command shape: ${cmd.slice(0, 80)}`, 250);
     const script = Buffer.from(m[1], 'base64').toString('utf8')
-      .split('/root/kx-host-refresh-11b69d43').join(`${HOST}/kx-host-refresh-11b69d43`)
+      .split('/root/kx-host-refresh-6dcf906e').join(`${HOST}/kx-host-refresh-6dcf906e`)
       .split('/root/kx-env-dryrun-').join(`${HOST}/kx-env-dryrun-`);
     const cid = nextId();
     const file = path.join(STATE, `remote-${cid}.sh`);
