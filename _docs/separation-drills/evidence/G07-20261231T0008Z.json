@@ -1,0 +1,148 @@
+{
+  "gate": "G07",
+  "title": "G07 \u2014 Provider Services down while Marketplace browses and shows honest unavailable states (AWS TEST only; synthetic data only)",
+  "environment": "AWS TEST",
+  "kind": "REAL_TEST",
+  "mockOnly": false,
+  "evidenceLabel": "REAL_TEST",
+  "buildId": "8a4287bbbbdc083f7ec167f7c89f94dcd5ddebba",
+  "buildAt": "2026-12-30T23:50:30.444Z",
+  "startedAt": "2026-12-31T00:07:52Z",
+  "finishedAt": "2026-12-31T00:08:23Z",
+  "artifact": "_docs/separation-drills/evidence/G07-20261231T0008Z.json",
+  "deployRun": {
+    "id": 52864550153,
+    "repo": "mshall/kiorly-marketplace",
+    "workflow": "Deploy to kx-test",
+    "headSha": "8a4287bbbbdc083f7ec167f7c89f94dcd5ddebba",
+    "conclusion": "success",
+    "completedAt": "2026-12-30T23:57:46Z",
+    "buildServedAt": "2026-12-30T23:50:30.444Z",
+    "note": "host release job completed success and smoke passed; S3 deploy lock absent before injection (deploy guard READY/ok before and after each injection)"
+  },
+  "deployGuard": {
+    "before": {
+      "ok": true,
+      "reason": "deploy lock is not held and no deploy run is queued or in progress",
+      "observedAt": "2026-12-31T00:07:52Z"
+    },
+    "after": {
+      "ok": true,
+      "reason": "deploy lock is not held and no deploy run is queued or in progress",
+      "observedAt": "2026-12-31T00:08:23Z"
+    }
+  },
+  "verdict": "PARTIAL",
+  "verdictReasons": [
+    "operator observation subset only; trigger not posted; spec rows requiring booking/quote flows not exercised"
+  ],
+  "verdictNote": "Subset real TEST observation at the live build after deploy run 52864550153 completed; PARTIAL, nothing marked MET or PASS.",
+  "injection": "AWS SSM on kx-test-host-0: docker stop kx-test-platform-provider-1 (stop command at 00:07:52Z, Success; container stopped at 00:07:57Z); restored with docker start kx-test-platform-provider-1 (start command at 00:08:06Z, Success; started 00:08:10Z). Deploy run 52864550153 completed 23:57:46Z and the deploy guard was ok before and after; no deploy, no flag, no production/pilot; synthetic-only probes.",
+  "checks": [
+    {
+      "check": "marketplace api health while provider down",
+      "request": "GET https://api.test.kiorly.com/api/v1/health/ready",
+      "expected": "200",
+      "observed": "200",
+      "at": "2026-12-31T00:08:06Z",
+      "ok": true
+    },
+    {
+      "check": "admin health while provider down",
+      "request": "GET https://admin.test.kiorly.com/api/v1/health/ready",
+      "expected": "200",
+      "observed": "200",
+      "at": "2026-12-31T00:08:06Z",
+      "ok": true
+    },
+    {
+      "check": "availability/decision while provider down",
+      "request": "GET https://api.test.kiorly.com/api/v1/availability/decision?market=EG",
+      "expected": "200 (marketplace availability decision stays served; same observed behaviour as earlier reruns)",
+      "observed": "200",
+      "at": "2026-12-31T00:08:06Z",
+      "ok": true
+    },
+    {
+      "check": "provider search while provider down",
+      "request": "GET https://api.test.kiorly.com/api/v1/search/providers?specialty=cardiology",
+      "expected": "non-200 (provider unavailable)",
+      "observed": "502",
+      "at": "2026-12-31T00:08:06Z",
+      "ok": true
+    },
+    {
+      "check": "specialties while provider down",
+      "request": "GET https://api.test.kiorly.com/api/v1/specialties",
+      "expected": "non-200 (provider unavailable)",
+      "observed": "503",
+      "at": "2026-12-31T00:08:06Z",
+      "ok": true
+    },
+    {
+      "check": "care-types while provider down",
+      "request": "GET https://api.test.kiorly.com/api/v1/care-types",
+      "expected": "non-200 (provider unavailable)",
+      "observed": "503",
+      "at": "2026-12-31T00:08:06Z",
+      "ok": true
+    },
+    {
+      "check": "dental healthz while provider down",
+      "request": "GET https://dental.test.kiorly.com/healthz",
+      "expected": "200 (independent vertical)",
+      "observed": "200",
+      "at": "2026-12-31T00:08:06Z",
+      "ok": true
+    },
+    {
+      "check": "radiology healthz while provider down",
+      "request": "GET https://radiology.test.kiorly.com/healthz",
+      "expected": "200 (independent vertical)",
+      "observed": "200",
+      "at": "2026-12-31T00:08:06Z",
+      "ok": true
+    },
+    {
+      "check": "specialties restored after restart",
+      "request": "GET https://api.test.kiorly.com/api/v1/specialties",
+      "expected": "200",
+      "observed": "200",
+      "at": "2026-12-31T00:08:23Z",
+      "ok": true
+    },
+    {
+      "check": "provider container healthy after restart",
+      "request": "docker inspect kx-test-platform-provider-1",
+      "expected": "Up ... (healthy)",
+      "observed": "kx-test-platform-provider-1 running healthy (inspect at 00:08:10Z-00:08:23Z window)",
+      "at": "2026-12-31T00:08:23Z",
+      "ok": true
+    },
+    {
+      "check": "marketplace api health after restart",
+      "request": "GET https://api.test.kiorly.com/api/v1/health/ready",
+      "expected": "200",
+      "observed": "200",
+      "at": "2026-12-31T00:08:23Z",
+      "ok": true
+    },
+    {
+      "check": "build-id unchanged after stop/start",
+      "request": "GET https://admin.test.kiorly.com/build-id.json",
+      "expected": "8a4287bbbbdc083f7ec167f7c89f94dcd5ddebba",
+      "observed": "8a4287bbbbdc083f7ec167f7c89f94dcd5ddebba",
+      "at": "2026-12-31T00:08:23Z",
+      "ok": true
+    }
+  ],
+  "cleanup": [
+    "kx-test-platform-provider-1 restarted and healthy (running healthy); marketplace api health 200; specialties 200 at 2026-12-31T00:08:23Z; build-id unchanged 8a4287bb; only the platform-provider container was stopped/started"
+  ],
+  "notExercised": [
+    "search and directory served from the read model (stale, marked) \u2014 read-model projections not in place",
+    "booking and quote show 'unavailable, retry' (honest unavailable state) \u2014 needs a synthetic TEST booking flow",
+    "provider profile and slots unavailable states \u2014 not probed here",
+    "G07 trigger SEPARATION VERIFIED on TEST | evidence not posted; all gated rows remain BLOCKED in runner specs"
+  ]
+}
