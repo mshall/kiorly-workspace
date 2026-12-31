@@ -2,9 +2,9 @@
 
 Author: `deepseek` (Q-533 / Q-794 follow-up; coordinator REQUEST `20261230T1609Z`). **Status: PREPARED, NOT RUN.** No AWS call, no SSM
 command, no host change, no secret read, no LIVE touch, launch guard untouched. Evidence labels: CODE-READ (workspace `origin/main`
-`fb5b0f0a`), FIXTURE_TESTED (offline tests), UNVERIFIED (host state — read with `--plan` first).
+`11b69d43`), FIXTURE_TESTED (offline tests), UNVERIFIED (host state — read with `--plan` first).
 
-**Rev 2** (after independent review `claude-review-worker-ws661` at `24c851b54`): one S3 staging prefix (`host-refresh/fb5b0f0a/`)
+**Rev 2** (after independent review `claude-review-worker-ws661` at `24c851b54`): one S3 staging prefix (`host-refresh/11b69d43/`)
 everywhere; tooling comes from the reviewed PR 661 head/merge commit (`TOOLING_SHA`), payload from the pinned commit (`PIN`); literal SSM
 `send-command` blocks with a `run_ssm` helper and `D` defined inside every remote command; rollback restores the exact env tree (subdirs +
 dotfiles); `--verify-render` prints only names matching `^[A-Z][A-Z0-9_]*=`; `--apply`/`--rollback` take the deploy lock via `flock(1)`;
@@ -13,8 +13,8 @@ failed apply restores the pre-refresh state exactly.
 **Workflow route (Q-861 follow-up, see `HOST_SCRIPT_REFRESH_WORKFLOW_ROUTE_2026-12-31.md`).** When the coordinator cannot run SSM/S3
 directly, the manual `kiorly-marketplace/.github/workflows/kx-test-host-refresh.yml` workflow runs this runbook's Steps 0-5 through the
 existing GitHub OIDC deploy role (`mode=plan` read-only, then `mode=apply` with `plan_run_id`). Because that role can write S3 objects only
-under `releases/*` and `locks/gha-deploy.lock`, that route stages the payload under **`releases/host-refresh/fb5b0f0a/stage/`** (not
-`host-refresh/fb5b0f0a/`) and stores its plan marker under `releases/host-refresh/fb5b0f0a/`; all host-side commands, `D`, the backup dir
+under `releases/*` and `locks/gha-deploy.lock`, that route stages the payload under **`releases/host-refresh/11b69d43/stage/`** (not
+`host-refresh/11b69d43/`) and stores its plan marker under `releases/host-refresh/11b69d43/`; all host-side commands, `D`, the backup dir
 and rollback are unchanged. The literal commands below remain the direct-SSM route.
 
 ## 1. Cause and scope
@@ -38,7 +38,7 @@ cloud-init-only and is **not** refreshed here (see sections 3 and 5).
 The manifest is generated from the pinned commit by `infra/tofu/deploy/scripts/kx-host-refresh-manifest.mjs` and lists the exact set
 cloud-init installs (`infra/tofu/modules/stack/main.tf` `local.host_files`): 13 files from `deploy/host/` (all except
 `cloud-init.yaml.tftpl` and `*.md`) plus 4 `deploy/env/*.template` allowlists. As prepared the manifest pins
-**`fb5b0f0ace567f7b44cde12b4bbcf3cdc84c4c42`** (17 files; sha256 per file in the manifest).
+**`11b69d431fe5210b226e641b3248c0f4d082e1b7`** (17 files; sha256 per file in the manifest).
 
 - Scripts (0755): `kx-backup.sh`, `kx-deploy.sh`, `kx-init-secrets.sh`, `kx-lib.sh`, `kx-mount-data.sh`, `kx-pg-reconcile.sh`,
   `kx-provider-split-env.sh`, `kx-render-env.sh`.
@@ -58,7 +58,7 @@ show as `DIFF`; the actual list depends on the host and is produced by `--plan` 
    (`lock: acquired /var/lock/kx-deploy.lock` on success); the script does not stop or restart any service or container.
 2. The pinned SHA is chosen and its manifest matches: `node infra/tofu/deploy/scripts/kx-host-refresh-manifest.mjs --ref <PIN> --out
    infra/tofu/deploy/scripts/host-refresh-manifest.json` must produce a diff-free file for the reviewed PR's pin (if `deploy/host` or
-   `deploy/env` changed since `fb5b0f0a`, regenerate the manifest in a reviewed PR and use the new commit as `<PIN>`).
+   `deploy/env` changed since `11b69d43`, regenerate the manifest in a reviewed PR and use the new commit as `<PIN>`).
 3. Tools on the coordinator side: `aws` (deploy-bucket upload + SSM), `git`, `jq`, `sha256sum`/`shasum`, bash. On the host: `jq`,
    `sha256sum`, `flock` (util-linux), `ssm-agent` run-as-root (all present by cloud-init packages).
 4. Rollback is prepared in section 6 before anything is applied.
@@ -71,7 +71,7 @@ show as `DIFF`; the actual list depends on the host and is produced by `--plan` 
 **Runner checkout (tooling) vs payload (pinned).** Run all runner commands from a workspace checkout at the reviewed PR 661 head or its
 merge commit (`TOOLING_SHA`); the tooling files (`kx-host-refresh.sh`, `kx-host-refresh-manifest.mjs`, `host-refresh-manifest.json`) do
 **not** exist at `PIN`. Payload files are read from the pinned commit with `git show "$PIN:<path>"`; the manifest's `pinnedCommit` stays
-`fb5b0f0ace567f7b44cde12b4bbcf3cdc84c4c42`. Check both before staging:
+`11b69d431fe5210b226e641b3248c0f4d082e1b7`. Check both before staging:
 `git cat-file -e "$TOOLING_SHA:infra/tofu/deploy/scripts/kx-host-refresh.sh"` and `git cat-file -e "$PIN:infra/tofu/deploy/host/kx-render-env.sh"`.
 Variables do not persist between runner shells: re-paste the block that defines them in every new shell. `<deploy-bucket>` is the deploy
 bucket from `tofu output`/`release.env` (not written in this file); `<TEST-HOST-INSTANCE-ID>` is the existing TEST host id. Never paste env
@@ -81,8 +81,8 @@ file contents or values into chat, mailbox or logs.
 
 ```bash
 cd <workspace checkout at TOOLING_SHA>
-PIN=fb5b0f0ace567f7b44cde12b4bbcf3cdc84c4c42
-SHORT=fb5b0f0a
+PIN=11b69d431fe5210b226e641b3248c0f4d082e1b7
+SHORT=11b69d43
 TOOLING_SHA=$(git rev-parse HEAD)
 git cat-file -e "$TOOLING_SHA:infra/tofu/deploy/scripts/kx-host-refresh.sh" || echo "STOP: TOOLING_SHA lacks the refresh tooling"
 git cat-file -e "$PIN:infra/tofu/deploy/host/kx-render-env.sh" || echo "STOP: PIN lacks the payload"
@@ -97,20 +97,20 @@ KX_REFRESH_HOST_ENV="$STAGE/.host.env.test" bash "$STAGE/kx-host-refresh.sh" --v
 Expected: `SOURCE_SAME` for the 17 managed files, `SOURCE_IGNORED` for the 3 copied tooling files in the staging dir (`kx-host-refresh.sh`,
 `kx-host-refresh-manifest.mjs`, `host-refresh-manifest.json`; the `.host.env.test` dotfile is ignored too, but the shell glob does not list
 dotfiles so it produces no line), final line
-`source: expected=17 missing=0 mismatch=0 pinned=fb5b0f0a…`. Any `SOURCE_DIFF`/`SOURCE_MISSING`: STOP, nothing uploaded.
+`source: expected=17 missing=0 mismatch=0 pinned=11b69d43…`. Any `SOURCE_DIFF`/`SOURCE_MISSING`: STOP, nothing uploaded.
 
 ### Step 1 — upload the staged set to the deploy bucket (runner; same prefix as every later step)
 
 ```bash
-PIN=fb5b0f0ace567f7b44cde12b4bbcf3cdc84c4c42
-SHORT=fb5b0f0a
+PIN=11b69d431fe5210b226e641b3248c0f4d082e1b7
+SHORT=11b69d43
 STAGE="${TMPDIR:-/tmp}/kx-host-refresh-stage-$SHORT"
 BUCKET=<deploy-bucket>
 aws s3 cp "$STAGE/" "s3://$BUCKET/host-refresh/$SHORT/" --recursive --only-show-errors
 aws s3 ls "s3://$BUCKET/host-refresh/$SHORT/" | wc -l    # 21 objects expected (17 managed + 3 tooling + .host.env.test)
 ```
 
-The staging prefix is `host-refresh/fb5b0f0a/` (`SHORT=fb5b0f0a`), the same prefix Steps 2–5 sync from and Step 7 removes. The
+The staging prefix is `host-refresh/11b69d43/` (`SHORT=11b69d43`), the same prefix Steps 2–5 sync from and Step 7 removes. The
 `.host.env.test` is a non-secret file with one line; it is not a manifest name (ignored by the manifest check; as a dotfile it is not listed by the shell glob, so it produces no `SOURCE_IGNORED` line). No secret is uploaded.
 
 ### SSM runner preamble (paste at the top of the runner shell for Steps 2–5 and for the rollback command)
@@ -132,23 +132,23 @@ run_ssm() {
 
 `run_ssm` builds the AWS `--parameters '{"commands":[...]}'` JSON from its arguments (one argument = one remote shell line) and prints
 `[Status, StandardOutputContent, StandardErrorContent]`. Each `run_ssm` call is a **new remote shell**: every remote block below defines
-`D=/root/kx-host-refresh-$SHORT` (`/root/kx-host-refresh-fb5b0f0a`) itself.
+`D=/root/kx-host-refresh-$SHORT` (`/root/kx-host-refresh-11b69d43`) itself.
 
 ### Step 2 — on the host: sync to a root-only dir and verify the source (read-only)
 
 ```bash
-run_ssm 'set -eu' 'D=/root/kx-host-refresh-fb5b0f0a' 'install -d -m 0700 "$D"' \
-  'aws s3 sync "s3://<deploy-bucket>/host-refresh/fb5b0f0a/" "$D/" --only-show-errors' \
+run_ssm 'set -eu' 'D=/root/kx-host-refresh-11b69d43' 'install -d -m 0700 "$D"' \
+  'aws s3 sync "s3://<deploy-bucket>/host-refresh/11b69d43/" "$D/" --only-show-errors' \
   'bash "$D/kx-host-refresh.sh" --verify-source --source-dir "$D" --manifest "$D/host-refresh-manifest.json"'
 ```
 
-Expected: `Status=Success`, `source: expected=17 missing=0 mismatch=0 pinned=fb5b0f0a…`, and `SOURCE_IGNORED` for the 3 copied tooling files.
+Expected: `Status=Success`, `source: expected=17 missing=0 mismatch=0 pinned=11b69d43…`, and `SOURCE_IGNORED` for the 3 copied tooling files.
 Any `SOURCE_DIFF`/`SOURCE_MISSING`: STOP.
 
 ### Step 3 — read-only plan of the host (before any change); review the names
 
 ```bash
-run_ssm 'D=/root/kx-host-refresh-fb5b0f0a' \
+run_ssm 'D=/root/kx-host-refresh-11b69d43' \
   'bash "$D/kx-host-refresh.sh" --plan --source-dir "$D" --manifest "$D/host-refresh-manifest.json"; echo rc=$?'
 ```
 
@@ -166,7 +166,7 @@ Expected: `rc=1`; lines `DIFF <name> live=<12hex> pinned=<12hex>`, `MISSING <nam
 ### Step 4 — apply (lock, backup first, idempotent, verified); then prove idempotency
 
 ```bash
-run_ssm 'D=/root/kx-host-refresh-fb5b0f0a' \
+run_ssm 'D=/root/kx-host-refresh-11b69d43' \
   'bash "$D/kx-host-refresh.sh" --apply --source-dir "$D" --manifest "$D/host-refresh-manifest.json"; echo rc=$?'
 ```
 
@@ -177,7 +177,7 @@ Expected: `rc=0`; `lock: acquired /var/lock/kx-deploy.lock`; `backup: /var/backu
 the pre-refresh state automatically (existing files restored, newly installed files/units removed); STOP and report names only.
 Then re-plan and re-apply:
 ```bash
-run_ssm 'D=/root/kx-host-refresh-fb5b0f0a' \
+run_ssm 'D=/root/kx-host-refresh-11b69d43' \
   'bash "$D/kx-host-refresh.sh" --plan --source-dir "$D" --manifest "$D/host-refresh-manifest.json"; echo plan_rc=$?' \
   'bash "$D/kx-host-refresh.sh" --apply --source-dir "$D" --manifest "$D/host-refresh-manifest.json"; echo apply_rc=$?'
 ```
@@ -195,7 +195,7 @@ dry run writes no env files into the temp dir, and fails (names only) if the liv
 route (`mode=plan`) does not run any renderer.
 
 ```bash
-run_ssm 'D=/root/kx-host-refresh-fb5b0f0a' \
+run_ssm 'D=/root/kx-host-refresh-11b69d43' \
   'TS=$(date -u +%Y%m%dT%H%M%SZ)' \
   'bash "$D/kx-host-refresh.sh" --verify-render --tmp-dir "/root/kx-env-dryrun-$TS"; echo rc=$?'
 ```
@@ -219,12 +219,12 @@ itself does not deploy and changes no flag.
 
 Record (names/hashes only): `--verify-source` line; pre-apply `--plan` output (including `HOST_ENV_FACTS`); backup stamp/path; `--apply`
 summary; post-apply `--plan` (`changes=0`); second `--apply` (`already in sync`); `--verify-render` lines; first-release verdict. Remove the
-root-only staging dir `/root/kx-host-refresh-fb5b0f0a` and any leftover `/root/kx-env-dryrun-*` after the window, and delete the S3 staging
+root-only staging dir `/root/kx-host-refresh-11b69d43` and any leftover `/root/kx-env-dryrun-*` after the window, and delete the S3 staging
 prefix (same prefix as Step 1):
 ```bash
-run_ssm 'rm -rf /root/kx-host-refresh-fb5b0f0a' 'ls -d /root/kx-env-dryrun-* 2>/dev/null || true'
-aws s3 rm --recursive "s3://<deploy-bucket>/host-refresh/fb5b0f0a/"
-rm -rf "${TMPDIR:-/tmp}/kx-host-refresh-stage-fb5b0f0a"
+run_ssm 'rm -rf /root/kx-host-refresh-11b69d43' 'ls -d /root/kx-env-dryrun-* 2>/dev/null || true'
+aws s3 rm --recursive "s3://<deploy-bucket>/host-refresh/11b69d43/"
+rm -rf "${TMPDIR:-/tmp}/kx-host-refresh-stage-11b69d43"
 ```
 Never paste env values; never write account or instance ids in public files.
 
@@ -241,7 +241,7 @@ only by cloud-init and is not refreshed by this script**; the plan reports its f
 - **Undo the refresh before any release:** in the runner shell (re-paste the SSM preamble: `HOST`, `REGION`, `run_ssm`), with `<stamp>` the
   backup name from Step 4 and the staging dir still present from Step 2 (if it was removed, re-run Step 2 first):
   ```bash
-  run_ssm 'D=/root/kx-host-refresh-fb5b0f0a' \
+  run_ssm 'D=/root/kx-host-refresh-11b69d43' \
     'bash "$D/kx-host-refresh.sh" --rollback <stamp> --manifest "$D/host-refresh-manifest.json"; echo rc=$?'
   ```
   Expected `rc=0`, `lock: acquired …`, and
