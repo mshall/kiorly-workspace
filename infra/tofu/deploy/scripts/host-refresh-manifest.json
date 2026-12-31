@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "pinnedCommit": "e165b4198a844c194c1aa58ccd9bdc263669bd74",
-  "pinnedAt": "2026-12-30T23:42:06+04:00",
+  "pinnedCommit": "6dcf906ec3c4d0f481b0706528c5e4b881f5c4fe",
+  "pinnedAt": "2027-01-01T00:01:27+04:00",
   "files": [
     {
       "name": "kx-backup.service",
@@ -84,7 +84,7 @@
       "name": "kx-render-env.sh",
       "kind": "host",
       "mode": "0755",
-      "sha256": "4218a23fadfe36b8324ef58db3006c337b446e1fa63f06231e36ae30293ef1e2",
+      "sha256": "6dce01041ba4f1b965bd934740aacf6c6bc658c4612277151051d6ad87522bf3",
       "path": "infra/tofu/deploy/host/kx-render-env.sh"
     },
     {

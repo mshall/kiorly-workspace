@@ -127,10 +127,40 @@ render_service_env provider "$provider_names" "$provider_domain_names" "$provide
 render_service_env marketplace "$marketplace_names" "$marketplace_domain_names" "$marketplace_domain_bag" || exit $?
 # Provider-site snapshot data plane (compose service platform-sites): no database, so it is not a KX_PRODUCTS entry. Its env file holds only what the optional `sites` secret bag
 # carries (PROVIDER_SITE_INGRESS_SECRETS). No bag, no file: the service starts with no ingress secret and refuses every request (fail closed). Created by the founder, never by an agent.
+# Q-1062 (H1 batch): the provider read of the sites-owned sites.env is split. platform-provider gets its own provider-owned provider-sites.env holding only
+# PROVIDER_SITE_INGRESS_SECRETS (Q-612 journey route); platform-sites keeps sites.env (owner sites).
+# Revocation (Q-1062 R2 H1): provider-sites.env exists ONLY while the `sites` bag exists and carries a string PROVIDER_SITE_INGRESS_SECRETS. When the key is removed
+# or is not a string, or the bag does not exist (deleted, or describe throttled/denied: kx_secret_exists treats any failure as absent), a stale copy is REMOVED so the
+# revoked secret is no longer accepted (before the split platform-provider read sites.env, which the render empties when the key is removed). The journey route then refuses
+# every request until a later render succeeds (fail closed). The bag-deleted case for sites.env itself predates the split and is unchanged.
 if kx_secret_exists sites 2>/dev/null; then
+  # Q-1062 R2 L2: a successful describe followed by a failing or empty get must never look like "no overrides" (it emptied sites.env and logged the
+  # wrong cause); fail closed (65) like load_domain_bag, and remove any stale provider-sites.env.
+  if ! sites_bag="$(kx_secret_get sites 2>/dev/null)" || [ -z "$sites_bag" ]; then
+    rm -f "$OUT/provider-sites.env.new" "$OUT/provider-sites.env"
+    echo "kx-render-env: sites secret bag exists but could not be read (sites.env and provider-sites.env not written; stale provider-sites.env removed)" >&2
+    exit 65
+  fi
+  # Q-1062 R2 L1: a non-object bag, or a newline/carriage return in a string value, could add lines/variables to sites.env or provider-sites.env;
+  # fail closed (65) as load_domain_bag does. Any stale provider-sites.env is removed; sites.env is left as the previous render wrote it.
+  if ! jq -e 'type == "object" and all(.[]; (type != "string") or (test("[\n\r]") | not))' >/dev/null 2>&1 <<<"$sites_bag"; then
+    rm -f "$OUT/provider-sites.env.new" "$OUT/provider-sites.env"
+    echo "kx-render-env: sites secret bag is not a JSON object or has a newline or carriage return in a value (sites.env and provider-sites.env not written; stale provider-sites.env removed)" >&2
+    exit 65
+  fi
   f="$OUT/sites.env.new"; : > "$f"
-  jq -r 'to_entries[] | select(.value|type=="string") | "\(.key)=\(.value)"' <<<"$(kx_secret_get sites 2>/dev/null || echo '{}')" >> "$f"
+  jq -r 'to_entries[] | select(.value|type=="string") | "\(.key)=\(.value)"' <<<"$sites_bag" >> "$f"
   mv "$f" "$OUT/sites.env"
+  if jq -e '.PROVIDER_SITE_INGRESS_SECRETS|type=="string"' >/dev/null 2>&1 <<<"$sites_bag"; then
+    printf 'PROVIDER_SITE_INGRESS_SECRETS=%s\n' "$(jq -r .PROVIDER_SITE_INGRESS_SECRETS <<<"$sites_bag")" > "$OUT/provider-sites.env.new"
+    mv "$OUT/provider-sites.env.new" "$OUT/provider-sites.env"
+  else
+    rm -f "$OUT/provider-sites.env.new" "$OUT/provider-sites.env"
+    kx_log "provider-sites.env removed: the sites bag carries no string PROVIDER_SITE_INGRESS_SECRETS"
+  fi
+else
+  rm -f "$OUT/provider-sites.env.new" "$OUT/provider-sites.env"
+  kx_log "provider-sites.env removed: no sites bag (absent, deleted, or describe throttled/denied)"
 fi
 # Edge gate for Caddy: reject any request that did not come through our CDN.
 printf 'KX_ORIGIN_SECRET=%s\n' "$(kx_secret_get edge | jq -r .origin_secret)" > "$OUT/edge.env"

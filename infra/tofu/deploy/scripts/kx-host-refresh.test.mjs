@@ -90,7 +90,7 @@ test('--plan is read-only, names only: DIFF/MISSING/SAME/UNIT_MISSING/EXTRA, env
     const before = readdirSync(f.lib).sort().join(',');
     const r = run(['--plan', '--source-dir', f.src, '--manifest', MANIFEST], f.envs);
     assert.equal(r.code, 1);
-    assert.match(r.out, /^DIFF kx-render-env\.sh live=\S+ pinned=4218a23fadfe/m);
+    assert.match(r.out, /^DIFF kx-render-env\.sh live=\S+ pinned=6dce01041ba4/m);
     assert.match(r.out, /^MISSING provider\.env\.template/m);
     assert.match(r.out, /^MISSING provider\.per-domain\.template/m);
     assert.match(r.out, /^SAME kx-lib\.sh /m);
@@ -247,14 +247,30 @@ test('--verify-render compares variable NAMES only against live env files and re
     const live = join(f.root, 'live-env'); mkdirSync(live);
     writeFileSync(join(live, 'platform.env'), 'A=TOPSECRET_SENTINEL_123\nC=3\n', { mode: 0o600 });
     writeFileSync(join(live, 'edge.env'), 'EDGE=SECOND_SENTINEL_456\n', { mode: 0o600 });
+    writeFileSync(join(live, 'provider-sites.env'), 'PROVIDER_SITE_INGRESS_SECRETS=TOPSECRET_SENTINEL_123\n', { mode: 0o600 });
+    writeFileSync(join(live, 'sites.env'), 'OTHER_SITE_KEY=TOPSECRET_SENTINEL_123\n', { mode: 0o600 });
     const tmp = join(f.root, 'kx-env-dryrun-test');
     let r = run(['--verify-render', '--tmp-dir', tmp], f.envs, { KX_REFRESH_RENDERER: mock, KX_REFRESH_ENV_DIR: live, TMPDIR: f.root });
     assert.equal(r.code, 0, r.out);
     assert.match(r.out, /^render_names platform\.env live=2 dry=2 added=\[B\] removed=\[C\]$/m);
     assert.match(r.out, /^render_names provider\.env live=0 dry=1 added=\[NEW\] removed=\[\]$/m);
     assert.match(r.out, /^render_names edge\.env live=1 dry=1 added=\[\] removed=\[\]$/m);
+    // Q-1062 R2 L4: a live provider-sites.env that the next render would delete is reported as removed, not "kept live"; sites.env stays live.
+    assert.match(r.out, /^render_names provider-sites\.env live=1 dry=absent \(a real render removes it: no sites bag or no string PROVIDER_SITE_INGRESS_SECRETS\)$/m);
+    assert.match(r.out, /^render_names sites\.env live=1 dry=absent \(not rendered: kept live\)$/m);
     assert.match(r.out, /^verify_render: done \(names only; temp dir removed\)$/m);
     assert.ok(!existsSync(tmp), 'temp dry-run dir must be removed');
+    assertNoSecrets(r.out);
+    // a live provider.env that a real render would delete (no allowlisted value) is also reported as removed
+    const mock2 = join(f.root, 'mock-renderer2.sh');
+    writeFileSync(mock2, '#!/usr/bin/env bash\nset -eu\nout="${KX_ENV_OUT:?}"\nprintf "A=1\\n" > "$out/platform.env"\n');
+    const live2 = join(f.root, 'live-env2'); mkdirSync(live2);
+    writeFileSync(join(live2, 'platform.env'), 'A=1\n', { mode: 0o600 });
+    writeFileSync(join(live2, 'provider.env'), 'SECRET_A=TOPSECRET_SENTINEL_123\n', { mode: 0o600 });
+    const tmp2 = join(f.root, 'kx-env-dryrun-test2');
+    r = run(['--verify-render', '--tmp-dir', tmp2], f.envs, { KX_REFRESH_RENDERER: mock2, KX_REFRESH_ENV_DIR: live2, TMPDIR: f.root });
+    assert.equal(r.code, 0, r.out);
+    assert.match(r.out, /^render_names provider\.env live=1 dry=absent \(a real render removes it: no allowlisted value\)$/m);
     assertNoSecrets(r.out);
     // an unsafe temp dir is refused and never cleared
     const unsafe = join(f.root, 'plain-dir'); mkdirSync(unsafe); writeFileSync(join(unsafe, 'keep'), 'x');

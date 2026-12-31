@@ -94,7 +94,7 @@ test('parser: reads the inline list, the block list and the - path:/required: fo
   const parsed = parseComposeServiceEnvFiles(baseCompose);
   assert.deepEqual(parsed['platform-api'], ['/opt/kx/env/platform.env']);
   assert.deepEqual(parsed['platform-marketplace'], ['/opt/kx/env/marketplace.env', '/opt/kx/env/marketplace-split.env']);
-  assert.deepEqual(parsed['platform-provider'], ['/opt/kx/env/provider.env', '/opt/kx/env/provider-database.env', '/opt/kx/env/sites.env']);
+  assert.deepEqual(parsed['platform-provider'], ['/opt/kx/env/provider.env', '/opt/kx/env/provider-database.env', '/opt/kx/env/provider-sites.env']);
   assert.deepEqual(parsed['platform-sites'], ['/opt/kx/env/sites.env']);
   assert.deepEqual(parsed['caddy'], ['/opt/kx/env/edge.env']);
   assert.deepEqual(parsed['otp-guard'], []);
@@ -125,13 +125,21 @@ test('environment overrides add no env_file entries except the documented TEST-o
   assert.deepEqual(codes(checkPerServiceEnv({ composeText: foreignFile, manifest }), 'FOREIGN_ENV_FILE').map((v) => v.service), ['platform-control-plane']);
 });
 
+test('Q-1062 (H1): platform-provider reading the sites-owned sites.env is FOREIGN_ENV_FILE; its own provider-sites.env passes', () => {
+  const old = baseCompose.replace('- path: /opt/kx/env/provider-sites.env', '- path: /opt/kx/env/sites.env');
+  assert.notEqual(old, baseCompose, 'the shipped compose names provider-sites.env');
+  const foreign = codes(checkPerServiceEnv({ composeText: old, manifest }), 'FOREIGN_ENV_FILE');
+  assert.deepEqual(foreign.map((v) => [v.service, v.file]), [['platform-provider', '/opt/kx/env/sites.env']]);
+  assert.deepEqual(codes(checkPerServiceEnv({ composeText: baseCompose, manifest }), 'FOREIGN_ENV_FILE'), []);
+});
+
 test('RED (Q-370): every compose service loads only env files owned by the service owner', () => {
   const r = checkPerServiceEnv({ composeText: baseCompose, manifest });
   const foreign = codes(r, 'FOREIGN_ENV_FILE');
   // The base env_file list is shared by all three environments (pilot/prod overrides add none; the TEST override adds only
   // the Q-794 platform-control-plane -> platform.env pair, owner platform, checked above): each violation here would be
-  // 2 foreign env files in the AH-C2 audit's compose-set count. platform-provider's optional sites.env read (Q-612) is a
-  // documented shared reader on the sites.env entry, so it is not foreign.
+  // 2 foreign env files in the AH-C2 audit's compose-set count. Q-1062 (H1 batch) split the provider read: platform-provider reads its own
+  // provider-sites.env (owner provider) and platform-sites keeps sites.env (owner sites), so no shared reader is needed.
   assert.equal(
     foreign.length,
     0,
