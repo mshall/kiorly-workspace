@@ -1,0 +1,139 @@
+{
+  "gate": "G06",
+  "level": "business",
+  "gateTitle": "Marketplace down while Provider Services keep operating",
+  "environment": "AWS TEST",
+  "kind": "REAL_TEST",
+  "mockOnly": false,
+  "evidenceLabel": "REAL_TEST",
+  "buildId": "c0dbb48237a41acf7a5cd35c168d9b93549d2d1e",
+  "buildAt": "2027-01-01T01:02:04.467Z",
+  "startedAt": "2027-01-01T02:50:12Z",
+  "finishedAt": "2027-01-01T02:50:36Z",
+  "artifact": "_docs/separation-drills/evidence/G06-business-20270101T0250Z.json",
+  "deployRun": {
+    "id": 53065614982,
+    "repo": "mshall/kiorly-marketplace",
+    "workflow": "Deploy to kx-test",
+    "headSha": "c0dbb48237a41acf7a5cd35c168d9b93549d2d1e",
+    "conclusion": "success",
+    "completedAt": "2027-01-01T02:48:02Z",
+    "buildServedAt": "2027-01-01T01:02:04.467Z",
+    "note": "attempt 2 of run 53065614982 (expired platform + platform-sites pins restored per Q-1097); host release job completed success and smoke passed (21 pass, 0 fail, 2 unverified); S3 deploy lock absent before/after each injection (deploy guard READY/ok)"
+  },
+  "deployGuard": {
+    "before": {
+      "ok": true,
+      "reason": "deploy lock is not held and no deploy run is queued or in progress",
+      "observedAt": "2027-01-01T02:49:52Z"
+    },
+    "after": {
+      "ok": true,
+      "reason": "deploy lock is not held and no deploy run is queued or in progress",
+      "observedAt": "2027-01-01T02:51:17Z"
+    }
+  },
+  "preflight": {
+    "gate": "G06",
+    "environment": "AWS TEST",
+    "expect": "c0dbb48237a41acf7a5cd35c168d9b93549d2d1e",
+    "url": "https://admin.test.kiorly.com/build-id.json",
+    "decision": "READY",
+    "buildId": "c0dbb48237a41acf7a5cd35c168d9b93549d2d1e",
+    "builtAt": "2027-01-01T01:02:04.467Z",
+    "reason": "TEST build c0dbb482 matches c0dbb482 (DS-3 or newer)",
+    "deployOverlap": {
+      "ok": true,
+      "reason": "deploy lock is not held and no deploy run is queued or in progress",
+      "lock": {
+        "present": false,
+        "lastModified": null,
+        "body": null
+      },
+      "activeRuns": []
+    }
+  },
+  "preflightEvidence": "_docs/separation-drills/evidence/G06-preflight-c0dbb482-20270101T0249Z.json",
+  "verdict": "PARTIAL",
+  "verdictReasons": [
+    "business health-level observation only; spec rows 4-7 and 11 remain not exercised"
+  ],
+  "verdictNote": "Subset observation at the live TEST build after deploy run 53065614982 (attempt 2) completed success; PARTIAL, nothing marked MET or PASS.",
+  "injection": "AWS SSM on kx-test-host-0: docker stop kx-test-platform-api-1 (stop command at 02:50:12Z, Success; probes from 02:50:17Z); restored with docker start kx-test-platform-api-1 (start command at 02:50:19Z, Success; api ready 200 at 02:50:35Z; container running healthy at 02:53:20Z). Deploy run 53065614982 completed 02:48:02Z and the deploy guard was ok before and after; no deploy, no flag, no production/pilot; synthetic-only G06 health observation.",
+  "checks": [
+    {
+      "check": "marketplace api health while stopped",
+      "request": "GET https://api.test.kiorly.com/api/v1/health/ready",
+      "expected": "non-200 (marketplace down)",
+      "observed": "502",
+      "at": "2027-01-01T02:50:17Z",
+      "ok": true
+    },
+    {
+      "check": "admin health while stopped",
+      "request": "GET https://admin.test.kiorly.com/api/v1/health/ready",
+      "expected": "non-200 (marketplace down)",
+      "observed": "502",
+      "at": "2027-01-01T02:50:17Z",
+      "ok": true
+    },
+    {
+      "check": "provider specialties while marketplace down",
+      "request": "GET https://api.test.kiorly.com/api/v1/specialties",
+      "expected": "200",
+      "observed": "200",
+      "at": "2027-01-01T02:50:18Z",
+      "ok": true
+    },
+    {
+      "check": "provider care-types while marketplace down",
+      "request": "GET https://api.test.kiorly.com/api/v1/care-types",
+      "expected": "200",
+      "observed": "200",
+      "at": "2027-01-01T02:50:18Z",
+      "ok": true
+    },
+    {
+      "check": "availability/decision while marketplace down",
+      "request": "GET https://api.test.kiorly.com/api/v1/availability/decision?market=EG",
+      "expected": "non-200 (marketplace down)",
+      "observed": "502",
+      "at": "2027-01-01T02:50:19Z",
+      "ok": true
+    },
+    {
+      "check": "marketplace api restored",
+      "request": "GET https://api.test.kiorly.com/api/v1/health/ready",
+      "expected": "200",
+      "observed": "200",
+      "at": "2027-01-01T02:50:35Z",
+      "ok": true
+    },
+    {
+      "check": "admin restored",
+      "request": "GET https://admin.test.kiorly.com/api/v1/health/ready",
+      "expected": "200",
+      "observed": "200",
+      "at": "2027-01-01T02:50:35Z",
+      "ok": true
+    },
+    {
+      "check": "build-id unchanged after stop/start",
+      "request": "GET https://admin.test.kiorly.com/build-id.json",
+      "expected": "c0dbb48237a41acf7a5cd35c168d9b93549d2d1e",
+      "observed": "c0dbb48237a41acf7a5cd35c168d9b93549d2d1e",
+      "at": "2027-01-01T02:50:36Z",
+      "ok": true
+    }
+  ],
+  "cleanup": [
+    "kx-test-platform-api-1 restarted and healthy (docker inspect at 2027-01-01T02:53:20Z: /kx-test-platform-api-1 running healthy); api.test health 200 at 2027-01-01T02:50:35Z; admin.test health 200 at 2027-01-01T02:50:35Z; build-id unchanged c0dbb482; no other container stopped/started in G06"
+  ],
+  "notExercised": [
+    "G06 matrix rows 4-7 (provider search / profile / slots / booking intent-confirm): need synthetic TEST provider accounts/session credentials",
+    "row 8 review summary DEGRADED-BY-DESIGN (503 flag)",
+    "row 9 analytics aggregate DEGRADED-BY-DESIGN (503 -> zeros + analyticsDegraded)",
+    "row 10 growth slug / widget policy DEGRADED-BY-DESIGN (503)",
+    "row 11 no hidden Marketplace traffic during the stop window: needs a provider outbound counter/log read with the TEST role"
+  ]
+}

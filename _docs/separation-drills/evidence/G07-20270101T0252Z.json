@@ -1,0 +1,148 @@
+{
+  "gate": "G07",
+  "title": "G07 \u2014 Provider Services down while Marketplace browses and shows honest unavailable states (AWS TEST only; synthetic data only)",
+  "environment": "AWS TEST",
+  "kind": "REAL_TEST",
+  "mockOnly": false,
+  "evidenceLabel": "REAL_TEST",
+  "buildId": "c0dbb48237a41acf7a5cd35c168d9b93549d2d1e",
+  "buildAt": "2027-01-01T01:02:04.467Z",
+  "startedAt": "2027-01-01T02:52:03Z",
+  "finishedAt": "2027-01-01T02:53:20Z",
+  "artifact": "_docs/separation-drills/evidence/G07-20270101T0252Z.json",
+  "deployRun": {
+    "id": 53065614982,
+    "repo": "mshall/kiorly-marketplace",
+    "workflow": "Deploy to kx-test",
+    "headSha": "c0dbb48237a41acf7a5cd35c168d9b93549d2d1e",
+    "conclusion": "success",
+    "completedAt": "2027-01-01T02:48:02Z",
+    "buildServedAt": "2027-01-01T01:02:04.467Z",
+    "note": "attempt 2 of run 53065614982 (expired platform + platform-sites pins restored per Q-1097); host release job completed success and smoke passed (21 pass, 0 fail, 2 unverified); S3 deploy lock absent before/after each injection (deploy guard READY/ok)"
+  },
+  "deployGuard": {
+    "before": {
+      "ok": true,
+      "reason": "deploy lock is not held and no deploy run is queued or in progress",
+      "observedAt": "2027-01-01T02:51:17Z"
+    },
+    "after": {
+      "ok": true,
+      "reason": "deploy lock is not held and no deploy run is queued or in progress",
+      "observedAt": "2027-01-01T02:53:36Z"
+    }
+  },
+  "verdict": "PARTIAL",
+  "verdictReasons": [
+    "operator observation subset only; trigger not posted; spec rows requiring booking/quote flows not exercised"
+  ],
+  "verdictNote": "Subset real TEST observation at the live build after deploy run 53065614982 (attempt 2) completed success; PARTIAL, nothing marked MET or PASS.",
+  "injection": "AWS SSM on kx-test-host-0: docker stop kx-test-platform-provider-1 (stop command at 02:52:03Z, Success; probes from 02:52:11Z); restored with docker start kx-test-platform-provider-1 (start command at 02:52:21Z, Success; specialties 200 at 02:52:38Z; container running healthy at 02:53:20Z). Deploy run 53065614982 completed 02:48:02Z and the deploy guard was ok before and after; no deploy, no flag, no production/pilot; synthetic-only probes.",
+  "checks": [
+    {
+      "check": "marketplace api health while provider down",
+      "request": "GET https://api.test.kiorly.com/api/v1/health/ready",
+      "expected": "200",
+      "observed": "200",
+      "at": "2027-01-01T02:52:11Z",
+      "ok": true
+    },
+    {
+      "check": "admin health while provider down",
+      "request": "GET https://admin.test.kiorly.com/api/v1/health/ready",
+      "expected": "200",
+      "observed": "200",
+      "at": "2027-01-01T02:52:12Z",
+      "ok": true
+    },
+    {
+      "check": "availability/decision while provider down",
+      "request": "GET https://api.test.kiorly.com/api/v1/availability/decision?market=EG",
+      "expected": "200 (marketplace availability decision stays served; same observed behaviour as earlier reruns)",
+      "observed": "200",
+      "at": "2027-01-01T02:52:12Z",
+      "ok": true
+    },
+    {
+      "check": "provider search while provider down",
+      "request": "GET https://api.test.kiorly.com/api/v1/search/providers?specialty=cardiology",
+      "expected": "non-200 (provider unavailable)",
+      "observed": "502",
+      "at": "2027-01-01T02:52:13Z",
+      "ok": true
+    },
+    {
+      "check": "specialties while provider down",
+      "request": "GET https://api.test.kiorly.com/api/v1/specialties",
+      "expected": "non-200 (provider unavailable)",
+      "observed": "503",
+      "at": "2027-01-01T02:52:15Z",
+      "ok": true
+    },
+    {
+      "check": "care-types while provider down",
+      "request": "GET https://api.test.kiorly.com/api/v1/care-types",
+      "expected": "non-200 (provider unavailable)",
+      "observed": "503",
+      "at": "2027-01-01T02:52:18Z",
+      "ok": true
+    },
+    {
+      "check": "dental healthz while provider down",
+      "request": "GET https://dental.test.kiorly.com/healthz",
+      "expected": "200 (independent vertical)",
+      "observed": "200",
+      "at": "2027-01-01T02:52:20Z",
+      "ok": true
+    },
+    {
+      "check": "radiology healthz while provider down",
+      "request": "GET https://radiology.test.kiorly.com/healthz",
+      "expected": "200 (independent vertical)",
+      "observed": "200",
+      "at": "2027-01-01T02:52:21Z",
+      "ok": true
+    },
+    {
+      "check": "specialties restored after restart",
+      "request": "GET https://api.test.kiorly.com/api/v1/specialties",
+      "expected": "200",
+      "observed": "200",
+      "at": "2027-01-01T02:52:38Z",
+      "ok": true
+    },
+    {
+      "check": "provider container healthy after restart",
+      "request": "docker inspect kx-test-platform-provider-1",
+      "expected": "Up ... (healthy)",
+      "observed": "kx-test-platform-provider-1 running healthy (docker inspect at 2027-01-01T02:53:20Z)",
+      "at": "2027-01-01T02:53:20Z",
+      "ok": true
+    },
+    {
+      "check": "marketplace api health after restart",
+      "request": "GET https://api.test.kiorly.com/api/v1/health/ready",
+      "expected": "200",
+      "observed": "200",
+      "at": "2027-01-01T02:52:39Z",
+      "ok": true
+    },
+    {
+      "check": "build-id unchanged after stop/start",
+      "request": "GET https://admin.test.kiorly.com/build-id.json",
+      "expected": "c0dbb48237a41acf7a5cd35c168d9b93549d2d1e",
+      "observed": "c0dbb48237a41acf7a5cd35c168d9b93549d2d1e",
+      "at": "2027-01-01T02:53:15Z",
+      "ok": true
+    }
+  ],
+  "cleanup": [
+    "kx-test-platform-provider-1 restarted and healthy (running healthy at 2027-01-01T02:53:20Z); kx-test-platform-api-1 also running healthy at 2027-01-01T02:53:20Z; marketplace api health 200 at 2027-01-01T02:52:39Z; specialties 200 at 2027-01-01T02:52:38Z; build-id unchanged c0dbb482; only the platform-provider container was stopped/started in G07"
+  ],
+  "notExercised": [
+    "search and directory served from the read model (stale, marked) \u2014 read-model projections not in place",
+    "booking and quote show 'unavailable, retry' (honest unavailable state) \u2014 needs a synthetic TEST booking flow",
+    "provider profile and slots unavailable states \u2014 not probed here",
+    "G07 trigger SEPARATION VERIFIED on TEST | evidence not posted; all gated rows remain BLOCKED in runner specs"
+  ]
+}
