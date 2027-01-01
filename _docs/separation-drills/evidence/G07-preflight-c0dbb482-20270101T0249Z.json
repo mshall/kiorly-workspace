@@ -1,0 +1,83 @@
+{
+  "observedAt": "2027-01-01T02:49:52Z",
+  "gate": "G07",
+  "environment": "AWS TEST",
+  "expect": "c0dbb48237a41acf7a5cd35c168d9b93549d2d1e",
+  "url": "https://admin.test.kiorly.com/build-id.json",
+  "decision": "BLOCKED",
+  "buildId": "c0dbb48237a41acf7a5cd35c168d9b93549d2d1e",
+  "builtAt": "2027-01-01T01:02:04.467Z",
+  "reason": "G07 blocked: trigger \"SEPARATION VERIFIED on TEST | evidence\" not posted (trigger.posted !== true) (TEST build c0dbb482 matches DS-3 or newer, but the build alone is not enough)",
+  "unmetPrerequisites": [
+    {
+      "id": "G07-P1",
+      "state": "NOT_POSTED",
+      "owner": "coordinator",
+      "kind": "trigger"
+    },
+    {
+      "id": "G07-P2",
+      "state": "NOT_MET",
+      "owner": "coordinator + provider/marketplace lanes",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "G07-P3",
+      "state": "NOT_READY",
+      "owner": "DeepSeek runner",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "G07-P4",
+      "state": "NOT_VERIFIED",
+      "owner": "DeepSeek runner + operator",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "G07-P5",
+      "state": "UNVERIFIED",
+      "owner": "operator + DeepSeek runner",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "G07-P6",
+      "state": "NOT_GRANTED",
+      "owner": "coordinator",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "G07-P7",
+      "state": "OPEN",
+      "owner": "coordinator",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "G07-P8",
+      "state": "UNVERIFIED",
+      "owner": "operator",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "G07-P9",
+      "state": "UNVERIFIED",
+      "owner": "operator",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "G07-P10",
+      "state": "STANDING",
+      "owner": "all",
+      "kind": "prerequisite"
+    },
+    {
+      "id": "G07-P11",
+      "state": "NOT_RUN",
+      "owner": "DeepSeek runner",
+      "kind": "prerequisite"
+    }
+  ],
+  "trigger": {
+    "met": false,
+    "reason": "trigger \"SEPARATION VERIFIED on TEST | evidence\" not posted (trigger.posted !== true)"
+  }
+}

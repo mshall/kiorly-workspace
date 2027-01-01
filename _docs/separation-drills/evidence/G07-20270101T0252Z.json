@@ -34,7 +34,8 @@
   },
   "verdict": "PARTIAL",
   "verdictReasons": [
-    "operator observation subset only; trigger not posted; spec rows requiring booking/quote flows not exercised"
+    "operator observation subset only; trigger not posted; spec rows requiring booking/quote flows not exercised",
+    "provider search returned a raw 502 while specialties/care-types returned 503 (both non-200; same observed behaviour as the 8a4287bb rerun): this is recorded as an observation against G07's honest-unavailable aim \u2014 the UI unavailable state is not verified by these probes"
   ],
   "verdictNote": "Subset real TEST observation at the live build after deploy run 53065614982 (attempt 2) completed success; PARTIAL, nothing marked MET or PASS.",
   "injection": "AWS SSM on kx-test-host-0: docker stop kx-test-platform-provider-1 (stop command at 02:52:03Z, Success; probes from 02:52:11Z); restored with docker start kx-test-platform-provider-1 (start command at 02:52:21Z, Success; specialties 200 at 02:52:38Z; container running healthy at 02:53:20Z). Deploy run 53065614982 completed 02:48:02Z and the deploy guard was ok before and after; no deploy, no flag, no production/pilot; synthetic-only probes.",
@@ -144,5 +145,6 @@
     "booking and quote show 'unavailable, retry' (honest unavailable state) \u2014 needs a synthetic TEST booking flow",
     "provider profile and slots unavailable states \u2014 not probed here",
     "G07 trigger SEPARATION VERIFIED on TEST | evidence not posted; all gated rows remain BLOCKED in runner specs"
-  ]
+  ],
+  "baselineEvidence": "_docs/separation-drills/evidence/Q211-baselines-20270101T0250Z.json"
 }

@@ -135,5 +135,6 @@
     "row 9 analytics aggregate DEGRADED-BY-DESIGN (503 -> zeros + analyticsDegraded)",
     "row 10 growth slug / widget policy DEGRADED-BY-DESIGN (503)",
     "row 11 no hidden Marketplace traffic during the stop window: needs a provider outbound counter/log read with the TEST role"
-  ]
+  ],
+  "baselineEvidence": "_docs/separation-drills/evidence/Q211-baselines-20270101T0250Z.json"
 }
