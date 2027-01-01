@@ -65,11 +65,13 @@ export function pinnedRefs(releaseEnvText, composeText, registry) {
   for (const { repository, envVar, imageEnvVar } of parseComposeImages(composeText)) {
     const service = serviceId(envVar);
     // Q-1098: a non-empty *_IMAGE override is the pin (protected digest in the release repository); the *_TAG is only the legacy fallback.
+    // Q-1112/Q-1113: only <registry>/release@sha256:<digest> is a pin; "unset" is refused (compose would use the literal string), and the ECR repository name is <prefix>/release (KX_REGISTRY is <host>/<prefix>).
     const pin = imageEnvVar ? rel[imageEnvVar] : undefined;
-    if (pin !== undefined && pin !== '' && pin !== 'unset') {
-      if (!FULL_PIN.test(pin) || !pin.startsWith(`${base}/`)) throw new Error(`${imageEnvVar} must be <registry>/<repo>@sha256:<64 hex> (got ${JSON.stringify(pin)})`);
-      const [repoPart] = pin.slice(base.length + 1).split('@');
-      out.push({ service, envVar: imageEnvVar, kind: 'digest', repository: repoPart, digest: pin.slice(pin.indexOf('@') + 1), tag: null, sourceRef: pin });
+    if (pin !== undefined && pin !== '') {
+      if (pin === 'unset' || !FULL_PIN.test(pin) || !pin.startsWith(`${base}/release@`)) throw new Error(`${imageEnvVar} must be <registry>/release@sha256:<64 hex> (got ${JSON.stringify(pin)})`);
+      const prefix = base.includes('/') ? base.slice(base.indexOf('/') + 1) : '';
+      const repository = prefix ? `${prefix}/release` : 'release';
+      out.push({ service, envVar: imageEnvVar, kind: 'digest', repository, digest: pin.slice(pin.indexOf('@') + 1), tag: null, sourceRef: pin });
       continue;
     }
     const tag = rel[envVar];
@@ -96,7 +98,7 @@ export function applyImageOverrides(envText, { tags = [], pins = [] } = {}) {
   for (const pv of pins) {
     const i = pv.indexOf('='); if (i < 1) throw Object.assign(new Error(`bad --pin ${pv}`), { code: 64 });
     const [tk, ik] = product(pv.slice(0, i)); const v = pv.slice(i + 1);
-    if (!FULL_PIN.test(v)) throw Object.assign(new Error(`--pin ${pv.slice(0, i)} must be <registry>/<repo>@sha256:<64 hex>`), { code: 64 });
+    if (!FULL_PIN.test(v) || !/\/release@sha256:[0-9a-f]{64}$/.test(v)) throw Object.assign(new Error(`--pin ${pv.slice(0, i)} must be <registry>/release@sha256:<64 hex>`), { code: 64 });
     void tk; set(ik, v);
   }
   return lines.join('\n') + (lines.length ? '\n' : '');
@@ -130,12 +132,17 @@ export function buildManifest({ env, releaseId, previousReleaseId = null, regist
   const rel = parseEnv(releaseEnvText);
   const base = registry.replace(/\/$/, '');
   const services = {};
-  for (const { repository, envVar } of parseComposeImages(composeText)) {
+  for (const { repository, envVar, imageEnvVar } of parseComposeImages(composeText)) {
     const tag = rel[envVar];
     if (!tag || tag === 'unset') continue;
     const id = serviceId(envVar);
     const sourceRef = `${base}/${repository}:${tag}`;
-    const digest = digests[sourceRef];
+    // Q-1113: a *_IMAGE protected pin records the RUNNING digest; the build tag may have expired or moved (the incident this row addresses).
+    const pin = imageEnvVar ? rel[imageEnvVar] : undefined;
+    if (pin !== undefined && pin !== '') {
+      if (pin === 'unset' || !FULL_PIN.test(pin) || !pin.startsWith(`${base}/release@`)) throw new Error(`${imageEnvVar} must be <registry>/release@sha256:<64 hex> (got ${JSON.stringify(pin)})`);
+    }
+    const digest = pin && pin !== 'unset' ? pin.slice(pin.indexOf('@') + 1) : digests[sourceRef];
     if (!digest) throw new Error(`no digest for ${sourceRef}`);
     services[id] = { sourceRef, digest, protectedRef: `${base}/${releaseRepository}@${digest}`, protectedTags: [`deployed-${id}`], compat: fillCompat(id, tag, digest, compat[id] ?? {}, previous, bootstrap, releaseServices !== null && !releaseServices.includes(id)) };
   }

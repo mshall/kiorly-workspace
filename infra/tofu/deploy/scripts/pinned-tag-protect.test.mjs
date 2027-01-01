@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path';
 import { simulate } from './ecr-lifecycle-sim.mjs';
 import { protectedPinRefs, buildTagExposure, protectedCopyExposure, pinSurvival } from './pinned-protection.mjs';
 import { parseComposeImages, pinnedRefs, buildManifest, planRotation, applyImageOverrides } from './release-manifest.mjs';
-import { buildPreflightResult, manifestEntryFor } from './deploy-preflight.mjs';
+import { buildPreflightResult, manifestEntryFor, probeRef } from './deploy-preflight.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const moduleDir = join(here, '../../modules/container_registry/aws');
@@ -78,15 +78,19 @@ test('H1 compose override: parseComposeImages reads the ${X_IMAGE:-...} form and
   assert.deepEqual(parseComposeImages('    image: ${KX_REGISTRY}/platform:${PLATFORM_TAG}\n').map((x) => [x.envVar, x.repository, x.imageEnvVar]), [['PLATFORM_TAG', 'platform', undefined]]);
 });
 
-test('H1 pinnedRefs: a non-empty *_IMAGE pin is a digest pin in the release repository; absent/unset falls back to the build-tag pin; malformed is refused', () => {
-  const env = `KX_REGISTRY=${reg}\nPLATFORM_TAG=aaaa1111\nPLATFORM_IMAGE=${reg}/release@${d(1)}\nPLATFORM_SITES_TAG=bbbb2222-sites\nPASSPORT_TAG=dddd4444\nPASSPORT_IMAGE=unset\n`;
+test('H1 pinnedRefs: a non-empty *_IMAGE pin is a digest pin in the release repository; absent falls back to the tag pin; unset/malformed/non-release is refused', () => {
+  const env = `KX_REGISTRY=${reg}\nPLATFORM_TAG=aaaa1111\nPLATFORM_IMAGE=${reg}/release@${d(1)}\nPLATFORM_SITES_TAG=bbbb2222-sites\nPASSPORT_TAG=dddd4444\n`;
   const refs = pinnedRefs(env, COMPOSE, reg);
   const by = Object.fromEntries(refs.map((r) => [r.service, r]));
-  assert.equal(by.platform.kind, 'digest'); assert.equal(by.platform.envVar, 'PLATFORM_IMAGE'); assert.equal(by.platform.repository, 'release'); assert.equal(by.platform.digest, d(1)); assert.equal(by.platform.sourceRef, `${reg}/release@${d(1)}`);
+  assert.equal(by.platform.kind, 'digest'); assert.equal(by.platform.envVar, 'PLATFORM_IMAGE'); assert.equal(by.platform.repository, 'kx-test/release', 'Q-1112/13: ECR repository name is <prefix>/release, not "release"'); assert.equal(by.platform.digest, d(1)); assert.equal(by.platform.sourceRef, `${reg}/release@${d(1)}`);
   assert.equal(by['platform-sites'].kind, 'tag'); assert.equal(by['platform-sites'].sourceRef, `${reg}/platform:bbbb2222-sites`);
-  assert.equal(by.passport.kind, 'tag', 'an "unset" *_IMAGE falls back to the tag pin');
-  assert.throws(() => pinnedRefs(`KX_REGISTRY=${reg}\nPLATFORM_TAG=a\nPLATFORM_IMAGE=${reg}/platform:aaaa1111\n`, COMPOSE, reg), /must be <registry>\/<repo>@sha256/);
-  assert.throws(() => pinnedRefs(`KX_REGISTRY=${reg}\nPLATFORM_TAG=a\nPLATFORM_IMAGE=sha256:${'a'.repeat(64)}\n`, COMPOSE, reg), /must be <registry>\/<repo>@sha256/);
+  assert.equal(by.passport.kind, 'tag', 'an absent *_IMAGE falls back to the tag pin');
+  const bad = (pin) => pinnedRefs(`KX_REGISTRY=${reg}\nPLATFORM_TAG=a\nPLATFORM_IMAGE=${pin}\n`, COMPOSE, reg);
+  assert.throws(() => bad('unset'), /must be <registry>\/release@sha256/, 'Q-1113 M6: *_IMAGE=unset is refused (compose would use the literal "unset")');
+  assert.throws(() => bad(`${reg}/platform:aaaa1111`), /must be <registry>\/release@sha256/);
+  assert.throws(() => bad(`${reg}/platform@${d(1)}`), /must be <registry>\/release@sha256/, 'only the release repository is a valid pin');
+  assert.throws(() => bad(`sha256:${'a'.repeat(64)}`), /must be <registry>\/release@sha256/);
+  assert.throws(() => bad(`evil.example/x/y@${d(1)}`), /must be <registry>\/release@sha256/);
 });
 
 test('H2 precedence (applyImageOverrides): --tag supersedes the carried *_IMAGE pin; --pin sets the new protected ref; both together pin the new digest', () => {
@@ -99,6 +103,7 @@ test('H2 precedence (applyImageOverrides): --tag supersedes the carried *_IMAGE 
   const pinOnly = applyImageOverrides(carried, { pins: [`passport=${reg}/release@${d(8)}`] });
   assert.match(pinOnly, new RegExp(`^PASSPORT_IMAGE=.*release@${d(8)}$`, 'm')); assert.match(pinOnly, /^PASSPORT_TAG=pppp0001$/m);
   assert.throws(() => applyImageOverrides(carried, { pins: ['platform=registry/release@sha256:bad'] }), (e) => e.code === 64);
+  assert.throws(() => applyImageOverrides(carried, { pins: [`platform=${reg}/platform@${d(9)}`] }), (e) => e.code === 64, 'a non-release repository pin is refused');
   assert.throws(() => applyImageOverrides(carried, { tags: ['nope=x'] }), (e) => e.code === 64);
 });
 
@@ -116,15 +121,32 @@ test('H1 preflight: a protected digest pin is verified in the release repository
   assert.equal(wrong.exitCode, 67);
   const noManifest = buildPreflightResult({ refs, probes, candidates: [], env: 'test', bucket: 'b' });
   assert.equal(noManifest.exitCode, 67, 'a protected pin must match a release manifest entry');
+  assert.match(noManifest.text, /no release manifest records its protectedRef/);
+  // Q-1112/13 H2: the pre-deploy candidate manifest names the NEW pins (deploy-preflight --candidate-manifest prepends it to the candidates)
+  const withCandidate = buildPreflightResult({ refs, probes, candidates: [{ key: 'candidate manifest (/tmp/cand.json)', manifest }, ...cand], env: 'test', bucket: 'b' });
+  assert.equal(withCandidate.ok, true, withCandidate.text);
+  const newPinRef = { service: 'platform', kind: 'digest', repository: 'kx-test/release', digest: d(33), sourceRef: `${reg}/release@${d(33)}` };
+  const freshManifest = { ...manifest, services: { ...manifest.services, platform: { ...manifest.services.platform, digest: d(33), protectedRef: `${reg}/release@${d(33)}` } } };
+  assert.equal(buildPreflightResult({ refs: [newPinRef], probes: { platform: { state: 'present', digest: d(33) } }, candidates: [{ key: 'candidate manifest (/tmp/cand.json)', manifest: freshManifest }], env: 'test', bucket: 'b' }).ok, true, 'a new pin passes with its candidate manifest');
+  assert.equal(buildPreflightResult({ refs: [newPinRef], probes: { platform: { state: 'present', digest: d(33) } }, candidates: cand, env: 'test', bucket: 'b' }).exitCode, 67, 'without the candidate manifest a new pin is refused');
+  // Q-1112 H1: the ECR repository name handed to describe-images is <prefix>/release for a digest pin and <prefix>/<repo> for a legacy tag pin
+  const captured = [];
+  const fakeExec = (cmd, args) => { captured.push([cmd, ...args]); return { ok: true, stdout: refs[0].digest + '\n', stderr: '' }; };
+  probeRef(refs[0], { provider: 'aws', exec: fakeExec });
+  assert.equal(captured[0][captured[0].indexOf('--repository-name') + 1], 'kx-test/release');
+  assert.ok(captured[0].includes(`imageDigest=${refs[0].digest}`));
+  const tagEnv = `KX_REGISTRY=${reg}\nPLATFORM_TAG=aaaa1111\n`;
+  const tagRef = pinnedRefs(tagEnv, COMPOSE, reg)[0];
+  captured.length = 0;
+  probeRef(tagRef, { provider: 'aws', exec: (cmd, args) => { captured.push([cmd, ...args]); return { ok: true, stdout: d(1) + '\n', stderr: '' }; } });
+  assert.equal(captured[0][captured[0].indexOf('--repository-name') + 1], 'kx-test/platform');
 });
 
-test('M5 rotation survival: over several releases and a rollback, every digest pinned in the current and previous release stays protected-tagged; a digest rotated past rollback-3 is untagged and expires', () => {
+test('M5 rotation survival with a rollback target (previous manifest): every digest pinned in the current and previous release stays protected-tagged; a digest rotated past rollback-3 is untagged and expires', () => {
   const depth = 3;
   const tags = new Map(); // tag -> digest in the release repository
   const pushedAt = new Map();
   const manifests = [];
-  const tagToDigest = (r) => ({ platform: `t0${r}`, passport: 'ppp0' });
-  const digestsFor = (r) => ({}); // built per release below
   let releaseEnvText = '';
   let inv;
   for (let r = 0; r < 5; r++) {
@@ -132,7 +154,7 @@ test('M5 rotation survival: over several releases and a rollback, every digest p
     const platformDigest = d(10 + r);
     pushedAt.set(platformDigest, at);
     if (!pushedAt.has(d(4))) pushedAt.set(d(4), NOW - 80 * DAY);
-    const tg = tagToDigest(r);
+    const tg = { platform: `t0${r}`, passport: 'ppp0' };
     const digests = { [`${reg}/platform:${tg.platform}`]: platformDigest, [`${reg}/passport:${tg.passport}`]: d(4) };
     releaseEnvText = `KX_REGISTRY=${reg}\nPLATFORM_TAG=${tg.platform}\nPASSPORT_TAG=${tg.passport}\n`;
     const m = buildManifest({ env: 'test', releaseId: `r${r}`, previousReleaseId: r ? `r${r - 1}` : null, registry: reg, releaseEnvText, composeText: COMPOSE, digests, compat: { platform: base, passport: base }, now: new Date(at).toISOString() });
@@ -144,13 +166,14 @@ test('M5 rotation survival: over several releases and a rollback, every digest p
       for (const [op, tag, dg] of ops) { if (op === 'tag' || op === 'copy-candidate') tags.set(tag, dg); }
     }
   }
-  const current = manifests[4], previous = manifests[3];
+  const current = manifests[4], previous = manifests[3]; // rollback target = releases/previous (its release.env carries its pins)
   const pinned = new Set([...Object.values(current.services).map((s) => s.digest), ...Object.values(previous.services).map((s) => s.digest)]);
   // every pinned digest in current/previous has at least one protected tag in the release repository
   for (const dg of pinned) assert.ok([...tags.values()].includes(dg), `pinned digest ${dg.slice(0, 14)} has a protected tag`);
   const images = [...pushedAt.keys()].map((dg) => ({ digest: dg, tags: [...tags].filter(([, v]) => v === dg).map(([k]) => k), pushedAt: pushedAt.get(dg) }));
   const expired = simulate(releasePolicy, images, NOW + DAY);
   for (const dg of pinned) assert.equal(expired.has(dg), false, `pinned digest ${dg.slice(0, 14)} must not expire (tags: ${JSON.stringify(images.find((i) => i.digest === dg).tags)})`);
+  // rollback to the previous release uses releases/previous/release.env pins: every previous pinned digest is still tagged and unexpired (asserted in pinned above)
   // negative case: the r0 digest rotated past rollback-3 is untagged, was pushed 80 days ago, and expires by the untagged>14d rule
   const retired = d(10);
   assert.deepEqual(images.find((i) => i.digest === retired).tags, []);

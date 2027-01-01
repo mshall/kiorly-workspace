@@ -37,6 +37,9 @@ on:
     branches: [main]
     paths:
       - "infra/tofu/deploy/scripts/release-*.mjs"
+      - "infra/tofu/deploy/scripts/pinned-protection.mjs"
+      - "infra/tofu/deploy/scripts/pinned-tag-protect.test.mjs"
+      - "infra/tofu/deploy/scripts/ecr-lifecycle-sim.mjs"
       - "infra/tofu/deploy/scripts/ecr-*"
       - "infra/tofu/deploy/scripts/deploy.sh"
       - "infra/tofu/deploy/scripts/deploy-preflight.*"

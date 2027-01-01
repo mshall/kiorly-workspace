@@ -71,9 +71,9 @@ export function buildPreflightResult({ refs, probes, candidates = [], checkedKey
       const found = manifestEntryFor(ref, candidates);
       if (digestPin && (!found || found.entry.digest !== ref.digest || probe.digest !== ref.digest)) {
         // a protected pin must resolve to its recorded digest and match the manifest protectedRef; never tolerated like a fresh build tag
-        failures.push({ kind: found ? 'moved' : 'missing', ref, probe, manifest: found });
-        if (found && !restoreKeys.includes(found.key)) restoreKeys.push(found.key);
-        continue;
+        if (!found) failures.push({ kind: 'unrecorded', ref, probe, manifest: null });
+        else failures.push({ kind: 'moved', ref, probe, manifest: found });
+        continue; // a build-repository restore does not help a protected copy; no restoreKeys for digest pins
       }
       if (found && found.entry.digest !== probe.digest) {
         failures.push({ kind: 'moved', ref, probe, manifest: found });
@@ -101,9 +101,13 @@ export function buildPreflightResult({ refs, probes, candidates = [], checkedKey
   const checked = checkedKeys.length ? checkedKeys.join(', ') : 'no manifest candidate';
   for (const f of failures) {
     const { ref, probe, manifest } = f;
+    if (f.kind === 'unrecorded') {
+      lines.push(`  FAIL ${ref.service}: protected pin ${ref.sourceRef} resolves in the release repository but no release manifest records its protectedRef (checked: ${checked}). Supply the candidate manifest (--candidate-manifest) or restore the release manifest before releasing.`);
+      continue;
+    }
     if (f.kind === 'missing') {
       lines.push(ref.kind === 'digest'
-        ? `  FAIL ${ref.service}: protected pin ${ref.sourceRef} is MISSING from the release repository (ImageNotFoundException), or no release manifest records it. The pinned digest cannot be pulled.`
+        ? `  FAIL ${ref.service}: protected pin ${ref.sourceRef} is MISSING from the release repository (ImageNotFoundException). The pinned digest cannot be pulled; restore the protected copy or re-release with protect on.`
         : `  FAIL ${ref.service}: ${ref.sourceRef} is MISSING from its build repository (ImageNotFoundException). A host pull would fail.`);
       if (manifest) {
         lines.push(`       manifest: ${uri(manifest.key)} records digest ${manifest.entry.digest} and protectedRef ${manifest.entry.protectedRef ?? '(unrecorded)'}`);
@@ -115,7 +119,9 @@ export function buildPreflightResult({ refs, probes, candidates = [], checkedKey
         unmatchedMissing = true;
       }
     } else if (f.kind === 'moved') {
-      lines.push(`  FAIL ${ref.service}: ${ref.sourceRef} resolves to ${probe.digest} but the release manifest ${uri(manifest.key)} records ${manifest.entry.digest} (the tag moved). A rollback would pull a different image than the release recorded.`);
+      lines.push(ref.kind === 'digest'
+        ? `  FAIL ${ref.service}: protected pin ${ref.sourceRef} does not match the release manifest ${uri(manifest.key)} (recorded digest ${manifest.entry.digest}, protectedRef ${manifest.entry.protectedRef ?? '(unrecorded)'}; probed ${probe.digest}). The protected copy moved or disagrees; re-release with protect on.`
+        : `  FAIL ${ref.service}: ${ref.sourceRef} resolves to ${probe.digest} but the release manifest ${uri(manifest.key)} records ${manifest.entry.digest} (the tag moved). A rollback would pull a different image than the release recorded.`);
     } else {
       probeError = true;
       lines.push(`  FAIL ${ref.service}: ${ref.sourceRef} could not be verified (fail closed): ${probe.detail}`);
@@ -205,6 +211,12 @@ async function main(argv) {
   for (const ref of refs) probes[ref.service] = probeRef(ref, { provider, region, exec });
   const keys = manifestKeysFor({ env, rollback, previousId: val(argv, '--previous-id') || '', currentId: val(argv, '--current-id') || '' });
   const candidates = fetchManifests({ keys, provider, bucket, exec });
+  // Q-1112/Q-1113 H2: the pre-deploy candidate manifest (written by the protect step) names the new pins; without it a NEW pin has no entry and is refused.
+  const candPath = val(argv, '--candidate-manifest');
+  if (candPath) {
+    try { candidates.unshift({ key: `candidate manifest (${candPath})`, manifest: JSON.parse(readFileSync(candPath, 'utf8')) }); }
+    catch (e) { console.error(`FAIL deploy-preflight: candidate manifest ${candPath} is not readable JSON: ${e.message}`); return EXIT_USAGE; }
+  }
   const result = buildPreflightResult({ refs, probes, candidates, checkedKeys: keys, bucket, env, rollback, provider });
   if (result.ok) console.log(result.text); else console.error(result.text);
   return result.exitCode;
