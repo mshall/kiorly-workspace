@@ -41,11 +41,19 @@ export function parseEnv(text) {
   return out;
 }
 // `image: ${KX_REGISTRY}/<repository>:${<NAME>_TAG...}` lines of the compose file are the single source of which tag variable belongs to which repository
+// Q-1098: the line may carry a full-ref pin override: `image: ${X_IMAGE:-${KX_REGISTRY}/repo:${X_TAG:-unset}}` (the compose form the design uses);
+// `imageEnvVar` names the override and `envVar`/`repository` stay the build-tag source buildManifest and the legacy preflight use.
 export function parseComposeImages(text) {
   const out = [];
-  for (const m of text.matchAll(/image:\s*\$\{KX_REGISTRY\}\/([a-z0-9-]+):\$\{([A-Z0-9_]+_TAG)(?::-[^}]*)?\}/g)) if (!out.some((o) => o.envVar === m[2])) out.push({ repository: m[1], envVar: m[2] });
+  const re = /image:\s*(?:\$\{([A-Z0-9_]+_IMAGE):-)?\$\{KX_REGISTRY\}\/([a-z0-9-]+):\$\{([A-Z0-9_]+_TAG)(?::-[^}]*)?\}(?:\})?/g;
+  for (const m of text.matchAll(re)) {
+    if (out.some((o) => o.envVar === m[3])) continue;
+    out.push({ repository: m[2], envVar: m[3], ...(m[1] ? { imageEnvVar: m[1] } : {}) });
+  }
   return out;
 }
+// Q-1098: a protected pin is a full digest reference `<registry>/<repository>@sha256:<64 hex>` (manifest.protectedRef).
+export const FULL_PIN = /^[^\s@]+@sha256:[0-9a-f]{64}$/;
 export const serviceId = (envVar) => envVar.replace(/_TAG$/, '').toLowerCase().replace(/_/g, '-');
 
 // Q-614 (D-AG): every image the release.env pins, resolved through the same compose-image single source buildManifest uses. Absent and "unset" tags are not pins.
@@ -54,12 +62,44 @@ export function pinnedRefs(releaseEnvText, composeText, registry) {
   const base = String(registry || rel.KX_REGISTRY || '').replace(/\/$/, '');
   if (!base) throw new Error('registry is required (pass --registry or set KX_REGISTRY)');
   const out = [];
-  for (const { repository, envVar } of parseComposeImages(composeText)) {
+  for (const { repository, envVar, imageEnvVar } of parseComposeImages(composeText)) {
+    const service = serviceId(envVar);
+    // Q-1098: a non-empty *_IMAGE override is the pin (protected digest in the release repository); the *_TAG is only the legacy fallback.
+    const pin = imageEnvVar ? rel[imageEnvVar] : undefined;
+    if (pin !== undefined && pin !== '' && pin !== 'unset') {
+      if (!FULL_PIN.test(pin) || !pin.startsWith(`${base}/`)) throw new Error(`${imageEnvVar} must be <registry>/<repo>@sha256:<64 hex> (got ${JSON.stringify(pin)})`);
+      const [repoPart] = pin.slice(base.length + 1).split('@');
+      out.push({ service, envVar: imageEnvVar, kind: 'digest', repository: repoPart, digest: pin.slice(pin.indexOf('@') + 1), tag: null, sourceRef: pin });
+      continue;
+    }
     const tag = rel[envVar];
     if (!tag || tag === 'unset') continue;
-    out.push({ service: serviceId(envVar), envVar, repository, tag, sourceRef: `${base}/${repository}:${tag}` });
+    out.push({ service, envVar, kind: 'tag', repository, tag, sourceRef: `${base}/${repository}:${tag}` });
   }
   return out;
+}
+// Q-1098 (Q-1106 H2): deploy.sh is the single writer of image keys in release.env. A --tag for a product supersedes that product's carried protected pin
+// (the old *_IMAGE would otherwise win over the new tag in compose); a --pin then writes the fresh protected digest reference. Pure + tested offline.
+export const PRODUCT_IMAGE_KEYS = {
+  platform: ['PLATFORM_TAG', 'PLATFORM_IMAGE'], 'platform-marketplace': ['PLATFORM_MARKETPLACE_TAG', 'PLATFORM_MARKETPLACE_IMAGE'],
+  'platform-provider': ['PLATFORM_PROVIDER_TAG', 'PLATFORM_PROVIDER_IMAGE'], 'platform-sites': ['PLATFORM_SITES_TAG', 'PLATFORM_SITES_IMAGE'],
+  passport: ['PASSPORT_TAG', 'PASSPORT_IMAGE'], 'pharmacy-api': ['PHARMACY_API_TAG', 'PHARMACY_API_IMAGE'], 'lab-api': ['LAB_API_TAG', 'LAB_API_IMAGE'],
+  'radiology-api': ['RADIOLOGY_API_TAG', 'RADIOLOGY_API_IMAGE'], 'radiology-web': ['RADIOLOGY_WEB_TAG', 'RADIOLOGY_WEB_IMAGE'],
+  'dental-api': ['DENTAL_API_TAG', 'DENTAL_API_IMAGE'], 'dental-web': ['DENTAL_WEB_TAG', 'DENTAL_WEB_IMAGE'], orthanc: ['ORTHANC_TAG', 'ORTHANC_IMAGE'],
+};
+const product = (p) => { const k = PRODUCT_IMAGE_KEYS[p]; if (!k) throw Object.assign(new Error(`unknown product ${p}`), { code: 64 }); return k; };
+export function applyImageOverrides(envText, { tags = [], pins = [] } = {}) {
+  let lines = envText.split('\n').filter((l) => l !== '');
+  const set = (k, v) => { lines = lines.filter((l) => !l.startsWith(`${k}=`)); lines.push(`${k}=${v}`); };
+  const unset = (k) => { lines = lines.filter((l) => !l.startsWith(`${k}=`)); };
+  for (const t of tags) { const i = t.indexOf('='); if (i < 1) throw Object.assign(new Error(`bad --tag ${t}`), { code: 64 }); const [tk, ik] = product(t.slice(0, i)); set(tk, t.slice(i + 1)); unset(ik); }
+  for (const pv of pins) {
+    const i = pv.indexOf('='); if (i < 1) throw Object.assign(new Error(`bad --pin ${pv}`), { code: 64 });
+    const [tk, ik] = product(pv.slice(0, i)); const v = pv.slice(i + 1);
+    if (!FULL_PIN.test(v)) throw Object.assign(new Error(`--pin ${pv.slice(0, i)} must be <registry>/<repo>@sha256:<64 hex>`), { code: 64 });
+    void tk; set(ik, v);
+  }
+  return lines.join('\n') + (lines.length ? '\n' : '');
 }
 
 // W415 (D-T): the first real protected release showed that every service in release.env needs compat values, so a release that carries only its own product's values failed after the deploy.
@@ -202,6 +242,13 @@ async function main(argv) {
     for (const r of pinnedRefs(text, readFileSync(arg(a, '--compose'), 'utf8'), arg(a, '--registry'))) console.log(`${r.service}\t${r.sourceRef}`);
     return 0;
   }
-  console.error('usage: release-manifest.mjs build|validate|verify|rollback-check|plan-rotation|inventory-oci|pinned-refs ...'); return 64;
+  if (cmd === 'apply-overrides') {
+    const vals = (k) => a.flatMap((x, i) => (x === k && i + 1 < a.length ? [a[i + 1]] : []));
+    try {
+      const out = applyImageOverrides(readFileSync(arg(a, '--release-env'), 'utf8'), { tags: vals('--tag'), pins: vals('--pin') });
+      if (arg(a, '--out')) writeFileSync(arg(a, '--out'), out); else process.stdout.write(out); return 0;
+    } catch (e) { console.error(e.message); return e.code ?? 1; }
+  }
+  console.error('usage: release-manifest.mjs build|validate|verify|rollback-check|plan-rotation|inventory-oci|pinned-refs|apply-overrides ...'); return 64;
 }
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main(process.argv.slice(2)).then((rc) => process.exit(rc), (e) => { console.error(`FAIL ${e.message}`); process.exit(1); });

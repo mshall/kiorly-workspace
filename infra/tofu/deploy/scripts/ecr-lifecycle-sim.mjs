@@ -1,6 +1,9 @@
 // Offline simulation of an ECR lifecycle policy (W277). Used by tests to prove that cleanup cannot remove a protected image, with the policy FILE that tofu applies.
 // Semantics (AWS "lifecycle policy evaluation rules", checked against the W210 read-only `start-lifecycle-policy-preview` measurements, PR 566):
 //  - an image is expired by the lowest-numbered rule that selects it and whose count/age condition it meets; there is NO "keep" action and no negation of a tag;
+//  - SHIELDING (AWS userguide "Lifecycle policies", evaluation rules; added after the Q-1106 review): "An image that matches the tagging requirements of a rule cannot be expired or
+//    archived by a rule with a lower priority." A rule that selects an image shields it from every lower-priority rule (higher priority number); the shielded image is still COUNTED
+//    by those lower rules (their count window includes it) and can still be expired by the selecting rule itself when that rule's condition is met;
 //  - tagStatus tagged: tagPrefixList = the image has a tag starting with ANY prefix; tagPatternList = EVERY pattern is matched by some tag (entries are ANDed);
 //  - imageCountMoreThan counts every selected image (including ones an earlier rule keeps or expires), newest first; sinceImagePushed is by push time.
 // Deliberately conservative where the documentation is silent: the model never protects an image that a rule could expire. A real preview after apply
@@ -23,6 +26,7 @@ function selects(sel, img) {
 /** @param {{rules:any[]}} policy @param {{digest:string,tags?:string[],pushedAt:number}[]} images @param {number} now ms */
 export function simulate(policy, images, now) {
   const expired = new Map();
+  const shielded = new Set(); // digests selected by a higher-priority rule: counted below, never expired below
   for (const rule of [...policy.rules].sort((a, b) => a.rulePriority - b.rulePriority)) {
     if (rule.action?.type !== 'expire') throw new Error('only expire actions exist');
     const set = images.filter((i) => selects(rule.selection, i)).sort((a, b) => b.pushedAt - a.pushedAt);
@@ -31,7 +35,8 @@ export function simulate(policy, images, now) {
     if (countType === 'imageCountMoreThan') hit = set.slice(countNumber);
     else if (countType === 'sinceImagePushed') { if (countUnit !== 'days') throw new Error('days only'); hit = set.filter((i) => now - i.pushedAt > countNumber * DAY); }
     else throw new Error(`unknown countType ${countType}`);
-    for (const i of hit) if (!expired.has(i.digest)) expired.set(i.digest, rule.rulePriority);
+    for (const i of hit) if (!shielded.has(i.digest) && !expired.has(i.digest)) expired.set(i.digest, rule.rulePriority);
+    for (const i of set) shielded.add(i.digest);
   }
   return expired; // digest -> priority of the rule that expires it
 }

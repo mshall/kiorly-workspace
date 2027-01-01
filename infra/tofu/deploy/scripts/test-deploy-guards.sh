@@ -24,4 +24,15 @@ t "dental outside test is allowed now (production mode) but still needs its regi
 t "provider-sites image tag is accepted on test" 0 "registry.local/kx" test --tag platform-sites=t
 t "provider-sites image tag on pilot is refused (TEST only)" 65 "registry.local/kx" pilot --tag platform-sites=t
 t "provider-sites image tag on prod is refused (TEST only)" 65 "registry.local/kx" prod --tag platform-sites=t
+
+# Q-1098 / Q-1106 H2: --pin writes the protected digest reference into release.env; malformed pin / unknown product are refused (the --tag-drops-carried-pin rule is unit-tested in pinned-tag-protect.test.mjs via applyImageOverrides)
+D64="sha256:$(printf 'a%.0s' $(seq 1 64))"
+run_dry() { KX_OFFLINE=1 DEPLOY_BUCKET=none KX_REGISTRY=registry.local/kx bash "$here/deploy.sh" test --dry-run --tag platform=t --tag passport=t --tag pharmacy-api=t --tag lab-api=t "$@" 2>&1; }
+out="$(run_dry --pin platform=registry.local/kx/release@$D64)"; rc=$?
+if [ "$rc" = 0 ] && printf '%s\n' "$out" | grep -q "^  PLATFORM_IMAGE=registry.local/kx/release@$D64$"; then echo "ok   --pin writes the protected digest reference into release.env"; else echo "FAIL --pin writes protected reference (exit $rc)"; fails=$((fails+1)); fi
+out="$(run_dry --pin platform=registry.local/kx/release@sha256:bad)"; rc=$?
+if [ "$rc" = 64 ]; then echo "ok   malformed --pin is refused with exit 64"; else echo "FAIL malformed --pin refused (exit $rc)"; fails=$((fails+1)); fi
+out="$(run_dry --pin nope=registry.local/kx/release@$D64)"; rc=$?
+if [ "$rc" = 64 ]; then echo "ok   unknown --pin product is refused with exit 64"; else echo "FAIL unknown --pin product (exit $rc)"; fails=$((fails+1)); fi
+
 exit $fails

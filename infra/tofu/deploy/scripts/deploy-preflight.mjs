@@ -52,7 +52,9 @@ export function manifestKeysFor({ env, rollback = false, previousId = '', curren
 export function manifestEntryFor(ref, candidates = []) {
   for (const c of candidates) {
     const e = c?.manifest?.services?.[ref.service];
-    if (e && e.sourceRef === ref.sourceRef) return { key: c.key, entry: e };
+    if (!e) continue;
+    // Q-1098: a protected pin is matched by manifest.protectedRef; a legacy build-tag pin by sourceRef.
+    if (ref.kind === 'digest' ? e.protectedRef === ref.sourceRef : e.sourceRef === ref.sourceRef) return { key: c.key, entry: e };
   }
   return null;
 }
@@ -64,8 +66,15 @@ export function buildPreflightResult({ refs, probes, candidates = [], checkedKey
   const restoreKeys = [];
   for (const ref of refs) {
     const probe = probes?.[ref.service] ?? { state: 'error', detail: 'no probe result' };
+    const digestPin = ref.kind === 'digest';
     if (probe.state === 'present') {
       const found = manifestEntryFor(ref, candidates);
+      if (digestPin && (!found || found.entry.digest !== ref.digest || probe.digest !== ref.digest)) {
+        // a protected pin must resolve to its recorded digest and match the manifest protectedRef; never tolerated like a fresh build tag
+        failures.push({ kind: found ? 'moved' : 'missing', ref, probe, manifest: found });
+        if (found && !restoreKeys.includes(found.key)) restoreKeys.push(found.key);
+        continue;
+      }
       if (found && found.entry.digest !== probe.digest) {
         failures.push({ kind: 'moved', ref, probe, manifest: found });
         if (!restoreKeys.includes(found.key)) restoreKeys.push(found.key);
@@ -93,7 +102,9 @@ export function buildPreflightResult({ refs, probes, candidates = [], checkedKey
   for (const f of failures) {
     const { ref, probe, manifest } = f;
     if (f.kind === 'missing') {
-      lines.push(`  FAIL ${ref.service}: ${ref.sourceRef} is MISSING from its build repository (ImageNotFoundException). A host pull would fail.`);
+      lines.push(ref.kind === 'digest'
+        ? `  FAIL ${ref.service}: protected pin ${ref.sourceRef} is MISSING from the release repository (ImageNotFoundException), or no release manifest records it. The pinned digest cannot be pulled.`
+        : `  FAIL ${ref.service}: ${ref.sourceRef} is MISSING from its build repository (ImageNotFoundException). A host pull would fail.`);
       if (manifest) {
         lines.push(`       manifest: ${uri(manifest.key)} records digest ${manifest.entry.digest} and protectedRef ${manifest.entry.protectedRef ?? '(unrecorded)'}`);
       } else if (provider === 'aws') {
@@ -140,6 +151,13 @@ function defaultExec(cmd, args) {
 }
 
 export function probeRef(ref, { provider = 'aws', region = 'eu-central-1', exec = defaultExec } = {}) {
+  if (ref.kind === 'digest') {
+    // Q-1098: a protected pin lives in the release repository and is addressed by digest, not by a build tag.
+    if (provider === 'aws') {
+      return classifyAwsProbe(exec('aws', ['ecr', 'describe-images', '--region', region, '--repository-name', ref.repository, '--image-ids', `imageDigest=${ref.digest}`, '--query', 'imageDetails[0].imageDigest', '--output', 'text']));
+    }
+    return classifyBuildxProbe(exec('docker', ['buildx', 'imagetools', 'inspect', ref.sourceRef, '--format', '{{.Manifest.Digest}}']));
+  }
   if (provider === 'aws') {
     const colon = ref.sourceRef.lastIndexOf(':');
     const tag = ref.sourceRef.slice(colon + 1);

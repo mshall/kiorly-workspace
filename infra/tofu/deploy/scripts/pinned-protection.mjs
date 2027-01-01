@@ -3,6 +3,7 @@
 // A pin that lives in the protected release repository by digest (release@sha256:<digest>) is not selected by any expiry rule:
 // the release policy expires only untagged images after 14 days, and the protected copy carries deployed-<service> (and its rollback tags).
 import { simulate } from './ecr-lifecycle-sim.mjs';
+import { pinnedRefs } from './release-manifest.mjs';
 const DAY = 86_400_000;
 const DIGEST = /^sha256:[0-9a-f]{64}$/;
 
@@ -32,14 +33,23 @@ export function protectedCopyExposure({ releasePolicy, service, digest, pushedAt
   return simulate(releasePolicy, [{ digest, tags: [`deployed-${service}`, ...extraTags], pushedAt }], now).has(digest);
 }
 
-/** Per-service resolution for an offline check: the build tag may expire, the protected digest must not. */
-export function pinSurvival({ manifest, buildPolicy, releasePolicy, buildTagOf, pushedAt, now, newerImages = 15 }) {
-  return protectedPinRefs(manifest).map((p) => ({
-    service: p.service,
-    ref: p.ref,
-    digest: p.digest,
-    buildTag: buildTagOf ? buildTagOf(p.service) : null,
-    buildTagExpired: buildTagOf ? buildTagExposure({ buildPolicy, digest: p.digest, buildTag: buildTagOf(p.service), pushedAt, now, newerImages }) : null,
-    protectedCopyExpired: protectedCopyExposure({ releasePolicy, service: p.service, digest: p.digest, pushedAt, now }),
-  }));
+/** Per-service resolution for an offline check: reads the pins from release.env + compose (Q-1098 design 4.2) and checks them against the manifest.
+ *  The build tag may expire, the protected digest must not; `pinMatchesManifest` proves the release.env pin is the manifest protectedRef. */
+export function pinSurvival({ manifest, buildPolicy, releasePolicy, releaseEnvText, composeText, registry, buildTagOf, pushedAt, now, newerImages = 15 }) {
+  const refs = pinnedRefs(releaseEnvText, composeText, registry);
+  const byService = new Map(refs.map((r) => [r.service, r]));
+  return protectedPinRefs(manifest).map((p) => {
+    const pin = byService.get(p.service);
+    return {
+      service: p.service,
+      manifestRef: p.ref,
+      releaseEnvPin: pin ? pin.sourceRef : null,
+      pinKind: pin ? pin.kind : null,
+      pinMatchesManifest: pin ? pin.sourceRef === p.ref : false,
+      digest: p.digest,
+      buildTag: buildTagOf ? buildTagOf(p.service) : null,
+      buildTagExpired: buildTagOf ? buildTagExposure({ buildPolicy, digest: p.digest, buildTag: buildTagOf(p.service), pushedAt, now, newerImages }) : null,
+      protectedCopyExpired: protectedCopyExposure({ releasePolicy, service: p.service, digest: p.digest, pushedAt, now }),
+    };
+  });
 }
