@@ -1,7 +1,11 @@
 // Offline selftest of the kx-test host status (W306): node --test infra/tofu/deploy/scripts/kx-test-host-status.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, mkdirSync, symlinkSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 import { mask, parseTags, parseSections, parseContainers, splitImage, buildReport, assertReadOnlyPayload, ecrQueries, SERVICES } from './kx-test-host-status.mjs';
 import { parseComposeImages } from './release-manifest.mjs';
 
@@ -66,4 +70,16 @@ test('the script never calls a mutating command; the caller workflow lives in th
   const code = sh.replace(/^#.*$/gm, '');
   for (const bad of ['aws s3 rm', 'aws s3 sync', 'aws s3 mv', 's3api put', 'put-object', 'put-image', 'batch-delete', 'docker pull', 'prune', 'ssm put-', 'iam ']) assert.ok(!code.includes(bad), bad);
   assert.ok(!/aws s3 (rm|sync|mv)|put-object|batch-delete|put-image|create-|delete-|update-/.test(code));
+});
+
+test('Q-1124: kx-test-host-status.mjs invoked through a symlinked path still runs (usage exit 64, not a silent exit 0)', () => {
+  const script = fileURLToPath(new URL('./kx-test-host-status.mjs', import.meta.url));
+  const tmp = mkdtempSync(join(tmpdir(), 'q1124-hoststatus-'));
+  try {
+    const linkDir = join(tmp, 'link'); mkdirSync(linkDir);
+    symlinkSync(script, join(linkDir, 'kx-test-host-status.mjs'));
+    const r = spawnSync(process.execPath, [join(linkDir, 'kx-test-host-status.mjs')], { encoding: 'utf8' });
+    assert.equal(r.status, 64, `expected usage exit 64 through the symlink, got ${r.status}: ${r.stdout}${r.stderr}`);
+    assert.match(r.stderr, /usage: kx-test-host-status\.mjs/);
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
 });

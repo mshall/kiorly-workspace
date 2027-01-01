@@ -1,7 +1,7 @@
 // node --test infra/tofu/deploy/scripts/release-compat.test.mjs   (offline, synthetic digests; the descriptor below mirrors kiorly-provider-sites packages/compat/compat.json)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, mkdirSync as mkdirSync2, symlinkSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -172,4 +172,19 @@ test('wiring: order in the release script and the workflow (gate before the depl
   assert.match(yml, /compat_descriptor:[\s\S]*?default: ""/); assert.match(yml, /KX_RELEASE_PROTECT" = on \][\s\S]*KX_COMPAT_DESCRIPTOR_FILE/); assert.match(yml, /derive --descriptor/);
   const prot = readFileSync(join(here, 'kx-release-protect.sh'), 'utf8');
   assert.ok(prot.indexOf('release-compat.mjs" "${gate_args[@]}"') < prot.indexOf('docker login'), 'the gate runs before the registry login');
+});
+
+test('Q-1124: release-compat.mjs invoked through a symlinked path still runs (usage exit 64, not a silent exit 0)', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'q1124-compat-'));
+  try {
+    const linkDir = join(tmp, 'link'); mkdirSync2(linkDir);
+    symlinkSync(join(here, 'release-compat.mjs'), join(linkDir, 'release-compat.mjs'));
+    const r = spawnSync(process.execPath, [join(linkDir, 'release-compat.mjs')], { encoding: 'utf8' });
+    assert.equal(r.status, 64, `expected usage exit 64 through the symlink, got ${r.status}: ${r.stdout}${r.stderr}`);
+    assert.match(r.stderr, /usage: release-compat\.mjs/);
+    // and via a symlinked directory path (node resolves the real file, argv[1] stays the symlinked path)
+    const dirLink = join(tmp, 'dirlink'); symlinkSync(here, dirLink);
+    const r2 = spawnSync(process.execPath, [join(dirLink, 'release-compat.mjs')], { encoding: 'utf8' });
+    assert.equal(r2.status, 64, `expected usage exit 64 through a symlinked directory, got ${r2.status}`);
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
 });

@@ -9,8 +9,8 @@
 //   derive         --descriptor d.json [--base compat.json] [--out f]   the manifest compat values for the two services, from the descriptor (a disagreeing --base value is refused)
 //   gate           --descriptor d.json [--current latest.json] --deploy a,b [--bootstrap]    BEFORE the deploy: refuse an unsafe upgrade or rollback of the services in --deploy
 // Exit codes: 0 ok, 1 findings, 64 usage (a missing --descriptor is a usage error: the check is never silently skipped).
-import { readFileSync, writeFileSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import { readFileSync, writeFileSync, realpathSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { rollbackCheck as baseRollbackCheck, validateManifest } from './release-manifest.mjs';
 
 export const DESCRIPTOR_CONTRACT = 'kiorly.provider-sites.compat/1';
@@ -174,4 +174,7 @@ function main(argv) {
   const errs = rollbackCheckWithDescriptor(read(arg(a, '--target')), read(arg(a, '--current')), d);
   if (errs.length) return fail(errs); console.log('ok rollback is compatible'); return 0;
 }
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) process.exit(main(process.argv.slice(2)));
+// Q-1124 (Q-1122 L3): compare REAL paths on both sides. A symlinked checkout path used to make the lexical compare false and the CLI exit 0 doing nothing,
+// while kx-release-protect.sh:22/:64 uses this command as a gate (a silent pass). Resolving both sides also covers --preserve-symlinks-main.
+const isMain = (() => { try { return realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1]); } catch { return false; } })();
+if (isMain) process.exit(main(process.argv.slice(2)));
