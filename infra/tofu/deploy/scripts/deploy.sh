@@ -2,7 +2,7 @@
 # Build a release bundle and hand it to the host. Works from a laptop (read-only review first: --dry-run) and from CI.
 #
 #   deploy.sh <test|pilot|prod> [--tag product=<image tag>]... [--pin product=<registry>/<repo>@sha256:<digest>]... [--hold marketplace | --unhold marketplace] [--rollback] [--dry-run]     (KX_OFFLINE=1: never contact the cloud)
-# Q-1098: `--pin product=<protectedRef>` writes that product's full-ref `*_IMAGE` pin into release.env (deploy.sh is the single writer). A `--tag product=` supersedes
+# Q-1098: `--pin product=<protectedRef>` is REFUSED until the digest-pin follow-up lands (Q-1118 M2: the path is not implemented; --pin exit 65). Design only: a `--tag product=` supersedes
 # the carried `*_IMAGE` pin for that product (the old typed `*_IMAGE` would otherwise win over the new tag in compose, Q-1106 H2); pass --pin with the fresh protectedRef to keep a pin.
 #
 # S0 hold (W189, TEST only): `--hold marketplace` writes KX_MARKETPLACE_SCALE=0 to release.env; the compose file then runs zero Marketplace containers (platform-api, platform-jobs)
@@ -93,13 +93,13 @@ upsert() { local k="$1" v="$2"; grep -v "^$k=" "$rel/release.env" > "$rel/.t" ||
 unkey() { grep -v "^$1=" "$rel/release.env" > "$rel/.t" || true; mv "$rel/.t" "$rel/release.env"; }
 # Q-1098/Q-1106 H2: apply --tag and --pin through one pure helper (tested offline): a --tag supersedes the carried *_IMAGE pin for that product; a --pin sets it.
 ov_args=(--release-env "$rel/release.env"); for t in ${tags[@]+"${tags[@]}"}; do ov_args+=(--tag "$t"); done; for pv in ${pins[@]+"${pins[@]}"}; do ov_args+=(--pin "$pv"); done
-# Q-1112 M4: a --pin is refused for a product whose compose image line has no *_IMAGE override (the pin would be ignored and the host would run the tag). The compose switch is a follow-up,
-# so on the current compose file every --pin is refused (fail closed). Format/product are validated first so a malformed pin or unknown product still exits 64.
+# Q-1118 M2: the digest-pin path is NOT implemented yet (protect/compose/override/host-status/wiring are follow-ups). --pin is refused UNCONDITIONALLY until the follow-up
+# removes this refusal; a compose-line grep could be bypassed by a comment or a partially switched file. Product/format are validated first (unknown -> 64, malformed -> 64).
 for pv in ${pins[@]+"${pins[@]}"}; do
   p="${pv%%=*}"; v="${pv#*=}"
-  case "$p" in platform) im=PLATFORM_IMAGE;; platform-marketplace) im=PLATFORM_MARKETPLACE_IMAGE;; platform-provider) im=PLATFORM_PROVIDER_IMAGE;; platform-sites) im=PLATFORM_SITES_IMAGE;; passport) im=PASSPORT_IMAGE;; pharmacy-api) im=PHARMACY_API_IMAGE;; lab-api) im=LAB_API_IMAGE;; radiology-api) im=RADIOLOGY_API_IMAGE;; radiology-web) im=RADIOLOGY_WEB_IMAGE;; dental-api) im=DENTAL_API_IMAGE;; dental-web) im=DENTAL_WEB_IMAGE;; orthanc) im=ORTHANC_IMAGE;; *) echo "unknown product $p" >&2; exit 64;; esac
+  case "$p" in platform|platform-marketplace|platform-provider|platform-sites|passport|pharmacy-api|lab-api|radiology-api|radiology-web|dental-api|dental-web|orthanc) ;; *) echo "unknown product $p" >&2; exit 64;; esac
   case "$v" in */release@sha256:*) d="${v##*@sha256:}"; [ "${#d}" = "64" ] || { echo "--pin $p must be <registry>/release@sha256:<64 hex>" >&2; exit 64; }; case "$d" in *[!0-9a-f]*) echo "--pin $p must be <registry>/release@sha256:<64 hex>" >&2; exit 64;; esac;; *) echo "--pin $p must be <registry>/release@sha256:<64 hex>" >&2; exit 64;; esac
-  grep -q "\${${im}:-" "$root/compose/docker-compose.yml" || { echo "--pin $p refused: compose/docker-compose.yml has no \${${im}:-...} override for it, so the pin would be ignored (the compose switch is a follow-up)" >&2; exit 65; }
+  echo "--pin $p refused: the digest-pin path is not implemented yet (follow-up: protect/compose/host-status wiring); this refusal is removed by the follow-up" >&2; exit 65
 done
 node "$here/release-manifest.mjs" apply-overrides "${ov_args[@]}" --out "$rel/release.env" || exit $?
 # S0 hold: explicit flag only; the key persists through the release.env carry-over above. deploy.sh only ever writes 0.

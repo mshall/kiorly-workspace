@@ -10,11 +10,11 @@
 // `KX_OFFLINE=1` skips the call in deploy.sh (no cloud contact; existing dry-run guards stay offline).
 //
 // Exit codes: 0 every pinned image resolves and matches the manifest, 67 refused (missing/moved/unverifiable or failure), 64 usage.
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
-import { pinnedRefs, parseEnv } from './release-manifest.mjs';
+import { pinnedRefs, parseEnv, validateManifest } from './release-manifest.mjs';
 
 export const EXIT_REFUSED = 67;
 export const EXIT_USAGE = 64;
@@ -51,6 +51,8 @@ export function manifestKeysFor({ env, rollback = false, previousId = '', curren
 
 export function manifestEntryFor(ref, candidates = []) {
   for (const c of candidates) {
+    // Q-1117 M1 / Q-1118 M3: a candidate manifest is consulted ONLY for digest pins; a moved legacy build-tag pin must still be refused.
+    if (c?.candidate && ref.kind !== 'digest') continue;
     const e = c?.manifest?.services?.[ref.service];
     if (!e) continue;
     // Q-1098: a protected pin is matched by manifest.protectedRef; a legacy build-tag pin by sourceRef.
@@ -84,7 +86,7 @@ export function buildPreflightResult({ refs, probes, candidates = [], checkedKey
     if (probe.state === 'missing') {
       const found = manifestEntryFor(ref, candidates);
       failures.push({ kind: 'missing', ref, probe, manifest: found });
-      if (found && !restoreKeys.includes(found.key)) restoreKeys.push(found.key);
+      if (found && !digestPin && !restoreKeys.includes(found.key)) restoreKeys.push(found.key); // a build-tag restore does not help a digest pin, and no s3 cp of a local candidate path
       continue;
     }
     failures.push({ kind: 'error', ref, probe });
@@ -214,12 +216,19 @@ async function main(argv) {
   // Q-1112/Q-1113 H2: the pre-deploy candidate manifest (written by the protect step) names the new pins; without it a NEW pin has no entry and is refused.
   const candPath = val(argv, '--candidate-manifest');
   if (candPath) {
-    try { candidates.unshift({ key: `candidate manifest (${candPath})`, manifest: JSON.parse(readFileSync(candPath, 'utf8')) }); }
+    let candidate;
+    try { candidate = JSON.parse(readFileSync(candPath, 'utf8')); }
     catch (e) { console.error(`FAIL deploy-preflight: candidate manifest ${candPath} is not readable JSON: ${e.message}`); return EXIT_USAGE; }
+    const candErrors = validateManifest(candidate);
+    if (candErrors.length) { console.error(`FAIL deploy-preflight: candidate manifest ${candPath} is invalid: ${candErrors.join('; ')}`); return EXIT_USAGE; }
+    if (candidate.env !== env) { console.error(`FAIL deploy-preflight: candidate manifest env ${candidate.env} does not match --env ${env}`); return EXIT_USAGE; }
+    candidates.unshift({ key: `candidate manifest (${candPath})`, manifest: candidate, candidate: true });
   }
   const result = buildPreflightResult({ refs, probes, candidates, checkedKeys: keys, bucket, env, rollback, provider });
   if (result.ok) console.log(result.text); else console.error(result.text);
   return result.exitCode;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main(process.argv.slice(2)).then((rc) => process.exit(rc), (e) => { console.error(`FAIL deploy-preflight: ${e.message}`); process.exit(1); });
+// Q-1118 M1: compare real paths so a symlinked checkout path does not skip the CLI (it would exit 0 without running).
+const isMain = (() => { try { return fileURLToPath(import.meta.url) === realpathSync(process.argv[1]); } catch { return false; } })();
+if (isMain) main(process.argv.slice(2)).then((rc) => process.exit(rc), (e) => { console.error(`FAIL deploy-preflight: ${e.message}`); process.exit(1); });

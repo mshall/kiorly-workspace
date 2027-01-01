@@ -18,8 +18,8 @@
 //   inventory-oci --repo <registry-host/repository>            prints {repository, images:[{digest,tags}]} through the OCI distribution API (token in KX_REGISTRY_BASIC=user:password)
 //   pinned-refs  --release-env release.env --compose docker-compose.yml [--registry R]   every image the release.env pins (Q-614 deploy preflight), one "service<TAB>sourceRef" per line
 // Exit codes: 0 ok, 1 findings, 64 usage.
-import { readFileSync, writeFileSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import { readFileSync, writeFileSync, realpathSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 export const SCHEMA = 'kiorly.release-manifest/1';
 export const DEFAULT_DEPTH = 3;
@@ -134,17 +134,20 @@ export function buildManifest({ env, releaseId, previousReleaseId = null, regist
   const services = {};
   for (const { repository, envVar, imageEnvVar } of parseComposeImages(composeText)) {
     const tag = rel[envVar];
-    if (!tag || tag === 'unset') continue;
-    const id = serviceId(envVar);
-    const sourceRef = `${base}/${repository}:${tag}`;
-    // Q-1113: a *_IMAGE protected pin records the RUNNING digest; the build tag may have expired or moved (the incident this row addresses).
+    // Q-1117 L5: a service with a valid *_IMAGE pin is recorded even when its build tag is absent/"unset" (the pin is the running digest).
     const pin = imageEnvVar ? rel[imageEnvVar] : undefined;
     if (pin !== undefined && pin !== '') {
       if (pin === 'unset' || !FULL_PIN.test(pin) || !pin.startsWith(`${base}/release@`)) throw new Error(`${imageEnvVar} must be <registry>/release@sha256:<64 hex> (got ${JSON.stringify(pin)})`);
     }
-    const digest = pin && pin !== 'unset' ? pin.slice(pin.indexOf('@') + 1) : digests[sourceRef];
+    const hasPin = pin !== undefined && pin !== '';
+    if ((!tag || tag === 'unset') && !hasPin) continue;
+    const id = serviceId(envVar);
+    const effTag = tag && tag !== 'unset' ? tag : 'unset';
+    const sourceRef = `${base}/${repository}:${effTag}`;
+    // Q-1113: a *_IMAGE protected pin records the RUNNING digest; the build tag may have expired or moved (the incident this row addresses).
+    const digest = hasPin ? pin.slice(pin.indexOf('@') + 1) : digests[sourceRef];
     if (!digest) throw new Error(`no digest for ${sourceRef}`);
-    services[id] = { sourceRef, digest, protectedRef: `${base}/${releaseRepository}@${digest}`, protectedTags: [`deployed-${id}`], compat: fillCompat(id, tag, digest, compat[id] ?? {}, previous, bootstrap, releaseServices !== null && !releaseServices.includes(id)) };
+    services[id] = { sourceRef, digest, protectedRef: `${base}/${releaseRepository}@${digest}`, protectedTags: [`deployed-${id}`], compat: fillCompat(id, effTag, digest, compat[id] ?? {}, previous, bootstrap, releaseServices !== null && !releaseServices.includes(id)) };
   }
   return { schema: SCHEMA, env, releaseId, previousReleaseId, createdAt: now, ci, releaseRepository: `${base}/${releaseRepository}`, services };
 }
@@ -258,4 +261,6 @@ async function main(argv) {
   }
   console.error('usage: release-manifest.mjs build|validate|verify|rollback-check|plan-rotation|inventory-oci|pinned-refs|apply-overrides ...'); return 64;
 }
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main(process.argv.slice(2)).then((rc) => process.exit(rc), (e) => { console.error(`FAIL ${e.message}`); process.exit(1); });
+// Q-1118 M1: compare real paths, not the lexical argv path: invoked through a symlinked checkout the old test was false and the CLI silently did nothing (exit 0).
+const isMain = (() => { try { return fileURLToPath(import.meta.url) === realpathSync(process.argv[1]); } catch { return false; } })();
+if (isMain) main(process.argv.slice(2)).then((rc) => process.exit(rc), (e) => { console.error(`FAIL ${e.message}`); process.exit(1); });

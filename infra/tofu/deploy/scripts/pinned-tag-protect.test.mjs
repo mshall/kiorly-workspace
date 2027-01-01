@@ -2,9 +2,11 @@
 // Q-1098: pins are protected digests in the release repository; Q-1106 follow-up: rotation survival, compose *_IMAGE pins, preflight digest pins, --tag/--pin precedence.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, symlinkSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { spawnSync } from 'node:child_process';
 import { simulate } from './ecr-lifecycle-sim.mjs';
 import { protectedPinRefs, buildTagExposure, protectedCopyExposure, pinSurvival } from './pinned-protection.mjs';
 import { parseComposeImages, pinnedRefs, buildManifest, planRotation, applyImageOverrides } from './release-manifest.mjs';
@@ -123,11 +125,11 @@ test('H1 preflight: a protected digest pin is verified in the release repository
   assert.equal(noManifest.exitCode, 67, 'a protected pin must match a release manifest entry');
   assert.match(noManifest.text, /no release manifest records its protectedRef/);
   // Q-1112/13 H2: the pre-deploy candidate manifest names the NEW pins (deploy-preflight --candidate-manifest prepends it to the candidates)
-  const withCandidate = buildPreflightResult({ refs, probes, candidates: [{ key: 'candidate manifest (/tmp/cand.json)', manifest }, ...cand], env: 'test', bucket: 'b' });
+  const withCandidate = buildPreflightResult({ refs, probes, candidates: [{ key: 'candidate manifest (/tmp/cand.json)', manifest, candidate: true }, ...cand], env: 'test', bucket: 'b' });
   assert.equal(withCandidate.ok, true, withCandidate.text);
   const newPinRef = { service: 'platform', kind: 'digest', repository: 'kx-test/release', digest: d(33), sourceRef: `${reg}/release@${d(33)}` };
   const freshManifest = { ...manifest, services: { ...manifest.services, platform: { ...manifest.services.platform, digest: d(33), protectedRef: `${reg}/release@${d(33)}` } } };
-  assert.equal(buildPreflightResult({ refs: [newPinRef], probes: { platform: { state: 'present', digest: d(33) } }, candidates: [{ key: 'candidate manifest (/tmp/cand.json)', manifest: freshManifest }], env: 'test', bucket: 'b' }).ok, true, 'a new pin passes with its candidate manifest');
+  assert.equal(buildPreflightResult({ refs: [newPinRef], probes: { platform: { state: 'present', digest: d(33) } }, candidates: [{ key: 'candidate manifest (/tmp/cand.json)', manifest: freshManifest, candidate: true }], env: 'test', bucket: 'b' }).ok, true, 'a new pin passes with its candidate manifest');
   assert.equal(buildPreflightResult({ refs: [newPinRef], probes: { platform: { state: 'present', digest: d(33) } }, candidates: cand, env: 'test', bucket: 'b' }).exitCode, 67, 'without the candidate manifest a new pin is refused');
   // Q-1112 H1: the ECR repository name handed to describe-images is <prefix>/release for a digest pin and <prefix>/<repo> for a legacy tag pin
   const captured = [];
@@ -203,4 +205,73 @@ test('protectedPinRefs refuses a manifest whose protectedRef is not <releaseRepo
   const bad = structuredClone(manifest); bad.services.platform.protectedRef = `${reg}/platform:aaaa1111`;
   assert.throws(() => protectedPinRefs(bad), /protectedRef must be/);
   assert.throws(() => protectedPinRefs({ services: {} }), /releaseRepository is required/);
+});
+
+test('Q-1118 M1: the release-manifest CLI works when invoked through a symlinked path (realpath main guard)', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'q1098-sym-'));
+  try {
+    const linkDir = join(tmp, 'link'); mkdirSync(linkDir);
+    symlinkSync(join(here, 'release-manifest.mjs'), join(linkDir, 'release-manifest.mjs'));
+    writeFileSync(join(tmp, 'env'), 'PLATFORM_TAG=OLD\n');
+    const r = spawnSync(process.execPath, [join(linkDir, 'release-manifest.mjs'), 'apply-overrides', '--release-env', join(tmp, 'env'), '--tag', 'platform=NEW', '--out', join(tmp, 'out')], { encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(readFileSync(join(tmp, 'out'), 'utf8'), /^PLATFORM_TAG=NEW$/m, 'a --tag applied through the symlinked CLI must not be silently dropped');
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
+});
+
+test('Q-1117 M2: buildManifest records the *_IMAGE pin digest even when the build tag is moved (absent from digests) or absent/unset', () => {
+  const envMoved = `KX_REGISTRY=${reg}\nPLATFORM_TAG=moved-tag\nPLATFORM_IMAGE=${reg}/release@${d(9)}\nPASSPORT_TAG=ppp\n`;
+  const digests = { [`${reg}/passport:ppp`]: d(4) }; // no digest for the moved platform tag
+  const mk = (releaseEnvText) => buildManifest({ env: 'test', releaseId: 'pin', registry: reg, releaseEnvText, composeText: COMPOSE, digests, compat: { platform: base, passport: base }, now: '2027-01-01T00:00:00Z' });
+  const moved = mk(envMoved);
+  assert.equal(moved.services.platform.digest, d(9), 'the pin digest is the running digest, not the moved tag digest');
+  assert.equal(moved.services.platform.sourceRef, `${reg}/platform:moved-tag`);
+  assert.equal(moved.services.platform.protectedRef, `${reg}/release@${d(9)}`);
+  // Q-1117 L5: a pinned service whose tag is absent/unset is still recorded (was dropped)
+  const absent = mk(`KX_REGISTRY=${reg}\nPLATFORM_IMAGE=${reg}/release@${d(9)}\nPASSPORT_TAG=ppp\n`);
+  assert.equal(absent.services.platform.digest, d(9)); assert.equal(absent.services.platform.sourceRef, `${reg}/platform:unset`);
+});
+
+test('Q-1117 M1 / Q-1118 M3: a candidate manifest never excuses a moved legacy tag pin (candidate consulted only for digest pins); moved digest pin with candidate is still refused', () => {
+  const tagRef = { service: 'platform', envVar: 'PLATFORM_TAG', kind: 'tag', repository: 'platform', tag: 't1', sourceRef: `${reg}/platform:t1` };
+  const latest = { key: 'releases/manifests/test/latest.json', manifest: { services: { platform: { sourceRef: `${reg}/platform:t1`, digest: d(11), protectedRef: `${reg}/release@${d(11)}` } } } };
+  const candNew = { key: 'candidate manifest (/tmp/c.json)', candidate: true, manifest: { services: { platform: { sourceRef: `${reg}/platform:t1`, digest: d(22), protectedRef: `${reg}/release@${d(22)}` } } } };
+  const probes = { platform: { state: 'present', digest: d(22) } };
+  assert.equal(buildPreflightResult({ refs: [tagRef], probes, candidates: [latest], env: 'test', bucket: 'b' }).exitCode, 67);
+  const withCand = buildPreflightResult({ refs: [tagRef], probes, candidates: [candNew, latest], env: 'test', bucket: 'b' });
+  assert.equal(withCand.exitCode, 67, 'a candidate manifest must not disable the moved-tag refusal for a legacy tag pin');
+  assert.doesNotMatch(withCand.text, /candidate manifest/, 'no restore guidance may name a local candidate file');
+  // a moved DIGEST pin is still refused even when its candidate records the new digest
+  const pinRef = { service: 'platform', envVar: 'PLATFORM_IMAGE', kind: 'digest', repository: 'kx-test/release', digest: d(11), sourceRef: `${reg}/release@${d(11)}` };
+  const r = buildPreflightResult({ refs: [pinRef], probes: { platform: { state: 'present', digest: d(22) } }, candidates: [candNew, latest], env: 'test', bucket: 'b' });
+  assert.equal(r.exitCode, 67);
+});
+
+test('Q-1117 M2: CLI-level --candidate-manifest test (a new pin fails 67 without the candidate manifest, passes 0 with a valid one, and a wrong-env candidate is refused 64)', () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'q1098-cli-'));
+  try {
+    const bin = join(tmp, 'bin'); mkdirSync(bin);
+    const aws = ['#!/usr/bin/env bash', 'if [ "$1" = "ecr" ] && [ "$2" = "describe-images" ]; then echo "' + d(33) + '"; exit 0; fi', 'exit 1', ''].join('\n');
+    writeFileSync(join(bin, 'aws'), aws, { mode: 0o755 });
+    writeFileSync(join(tmp, 'release.env'), `KX_REGISTRY=${reg}\nPLATFORM_TAG=t1\nPLATFORM_IMAGE=${reg}/release@${d(33)}\n`);
+    writeFileSync(join(tmp, 'compose.yml'), 'services:\n  platform:\n    image: ${PLATFORM_IMAGE:-${KX_REGISTRY}/platform:${PLATFORM_TAG:-unset}}\n');
+    const candBase = { schema: 'kiorly.release-manifest/1', env: 'test', releaseId: 'r1', releaseRepository: `${reg}/release`, services: { platform: { sourceRef: `${reg}/platform:t1`, digest: d(33), protectedRef: `${reg}/release@${d(33)}`, protectedTags: ['deployed-platform'], compat: { appVersion: 't1', dbSchema: 'none', apiContract: 'v1' } } } };
+    writeFileSync(join(tmp, 'cand.json'), JSON.stringify(candBase));
+    writeFileSync(join(tmp, 'cand-prod.json'), JSON.stringify({ ...candBase, env: 'prod' }));
+    const run = (...extra) => spawnSync(process.execPath, [join(here, 'deploy-preflight.mjs'), '--release-env', join(tmp, 'release.env'), '--compose', join(tmp, 'compose.yml'), '--env', 'test', '--registry', reg, '--bucket', 'b', '--provider', 'aws', ...extra], { encoding: 'utf8', env: { ...process.env, PATH: `${bin}:${process.env.PATH}` } });
+    const without = run();
+    assert.equal(without.status, 67, without.stdout + without.stderr);
+    const withCand = run('--candidate-manifest', join(tmp, 'cand.json'));
+    assert.equal(withCand.status, 0, withCand.stdout + withCand.stderr);
+    assert.match(withCand.stdout, /preflight ok/);
+    const wrongEnv = run('--candidate-manifest', join(tmp, 'cand-prod.json'));
+    assert.equal(wrongEnv.status, 64, wrongEnv.stderr);
+    assert.match(wrongEnv.stderr, /does not match --env test/);
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
+});
+
+test('Q-1117 M2: deploy.sh forwards KX_CANDIDATE_MANIFEST to preflight and refuses --pin unconditionally until the follow-up (source-level mutation guards)', () => {
+  const sh = readFileSync(join(here, 'deploy.sh'), 'utf8');
+  assert.match(sh, /--candidate-manifest "\$KX_CANDIDATE_MANIFEST"/, 'deploy.sh must forward KX_CANDIDATE_MANIFEST to deploy-preflight');
+  assert.match(sh, /--pin \$p refused: the digest-pin path is not implemented yet/);
 });

@@ -29,7 +29,7 @@ t "provider-sites image tag on prod is refused (TEST only)" 65 "registry.local/k
 D64="sha256:$(printf 'a%.0s' $(seq 1 64))"
 run_dry() { KX_OFFLINE=1 DEPLOY_BUCKET=none KX_REGISTRY=registry.local/kx bash "$here/deploy.sh" test --dry-run --tag platform=t --tag passport=t --tag pharmacy-api=t --tag lab-api=t "$@" 2>&1; }
 out="$(run_dry --pin platform=registry.local/kx/release@$D64)"; rc=$?
-if [ "$rc" = 65 ] && printf '%s\n' "$out" | grep -q "has no .* override for it, so the pin would be ignored"; then echo "ok   --pin is refused while the committed compose has no *_IMAGE override (fail closed, Q-1112 M4)"; else echo "FAIL --pin refused without compose override (exit $rc)"; fails=$((fails+1)); fi
+if [ "$rc" = 65 ] && printf '%s\n' "$out" | grep -q "the digest-pin path is not implemented yet"; then echo "ok   --pin is refused unconditionally until the digest-pin follow-up lands (Q-1118 M2)"; else echo "FAIL --pin refused unconditionally (exit $rc)"; fails=$((fails+1)); fi
 out="$(run_dry --pin platform=registry.local/kx/release@sha256:bad)"; rc=$?
 if [ "$rc" = 64 ]; then echo "ok   malformed --pin is refused with exit 64"; else echo "FAIL malformed --pin refused (exit $rc)"; fails=$((fails+1)); fi
 out="$(run_dry --pin nope=registry.local/kx/release@$D64)"; rc=$?
