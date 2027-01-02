@@ -7,8 +7,8 @@
 // Inputs in D (written by kx-test-host-status.sh): host.txt (probe output), s3-current.env, s3-current.id, s3-previous.env, s3-previous.id, applied.txt, lock.txt,
 // ecr.tsv (repository, tag, FOUND|MISSING|ERROR:<code>), release-repo.json, health.tsv (name, url path, http code), errors.tsv (section, reason: read failures recorded by the shell).
 // Nothing is printed that did not pass through `mask`: account ids, instance ids and IP addresses never reach the log. Only tag-like keys of a release.env are ever parsed.
-import { readFileSync, existsSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import { readFileSync, existsSync, realpathSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 // compose service (container name without the project prefix and the replica suffix) -> release.env variable and build repository
 export const SERVICES = {
@@ -164,7 +164,9 @@ export function loadDir(dir, minFreeGib = 8) {
   };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+// Q-1124: compare REAL paths on both sides (a symlinked path used to skip main and exit 0 silently).
+const isMain = (() => { try { return realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1]); } catch { return false; } })();
+if (isMain) {
   const a = process.argv.slice(2); const cmd = a[0]; const di = a.indexOf('--dir'); const dir = di > 0 ? a[di + 1] : null;
   const mi = a.indexOf('--min-free-gib'); const minFree = mi > 0 ? Number(a[mi + 1]) : 8;
   if (!dir || !['queries', 'report'].includes(cmd)) { console.error('usage: kx-test-host-status.mjs queries|report --dir D [--min-free-gib N]'); process.exit(64); }
