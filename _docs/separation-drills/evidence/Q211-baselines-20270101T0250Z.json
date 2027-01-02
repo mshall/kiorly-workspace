@@ -1,0 +1,89 @@
+{
+  "gate": "G06/G07 pre-injection baselines",
+  "environment": "AWS TEST",
+  "kind": "REAL_TEST",
+  "mockOnly": false,
+  "evidenceLabel": "REAL_TEST",
+  "buildId": "c0dbb48237a41acf7a5cd35c168d9b93549d2d1e",
+  "capturedBy": "deepseek (operator)",
+  "captureMethod": "curl HTTP status codes (operator console output)",
+  "artifact": "_docs/separation-drills/evidence/Q211-baselines-20270101T0250Z.json",
+  "note": "Operator-captured HTTP baselines before any injection during the 2027-01-01 rerun. The original G06/G07 evidence artifacts did not embed these rows; they are committed here (review Q-1107 M1) to back the summary's baseline line. Timestamps are UTC.",
+  "baselineG06": {
+    "at": "2027-01-01T02:50:09Z",
+    "beforeInjection": "G06 stop at 02:50:12Z",
+    "checks": [
+      {
+        "request": "GET https://api.test.kiorly.com/api/v1/health/ready",
+        "observed": "200",
+        "ok": true
+      },
+      {
+        "request": "GET https://admin.test.kiorly.com/api/v1/health/ready",
+        "observed": "200",
+        "ok": true
+      },
+      {
+        "request": "GET https://api.test.kiorly.com/api/v1/specialties",
+        "observed": "200",
+        "ok": true
+      },
+      {
+        "request": "GET https://api.test.kiorly.com/api/v1/care-types",
+        "observed": "200",
+        "ok": true
+      },
+      {
+        "request": "GET https://api.test.kiorly.com/api/v1/availability/decision?market=EG",
+        "observed": "200",
+        "ok": true
+      }
+    ]
+  },
+  "baselineG07": {
+    "at": "2027-01-01T02:51:56Z",
+    "beforeInjection": "G07 stop at 02:52:03Z",
+    "checks": [
+      {
+        "request": "GET https://api.test.kiorly.com/api/v1/health/ready",
+        "observed": "200",
+        "ok": true
+      },
+      {
+        "request": "GET https://admin.test.kiorly.com/api/v1/health/ready",
+        "observed": "200",
+        "ok": true
+      },
+      {
+        "request": "GET https://api.test.kiorly.com/api/v1/availability/decision?market=EG",
+        "observed": "200",
+        "ok": true
+      },
+      {
+        "request": "GET https://api.test.kiorly.com/api/v1/search/providers?specialty=cardiology",
+        "observed": "200",
+        "ok": true
+      },
+      {
+        "request": "GET https://api.test.kiorly.com/api/v1/specialties",
+        "observed": "200",
+        "ok": true
+      },
+      {
+        "request": "GET https://api.test.kiorly.com/api/v1/care-types",
+        "observed": "200",
+        "ok": true
+      },
+      {
+        "request": "GET https://dental.test.kiorly.com/healthz",
+        "observed": "200",
+        "ok": true
+      },
+      {
+        "request": "GET https://radiology.test.kiorly.com/healthz",
+        "observed": "200",
+        "ok": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "observedAt": "2027-01-01T02:49:52Z",
+  "gate": "G06",
+  "environment": "AWS TEST",
+  "expect": "c0dbb48237a41acf7a5cd35c168d9b93549d2d1e",
+  "url": "https://admin.test.kiorly.com/build-id.json",
+  "decision": "READY",
+  "buildId": "c0dbb48237a41acf7a5cd35c168d9b93549d2d1e",
+  "builtAt": "2027-01-01T01:02:04.467Z",
+  "reason": "TEST build c0dbb482 matches c0dbb482 (DS-3 or newer)",
+  "deployOverlap": {
+    "ok": true,
+    "reason": "deploy lock is not held and no deploy run is queued or in progress",
+    "lock": {
+      "present": false,
+      "lastModified": null,
+      "body": null
+    },
+    "activeRuns": []
+  }
+}
