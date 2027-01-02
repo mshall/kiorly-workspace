@@ -12,6 +12,10 @@ on:
       - "infra/tofu/deploy/scripts/deploy.sh"
       - "infra/tofu/deploy/scripts/deploy-preflight.mjs"
       - "infra/tofu/deploy/scripts/deploy-preflight.test.mjs"
+      - "infra/tofu/deploy/scripts/pinned-protection.mjs"
+      - "infra/tofu/deploy/scripts/pinned-tag-protect.test.mjs"
+      - "infra/tofu/deploy/scripts/release-manifest.mjs"
+      - "infra/tofu/deploy/scripts/ecr-lifecycle-sim.mjs"
       - "infra/tofu/deploy/scripts/test-deploy-preflight.sh"
       - "infra/tofu/deploy/scripts/test-deploy-guards.sh"
       - "infra/tofu/deploy/scripts/test-marketplace-hold.sh"
@@ -33,6 +37,9 @@ on:
     branches: [main]
     paths:
       - "infra/tofu/deploy/scripts/release-*.mjs"
+      - "infra/tofu/deploy/scripts/pinned-protection.mjs"
+      - "infra/tofu/deploy/scripts/pinned-tag-protect.test.mjs"
+      - "infra/tofu/deploy/scripts/ecr-lifecycle-sim.mjs"
       - "infra/tofu/deploy/scripts/ecr-*"
       - "infra/tofu/deploy/scripts/deploy.sh"
       - "infra/tofu/deploy/scripts/deploy-preflight.*"
@@ -59,6 +66,8 @@ jobs:
         with: { node-version: 26 }
       - name: policy simulation, manifest, rotation (offline)
         run: node --test infra/tofu/deploy/scripts/release-protect.test.mjs
+      - name: "Q-1098 pinned-tag protection: compose *_IMAGE pins, rotation survival, preflight digest pins, --tag/--pin precedence (offline)"
+        run: node --test infra/tofu/deploy/scripts/pinned-tag-protect.test.mjs
       - name: "TEST host-script refresh: pinned manifest, names-only plan/apply/rollback, dry-run names comparison (offline, Q-533 follow-up)"
         run: |
           node --test infra/tofu/deploy/scripts/kx-host-refresh.test.mjs

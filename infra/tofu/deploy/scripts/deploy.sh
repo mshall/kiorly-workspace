@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Build a release bundle and hand it to the host. Works from a laptop (read-only review first: --dry-run) and from CI.
 #
-#   deploy.sh <test|pilot|prod> [--tag product=<image tag>]... [--hold marketplace | --unhold marketplace] [--rollback] [--dry-run]     (KX_OFFLINE=1: never contact the cloud)
+#   deploy.sh <test|pilot|prod> [--tag product=<image tag>]... [--pin product=<registry>/<repo>@sha256:<digest>]... [--hold marketplace | --unhold marketplace] [--rollback] [--dry-run]     (KX_OFFLINE=1: never contact the cloud)
+# Q-1098: `--pin product=<protectedRef>` is REFUSED until the digest-pin follow-up lands (Q-1118 M2: the path is not implemented; --pin exit 65). Design only: a `--tag product=` supersedes
+# the carried `*_IMAGE` pin for that product (the old typed `*_IMAGE` would otherwise win over the new tag in compose, Q-1106 H2); pass --pin with the fresh protectedRef to keep a pin.
 #
 # S0 hold (W189, TEST only): `--hold marketplace` writes KX_MARKETPLACE_SCALE=0 to release.env; the compose file then runs zero Marketplace containers (platform-api, platform-jobs)
 # and every later release keeps that state, because a release starts from the running release.env. `--unhold marketplace` removes the key (Marketplace starts again at its pinned tag).
@@ -16,9 +18,9 @@
 # together with KX_RELEASE_PROTECT=on) skips the target-release preflight but never the rollback one.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"; root="$(cd "$here/.." && pwd)"; tofu_root="$(cd "$root/.." && pwd)"; ws="$(cd "$tofu_root/../.." && pwd)"
-env_id="${1:?usage: deploy.sh <test|pilot|prod> [--tag product=tag]... [--rollback] [--dry-run]}"; shift
-provider="${KX_PROVIDER:-aws}"; dry=0; rollback=0; hold=""; declare -a tags=()
-while [ $# -gt 0 ]; do case "$1" in --tag) tags+=("$2"); shift 2;; --dry-run) dry=1; shift;; --rollback) rollback=1; shift;; --hold|--unhold) [ -z "$hold" ] || { echo "--hold and --unhold cannot be combined" >&2; exit 64; }; [ "${2:-}" = marketplace ] || { echo "$1 takes the value marketplace (the only holdable product)" >&2; exit 64; }; hold="${1#--}"; shift 2;; *) echo "unknown arg $1" >&2; exit 64;; esac; done
+env_id="${1:?usage: deploy.sh <test|pilot|prod> [--tag product=tag]... [--pin product=protectedRef]... [--rollback] [--dry-run]}"; shift
+provider="${KX_PROVIDER:-aws}"; dry=0; rollback=0; hold=""; declare -a tags=() pins=()
+while [ $# -gt 0 ]; do case "$1" in --tag) tags+=("$2"); shift 2;; --pin) pins+=("$2"); shift 2;; --dry-run) dry=1; shift;; --rollback) rollback=1; shift;; --hold|--unhold) [ -z "$hold" ] || { echo "--hold and --unhold cannot be combined" >&2; exit 64; }; [ "${2:-}" = marketplace ] || { echo "$1 takes the value marketplace (the only holdable product)" >&2; exit 64; }; hold="${1#--}"; shift 2;; *) echo "unknown arg $1" >&2; exit 64;; esac; done
 case "$env_id" in test|pilot|prod) ;; *) echo "env must be test, pilot or prod" >&2; exit 64;; esac
 # the hold is a TEST-window tool (release/rollback matrix, Business-only drill): never pilot or prod
 [ -z "$hold" ] || [ "$env_id" = test ] || { echo "--$hold marketplace is allowed on test only (got $env_id)" >&2; exit 64; }
@@ -88,17 +90,25 @@ cp "$root/compose/docker-compose.yml" "$root/compose/Caddyfile" "$root/compose/k
 # 1. image tags: start from the release that is running now, then apply --tag overrides
 if [ "${KX_OFFLINE:-0}" != 1 ] && sync_dn "$(scheme)/releases/current/" "$work/prev" 2>/dev/null && [ -f "$work/prev/release.env" ]; then cp "$work/prev/release.env" "$rel/release.env"; else : > "$rel/release.env"; fi
 upsert() { local k="$1" v="$2"; grep -v "^$k=" "$rel/release.env" > "$rel/.t" || true; echo "$k=$v" >> "$rel/.t"; mv "$rel/.t" "$rel/release.env"; }
-for t in ${tags[@]+"${tags[@]}"}; do
-  p="${t%%=*}"; v="${t#*=}"
-  case "$p" in platform) upsert PLATFORM_TAG "$v";; platform-marketplace) upsert PLATFORM_MARKETPLACE_TAG "$v";; platform-provider) upsert PLATFORM_PROVIDER_TAG "$v";; platform-sites) upsert PLATFORM_SITES_TAG "$v";; passport) upsert PASSPORT_TAG "$v";; pharmacy-api) upsert PHARMACY_API_TAG "$v";; lab-api) upsert LAB_API_TAG "$v";; radiology-api) upsert RADIOLOGY_API_TAG "$v";; radiology-web) upsert RADIOLOGY_WEB_TAG "$v";; dental-api) upsert DENTAL_API_TAG "$v";; dental-web) upsert DENTAL_WEB_TAG "$v";; orthanc) upsert ORTHANC_TAG "$v";; *) echo "unknown product $p" >&2; exit 64;; esac
-done
-# S0 hold: explicit flag only; the key persists through the release.env carry-over above. deploy.sh only ever writes 0.
 unkey() { grep -v "^$1=" "$rel/release.env" > "$rel/.t" || true; mv "$rel/.t" "$rel/release.env"; }
+# Q-1098/Q-1106 H2: apply --tag and --pin through one pure helper (tested offline): a --tag supersedes the carried *_IMAGE pin for that product; a --pin sets it.
+ov_args=(--release-env "$rel/release.env"); for t in ${tags[@]+"${tags[@]}"}; do ov_args+=(--tag "$t"); done; for pv in ${pins[@]+"${pins[@]}"}; do ov_args+=(--pin "$pv"); done
+# Q-1118 M2: the digest-pin path is NOT implemented yet (protect/compose/override/host-status/wiring are follow-ups). --pin is refused UNCONDITIONALLY until the follow-up
+# removes this refusal; a compose-line grep could be bypassed by a comment or a partially switched file. Product/format are validated first (unknown -> 64, malformed -> 64).
+for pv in ${pins[@]+"${pins[@]}"}; do
+  p="${pv%%=*}"; v="${pv#*=}"
+  case "$p" in platform|platform-marketplace|platform-provider|platform-sites|passport|pharmacy-api|lab-api|radiology-api|radiology-web|dental-api|dental-web|orthanc) ;; *) echo "unknown product $p" >&2; exit 64;; esac
+  case "$v" in */release@sha256:*) d="${v##*@sha256:}"; [ "${#d}" = "64" ] || { echo "--pin $p must be <registry>/release@sha256:<64 hex>" >&2; exit 64; }; case "$d" in *[!0-9a-f]*) echo "--pin $p must be <registry>/release@sha256:<64 hex>" >&2; exit 64;; esac;; *) echo "--pin $p must be <registry>/release@sha256:<64 hex>" >&2; exit 64;; esac
+  echo "--pin $p refused: the digest-pin path is not implemented yet (follow-up: protect/compose/host-status wiring); this refusal is removed by the follow-up" >&2; exit 65
+done
+node "$here/release-manifest.mjs" apply-overrides "${ov_args[@]}" --out "$rel/release.env" || exit $?
+# S0 hold: explicit flag only; the key persists through the release.env carry-over above. deploy.sh only ever writes 0.
 if [ "$hold" = hold ]; then upsert KX_MARKETPLACE_SCALE 0; elif [ "$hold" = unhold ]; then unkey KX_MARKETPLACE_SCALE; fi
 if grep -q '^KX_MARKETPLACE_SCALE=' "$rel/release.env"; then
   [ "$(sed -n 's/^KX_MARKETPLACE_SCALE=//p' "$rel/release.env")" = 0 ] || { echo "release.env KX_MARKETPLACE_SCALE must be 0 (hold) or absent" >&2; exit 65; }
   [ "$env_id" = test ] || { echo "release.env carries the Marketplace hold but env is $env_id: refusing" >&2; exit 65; }
   for t in ${tags[@]+"${tags[@]}"}; do case "${t%%=*}" in platform|platform-marketplace) [ "$hold" = hold ] && continue; echo "the Marketplace is held (S0): a --tag ${t%%=*}= release would not start it. Pass --unhold marketplace with it, or release the other product only" >&2; exit 65;; esac; done
+  for pv in ${pins[@]+"${pins[@]}"}; do case "${pv%%=*}" in platform|platform-marketplace) [ "$hold" = hold ] && continue; echo "the Marketplace is held (S0): a --pin ${pv%%=*} release would not start it. Pass --unhold marketplace with it, or release the other products only" >&2; exit 65;; esac; done
   echo "MARKETPLACE HELD (S0): platform-api and platform-jobs run zero containers in this release; --unhold marketplace starts them"
 fi
 reg="${KX_REGISTRY:-}"
@@ -108,6 +118,7 @@ upsert KX_ENV "$env_id"
 for k in KX_REGISTRY PLATFORM_TAG PASSPORT_TAG PHARMACY_API_TAG LAB_API_TAG; do grep -q "^$k=." "$rel/release.env" || { echo "release.env is missing or has an empty $k (pass --tag and KX_REGISTRY on the first deploy)" >&2; exit 65; }; done
 # Provider sites (snapshot data plane, W268): TEST only. A release env other than test never carries the tag, so the compose profile `sites` can never start there.
 if grep -q '^PLATFORM_SITES_TAG=.' "$rel/release.env" && [ "$env_id" != test ]; then echo "PLATFORM_SITES_TAG is TEST only (provider sites are not released to $env_id by this script)" >&2; exit 65; fi
+for pv in ${pins[@]+"${pins[@]}"}; do case "${pv%%=*}" in platform-sites) [ "$env_id" = test ] || { echo "a platform-sites --pin is TEST only (provider sites are not released to $env_id by this script)" >&2; exit 65; };; esac; done
 # Radiology and Dental are optional (dormant, G-P1-08): their tags come in pairs (API and web) or not at all. A pair is only acted on by the host when the product
 # is also in KX_PRODUCTS (host/kx-deploy.sh).
 for pair in RADIOLOGY DENTAL; do
@@ -149,8 +160,9 @@ for f in platform passport pharmacy lab; do [ -s "$rel/urls/$f.env" ] || { echo 
 if [ "${KX_OFFLINE:-0}" = 1 ]; then echo "preflight skipped: KX_OFFLINE=1 (no cloud contact)"
 elif [ "${KX_PROTECT_BOOTSTRAP:-0}" = 1 ] && [ "${KX_RELEASE_PROTECT:-off}" = on ]; then echo "preflight skipped: KX_PROTECT_BOOTSTRAP=1 (first adoption lists expired pins; restore them before the next release)"
 else
+  cand_args=(); [ -z "${KX_CANDIDATE_MANIFEST:-}" ] || cand_args=(--candidate-manifest "$KX_CANDIDATE_MANIFEST")
   node "$here/deploy-preflight.mjs" --release-env "$rel/release.env" --compose "$rel/docker-compose.yml" --registry "${reg:-}" --env "$env_id" \
-    --bucket "${DEPLOY_BUCKET:-}" --provider "$provider" --region "${AWS_REGION:-eu-central-1}" --current-id "$(cat "$work/prev/RELEASE_ID" 2>/dev/null || true)" || exit $?
+    --bucket "${DEPLOY_BUCKET:-}" --provider "$provider" --region "${AWS_REGION:-eu-central-1}" ${cand_args[@]+"${cand_args[@]}"} --current-id "$(cat "$work/prev/RELEASE_ID" 2>/dev/null || true)" || exit $?
 fi
 
 # 4. release id and upload (previous release is kept for rollback)
